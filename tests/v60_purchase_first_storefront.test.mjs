@@ -158,10 +158,12 @@ test('V60-05: Poda canónica 23 PDP + 13 atómicas, 301 en 1 salto, tarjeta homo
   ) {
     const esDirs = fs.readdirSync(distProductos, { withFileTypes: true }).filter((d) => d.isDirectory());
     const enDirs = fs.readdirSync(path.join(SITE_ROOT, 'dist/en/products'), { withFileTypes: true }).filter((d) => d.isDirectory());
+    const rawAtomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
     const catDirs = fs.readdirSync(path.join(SITE_ROOT, 'dist/catalogo'), { withFileTypes: true }).filter((d) => d.isDirectory());
     assert.equal(esDirs.length, 23, `dist/productos/ debe tener 23 subdirectorios (hay ${esDirs.length})`);
     assert.equal(enDirs.length, 23, `dist/en/products/ debe tener 23 subdirectorios (hay ${enDirs.length})`);
-    assert.equal(catDirs.length, 13, `dist/catalogo/ debe tener 13 piezas atómicas (hay ${catDirs.length})`);
+    assert.equal(catDirs.length, rawAtomicParts.length, `dist/catalogo/ debe tener ${rawAtomicParts.length} piezas atómicas (hay ${catDirs.length})`);
+    assert.ok(catDirs.length >= 13);
     const indexHtml = fs.readFileSync(distIndex, 'utf8');
     assert.ok(indexHtml.includes('/images/almacen/') && indexHtml.includes('/images/productos/'));
   }

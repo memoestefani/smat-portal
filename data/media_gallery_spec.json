@@ -1246,6 +1246,41 @@
       },
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
       "material_class": "EXPELLER_DRY_SEAL"
+    },
+    "e4018": {
+      "root": "curada",
+      "relPath": "parte_d4018_forro_succion_4x3.jpg",
+      "fit": "cover",
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "material_class": "A05_METAL"
+    },
+    "e4036": {
+      "root": "curada",
+      "relPath": "parte_e4083_plato_succion_6x4.jpg",
+      "fit": "cover",
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "material_class": "A05_METAL"
+    },
+    "e4075": {
+      "root": "curada",
+      "relPath": "parte_d075c21_camisa_flecha.jpg",
+      "fit": "cover",
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE"
+    },
+    "b150": {
+      "root": "curada",
+      "relPath": "parte_e4083_plato_succion_6x4.jpg",
+      "fit": "cover",
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "material_class": "A05_METAL"
+    },
+    "eam005": {
+      "root": "curada",
+      "relPath": "parte_dam005_cartucho_rodamientos.jpg",
+      "fit": "cover",
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "material_class": "SAE4140_DUCTILE_IRON"
     }
   }
 }

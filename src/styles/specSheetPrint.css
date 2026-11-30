@@ -1,0 +1,139 @@
+/* specSheetPrint.css — Hoja tecnica A4/Carta de 1 pagina para aprobacion de Superintendente (D-VIS-08) */
+
+@layer components {
+  .smat-emergency-manual-strip {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+  }
+
+  .smat-companion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .smat-companion-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    text-decoration: none;
+    min-height: 48px;
+  }
+
+  .smat-companion-link:hover {
+    border-color: #0c4a6e;
+  }
+
+  .smat-companion-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0c4a6e;
+  }
+
+  .smat-companion-name {
+    font-size: 0.82rem;
+    color: #334155;
+    line-height: 1.3;
+  }
+
+  .smat-freight-strip {
+    margin-top: 0.9rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .smat-freight-pill {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.78rem;
+    color: #1e293b;
+  }
+
+  .smat-freight-pill strong {
+    color: #0c4a6e;
+    display: block;
+  }
+}
+
+@media screen {
+  .smat-print-approval-box {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 12mm 14mm;
+  }
+
+  header,
+  footer,
+  .site-header,
+  .site-footer,
+  .smat-wa-float,
+  #smat-quick-order-tray,
+  .no-print,
+  #stratum1-slug-card,
+  .smat-slug-breadcrumb {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .smat-slug-main {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+  }
+
+  .smat-slug-layout-grid {
+    display: grid !important;
+    grid-template-columns: 5fr 7fr !important;
+    gap: 10pt !important;
+  }
+
+  .smat-emergency-manual-strip {
+    background: #ffffff !important;
+    border: 1pt solid #94a3b8 !important;
+    break-inside: avoid;
+  }
+
+  .smat-print-approval-box {
+    display: block !important;
+    margin-top: 10pt;
+    padding: 8pt 10pt;
+    border: 1.5pt solid #0f172a;
+    border-radius: 4pt;
+    break-inside: avoid;
+  }
+
+  .smat-print-approval-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr;
+    gap: 12pt;
+    margin-top: 14pt;
+  }
+
+  .smat-print-sign-line {
+    border-top: 1pt solid #0f172a;
+    padding-top: 3pt;
+    font-size: 8pt;
+    color: #334155;
+  }
+}

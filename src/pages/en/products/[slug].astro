@@ -2,6 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProductDetailIsland from '../../../components/islands/ProductDetailIsland.astro';
 import { getAllStaticProductRouteEntries } from '../../../scripts/quickProductsCatalog.js';
+import { buildProductSchemaNode, buildProductSeoTitle } from '../../../scripts/seoStructuredData.js';
 import '../../../styles/productSlugSolar.css';
 
 export function getStaticPaths() {
@@ -16,9 +17,11 @@ export function getStaticPaths() {
 }
 
 const { sku, canonicalSlug } = Astro.props;
-const pageTitle = `${sku.title_en} | Fast Checkout SMAT Minerals`;
-const pageDescription = `${sku.summary_en} Drop-In Cross Reference: ${sku.oem_cross_ref}. Hardness: ${sku.hardness_spec}.`;
 const canonicalPath = `/en/products/${canonicalSlug || sku.slug_en}/`;
+const primaryOgImage = sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
+const pageTitle = buildProductSeoTitle({ title: sku.title_en, code: sku.atomic_codes?.[0] || '', lang: 'en' });
+const pageDescription = `${sku.summary_en} 1:1 Dimensional Fit: ${sku.oem_cross_ref}. Hardness: ${sku.hardness_spec}. Dispatched from Durango Warehouse across Mexico.`;
+const productSchema = buildProductSchemaNode({ sku, lang: 'en', canonicalPath, imagePath: primaryOgImage });
 ---
 
 <BaseLayout
@@ -28,6 +31,8 @@ const canonicalPath = `/en/products/${canonicalSlug || sku.slug_en}/`;
   canonicalPath={canonicalPath}
   alternateEsPath={`/productos/${sku.slug_es}/`}
   alternateEnPath={`/en/products/${sku.slug_en}/`}
+  ogImage={primaryOgImage}
+  productSchema={productSchema}
   lang="en"
 >
   <ProductDetailIsland sku={sku} lang="en" canonicalSlug={canonicalSlug} />

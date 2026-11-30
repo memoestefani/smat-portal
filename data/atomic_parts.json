@@ -30,7 +30,14 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d3147.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D3110",
+      "D4018",
+      "DAM028"
+    ]
   },
   {
     "code": "e4147",
@@ -63,7 +70,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/e4147.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4083",
+      "D075C21",
+      "EAM028",
+      "E4132"
+    ]
   },
   {
     "code": "f6147",
@@ -96,7 +111,14 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/f6147.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4083",
+      "E4147",
+      "EAM005"
+    ]
   },
   {
     "code": "dam028",
@@ -129,7 +151,14 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/dam028.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D3147",
+      "D3110",
+      "D4028"
+    ]
   },
   {
     "code": "eam028",
@@ -162,7 +191,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/eam028.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "D075C21",
+      "D4028",
+      "D4029"
+    ]
   },
   {
     "code": "e4083",
@@ -195,7 +232,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/e4083.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "E4018",
+      "D4018",
+      "E4132"
+    ]
   },
   {
     "code": "d075c21",
@@ -236,7 +281,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d075c21.webp",
     "metallurgy_es": "Sustrato Acero Inoxidable 420 + Recubrimiento HVOF WC-10Co-4Cr / Cerámica C21",
-    "metallurgy_en": "420 Stainless Steel Substrate + HVOF WC-10Co-4Cr / Ceramic C21 Armor"
+    "metallurgy_en": "420 Stainless Steel Substrate + HVOF WC-10Co-4Cr / Ceramic C21 Armor",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D4028",
+      "D4029",
+      "E4147",
+      "DAM005"
+    ]
   },
   {
     "code": "dam005",
@@ -274,7 +327,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/dam005.webp",
     "metallurgy_es": "Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante",
-    "metallurgy_en": "SAE 4140 Alloy Steel + GGG40 Ductile Iron + Grease-Purged Labyrinth Seals"
+    "metallurgy_en": "SAE 4140 Alloy Steel + GGG40 Ductile Iron + Grease-Purged Labyrinth Seals",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D075C21",
+      "E4075",
+      "E4147",
+      "EAM028"
+    ]
   },
   {
     "code": "e4132",
@@ -312,7 +373,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/e4132.webp",
     "metallurgy_es": "Elastómero de Caucho Natural Vulcanizado R55 (Shore A 55 ± 5)",
-    "metallurgy_en": "Vulcanized R55 Natural Rubber Elastomer (Shore A 55 ± 5)"
+    "metallurgy_en": "Vulcanized R55 Natural Rubber Elastomer (Shore A 55 ± 5)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "E4083",
+      "D4018",
+      "E4018"
+    ]
   },
   {
     "code": "d3110",
@@ -350,7 +419,14 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d3110.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D3147",
+      "DAM028",
+      "D4018"
+    ]
   },
   {
     "code": "d4018",
@@ -388,7 +464,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d4018.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "E4083",
+      "E4132",
+      "D075C21"
+    ]
   },
   {
     "code": "d4028",
@@ -426,7 +510,15 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d4028.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D4029",
+      "D075C21",
+      "EAM028",
+      "E4075"
+    ]
   },
   {
     "code": "d4029",
@@ -464,6 +556,236 @@
     "warehouse_total_units": 383,
     "photo_webp": "/images/partes/d4029.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "availability_regime": "stock_durango",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D4028",
+      "D075C21",
+      "E4075",
+      "DAM005"
+    ]
+  },
+  {
+    "code": "e4018",
+    "part_number": "E4018",
+    "frame": "6x4",
+    "name_es": "Plato Frontal de Succión A05 para Bomba 6x4",
+    "name_en": "High Chrome A05 Suction Cover Plate Liner for 6x4 Pump",
+    "type_es": "Plato Frontal de Desgaste en Cámara Húmeda",
+    "type_en": "Front Wet-End Suction Wear Cover Liner",
+    "metallurgy": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness": "≥ 650 HB (Brinell) / 58-62 HRC",
+    "vanes": 0,
+    "weight_kg": 38,
+    "impeller_diameter_mm": 380,
+    "max_particle_mm": 45,
+    "wall_thickness_mm": 30,
+    "station_number": 3,
+    "assembly_order": "11. Plato Frontal de Succión (Estación 03)",
+    "wet_end_kit_ratio": "5:5:4",
+    "niosh_handling_mode": "HOIST_REQUIRED",
+    "kit_ids": [
+      1,
+      2
+    ],
+    "diagram_id": "throatbush",
+    "circuit_es": "Cámara frontal de succión en descarga de molino y alimentación a ciclones 6x4",
+    "circuit_en": "Front suction chamber in ball mill discharge and 6x4 cyclone feed",
+    "fit_guarantee_es": "Barrenado y cara de ajuste rectificada 1:1 verificados desde Durango.",
+    "fit_guarantee_en": "Bolt pattern and precision-ground front face verified 1:1 from Durango.",
+    "summary_es": "Plato frontal de succión E4018 en aleación de alto cromo al 27% para sellar la voluta 6x4 contra recirculación abrasiva.",
+    "summary_en": "E4018 front cover plate liner in 27% high chrome white iron engineered to seal 6x4 pump volutes against abrasive recirculation.",
+    "physical_stock_durango_units": 0,
+    "availability_regime": "fabricacion_programada",
+    "lead_time_days_es": "2–4 semanas (programado desde Durango)",
+    "lead_time_days_en": "2–4 weeks (scheduled from Durango)",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "E4083",
+      "E4132",
+      "D075C21"
+    ],
+    "photo_webp": "/images/partes/e4018.webp",
+    "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
     "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+  },
+  {
+    "code": "e4036",
+    "part_number": "E4036",
+    "frame": "6x4",
+    "name_es": "Plato Adaptador Posterior A05 para Bomba 6x4",
+    "name_en": "High Chrome A05 Back Adapter Plate for 6x4 Pump",
+    "type_es": "Plato Adaptador Posterior de Cámara Húmeda",
+    "type_en": "Rear Wet-End Adapter Housing Plate",
+    "metallurgy": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness": "≥ 650 HB (Brinell) / 58-62 HRC",
+    "vanes": 0,
+    "weight_kg": 26,
+    "impeller_diameter_mm": 380,
+    "max_particle_mm": 45,
+    "wall_thickness_mm": 24,
+    "station_number": 2,
+    "assembly_order": "07. Plato Adaptador Posterior (Estación 02)",
+    "wet_end_kit_ratio": "5:5:4",
+    "niosh_handling_mode": "HOIST_REQUIRED",
+    "kit_ids": [
+      2,
+      3
+    ],
+    "diagram_id": "back-liner-d4032r55",
+    "circuit_es": "Transición entre caja de sello centrífugo y cámara trasera en bombas 6x4",
+    "circuit_en": "Transition interface between centrifugal seal chamber and rear wet-end in 6x4 pumps",
+    "fit_guarantee_es": "Concentricidad y asiento de brida verificados 1:1 antes de embarque.",
+    "fit_guarantee_en": "Concentricity and flange seating verified 1:1 prior to dispatch.",
+    "summary_es": "Plato adaptador posterior E4036 maquinado bajo tolerancia ISO 2768-m para alineación axial entre estopero y voluta 6x4.",
+    "summary_en": "E4036 back adapter plate machined to ISO 2768-m tolerances for rigid axial alignment between stuffing box and 6x4 volute.",
+    "physical_stock_durango_units": 0,
+    "availability_regime": "fabricacion_programada",
+    "lead_time_days_es": "2–4 semanas (programado desde Durango)",
+    "lead_time_days_en": "2–4 weeks (scheduled from Durango)",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4147",
+      "D4029",
+      "D4028",
+      "D075C21"
+    ],
+    "photo_webp": "/images/partes/e4036.webp",
+    "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+  },
+  {
+    "code": "e4075",
+    "part_number": "E4075",
+    "frame": "6x4",
+    "name_es": "Camisa Protectora de Flecha Acero 420 / C21 para Bomba 6x4",
+    "name_en": "420 Stainless / C21 Hard-Coated Shaft Sleeve for 6x4 Pump",
+    "type_es": "Camisa Protectora de Eje Rectificada",
+    "type_en": "Precision-Ground Protective Shaft Sleeve",
+    "metallurgy": "Acero Inoxidable 420 Rectificado + Endurecimiento Superficial C21",
+    "hardness": "≥ 58 HRC (Inox 420) / ≥ 68 HRC (Opción Cerámica)",
+    "vanes": 0,
+    "weight_kg": 5.5,
+    "impeller_diameter_mm": 95,
+    "max_particle_mm": 12,
+    "wall_thickness_mm": 12,
+    "station_number": 2,
+    "assembly_order": "04. Camisa Protectora de Flecha (Estación 02)",
+    "wet_end_kit_ratio": "5:5:4",
+    "niosh_handling_mode": "MANUAL_SAFE",
+    "kit_ids": [
+      2,
+      3
+    ],
+    "diagram_id": "shaft-sleeve-d075c21",
+    "circuit_es": "Protección de eje bajo empaquetadura o sello centrífugo seco en bombas 6x4",
+    "circuit_en": "Shaft protection under gland packing or dry expeller seal in 6x4 pumps",
+    "fit_guarantee_es": "Tolerancia interior H7 y acabado superficial rectificado verificados en Durango.",
+    "fit_guarantee_en": "H7 bore tolerance and ground mirror finish verified in Durango.",
+    "summary_es": "Camisa de flecha E4075 con dureza superficial elevada para evitar rayado por sílice fina en bombas serie 6x4.",
+    "summary_en": "E4075 protective shaft sleeve engineered to prevent fine-silica grooving on 6x4 slurry pump shafts.",
+    "physical_stock_durango_units": 0,
+    "availability_regime": "fabricacion_programada",
+    "lead_time_days_es": "2–4 semanas (programado desde Durango)",
+    "lead_time_days_en": "2–4 weeks (scheduled from Durango)",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D4028",
+      "D4029",
+      "E4147",
+      "EAM005"
+    ],
+    "photo_webp": "/images/partes/e4075.webp",
+    "metallurgy_es": "Acero Inoxidable 420 Rectificado + Endurecimiento Superficial C21",
+    "metallurgy_en": "Ground 420 Stainless Steel + C21 Hard Surface Coating"
+  },
+  {
+    "code": "b150",
+    "part_number": "B150",
+    "frame": "3x2",
+    "name_es": "Cuello de Succión e Inserto A05 para Bomba 3x2",
+    "name_en": "High Chrome A05 Throatbush Insert for 3x2 Pump",
+    "type_es": "Cuello Frontal de Succión Serie 3x2",
+    "type_en": "Front Suction Wear Throatbush for 3x2 Series",
+    "metallurgy": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness": "≥ 650 HB (Brinell) / 58-62 HRC",
+    "vanes": 0,
+    "weight_kg": 18,
+    "impeller_diameter_mm": 215,
+    "max_particle_mm": 22,
+    "wall_thickness_mm": 22,
+    "station_number": 3,
+    "assembly_order": "11. Cuello de Succión 3x2 (Estación 03)",
+    "wet_end_kit_ratio": "5:5:4",
+    "niosh_handling_mode": "MANUAL_SAFE",
+    "kit_ids": [
+      1
+    ],
+    "diagram_id": "throatbush",
+    "circuit_es": "Bombas auxiliares de transferencia, reactivos espesos y retorno de piso en 3x2",
+    "circuit_en": "Auxiliary slurry transfer, dense reagents and floor cleanup pumps in 3x2 size",
+    "fit_guarantee_es": "Barrenado y perfil cónico 1:1 verificados antes de despacho desde Durango.",
+    "fit_guarantee_en": "Bolt circle and 1:1 conical profile verified prior to Durango dispatch.",
+    "summary_es": "Cuello de succión B150 en aleación de alto cromo A05 para bombas 3x2 de transferencia continua.",
+    "summary_en": "B150 front suction throatbush in high-chrome A05 alloy for continuous 3x2 slurry transfer service.",
+    "physical_stock_durango_units": 0,
+    "availability_regime": "fabricacion_programada",
+    "lead_time_days_es": "2–4 semanas (programado desde Durango)",
+    "lead_time_days_en": "2–4 weeks (scheduled from Durango)",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "D3147",
+      "D3110",
+      "DAM028"
+    ],
+    "photo_webp": "/images/partes/b150.webp",
+    "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+  },
+  {
+    "code": "eam005",
+    "part_number": "EAM005",
+    "frame": "6x4",
+    "name_es": "Cartucho de Rodamientos Completo Servicio Pesado 6x4",
+    "name_en": "Heavy-Duty Complete Cartridge Bearing Assembly 6x4",
+    "type_es": "Sub-ensamble Mecánico de Soporte y Eje ISO 281",
+    "type_en": "Mechanical Shaft & Bearing Housing Sub-assembly ISO 281",
+    "metallurgy": "Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante",
+    "hardness": "Eje bonificado 280-320 HB / Pistas 60-62 HRC",
+    "vanes": 0,
+    "weight_kg": 58,
+    "impeller_diameter_mm": 380,
+    "max_particle_mm": 45,
+    "wall_thickness_mm": 28,
+    "station_number": 1,
+    "assembly_order": "02. Conjunto Rodamiento Servicio Pesado (Estación 01)",
+    "wet_end_kit_ratio": "1:1",
+    "niosh_handling_mode": "HOIST_REQUIRED",
+    "kit_ids": [
+      4
+    ],
+    "diagram_id": "soporte",
+    "circuit_es": "Extremo motriz de servicio severo para bombas 6x4 con ajuste axial micrométrico",
+    "circuit_en": "Severe-duty power end for 6x4 slurry pumps with micrometer axial adjustment",
+    "fit_guarantee_es": "Juego axial calibrado y prueba de giro verificados en Almacén Central Durango.",
+    "fit_guarantee_en": "Axial end-play calibrated and run-out verified at Durango Central Warehouse.",
+    "summary_es": "Cartucho completo EAM005 en acero aleado SAE 4140 con sellos de laberinto purgante para cambio rápido en paro de planta.",
+    "summary_en": "EAM005 complete bearing cartridge with SAE 4140 shaft and grease-purged labyrinths for rapid mill-shutdown replacement.",
+    "physical_stock_durango_units": 0,
+    "availability_regime": "fabricacion_programada",
+    "lead_time_days_es": "2–4 semanas (programado desde Durango)",
+    "lead_time_days_en": "2–4 weeks (scheduled from Durango)",
+    "verified_date": "2026-11-30",
+    "companion_codes": [
+      "E4075",
+      "D075C21",
+      "E4147",
+      "E4083"
+    ],
+    "photo_webp": "/images/partes/eam005.webp",
+    "metallurgy_es": "Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante",
+    "metallurgy_en": "SAE 4140 Alloy Steel + GGG40 Ductile Iron + Grease-Purged Labyrinth Seals"
   }
 ]

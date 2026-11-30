@@ -3,7 +3,10 @@ import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
+import atomicPartsCatalog from '../../../data/atomic_parts.json';
+import { DURANGO_FREIGHT_CORRIDORS, getCompanionSparesForItem } from '../../scripts/emergencySpareHelper.js';
 import '../../styles/pdp-gallery-lightbox.css';
+import '../../styles/specSheetPrint.css';
 
 interface Props {
   sku: any;
@@ -87,15 +90,24 @@ const configOptions = (isEs ? sku.config_options_es : sku.config_options_en) ||
 
 const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
 const catalogBase = isEs ? '/catalogo/' : '/en/catalog/';
+const refRoute = isAtomic
+  ? (isEs ? `/catalogo/${String(atomicPart.code || '').toLowerCase()}/` : `/en/catalog/${String(atomicPart.code || '').toLowerCase()}/`)
+  : (isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`);
 const waInitialMsg = isEs
-  ? `[SMAT-DGO] Hola SMAT, solicito confirmar disponibilidad y tiempo de entrega para ${displayCode} (${title}) en configuración ${sku.default_material} [Masa: ${displayMass} kg].`
-  : `[SMAT-DGO] Hello SMAT, please confirm availability and lead time for ${displayCode} (${title}) in ${sku.default_material} [Mass: ${displayMass} kg].`;
+  ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito confirmar disponibilidad y tiempo de entrega para ${displayCode} (${title}) en configuración ${sku.default_material} [Masa: ${displayMass} kg].`
+  : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please confirm availability and lead time for ${displayCode} (${title}) in ${sku.default_material} [Mass: ${displayMass} kg].`;
 const showTradeIn =
   sku.id === 'SMAT-PUMP-BRG-005M' ||
   (Array.isArray(sku.atomic_codes) && sku.atomic_codes.includes('DAM005')) ||
   (isAtomic && String(atomicPart.code || '').toLowerCase() === 'dam005');
 const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `/en/products/${coupledSku.slug_en}/`) : catalogBase;
 const parentSkuSlug = isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`;
+const companionSpares = getCompanionSparesForItem({
+  sku,
+  atomicPart,
+  allAtomicParts: atomicPartsCatalog,
+  lang,
+});
 ---
 
 <section class="smat-slug-main" data-pdp-root={sku.id} data-lang={lang} data-atomic-code={isAtomic ? displayCode : ''}>
@@ -205,6 +217,60 @@ const parentSkuSlug = isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.
           <div class="smat-slug-telemetry-label">{telLabels.life}</div>
           <div class="smat-slug-telemetry-val smat-slug-telemetry-val--emerald">
             {sku.telemetry_hooks.wear_life_hours_range[0]} – {sku.telemetry_hooks.wear_life_hours_range[1]} h
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="smat-emergency-manual-strip" aria-label={isEs ? 'Manual de paro y despacho Durango' : 'Shutdown kit and Durango dispatch'}>
+      <h2 class="smat-slug-section-kicker">
+        {isEs ? 'Soporte de Paro Programado y Despacho Terrestre desde Durango' : 'Scheduled Shutdown Support & Durango Overland Dispatch'}
+      </h2>
+      {companionSpares.length > 0 && (
+        <div>
+          <p class="smat-slug-subcopy">
+            {isEs
+              ? 'Refacciones compañeras recomendadas para revisar o cambiar en el mismo mantenimiento:'
+              : 'Companion wear parts recommended to inspect or replace in the same shutdown:'}
+          </p>
+          <div class="smat-companion-grid">
+            {companionSpares.map((comp) => (
+              <a href={comp.href} class="smat-companion-link">
+                <span class="smat-companion-code">{comp.partNumber} · {comp.frame}</span>
+                <span class="smat-companion-name">{comp.name}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      <div class="smat-freight-strip">
+        {DURANGO_FREIGHT_CORRIDORS.slice(0, 4).map((corridor) => (
+          <div class="smat-freight-pill">
+            <strong>{isEs ? corridor.transitEs : corridor.transitEn}</strong>
+            <span>{isEs ? corridor.corridorEs : corridor.corridorEn}</span>
+          </div>
+        ))}
+      </div>
+      <div class="smat-print-approval-box">
+        <strong>
+          {isEs
+            ? 'SMAT Minerals · Ficha Técnica de Ingeniería para Requisición en Planta (CFDI 4.0 · Mariano Salas #114, Durango)'
+            : 'SMAT Minerals · Plant Engineering Specification Sheet for Requisition (Durango Central Warehouse)'}
+        </strong>
+        <p>
+          {isEs
+            ? `Código / SKU: ${displayCode} (${sku.id}) · Material: ${displayHardness} · Masa estimada: ${displayMass} kg.`
+            : `Part / SKU: ${displayCode} (${sku.id}) · Metallurgy: ${displayHardness} · Est. Mass: ${displayMass} kg.`}
+        </p>
+        <div class="smat-print-approval-grid">
+          <div class="smat-print-sign-line">
+            {isEs ? 'Aprobado técnicamente (Superintendente / Jefe de Mantenimiento)' : 'Technical Approval (Plant Superintendent / Maintenance Lead)'}
+          </div>
+          <div class="smat-print-sign-line">
+            {isEs ? 'Unidad Minera / Circuito' : 'Mine Site / Process Circuit'}
+          </div>
+          <div class="smat-print-sign-line">
+            {isEs ? 'Fecha y Folio Interno' : 'Date & Internal Requisition'}
           </div>
         </div>
       </div>

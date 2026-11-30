@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import coverageData from '../../../data/mining_districts_guides.json';
+import companyData from '../../../data/company.json';
+import { buildTechArticleSchemaNode } from '../../scripts/seoStructuredData.js';
+
+export function getStaticPaths() {
+  return coverageData.guides.map((guide) => ({
+    params: { slug: guide.slug_es },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const canonicalPath = `/guias/${guide.slug_es}/`;
+const title = `${guide.title_es} | SMAT Minerals`;
+const description = guide.summary_es;
+const techSchema = buildTechArticleSchemaNode({ guide, lang: 'es', canonicalPath });
+const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
+const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT, solicito asesoría y existencia para aplicación: ${guide.district_label_es}.`);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="es"
+  canonicalPath={canonicalPath}
+  alternateEsPath={canonicalPath}
+  alternateEnPath={`/en/guides/${guide.slug_en}/`}
+  productSchema={techSchema}
+>
+  <article class="smat-guide-wrap">
+    <nav class="smat-guide-crumb" aria-label="Breadcrumb">
+      <a href="/">Inicio</a>
+      <span>/</span>
+      <a href="/cobertura/">Cobertura Minera MX</a>
+      <span>/</span>
+      <span>{guide.district_label_es}</span>
+    </nav>
+
+    <header class="smat-guide-hero">
+      <span class="smat-guide-tag">{guide.district_label_es}</span>
+      <h1>{guide.title_es}</h1>
+      <p>{guide.summary_es}</p>
+    </header>
+
+    <div class="smat-guide-grid">
+      <section class="smat-guide-card">
+        <h2>Mineralogía y Condición de Pulpa</h2>
+        <p>{guide.mineralogy_es}</p>
+      </section>
+      <section class="smat-guide-card">
+        <h2>Mecanismo Dominante de Falla</h2>
+        <p>{guide.failure_mechanism_es}</p>
+      </section>
+      <section class="smat-guide-card">
+        <h2>Recomendación de Aleación y Diseño</h2>
+        <p>{guide.alloy_recommendation_es}</p>
+      </section>
+      <section class="smat-guide-card">
+        <h2>Despacho Terrestre desde Durango</h2>
+        <p>{guide.transit_es}</p>
+      </section>
+    </div>
+
+    <section class="smat-guide-table-box">
+      <h2>Parámetros de Operación Recomendados</h2>
+      <table class="smat-guide-table">
+        <thead>
+          <tr>
+            <th>Variable Operativa</th>
+            <th>Criterio Recomendado SMAT</th>
+          </tr>
+        </thead>
+        <tbody>
+          {guide.rows.map((r) => (
+            <tr>
+              <td><strong>{r.param_es}</strong></td>
+              <td>{r.value_es}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="smat-guide-links-box">
+      <h2>Equipos y Códigos Directos para este Circuito</h2>
+      <div class="smat-guide-links-grid">
+        {guide.linked_products.map((item) => (
+          <a href={item.href_es} class="smat-guide-sku-btn">{item.label_es}</a>
+        ))}
+      </div>
+      <div class="smat-guide-actions">
+        <a
+          href={`https://wa.me/${waPhone}?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="smat-guide-cta smat-guide-cta--wa"
+        >
+          Confirmar existencia por WhatsApp Ingeniería
+        </a>
+        <a href="/cotizar/" class="smat-guide-cta smat-guide-cta--rfq">Ir al Cotizador Formal</a>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .smat-guide-wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3.5rem;
+    color: #0f172a;
+  }
+  .smat-guide-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    color: #334155;
+  }
+  .smat-guide-crumb a {
+    color: #0c4a6e;
+    font-weight: 700;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .smat-guide-crumb span {
+    display: inline-flex;
+    align-items: center;
+  }
+  .smat-guide-hero {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #7c2d12;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .smat-guide-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: #ffedd5;
+    color: #7c2d12;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+  .smat-guide-hero h1 {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    margin: 0 0 0.65rem;
+  }
+  .smat-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .smat-guide-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .smat-guide-card h2 {
+    font-size: 1rem;
+    color: #0c4a6e;
+    margin: 0 0 0.45rem;
+  }
+  .smat-guide-table-box {
+    margin-bottom: 1.75rem;
+  }
+  .smat-guide-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+    background: #ffffff;
+  }
+  .smat-guide-table th,
+  .smat-guide-table td {
+    border: 1px solid #cbd5e1;
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+  }
+  .smat-guide-table th {
+    background: #f1f5f9;
+  }
+  .smat-guide-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+    margin: 0.85rem 0 1.25rem;
+  }
+  .smat-guide-sku-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.6rem 0.9rem;
+    border: 1.5px solid #0c4a6e;
+    border-radius: 8px;
+    color: #0c4a6e;
+    font-weight: 700;
+    text-decoration: none;
+    background: #ffffff;
+  }
+  .smat-guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .smat-guide-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .smat-guide-cta--wa {
+    background: #064e3b;
+  }
+  .smat-guide-cta--rfq {
+    background: #7c2d12;
+  }
+</style>

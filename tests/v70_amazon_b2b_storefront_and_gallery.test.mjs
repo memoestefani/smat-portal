@@ -75,7 +75,9 @@ test('V70-02: Galería multiángulo WebP v7.0+, 0 clones almacen/productos, 13 p
   assert.ok(manifest.total_product_slides >= 69, `Esperados >= 69 slides WebP, actual=${manifest.total_product_slides}`);
   assert.equal(manifest.cross_folder_sha256_clones, 0);
   assert.ok(manifest.almacen_gallery.length >= 5);
-  assert.equal(manifest.atomic_parts.length, 13);
+  const rawAtomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
+  assert.equal(manifest.atomic_parts.length, rawAtomicParts.length);
+  assert.ok(manifest.atomic_parts.length >= 13);
   assert.ok(manifest.max_bytes <= 46080);
   assert.ok(manifest.min_hamming_distance >= 8);
 

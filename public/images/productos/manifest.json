@@ -2,7 +2,7 @@
   "schema_version": "v7.0",
   "hygiene_version": "v9.0-zero-oem",
   "exif_stripped_all": true,
-  "generated_at": "2026-11-27T15:49:15.190Z",
+  "generated_at": "2026-11-30T20:16:43.986Z",
   "width": 640,
   "height": 480,
   "hd_width": 1200,
@@ -24,7 +24,7 @@
   "cross_folder_sha256_clones": 0,
   "total_product_slides": 69,
   "total_hd_slides": 69,
-  "total_atomic_part_photos": 13,
+  "total_atomic_part_photos": 18,
   "skus": [
     {
       "id": "SMAT-PUMP-WETKIT-554",
@@ -1421,6 +1421,61 @@
       "source_sha256": "603b64d73018574ef444cf32e9762cf06f337334aac4b50b2fa0abc561763bfd",
       "bytes": 24174,
       "sha256": "01f79f2ba08f872b76d4baece0438d6671d3585eadd13c48db1665b608394ee3"
+    },
+    {
+      "code": "e4018",
+      "partNumber": "E4018",
+      "fileName": "e4018.webp",
+      "src": "/images/partes/e4018.webp",
+      "sourceRoot": "curada",
+      "sourceRelPath": "parte_d4018_forro_succion_4x3.jpg",
+      "source_sha256": "61f065df94db20909c880f759ecbaf6617b4dd7d22c4fc65b3b7d00758d823c3",
+      "bytes": 20452,
+      "sha256": "cf8465f122dac8036e8fa80e2983526c7e47d2c223613112b28b9140c268a705"
+    },
+    {
+      "code": "e4036",
+      "partNumber": "E4036",
+      "fileName": "e4036.webp",
+      "src": "/images/partes/e4036.webp",
+      "sourceRoot": "curada",
+      "sourceRelPath": "parte_e4083_plato_succion_6x4.jpg",
+      "source_sha256": "d8013695b6152be8a8fb03b862f6c24ce64eacc91179faff8f1adac7572e9867",
+      "bytes": 17458,
+      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d"
+    },
+    {
+      "code": "e4075",
+      "partNumber": "E4075",
+      "fileName": "e4075.webp",
+      "src": "/images/partes/e4075.webp",
+      "sourceRoot": "curada",
+      "sourceRelPath": "parte_d075c21_camisa_flecha.jpg",
+      "source_sha256": "a4c26cd79e5f82794c9f6c7ae44cc427106c50556783144ffdbab671e15e1c95",
+      "bytes": 23126,
+      "sha256": "eaae8dea2e59952fef7f1909588ce4bcd7e1164d5dd515a4b61f7a4c4663f4c5"
+    },
+    {
+      "code": "b150",
+      "partNumber": "B150",
+      "fileName": "b150.webp",
+      "src": "/images/partes/b150.webp",
+      "sourceRoot": "curada",
+      "sourceRelPath": "parte_e4083_plato_succion_6x4.jpg",
+      "source_sha256": "d8013695b6152be8a8fb03b862f6c24ce64eacc91179faff8f1adac7572e9867",
+      "bytes": 17458,
+      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d"
+    },
+    {
+      "code": "eam005",
+      "partNumber": "EAM005",
+      "fileName": "eam005.webp",
+      "src": "/images/partes/eam005.webp",
+      "sourceRoot": "curada",
+      "sourceRelPath": "parte_dam005_cartucho_rodamientos.jpg",
+      "source_sha256": "cdec305a2f2e3b2508e6f92b0831e82beccdcc41ae3841cc3b258cb2e42f272f",
+      "bytes": 29200,
+      "sha256": "33a2677581a08563151c6e3574f3a72a44ae2ac5cac51dee756a8a3374f52c60"
     }
   ]
 }

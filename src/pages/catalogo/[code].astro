@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductDetailIsland from '../../components/islands/ProductDetailIsland.astro';
 import atomicParts from '../../../data/atomic_parts.json';
 import { resolveParentSkuForAtomicCode } from '../../scripts/quickProductsCatalog.js';
+import { buildProductSchemaNode, buildProductSeoTitle } from '../../scripts/seoStructuredData.js';
 import '../../styles/productSlugSolar.css';
 
 export function getStaticPaths() {
@@ -15,12 +16,29 @@ export function getStaticPaths() {
 const { part, routeSlug, altEnSlug } = Astro.props;
 const parentSku = resolveParentSkuForAtomicCode(part.part_number || part.code);
 const canonicalPath = `/catalogo/${routeSlug || part.code}/`;
-const title = `${part.part_number} — ${part.name_es} | SMAT Minerals`;
+const title = buildProductSeoTitle({ title: part.name_es, code: part.part_number, lang: 'es' });
 const atomicMetallurgyEs = part.metallurgy_es || part.metallurgy;
-const description = `Refacción ${part.part_number}: ${part.type_es} en aleación ${atomicMetallurgyEs} (${part.hardness}). Despacho directo desde Almacén Central Durango.`;
+const description = `Refacción ${part.part_number}: ${part.type_es} en aleación ${atomicMetallurgyEs} (${part.hardness}). Despacho directo desde Almacén Central Durango a todo México.`;
+const partOgImage = part.photo_webp || `/images/partes/${String(part.code || '').toLowerCase()}.webp`;
+const productSchema = buildProductSchemaNode({
+  sku: parentSku,
+  atomicPart: part,
+  lang: 'es',
+  canonicalPath,
+  imagePath: partOgImage,
+});
 ---
 
-<BaseLayout title={title} description={description} lang="es" canonicalPath={canonicalPath} alternateEsPath={canonicalPath} alternateEnPath={`/en/catalog/${altEnSlug || part.code}/`}>
+<BaseLayout
+  title={title}
+  description={description}
+  lang="es"
+  canonicalPath={canonicalPath}
+  alternateEsPath={canonicalPath}
+  alternateEnPath={`/en/catalog/${altEnSlug || part.code}/`}
+  ogImage={partOgImage}
+  productSchema={productSchema}
+>
   <ProductDetailIsland
     sku={parentSku}
     lang="es"

@@ -42,10 +42,10 @@
 /placas-para-filtro-prensa/ /filtracion/ 301
 /lonas-para-filtro-prensa /filtracion/ 301
 /lonas-para-filtro-prensa/ /filtracion/ 301
-/balanza-marcy /control-de-procesos/ 301
-/balanza-marcy/ /control-de-procesos/ 301
-/tamices-de-prueba /control-de-procesos/ 301
-/tamices-de-prueba/ /control-de-procesos/ 301
+/balanza-marcy /productos/balanza-marcy/ 301
+/balanza-marcy/ /productos/balanza-marcy/ 301
+/tamices-de-prueba /productos/tamices-certificados-astm-e11/ 301
+/tamices-de-prueba/ /productos/tamices-certificados-astm-e11/ 301
 /quienes-somos /nosotros/ 301
 /quienes-somos/ /nosotros/ 301
 /servicios /catalogo/ 301

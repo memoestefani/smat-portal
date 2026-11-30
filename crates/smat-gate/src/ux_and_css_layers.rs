@@ -182,8 +182,12 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
 
     let pdp = fs::read_to_string(site_root.join("src/components/islands/ProductDetailIsland.astro"))
         .map_err(|e| format!("Error leyendo ProductDetailIsland.astro: {}", e))?;
-    if !pdp.contains("smat-pdp-lightbox") || !pdp.contains("data-pdp-add-cta") {
-        return Err("ProductDetailIsland.astro requiere lightbox nativo smat-pdp-lightbox y [data-pdp-add-cta]".to_string());
+    let buybox = fs::read_to_string(site_root.join("src/components/ProductBuyBox.astro"))
+        .unwrap_or_default();
+    if !pdp.contains("smat-pdp-lightbox")
+        || (!pdp.contains("data-pdp-add-cta") && !buybox.contains("data-pdp-add-cta"))
+    {
+        return Err("ProductDetailIsland.astro requiere lightbox nativo smat-pdp-lightbox y ProductBuyBox/PDP [data-pdp-add-cta]".to_string());
     }
 
     let bom = fs::read_to_string(site_root.join("src/components/wizard/FastLaneBomBar.astro"))
@@ -247,8 +251,10 @@ pub fn verify_v60_storefront_photo_first(site_root: &Path) -> Result<(), String>
 
     let pdp = fs::read_to_string(site_root.join("src/components/islands/ProductDetailIsland.astro"))
         .map_err(|e| format!("Falta ProductDetailIsland.astro V6.0: {}", e))?;
-    if !pdp.contains("data-slug-add-to-tray") {
-        return Err("ProductDetailIsland.astro debe exponer Buy Box [data-slug-add-to-tray]".to_string());
+    let buybox = fs::read_to_string(site_root.join("src/components/ProductBuyBox.astro"))
+        .unwrap_or_default();
+    if !pdp.contains("data-slug-add-to-tray") && !buybox.contains("data-slug-add-to-tray") {
+        return Err("ProductDetailIsland.astro o ProductBuyBox.astro debe exponer Buy Box [data-slug-add-to-tray]".to_string());
     }
 
     if site_root.join("src/components/islands/AtomicPartIsland.astro").exists() {

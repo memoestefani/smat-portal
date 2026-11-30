@@ -5,9 +5,10 @@ import companyData from '../../data/company.json';
 interface Props {
   canonicalPath?: string;
   lang?: 'es' | 'en';
+  productSchema?: Record<string, unknown> | null;
 }
 
-const { canonicalPath = '/', lang = 'es' } = Astro.props;
+const { canonicalPath = '/', lang = 'es', productSchema = null } = Astro.props;
 const isEs = lang === 'es';
 const siteUrl = 'https://smatminerals.com';
 const fullCanonicalUrl = `${siteUrl}${canonicalPath}`;
@@ -35,110 +36,116 @@ pathSegments.forEach((segment) => {
   });
 });
 
-const schemaOrgData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['Organization', 'LocalBusiness', 'WholesaleStore'],
-      '@id': 'https://smatminerals.com/#organization',
-      'name': companyData.name || 'SMAT Minerals',
-      'alternateName': 'SMAT',
-      'legalName': companyData.legal_name || 'SMAT Minerals S.A. de C.V.',
-      'url': 'https://smatminerals.com',
-      'logo': 'https://smatminerals.com/images/logo-smat.png',
-      'image': 'https://smatminerals.com/images/og-card.jpg',
-      'description': 'Suministro de bombas para lodos y refacciones en Alto Cromo (A05), Hule y Poliuretano, mecanismos para celdas de flotación y acondicionadores, filtros prensa y balanzas Marcy en Durango, México.',
-      'telephone': ['+52-618-810-4408', '+52-618-810-4428'],
-      'email': companyData.contact?.emails?.[0]?.address || 'ventas@smatminerals.com',
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': companyData.address?.street ? `${companyData.address.street}, ${companyData.address.colonia}` : 'Mariano Salas #114, Col. Primer Presidente',
-        'addressLocality': companyData.address?.city || 'Durango',
-        'addressRegion': companyData.address?.state || 'Durango',
-        'postalCode': companyData.address?.postal_code || '34166',
-        'addressCountry': companyData.address?.country_code || 'MX'
-      },
-      'geo': {
-        '@type': 'GeoCoordinates',
-        'latitude': companyData.address?.coordinates?.latitude || 24.0277,
-        'longitude': companyData.address?.coordinates?.longitude || -104.6532
-      },
-      'openingHoursSpecification': [
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': ['Organization', 'LocalBusiness', 'WholesaleStore'],
+    '@id': 'https://smatminerals.com/#organization',
+    'name': companyData.name || 'SMAT Minerals',
+    'alternateName': 'SMAT',
+    'legalName': companyData.legal_name || 'SMAT Minerals S.A. de C.V.',
+    'url': 'https://smatminerals.com',
+    'logo': 'https://smatminerals.com/images/logo-smat.png',
+    'image': 'https://smatminerals.com/images/og-card.jpg',
+    'description': 'Suministro de bombas para lodos y refacciones en Alto Cromo (A05), Hule y Poliuretano, mecanismos para celdas de flotación y acondicionadores, filtros prensa y balanzas Marcy en Durango, México.',
+    'telephone': ['+52-618-810-4408', '+52-618-810-4428'],
+    'email': companyData.contact?.emails?.[0]?.address || 'ventas@smatminerals.com',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': companyData.address?.street ? `${companyData.address.street}, ${companyData.address.colonia}` : 'Mariano Salas #114, Col. Primer Presidente',
+      'addressLocality': companyData.address?.city || 'Durango',
+      'addressRegion': companyData.address?.state || 'Durango',
+      'postalCode': companyData.address?.postal_code || '34166',
+      'addressCountry': companyData.address?.country_code || 'MX'
+    },
+    'geo': {
+      '@type': 'GeoCoordinates',
+      'latitude': companyData.address?.coordinates?.latitude || 24.0277,
+      'longitude': companyData.address?.coordinates?.longitude || -104.6532
+    },
+    'openingHoursSpecification': [
+      {
+        '@type': 'OpeningHoursSpecification',
+        'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        'opens': '08:00',
+        'closes': '18:00'
+      }
+    ],
+    'areaServed': [
+      'Durango',
+      'Zacatecas',
+      'Chihuahua',
+      'Sonora',
+      'Coahuila',
+      'San Luis Potosí',
+      'Sinaloa',
+      'Hidalgo',
+      'Guerrero',
+      'Mexico',
+      'United States',
+      'Canada',
+      'Peru',
+      'Chile'
+    ],
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': isEs ? 'Catálogo Industrial de Equipos y Refacciones' : 'Industrial Equipment & Spares Catalog',
+      'itemListElement': [
         {
-          '@type': 'OpeningHoursSpecification',
-          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-          'opens': '08:00',
-          'closes': '18:00'
+          '@type': 'OfferCatalog',
+          'name': isEs ? '1. Circuito de Bombeo de Pulpa' : '1. Slurry Pumping Circuit',
+          'description': 'Bombas horizontales para lodos, lotes húmedos High Chrome 27% (A05), Hule y Poliuretano, y Bearing Assembly / Housing.'
+        },
+        {
+          '@type': 'OfferCatalog',
+          'name': isEs ? '2. Circuito de Flotación y Acondicionamiento' : '2. Flotation & Conditioning Circuit',
+          'description': 'Mecanismos para celdas de flotación y acondicionadores (50 a 300 ft³), rotores, estatores y difusores.'
+        },
+        {
+          '@type': 'OfferCatalog',
+          'name': isEs ? '3. Circuito de Filtración y Control de Pulpa' : '3. Filtration & Pulp Density Control Circuit',
+          'description': 'Filtros prensa (800 a 1500 mm), placas de polipropileno, telas filtrantes y balanzas de densidad de pulpa tipo Marcy.'
         }
-      ],
-      'areaServed': [
-        'Durango',
-        'Zacatecas',
-        'Chihuahua',
-        'Sonora',
-        'Coahuila',
-        'San Luis Potosí',
-        'Sinaloa',
-        'Hidalgo',
-        'Guerrero',
-        'Mexico',
-        'United States',
-        'Canada',
-        'Peru',
-        'Chile'
-      ],
-      'hasOfferCatalog': {
-        '@type': 'OfferCatalog',
-        'name': isEs ? 'Catálogo Industrial de Equipos y Refacciones' : 'Industrial Equipment & Spares Catalog',
-        'itemListElement': [
-          {
-            '@type': 'OfferCatalog',
-            'name': isEs ? '1. Circuito de Bombeo de Pulpa' : '1. Slurry Pumping Circuit',
-            'description': 'Bombas horizontales para lodos, lotes húmedos High Chrome 27% (A05), Hule y Poliuretano, y Bearing Assembly / Housing.'
-          },
-          {
-            '@type': 'OfferCatalog',
-            'name': isEs ? '2. Circuito de Flotación y Acondicionamiento' : '2. Flotation & Conditioning Circuit',
-            'description': 'Mecanismos para celdas de flotación y acondicionadores (50 a 300 ft³), rotores, estatores y difusores.'
-          },
-          {
-            '@type': 'OfferCatalog',
-            'name': isEs ? '3. Circuito de Filtración y Control de Pulpa' : '3. Filtration & Pulp Density Control Circuit',
-            'description': 'Filtros prensa (800 a 1500 mm), placas de polipropileno, telas filtrantes y balanzas de densidad de pulpa tipo Marcy.'
-          }
-        ]
-      },
-      'knowsAbout': [
-        'Slurry Pumps',
-        'Bombas de Pulpa',
-        'High Chrome 27% A05',
-        'Flotation Cells',
-        'Celdas de Flotación',
-        'Filter Presses',
-        'Filtros Prensa',
-        'Dry Tailings',
-        'Jales Secos',
-        'Marcy Pulp Density Scales'
       ]
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${fullCanonicalUrl}#breadcrumb`,
-      'itemListElement': breadcrumbItems
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${siteUrl}/#faq`,
-      'mainEntity': (faqsData.faqs as Array<{ question_es: string; question_en: string; answer_es: string; answer_en: string }>).map((faq) => ({
-        '@type': 'Question',
-        'name': isEs ? faq.question_es : faq.question_en,
-        'acceptedAnswer': {
-          '@type': 'Answer',
-          'text': isEs ? faq.answer_es : faq.answer_en
-        }
-      }))
-    }
-  ]
+    'knowsAbout': [
+      'Slurry Pumps',
+      'Bombas de Pulpa',
+      'High Chrome 27% A05',
+      'Flotation Cells',
+      'Celdas de Flotación',
+      'Filter Presses',
+      'Filtros Prensa',
+      'Dry Tailings',
+      'Jales Secos',
+      'Marcy Pulp Density Scales'
+    ]
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${fullCanonicalUrl}#breadcrumb`,
+    'itemListElement': breadcrumbItems
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${siteUrl}/#faq`,
+    'mainEntity': (faqsData.faqs as Array<{ question_es: string; question_en: string; answer_es: string; answer_en: string }>).map((faq) => ({
+      '@type': 'Question',
+      'name': isEs ? faq.question_es : faq.question_en,
+      'acceptedAnswer': {
+        '@type': 'Answer',
+        'text': isEs ? faq.answer_es : faq.answer_en
+      }
+    }))
+  }
+];
+
+if (productSchema && typeof productSchema === 'object') {
+  graphNodes.push(productSchema);
+}
+
+const schemaOrgData = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
 };
 ---
 

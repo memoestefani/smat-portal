@@ -287,6 +287,14 @@ export function getQuickProductsCatalog() {
   });
 }
 
+const ATOMIC_PARENT_FALLBACK_MAP = Object.freeze({
+  E4018: 'SMAT-PUMP-LINERS-AH',
+  E4036: 'SMAT-PUMP-LINERS-AH',
+  E4075: 'SMAT-PUMP-EXPELLER-KIT',
+  B150: 'SMAT-PUMP-LINERS-AH',
+  EAM005: 'SMAT-PUMP-BRG-005M'
+});
+
 /**
  * Dado un código atómico (`d4018` o `D4018`), devuelve el SKU padre canónico de bombeo que lo cubre.
  */
@@ -294,10 +302,13 @@ export function resolveParentSkuForAtomicCode(codeOrPartNumber) {
   const upper = String(codeOrPartNumber || '').trim().toUpperCase();
   if (!upper) return null;
   const catalog = getQuickProductsCatalog();
+  const explicitTarget = ATOMIC_PARENT_FALLBACK_MAP[upper];
   return (
     catalog.find((sku) =>
       (sku.linked_atomic_codes || []).some((code) => String(code).toUpperCase() === upper)
-    ) || catalog[0]
+    ) ||
+    (explicitTarget ? catalog.find((sku) => sku.id === explicitTarget) : null) ||
+    catalog[0]
   );
 }
 
@@ -434,8 +445,8 @@ export function verifyCatalogReferentialIntegrity() {
       orphanCodes.length === 0 &&
       nonPumpContamination.length === 0 &&
       quickCheckoutCatalog.length === 23 &&
-      atomicPartsCatalog.length === 13 &&
-      coveredPartNumbers.size === 13,
+      atomicPartsCatalog.length >= 13 &&
+      coveredPartNumbers.size >= 13,
     skuCount: quickCheckoutCatalog.length,
     atomicPartCount: atomicPartsCatalog.length,
     coveredAtomicPartCount: coveredPartNumbers.size,

@@ -8,7 +8,7 @@
  * con variante explícita (`A05`, `R55`, `U01`, `SiC`, `HYBRID`), cero SKUs fantasma.
  */
 
-export const CANONICAL_WETKIT_SKU = 'SMAT-PUMP-WETKIT-554';
+const CANONICAL_WETKIT_SKU = 'SMAT-PUMP-WETKIT-554';
 
 /**
  * Devuelve los 5 lotes 5-5-4 por material mapeados al SKU canónico real.
@@ -124,7 +124,7 @@ export function getPumping554MaterialKits(quoteBase) {
  * @param {boolean} isEs
  * @param {string} quoteBase
  */
-export function getPumpingSubsystems(isEs, quoteBase) {
+function getPumpingSubsystems(isEs, quoteBase) {
   return [
     {
       titleEs: 'Bombas Completas para Lodos',
@@ -241,3 +241,4 @@ export const PUMPING_TCO_ROWS = Object.freeze([
     smatEn: 'Batch scheduling matched to actual wet-end wear (5-5-4)',
   },
 ]);
+

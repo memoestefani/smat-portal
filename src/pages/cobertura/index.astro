@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import coverageData from '../../../data/mining_districts_guides.json';
+
+const title = 'Cobertura Minera en México y Rutas desde Durango (22 Estados) | SMAT Minerals';
+const description = 'Despacho terrestre en 24 a 72 horas desde Almacén Central Durango a plantas mineras de Zacatecas, Chihuahua, Sonora, Durango, Coahuila, Sinaloa, SLP y todo México con facturación CFDI 4.0.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  lang="es"
+  canonicalPath="/cobertura/"
+  alternateEsPath="/cobertura/"
+  alternateEnPath="/en/coverage/"
+>
+  <section class="smat-cov-wrap">
+    <header class="smat-cov-hero">
+      <p class="smat-cov-kicker">Almacén Central Durango · {coverageData.audited_states_count} Estados Mineros de México</p>
+      <h1>Cobertura Logística Minera en México y Guías Técnicas por Distrito</h1>
+      <p class="smat-cov-lead">
+        Suministro doméstico con facturación CFDI 4.0 desde <strong>{coverageData.origin}</strong> para reducir
+        tiempos transoceánicos de 16–24 semanas a entregas terrestres de 24 a 72 horas en planta.
+      </p>
+      <div class="smat-cov-cta-row">
+        <a href="/catalogo/" class="smat-cov-btn smat-cov-btn--primary">Ver Catálogo de Equipos y Refacciones</a>
+        <a href="/cotizar/" class="smat-cov-btn smat-cov-btn--secondary">Solicitar Cotización Formal</a>
+      </div>
+    </header>
+
+    <section class="smat-cov-section" aria-labelledby="corridors-heading">
+      <h2 id="corridors-heading">Corredores Terrestres desde Durango (Acceso Rabón, Torton y Plataforma)</h2>
+      <div class="smat-cov-grid">
+        {coverageData.corridors.map((c) => (
+          <article class="smat-cov-card">
+            <span class="smat-cov-badge">{c.transit_es}</span>
+            <h3>{c.region_es}</h3>
+            <p class="smat-cov-hubs"><strong>Unidades y distritos:</strong> {c.hubs_es}</p>
+            <p>{c.freight_es}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="smat-cov-section" aria-labelledby="guides-heading">
+      <h2 id="guides-heading">Guías de Ingeniería por Mineralogía y Circuito</h2>
+      <p class="smat-cov-sub">
+        Cada distrito minero presenta una cinética de desgaste y bombeo distinta. Consulte el análisis técnico de su operación:
+      </p>
+      <div class="smat-cov-guides-grid">
+        {coverageData.guides.map((g) => (
+          <article class="smat-cov-guide-card">
+            <span class="smat-cov-district">{g.district_label_es}</span>
+            <h3>{g.title_es}</h3>
+            <p>{g.summary_es}</p>
+            <a href={`/guias/${g.slug_es}/`} class="smat-cov-link">Leer guía técnica y códigos recomendados</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .smat-cov-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+    color: #0f172a;
+  }
+  .smat-cov-hero {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #0c4a6e;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+  }
+  .smat-cov-kicker {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #0c4a6e;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .smat-cov-hero h1 {
+    font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+    margin: 0 0 0.75rem;
+    color: #0f172a;
+  }
+  .smat-cov-lead {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #1e293b;
+    max-width: 72ch;
+    margin: 0 0 1.25rem;
+  }
+  .smat-cov-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .smat-cov-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.7rem 1.25rem;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .smat-cov-btn--primary {
+    background: #7c2d12;
+    color: #ffffff;
+  }
+  .smat-cov-btn--secondary {
+    background: #0c4a6e;
+    color: #ffffff;
+  }
+  .smat-cov-section {
+    margin-bottom: 2.25rem;
+  }
+  .smat-cov-section h2 {
+    font-size: 1.35rem;
+    color: #0f172a;
+    margin-bottom: 0.9rem;
+  }
+  .smat-cov-sub {
+    color: #334155;
+    margin-bottom: 1rem;
+  }
+  .smat-cov-grid,
+  .smat-cov-guides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+  .smat-cov-card,
+  .smat-cov-guide-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .smat-cov-badge,
+  .smat-cov-district {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    background: #e0f2fe;
+    color: #0c4a6e;
+  }
+  .smat-cov-hubs {
+    font-size: 0.9rem;
+    color: #1e293b;
+  }
+  .smat-cov-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-weight: 700;
+    color: #0c4a6e;
+    text-decoration: underline;
+  }
+</style>

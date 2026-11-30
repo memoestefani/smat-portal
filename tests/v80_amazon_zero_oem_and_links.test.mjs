@@ -85,7 +85,8 @@ test('V80-A09/A10: media_gallery_spec y manifest WebP 100% curados sin marcas OE
 
   const validation = validateMediaGallerySpec(specDoc, catalog, atomicParts);
   assert.equal(validation.checkedSkus, 23);
-  assert.equal(validation.checkedAtomic, 13);
+  assert.equal(validation.checkedAtomic, atomicParts.length);
+  assert.ok(validation.checkedAtomic >= 13);
 
   const impSlides = specDoc.sku_galleries['SMAT-PUMP-IMP-AH'].slides;
   assert.ok(

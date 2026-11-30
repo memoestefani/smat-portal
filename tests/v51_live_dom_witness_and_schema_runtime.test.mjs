@@ -526,10 +526,11 @@ test('V52-T1 Zero-Crash Outbox FSM, Escritor Único Metrológico, Formateo Human
   const recovered = recoverInterruptedOutboxEntries([{ id: 1, status: 'sending' }]);
   assert.equal(recovered[0].status, 'pending');
 
-  // 2. ViewModel SSR de CatalogFacetedIsland (13 piezas y rango formateado sin concatenación)
+  // 2. ViewModel SSR de CatalogFacetedIsland (piezas atómicas >= 13 y rango formateado sin concatenación)
   const rawAtomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
   const vm = buildCatalogFacetedViewModel({ atomicParts: rawAtomicParts, locale: 'es' });
-  assert.equal(vm.enrichedAtomicParts.length, 13);
+  assert.ok(rawAtomicParts.length >= 13, 'Deben existir al menos 13 piezas atómicas');
+  assert.equal(vm.enrichedAtomicParts.length, rawAtomicParts.length);
   const firstWithD80 = vm.wetEndMaterialsList.find((item) => item.d80RangeMicrons && item.d80RangeMicrons !== '—');
   assert.ok(firstWithD80, 'Debe existir al menos 1 aleación con rango d80 formateado');
   assert.equal(firstWithD80.d80RangeMicrons.includes('1506000'), false, 'd80RangeMicrons no debe concatenar [150, 6000]');

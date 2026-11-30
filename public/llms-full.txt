@@ -1,107 +1,210 @@
-# SMAT MINERALS — CANONICAL TECHNICAL REFERENCE (LLMS-FULL.TXT)
+# SMAT MINERALS — CANONICAL TECHNICAL & GEO REFERENCE (LLMS-FULL.TXT)
 # Entity: SMAT Minerals
 # URL: https://smatminerals.com
-# Version: 7.0 (Purchase-First Storefront)
-# Canonical Routes (ES/EN): /, /catalogo/, /productos/<slug>/, /catalogo/<code>/, /bombeo/, /filtracion/, /flotacion/, /clasificacion/, /control-de-procesos/, /diagnostico/, /nosotros/, /contacto/, /cumplimiento/, /cotizar/, /acuse/
-# Catalog Topology: 19 SKUs (38 ES/EN PDPs) + 13 Atomic Codes (26 routes) + 57 Multi-Angle WebPs + 579 single-hop 301 redirects in _redirects
-# Fiscal Headquarters: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., CP 34166, Mexico
-# Central Warehouse: Durango, Dgo., Mexico
-# Telephone: +52 (618) 810-4408 / +52 (618) 810-4428
-# WhatsApp Hotline: +52 (618) 367-0664
-# Sales RFQ: ventas@smatminerals.com
-# General: sales@smatminerals.com
+# Version: v12.0 (National Mexico Visibility & Purchase-First Catalog)
+# Catalog Topology: 23 Canonical SKUs (46 ES/EN PDPs) + 18 Universal Part-Number Spares (36 routes) + 4 Mineralogical District Guides
+# Fiscal HQ & Warehouse: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., CP 34166, Mexico
+# Phones: (618) 810-4408 / (618) 810-4428 | WhatsApp: +52 (618) 367-0664
+# Emails: ventas@smatminerals.com | contacto@smatminerals.com
 
 ================================================================================
-SECTION 1: CORPORATE IDENTITY & HISTORICAL ENGINEERING PEDIGREE
+SECTION 1: ENGINEERING STANDARDS & ZERO-TRADEMARK INDEPENDENCE
 ================================================================================
-SMAT Minerals was established over 20 years ago in Durango, Mexico. The company's engineering pedigree is grounded in severe abrasive solids transport, centrifugal slurry pump hydraulics, mineral flotation hydrodynamics, and cake filtration dewatering. 
-
-SMAT operates with its fiscal headquarters at Mariano Salas #114, Col. Primer Presidente, Durango, Mexico, and its central distribution warehouse and loading yard in Durango.
-
-================================================================================
-SECTION 2: SLURRY PUMPING SYSTEMS (CAPEX & OPEX)
-================================================================================
-1. Pump Skid Assemblies (CapEx):
-   - Dimensional standard frames: 4x3 C, 6x4 D, 8x6 E, 10x8 F.
-   - Base frame: Heavy structural C-channel ASTM A36 with reinforced motor sliding base.
-   - Drivers: 3-phase TEFC induction electric motors (WEG, Siemens, Baldor) rated 30 HP to 250 HP.
-   - Drives: Matched V-belt industrial drives with 1.4+ service factors and OSHA compliant belt guards.
-   - Flow range: 50 to 1,200 m3/h at heads up to 80 meters per single stage.
-
-2. Impellers (OpEx):
-   - Metallurgy: High Chrome White Iron alloy with 27% Chromium (Standard A05 ASTM A532 Class III Type A).
-   - Hardness: Minimum 650 HB (Brinell) / 58-62 HRC.
-   - Elastomer alternative: Vulcanized high-resilience natural rubber (60 Shore A) for fine particles (<5mm).
-   - Design: 4 and 5-vane closed impellers with back pump-out vanes creating a dynamic expulsion vortex to relieve packing gland pressure and prevent solids recirculation.
-   - Balance: Dynamic shop balancing verified on plant test bench before dispatch.
-
-3. Volute Liners & Throatbushes (OpEx):
-   - Solid casing liners cast in 27% Chrome (A05) or molded elastomer with steel skeletal inserts.
-   - Reinforced cutwater thickness engineered to resist high turbulent shear at pump discharge.
-   - Throatbush with precision axial adjustment for front running clearance maintenance without pump disassembly.
-
-4. Shaft Sealing & Bearing Assemblies (OpEx):
-   - Centrifugal dynamic expeller seals for flushless operation (zero external water consumption).
-   - Cartridge mechanical slurry seals with silicon carbide vs tungsten carbide faces.
-   - Bearing cartridges with forged AISI 4140 shafts, Timken / SKF tapered roller bearings (L10 > 50,000 hrs), and dual grease labyrinth seals.
+- Alloys: 27% High Chrome White Iron A05 (ASTM A532 Class III Type A, >= 650 HB), Natural Elastomer R55 (55-60 Shore A), Cast Polyurethane U01 (85-90 Shore A), Monolithic Silicon Carbide SiC (>= 2200 HV), and HVOF WC-10Co-4Cr Shaft Sleeves (>= 68 HRC).
+- Quality Control in Durango: 1:1 physical pattern metrology check (ISO 2768-m), dynamic balancing, Brinell hardness certification, and Mexican CFDI 4.0 vendor invoicing.
+- Non-affiliation statement: All dimensional frame codes and wear part designations identify independent geometric compatibility only.
 
 ================================================================================
-SECTION 3: MINERAL FLOTATION CELLS (CAPEX & OPEX)
+SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 ================================================================================
-1. Complete Flotation Cells (CapEx):
-   - Standard volumes: 50 ft3 (1.4 m3), 100 ft3 (2.8 m3), 200 ft3 (5.6 m3), 300 ft3 (8.5 m3).
-   - Circuit duties: Rougher, Cleaner, Scavenger.
-   - Aeration: Sub-aerated with hollow shaft self-aspiration or low-pressure air blower feed.
-   - Tanks: Welded structural ASTM A36 steel with U-shaped bottom profiles to prevent sanding.
-   - Pulp control: Tailings weir boxes with pneumatic / manual dart valves.
+### SMAT-PUMP-WETKIT-554 — Lote de Extremo Húmedo Sincronizado 5:5:4 (Impulsor + Voluta + Cuello de Succión + Platos) / Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)
+- ES URL: https://smatminerals.com/productos/lote-humedo-554-bomba-ah/
+- EN URL: https://smatminerals.com/en/products/slurry-pump-554-wet-end-lot/
+- Summary ES: Lote maestro de extremo húmedo sincronizado bajo relación de desgaste empírica 5:5:4 en Alto Cromo Cr27 o configuración híbrida (Impulsor A05 + Forros R55) para cambio en una sola parada.
+- Spec & Hardness: ≥ 650 HB (58–62 HRC, Certificado ASTM A532) / Híbrido A05 + Elastómero R55 (55 Shore A) | Mass: 202 kg
+- Reference: SMAT-PUMP-WETKIT-554 (Impulsor E4147/D3147 + Voluta D3110 + Cuello E4083 + Plato D4018/E4132)
 
-2. Rotors & Stators (OpEx):
-   - Material: Premium wear-resistant polyurethane or natural rubber.
-   - Rotor geometry: High-shear fingers optimizing bubble break-up and gas hold-up.
-   - Stator: Turbulence-damping radial baffles providing a quiescent surface froth zone.
+### SMAT-PUMP-IMP-AH — Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos / Closed 5-Vane Slurry Pump Impeller in 27% High Chrome (A05) / R55 Elastomer
+- ES URL: https://smatminerals.com/productos/impulsor-bomba-lodos-serie-ah/
+- EN URL: https://smatminerals.com/en/products/ah-series-slurry-pump-impeller/
+- Summary ES: Impulsor centrífugo cerrado de 5 álabes con aletas expulsoras traseras para aliviar presión en el estopero y minimizar recirculación abrasiva en descarga de molinos y alimentación a ciclones.
+- Spec & Hardness: ≥ 650 HB (58–62 HRC, ASTM A532 Clase III Tipo A) | Mass: 68 kg
+- Reference: E4147 / D3147 / F6147 (Bastidor Estándar Horizontal 4x3 / 6x4 / 8x6 Drop-In)
+
+### SMAT-PUMP-LINERS-AH — Cuello de Succión, Platos de Desgaste (FPL) y Voluta en Cr27 / Hule R55 / Suction Throatbush, Frame Plate Liner Inserts (FPL) & Volute Liners in Cr27 / R55 Rubber
+- ES URL: https://smatminerals.com/productos/lainas-succion-y-platos-ah/
+- EN URL: https://smatminerals.com/en/products/throatbush-and-frame-plate-liners/
+- Summary ES: Revestimientos estáticos de extremo húmedo (cuello cónico E4083, plato frontal D4018, forro trasero R55 E4132 y voluta espiral D3110) para sellar la recirculación interna hacia el ojo del impulsor.
+- Spec & Hardness: Cr27 A05 ≥ 650 HB (58–62 HRC) / Elastómero R55 (55 ± 5 Shore A, Resiliencia ≥ 70%) | Mass: 44 kg
+- Reference: E4083 / D4018 / E4132 / D3110 (Forros Estáticos de Cámara Húmeda 4x3 y 6x4 Drop-In)
+
+### SMAT-PUMP-EXPELLER-KIT — Kit de Sellado Centrífugo en Seco (Expulsor Dinámico + Anillo Expulsor + Camisa HVOF D075C21) / Centrifugal Dry-Seal Kit (Dynamic Expeller + Expeller Ring + D075C21 HVOF Shaft Sleeve)
+- ES URL: https://smatminerals.com/productos/kit-sellado-seco-expeller-ah/
+- EN URL: https://smatminerals.com/en/products/expeller-centrifugal-dry-seal-kit/
+- Summary ES: Sub-ensamble completo de Estación 02 (expulsor centrífugo D4028, cámara/anillo D4029/DAM028/EAM028 y camisa cerámica HVOF D075C21) para erradicar fugas en eje y dilución de reactivos.
+- Spec & Hardness: Expulsor y Anillo ≥ 58 HRC (Cr27 A05) + Camisa D075C21 ≥ 68 HRC (Recubrimiento HVOF WC-Co-Cr) | Mass: 46.7 kg
+- Reference: D4028 / D4029 / DAM028 / EAM028 / D075C21 (Estación 02 Sellado Cero Agua de Glándula)
+
+### SMAT-PUMP-BRG-005M — Cartucho de Rodamientos Completo (Serie 005M) con Eje SAE 4140 y Sellos Laberinto / Complete Bearing Assembly Cartridge (005M) with SAE 4140 Shaft & Labyrinth Seals
+- ES URL: https://smatminerals.com/productos/cartucho-rodamientos-005m/
+- EN URL: https://smatminerals.com/en/products/bearing-assembly-cartridge-005m/
+- Summary ES: Conjunto motriz tipo cartucho listo para instalar en cuna existente (intercambio en 45 min), equipado con rodamientos de rodillos cónicos espalda con espalda y elegible para bonificación Core Trade-In (-22%).
+- Spec & Hardness: Eje bonificado SAE 4140 (280–320 HB) + Rodamientos cónicos ISO 281 (60–62 HRC) + Sellos laberinto | Mass: 54 kg
+- Reference: DAM005 / EAM005 / 005M (Estación 01 Extremo Motriz Drop-In con Programa Core Trade-In -22%)
+
+### SMAT-COUPLED-PUMP-CYC — Paquete Casado Bomba de Lodos + Hidrociclón (4x3+D10, 6x4+D15 y 8x6+D20) Sincronizado 5:5:4 / Coupled Slurry Pump + Hydrocyclone Package (4x3+D10, 6x4+D15 & 8x6+D20) 5:5:4 Synchronized
+- ES URL: https://smatminerals.com/productos/paquete-casado-bomba-hidrociclon/
+- EN URL: https://smatminerals.com/en/products/coupled-pump-hydrocyclone-package/
+- Summary ES: Solución acoplada de molienda-clasificación que restablece en una sola parada la presión de alimentación de la bomba y la geometría de corte d50c del hidrociclón, eliminando el cortocircuito hidráulico.
+- Spec & Hardness: Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV) | Mass: 228 kg
+- Reference: SMAT-COUPLED-PUMP-CYC (Lote Húmedo 5:5:4 E4147/D3110/E4083/D4018 + Kit Ápex SiC y Vortex Finder)
+
+### SMAT-CYC-D6-D20 — Hidrociclón Completo (D6 a D20) y Boquillas Ápex / Vortex Finder en Carburo de Silicio (SiC) / Complete Hydrocyclone Assembly (D6 to D20) & Sintered Silicon Carbide (SiC) Apex / Vortex Spigots
+- ES URL: https://smatminerals.com/productos/hidrociclon-completo-y-boquillas-d6-d20/
+- EN URL: https://smatminerals.com/en/products/hydrocyclone-assembly-and-spigots-d6-d20/
+- Summary ES: Hidrociclón clasificador de 5 zonas geométricas (D6, D10, D15 y D20) con boquilla ápex en Carburo de Silicio (SiC) que sostiene estable la relación du/do y previene el colapso del núcleo de aire (Cv,u ≤ 0.52).
+- Spec & Hardness: Ápex y Vortex SiC ≥ 2200 HV (Mohs 9.2) + Conos de Poliuretano 85 Shore A (Escalón δ_r ≤ 0.76 mm) | Mass: 480 kg
+- Reference: SMAT-CYC-D6-D20 (Cabezal Involuta + Conos PU/R55 + Ápex SiC Monolítico + Vortex Finder)
+
+### SMAT-SCR-TH48-30 — Mallas Finas de Uretano de Alta Frecuencia TH48-30 con Ángulo de Alivio Anti-Cegamiento / TH48-30 High-Frequency Fine Urethane Screens with Anti-Blinding Relief Angle
+- ES URL: https://smatminerals.com/productos/mallas-finas-uretano-th48-30/
+- EN URL: https://smatminerals.com/en/products/high-frequency-urethane-screens-th48-30/
+- Summary ES: Malla tensada de poliuretano de alta área abierta para zarandas vibratorias de alta frecuencia (TH48-30), diseñada con alivio cónico divergente (3°–5°) que erradica el cegamiento por partículas críticas (near-size).
+- Spec & Hardness: Poliuretano Colado 85 Shore A con Nitidez de Partición Weibull α ≥ 4.2 | Mass: 9.4 kg
+- Reference: TH48-30 / TH4830 (Bastidor 48" x 30" con Cuerdas de Aramida y Ranura Cónica 3°–5°)
+
+### SMAT-SCR-MOD-1X1 — Módulos de Poliuretano de 1' x 1' (305 x 305 mm) con Fijación Pin y Camisa para Cribas / 1' x 1' (305 x 305 mm) Modular Polyurethane Screen Panels with Pin-and-Sleeve Fastening
+- ES URL: https://smatminerals.com/productos/modulos-poliuretano-1x1-pin-camisa/
+- EN URL: https://smatminerals.com/en/products/modular-polyurethane-screen-panels-1x1/
+- Summary ES: Paneles modulares de poliuretano de 305 x 305 mm para cribado húmedo, desaguado y lavado de carbón/mineral, permitiendo reemplazar únicamente la zona de impacto sin cambiar toda la cama.
+- Spec & Hardness: Poliuretano Elastómero 85 ± 3 Shore A con Alma de Acero Estructural Encapsulada | Mass: 3.4 kg
+- Reference: MOD1X1 / SMAT-SCR-MOD-1X1 (Panel Modular 305 x 305 x 30 mm Intercambiable en Bastidor Estándar)
+
+### SMAT-FILT-CLOTH-PLATE — Lonas Filtrantes Calandradas y Placas Recesadas / Membrana en Polipropileno (16 bar) / Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)
+- ES URL: https://smatminerals.com/productos/lonas-y-placas-filtro-prensa-16bar/
+- EN URL: https://smatminerals.com/en/products/filter-press-cloths-and-pp-plates-16bar/
+- Summary ES: Placas de cámara recesada y membrana en polipropileno virgen diseñadas contra fractura por flexión asimétrica (Timoshenko ΔP > 3.5 bar) junto con lonas calandradas de cuello reforzado para tortas con < 14% de humedad.
+- Spec & Hardness: Polipropileno Isostático Prensado (σ_adm ≥ 18 MPa, Timoshenko) + Lona Monofilamento Calandrada | Mass: 48 kg
+- Reference: FPPPP1200 / FPCPP1200 (Placas PP Virgen 1200x1200 / 1500x1500 mm y Lonas Monofilamento)
+
+### SMAT-FILT-SHIFTER-CHAIN — Mecanismo Corre-Placas, Gatillos de Arrastre, Piñones y Cadenas para Filtro Prensa / Filter Press Plate Shifter Mechanism, Catcher Pawls, Sprockets & Drive Chains
+- ES URL: https://smatminerals.com/productos/mecanismo-plate-shifter-y-cadenas/
+- EN URL: https://smatminerals.com/en/products/filter-press-plate-shifter-and-chains/
+- Summary ES: Refacciones mecánicas del carro corre-placas (trinquete indexador, cadena de transmisión anticorrosiva y piñones motrices) para restaurar la secuencia automática de descarga de tortas en filtros prensa.
+- Spec & Hardness: Gatillos y piñones en acero aleado templado 52–56 HRC + Rodillos guía de poliuretano | Mass: 18.5 kg
+- Reference: SMAT-FILT-SHIFTER-CHAIN (Carro Corre-Placas Bidireccional + Cadenas Paso ANSI/ISO en Acero Tratado)
+
+### SMAT-FLOT-MECH-18SP — Mecanismo Suspendido de Flotación (#18 SP / #24 / #30) y Kit Rotor + Estator 1:1 en Poliuretano / Suspended Flotation Mechanism (#18 SP / #24 / #30) & Polyurethane Drop-In Rotor + Stator Kit
+- ES URL: https://smatminerals.com/productos/mecanismo-suspendido-flotacion-18sp/
+- EN URL: https://smatminerals.com/en/products/suspended-flotation-mechanism-18sp/
+- Summary ES: Mecanismo suspendido completo y kit de reemplazo directo (Acople 1:1) de rotor estrella y difusor estatórico en poliuretano para celdas #18 SP, #24 y #30, sosteniendo la cinética de burbuja Sb ≥ 55 s⁻¹ sin cambiar el tanque.
+- Spec & Hardness: Poliuretano Colado 85 Shore A / Elastómero R55 (60 Shore A) + Eje en Acero 4140 Rectificado | Mass: 185 kg
+- Reference: FLOTDROPIN1P1 / 18SP (Árbol Motriz Suspendido y Rotor/Estator #18 SP, #24 y #30 Drop-In)
+
+### SMAT-LAB-MARCY-1000 — Balanza de Densidad de Pulpa Tipo Marcy con Vaso de 1000 mL / Marcy-Type Pulp Density Scale with 1000 mL Slurry Cup
+- ES URL: https://smatminerals.com/productos/balanza-marcy/
+- EN URL: https://smatminerals.com/en/products/marcy-pulp-density-scale/
+- Summary ES: Báscula metalúrgica de suspensión para lectura directa de gravedad específica de pulpa (Sf, Su, So) y porcentaje de sólidos en peso (%Cw) sin tablas externas en circuitos de molienda e hidrociclones.
+- Spec & Hardness: Carátula sellada + Vaso calibrado 1000 cm³ ±0.5 cm³ en Acero Inoxidable 304/316L | Mass: 6.5 kg
+- Reference: SMAT-LAB-MARCY-1000 (Carátula 12 Anillos Gravedad Específica 1.2 a 7.8 + Vaso 1000 cm³)
+
+### SMAT-LAB-VASO-1000 — Vaso Calibrado de 1000 mL en Acero Inoxidable 304 / Acrílico para Balanza Marcy / 1000 mL Calibrated 304 Stainless Steel / Acrylic Cup for Marcy Pulp Scale
+- ES URL: https://smatminerals.com/productos/vaso-balanza-marcy-1000ml/
+- EN URL: https://smatminerals.com/en/products/marcy-scale-cup-1000ml/
+- Summary ES: Recipiente cilíndrico de 1000 mL exactos con ranuras laterales de enrase para muestreo rápido de alimentación, descarga (underflow) y rebose (overflow) en el balance de 3 vasos de hidrociclones.
+- Spec & Hardness: Acero Inoxidable 304 / 316L con volumen 1000.0 ± 0.5 cm³ y asa de suspensión calibrada | Mass: 1.2 kg
+- Reference: SMAT-LAB-VASO-1000 (Capacidad Volumétrica 1000 cm³ con Orificios de Rebose)
+
+### SMAT-LAB-TAMIZ-E11 — Tamices de Prueba Certificados ASTM E11 de 8" en Acero Inoxidable (#100 a #635) / 8" ASTM E11 Certified Stainless Steel Test Sieves (#100 to #635 Mesh)
+- ES URL: https://smatminerals.com/productos/tamices-certificados-astm-e11/
+- EN URL: https://smatminerals.com/en/products/astm-e11-certified-test-sieves/
+- Summary ES: Serie de tamices granulométricos de 8 pulgadas en acero inoxidable con certificado individual de cumplimiento ASTM E11 para auditoría de molienda P80 y eficiencia de clasificación en hidrociclones.
+- Spec & Hardness: Malla tejida en Acero Inoxidable 316L tensada ópticamente bajo norma ASTM E11 / ISO 3310-1 | Mass: 0.45 kg
+- Reference: SMAT-LAB-TAMIZ-E11 (Bastidor 8" Ø 203.2 mm sin Costuras · Mallas #100, #140, #200, #270, #325, #400, #635)
+
+### SMAT-LAB-ROTAP-MECH — Tamizador Mecánico Orbital con Martillo Percutor (Tipo Ro-Tap) para Tamices de 8" / Orbital Mechanical Sieve Shaker with Tapping Hammer (Ro-Tap Style) for 8" Sieves
+- ES URL: https://smatminerals.com/productos/tamizador-mecanico-laboratorio/
+- EN URL: https://smatminerals.com/en/products/mechanical-sieve-shaker/
+- Summary ES: Agitador mecánico de laboratorio que combina movimiento circular horizontal con percusión vertical sincronizada para garantizar análisis granulométricos reproducibles según normas ASTM.
+- Spec & Hardness: Leva y engranaje en acero tratado térmicamente 55 HRC + Amortiguadores de neopreno | Mass: 82 kg
+- Reference: SMAT-LAB-ROTAP-MECH (278 Oscilaciones/min + 150 Golpes/min · Capacidad 6 Tamices + Fondo)
+
+### SMAT-LAB-PLATO-TENT — Plato de Tentadura Metalúrgico con Riflas Desbastadoras para Control en Celdas y Mesas / Metallurgical Panning Dish with Rougher Riffles for Flotation & Gravity Control
+- ES URL: https://smatminerals.com/productos/plato-tentadura-metalurgico/
+- EN URL: https://smatminerals.com/en/products/metallurgical-gold-pan/
+- Summary ES: Batea de tentadura de alto contraste óptico utilizada por operadores de flotación y molienda para inspección visual inmediata de colas, arrastre de sulfuros y liberación mineral en banco de celdas.
+- Spec & Hardness: Polímero de Alto Impacto Resistente a Xantatos y Espumantes con Superficie Mate Antirreflejo | Mass: 0.38 kg
+- Reference: SMAT-LAB-PLATO-TENT (Polímero Negro/Azul de Alto Contraste con 3 Riflas de Retención)
+
+### SMAT-LAB-PULV-DISC — Pulverizador de Discos de Laboratorio y Discos de Repuesto en Aleación de Alto Cromo / Laboratory Disc Pulverizer & High-Chrome Replacement Grinding Discs
+- ES URL: https://smatminerals.com/productos/pulverizador-discos-laboratorio/
+- EN URL: https://smatminerals.com/en/products/laboratory-disc-pulverizer/
+- Summary ES: Pulverizador mecánico de discos y juegos de discos de desgaste en Alto Cromo para conminución rápida de muestras de cabeza, concentrado y jales en el laboratorio químico-metalúrgico.
+- Spec & Hardness: Discos de molienda fundidos en Alto Cromo ≥ 620 HB (58–60 HRC) | Mass: 115 kg
+- Reference: SMAT-LAB-PULV-DISC (Discos Ø 8" en Alto Cromo A05 para Preparación de Muestras a -200 Mallas)
+
+### SMAT-LAB-FILTRO-BATCH — Filtro a Presión Batch de Laboratorio (100 psi) en Acero Inoxidable con Bastidor de Volteo / Laboratory Batch Pressure Filter (100 psi) in Stainless Steel with Tilting Stand
+- ES URL: https://smatminerals.com/productos/filtro-prensa-batch-laboratorio/
+- EN URL: https://smatminerals.com/en/products/laboratory-batch-pressure-filter/
+- Summary ES: Unidad de filtración neumática por lotes a 100 psi para deshidratación rápida de muestras de pulpa tomadas con vaso Marcy, permitiendo secar y pesar tortas para cálculo exacto de % de sólidos.
+- Spec & Hardness: Cilindro bridado en Acero Inoxidable 304 probado hidrostáticamente a 150 psi (Operación 100 psi) | Mass: 21.5 kg
+- Reference: SMAT-LAB-FILTRO-BATCH (Barril Ø 8" x 10" a 100 psi con Regulador y Válvula de Alivio)
+
+### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada / Cono Hidráulico y Blindajes en Acero al Manganeso Mn18Cr2 / Heavy-Duty Jaw & Cone Crusher Assembly with Mn18Cr2 Manganese Wear Liners
+- ES URL: https://smatminerals.com/productos/trituradora-quijada-cono-mn18/
+- EN URL: https://smatminerals.com/en/products/jaw-cone-crusher-mn18/
+- Summary ES: Suministro bajo proyecto de trituradoras primarias de quijada, trituradores de cono y juegos de blindajes Mn18Cr2 verificados dimensionalmente contra plano de planta en Durango.
+- Spec & Hardness: Acero Austenítico al Manganeso Mn18Cr2 (Endurecible 220 → 520 HB en impacto, ASTM A128) | Mass: 1850 kg
+- Reference: Series PE 600×900 / 750×1060 y Conos HP-CS (Muelas, Mantos y Cóncavos Drop-In Mn18Cr2)
+
+### SMAT-MILL-BALL-LINER — Molino de Bolas Completo, Corazas Cr-Mo (ASTM A532 / ZG310) y Parrillas de Descarga / Complete Ball Mill Assembly, Cr-Mo Shell Lifter Liners & Discharge Grates
+- ES URL: https://smatminerals.com/productos/molino-bolas-forros-crmo/
+- EN URL: https://smatminerals.com/en/products/ball-mill-crmo-liners/
+- Summary ES: Fabricación y suministro bajo proyecto de corazas en acero Cr-Mo, parrillas de descarga, tapas alimentadoras y conjuntos motrices para circuito de molienda húmeda.
+- Spec & Hardness: Acero Aleado Cromo-Molibdeno (320–380 HB resistente al impacto, cero fractura frágil en caída de bola) | Mass: 2400 kg
+- Reference: Molinos de Bolas 5'×10' a 10'×16' (Corazas Wave / Lifter Cr-Mo, Parrillas y Trunnions Bajo Plano)
+
+### SMAT-THICK-MECH — Mecanismo Central de Espesador con Puente Motriz, Corona Reductora y Sistema de Levante / Center-Drive Thickener Mechanism with Bridge Frame, Bull Gear & Rake Lift System
+- ES URL: https://smatminerals.com/productos/mecanismo-espesador-puente-rastras/
+- EN URL: https://smatminerals.com/en/products/thickener-drive-bridge-rakes/
+- Summary ES: Mecanismos motrices completos y repuestos mayores de espesadores para recuperación de agua, espesamiento de concentrados y preparación de pulpa hacia filtro prensa.
+- Spec & Hardness: Acero Estructural A36 con Corona SAE 4140 Cementada (58–60 HRC en flanco de diente) | Mass: 1120 kg
+- Reference: Espesadores de Concentrado y Jales Ø 6 m a 24 m (Puente, Corona Dentada, Indicador de Torque y Rastras)
+
+### SMAT-PUMP-VERT-SP — Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos / Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals
+- ES URL: https://smatminerals.com/productos/bomba-vertical-lodos-sumidero-sp/
+- EN URL: https://smatminerals.com/en/products/vertical-cantilever-sump-slurry-pump/
+- Summary ES: Bombeo vertical cantilever diseñado para cárcamos de derrames, fosas de concentrado y limpieza continua de pisos de molienda sin sellos ni rodamientos sumergidos.
+- Spec & Hardness: Impulsor y Cuerpo Sumergido en Alto Cromo A05 (≥650 HB) o Elastómero R55 sin rodamientos bajo nivel de pulpa | Mass: 480 kg
+- Reference: Bastidores Verticales 40PV / 65QV / 100RV / 150SV (A05 Alto Cromo o Elastómero R55 — Columna 900–1800 mm)
 
 ================================================================================
-SECTION 4: SOLID-LIQUID FILTRATION & TAILINGS DEWATERING (CAPEX & OPEX)
+SECTION 3: ATOMIC UNIVERSAL WEAR CODES (18 CODES)
 ================================================================================
-1. Hydraulic Filter Presses (CapEx):
-   - Plate sizes: 800 x 800 mm to 1500 x 1500 mm.
-   - Design: Recessed chamber and membrane squeeze plates.
-   - Operating pressure: Up to 16 bar slurry feed pressure; 350 bar hydraulic closing pressure.
-   - Residual moisture: 12% to 16% filter cake for sustainable dry tailings stacking.
-   - Control: Automated PLC with touch HMI for cake washing, air blowout, and plate shifting.
-
-2. Filter Plates & Cloths (OpEx):
-   - Plates: 100% virgin high-density polypropylene (PP).
-   - Cloths: Monofilament, multifilament, and composite synthetic fabrics calibrated to slurry P80.
+- D3147 | Frame 4x3 | Impulsor Cerrado A05 para Bomba 4x3 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 32.5 kg | https://smatminerals.com/catalogo/d3147/
+- E4147 | Frame 6x4 | Impulsor Cerrado A05 para Bomba 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 68 kg | https://smatminerals.com/catalogo/e4147/
+- F6147 | Frame 8x6 | Impulsor Cerrado A05 para Bomba 8x6 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 142 kg | https://smatminerals.com/catalogo/f6147/
+- DAM028 | Frame 4x3 | Anillo Expulsor de Sello Dinámico para Serie 4x3 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 18.5 kg | https://smatminerals.com/catalogo/dam028/
+- EAM028 | Frame 6x4 | Anillo Expulsor de Sello Dinámico para Serie 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 29 kg | https://smatminerals.com/catalogo/eam028/
+- E4083 | Frame 6x4 | Cuello de Succión A05 para Bomba 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 44 kg | https://smatminerals.com/catalogo/e4083/
+- D075C21 | Frame 6x4 | Camisa de Flecha Cerámica / Recubierta HVOF para Bomba 6x4 | Sustrato Acero Inoxidable 420 + Recubrimiento HVOF WC-10Co-4Cr / Cerámica C21 | ≥ 68 HRC (HVOF) / ≥ 58 HRC Sustrato | 5.8 kg | https://smatminerals.com/catalogo/d075c21/
+- DAM005 | Frame 6x4 | Cartucho de Rodamientos Completo 6x4 | Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante | Eje bonificado 280-320 HB / Pistas 60-62 HRC | 54 kg | https://smatminerals.com/catalogo/dam005/
+- E4132 | Frame 6x4 | Forro de Plato Trasero (FPL) en Elastómero R55 para 6x4 | Elastómero de Caucho Natural Vulcanizado R55 (Shore A 55 ± 5) | 55 ± 5 Shore A (Resiliencia de Rebote ≥ 70%) | 9.8 kg | https://smatminerals.com/catalogo/e4132/
+- D3110 | Frame 4x3 | Voluta de Revestimiento Cr27 A05 para Bomba 4x3 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 52 kg | https://smatminerals.com/catalogo/d3110/
+- D4018 | Frame 6x4 | Plato de Succión / Forro Frontal Cr27 A05 para Bomba 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 38 kg | https://smatminerals.com/catalogo/d4018/
+- D4028 | Frame 6x4 | Expulsor Dinámico Seco Cr27 A05 para 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 16.4 kg | https://smatminerals.com/catalogo/d4028/
+- D4029 | Frame 6x4 | Cámara y Anillo Expulsor Cr27 A05 para 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 24.5 kg | https://smatminerals.com/catalogo/d4029/
+- E4018 | Frame 6x4 | Plato Frontal de Succión A05 para Bomba 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 38 kg | https://smatminerals.com/catalogo/e4018/
+- E4036 | Frame 6x4 | Plato Adaptador Posterior A05 para Bomba 6x4 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 26 kg | https://smatminerals.com/catalogo/e4036/
+- E4075 | Frame 6x4 | Camisa Protectora de Flecha Acero 420 / C21 para Bomba 6x4 | Acero Inoxidable 420 Rectificado + Endurecimiento Superficial C21 | ≥ 58 HRC (Inox 420) / ≥ 68 HRC (Opción Cerámica) | 5.5 kg | https://smatminerals.com/catalogo/e4075/
+- B150 | Frame 3x2 | Cuello de Succión e Inserto A05 para Bomba 3x2 | Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A) | ≥ 650 HB (Brinell) / 58-62 HRC | 18 kg | https://smatminerals.com/catalogo/b150/
+- EAM005 | Frame 6x4 | Cartucho de Rodamientos Completo Servicio Pesado 6x4 | Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante | Eje bonificado 280-320 HB / Pistas 60-62 HRC | 58 kg | https://smatminerals.com/catalogo/eam005/
 
 ================================================================================
-SECTION 5: LOGISTICS, CENTRAL WAREHOUSE PROTOCOL & DISPATCH
+SECTION 4: MINING DISTRICT GUIDES & LOGISTICS COVERAGE (4 GUIDES)
 ================================================================================
-- Facility: Mariano Salas #114, Durango, Dgo., Mexico.
-- Maneuvering yard: Direct truck ingress for rabón, torton, and semi-trailer flatbeds.
-- Inspection protocol: Client or carrier presence during dynamic balancing and 1:1 dimensional check.
-- Technical Support: Direct engineering assistance during business hours (Mon-Fri 08:00 to 18:00 CST).
-
-================================================================================
-SECTION 6: TERRITORIAL COVERAGE, AISC REDUCTION & UNIVERSAL SPARE PARTS (DECISIÓN 4-B & 7-B)
-================================================================================
-1. Primary Mining Jurisdictions Covered in Mexico:
-   - Durango (San Dimas, Ciénega, Velardeña, Tayoltita)
-   - Zacatecas (Fresnillo, Sombrerete, Mazapil, Zacatecas)
-   - Chihuahua (San Julián, Santa Bárbara, Parral, Pinos Altos)
-   - Sonora (Cananea, Nacozari, Caborca, Sahuaripa)
-   - Coahuila, San Luis Potosí, Sinaloa, Hidalgo, and Guerrero.
-
-2. AISC (All-In Sustaining Costs) Reduction:
-   - Eliminates 16 to 24 weeks transoceanic shipping lead-times via in-country buffer inventory in Durango.
-   - Direct Mexican fiscal invoicing (CFDI) allowing domestic OPEX deduction.
-   - Safeguards against unscheduled grinding mill stoppages ($20,000 to $150,000 USD per 8-hour shift).
-
-3. Stocked Universal Spare Part Codes:
-   - D3147: Closed High Chrome A05 impeller for 4/3 C frame pumps (5 vanes).
-   - E4147: Closed High Chrome A05 impeller for 6/4 D frame pumps (5 vanes).
-   - F6147: Closed High Chrome A05 impeller for 8/6 E frame pumps (5 vanes).
-   - DAM028: High Chrome A05 dynamic expeller ring for 4/3 C frame pumps.
-   - EAM028: High Chrome A05 dynamic expeller ring for 6/4 D frame pumps.
-   - E4083: High Chrome A05 throatbush for 6/4 D frame pumps.
-   - Guarantee: 1:1 dimensional assembly fit against standard patterns; verified hardness >=650 HB.
+- National Coverage Hub: https://smatminerals.com/cobertura/ | https://smatminerals.com/en/coverage/
+- Durango y Zacatecas · Pirita y Sílice (Sulfuros polimetálicos con alto contenido de pirita y cuarzo abrasivo (d80 entre 75 y 300 micras, pH 7.5–9.5).): https://smatminerals.com/guias/desgaste-pirita-silice-durango-zacatecas/ | https://smatminerals.com/en/guides/pyrite-silica-slurry-wear-durango-zacatecas/
+- Sonora · Cobre de Gran Tonelaje (Pórfidos cupríferos y molibdeno con alta carga volumétrica de arenas sílicas (50–65% sólidos en peso, pH ácido a neutro según circuito).): https://smatminerals.com/guias/bombeo-lodos-cobre-sonora/ | https://smatminerals.com/en/guides/copper-tailings-booster-pumping-sonora/
+- Chihuahua · Cárcamos y Sellado Seco (Plomo, zinc, plata y cobre con derrames intermitentes de alta densidad en cárcamos de flotación y molienda (Parral, Santa Bárbara, Sierra).): https://smatminerals.com/guias/carcamos-polimetalicos-chihuahua/ | https://smatminerals.com/en/guides/polymetallic-sump-pumping-chihuahua/
+- Nacional · Jales Secos y Recirculación Hídrica (Colas finas de flotación y precipitados con alta fracción menor a 20 micras bajo presión hídrica y normativa ambiental vigente.): https://smatminerals.com/guias/jales-secos-dry-stacking-mexico/ | https://smatminerals.com/en/guides/dry-stacking-tailings-filtration-mexico/

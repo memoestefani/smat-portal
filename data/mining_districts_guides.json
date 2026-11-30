@@ -1,0 +1,241 @@
+{
+  "version": "12.0",
+  "origin": "Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., C.P. 34166, México",
+  "audited_plants_count": 230,
+  "audited_states_count": 22,
+  "corridors": [
+    {
+      "id": "durango-laguna",
+      "region_es": "Durango y Comarca Lagunera",
+      "region_en": "Durango & La Laguna Mining Belt",
+      "hubs_es": "San Dimas, Guanaceví, La Ciénega, Velardeña, Cuencamé, Topia, Indé",
+      "hubs_en": "San Dimas, Guanacevi, La Cienega, Velardena, Cuencame, Topia, Inde",
+      "transit_es": "Mismo día a 24 horas",
+      "transit_en": "Same day to 24 hours",
+      "freight_es": "Recolección directa en patio Durango, camioneta 3.5 t o camión rabón.",
+      "freight_en": "Direct Durango yard pickup, 3.5t carrier or rigid truck."
+    },
+    {
+      "id": "zacatecas-fresnillo",
+      "region_es": "Zacatecas — Corredor Carretera 45",
+      "region_en": "Zacatecas — Highway 45 Corridor",
+      "hubs_es": "Fresnillo, Sombrerete, Mazapil, Concepción del Oro, Morelos, Chalchihuites",
+      "hubs_en": "Fresnillo, Sombrerete, Mazapil, Concepcion del Oro, Morelos, Chalchihuites",
+      "transit_es": "24 horas terrestres",
+      "transit_en": "24 hours overland",
+      "freight_es": "Consolidado diario o torton directo con factura CFDI 4.0.",
+      "freight_en": "Daily consolidated LTL or direct flatbed with CFDI 4.0 invoicing."
+    },
+    {
+      "id": "chihuahua-parral",
+      "region_es": "Chihuahua — Sur y Sierra Tarahumara",
+      "region_en": "Chihuahua — Southern & Sierra Tarahumara",
+      "hubs_es": "Hidalgo del Parral, Santa Bárbara, San Francisco del Oro, San Julián, Ocampo, Guadalupe y Calvo",
+      "hubs_en": "Parral, Santa Barbara, San Francisco del Oro, San Julian, Ocampo, Guadalupe y Calvo",
+      "transit_es": "24 a 36 horas",
+      "transit_en": "24 to 36 hours",
+      "freight_es": "Ruta carretera Durango–Parral–Chihuahua para tarimas y lotes 5-5-4.",
+      "freight_en": "Durango–Parral–Chihuahua highway corridor for crated spares and 5-5-4 lots."
+    },
+    {
+      "id": "sonora-sinaloa",
+      "region_es": "Sonora y Sinaloa — Corredor Pacífico",
+      "region_en": "Sonora & Sinaloa — Pacific Mining Belt",
+      "hubs_es": "Cananea, Nacozari, Caborca, Sahuaripa, Álamos, Cosalá, El Rosario",
+      "hubs_en": "Cananea, Nacozari, Caborca, Sahuaripa, Alamos, Cosala, El Rosario",
+      "transit_es": "36 a 48 horas",
+      "transit_en": "36 to 48 hours",
+      "freight_es": "Autopista Durango–Mazatlán hacia corredor Pacífico con seguimiento directo.",
+      "freight_en": "Durango–Mazatlan superhighway corridor into Sinaloa and Sonora concentrators."
+    },
+    {
+      "id": "centro-norte-bajio",
+      "region_es": "Coahuila, SLP, Guanajuato, Hidalgo, Guerrero y Baja California",
+      "region_en": "Coahuila, SLP, Guanajuato, Hidalgo, Guerrero & Baja California",
+      "hubs_es": "Múzquiz, Charcas, Zimapán, Guanajuato, Mezcala, Mulegé",
+      "hubs_en": "Muzquiz, Charcas, Zimapan, Guanajuato, Mezcala, Mulege",
+      "transit_es": "48 a 72 horas",
+      "transit_en": "48 to 72 hours",
+      "freight_es": "Transporte pesado asegurado desde centro logístico Durango.",
+      "freight_en": "Insured national heavy freight routed from Durango hub."
+    }
+  ],
+  "guides": [
+    {
+      "slug_es": "desgaste-pirita-silice-durango-zacatecas",
+      "slug_en": "pyrite-silica-slurry-wear-durango-zacatecas",
+      "district_label_es": "Durango y Zacatecas · Pirita y Sílice",
+      "district_label_en": "Durango & Zacatecas · Pyrite & Silica",
+      "title_es": "Control de Desgaste por Pirita y Sílice en Descarga de Molino (Durango y Zacatecas)",
+      "title_en": "Controlling Pyrite and Silica Abrasion in Ball Mill Discharge (Durango & Zacatecas)",
+      "summary_es": "Guía técnica para seleccionar Alto Cromo A05 (≥650 HB) frente a Hule R55, controlar la velocidad periférica en altura (1,800–2,400 m.s.n.m.) y mantener el claro axial frontal sin cavitación.",
+      "summary_en": "Engineering guide to select High Chrome A05 (>=650 HB) vs Natural Rubber R55, manage impeller tip speed at high altitude (1,800–2,400 m ASL), and preserve axial clearance without cavitation.",
+      "mineralogy_es": "Sulfuros polimetálicos con alto contenido de pirita y cuarzo abrasivo (d80 entre 75 y 300 micras, pH 7.5–9.5).",
+      "mineralogy_en": "Polymetallic sulfide ores rich in abrasive quartz and pyrite (d80 75 to 300 microns, pH 7.5–9.5).",
+      "failure_mechanism_es": "Erosión por corte y recirculación turbulenta entre el impulsor E4147 y el cuello de succión E4083 cuando el claro frontal supera 2.0 mm, amplificada por menor NPSHa en sierra.",
+      "failure_mechanism_en": "Cutting erosion and front-shroud recirculation between the E4147 impeller and E4083 throatbush once axial clearance exceeds 2.0 mm, compounded by lower barometric NPSHa.",
+      "alloy_recommendation_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A, ≥650 HB) en descarga de molino gruesa; combinación híbrida con plato trasero R55 E4132 en alimentación secundaria a ciclones.",
+      "alloy_recommendation_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A, >=650 HB) on primary mill discharge; hybrid R55 rear liner E4132 on secondary cyclone feed.",
+      "transit_es": "Despacho desde Durango en 12 a 24 horas hacia Fresnillo, Sombrerete, San Dimas y Velardeña.",
+      "transit_en": "Dispatched from Durango within 12 to 24 hours to Fresnillo, Sombrerete, San Dimas, and Velardena.",
+      "rows": [
+        {
+          "param_es": "Dureza requerida en descarga de molino",
+          "param_en": "Required hardness on mill discharge",
+          "value_es": "≥ 650 HB (58–62 HRC) en carburos eutécticos Cr27 A05",
+          "value_en": ">= 650 HB (58–62 HRC) in Cr27 A05 eutectic carbides"
+        },
+        {
+          "param_es": "Velocidad periférica máxima recomendada",
+          "param_en": "Max recommended tip velocity",
+          "value_es": "u2 <= 32.0 m/s en A05 | u2 <= 24.5 m/s en hule R55",
+          "value_en": "u2 <= 32.0 m/s for A05 | u2 <= 24.5 m/s for R55 rubber"
+        },
+        {
+          "param_es": "Claro axial frontal operativo",
+          "param_en": "Target front axial clearance",
+          "value_es": "0.75 a 1.50 mm medido con galga física en patio",
+          "value_en": "0.75 to 1.50 mm checked with physical feeler gauge"
+        }
+      ],
+      "linked_products": [
+        { "href_es": "/productos/lote-humedo-554-bomba-ah/", "href_en": "/en/products/slurry-pump-554-wet-end-lot/", "label_es": "Lote Húmedo 5-5-4 Serie AH", "label_en": "5-5-4 Wet-End Wear Lot" },
+        { "href_es": "/catalogo/e4147/", "href_en": "/en/catalog/e4147/", "label_es": "Impulsor E4147 (6x4 A05)", "label_en": "Impeller E4147 (6x4 A05)" },
+        { "href_es": "/catalogo/e4083/", "href_en": "/en/catalog/e4083/", "label_es": "Cuello de Succión E4083", "label_en": "Throatbush E4083" },
+        { "href_es": "/catalogo/d3147/", "href_en": "/en/catalog/d3147/", "label_es": "Impulsor D3147 (4x3 A05)", "label_en": "Impeller D3147 (4x3 A05)" }
+      ]
+    },
+    {
+      "slug_es": "bombeo-lodos-cobre-sonora",
+      "slug_en": "copper-tailings-booster-pumping-sonora",
+      "district_label_es": "Sonora · Cobre de Gran Tonelaje",
+      "district_label_en": "Sonora · High-Tonnage Copper",
+      "title_es": "Bombeo de Lodos de Cobre, Estaciones Booster y Clasificación en Sonora",
+      "title_en": "High-Tonnage Copper Slurry Pumping, Booster Trains & Hydrocyclones in Sonora",
+      "summary_es": "Criterios de selección para trenes 8x6 de alto caudal, prevención de acordonamiento en nidos de hidrociclones D15/D20 e insertos monolíticos de carburo de silicio SiC.",
+      "summary_en": "Selection criteria for high-flow 8x6 pump trains, roping prevention in D15/D20 hydrocyclone nests, and monolithic Silicon Carbide (SiC) inserts.",
+      "mineralogy_es": "Pórfidos cupríferos y molibdeno con alta carga volumétrica de arenas sílicas (50–65% sólidos en peso, pH ácido a neutro según circuito).",
+      "mineralogy_en": "Copper-molybdenum porphyries carrying high silica sand loadings (50–65% solids by weight across neutral to acidic circuits).",
+      "failure_mechanism_es": "Desgaste acelerado de álabes en periferia de impulsores 8x6 (F6147), pérdida de presión en alimentación a hidrociclones (< 8 psi) y erosión prematura de boquillas ápex.",
+      "failure_mechanism_en": "Accelerated vane-tip erosion on 8x6 impellers (F6147), pressure drop on cyclone headers (< 8 psi), and premature apex spigot wear leading to roping.",
+      "alloy_recommendation_es": "Impulsor F6147 en Cr27 A05 con refuerzo periférico junto a boquillas ápex y vortex en carburo de silicio SiC (≥2200 HV) y cartuchos de rodamientos SAE 4140 con sellos laberinto.",
+      "alloy_recommendation_en": "F6147 high-chrome A05 impeller with reinforced vane tips paired with monolithic SiC cyclone apex spigots (>=2200 HV) and SAE 4140 bearing cartridges.",
+      "transit_es": "Flete terrestre consolidado o dedicado Durango–Mazatlán–Hermosillo/Cananea/Caborca en 36 a 48 horas.",
+      "transit_en": "Overland consolidated or dedicated flatbed Durango–Sonora within 36 to 48 hours.",
+      "rows": [
+        {
+          "param_es": "Presión estable en nido de ciclones",
+          "param_en": "Target cyclone header pressure",
+          "value_es": "8 a 15 psi sin oscilación de bomba alimentaria",
+          "value_en": "8 to 15 psi without feed pump surge"
+        },
+        {
+          "param_es": "Límite volumétrico anti-roping en descarga",
+          "param_en": "Anti-roping underflow limit",
+          "value_es": "Cv,UF < 0.52 (monitoreo con 3 vasos Marcy)",
+          "value_en": "Cv,UF < 0.52 verified via 3-cup Marcy sampling"
+        },
+        {
+          "param_es": "Vida de boquilla en carga gruesa",
+          "param_en": "Spigot metallurgy for heavy sands",
+          "value_es": "Carburo de Silicio SiC >= 2200 HV o Poliuretano U01",
+          "value_en": "Silicon Carbide SiC >= 2200 HV or Polyurethane U01"
+        }
+      ],
+      "linked_products": [
+        { "href_es": "/catalogo/f6147/", "href_en": "/en/catalog/f6147/", "label_es": "Impulsor F6147 (8x6 A05)", "label_en": "Impeller F6147 (8x6 A05)" },
+        { "href_es": "/productos/paquete-casado-bomba-hidrociclon/", "href_en": "/en/products/coupled-pump-hydrocyclone-package/", "label_es": "Paquete Casado Bomba + Hidrociclón", "label_en": "Coupled Pump + Hydrocyclone Package" },
+        { "href_es": "/productos/hidrociclon-completo-y-boquillas-d6-d20/", "href_en": "/en/products/hydrocyclone-assembly-and-spigots-d6-d20/", "label_es": "Hidrociclones y Ápex SiC D6–D20", "label_en": "Hydrocyclones & SiC Apex D6–D20" },
+        { "href_es": "/productos/mallas-finas-uretano-th48-30/", "href_en": "/en/products/high-frequency-urethane-screens-th48-30/", "label_es": "Mallas Uretano TH48-30", "label_en": "TH48-30 Urethane Screens" }
+      ]
+    },
+    {
+      "slug_es": "carcamos-polimetalicos-chihuahua",
+      "slug_en": "polymetallic-sump-pumping-chihuahua",
+      "district_label_es": "Chihuahua · Cárcamos y Sellado Seco",
+      "district_label_en": "Chihuahua · Sumps & Flushless Seals",
+      "title_es": "Bombas Verticales de Cárcamo y Sellado Centrífugo en Seco para Plantas de Chihuahua",
+      "title_en": "Cantilever Sump Pumps & Flushless Dynamic Seals for Chihuahua Polymetallic Plants",
+      "summary_es": "Cómo eliminar quemaduras de bombas sumergibles en pisos de molienda y reducir el consumo de agua limpia en estopas mediante expulsores centrífugos D4028/D4029.",
+      "summary_en": "How to eliminate submersible pump burnouts in grinding sumps and save gland water using flushless D4028/D4029 centrifugal expeller seals.",
+      "mineralogy_es": "Plomo, zinc, plata y cobre con derrames intermitentes de alta densidad en cárcamos de flotación y molienda (Parral, Santa Bárbara, Sierra).",
+      "mineralogy_en": "Lead, zinc, silver, and copper with intermittent high-density floor spills in grinding and flotation sumps.",
+      "failure_mechanism_es": "Atascos por sedimentación de arenas gruesas en cárcamos y dilución indeseada de pulpa hacia celdas #18 SP / #24 cuando falla el agua de sello.",
+      "failure_mechanism_en": "Sump sanding failures and unintended flotation pulp dilution when external gland seal water fluctuates.",
+      "alloy_recommendation_es": "Bomba vertical en voladizo SP (cero rodamientos sumergidos) y kits de sellado seco dinámico D4028 + D4029 + camisa protectora D075C21/E4075.",
+      "alloy_recommendation_en": "Cantilever vertical sump pump SP (zero submerged bearings) plus D4028 + D4029 dry expeller kits with D075C21/E4075 shaft sleeves.",
+      "transit_es": "Despacho carretero Durango–Parral–Chihuahua en 24 a 36 horas con inventario en piso Durango.",
+      "transit_en": "Durango–Parral–Chihuahua road transit within 24 to 36 hours from Durango stock.",
+      "rows": [
+        {
+          "param_es": "Consumo externo de agua en sello seco",
+          "param_en": "External gland water in dry expeller",
+          "value_es": "0 L/min en operación estable (Hs/Hd <= 18%)",
+          "value_en": "0 L/min during operation (Hs/Hd <= 18%)"
+        },
+        {
+          "param_es": "Protección térmica y abrasiva de flecha",
+          "param_en": "Shaft sleeve surface hardness",
+          "value_es": "Camisa D075C21 >= 68 HRC (HVOF) o E4075",
+          "value_en": "D075C21 >= 68 HRC (HVOF) or E4075"
+        },
+        {
+          "param_es": "Mecanismos de flotación compatibles",
+          "param_en": "Compatible flotation mechanisms",
+          "value_es": "Celdas #18 SP, #24 y #30 con rotor/estator PU",
+          "value_en": "#18 SP, #24, and #30 cells with cast PU rotor/stator"
+        }
+      ],
+      "linked_products": [
+        { "href_es": "/productos/bomba-vertical-lodos-sumidero-sp/", "href_en": "/en/products/vertical-cantilever-sump-slurry-pump/", "label_es": "Bomba Vertical Sumidero SP", "label_en": "Vertical Sump Pump SP" },
+        { "href_es": "/productos/kit-sellado-seco-expeller-ah/", "href_en": "/en/products/expeller-centrifugal-dry-seal-kit/", "label_es": "Kit Sellado Seco Expulsor", "label_en": "Centrifugal Dry Expeller Kit" },
+        { "href_es": "/catalogo/d075c21/", "href_en": "/en/catalog/d075c21/", "label_es": "Camisa Cerámica D075C21", "label_en": "Shaft Sleeve D075C21" },
+        { "href_es": "/productos/mecanismo-suspendido-flotacion-18sp/", "href_en": "/en/products/suspended-flotation-mechanism-18sp/", "label_es": "Mecanismo Flotación #18 SP", "label_en": "#18 SP Flotation Mechanism" }
+      ]
+    },
+    {
+      "slug_es": "jales-secos-dry-stacking-mexico",
+      "slug_en": "dry-stacking-tailings-filtration-mexico",
+      "district_label_es": "Nacional · Jales Secos y Recirculación Hídrica",
+      "district_label_en": "Nationwide · Dry Tailings & Water Recovery",
+      "title_es": "Filtración a 16 Bar, Jales Secos (Dry Stacking) y Recuperación de Agua en México",
+      "title_en": "16-Bar Tailings Filtration, Dry Stacking & Process Water Recovery in Mexico",
+      "summary_es": "Dimensionamiento y mantenimiento preventivo de placas de polipropileno virgen, lonas calandradas por P80 y mecanismo corre-placas para operar jales filtrados con 12–16% de humedad.",
+      "summary_en": "Sizing and preventive maintenance of virgin PP plates, P80-calibrated filter cloths, and plate shifter carriages for 12–16% residual cake moisture dry stacking.",
+      "mineralogy_es": "Colas finas de flotación y precipitados con alta fracción menor a 20 micras bajo presión hídrica y normativa ambiental vigente.",
+      "mineralogy_en": "Fine flotation tailings and precipitates with < 20 micron slimes across water-constrained Mexican jurisdictions.",
+      "failure_mechanism_es": "Cegamiento prematuro de lonas por selección incorrecta de permeabilidad que genera desbalance inter-cámara (> 3.5 bar) y pandeo flexural de placas PP.",
+      "failure_mechanism_en": "Cloth blinding causing > 3.5 bar inter-chamber pressure imbalance, polypropylene plate flexural cracking, and shifter chain jamming.",
+      "alloy_recommendation_es": "Placas PP virgen de alta densidad (800 a 1500 mm) con lonas monofilamento calibradas, filtro prensa batch para laboratorio y control de densidad Marcy a entrada.",
+      "alloy_recommendation_en": "Virgin PP filter plates (800–1500 mm) with monofilament cloths, laboratory batch pressure filter sizing, and Marcy feed density control.",
+      "transit_es": "Cobertura nacional en 24 a 72 horas desde Durango para lonas, placas, cadenas corre-placas y pruebas de laboratorio.",
+      "transit_en": "Nationwide dispatch within 24 to 72 hours from Durango for cloths, PP plates, shifter hardware, and lab instruments.",
+      "rows": [
+        {
+          "param_es": "Humedad residual objetivo en torta",
+          "param_en": "Target residual filter cake moisture",
+          "value_es": "12% a 16% para apilamiento en seco",
+          "value_en": "12% to 16% suitable for dry stacking"
+        },
+        {
+          "param_es": "Presión de alimentación en filtro prensa",
+          "param_en": "Slurry feed operating pressure",
+          "value_es": "Hasta 16 bar con diferencial inter-cámara <= 3.5 bar",
+          "value_en": "Up to 16 bar with inter-chamber delta P <= 3.5 bar"
+        },
+        {
+          "param_es": "Recuperación de agua al circuito",
+          "param_en": "Process water recovery potential",
+          "value_es": "Hasta 85% retornada al circuito de molienda",
+          "value_en": "Up to 85% returned to grinding water circuit"
+        }
+      ],
+      "linked_products": [
+        { "href_es": "/productos/lonas-y-placas-filtro-prensa-16bar/", "href_en": "/en/products/filter-press-cloths-and-pp-plates-16bar/", "label_es": "Placas PP y Lonas 16 Bar", "label_en": "16-Bar PP Plates & Cloths" },
+        { "href_es": "/productos/mecanismo-plate-shifter-y-cadenas/", "href_en": "/en/products/filter-press-plate-shifter-and-chains/", "label_es": "Corre-Placas y Cadenas", "label_en": "Plate Shifter & Chains" },
+        { "href_es": "/productos/filtro-prensa-batch-laboratorio/", "href_en": "/en/products/laboratory-batch-pressure-filter/", "label_es": "Filtro Prensa Batch Lab", "label_en": "Lab Batch Pressure Filter" },
+        { "href_es": "/productos/balanza-marcy/", "href_en": "/en/products/marcy-pulp-density-scale/", "label_es": "Balanza Marcy 1,000 ml", "label_en": "Marcy Density Scale" }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,9 @@ interface Props {
   canonicalPath?: string;
   alternateEsPath?: string;
   alternateEnPath?: string;
+  ogImage?: string;
+  productSchema?: Record<string, unknown> | null;
+  robotsContent?: string;
 }
 
 const ROUTE_ES_TO_EN: Record<string, string> = {
@@ -52,13 +55,20 @@ const {
   canonicalPath = defaultCanonical,
   alternateEsPath = defaultEsPath,
   alternateEnPath = defaultEnPath,
+  ogImage = '/images/og-card.jpg',
+  productSchema = null,
+  robotsContent,
 } = Astro.props;
 const siteUrl = 'https://smatminerals.com';
 const fullCanonicalUrl = `${siteUrl}${canonicalPath}`;
 const fullEsUrl = `${siteUrl}${alternateEsPath}`;
 const fullEnUrl = `${siteUrl}${alternateEnPath}`;
+const normalizedOgPath = ogImage ? (ogImage.startsWith('/') ? ogImage : `/${ogImage}`) : '/images/og-card.jpg';
+const fullOgImageUrl = ogImage && /^https?:\/\//i.test(ogImage) ? ogImage : `${siteUrl}${normalizedOgPath}`;
 const gaId = import.meta.env.PUBLIC_GA_ID;
 const isTransactionTerminal = /^\/(cotizar|en\/quote|acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
+const isNoIndexRoute = /^\/(acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
+const resolvedRobots = robotsContent ?? (isNoIndexRoute ? 'noindex, follow' : 'index, follow');
 const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minerals`;
 
 // Domicilio Fiscal Oficial: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166 (Inyectado vía SchemaOrg.astro)
@@ -71,6 +81,7 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={resolvedRobots} />
     <link rel="canonical" href={fullCanonicalUrl} />
 
     <!-- Hreflang Tags para SEO Bilingüe Simétrico -->
@@ -82,40 +93,19 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
 
-    <!-- Open Graph / Redes Sociales (Decisión 2-B) -->
+    <!-- Open Graph / Redes Sociales (Decisión 2-B / D-VIS-04) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={fullCanonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteUrl}/images/og-card.jpg`} />
+    <meta property="og:image" content={fullOgImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteUrl}/images/og-card.jpg`} />
-
-    <!-- Micro-script Zero-FOUC de Detección de Idioma (Síncrono en Head) -->
-    <script is:inline>
-      (function() {
-        try {
-          var path = window.location.pathname;
-          var stored = localStorage.getItem('smat_locale_pref');
-          var userLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-          
-          if (!stored) {
-            // Si el usuario viene configurado en inglés y está en la raíz, redirigir a /en/ de inmediato
-            if (userLang.startsWith('en') && !path.startsWith('/en')) {
-              var target = '/en' + (path === '/' ? '/' : path);
-              window.location.replace(target);
-            }
-          }
-        } catch (e) {
-          // Fallback silencioso si localStorage está bloqueado
-        }
-      })();
-    </script>
+    <meta name="twitter:image" content={fullOgImageUrl} />
 
     <!-- Schema.org JSON-LD Unificado -->
-    <SchemaOrg canonicalPath={canonicalPath} lang={lang} />
+    <SchemaOrg canonicalPath={canonicalPath} lang={lang} productSchema={productSchema} />
 
     <!-- Telemetría Condicional: Solo se inyecta si PUBLIC_GA_ID existe (Decisión 5-B / Zero-Third-Party Debris) -->
     {gaId && (
