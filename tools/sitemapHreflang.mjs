@@ -8,24 +8,19 @@
  * consumido dentro de `src/` (Gate 8).
  */
 
+import fs from 'node:fs';
+
 const SITE_URL = 'https://smatminerals.com';
 
-export const STATIC_ES_EN_ROUTE_PAIRS = Object.freeze([
-  ['/', '/en/'],
-  ['/catalogo/', '/en/catalog/'],
-  ['/bombeo/', '/en/pumping/'],
-  ['/flotacion/', '/en/flotation/'],
-  ['/filtracion/', '/en/filtration/'],
-  ['/clasificacion/', '/en/classification/'],
-  ['/cumplimiento/', '/en/compliance/'],
-  ['/control-de-procesos/', '/en/process-control/'],
-  ['/diagnostico/', '/en/diagnostics/'],
-  ['/garantia/', '/en/warranty/'],
-  ['/nosotros/', '/en/about/'],
-  ['/contacto/', '/en/contact/'],
-  ['/aviso/', '/en/privacy/'],
-  ['/cobertura/', '/en/coverage/'],
-]);
+const i18nRoutesData = JSON.parse(
+  fs.readFileSync(new URL('../data/i18n_routes.json', import.meta.url), 'utf8')
+);
+
+const STATIC_ES_EN_ROUTE_PAIRS = Object.freeze(
+  (Array.isArray(i18nRoutesData?.static_pairs) ? i18nRoutesData.static_pairs : [])
+    .filter((entry) => entry && entry.sitemap !== false && entry.es && entry.en)
+    .map((entry) => [entry.es, entry.en])
+);
 
 /**
  * Normaliza cualquier URL o ruta al formato canonico con diagonal final.

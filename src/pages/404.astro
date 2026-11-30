@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Ruta no encontrada (404) | SMAT Minerals"
+  description="La dirección solicitada no existe o fue movida. Accede directamente al catálogo técnico en español o inglés de SMAT Minerals."
+  lang="es"
+  canonicalPath="/"
+  alternateEsPath="/"
+  alternateEnPath="/en/"
+  robotsContent="noindex, follow"
+>
+  <section class="container smat-404-section">
+    <div class="smat-404-card">
+      <span class="smat-404-code">HTTP 404</span>
+      <h1 class="smat-404-title">Página no encontrada · Page not found</h1>
+      <p class="smat-404-copy">
+        La ruta solicitada no existe en nuestro catálogo actual o fue consolidada. Elige tu idioma para continuar:
+      </p>
+      <div class="smat-404-actions">
+        <a href="/catalogo/" class="smat-buy-cta">Catálogo en Español →</a>
+        <a href="/en/catalog/" class="smat-nav-cta">Catalog in English →</a>
+        <a href="/" class="btn btn-outline">Inicio (ES)</a>
+        <a href="/en/" class="btn btn-outline">Home (EN)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .smat-404-section {
+    padding: 3rem 1rem;
+  }
+
+  .smat-404-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .smat-404-code {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #7c2d12;
+    background: #ffedd5;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+  }
+
+  .smat-404-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0f172a;
+  }
+
+  .smat-404-copy {
+    margin: 0 0 1.5rem;
+    color: #334155;
+    line-height: 1.55;
+  }
+
+  .smat-404-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .smat-404-actions a {
+    min-height: 48px;
+  }
+</style>

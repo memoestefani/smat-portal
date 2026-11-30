@@ -136,18 +136,18 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
         <div class="form-group">
           <label class="smat-field-label" for="wb-scr-vibration-g">{isEs ? 'Aceleración Criba (G):' : 'Screen Acceleration (G):'}</label>
           <select id="wb-scr-vibration-g" data-schema-input="cycloneScreen.vibrationG" class="smat-input-control wb-select font-mono-tech" data-wb-circuit-calc-input>
-            <option value="3.5">3.5 G (Suave / Soft)</option>
-            <option value="4.5" selected>4.5 G (Estándar TH48 / Nominal)</option>
-            <option value="5.5">5.5 G (Alta Energía / High-G)</option>
-            <option value="6.5">6.5 G (Ultra Anti-Cegamiento)</option>
+            <option value="3.5">{isEs ? '3.5 G (Suave)' : '3.5 G (Soft)'}</option>
+            <option value="4.5" selected>{isEs ? '4.5 G (Estándar TH48 / Nominal)' : '4.5 G (TH48 Standard / Nominal)'}</option>
+            <option value="5.5">{isEs ? '5.5 G (Alta Energía / High-G)' : '5.5 G (High-G Energy)'}</option>
+            <option value="6.5">{isEs ? '6.5 G (Ultra Anti-Cegamiento)' : '6.5 G (Ultra Anti-Blinding)'}</option>
           </select>
         </div>
         <div class="form-group">
           <label class="smat-field-label" for="wb-scr-alpha">{isEs ? 'Nitidez Weibull (α):' : 'Weibull Sharpness (α):'}</label>
           <select id="wb-scr-alpha" data-schema-input="cycloneScreen.sharpnessAlpha" class="smat-input-control wb-select font-mono-tech" data-wb-circuit-calc-input>
-            <option value="3.4">α = 3.40 (Tela Metálica)</option>
-            <option value="4.4" selected>α = 4.40 (Uretano TH48-30)</option>
-            <option value="5.2">α = 5.20 (Alta Nitidez)</option>
+            <option value="3.4">{isEs ? 'α = 3.40 (Tela Metálica)' : 'α = 3.40 (Wire Mesh Screen)'}</option>
+            <option value="4.4" selected>{isEs ? 'α = 4.40 (Uretano TH48-30)' : 'α = 4.40 (TH48-30 Urethane)'}</option>
+            <option value="5.2">{isEs ? 'α = 5.20 (Alta Nitidez)' : 'α = 5.20 (High Sharpness)'}</option>
           </select>
         </div>
       </div>
@@ -225,7 +225,7 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
       <div class="embedded-res-cell"><strong>{isEs ? 'Balance 3 Vasos:' : '3-Cup Balance:'}</strong> <span id="wb-cyc-res-cw-cv-3cups" data-testid="wb-cyc-res-cw-cv-3cups">Cw Alim 41.2% | Desc 66.5% | Reb 20.7%</span></div>
       <div class="embedded-res-cell"><strong>{isEs ? 'Cv Alim / Rebalse:' : 'Feed / OF Cv:'}</strong> <span id="wb-cyc-res-cvfeed" data-schema-output="cycloneScreen.cvFeedPct">19.6%</span> / <span id="wb-cyc-res-cvof" data-schema-output="cycloneScreen.cvOverflowPct">8.8%</span></div>
       <div class="embedded-res-cell"><strong>{isEs ? 'Razón Operativa:' : 'Operating Ratio:'}</strong> <span id="wb-cyc-res-dudo-ratio" data-testid="wb-cyc-res-dudo-ratio">du/do = 0.50</span></div>
-      <div class="embedded-res-cell"><strong>{isEs ? 'Dinámica Criba:' : 'Screen Dynamics:'}</strong> <span id="wb-scr-res-vibration-g" data-testid="wb-scr-res-vibration-g">4.5 G • Anti-cegamiento</span></div>
+      <div class="embedded-res-cell"><strong>{isEs ? 'Dinámica Criba:' : 'Screen Dynamics:'}</strong> <span id="wb-scr-res-vibration-g" data-testid="wb-scr-res-vibration-g">{isEs ? '4.5 G • Anti-cegamiento' : '4.5 G • Anti-blinding'}</span></div>
       <div class="embedded-res-cell"><strong>{isEs ? 'Diagnóstico Ápex/Vortex:' : 'Apex/Vortex Diagnosis:'}</strong> <span id="wb-cyc-res-diag-action" data-schema-output="cycloneScreen.diagnosticActionEs">{isEs ? 'Spray nominal balanceado' : 'Nominal balanced spray'}</span></div>
     </div>
     {showVerticalActions && (

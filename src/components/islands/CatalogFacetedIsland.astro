@@ -107,7 +107,7 @@ const {
                 <a href={partHref} class="smat-sf-title-link">{partTitle}</a>
               </h3>
               <p class="smat-sf-compat">
-                {isEs ? 'Serie' : 'Series'} {part.frame} · {part.hardness} · {part.spec.station_number}
+                {isEs ? 'Serie' : 'Series'} {part.frame} · {isEs ? part.hardness : (part.hardness_en || part.hardness)} · {part.spec.station_number}
               </p>
               <div class="smat-sf-actions">
                 <button

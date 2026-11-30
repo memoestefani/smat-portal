@@ -99,7 +99,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
   </div>
 
   <dl class="smat-slug-specs-compact" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
-    <div><dt>{isEs ? 'Compatibilidad 1:1:' : '1:1 Drop-In Fit:'}</dt> <dd>{sku.oem_cross_ref}</dd></div>
+    <div><dt>{isEs ? 'Compatibilidad 1:1:' : '1:1 Drop-In Fit:'}</dt> <dd>{isEs ? sku.oem_cross_ref : (sku.oem_cross_ref_en || sku.oem_cross_ref)}</dd></div>
     <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
     <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd>{displayHardness}</dd></div>
   </dl>

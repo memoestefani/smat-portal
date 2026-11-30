@@ -167,7 +167,7 @@ const defaultKin = calculateDriveAndBearingKinematics({
       </div>
       <div class="kin-metric-card">
         <span class="kin-metric-card__kicker">{isEs ? 'MATERIALES APTOS POR u₂' : 'TIP-SPEED SAFE MATERIALS'}</span>
-        <strong id="wb-kin-rec-mat-u2-out" class="kin-metric-card__val" data-schema-output="sealDrive.recommendedWetMaterialByTipSpeed">{defaultKin.recommendedWetMaterialByTipSpeed}</strong>
+        <strong id="wb-kin-rec-mat-u2-out" class="kin-metric-card__val" data-schema-output="sealDrive.recommendedWetMaterialByTipSpeed">{isEs ? defaultKin.recommendedWetMaterialByTipSpeed : 'Natural Rubber / Polyurethane / SiC Ceramic / High Chrome'}</strong>
         <span class="kin-metric-card__sub">{isEs ? 'Criterio cinemático de selección' : 'Kinematic alloy envelope'}</span>
       </div>
       <div class="kin-metric-card">

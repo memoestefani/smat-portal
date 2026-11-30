@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import QuickOrderTray from '../components/QuickOrderTray.astro';
+import i18nRoutes from '../../data/i18n_routes.json';
 
 interface Props {
   title: string;
@@ -20,33 +21,27 @@ interface Props {
   robotsContent?: string;
 }
 
-const ROUTE_ES_TO_EN: Record<string, string> = {
-  '/': '/en/',
-  '/catalogo/': '/en/catalog/',
-  '/bombeo/': '/en/pumping/',
-  '/flotacion/': '/en/flotation/',
-  '/filtracion/': '/en/filtration/',
-  '/clasificacion/': '/en/classification/',
-  '/cumplimiento/': '/en/compliance/',
-  '/control-de-procesos/': '/en/process-control/',
-  '/cotizar/': '/en/quote/',
-  '/diagnostico/': '/en/diagnostics/',
-  '/garantia/': '/en/warranty/',
-  '/nosotros/': '/en/about/',
-  '/contacto/': '/en/contact/',
-  '/aviso/': '/en/privacy/',
-  '/acuse/': '/en/thank-you/',
-};
+const ROUTE_ES_TO_EN: Record<string, string> = Object.fromEntries(
+  (i18nRoutes.static_pairs || []).map((pair: { es: string; en: string }) => [pair.es, pair.en])
+);
 
 const ROUTE_EN_TO_ES: Record<string, string> = Object.fromEntries(
-  Object.entries(ROUTE_ES_TO_EN).map(([es, en]) => [en, es])
+  (i18nRoutes.static_pairs || []).map((pair: { es: string; en: string }) => [pair.en, pair.es])
 );
 
 const rawPathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isEs = (Astro.props.lang ?? 'es') === 'es';
 const defaultCanonical = Astro.props.canonicalPath ?? Astro.props.canonical ?? rawPathname;
-const defaultEsPath = Astro.props.alternateEsPath ?? (isEs ? defaultCanonical : (ROUTE_EN_TO_ES[defaultCanonical] ?? '/'));
-const defaultEnPath = Astro.props.alternateEnPath ?? (!isEs ? defaultCanonical : (ROUTE_ES_TO_EN[defaultCanonical] ?? '/en/'));
+
+if (!isEs && !Astro.props.alternateEsPath && !ROUTE_EN_TO_ES[defaultCanonical]) {
+  throw new Error(`[BaseLayout] Ruta EN '${defaultCanonical}' sin par ES en data/i18n_routes.json`);
+}
+if (isEs && !Astro.props.alternateEnPath && !ROUTE_ES_TO_EN[defaultCanonical]) {
+  throw new Error(`[BaseLayout] Ruta ES '${defaultCanonical}' sin par EN en data/i18n_routes.json`);
+}
+
+const defaultEsPath = Astro.props.alternateEsPath ?? (isEs ? defaultCanonical : ROUTE_EN_TO_ES[defaultCanonical]);
+const defaultEnPath = Astro.props.alternateEnPath ?? (!isEs ? defaultCanonical : ROUTE_ES_TO_EN[defaultCanonical]);
 
 const {
   title,
@@ -132,7 +127,7 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
       <slot />
     </main>
     <slot name="footer">
-      <Footer lang={lang} />
+      <Footer lang={lang} alternatePath={isEs ? alternateEnPath : alternateEsPath} />
     </slot>
     {!isTransactionTerminal && !/^\/(aviso|contacto|nosotros|en\/legal|en\/contact|en\/about|en\/privacy)(\/|$)/.test(canonicalPath) && <QuickOrderTray lang={lang} />}
     <WhatsAppButton lang={lang} />

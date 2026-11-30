@@ -28,9 +28,9 @@ function toAbsoluteAssetUrl(imagePath, fallbackPath = '/images/og-card.jpg') {
 function resolveSchemaAvailability(sku, atomicPart = null) {
   const regime = String(
     atomicPart?.availability_regime ||
-      sku?.availability_regime ||
-      sku?.stock_regime ||
-      ''
+    sku?.availability_regime ||
+    sku?.stock_regime ||
+    ''
   ).toLowerCase();
   if (regime === 'hay' || regime === 'stock_durango') {
     return 'https://schema.org/InStock';
@@ -58,10 +58,10 @@ export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', ca
     : String((isEs ? sku?.summary_es : (sku?.summary_en || sku?.summary_es)) || '');
   const material = isAtomic
     ? String((isEs ? atomicPart.metallurgy_es : atomicPart.metallurgy_en) || atomicPart.metallurgy || '')
-    : String(sku?.hardness_spec || sku?.default_material || '');
+    : String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || sku?.default_material || '');
   const hardness = isAtomic
-    ? String(atomicPart.hardness || sku?.hardness_spec || '')
-    : String(sku?.hardness_spec || '');
+    ?String((isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) || (isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '')
+    : String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '');
   const massKg = Number(isAtomic && atomicPart.weight_kg ? atomicPart.weight_kg : sku?.mass_kg);
   const absImage = toAbsoluteAssetUrl(
     imagePath || (isAtomic ? atomicPart.photo_webp : sku?.photo_webp) || '/images/og-card.jpg'

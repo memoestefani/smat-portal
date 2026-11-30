@@ -28,7 +28,10 @@ const summary = isAtomic
   : String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
 const displayMass = isAtomic && atomicPart.weight_kg ? atomicPart.weight_kg : sku.mass_kg;
 const atomicMetallurgy = isEs ? (atomicPart?.metallurgy_es || atomicPart?.metallurgy) : (atomicPart?.metallurgy_en || atomicPart?.metallurgy);
-const displayHardness = isAtomic && atomicPart.hardness ? `${atomicMetallurgy} (${atomicPart.hardness})` : sku.hardness_spec;
+const atomicHardness = atomicPart ? (isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) : '';
+const skuHardnessSpec = isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec);
+const skuOemCrossRef = isEs ? sku.oem_cross_ref : (sku.oem_cross_ref_en || sku.oem_cross_ref);
+const displayHardness = isAtomic && atomicHardness ? `${atomicMetallurgy} (${atomicHardness})` : skuHardnessSpec;
 const displayCode = isAtomic ? String(atomicPart.part_number || atomicPart.code).toUpperCase() : (sku.atomic_codes?.[0] || sku.id);
 const displayKicker = isAtomic ? `${displayCode} · ${sku.id}` : sku.id;
 const resolvedPhotoOverride = primaryPhotoOverride || (isAtomic ? (atomicPart.photo_webp || `/images/partes/${String(atomicPart.code).toLowerCase()}.webp`) : '');
@@ -157,11 +160,11 @@ const companionSpares = getCompanionSparesForItem({
     <div class="smat-slug-kpi-grid">
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Referencia Cruzada 1:1' : 'Zero-OEM Drop-In Reference'}</div>
-        <div class="smat-slug-kpi-value smat-slug-kpi-value--amber">{sku.oem_cross_ref}</div>
+        <div class="smat-slug-kpi-value smat-slug-kpi-value--amber">{skuOemCrossRef}</div>
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Metalurgia / Dureza Certificada' : 'Certified Metallurgy / Hardness'}</div>
-        <div class="smat-slug-kpi-value">{sku.hardness_spec}</div>
+        <div class="smat-slug-kpi-value">{skuHardnessSpec}</div>
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Ventana Preventiva Sugerida' : 'Preventive Reorder Window'}</div>

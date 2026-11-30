@@ -144,8 +144,8 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
               </div>
               <TechnicalDiagrams diagram="marcy" lang={lang} />
               <div class="specs-strip">
-                <div><strong>{isEs ? 'Capacidad:' : 'Cup Volume:'}</strong> 1000 cm³ (Acero Inox 304 / Acrílico)</div>
-                <div><strong>{isEs ? 'Anillos:' : 'Dials:'}</strong> 12 Carátulas (Ss 2.2 a 4.4)</div>
+                <div><strong>{isEs ? 'Capacidad:' : 'Cup Volume:'}</strong> {isEs ? '1000 cm³ (Acero Inox 304 / Acrílico)' : '1000 cm³ (304 Stainless / Acrylic)'}</div>
+                <div><strong>{isEs ? 'Anillos:' : 'Dials:'}</strong> {isEs ? '12 Carátulas (Ss 2.2 a 4.4)' : '12 Dials (SG 2.2 to 4.4)'}</div>
                 {marcyRole?.decision_criteria && (
                   <div><strong>{isEs ? 'Regla:' : 'Rule:'}</strong> {isEs ? marcyRole.decision_criteria.metallurgy_rule_es : marcyRole.decision_criteria.metallurgy_rule_en}</div>
                 )}
@@ -168,7 +168,7 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
               </div>
               <TechnicalDiagrams diagram="batch_filter" lang={lang} />
               <div class="specs-strip">
-                <div><strong>{isEs ? 'Presión:' : 'Pressure:'}</strong> 60–100 psi neumáticos</div>
+                <div><strong>{isEs ? 'Presión:' : 'Pressure:'}</strong> {isEs ? '60–100 psi neumáticos' : '60–100 psi pneumatic'}</div>
                 <div><strong>{isEs ? 'Criterio:' : 'Basis:'}</strong> {isEs ? 'Masa mínima representativa para muestreo confiable' : 'Minimum representative sample mass standard'}</div>
                 {batchRole?.decision_criteria && (
                   <div><strong>{isEs ? 'Regla:' : 'Rule:'}</strong> {isEs ? batchRole.decision_criteria.metallurgy_rule_es : batchRole.decision_criteria.metallurgy_rule_en}</div>

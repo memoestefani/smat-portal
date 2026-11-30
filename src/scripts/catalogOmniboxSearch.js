@@ -79,6 +79,7 @@ function searchCatalogAndAtomic(rawQuery = '', lang = 'es') {
       sku.title_es,
       sku.title_en,
       sku.oem_cross_ref,
+      sku.oem_cross_ref_en,
       sku.vertical,
       ...(Array.isArray(sku.atomic_codes) ? sku.atomic_codes : []),
     ].join(' '));
@@ -89,7 +90,7 @@ function searchCatalogAndAtomic(rawQuery = '', lang = 'es') {
         code: sku.id,
         title,
         href,
-        subtitle: sku.oem_cross_ref || sku.default_material || 'A05',
+        subtitle: (isEn ? (sku.oem_cross_ref_en || sku.oem_cross_ref) : sku.oem_cross_ref) || sku.default_material || 'A05',
         score: normalizeSearchText(sku.id).includes(normQuery) ? 80 : 50,
       });
     }

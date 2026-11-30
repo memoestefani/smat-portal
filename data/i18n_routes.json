@@ -1,0 +1,21 @@
+{
+  "version": "13.0",
+  "static_pairs": [
+    { "es": "/", "en": "/en/", "sitemap": true, "precache": true },
+    { "es": "/catalogo/", "en": "/en/catalog/", "sitemap": true, "precache": true },
+    { "es": "/bombeo/", "en": "/en/pumping/", "sitemap": true, "precache": true },
+    { "es": "/flotacion/", "en": "/en/flotation/", "sitemap": true, "precache": true },
+    { "es": "/filtracion/", "en": "/en/filtration/", "sitemap": true, "precache": true },
+    { "es": "/clasificacion/", "en": "/en/classification/", "sitemap": true, "precache": true },
+    { "es": "/cumplimiento/", "en": "/en/compliance/", "sitemap": true, "precache": true },
+    { "es": "/control-de-procesos/", "en": "/en/process-control/", "sitemap": true, "precache": true },
+    { "es": "/cotizar/", "en": "/en/quote/", "sitemap": false, "precache": true },
+    { "es": "/diagnostico/", "en": "/en/diagnostics/", "sitemap": true, "precache": true },
+    { "es": "/garantia/", "en": "/en/warranty/", "sitemap": true, "precache": true },
+    { "es": "/nosotros/", "en": "/en/about/", "sitemap": true, "precache": true },
+    { "es": "/contacto/", "en": "/en/contact/", "sitemap": true, "precache": true },
+    { "es": "/aviso/", "en": "/en/privacy/", "sitemap": true, "precache": false },
+    { "es": "/acuse/", "en": "/en/thank-you/", "sitemap": false, "precache": true },
+    { "es": "/cobertura/", "en": "/en/coverage/", "sitemap": true, "precache": true }
+  ]
+}

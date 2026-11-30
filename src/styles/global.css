@@ -908,6 +908,9 @@
     top: 64px;
     left: 0.75rem;
     right: 0.75rem;
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     z-index: 320;
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
@@ -987,239 +990,244 @@
     }
   }
 
-  @media (max-width: 640px) {
+    @media (min-width: 961px) and (max-width: 1180px) {
+      .main-nav-container {
+        gap: 0.65rem;
+      }
 
-    .header-actions .lang-switch,
-    .header-actions>.header-rfq-btn {
-      display: none;
-    }
 
-    .header-qtray-trigger {
-      padding: 0.4rem 0.6rem;
-      font-size: 0.76rem;
-    }
-  }
+        .header-omnibox-form {
+          flex: 1 1 180px;
+        }
+      }
 
-  /* ==========================================================================
+      @media (max-width: 640px) {
+        .header-qtray-trigger {
+          padding: 0.4rem 0.6rem;
+          font-size: 0.76rem;
+        }
+      }
+
+      /* ==========================================================================
      V6.0 Storefront Purchase-First Cards & Durango Warehouse Gallery
      ========================================================================== */
-  /* Tarjetas storefront y grillas extraídas a storefront-layout.css (D1-V10 / LCOM4) */
+      /* Tarjetas storefront y grillas extraídas a storefront-layout.css (D1-V10 / LCOM4) */
 
-  .smat-sf-btn-add,
-  .smat-sf-btn-detail,
-  .smat-buy-cta,
-  .smat-nav-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 0.45rem 0.78rem;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-decoration: none;
-    box-sizing: border-box;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
-  }
+      .smat-sf-btn-add,
+      .smat-sf-btn-detail,
+      .smat-buy-cta,
+      .smat-nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.45rem 0.78rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-sizing: border-box;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
 
-  .smat-sf-btn-add,
-  .smat-buy-cta {
-    background: var(--smat-cta-buy, #7c2d12);
-    border: 1px solid #431407;
-    color: var(--smat-cta-buy-ink, #ffffff);
-  }
+      .smat-sf-btn-add,
+      .smat-buy-cta {
+        background: var(--smat-cta-buy, #7c2d12);
+        border: 1px solid #431407;
+        color: var(--smat-cta-buy-ink, #ffffff);
+      }
 
-  .smat-sf-btn-add:hover,
-  .smat-buy-cta:hover {
-    background: var(--smat-cta-buy-hover, #9a3412);
-    color: var(--smat-cta-buy-ink, #ffffff);
-  }
+      .smat-sf-btn-add:hover,
+      .smat-buy-cta:hover {
+        background: var(--smat-cta-buy-hover, #9a3412);
+        color: var(--smat-cta-buy-ink, #ffffff);
+      }
 
-  .smat-sf-btn-detail,
-  .smat-nav-cta {
-    background: var(--smat-cta-nav, #0f172a);
-    border: 1px solid #0f172a;
-    color: var(--smat-cta-nav-ink, #ffffff);
-    white-space: nowrap;
-  }
+      .smat-sf-btn-detail,
+      .smat-nav-cta {
+        background: var(--smat-cta-nav, #0f172a);
+        border: 1px solid #0f172a;
+        color: var(--smat-cta-nav-ink, #ffffff);
+        white-space: nowrap;
+      }
 
-  .smat-sf-btn-detail:hover,
-  .smat-nav-cta:hover {
-    background: var(--smat-cta-nav-hover, #1e293b);
-    border-color: #1e293b;
-    color: var(--smat-cta-nav-ink, #ffffff);
-  }
+      .smat-sf-btn-detail:hover,
+      .smat-nav-cta:hover {
+        background: var(--smat-cta-nav-hover, #1e293b);
+        border-color: #1e293b;
+        color: var(--smat-cta-nav-ink, #ffffff);
+      }
 
-  /* v9.0 Header Global 1:1 Omnibox & Compact Mobile Header */
-  .header-omnibox-form {
-    position: relative;
-    flex: 1 1 260px;
-    max-width: 380px;
-    min-width: 0;
-  }
+      /* v9.0 Header Global 1:1 Omnibox & Compact Mobile Header */
+      .header-omnibox-form {
+        position: relative;
+        flex: 1 1 260px;
+        max-width: 380px;
+        min-width: 0;
+      }
 
-  .header-omnibox-input {
-    width: 100%;
-    min-height: 42px;
-    padding: 0.4rem 0.75rem;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f172a;
-    font-size: 0.84rem;
-    font-weight: 600;
-    box-sizing: border-box;
-  }
+      .header-omnibox-input {
+        width: 100%;
+        min-height: 42px;
+        padding: 0.4rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: 0.84rem;
+        font-weight: 600;
+        box-sizing: border-box;
+      }
 
-  .header-omnibox-input:focus-visible {
-    outline: none;
-    border-color: #7c2d12;
-    box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.16);
-    background: #ffffff;
-  }
+      .header-omnibox-input:focus-visible {
+        outline: none;
+        border-color: #7c2d12;
+        box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.16);
+        background: #ffffff;
+      }
 
-  .header-omnibox-results {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    z-index: 360;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
-    max-height: 360px;
-    overflow-y: auto;
-    padding: 0.25rem;
-  }
+      .header-omnibox-results {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 360;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+        max-height: 360px;
+        overflow-y: auto;
+        padding: 0.25rem;
+      }
 
-  @media (max-width: 768px) {
-    .main-nav-container {
-      min-height: 54px;
-      padding-top: 0.35rem;
-      padding-bottom: 0.45rem;
-      flex-wrap: wrap;
-      row-gap: 0.45rem;
+      @media (max-width: 768px) {
+        .main-nav-container {
+          min-height: 54px;
+          padding-top: 0.35rem;
+          padding-bottom: 0.45rem;
+          flex-wrap: wrap;
+          row-gap: 0.45rem;
+        }
+
+        .header-omnibox-form {
+          order: 3;
+          flex: 1 1 100%;
+          max-width: 100%;
+          display: block;
+        }
+
+        .header-omnibox-input {
+          min-height: 48px;
+        }
+      }
+
+      /* v9.0 Lightbox Nativo <dialog> (*-hd.webp lazy) */
+      dialog.smat-lightbox-dialog {
+        margin: auto;
+        padding: 0;
+        border: 1px solid #cbd5e1;
+        border-radius: 14px;
+        background: #ffffff;
+        max-width: min(94vw, 960px);
+        max-height: 92vh;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+        overflow: hidden;
+      }
+
+      dialog.smat-lightbox-dialog::backdrop {
+        background: rgba(9, 13, 22, 0.78);
+        backdrop-filter: blur(2px);
+      }
+
+      .smat-lightbox-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.55rem 0.85rem;
+        background: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .smat-lightbox-title {
+        margin: 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0f172a;
+      }
+
+      .smat-lightbox-close {
+        min-width: 48px;
+        min-height: 48px;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .smat-lightbox-body {
+        padding: 0.75rem;
+        background: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .smat-lightbox-img {
+        display: block;
+        max-width: 100%;
+        max-height: 76vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .smat-almacen-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .smat-almacen-figure {
+        margin: 0;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .smat-almacen-figure img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .smat-almacen-figure figcaption {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: #334155;
+      }
+
+      @media (max-width: 480px) {
+        .smat-sf-actions {
+          grid-template-columns: 1fr;
+        }
+      }
     }
 
-    .header-omnibox-form {
-      order: 3;
-      flex: 1 1 100%;
-      max-width: 100%;
-      display: block;
+    .hidden,
+    [hidden],
+    body .hidden,
+    body [hidden] {
+      display: none;
     }
-
-    .header-omnibox-input {
-      min-height: 48px;
-    }
-  }
-
-  /* v9.0 Lightbox Nativo <dialog> (*-hd.webp lazy) */
-  dialog.smat-lightbox-dialog {
-    margin: auto;
-    padding: 0;
-    border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    background: #ffffff;
-    max-width: min(94vw, 960px);
-    max-height: 92vh;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
-    overflow: hidden;
-  }
-
-  dialog.smat-lightbox-dialog::backdrop {
-    background: rgba(9, 13, 22, 0.78);
-    backdrop-filter: blur(2px);
-  }
-
-  .smat-lightbox-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.55rem 0.85rem;
-    background: #f8fafc;
-    border-bottom: 1px solid #e2e8f0;
-  }
-
-  .smat-lightbox-title {
-    margin: 0;
-    font-size: 0.88rem;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .smat-lightbox-close {
-    min-width: 48px;
-    min-height: 48px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 1.15rem;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .smat-lightbox-body {
-    padding: 0.75rem;
-    background: #f8fafc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .smat-lightbox-img {
-    display: block;
-    max-width: 100%;
-    max-height: 76vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 8px;
-  }
-
-  .smat-almacen-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
-    margin-top: 1.25rem;
-  }
-
-  .smat-almacen-figure {
-    margin: 0;
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .smat-almacen-figure img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .smat-almacen-figure figcaption {
-    padding: 0.65rem 0.8rem;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    color: #334155;
-  }
-
-  @media (max-width: 480px) {
-    .smat-sf-actions {
-      grid-template-columns: 1fr;
-    }
-  }
-}
-
-.hidden,
-[hidden],
-body .hidden,
-body [hidden] {
-  display: none;
-}

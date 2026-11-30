@@ -117,11 +117,18 @@ const productCategories = isEs ? [
       >
         {isEs ? 'Excel / SAP' : 'Excel / SAP'}
       </a>
-      <div class="lang-switch" role="group" aria-label="Language Switcher">
-        <a href={isEs ? currentPath : alternatePath} class:list={['lang-btn', { active: isEs }]} data-lang="es" title="Español">ES</a>
-        <span class="lang-sep">/</span>
-        <a href={!isEs ? currentPath : alternatePath} class:list={['lang-btn', { active: !isEs }]} data-lang="en" title="English">EN</a>
-      </div>
+      <a
+        href={alternatePath}
+        class="lang-btn lang-switch lang-switch-single"
+        data-lang={isEs ? 'en' : 'es'}
+        data-lang-switch="header"
+        hreflang={isEs ? 'en-US' : 'es-MX'}
+        lang={isEs ? 'en' : 'es'}
+        title={isEs ? 'Switch to English' : 'Cambiar a Español'}
+        aria-label={isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
+      >
+        {isEs ? 'EN' : 'ES'}
+      </a>
 
       <!-- Único botón unificado de Cotización -->
       <button
@@ -162,7 +169,14 @@ const productCategories = isEs ? [
           <a href={isEs ? '/nosotros/' : '/en/about/'} class="mobile-nav-link">{isEs ? 'Almacén Durango' : 'Durango Warehouse'}</a>
           <a href={isEs ? '/contacto/' : '/en/contact/'} class="mobile-nav-link">{isEs ? 'Contacto' : 'Contact'}</a>
           <div class="mobile-nav-footer">
-            <a href={isEs ? alternatePath : currentPath} class="btn btn-outline btn-sm smat-tap-btn" data-lang={isEs ? 'en' : 'es'}>
+            <a
+              href={alternatePath}
+              class="btn btn-outline btn-sm smat-tap-btn"
+              data-lang={isEs ? 'en' : 'es'}
+              data-lang-switch="mobile"
+              hreflang={isEs ? 'en-US' : 'es-MX'}
+              lang={isEs ? 'en' : 'es'}
+            >
               {isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
             </a>
             <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
@@ -182,6 +196,32 @@ const productCategories = isEs ? [
   function initHeaderInteractions() {
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     initHeaderOmniboxSearch(document, lang);
+
+    const ALLOWED_SWITCH_PARAMS = ['q', 'avenida', 'familia', 'pieza', 'circuito'];
+    document.querySelectorAll('a[data-lang-switch]').forEach((anchor) => {
+      const link = anchor as HTMLAnchorElement;
+      if (link.getAttribute('data-lang-switch-bound') === '1') return;
+      link.setAttribute('data-lang-switch-bound', '1');
+      const baseHref = link.getAttribute('href') || '/';
+      link.setAttribute('data-base-href', baseHref);
+      link.addEventListener('click', () => {
+        try {
+          const curParams = new URLSearchParams(window.location.search);
+          const kept = new URLSearchParams();
+          for (const key of ALLOWED_SWITCH_PARAMS) {
+            const val = curParams.get(key);
+            if (val && val.trim()) kept.set(key, val.trim());
+          }
+          const qs = kept.toString();
+          const hash = window.location.hash || '';
+          const rawBase = link.getAttribute('data-base-href') || baseHref;
+          const cleanBase = rawBase.split('?')[0].split('#')[0];
+          link.href = `${cleanBase}${qs ? `?${qs}` : ''}${hash}`;
+        } catch {
+          /* Mantener href estático canónico si falla parsing URL */
+        }
+      });
+    });
 
     const syncOutboxBadge = () => {
       const outBadge = document.getElementById('header-outbox-pending-badge');
@@ -274,15 +314,13 @@ const productCategories = isEs ? [
   .dropdown-link strong { display: block; font-size: 0.82rem; color: var(--smat-text-primary); }
   .dropdown-link small { display: block; font-size: 0.72rem; color: var(--smat-text-muted); margin-top: 0.1rem; }
   .header-actions { display: flex; align-items: center; gap: 0.75rem; }
-  .lang-switch { display: flex; align-items: center; gap: 0.25rem; font-size: 0.76rem; font-weight: 700; background: #f1f5f9; padding: 0.2rem 0.5rem; border-radius: var(--smat-radius-sm); }
-  .lang-btn { color: #334155; text-decoration: none; }
-  .lang-btn.active { color: #0f172a; font-weight: 800; }
-  .lang-sep { color: #64748b; }
+  .lang-switch-single { display: inline-flex; align-items: center; justify-content: center; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; font-size: 0.78rem; font-weight: 800; text-decoration: none; border-radius: 8px; padding: 0 0.65rem; flex-shrink: 0; white-space: nowrap; }
+  .lang-switch-single:hover { border-color: #7c2d12; color: #7c2d12; background: #fff7ed; }
   .header-bom-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .header-bom-link:hover { border-color: #7c2d12; color: #7c2d12; }
   .header-qtray-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 48px; min-width: 48px; padding: 0.45rem 0.95rem; border-radius: 8px; border: 1px solid #431407; background: #7c2d12; color: #ffffff; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
   .header-qtray-trigger[hidden] { display: none !important; }
   .header-qtray-trigger:hover { background: #431407; }
   .header-qtray-count { display: inline-flex; min-width: 1.3rem; height: 1.3rem; padding: 0 0.35rem; align-items: center; justify-content: center; border-radius: 9999px; background: #ffffff; color: #7c2d12; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.72rem; font-weight: 800; }
-  @media (max-width: 960px) { .desktop-nav, .lang-switch, .header-bom-link { display: none; } }
+  @media (max-width: 960px) { .desktop-nav, .header-bom-link { display: none; } }
 </style>

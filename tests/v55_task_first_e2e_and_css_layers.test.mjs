@@ -130,7 +130,8 @@ test('SLICE-V55-25B: Capas CSS @layer, 0 !important no-print, Superficie Única 
   assert.equal(catIsland.includes('smat-ssot-audit-panel'), false);
 
   const swSrc = fs.readFileSync(path.join(SITE_ROOT, 'public/sw.js'), 'utf8');
-  assert.ok(swSrc.includes('smat-pwa-v5.5'));
+  assert.match(swSrc, /const CACHE_NAME = 'smat-pwa-v\d+\.\d+'/);
+  assert.ok(swSrc.includes('caches.delete(key)'));
   assert.ok(swSrc.includes('SMAT_FLUSH_OUTBOX'));
 
   const distCotizar = path.join(SITE_ROOT, 'dist/cotizar/index.html');

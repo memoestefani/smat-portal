@@ -1,0 +1,191 @@
+// tests/v130_bilingual_navigation_and_parity.test.mjs
+// Compuerta determinista v13.0: SSOT i18n, biyección 122/122 páginas, SW v13.0, 404.html, CSS responsive 910/1092px y pureza léxica EN.
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { buildSitemapHreflangMap, resolveSitemapHreflangLinks } from '../tools/sitemapHreflang.mjs';
+import { buildProductSchemaNode } from '../src/scripts/seoStructuredData.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SITE_ROOT = path.resolve(__dirname, '..');
+
+function walkHtml(dir) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkHtml(full));
+    else if (entry.name.endsWith('.html')) out.push(full);
+  }
+  return out;
+}
+
+test('SLICE-I18N-01/02/04: SSOT data/i18n_routes.json alimenta BaseLayout, sitemapHreflang y Footer espejo', () => {
+  const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
+  assert.ok(Array.isArray(routesDoc.static_pairs) && routesDoc.static_pairs.length >= 16);
+
+  const esSet = new Set();
+  const enSet = new Set();
+  for (const pair of routesDoc.static_pairs) {
+    assert.ok(pair.es.startsWith('/') && pair.es.endsWith('/'));
+    assert.ok(pair.en.startsWith('/en/') && pair.en.endsWith('/'));
+    assert.equal(esSet.has(pair.es), false, `Ruta ES duplicada en i18n_routes.json: ${pair.es}`);
+    assert.equal(enSet.has(pair.en), false, `Ruta EN duplicada en i18n_routes.json: ${pair.en}`);
+    esSet.add(pair.es);
+    enSet.add(pair.en);
+  }
+  assert.ok(esSet.has('/cobertura/') && enSet.has('/en/coverage/'));
+
+  const layoutSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+  assert.ok(layoutSrc.includes("i18nRoutes from '../../data/i18n_routes.json'"));
+  assert.equal(layoutSrc.includes('ROUTE_ES_TO_EN[defaultCanonical] ??'), false, 'BaseLayout no debe usar fallback silencioso ??');
+  assert.ok(layoutSrc.includes('<Footer lang={lang} alternatePath={'));
+
+  const sitemapSrc = fs.readFileSync(path.join(SITE_ROOT, 'tools/sitemapHreflang.mjs'), 'utf8');
+  assert.ok(sitemapSrc.includes("i18n_routes.json"));
+  const hrefMap = buildSitemapHreflangMap({});
+  const covLinks = resolveSitemapHreflangLinks('https://smatminerals.com/cobertura/', hrefMap);
+  assert.ok(covLinks && covLinks.some((l) => l.url === 'https://smatminerals.com/en/coverage/'));
+
+  const footerSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Footer.astro'), 'utf8');
+  assert.ok(footerSrc.includes('data-lang-switch="footer"'));
+});
+
+test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePath}, scroll y preservacion ?q=/#hash sin localStorage', () => {
+  const headerSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Header.astro'), 'utf8');
+  assert.ok(headerSrc.includes('data-lang-switch="header"'));
+  assert.ok(headerSrc.includes('lang-switch-single'));
+  assert.ok(headerSrc.includes('data-lang-switch="mobile"'));
+  assert.equal(headerSrc.includes('href={isEs ? alternatePath : currentPath}'), false, 'Bug invertido EN->ES movil debe permanecer eliminado');
+  assert.ok(headerSrc.includes('ALLOWED_SWITCH_PARAMS'));
+  assert.equal(headerSrc.includes('smat_locale'), false, 'No debe guardar preferencia de idioma en localStorage');
+
+  const mobileMediaMatch = headerSrc.match(/@media\s*\(max-width:\s*960px\)\s*\{([^}]*)\}/);
+  assert.ok(mobileMediaMatch, 'Debe existir regla @media (max-width: 960px) en Header.astro');
+  assert.equal(mobileMediaMatch[1].includes('.lang-switch'), false, 'El switcher de idioma no debe ocultarse en <= 960px');
+
+  const globalCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
+  const mobilePanelMatch = globalCss.match(/\.header-mobile-panel\s*\{([^}]*)\}/);
+  assert.ok(mobilePanelMatch, 'Debe existir .header-mobile-panel en global.css');
+  assert.ok(mobilePanelMatch[1].includes('max-height:'), '.header-mobile-panel debe limitar altura');
+  assert.ok(mobilePanelMatch[1].includes('overflow-y: auto'), '.header-mobile-panel debe permitir scroll vertical');
+  assert.equal(globalCss.includes('.header-rfq-btn'), false, 'Debris .header-rfq-btn debe estar podado de global.css');
+  assert.ok(globalCss.includes('@media (min-width: 961px) and (max-width: 1180px)'), 'Debe existir holgura responsive para laptops 961-1180px (1092px)');
+});
+
+test('SLICE-I18N-05/06/07: SW smat-pwa-v13.0 sincronizado, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
+  const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
+  const swSrc = fs.readFileSync(path.join(SITE_ROOT, 'public/sw.js'), 'utf8');
+  assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v13.0'"));
+  for (const pair of routesDoc.static_pairs) {
+    if (pair.precache !== false) {
+      assert.ok(swSrc.includes(`'${pair.es}'`), `PRECACHE_SHELL omite ${pair.es}`);
+      assert.ok(swSrc.includes(`'${pair.en}'`), `PRECACHE_SHELL omite ${pair.en}`);
+    }
+  }
+
+  const redirects = fs.readFileSync(path.join(SITE_ROOT, 'public/_redirects'), 'utf8');
+  for (const mixed of ['/en/catalogo/', '/en/bombeo/', '/en/cotizar/', '/en/garantia/', '/en/cobertura/']) {
+    assert.ok(redirects.includes(`${mixed} /en/`), `_redirects omite 301 defensivo para ${mixed}`);
+  }
+
+  const page404 = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/404.astro'), 'utf8');
+  assert.ok(page404.includes('robotsContent="noindex, follow"'));
+  assert.ok(page404.includes('/catalogo/') && page404.includes('/en/catalog/'));
+});
+
+test('SLICE-I18N-08..11: Pureza lexica aditiva _en en JSON, omnibox y Schema.org Product EN', () => {
+  const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
+  const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
+
+  for (const sku of quickSkus) {
+    assert.ok(sku.oem_cross_ref_en && !/[áéíóúñÁÉÍÓÚÑ]/.test(sku.oem_cross_ref_en), `oem_cross_ref_en limpio requerido en ${sku.id}`);
+    assert.ok(sku.hardness_spec_en && !/[áéíóúñÁÉÍÓÚÑ]/.test(sku.hardness_spec_en), `hardness_spec_en limpio requerido en ${sku.id}`);
+  }
+  const e4075 = atomicParts.find((p) => p.code === 'e4075');
+  assert.ok(e4075?.hardness_en && !e4075.hardness_en.includes('Opción'), 'e4075 debe exponer hardness_en sin espanol');
+
+  const sampleSku = quickSkus.find((s) => s.id === 'SMAT-PUMP-LINERS-AH');
+  const enSchema = buildProductSchemaNode({
+    sku: sampleSku,
+    lang: 'en',
+    canonicalPath: `/en/products/${sampleSku.slug_en}/`,
+  });
+  assert.equal(/[áéíóúñÁÉÍÓÚÑ]/.test(String(enSchema.material || '')), false);
+});
+
+test('SLICE-I18N-12: Auditoria sobre dist/ — biyeccion 122/122 (header/movil/footer/hreflang), 404.html y 0 fugas ES en 61/61 paginas EN', () => {
+  const distDir = path.join(SITE_ROOT, 'dist');
+  assert.ok(fs.existsSync(path.join(distDir, 'index.html')), 'dist/index.html debe existir tras astro build');
+  const dist404 = path.join(distDir, '404.html');
+  assert.ok(fs.existsSync(dist404), 'dist/404.html debe existir para evitar soft-200 en Cloudflare Pages');
+  const html404 = fs.readFileSync(dist404, 'utf8');
+  assert.ok(html404.includes('noindex, follow') && html404.includes('/en/catalog/'));
+
+  const htmlFiles = walkHtml(distDir).filter((f) => path.basename(f) !== '404.html');
+  assert.equal(htmlFiles.length, 122, `Se esperaban 122 paginas HTML bilingues (sin 404.html), encontradas ${htmlFiles.length}`);
+
+  /** @type {Map<string, { header: string, mobile: string, footer: string, lang: string }>} */
+  const graph = new Map();
+
+  for (const f of htmlFiles) {
+    const rel = '/' + path.relative(distDir, f).replace(/\\/g, '/').replace(/index\.html$/, '');
+    const html = fs.readFileSync(f, 'utf8');
+    const lang = (html.match(/<html[^>]*lang="([^"]+)"/) || [])[1] || '';
+    const hdr = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="header"/) || html.match(/<a[^>]*data-lang-switch="header"[^>]*href="([^"]+)"/) || [])[1];
+    const mob = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="mobile"/) || html.match(/<a[^>]*data-lang-switch="mobile"[^>]*href="([^"]+)"/) || [])[1];
+    const ftr = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="footer"/) || html.match(/<a[^>]*data-lang-switch="footer"[^>]*href="([^"]+)"/) || [])[1];
+    const hlEs = (html.match(/<link rel="alternate" hreflang="es" href="https:\/\/smatminerals\.com([^"]+)"/) || [])[1];
+    const hlEn = (html.match(/<link rel="alternate" hreflang="en" href="https:\/\/smatminerals\.com([^"]+)"/) || [])[1];
+
+    assert.ok(hdr && mob && ftr, `Faltan selectores header/mobile/footer en ${rel}`);
+    assert.equal(hdr, mob, `Desalineacion header vs mobile en ${rel}: ${hdr} vs ${mob}`);
+    assert.equal(hdr, ftr, `Desalineacion header vs footer en ${rel}: ${hdr} vs ${ftr}`);
+    const expectedOpp = lang === 'es' ? hlEn : hlEs;
+    assert.equal(hdr, expectedOpp, `Desalineacion switcher vs hreflang en ${rel}: ${hdr} vs ${expectedOpp}`);
+
+    if (lang === 'es') assert.ok(hdr.startsWith('/en/'), `Pagina ES ${rel} debe enlazar a /en/, actual: ${hdr}`);
+    if (lang === 'en') assert.ok(!hdr.startsWith('/en/'), `Pagina EN ${rel} debe enlazar a ES, actual: ${hdr}`);
+
+    const targetDisk = path.join(distDir, hdr.replace(/^\//, ''), 'index.html');
+    assert.ok(fs.existsSync(targetDisk), `Destino de switcher inexistente en dist para ${rel} -> ${hdr}`);
+
+    graph.set(rel, { header: hdr, mobile: mob, footer: ftr, lang });
+  }
+
+  for (const [route, node] of graph.entries()) {
+    const rev = graph.get(node.header);
+    assert.ok(rev, `Ruta destino ${node.header} no indexada desde ${route}`);
+    assert.equal(rev.header, route, `Falla biyeccion header: ${route} -> ${node.header} -> ${rev.header}`);
+    assert.equal(rev.mobile, route, `Falla biyeccion mobile: ${route} -> ${node.mobile} -> ${rev.mobile}`);
+    assert.equal(rev.footer, route, `Falla biyeccion footer: ${route} -> ${node.footer} -> ${rev.footer}`);
+  }
+
+  const ALLOWED_EN_PROPER_NOUNS = new Set([
+    'méxico', 'durango', 'zacatecas', 'san', 'martín', 'potosí', 'peñoles',
+    'fresnillo', 'cananea', 'álamos', 'gómez', 'león', 'culiacán', 'hermosillo',
+    'guadalupe', 'juárez', 'ciénega', 'velardeña', 'concepción', 'bárbara',
+    'julián', 'zimapán', 'parral', 'español', 'µm', 'saucito', 'sabinas',
+    'bolaños', 'mazapil', 'tayahua', 'noria', 'álvaro',
+  ]);
+
+  const enFiles = walkHtml(path.join(distDir, 'en'));
+  assert.equal(enFiles.length, 61, `Se esperaban 61 paginas /en/, encontradas ${enFiles.length}`);
+  for (const f of enFiles) {
+    const rel = '/' + path.relative(distDir, f).replace(/\\/g, '/').replace(/index\.html$/, '');
+    if (rel === '/en/compliance/') continue; // Exhibe catalogo fiscal oficial SAT CFDI 4.0 bilingue intencionalmente
+    const html = fs.readFileSync(f, 'utf8');
+    const main = (html.match(/<main>[\s\S]*?<\/main>/) || [''])[0];
+    const plain = main
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+      .replace(/<style[\s\S]*?<\/style>/g, '')
+      .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, ' ');
+    const accented = [...new Set(plain.match(/\b[\p{L}]*[áéíóúñÁÉÍÓÚÑ][\p{L}]*\b/gu) || [])]
+      .filter((w) => !ALLOWED_EN_PROPER_NOUNS.has(w.toLowerCase()));
+    assert.deepEqual(accented, [], `Palabras espanolas residuales en ${rel}: ${accented.join(', ')}`);
+  }
+});

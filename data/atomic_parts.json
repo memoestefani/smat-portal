@@ -37,7 +37,8 @@
       "D3110",
       "D4018",
       "DAM028"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "e4147",
@@ -78,7 +79,8 @@
       "D075C21",
       "EAM028",
       "E4132"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "f6147",
@@ -118,7 +120,8 @@
       "E4083",
       "E4147",
       "EAM005"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "dam028",
@@ -158,7 +161,8 @@
       "D3147",
       "D3110",
       "D4028"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "eam028",
@@ -199,7 +203,8 @@
       "D075C21",
       "D4028",
       "D4029"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "e4083",
@@ -240,7 +245,8 @@
       "E4018",
       "D4018",
       "E4132"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "d075c21",
@@ -289,7 +295,8 @@
       "D4029",
       "E4147",
       "DAM005"
-    ]
+    ],
+    "hardness_en": ">= 68 HRC (HVOF) / >= 58 HRC Substrate"
   },
   {
     "code": "dam005",
@@ -335,7 +342,8 @@
       "E4075",
       "E4147",
       "EAM028"
-    ]
+    ],
+    "hardness_en": "Heat-Treated Shaft 280-320 HB / Bearing Races 60-62 HRC"
   },
   {
     "code": "e4132",
@@ -381,7 +389,8 @@
       "E4083",
       "D4018",
       "E4018"
-    ]
+    ],
+    "hardness_en": "55 +/- 5 Shore A (Rebound Resilience >= 70%)"
   },
   {
     "code": "d3110",
@@ -426,7 +435,8 @@
       "D3147",
       "DAM028",
       "D4018"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "d4018",
@@ -472,7 +482,8 @@
       "E4083",
       "E4132",
       "D075C21"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "d4028",
@@ -518,7 +529,8 @@
       "D075C21",
       "EAM028",
       "E4075"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "d4029",
@@ -564,7 +576,8 @@
       "D075C21",
       "E4075",
       "DAM005"
-    ]
+    ],
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "e4018",
@@ -609,7 +622,8 @@
     ],
     "photo_webp": "/images/partes/e4018.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "e4036",
@@ -654,7 +668,8 @@
     ],
     "photo_webp": "/images/partes/e4036.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "e4075",
@@ -699,7 +714,8 @@
     ],
     "photo_webp": "/images/partes/e4075.webp",
     "metallurgy_es": "Acero Inoxidable 420 Rectificado + Endurecimiento Superficial C21",
-    "metallurgy_en": "Ground 420 Stainless Steel + C21 Hard Surface Coating"
+    "metallurgy_en": "Ground 420 Stainless Steel + C21 Hard Surface Coating",
+    "hardness_en": ">= 58 HRC (420 SS) / >= 68 HRC (Ceramic Option)"
   },
   {
     "code": "b150",
@@ -742,7 +758,8 @@
     ],
     "photo_webp": "/images/partes/b150.webp",
     "metallurgy_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A)",
-    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)"
+    "metallurgy_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A)",
+    "hardness_en": "≥ 650 HB (Brinell) / 58-62 HRC"
   },
   {
     "code": "eam005",
@@ -786,6 +803,7 @@
     ],
     "photo_webp": "/images/partes/eam005.webp",
     "metallurgy_es": "Acero Aleado SAE 4140 + Hierro Dúctil GGG40 + Sellos de Laberinto Purgante",
-    "metallurgy_en": "SAE 4140 Alloy Steel + GGG40 Ductile Iron + Grease-Purged Labyrinth Seals"
+    "metallurgy_en": "SAE 4140 Alloy Steel + GGG40 Ductile Iron + Grease-Purged Labyrinth Seals",
+    "hardness_en": "Heat-Treated Shaft 280-320 HB / Bearing Races 60-62 HRC"
   }
 ]

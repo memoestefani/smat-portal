@@ -6,10 +6,12 @@ import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   lang?: 'es' | 'en';
+  alternatePath?: string;
 }
 
-const { lang = 'es' } = Astro.props;
+const { lang = 'es', alternatePath } = Astro.props;
 const isEs = lang === 'es';
+const resolvedAlternatePath = alternatePath || (isEs ? '/en/' : '/');
 const catalogCount = getQuickProductsCatalog().length;
 ---
 
@@ -131,6 +133,16 @@ const catalogCount = getQuickProductsCatalog().length;
         <a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Contacto Directo' : 'Direct Contact'}</a>
         <span>•</span>
         <a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Planta' : 'Facility Warranty'}</a>
+        <span>•</span>
+        <a
+          href={resolvedAlternatePath}
+          data-lang={isEs ? 'en' : 'es'}
+          data-lang-switch="footer"
+          hreflang={isEs ? 'en-US' : 'es-MX'}
+          lang={isEs ? 'en' : 'es'}
+        >
+          {isEs ? 'English (EN)' : 'Español (ES)'}
+        </a>
       </div>
     </div>
   </div>

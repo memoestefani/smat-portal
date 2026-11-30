@@ -15,6 +15,7 @@ const wearZones = [
     slugEs: 'hidrociclon-completo-y-boquillas-d6-d20',
     slugEn: 'hydrocyclone-assembly-and-spigots-d6-d20',
     material: 'SiC Sinterizado / Cr27 A05',
+    materialEn: 'Sintered SiC / Cr27 A05',
     physicsEs: 'Controla el corte d50c de Plitt. Borde inferior afilado (tolerancia 0.76 mm, 1 tarjeta ISO/IEC 7810) que corta el cortocircuito de pared.',
     physicsEn: 'Governs Plitt d50c cut size. Sharp lower lip (0.76 mm tolerance, 1 ISO/IEC 7810 card) shears short-circuit wall flow.'
   },
@@ -26,6 +27,7 @@ const wearZones = [
     slugEs: 'hidrociclon-completo-y-boquillas-d6-d20',
     slugEn: 'hydrocyclone-assembly-and-spigots-d6-d20',
     material: 'Hule R55 / Poliuretano 85 Shore A / Cr27',
+    materialEn: 'R55 Rubber / 85 Shore A Polyurethane / Cr27',
     physicsEs: 'Entrada tangencial involuta que minimiza la turbulencia de impacto inicial y estabiliza la columna central de aire.',
     physicsEn: 'Tangential involute entry minimizing initial impact turbulence and stabilizing the central air core.'
   },
@@ -37,6 +39,7 @@ const wearZones = [
     slugEs: 'hidrociclon-completo-y-boquillas-d6-d20',
     slugEn: 'hydrocyclone-assembly-and-spigots-d6-d20',
     material: 'Hule R55 / Poliuretano Colado',
+    materialEn: 'R55 Rubber / Cast Polyurethane',
     physicsEs: 'Define el tiempo de residencia centrífuga primaria. Unión machihembrada sin escalón (δ_r ≤ 3.0 mm, < 0.76 mm nominal).',
     physicsEn: 'Sets primary centrifugal residence time. Tongue-and-groove step-free joint (δ_r ≤ 3.0 mm, < 0.76 mm nominal).'
   },
@@ -48,6 +51,7 @@ const wearZones = [
     slugEs: 'hidrociclon-completo-y-boquillas-d6-d20',
     slugEn: 'hydrocyclone-assembly-and-spigots-d6-d20',
     material: 'Poliuretano 85 Shore A / Cerámica SiC',
+    materialEn: '85 Shore A Polyurethane / SiC Ceramic',
     physicsEs: 'Zona de máxima aceleración tangencial. Escalones radiales δ_r > 3 mm disparan micro-vórtices de Görtler y desvían gruesos al overflow.',
     physicsEn: 'Peak tangential acceleration zone. Radial steps δ_r > 3 mm trigger Görtler micro-vortices and misplace coarse grit to overflow.'
   },
@@ -59,17 +63,18 @@ const wearZones = [
     slugEs: 'hidrociclon-completo-y-boquillas-d6-d20',
     slugEn: 'hydrocyclone-assembly-and-spigots-d6-d20',
     material: 'Carburo de Silicio Sinterizado SiC (≥ 2200 HV)',
+    materialEn: 'Sintered Silicon Carbide SiC (>= 2200 HV)',
     physicsEs: 'Regula la relación du/do y la fracción volumétrica Cv,u (< 56%) para mantener descarga tipo semi-paraguas sin acordonamiento (roping).',
     physicsEn: 'Controls du/do ratio and volumetric solids Cv,u (< 56%) to sustain semi-umbrella spray without roping.'
   }
 ];
 
 const cycloneModels = [
-  { model: 'SMAT D6 (6")', flowM3h: '12 – 32', d50Um: '15 – 45', apexMm: '19 – 45', vortexMm: '38 – 64', marriedPump: '3x2 / 4x3' },
-  { model: 'SMAT D10 (10")', flowM3h: '45 – 115', d50Um: '30 – 75', apexMm: '32 – 70', vortexMm: '65 – 110', marriedPump: '4x3 + Nido D10' },
-  { model: 'SMAT D10B (10" Alto Flujo)', flowM3h: '65 – 145', d50Um: '35 – 85', apexMm: '38 – 82', vortexMm: '75 – 125', marriedPump: '6x4 + Nido D10B' },
-  { model: 'SMAT D15 (15")', flowM3h: '110 – 260', d50Um: '45 – 125', apexMm: '50 – 115', vortexMm: '100 – 175', marriedPump: '6x4 + Nido D15' },
-  { model: 'SMAT D20 (20")', flowM3h: '220 – 520', d50Um: '65 – 180', apexMm: '75 – 160', vortexMm: '150 – 250', marriedPump: '8x6 + Nido D20' }
+  { model: 'SMAT D6 (6")', flowM3h: '12 – 32', d50Um: '15 – 45', apexMm: '19 – 45', vortexMm: '38 – 64', marriedPump: '3x2 / 4x3', marriedPumpEn: '3x2 / 4x3' },
+  { model: 'SMAT D10 (10")', flowM3h: '45 – 115', d50Um: '30 – 75', apexMm: '32 – 70', vortexMm: '65 – 110', marriedPump: '4x3 + Nido D10', marriedPumpEn: '4x3 + D10 Cluster' },
+  { model: 'SMAT D10B (10" Alto Flujo)', modelEn: 'SMAT D10B (10" High-Flow)', flowM3h: '65 – 145', d50Um: '35 – 85', apexMm: '38 – 82', vortexMm: '75 – 125', marriedPump: '6x4 + Nido D10B', marriedPumpEn: '6x4 + D10B Cluster' },
+  { model: 'SMAT D15 (15")', flowM3h: '110 – 260', d50Um: '45 – 125', apexMm: '50 – 115', vortexMm: '100 – 175', marriedPump: '6x4 + Nido D15', marriedPumpEn: '6x4 + D15 Cluster' },
+  { model: 'SMAT D20 (20")', flowM3h: '220 – 520', d50Um: '65 – 180', apexMm: '75 – 160', vortexMm: '150 – 250', marriedPump: '8x6 + Nido D20', marriedPumpEn: '8x6 + D20 Cluster' }
 ];
 ---
 
@@ -107,7 +112,7 @@ const cycloneModels = [
               {isEs ? z.nameEs : z.nameEn}
             </h3>
             <div class="smat-csr-zone-mat">
-              {z.material}
+              {isEs ? z.material : z.materialEn}
             </div>
             <p class="smat-csr-zone-desc">
               {isEs ? z.physicsEs : z.physicsEn}
@@ -151,12 +156,12 @@ const cycloneModels = [
       <tbody>
         {cycloneModels.map((row) => (
           <tr>
-            <td class="smat-csr-td-model">{row.model}</td>
+            <td class="smat-csr-td-model">{isEs ? row.model : (row.modelEn || row.model)}</td>
             <td>{row.flowM3h}</td>
             <td class="smat-csr-td-cut">{row.d50Um}</td>
             <td>{row.apexMm}</td>
             <td>{row.vortexMm}</td>
-            <td class="smat-csr-td-married">{row.marriedPump}</td>
+            <td class="smat-csr-td-married">{isEs ? row.marriedPump : row.marriedPumpEn}</td>
           </tr>
         ))}
       </tbody>
