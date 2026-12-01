@@ -5,11 +5,11 @@ type: "prd"
 version: "3.0"
 status: "approved-architecture-zero-orphans"
 owner: "SMAT"
-last_updated: "2026-11-09"
+last_updated: "2026-12-01"
 replaces: "prd_smatminerals_web.md v2.3 + PRD_SMAT_SITE_V3_ALINEACION_ESTRATEGICA.md v3.1"
 repo: "smat-minerals-site"
 domain: "https://www.smatminerals.com/"
-summary: "Sitio web B2C y B2B bilingüe (ES/EN) para SMAT Minerals en Durango (90 rutas SSG). Une las 11 Directivas de Don Manuel y el Blindaje Anti-Luis (Cotejo Criptográfico Unidireccional FNV-1a + 3 Cotas Públicas) con el paradigma de Acople Directo (Drop-In 1:1), Paquetes Casados del Circuito Húmedo, Venta Dual B2C/B2B en 3 Escalones con Kit Fiscal SAT CFDI 4.0 y Desbloqueo de las 3 Restricciones Vinculantes de Hausmann-Rodrik-Velasco (Tira Pre-Triada [SMAT-DGO] con prioridad c-mu de Kingman, Pasaporte de Alta de Proveedor y Enlace Perpetuo de Recompra ?reorder=1 con ventana preventiva (s, S)). Cubre las 5 Avenidas y la Sub-avenida 6A, catálogo SSOT de 19 productos en caja rápida (/productos/[slug]/ = 38 páginas SSG derivado de quick_checkout_Catalog.json con clausura biyectiva hacia las 12 fichas /catalogo/[code]/ y 0 JSONs huérfanos), 15 diagramas CAD con Rayos X en TechnicalDiagrams.astro, Barra de Pedido Ortogonal (QuickOrderTray.astro + requisitionTrayBus.js), rescate 301 de 38 rutas de Wayback Machine y compuertas en Rust (Gates 1 a 28 + ortho + nexus + ciencia + research + faro)."
+summary: "Sitio web B2C y B2B bilingüe (ES/EN) para SMAT Minerals en Durango (96+ rutas SSG). Une las 11 Directivas de Don Manuel y el Blindaje Anti-Luis con SSOT BOM BOM_bombas (bom_catalog.json: 91 átomos en 7 series AH y 5 zonas), kits 5:5:4 separados A05 vs R55, fotos curadas por hash SHA-256/dHash64 en Almacén Durango, buscador bilingüe de órdenes de compra (PO/OC), explosión interactiva en /bombeo/, PDPs atómicas desacopladas para 393x852, checkout de 4 campos obligatorios y transporte outbox HTTP 200 honesto."
 keywords:
   - site-v3
   - don-manuel-11-directives

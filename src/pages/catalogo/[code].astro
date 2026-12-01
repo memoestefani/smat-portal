@@ -18,7 +18,7 @@ const parentSku = resolveParentSkuForAtomicCode(part.part_number || part.code);
 const canonicalPath = `/catalogo/${routeSlug || part.code}/`;
 const title = buildProductSeoTitle({ title: part.name_es, code: part.part_number, lang: 'es' });
 const atomicMetallurgyEs = part.metallurgy_es || part.metallurgy;
-const description = `Refacción ${part.part_number}: ${part.type_es} en aleación ${atomicMetallurgyEs} (${part.hardness}). Despacho directo desde Almacén Central Durango a todo México.`;
+const description = `${part.part_number}: ${part.type_es} en ${atomicMetallurgyEs}. Compatibilidad 1:1 desde Almacén Durango.`;
 const partOgImage = part.photo_webp || `/images/partes/${String(part.code || '').toLowerCase()}.webp`;
 const productSchema = buildProductSchemaNode({
   sku: parentSku,

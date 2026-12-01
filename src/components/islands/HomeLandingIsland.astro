@@ -100,9 +100,6 @@ const plantAreas = [
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
           {isEs ? `Ver catálogo completo (${quickCatalog.length} productos) →` : `Browse full catalog (${quickCatalog.length} SKUs) →`}
         </a>
-        <a href={`${quotePath}#rfq`} class="btn btn-outline btn-lg smat-nav-cta">
-          {isEs ? 'Ir al cotizador' : 'Open quote console'}
-        </a>
       </div>
     </div>
 
@@ -179,17 +176,18 @@ const plantAreas = [
       ))}
     </div>
 
-    <details class="home-avenues-disclosure smat-mt-sm">
-      <summary class="home-avenues-summary">
-        {isEs ? 'Asistentes técnicos opcionales (hidráulica, hidrociclones 3 vasos, flotación y prensa 16 bar) ▾' : 'Optional engineering calculators (hydraulics, 3-cup cyclone, flotation & 16-bar filter press) ▾'}
-      </summary>
+    <div class="home-avenues-disclosure smat-mt-sm">
+      <div class="home-avenues-summary">
+        {isEs ? 'Explosión de bombas y calculadoras técnicas directas' : 'Direct pump BOM explosion & engineering calculators'}
+      </div>
       <div class="part-chip-strip smat-mt-sm">
+        <a href={isEs ? '/bombeo/#bom-explosion-explorer' : '/en/pumping/#bom-explosion-explorer'} class="part-chip">{isEs ? 'Explosión de Bomba AH (por Serie) →' : 'AH Pump BOM Explosion (by Series) →'}</a>
         <a href={isEs ? '/bombeo/#bombeo-asistente' : '/en/pumping/#bombeo-asistente'} class="part-chip">{isEs ? 'Calculadora Hidráulica Bombeo →' : 'Slurry Pumping Calculator →'}</a>
         <a href={isEs ? '/clasificacion/#marcy-3cup-cyclone-calculator' : '/en/classification/#marcy-3cup-cyclone-calculator'} class="part-chip">{isEs ? 'Balance 3 Vasos Hidrociclón →' : '3-Cup Hydrocyclone Balance →'}</a>
         <a href={isEs ? '/flotacion/#flotacion-main-section' : '/en/flotation/#flotacion-main-section'} class="part-chip">{isEs ? 'Cinética de Flotación →' : 'Flotation Cell Sizing →'}</a>
         <a href={isEs ? '/filtracion/#filtracion-main-section' : '/en/filtration/#filtracion-main-section'} class="part-chip">{isEs ? 'Ciclo Filtro Prensa →' : 'Filter Press Cycle →'}</a>
       </div>
-    </details>
+    </div>
   </div>
 </section>
 
@@ -268,7 +266,7 @@ const plantAreas = [
     .hero-badge-pill, .smat-home-lead, .smat-home-hero-thumbs, .showcase-header .section-eyebrow { display: none; }
     .hero-home h1 { font-size: 1.12rem; line-height: 1.15; }
     .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: auto; max-height: 185px; aspect-ratio: 16 / 9; }
-    .hero-actions { display: grid; grid-template-columns: 1fr auto; gap: 0.45rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .hero-actions .btn-lg { min-height: 48px; padding: 0.38rem 0.68rem; font-size: 0.8rem; }
     .equipment-showcase-section { padding: 0.55rem 0 1.25rem; }
     .showcase-header { margin-bottom: 0.35rem; }

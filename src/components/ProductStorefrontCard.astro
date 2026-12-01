@@ -17,6 +17,7 @@ const slug = String(isEs ? sku.slug_es : sku.slug_en || sku.slug_es);
 const detailHref = isEs ? `/productos/${slug}/` : `/en/products/${slug}/`;
 const photoSrc = String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`);
 const compatLine = String((isEs ? (sku.compat_short_es || sku.oem_cross_ref) : (sku.compat_short_en || sku.oem_cross_ref)) || sku.hardness_spec || '');
+const ocAltName = String(isEs ? (sku.short_title_en || sku.title_en || '') : (sku.short_title_es || sku.title_es || '')).trim();
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
 const trayCode = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0 ? sku.atomic_codes[0] : sku.id;
 const massText = sku.mass_kg
@@ -65,6 +66,7 @@ void isProjectSku;
     </h3>
 
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
+    {isEs && ocAltName && <p class="smat-sf-oc-ref">OC / EN: {ocAltName}</p>}
 
     <div class="smat-sf-actions">
       <button

@@ -142,10 +142,7 @@ const diagnostics = diagData.diagnostics.map((item) => {
           </div>
         </div>
 
-        <details class="diag-actions-drawer">
-          <summary class="diag-actions-summary">
-            {isEs ? 'Contactar ingeniería SMAT Durango ▾' : 'Contact SMAT Durango engineering ▾'}
-          </summary>
+        <div class="diag-actions-direct">
           <div class="diag-footer">
             <a
               href={`https://wa.me/526183670664?text=${encodeURIComponent(
@@ -168,7 +165,7 @@ const diagnostics = diagData.diagnostics.map((item) => {
               {isEs ? 'Requisición Formal con Folio →' : 'Formal Requisition with Folio →'}
             </a>
           </div>
-        </details>
+        </div>
       </article>
     </div>
   </div>

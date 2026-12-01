@@ -64,15 +64,12 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
           </div>
         </div>
 
-        <details class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion">
-          <summary class="wb-progressive-summary">
-            <span>
-              {isEs
-                ? 'Validar tu selección con calculadora técnica (Balanza Marcy, Filtro Batch y Tamices √2)'
-                : 'Validate your selection with technical calculator (Marcy Scale, Batch Filter & √2 Sieves)'}
-            </span>
-            <span>▾</span>
-          </summary>
+        <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion">
+          <h3 class="wb-progressive-summary">
+            {isEs
+              ? 'Calculadora Metrológica: Balanza Marcy, Filtro Batch y Tamices √2'
+              : 'Metrology Technical Calculator: Marcy Scale, Batch Filter & √2 Sieves'}
+          </h3>
           <div id="metrology-calculator" class="card metrology-calc-card smat-mt-sm" data-stratum-1-instrument>
             <div class="metrology-calc-header">
               <span class="badge badge-copper">
@@ -96,7 +93,7 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
               </button>
             </div>
           </div>
-        </details>
+        </div>
 
         <details class="metrology-circuit-drawer smat-mb-md" id="metrology-equipment-drawer">
           <summary class="metrology-circuit-drawer-summary">

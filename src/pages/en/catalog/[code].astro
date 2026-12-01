@@ -18,7 +18,7 @@ const parentSku = resolveParentSkuForAtomicCode(part.part_number || part.code);
 const canonicalPath = `/en/catalog/${routeSlug || part.code}/`;
 const title = buildProductSeoTitle({ title: part.name_en, code: part.part_number, lang: 'en' });
 const atomicMetallurgyEn = part.metallurgy_en || part.metallurgy;
-const description = `Spare part ${part.part_number}: ${part.type_en} in ${atomicMetallurgyEn} alloy (${part.hardness}). Direct dispatch from Durango Central Warehouse across Mexico.`;
+const description = `${part.part_number}: ${part.type_en} in ${atomicMetallurgyEn}. 1:1 dimensional fit from Durango Warehouse.`;
 const partOgImage = part.photo_webp || `/images/partes/${String(part.code || '').toLowerCase()}.webp`;
 const productSchema = buildProductSchemaNode({
   sku: parentSku,

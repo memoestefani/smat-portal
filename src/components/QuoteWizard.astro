@@ -123,6 +123,15 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           <h2>{isEs ? 'Unidad Minera y Solicitante' : 'Mining Site & Requester'}</h2>
         </div>
 
+        <div class="form-row smat-mt-sm" id="qw-required-contact-fields">
+          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante:' : 'Requester Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required autocomplete="name" placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. Lead Process Engineer'} /></div>
+          <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
+        </div>
+        <div class="form-row smat-mt-sm">
+          <div class="form-group col-half"><label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label><input type="text" id="wb-company" name="company_name" class="wb-input" required autocomplete="organization" placeholder={isEs ? 'Ej. Unidad Minera / Compañía' : 'e.g. Mining Operation'} /></div>
+          <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? '(618) 810-4408' : '+52 (618) 810-4408'} /></div>
+        </div>
+
         <div class="form-row smat-mt-sm" id="fastlane-mine-controls">
           <div class="form-group col-half">
             <label for="wb-mining-group-select">
@@ -200,47 +209,42 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           </div>
         </details>
 
-        <div class="form-row smat-mt-sm">
-          <div class="form-group col-half">
-            <label for="wb-details"><strong>{isEs ? 'Tag de Planta / Equipo:' : 'Plant Tag / Asset:'}</strong></label>
-            <input type="text" id="wb-details" name="spec_details" class="wb-input" placeholder={isEs ? 'Ej. Bomba #2 / Tag B-201' : 'e.g. Pump #2 / Tag B-201'} />
-          </div>
-          <div class="form-group col-half" data-domain-root="erpExport">
-            <label for="wb-client-ref"><strong>{isEs ? 'Folio Interno / Orden Mantenimiento:' : 'Work Order / Internal Folio:'}</strong></label>
-            <input type="text" id="wb-client-ref" name="client_reference" data-schema-input="erpExport.placa_ref" class="wb-input" placeholder={isEs ? 'Ej. REQ-2026-084' : 'e.g. REQ-2026-084'} />
-          </div>
-        </div>
-
-        <div class="form-row smat-mt-sm">
-          <div class="form-group col-half"><label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'}</strong></label><input type="text" id="wb-company" name="company_name" class="wb-input" placeholder={isEs ? 'Ej. Unidad Minera / Compañía' : 'e.g. Mining Operation'} /></div>
-          <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp Directo:' : 'Direct Phone / WhatsApp:'}</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" placeholder={isEs ? '(618) 810-4408' : '+52 (618) 810-4408'} /></div>
-        </div>
-
-        <div class="form-row smat-mt-sm">
-          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante / Ingeniero:' : 'Requester / Engineer Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. Lead Process Engineer'} /></div>
-          <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
-        </div>
-
-        <div data-domain-root="erpExport">
-          <div class="form-row">
+        <details class="wb-progressive-drawer smat-mt-sm" id="qw-optional-logistics-drawer">
+          <summary class="wb-progressive-summary">
+            <span>{isEs ? 'Opcional: Tag de equipo, folio interno y modalidad de entrega ▾' : 'Optional: Asset tag, work order & delivery mode ▾'}</span>
+          </summary>
+          <div class="form-row smat-mt-sm">
             <div class="form-group col-half">
-              <label for="wb-destination"><strong>{isEs ? 'Modalidad de Entrega:' : 'Delivery Mode:'}</strong></label>
-              <select id="wb-destination" name="destination" data-schema-input="erpExport.logistics_mode" class="wb-select">
-                <option value="Retiro en Almacén Central Durango (Coordinación con Folio)" selected>{isEs ? 'Retiro en Almacén Durango' : 'Durango Warehouse Pickup'}</option>
-                <option value="Envío por fletera consolidada nacional (Ocurre en destino)">{isEs ? 'Fletera Consolidada Nacional' : 'National Carrier'}</option>
-                <option value="Flete dedicado directo o enlace multimodal marítimo a penínsulas">{isEs ? 'Flete Directo a Unidad Minera' : 'Direct Site Freight'}</option>
-              </select>
+              <label for="wb-details"><strong>{isEs ? 'Tag de Planta / Equipo:' : 'Plant Tag / Asset:'}</strong></label>
+              <input type="text" id="wb-details" name="spec_details" class="wb-input" placeholder={isEs ? 'Ej. Bomba #2 / Tag B-201' : 'e.g. Pump #2 / Tag B-201'} />
             </div>
-            <div class="form-group col-half">
-              <label for="wb-erp-destination"><strong>{isEs ? 'Ciudad o Unidad Destino (ERP):' : 'Destination City or Mine Site (ERP):'}</strong></label>
-              <input type="text" id="wb-erp-destination" data-schema-input="erpExport.delivery_destination" class="wb-input" value="Durango" />
+            <div class="form-group col-half" data-domain-root="erpExport">
+              <label for="wb-client-ref"><strong>{isEs ? 'Folio Interno / Orden Mantenimiento:' : 'Work Order / Internal Folio:'}</strong></label>
+              <input type="text" id="wb-client-ref" name="client_reference" data-schema-input="erpExport.placa_ref" class="wb-input" placeholder={isEs ? 'Ej. REQ-2026-084' : 'e.g. REQ-2026-084'} />
             </div>
           </div>
-        </div>
+
+          <div data-domain-root="erpExport">
+            <div class="form-row">
+              <div class="form-group col-half">
+                <label for="wb-destination"><strong>{isEs ? 'Modalidad de Entrega:' : 'Delivery Mode:'}</strong></label>
+                <select id="wb-destination" name="destination" data-schema-input="erpExport.logistics_mode" class="wb-select">
+                  <option value="Retiro en Almacén Central Durango (Coordinación con Folio)" selected>{isEs ? 'Retiro en Almacén Durango' : 'Durango Warehouse Pickup'}</option>
+                  <option value="Envío por fletera consolidada nacional (Ocurre en destino)">{isEs ? 'Fletera Consolidada Nacional' : 'National Carrier'}</option>
+                  <option value="Flete dedicado directo o enlace multimodal marítimo a penínsulas">{isEs ? 'Flete Directo a Unidad Minera' : 'Direct Site Freight'}</option>
+                </select>
+              </div>
+              <div class="form-group col-half">
+                <label for="wb-erp-destination"><strong>{isEs ? 'Ciudad o Unidad Destino (ERP):' : 'Destination City or Mine Site (ERP):'}</strong></label>
+                <input type="text" id="wb-erp-destination" data-schema-input="erpExport.delivery_destination" class="wb-input" value="Durango" />
+              </div>
+            </div>
+          </div>
+        </details>
 
         <div id="wb-fab-advance-wrap" class="form-group qw-g5-terms hidden" hidden>
           <label class="qw-g5-label">
-            <input type="checkbox" id="wb-g5-advance-confirm" name="g5_advance_confirm" data-g5-advance-confirm checked />
+            <input type="checkbox" id="wb-g5-advance-confirm" name="g5_advance_confirm" data-g5-advance-confirm />
             <span><strong>{isEs ? 'Condición de fabricación bajo plano:' : 'Made-to-Order Terms:'}</strong> {isEs ? '50% anticipo para fundición y 50% contra aviso de embarque con reporte dimensional.' : '50% advance for casting and 50% upon ready-to-ship notice with dimensional report.'}</span>
           </label>
         </div>
@@ -305,6 +309,9 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     .workbench-split[data-wb-has-items="0"] {
       grid-template-columns: minmax(0, 760px);
       justify-content: center;
+    }
+    .workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"] {
+      display: none;
     }
     .workbench-header-with-thumb {
       display: flex;

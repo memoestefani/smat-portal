@@ -6,7 +6,13 @@
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  lock.tryLock(10000);
+  if (!lock.tryLock(10000)) {
+    return ContentService.createTextOutput(JSON.stringify({
+      status: "busy",
+      code: 503,
+      message: "Lead intake busy, retry with jitter"
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
 
   try {
     var params = {};

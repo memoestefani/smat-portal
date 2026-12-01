@@ -20,6 +20,8 @@ const quoteBaseHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
 
 const {
   atomicPartsCount: ATOMIC_PARTS_SSOT_COUNT,
+  bomAtomsCount,
+  bomSeries,
   quickByAvenue,
   catalogIntegrity,
   diagramSurjectivity,
@@ -47,9 +49,15 @@ const {
       </div>
       <div class="smat-chip-row">
         <span class="smat-badge-solar">
-          <strong>{totalCatalogSkusCount}</strong> {isEs ? 'Equipos y Kits' : 'Equipment & Kits'} · {ATOMIC_PARTS_SSOT_COUNT} {isEs ? 'Refacciones por Código' : 'Part-Code Spares'}
+          <strong>{totalCatalogSkusCount}</strong> {isEs ? 'Equipos y Kits' : 'Equipment & Kits'} · {ATOMIC_PARTS_SSOT_COUNT} {isEs ? 'Refacciones por Código' : 'Part-Code Spares'} · {bomAtomsCount} {isEs ? 'Códigos BOM' : 'BOM Codes'}
         </span>
-        <a href={isEs ? '/cotizar/?openBom=1#rfq' : '/en/quote/?openBom=1#rfq'} class="btn btn-outline btn-sm">
+        <a
+          href={isEs ? '/bombeo/#bom-explosion-explorer' : '/en/pumping/#bom-explosion-explorer'}
+          class="btn btn-outline btn-sm smat-tap-btn"
+        >
+          {isEs ? `Explosión BOM (${bomSeries.length} Series AH) →` : `Pump BOM Explosion (${bomSeries.length} AH Frames) →`}
+        </a>
+        <a href={isEs ? '/cotizar/?openBom=1#rfq' : '/en/quote/?openBom=1#rfq'} class="btn btn-outline btn-sm smat-tap-btn">
           {isEs ? 'Importar Excel / SAP →' : 'Import Excel / SAP →'}
         </a>
       </div>

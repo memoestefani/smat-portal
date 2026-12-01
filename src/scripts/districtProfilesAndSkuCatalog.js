@@ -3,6 +3,7 @@
  * Extraído por costura limpia LCOM4 desde workbenchBus.js (D8 / DEB-V31-05 / DEB-V34-07).
  */
 import atomicPartsJson from '../../data/atomic_parts.json' with { type: 'json' };
+import bomCatalogJson from '../../data/bom_catalog.json' with { type: 'json' };
 import { resolveBomPartSpecs } from './pumpAssemblyAndDriveEngine.js';
 import { sanitizePublicAtomicPartSpecs } from './vendorPassportAndTradeInController.js';
 
@@ -158,7 +159,22 @@ export const ATOMIC_PARTS_CATALOG = Object.fromEntries(
 export function resolveAtomicPartCode(rawCode = '') {
   if (!rawCode || typeof rawCode !== 'string') return null;
   const key = rawCode.trim().toUpperCase();
-  return ATOMIC_PARTS_CATALOG[key] || null;
+  if (ATOMIC_PARTS_CATALOG[key]) return ATOMIC_PARTS_CATALOG[key];
+  const bomAtom = (bomCatalogJson?.atoms || []).find(
+    (a) => String(a.part_number || '').toUpperCase() === key || String(a.atom_id || '').toUpperCase() === key
+  );
+  if (!bomAtom) return null;
+  return sanitizePublicAtomicPartSpecs({
+    ...bomAtom,
+    name_es: bomAtom.es_label,
+    name_en: bomAtom.en_label,
+    frame: (bomAtom.series_list && bomAtom.series_list[0]) || 'Serie AH',
+    metallurgy: bomAtom.material_code,
+    metallurgy_es: bomAtom.material_code,
+    metallurgy_en: bomAtom.material_code,
+    circuit: 'bombeo',
+    station: bomAtom.zone || 'Desgaste',
+  });
 }
 
 /**

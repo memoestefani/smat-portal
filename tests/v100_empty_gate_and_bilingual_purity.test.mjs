@@ -85,13 +85,21 @@ test('V100-C16..C22: Calculadoras opt-in, catálogo abierto 23+13 y Diagnóstico
   for (const [rel, accId] of [
     ['src/components/islands/PumpingAssistantStratum2.astro', 'bombeo-calculator-accordion'],
     ['src/components/islands/CycloneScreenIsland.astro', 'cyc-sim-accordion'],
+  ]) {
+    const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
+    const tag = src.match(new RegExp(`<(?:section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tag, `${rel} debe exponer calculadora visible #${accId} sin <details> cerrado`);
+  }
+  for (const [rel, accId] of [
     ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion'],
     ['src/components/islands/FlotationCalculatorIsland.astro', 'flot-sim-accordion'],
   ]) {
     const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
-    const tag = src.match(new RegExp(`<details[^>]*id="${accId}"[^>]*>`));
-    assert.ok(tag, `${rel} debe exponer <details id="${accId}"> cerrado`);
-    assert.equal(/\bopen\b/.test(tag[0]), false, `${rel} #${accId} no debe iniciar abierto`);
+    const tag = src.match(new RegExp(`<(?:details|section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tag, `${rel} debe declarar calculadora #${accId}`);
+    if (tag && tag[0].startsWith('<details')) {
+      assert.equal(/\bopen\b/.test(tag[0]), false, `${rel} #${accId} no debe iniciar abierto`);
+    }
   }
 
   const catSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/CatalogFacetedIsland.astro'), 'utf8');

@@ -1,7 +1,7 @@
 // tools/media_hygiene_guard.mjs — Compuerta Pura Cero-OEM y Congruencia Material-Visual (D03-C+, D04-C+, ARB-SMAT-71)
 // Sin I/O de disco: verifica nombres de archivo, firmas visual_brand_audit, material_class y unicidad source_sha256 pre-recorte.
 
-export const FORBIDDEN_BRAND_TOKENS = Object.freeze([
+const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'warman',
   'weir',
   'metso',
@@ -33,17 +33,17 @@ export const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'tamizador_cilindros_soporte_lab'
 ]);
 
-export const FORBIDDEN_VISUAL_AUDITS = Object.freeze([
+const FORBIDDEN_VISUAL_AUDITS = Object.freeze([
   'CAD_RENDER',
   'AI_GENERATED'
 ]);
 
-export const VALID_BRAND_AUDITS = Object.freeze([
+const VALID_BRAND_AUDITS = Object.freeze([
   'CLEAN_ZERO_OEM',
   'CROPPED_CLEAN_ZERO_OEM'
 ]);
 
-export const SKU_EXPECTED_MATERIAL_CLASS = Object.freeze({
+const SKU_EXPECTED_MATERIAL_CLASS = Object.freeze({
   'SMAT-PUMP-WETKIT-554': 'A05_METAL',
   'SMAT-PUMP-IMP-AH': 'A05_METAL',
   'SMAT-PUMP-LINERS-AH': 'BIMODAL_A05_OR_R55',
@@ -69,7 +69,7 @@ export const SKU_EXPECTED_MATERIAL_CLASS = Object.freeze({
   'SMAT-PUMP-VERT-SP': 'VERTICAL_SLURRY_PUMP'
 });
 
-export function findForbiddenBrandToken(text) {
+function findForbiddenBrandToken(text) {
   const lower = String(text || '').toLowerCase();
   for (const token of FORBIDDEN_BRAND_TOKENS) {
     if (lower.includes(token)) {
@@ -112,6 +112,40 @@ export function assertEntryHygiene(entry, expectedMaterialClass, contextLabel) {
       `[E_MATERIAL_CLASS_MISMATCH] ${contextLabel} declara '${entry.material_class}' pero el SKU exige '${expectedMaterialClass}'`
     );
   }
+  const keyLower = String(contextLabel || '').toLowerCase();
+  if ((keyLower.includes('028') || keyLower.includes('029')) && entry.material_class !== 'EXPELLER_DRY_SEAL') {
+    throw new Error(
+      `[E_EXPELLER_ELASTOMER_FORBIDDEN] ${contextLabel} es sello centrífugo metálico (EXPELLER_DRY_SEAL), nunca '${entry.material_class}'`
+    );
+  }
+}
+
+export function assertUniqueAtomicMediaAndPhysicalCheck(atomicResults, specAtomicMap, minHamming = 8) {
+  assertUniqueSourceSha256(atomicResults);
+  for (const [code, spec] of Object.entries(specAtomicMap || {})) {
+    if (spec?.verified_by_physical_check !== true) {
+      throw new Error(`[E_UNVERIFIED_PHYSICAL_ATOM] atomic_parts[${code}] requiere verified_by_physical_check: true`);
+    }
+  }
+  for (let i = 0; i < atomicResults.length; i += 1) {
+    for (let j = i + 1; j < atomicResults.length; j += 1) {
+      const a = atomicResults[i];
+      const b = atomicResults[j];
+      if (!a.dhash64 || !b.dhash64) continue;
+      let diff = BigInt(`0x${a.dhash64}`) ^ BigInt(`0x${b.dhash64}`);
+      let dist = 0;
+      while (diff > 0n) {
+        dist += Number(diff & 1n);
+        diff >>= 1n;
+      }
+      if (dist < minHamming) {
+        throw new Error(
+          `[E_ATOMIC_DHASH_CLONE] Atomos ${a.code} y ${b.code} visualmente gemelos (Hamming=${dist} < ${minHamming})`
+        );
+      }
+    }
+  }
+  return { checkedAtomic: atomicResults.length, minHamming };
 }
 
 export function assertUniqueSourceSha256(entries) {

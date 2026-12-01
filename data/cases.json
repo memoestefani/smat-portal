@@ -10,12 +10,12 @@
       "discipline_en": "Slurry Pumping",
       "location_es": "Distrito Minero de Durango (1,200 t/d)",
       "location_en": "Durango Mining District (1,200 t/d)",
-      "condition_es": "Lodos de descarga de molino de bolas al 52% de sólidos en peso, gravedad específica 1.68, presencia de partículas angulares de cuarzo d80 de 180 micrones. Falla recurrente del impulsor anterior a los 20-22 días por corte hidrodinámico en zona de álabes traseros.",
-      "condition_en": "Ball mill discharge slurry at 52% solids by weight, specific gravity 1.68, d80 180 microns angular silica solids. Pre-existing impellers suffered severe hydrodynamic erosion within 20-22 operational days.",
-      "solution_es": "Instalación de impulsor cerrado de 5 álabes en aleación Alto Cromo A05 (dureza 665 HB) con verificación dimensional 1:1 sobre plantilla maestra en Durango y ajuste milimétrico exterior de claro axial a 0.75 mm.",
-      "solution_en": "Installation of 5-vane closed High Chrome A05 impeller (665 HB hardness) with 1:1 dimensional verification on master gauge in Durango and external axial clearance set to 0.75 mm.",
-      "result_es": "Campaña operativa extendida a 54 días continuos sin pérdida de presión en hidrociclones. Reducción de 2.5 paros no programados de línea al mes.",
-      "result_en": "Operating campaign extended to 54 continuous days with sustained cyclone classification head. Unscheduled monthly maintenance shutdowns reduced by 2.5 events."
+      "condition_es": "Descarga de molino de bolas al 52% de sólidos, SG 1.68 y cuarzo angular d80 de 180 µm. El impulsor previo fallaba cada 20-22 días en los álabes traseros.",
+      "condition_en": "Ball mill discharge slurry at 52% solids, SG 1.68, and d80 180 µm angular quartz. Previous impellers wore out every 20-22 days at rear pump-out vanes.",
+      "solution_es": "Impulsor cerrado de 5 álabes en Alto Cromo A05 (665 HB). Cotejado 1:1 en Durango con claro axial ajustado a 0.75 mm.",
+      "solution_en": "5-vane closed High Chrome A05 impeller (665 HB). Matched 1:1 on master gauge in Durango with front axial clearance set to 0.75 mm.",
+      "result_es": "Campaña extendida a 54 días continuos sin perder presión a ciclones. Reducción de 2.5 paros no programados por mes.",
+      "result_en": "Campaign extended to 54 continuous days with steady cyclone pressure. Reduced unscheduled shutdowns by 2.5 events per month."
     },
     {
       "id": "caso_flotacion_zacatecas",
@@ -23,12 +23,12 @@
       "discipline_en": "Mineral Flotation",
       "location_es": "Distrito Minero de Zacatecas (800 t/d)",
       "location_en": "Zacatecas Mining District (800 t/d)",
-      "condition_es": "Bancos de celdas de flotación de 100 ft³ para circuito de sulfuros de plomo y zinc. Desgaste severo del estator y vibración en el eje central debido a reactivos colectores ácidos y alta turbulencia, provocando caída en la recuperación de plata.",
-      "condition_en": "100 ft³ flotation cell banks in a lead-zinc sulfide circuit. Severe stator wear and shaft vibration from aggressive collector reagents causing diminished silver metallurgical recovery.",
-      "solution_es": "Suministro de mecanismo suspendido completo con eje maquinado en acero bonificado 4140, rodamientos oscilantes sellados y conjunto rotor-estator vulcanizado en elastómero de alto módulo anti-abrasión química.",
-      "solution_en": "Supply of complete suspended mechanism with 4140 alloy steel shaft, double spherical bearings, and high-modulus molded rubber rotor-disperser assembly.",
-      "result_es": "Inducción homogénea de burbujas en todo el volumen de celda y reducción del consumo de energía motriz en 11%. Incremento medido de +1.4% en recuperación metalúrgica de concentrado.",
-      "result_en": "Homogeneous bubble induction across cell volume and 11% motor power reduction. Verified +1.4% increase in metallurgical concentrate recovery."
+      "condition_es": "Celdas de flotación de 100 ft³ para sulfuros de plomo y zinc. Desgaste severo de estator y vibración en flecha con caída en recuperación de plata.",
+      "condition_en": "100 ft³ flotation cells in Pb-Zn sulfide circuit. Severe stator wear and shaft vibration reduced silver metallurgical recovery.",
+      "solution_es": "Mecanismo suspendido con flecha SAE 4140, rodamientos sellados y kit rotor-estator en elastómero anti-abrasivo.",
+      "solution_en": "Suspended mechanism with SAE 4140 alloy shaft, sealed bearings, and molded abrasion-resistant rubber rotor-disperser kit.",
+      "result_es": "Dispersión homogénea de burbujas y 11% menos consumo motriz. Ganancia medida de +1.4% en recuperación de concentrado.",
+      "result_en": "Homogeneous bubble dispersion and 11% lower motor draw. Verified +1.4% gain in concentrate recovery."
     },
     {
       "id": "caso_filtracion_chihuahua",
@@ -36,12 +36,12 @@
       "discipline_en": "Tailings Filtration",
       "location_es": "Operación Subterránea en Chihuahua",
       "location_en": "Underground Mining Operation in Chihuahua",
-      "condition_es": "Transición operativa hacia presa de jales secos (dry stacking). Filtración de colas finales con alta fracción de lamas finas (< 35 micrones) que causaban cegado rápido de telas y tortas con humedad excesiva (> 19%) inestables para apilamiento.",
-      "condition_en": "Operational transition to dry stack tailings. High ultrafine slime content (< 35 microns) in tailings slurry causing rapid cloth blinding and wet, uncompactable filter cakes (> 19% moisture).",
-      "solution_es": "Optimización del paquete de filtración con placas de membrana de alta resistencia a 16 bar y telas de polipropileno monofilamento con sellado perimetral térmico por corte láser.",
-      "solution_en": "Filtration package optimization featuring 16 bar membrane squeeze plates and laser-cut heat-sealed monofilament polypropylene filter cloths.",
-      "result_es": "Humedad residual de torta reducida a 12.8%, permitiendo compactación geotécnica inmediata en depósito seco y recuperación de 140 m³/día de agua clara de proceso.",
-      "result_en": "Residual cake moisture reduced to 12.8%, enabling immediate dry stack geotechnical compaction and recovery of 140 m³/day of clarified process water."
+      "condition_es": "Lamas finas (< 35 µm) en jales secos saturaban las lonas rápido. La torta salía con > 19% de humedad, inestable para apilamiento.",
+      "condition_en": "Ultrafine slimes (< 35 µm) in dry stack tailings blinded cloths rapidly. Residual cake moisture exceeded 19%, failing stacking stability.",
+      "solution_es": "Placas de membrana a 16 bar y telas monofilamento de polipropileno con sellado térmico perimetral.",
+      "solution_en": "16 bar membrane squeeze plates with heat-sealed monofilament polypropylene filter cloths.",
+      "result_es": "Humedad de torta bajó a 12.8% para apilamiento seco directo. Recuperación de 140 m³/día de agua clara de proceso.",
+      "result_en": "Filter cake moisture dropped to 12.8% for direct dry stacking. Recovered 140 m³/day of clarified process water."
     }
   ]
 }

@@ -51,13 +51,13 @@ export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', ca
     ? String(atomicPart.part_number || atomicPart.code).toUpperCase()
     : String(sku?.atomic_codes?.[0] || sku?.id || 'SMAT').toUpperCase();
   const baseName = isAtomic
-    ? `${code} — ${isEs ? atomicPart.name_es : (atomicPart.name_en || atomicPart.name_es)}`
+    ? `${code} — ${isEs ? (atomicPart.name_es || atomicPart.es_label) : (atomicPart.name_en || atomicPart.en_label || atomicPart.name_es || atomicPart.es_label)}`
     : String(isEs ? sku?.title_es : (sku?.title_en || sku?.title_es));
   const description = isAtomic
-    ? String((isEs ? atomicPart.summary_es : atomicPart.summary_en) || (isEs ? sku?.summary_es : sku?.summary_en) || '')
+    ? String((isEs ? (atomicPart.summary_es || atomicPart.notes_es) : (atomicPart.summary_en || atomicPart.notes_es)) || (isEs ? sku?.summary_es : sku?.summary_en) || '')
     : String((isEs ? sku?.summary_es : (sku?.summary_en || sku?.summary_es)) || '');
   const material = isAtomic
-    ? String((isEs ? atomicPart.metallurgy_es : atomicPart.metallurgy_en) || atomicPart.metallurgy || '')
+    ? String((isEs ? atomicPart.metallurgy_es : atomicPart.metallurgy_en) || atomicPart.metallurgy || atomicPart.material_code || '')
     : String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || sku?.default_material || '');
   const hardness = isAtomic
     ?String((isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) || (isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '')

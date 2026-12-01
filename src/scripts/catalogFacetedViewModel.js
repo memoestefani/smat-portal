@@ -14,6 +14,9 @@ import {
 } from './districtProfilesAndSkuCatalog.js';
 import {
   AVENUE_METADATA,
+  getBomCatalog,
+  getBomCompositeKits,
+  getBomPumpSeries,
   getQuickProductsByAvenue,
   verifyCatalogReferentialIntegrity,
   verifyDiagramSurjectivity,
@@ -27,7 +30,7 @@ import { buildWizardUrl } from './workbenchBus.js';
 
 const CATALOG_ATOMIC_PARTS_COUNT = Array.isArray(ATOMIC_PARTS_CATALOG)
   ? ATOMIC_PARTS_CATALOG.length
-  : 13;
+  : Object.keys(ATOMIC_PARTS_CATALOG || {}).length;
 
 function formatCatalogRange(val, locale = 'es') {
   if (!Array.isArray(val) || val.length < 2) return String(val ?? '');
@@ -40,14 +43,14 @@ function formatCatalogRange(val, locale = 'es') {
 }
 
 const CATALOG_FAMILY_CHIPS = Object.freeze([
-  { id: 'all', labelEs: 'Todas las Líneas (19)', labelEn: 'All Lines (19)' },
+  { id: 'all', labelEs: 'Todas las Líneas', labelEn: 'All Lines' },
   { id: 'bombeo', labelEs: 'Bombas y Extremo Húmedo', labelEn: 'Pumps & Wet-End' },
   { id: 'sello_potencia', labelEs: 'Sello Expulsor y Soporte', labelEn: 'Expeller Seal & Bearing' },
   { id: 'clasificacion', labelEs: 'Hidrociclones y Cribas', labelEn: 'Cyclones & Screens' },
   { id: 'flotacion', labelEs: 'Flotación', labelEn: 'Flotation' },
   { id: 'filtracion', labelEs: 'Filtros Prensa', labelEn: 'Filter Presses' },
   { id: 'control', labelEs: 'Metrología y Balanzas', labelEn: 'Metrology & Scales' },
-  { id: 'tamices', labelEs: 'Tamices ASTM E11 y Ro-Tap', labelEn: 'ASTM E11 Sieves & Ro-Tap' },
+  { id: 'tamices', labelEs: 'Tamices ASTM E11 y Tamizado', labelEn: 'ASTM E11 Sieves & Shakers' },
 ]);
 
 /**
@@ -251,8 +254,12 @@ export function buildCatalogFacetedViewModel({
     },
   ];
 
+  const bomCatalog = getBomCatalog();
   return {
     atomicPartsCount: CATALOG_ATOMIC_PARTS_COUNT,
+    bomAtomsCount: bomCatalog?.counts?.atoms_count || (bomCatalog?.atoms?.length || 0),
+    bomSeries: getBomPumpSeries(),
+    bomKits: getBomCompositeKits(),
     wetEndMaterialsList,
     quickByAvenue,
     avenueMetaMap,

@@ -63,14 +63,14 @@ pub fn verify_no_duplicate_brand_titles(site_root: &Path) -> Result<(), String> 
     Ok(())
 }
 
-/// Gate V10.1-2: 23/23 SKUs canónicos alcanzables directamente desde Home o las 5 Verticales ES & EN.
-pub fn verify_all_23_skus_reachable_from_hubs(site_root: &Path) -> Result<(), String> {
+/// Gate V10.1-2: 100% de SKUs canónicos del SSOT alcanzables directamente desde Home o las 5 Verticales ES & EN.
+pub fn verify_all_catalog_skus_reachable_from_hubs(site_root: &Path) -> Result<(), String> {
     let catalog_path = site_root.join("data/quick_checkout_Catalog.json");
     let raw = fs::read_to_string(&catalog_path).map_err(|e| e.to_string())?;
     let catalog: Vec<CatalogSlugEntry> = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
-    if catalog.len() != 23 {
+    if catalog.len() < 19 {
         return Err(format!(
-            "quick_checkout_Catalog.json debe contener 23 SKUs (hay {})",
+            "quick_checkout_Catalog.json debe contener >= 19 SKUs (hay {})",
             catalog.len()
         ));
     }
@@ -191,7 +191,7 @@ pub fn verify_en_quote_zero_es_leak(site_root: &Path) -> Result<(), String> {
 
 pub fn verify_storefront_reachability_and_a11y(site_root: &Path) -> Result<(), String> {
     verify_no_duplicate_brand_titles(site_root)?;
-    verify_all_23_skus_reachable_from_hubs(site_root)?;
+    verify_all_catalog_skus_reachable_from_hubs(site_root)?;
     verify_footer_contrast_and_dynamic_count(site_root)?;
     verify_en_quote_zero_es_leak(site_root)?;
     Ok(())

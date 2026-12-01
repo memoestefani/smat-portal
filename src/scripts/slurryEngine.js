@@ -387,4 +387,35 @@ export function computeSelectionOrderCodeHash(payload = {}) {
 export { calculateUrethaneScreenPartitionWeibull, calculateFlotationGorainKineticRate } from './mechanicalAndSeparationEngine.js';
 export { evaluateCentrifugalSealPressureBalance } from './pumpingSealAndTribologyCalculators.js';
 export { MARCY_STANDARD_RINGS, ASTM_E11_SIEVE_TABLE, selectOptimalMaterial, calculateMarcyScaleReading, calculateGyMinimumSampleMass, recommendAstmSieveSeries, WET_END_MATERIAL_MATRIX, WET_END_MATERIAL_KITS } from './tribologyAndCompatibilityEngine.js';
+export const PART_ROLE_MATERIAL_MATRIX = Object.freeze({
+  expeller: ['A05', 'A49', 'D21'],
+  expeller_ring: ['A05', 'A49', 'D21'],
+  volute: ['A05', 'A49'],
+  impeller: ['A05', 'A49', 'R55', 'PU'],
+  throatbush: ['A05', 'A49', 'R55', 'PU'],
+  cover_plate_liner: ['R55', 'PU', 'U01'],
+  frame_plate_liner: ['R55', 'PU', 'U01'],
+  frame_plate_liner_insert: ['A05', 'A49'],
+  frame_plate: ['D21', 'G01'],
+  cover_plate: ['D21', 'G01'],
+  shaft_sleeve: ['C21', '420'],
+  bearing_assembly: ['SAE4140', 'D21', 'G01'],
+  filtration_plate: ['PP'],
+});
+
+/**
+ * Compuerta cerrada Material × Pieza (D03): prohíbe mezclas físicamente inválidas
+ * (ej. Expeller 028/029 en elastómero R55/PU o Cover Plate Liner en A05).
+ * @param {string} partRole
+ * @param {string} materialCode
+ * @returns {boolean}
+ */
+export function isValidMaterialForPartRole(partRole = '', materialCode = '') {
+  const role = String(partRole || '').trim().toLowerCase();
+  const mat = String(materialCode || '').trim().toUpperCase();
+  const allowed = PART_ROLE_MATERIAL_MATRIX[role];
+  if (!allowed) return true;
+  return allowed.includes(mat);
+}
+
 export { PUMP_ASSEMBLY_STATIONS, PUMP_554_ASSEMBLY_STATIONS, PUMP_554_BOM_14_PARTS, evaluatePumpAssemblySequence, evaluateWetEndAssemblyInterference, DRIVE_ARRANGEMENT_CATALOG, selectBearingFrameByPowerAndRpm, calculateDriveAndBearingKinematics, DRIVE_ARRANGEMENTS, calculateDriveKinematics, calculateMarcyScale, evaluateHybridWetEndConfiguration, resolveBomPartSpecs } from './pumpAssemblyAndDriveEngine.js';

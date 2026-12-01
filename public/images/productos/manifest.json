@@ -2,7 +2,7 @@
   "schema_version": "v7.0",
   "hygiene_version": "v9.0-zero-oem",
   "exif_stripped_all": true,
-  "generated_at": "2026-11-30T20:16:43.986Z",
+  "generated_at": "2026-12-01T21:22:22.441Z",
   "width": 640,
   "height": 480,
   "hd_width": 1200,
@@ -254,17 +254,17 @@
       "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-hd.webp",
       "fileName": "mecanismo-suspendido-flotacion-18sp.webp",
       "hdFileName": "mecanismo-suspendido-flotacion-18sp-hd.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "tanque_acondicionador_puente_15hp.jpg",
-      "source_sha256": "491c13c8562d12a63aea40b24b174113b5347b6f93795f96b63ed28ff75d0768",
+      "sourceRoot": "memo",
+      "sourceRelPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/celda tanque.JPG",
+      "source_sha256": "c4f79f79d71fa67ab699ae31eb7318d20401ee3961990ad1fc308dba7ea5795b",
       "material_class": "FLOTATION_MECHANISM",
-      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "bytes": 23262,
-      "hd_bytes": 52020,
-      "sha256": "3f095a75cd739cd99e02c02ccfec28f5b7ed62283442df506b4a153fa7042736",
-      "dhash64": "e526a34d78337b6b",
-      "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
-      "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "bytes": 9298,
+      "hd_bytes": 21908,
+      "sha256": "edb4532b44f61e01769cd0d4a7563fed03102f45c3d4a115b8a8aadada6e11e0",
+      "dhash64": "13b178f9f1e1e1f0",
+      "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
+      "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
     },
     {
       "id": "SMAT-LAB-MARCY-1000",
@@ -812,28 +812,28 @@
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
         "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-hd.webp",
-        "bytes": 23262,
-        "hd_bytes": 52020,
-        "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
-        "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
+        "bytes": 9298,
+        "hd_bytes": 21908,
+        "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
+        "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
       },
       {
         "slot": "v2",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp",
         "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2-hd.webp",
-        "bytes": 18080,
-        "hd_bytes": 41520,
-        "captionEs": "Celda y tanque agitador 2000×2000 con puente motriz 15 HP",
-        "captionEn": "2000×2000 agitation tank cell with 15 HP drive bridge"
+        "bytes": 8418,
+        "hd_bytes": 20606,
+        "captionEs": "Mecanismo suspendido de flotación con rotor, flecha vertical y puente motriz",
+        "captionEn": "Suspended flotation mechanism with rotor, vertical shaft and drive bridge"
       },
       {
         "slot": "v3",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v3.webp",
         "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v3-hd.webp",
-        "bytes": 40406,
-        "hd_bytes": 90240,
-        "captionEs": "Cabezal reductor pesado, flecha vertical y volante de elevación",
-        "captionEn": "Heavy-duty geared drive head, vertical shaft and lifting handwheel"
+        "bytes": 23262,
+        "hd_bytes": 52020,
+        "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
+        "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
       }
     ],
     "SMAT-LAB-MARCY-1000": [
@@ -1149,10 +1149,10 @@
         "slot": "v3",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v3.webp",
         "hd_src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v3-hd.webp",
-        "bytes": 33626,
-        "hd_bytes": 71900,
-        "captionEs": "Paquete de bombeo y vacío industrial montado sobre patín metálico",
-        "captionEn": "Skid-mounted plant pump and vacuum package prepared for dispatch"
+        "bytes": 42108,
+        "hd_bytes": 90446,
+        "captionEs": "Bomba vertical cantilever para cárcamo sin sello sumergido ni agua de sellado",
+        "captionEn": "Cantilever vertical sump pump without submerged shaft seal or gland water"
       }
     ]
   },
@@ -1287,8 +1287,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_d3147_impulsor_4x3_a05.jpg",
       "source_sha256": "77937246d7fd60b25e886a25fb5e0350f7ce63f516dda8ccf9148770824a7b7f",
+      "verified_by_physical_check": true,
       "bytes": 23572,
-      "sha256": "08146a6a80cfe67c7c4c5e067e3f6617bad0ab6efb647c29edb4379fee34a7be"
+      "sha256": "08146a6a80cfe67c7c4c5e067e3f6617bad0ab6efb647c29edb4379fee34a7be",
+      "dhash64": "70e9d4a4b0a8d870"
     },
     {
       "code": "e4147",
@@ -1298,8 +1300,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_e4147_impulsor_6x4_a05.jpg",
       "source_sha256": "0b2fd2488a5b052a676f23b13e7efcb1cd8a4722a9f561a247f80894ca9e428f",
+      "verified_by_physical_check": true,
       "bytes": 17346,
-      "sha256": "163c3aff55df5a4de66cd15791c81bf95ff903df15e47854403150889579d7bb"
+      "sha256": "163c3aff55df5a4de66cd15791c81bf95ff903df15e47854403150889579d7bb",
+      "dhash64": "6060e0f171707060"
     },
     {
       "code": "f6147",
@@ -1309,8 +1313,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_f6147_impulsor_8x6.jpg",
       "source_sha256": "0ad2920ebcd9203501b4f467e9498ec192a8ca04d467ef74c8bee5c688688c85",
+      "verified_by_physical_check": true,
       "bytes": 40138,
-      "sha256": "9fc7ca2a07616f58883b852e678af57e58ddaf63459e76dbe51dad9cf263e3a2"
+      "sha256": "9fc7ca2a07616f58883b852e678af57e58ddaf63459e76dbe51dad9cf263e3a2",
+      "dhash64": "c1c8c4c4d4d0f1f1"
     },
     {
       "code": "dam028",
@@ -1320,8 +1326,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_dam028_anillo_expulsor_4x3.jpg",
       "source_sha256": "180ac9ef04c8ffd9c8a188c8eb4f375f6516dbbdf20456f42a1ee70693772e27",
+      "verified_by_physical_check": true,
       "bytes": 7468,
-      "sha256": "b37acc803ac540e8f024178cdd0036a5159c81f6888ab0266e2868b9e635a437"
+      "sha256": "b37acc803ac540e8f024178cdd0036a5159c81f6888ab0266e2868b9e635a437",
+      "dhash64": "d0869dd3f3f3e8f6"
     },
     {
       "code": "eam028",
@@ -1331,8 +1339,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_eam028_anillo_expulsor_6x4.jpg",
       "source_sha256": "c4320031ce7f8ee74a5f4797e6b1f43a570e0f4fac199494431feb7740308fdf",
+      "verified_by_physical_check": true,
       "bytes": 38562,
-      "sha256": "bf5ed8ee85230b556e2957858566614fecfc26e26e944dfbb29ebc82baad54ca"
+      "sha256": "bf5ed8ee85230b556e2957858566614fecfc26e26e944dfbb29ebc82baad54ca",
+      "dhash64": "ded29bb9d8ff9f8e"
     },
     {
       "code": "e4083",
@@ -1342,8 +1352,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_e4083_plato_succion_6x4.jpg",
       "source_sha256": "d8013695b6152be8a8fb03b862f6c24ce64eacc91179faff8f1adac7572e9867",
+      "verified_by_physical_check": true,
       "bytes": 17458,
-      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d"
+      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d",
+      "dhash64": "d8b9b93939393193"
     },
     {
       "code": "d075c21",
@@ -1353,8 +1365,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_d075c21_camisa_flecha.jpg",
       "source_sha256": "a4c26cd79e5f82794c9f6c7ae44cc427106c50556783144ffdbab671e15e1c95",
+      "verified_by_physical_check": true,
       "bytes": 23126,
-      "sha256": "eaae8dea2e59952fef7f1909588ce4bcd7e1164d5dd515a4b61f7a4c4663f4c5"
+      "sha256": "eaae8dea2e59952fef7f1909588ce4bcd7e1164d5dd515a4b61f7a4c4663f4c5",
+      "dhash64": "c3c4abc4c6cfd89d"
     },
     {
       "code": "dam005",
@@ -1364,8 +1378,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_dam005_cartucho_rodamientos.jpg",
       "source_sha256": "cdec305a2f2e3b2508e6f92b0831e82beccdcc41ae3841cc3b258cb2e42f272f",
+      "verified_by_physical_check": true,
       "bytes": 29200,
-      "sha256": "33a2677581a08563151c6e3574f3a72a44ae2ac5cac51dee756a8a3374f52c60"
+      "sha256": "33a2677581a08563151c6e3574f3a72a44ae2ac5cac51dee756a8a3374f52c60",
+      "dhash64": "efceceeae8cecede"
     },
     {
       "code": "e4132",
@@ -1375,8 +1391,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_e4132_plato_posterior_6x4.jpg",
       "source_sha256": "448ed2c8495d6c7bcbc79670c5a7e652ca8d3a78966a2676446569a5b0e67b5d",
+      "verified_by_physical_check": true,
       "bytes": 41036,
-      "sha256": "8795937f54a8662c0f2e43c2ff2e965aff58f91258921b8b46519a4b430d5f34"
+      "sha256": "8795937f54a8662c0f2e43c2ff2e965aff58f91258921b8b46519a4b430d5f34",
+      "dhash64": "b0da9eb0d0f2f8fe"
     },
     {
       "code": "d3110",
@@ -1386,8 +1404,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_d3110_voluta_4x3_a05.jpg",
       "source_sha256": "d0d88c022bd348398d68d8ca10c3a382d8b6166fe657b97ef30d10faa0fee34f",
+      "verified_by_physical_check": true,
       "bytes": 35848,
-      "sha256": "3b2ac28033276001c141f9e3fd97e43a9043807f0a89b70a561fd9ab45467b60"
+      "sha256": "3b2ac28033276001c141f9e3fd97e43a9043807f0a89b70a561fd9ab45467b60",
+      "dhash64": "27f8d6c292c4e183"
     },
     {
       "code": "d4018",
@@ -1397,8 +1417,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_d4018_forro_succion_4x3.jpg",
       "source_sha256": "61f065df94db20909c880f759ecbaf6617b4dd7d22c4fc65b3b7d00758d823c3",
+      "verified_by_physical_check": true,
       "bytes": 20452,
-      "sha256": "cf8465f122dac8036e8fa80e2983526c7e47d2c223613112b28b9140c268a705"
+      "sha256": "cf8465f122dac8036e8fa80e2983526c7e47d2c223613112b28b9140c268a705",
+      "dhash64": "3770daf28c9cdce8"
     },
     {
       "code": "d4028",
@@ -1408,8 +1430,10 @@
       "sourceRoot": "curada",
       "sourceRelPath": "parte_d4028_expulsor_6x4_amarillo.jpeg",
       "source_sha256": "8d860c25b93fd0004b06ef9fdbf53b71ce31e6f514b63c524329f14b79b961db",
+      "verified_by_physical_check": true,
       "bytes": 13038,
-      "sha256": "800598cbcfe9dc7936b922420b33136dc6c07e5357d14bd153bc09d1c527c454"
+      "sha256": "800598cbcfe9dc7936b922420b33136dc6c07e5357d14bd153bc09d1c527c454",
+      "dhash64": "9898f870e0c07968"
     },
     {
       "code": "d4029",
@@ -1419,63 +1443,75 @@
       "sourceRoot": "fotos",
       "sourceRelPath": "expeller expeller ring/IMG-20210224-WA0020.jpeg",
       "source_sha256": "603b64d73018574ef444cf32e9762cf06f337334aac4b50b2fa0abc561763bfd",
+      "verified_by_physical_check": true,
       "bytes": 24174,
-      "sha256": "01f79f2ba08f872b76d4baece0438d6671d3585eadd13c48db1665b608394ee3"
+      "sha256": "01f79f2ba08f872b76d4baece0438d6671d3585eadd13c48db1665b608394ee3",
+      "dhash64": "b87975b496b9af8a"
     },
     {
       "code": "e4018",
       "partNumber": "E4018",
       "fileName": "e4018.webp",
       "src": "/images/partes/e4018.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "parte_d4018_forro_succion_4x3.jpg",
-      "source_sha256": "61f065df94db20909c880f759ecbaf6617b4dd7d22c4fc65b3b7d00758d823c3",
-      "bytes": 20452,
-      "sha256": "cf8465f122dac8036e8fa80e2983526c7e47d2c223613112b28b9140c268a705"
+      "sourceRoot": "fotos",
+      "sourceRelPath": "COVER PLATE LINER/IMG-20220314-WA0041.jpg",
+      "source_sha256": "4f6a7ea23dda3c0061f41064717c8225a1e459cf832148c53fa7370960431de9",
+      "verified_by_physical_check": true,
+      "bytes": 17870,
+      "sha256": "76793d6482ed4e1eac394559d69ff9309b20cbd0751154c6dce742dd4fc1eaea",
+      "dhash64": "e1c89c9c9c9cdcec"
     },
     {
       "code": "e4036",
       "partNumber": "E4036",
       "fileName": "e4036.webp",
       "src": "/images/partes/e4036.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "parte_e4083_plato_succion_6x4.jpg",
-      "source_sha256": "d8013695b6152be8a8fb03b862f6c24ce64eacc91179faff8f1adac7572e9867",
-      "bytes": 17458,
-      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d"
+      "sourceRoot": "fotos",
+      "sourceRelPath": "FRAME PLATE LINER/IMG-20220110-WA0000.jpg",
+      "source_sha256": "186c49bbeb0152ac59b0195daddae02f91014cd6215247a5f122ee8c24292b8d",
+      "verified_by_physical_check": true,
+      "bytes": 36924,
+      "sha256": "72834181fb727d93213bec6ce4a94f04162b73b6554333a57d1d1b21b69b70a2",
+      "dhash64": "6468d9cd4e1a4ac6"
     },
     {
       "code": "e4075",
       "partNumber": "E4075",
       "fileName": "e4075.webp",
       "src": "/images/partes/e4075.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "parte_d075c21_camisa_flecha.jpg",
-      "source_sha256": "a4c26cd79e5f82794c9f6c7ae44cc427106c50556783144ffdbab671e15e1c95",
-      "bytes": 23126,
-      "sha256": "eaae8dea2e59952fef7f1909588ce4bcd7e1164d5dd515a4b61f7a4c4663f4c5"
+      "sourceRoot": "memo",
+      "sourceRelPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/Pin sleeves.jpg",
+      "source_sha256": "99231b7a91a348a53ed9998077a5861ace307923c5ae54ff3c25c8151144ed4e",
+      "verified_by_physical_check": true,
+      "bytes": 12312,
+      "sha256": "e34018ece1f6e2f58db803b4cb1a5241b38b20c22f8fab042da0a0b9dfb2fecf",
+      "dhash64": "034464e57b98e4e4"
     },
     {
       "code": "b150",
       "partNumber": "B150",
       "fileName": "b150.webp",
       "src": "/images/partes/b150.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "parte_e4083_plato_succion_6x4.jpg",
-      "source_sha256": "d8013695b6152be8a8fb03b862f6c24ce64eacc91179faff8f1adac7572e9867",
-      "bytes": 17458,
-      "sha256": "7b80434b74c3b3db785a4751bd9f125fc26e1c956cf1544dd54c0d74def3ec5d"
+      "sourceRoot": "fotos",
+      "sourceRelPath": "TROAHT BUSH/IMG-20220110-WA0003.jpg",
+      "source_sha256": "b491c71d3ad4e0893049e9d15bcc1e614ee584a664e866ab9645a8885758cc7c",
+      "verified_by_physical_check": true,
+      "bytes": 36084,
+      "sha256": "4fa4e2cd805da7d2c553d343583198ced8c9614ee85b7616124560a07080e113",
+      "dhash64": "615e9386a6b2d3f6"
     },
     {
       "code": "eam005",
       "partNumber": "EAM005",
       "fileName": "eam005.webp",
       "src": "/images/partes/eam005.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "parte_dam005_cartucho_rodamientos.jpg",
-      "source_sha256": "cdec305a2f2e3b2508e6f92b0831e82beccdcc41ae3841cc3b258cb2e42f272f",
-      "bytes": 29200,
-      "sha256": "33a2677581a08563151c6e3574f3a72a44ae2ac5cac51dee756a8a3374f52c60"
+      "sourceRoot": "fotos",
+      "sourceRelPath": "assembly AH Y hh/Complete Bearing Assembly smat minerals.jpg",
+      "source_sha256": "8b12640141dc89f466492330cdec30377575b995e47e51e755e86ef3f2a5f651",
+      "verified_by_physical_check": true,
+      "bytes": 25340,
+      "sha256": "7798e1a3dc826f387df53b0b98e516dc6cab6d62cd237981cc70859c156209a7",
+      "dhash64": "ad46e2d8d8703b13"
     }
   ]
 }

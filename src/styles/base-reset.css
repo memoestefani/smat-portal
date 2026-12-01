@@ -178,3 +178,17 @@
     }
   }
 }
+
+@layer components {
+  .smat-sf-btn-add,
+  .smat-sf-btn-detail,
+  .smat-buy-cta,
+  .smat-nav-cta,
+  .smat-slug-link-primary,
+  .smat-slug-link-secondary,
+  .bom-explosion-add-btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+

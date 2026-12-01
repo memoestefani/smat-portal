@@ -33,15 +33,12 @@ const tcoRows = PUMPING_TCO_ROWS;
         </h2>
       </div>
 
-      <details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion">
-        <summary class="wb-progressive-summary">
-          <span>
-            {isEs
-              ? 'Validar tu selección con calculadora técnica (Hidráulica, Aleación, Sello y 5-5-4)'
-              : 'Validate your selection with technical calculator (Hydraulics, Alloy, Seal & 5-5-4)'}
-          </span>
-          <span>▾</span>
-        </summary>
+      <section class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" aria-labelledby="bombeo-calc-title">
+        <h3 id="bombeo-calc-title" class="wb-progressive-summary">
+          {isEs
+            ? '¿No sabes si tu pulpa requiere Alto Cromo A05 o Hule R55? Calcula aquí'
+            : 'Unsure whether your slurry requires A05 High Chrome or R55 Rubber? Size it here'}
+        </h3>
         <div class="smat-mt-sm">
           <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
             <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
@@ -123,7 +120,7 @@ const tcoRows = PUMPING_TCO_ROWS;
               </ol>
               <div class="smat-cta-row smat-mt-sm">
                 <a href={isEs ? '/catalogo/#fichas-atomicas' : '/en/catalog/#fichas-atomicas'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Ver 13 Refacciones por Código (fotos y CAD) →' : 'View 13 Part Number Spares (photos & CAD) →'}
+                  {isEs ? 'Ver 18+ Refacciones por Código (fotos y CAD) →' : 'View 18+ Part Number Spares (photos & CAD) →'}
                 </a>
                 <a href={`${quoteBase}?circuito=bombeo&equipo=kit_wet_end#rfq`} class="btn btn-primary smat-buy-cta smat-tap-btn">
                   {isEs ? 'Cotizar Lote Húmedo 5-5-4 →' : 'Quote 5-5-4 Wet-End Lot →'}
@@ -132,15 +129,15 @@ const tcoRows = PUMPING_TCO_ROWS;
             </section>
           </div>
         </div>
-      </details>
+      </section>
 
       {showVerticalShell && (
         <details class="bombeo-circuit-drawer smat-mt-sm" id="bombeo-catalog-disclosure">
           <summary class="bombeo-circuit-drawer__summary">
             <span>
               {isEs
-                ? 'Kits 5-5-4 por Material y enlace a 13 Refacciones por Código'
-                : '5-5-4 Material Kits & link to 13 Part Number Spares'}
+                ? 'Kits 5-5-4 por Material y enlace a 18+ Refacciones por Código'
+                : '5-5-4 Material Kits & link to 18+ Part Number Spares'}
             </span>
             <span class="bombeo-circuit-drawer__badge">
               {isEs ? 'VER KITS 5-5-4 ▾' : 'VIEW 5-5-4 KITS ▾'}
@@ -179,7 +176,7 @@ const tcoRows = PUMPING_TCO_ROWS;
               </div>
               <div class="smat-cta-row smat-mt-sm">
                 <a href={isEs ? '/catalogo/#fichas-atomicas' : '/en/catalog/#fichas-atomicas'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Explorar 13 Refacciones por Código (fotos y CAD) →' : 'Browse 13 Part Number Spares (photos & CAD) →'}
+                  {isEs ? 'Explorar 18+ Refacciones por Código (fotos y CAD) →' : 'Browse 18+ Part Number Spares (photos & CAD) →'}
                 </a>
               </div>
             </div>

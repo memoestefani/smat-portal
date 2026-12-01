@@ -26,6 +26,7 @@ function walkHtml(dir) {
 
 test('SLICE-I18N-01/02/04: SSOT data/i18n_routes.json alimenta BaseLayout, sitemapHreflang y Footer espejo', () => {
   const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
+  assert.ok(routesDoc.bom_code_route_template?.es === '/catalogo/{code}/' && routesDoc.bom_code_route_template?.en === '/en/catalog/{code}/');
   assert.ok(Array.isArray(routesDoc.static_pairs) && routesDoc.static_pairs.length >= 16);
 
   const esSet = new Set();
@@ -79,6 +80,7 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
 
 test('SLICE-I18N-05/06/07: SW smat-pwa-v13.0 sincronizado, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
   const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
+  assert.ok(routesDoc.bom_code_route_template?.es === '/catalogo/{code}/' && routesDoc.bom_code_route_template?.en === '/en/catalog/{code}/');
   const swSrc = fs.readFileSync(path.join(SITE_ROOT, 'public/sw.js'), 'utf8');
   assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v13.0'"));
   for (const pair of routesDoc.static_pairs) {

@@ -10,14 +10,9 @@
     --font-family-serif: var(--smat-font-editorial);
     --font-family-mono: var(--smat-font-mono);
 
-    --radius-sm: var(--smat-radius-sm);
     --radius-md: var(--smat-radius-md);
     --radius-lg: var(--smat-radius-lg);
     --radius-pill: var(--smat-radius-pill, 9999px);
-
-    --shadow-sm: var(--smat-shadow-sm);
-    --shadow-md: var(--smat-shadow-md);
-    --shadow-lg: var(--smat-shadow-lg);
   }
 }
 
@@ -398,20 +393,6 @@
   /* --- SOLAR LIGHT-FIRST WCAG AAA & HIDDEN INVARIANT (PRD v3.2 / ARB-SMAT-31..32 / D3-V45 / ARB-SMAT-57) --- */
   :root {
     --smat-tap-min: 48px;
-    --smat-solar-bg: #f8fafc;
-    --smat-solar-surface: #ffffff;
-    --smat-solar-ink: #0f172a;
-    --smat-solar-muted: #334155;
-    --smat-solar-border: #cbd5e1;
-    --smat-solar-accent: #7c2d12;
-    --smat-solar-amber-bg: #fffbeb;
-    --smat-solar-amber-ink: #7c2d12;
-    --smat-solar-amber-border: #92400e;
-    --smat-solar-emerald: #064e3b;
-    --smat-solar-emerald-bg: #ecfdf5;
-    --smat-solar-emerald-ink: #064e3b;
-    --smat-solar-emerald-border: #059669;
-    --smat-solar-sky-ink: #0c4a6e;
   }
 }
 
@@ -821,7 +802,7 @@
     align-items: center;
     gap: 0.35rem;
     font-weight: 700;
-    min-height: 44px;
+    min-height: 48px;
     cursor: pointer;
   }
 
@@ -1020,8 +1001,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 44px;
-        min-width: 44px;
+        min-height: 48px;
+        min-width: 68px;
         padding: 0.45rem 0.78rem;
         border-radius: 8px;
         font-size: 0.8rem;

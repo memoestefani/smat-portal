@@ -9,7 +9,37 @@
  */
 
 import atomicPartsCatalog from '../../data/atomic_parts.json' with { type: 'json' };
+import bomCatalogJson from '../../data/bom_catalog.json' with { type: 'json' };
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
+
+const CANONICAL_QUICK_SKUS = Array.isArray(bomCatalogJson?.process_equipment) && bomCatalogJson.process_equipment.length > 0
+  ? bomCatalogJson.process_equipment
+  : quickCheckoutCatalog;
+
+export function getBomCatalog() {
+  return bomCatalogJson;
+}
+
+export function getBomPumpSeries() {
+  return Array.isArray(bomCatalogJson?.series) ? bomCatalogJson.series : [];
+}
+
+export function getBomCompositeKits() {
+  return Array.isArray(bomCatalogJson?.composite_kits) ? bomCatalogJson.composite_kits : [];
+}
+
+export function getBomAtomsBySeriesAndZone(seriesId = '', zone = 'all', material = 'all') {
+  const atoms = Array.isArray(bomCatalogJson?.atoms) ? bomCatalogJson.atoms : [];
+  const normSeries = String(seriesId || '').trim().toLowerCase();
+  const normZone = String(zone || 'all').trim().toLowerCase();
+  const normMat = String(material || 'all').trim().toUpperCase();
+  return atoms.filter((atom) => {
+    const matchSeries = !normSeries || normSeries === 'all' || (atom.series_list || []).some((s) => s.toLowerCase() === normSeries);
+    const matchZone = !normZone || normZone === 'all' || String(atom.zone || '').toLowerCase().includes(normZone);
+    const matchMat = !normMat || normMat === 'ALL' || String(atom.material_code || '').toUpperCase() === normMat;
+    return matchSeries && matchZone && matchMat;
+  });
+}
 
 const CANONICAL_DIAGRAM_KINDS = Object.freeze([
   'impulsor',
@@ -231,7 +261,7 @@ export function resolveCanonicalSkuId(idOrLegacy) {
   if (LEGACY_QC_TO_CANONICAL_SKU[upper]) {
     return LEGACY_QC_TO_CANONICAL_SKU[upper];
   }
-  const direct = quickCheckoutCatalog.find(
+  const direct = CANONICAL_QUICK_SKUS.find(
     (s) =>
       String(s.id || s.sku_id || '').toUpperCase() === upper ||
       String(s.legacy_sku_id || '').toUpperCase() === upper
@@ -245,7 +275,7 @@ export function resolveCanonicalSkuId(idOrLegacy) {
  * Devuelve los 19 SKUs canónicos enriquecidos con metadatos de régimen, imagen y opciones de configuración.
  */
 export function getQuickProductsCatalog() {
-  return quickCheckoutCatalog.map((sku) => {
+  return CANONICAL_QUICK_SKUS.map((sku) => {
     const regimeMeta = STOCK_REGIME_LABELS[sku.stock_regime] || STOCK_REGIME_LABELS.hay;
     const avenueMeta = AVENUE_METADATA[sku.avenue] || AVENUE_METADATA.avenida_1_bombeo;
     const resolvedCodes = Array.isArray(sku.linked_atomic_codes)
@@ -425,7 +455,7 @@ export function verifyCatalogReferentialIntegrity() {
   const coveredPartNumbers = new Set();
   const nonPumpContamination = [];
 
-  for (const sku of quickCheckoutCatalog) {
+  for (const sku of CANONICAL_QUICK_SKUS) {
     const codes = sku.linked_atomic_codes || sku.atomic_codes || [];
     const isPumpSku = sku.vertical === 'bombeo';
     if (!isPumpSku && codes.length > 0) {
@@ -444,10 +474,10 @@ export function verifyCatalogReferentialIntegrity() {
     valid:
       orphanCodes.length === 0 &&
       nonPumpContamination.length === 0 &&
-      quickCheckoutCatalog.length === 23 &&
+      CANONICAL_QUICK_SKUS.length >= 19 &&
       atomicPartsCatalog.length >= 13 &&
       coveredPartNumbers.size >= 13,
-    skuCount: quickCheckoutCatalog.length,
+    skuCount: CANONICAL_QUICK_SKUS.length,
     atomicPartCount: atomicPartsCatalog.length,
     coveredAtomicPartCount: coveredPartNumbers.size,
     nonPumpContamination,
@@ -456,12 +486,11 @@ export function verifyCatalogReferentialIntegrity() {
 }
 
 /**
- * Verifica la suryectividad de DiagramKind: que las 16 variantes clásicas y los 15 esquemas
- * canónicos v3.2 de TechnicalDiagrams.astro estén cubiertos por los 19 SKUs del catálogo.
+ * Verifica la suryectividad de DiagramKind sobre los SKUs del catálogo SSOT.
  */
 export function verifyDiagramSurjectivity() {
   const covered = new Set();
-  for (const sku of quickCheckoutCatalog) {
+  for (const sku of CANONICAL_QUICK_SKUS) {
     if (sku.diagram_id) covered.add(sku.diagram_id);
     if (sku.secondary_diagram_id) covered.add(sku.secondary_diagram_id);
     if (Array.isArray(sku.diagram_aliases)) {

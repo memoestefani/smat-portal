@@ -7,6 +7,7 @@
  * Patron inspirado en `sandeshbagmare/columncheck`.
  */
 
+import { searchBilingualCatalogMatches } from './catalogOmniboxSearch.js';
 import { verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
 import { getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { parseUrlContextParams } from './urlContextAndPartCodeParser.js';
@@ -107,6 +108,26 @@ export function parseBomPasteInput(rawText = '') {
         nameEn: smatDecoded.decodedPart.roleEn || parsed.codeToken,
         unitWeightKg: 14,
         circuit: smatDecoded.circuit || 'bombeo',
+      });
+      continue;
+    }
+
+    // 4. Búsqueda bilingüe ES/EN por código BOM de cajas, tornillería E62 o nombre OC en inglés/español
+    const cleanedDesc = line.replace(/\b\d+\s*(?:pzas?|pcs?|ea|units?)?\s*$/i, '').trim();
+    const { items: bilingHits } = searchBilingualCatalogMatches(parsed.codeToken.length >= 3 ? parsed.codeToken : cleanedDesc, 'es');
+    const bomExact = bilingHits.find(
+      (h) => h.code === parsed.codeToken.toUpperCase() || (cleanedDesc.length >= 4 && !/unknown|invalid/i.test(cleanedDesc))
+    );
+    if (bomExact) {
+      matched.push({
+        skuId: bomExact.kind === 'sku' ? bomExact.code : 'SMAT-PUMP-WETKIT-554',
+        atomicCode: bomExact.kind === 'atomic' ? bomExact.code : undefined,
+        qty: parsed.qty,
+        source: 'BOM_BILINGUAL_MATCH',
+        nameEs: bomExact.titleEs || bomExact.title,
+        nameEn: bomExact.titleEn || bomExact.title,
+        unitWeightKg: bomExact.weightKg || 12,
+        circuit: bomExact.circuit || 'bombeo',
       });
       continue;
     }

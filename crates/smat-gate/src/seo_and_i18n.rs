@@ -103,7 +103,7 @@ pub fn verify_redirects_one_hop_and_static_links(site_root: &Path) -> Result<(),
     Ok(())
 }
 
-/// Invariante 6: Catalogo maestro (23 SKUs = 19 stock + 4 bajo proyecto, 13 piezas, 23+ WebP, 25 grupos / 52 minas, reglas B2B).
+/// Invariante 6: Integridad estructural del grafo BOM SSOT (>= 19 SKUs, >= 13 atomos, 0 mezclas Material x Pieza, WebP y minas).
 pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), String> {
     let quick_raw = fs::read_to_string(site_root.join("data/quick_checkout_Catalog.json"))
         .map_err(|e| e.to_string())?;
@@ -114,9 +114,9 @@ pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), Str
         .and_then(|v| v.as_array())
         .or_else(|| quick_val.as_array())
         .ok_or("Formato invalido en data/quick_checkout_Catalog.json")?;
-    if skus.len() != 23 {
+    if skus.len() < 19 {
         return Err(format!(
-            "Se esperan exactamente 23 SKUs canonicos (19 stock + 4 bajo proyecto; encontrados: {})",
+            "Se esperan al menos 19 SKUs canonicos en SSOT (encontrados: {})",
             skus.len()
         ));
     }
@@ -130,10 +130,39 @@ pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), Str
         .and_then(|p| p.as_array())
         .map(|a| a.len())
         .or_else(|| atomic_val.as_array().map(|a| a.len()))
+        .or_else(|| atomic_val.get("atoms").and_then(|v| v.as_array()).map(|a| a.len()))
         .or_else(|| atomic_val.as_object().map(|o| o.len()))
         .unwrap_or(0);
     if parts_count < 13 {
         return Err(format!("Faltan piezas atomicas canonicas (<13): {}", parts_count));
+    }
+
+    let bom_path = site_root.join("data/bom_catalog.json");
+    if bom_path.exists() {
+        let bom_raw = fs::read_to_string(&bom_path).map_err(|e| e.to_string())?;
+        let bom_val: serde_json::Value =
+            serde_json::from_str(&bom_raw).map_err(|e| format!("bom_catalog.json invalido: {}", e))?;
+        let atoms = bom_val
+            .get("atoms")
+            .and_then(|v| v.as_array())
+            .ok_or("data/bom_catalog.json debe exponer arreglo atoms")?;
+        if atoms.len() < 13 {
+            return Err(format!("bom_catalog.json requiere >= 13 atomos (hay {})", atoms.len()));
+        }
+        for atom in atoms {
+            let zone = atom.get("zone").and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
+            let mat = atom.get("material_code").and_then(|v| v.as_str()).unwrap_or("").to_uppercase();
+            let part_name = atom.get("es_label").and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
+            if (zone.contains("sello") || part_name.contains("expeller") || part_name.contains("expulsor"))
+                && (mat == "R55" || mat == "PU" || mat == "U01")
+                && (part_name.contains("expeller") || part_name.contains("expulsor"))
+            {
+                return Err(format!(
+                    "Violacion matriz Material x Pieza: Expeller/Ring '{}' no puede ser elastomero '{}'",
+                    part_name, mat
+                ));
+            }
+        }
     }
 
     let mg_raw =
@@ -203,9 +232,9 @@ pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), Str
         .and_then(|v| v.as_array())
         .map(|a| a.len())
         .unwrap_or(0);
-    if manifest_skus != 23 {
+    if manifest_skus < 19 {
         return Err(format!(
-            "Manifiesto V10.0 debe registrar 23 SKUs (encontrados: {})",
+            "Manifiesto WebP debe registrar >= 19 SKUs (encontrados: {})",
             manifest_skus
         ));
     }

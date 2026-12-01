@@ -10,7 +10,12 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { assertSiblingVerticalDhashSeparation, assertUniqueSourceSha256, validateMediaGallerySpec } from './media_hygiene_guard.mjs';
+import {
+  assertSiblingVerticalDhashSeparation,
+  assertUniqueAtomicMediaAndPhysicalCheck,
+  assertUniqueSourceSha256,
+  validateMediaGallerySpec
+} from './media_hygiene_guard.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -312,6 +317,7 @@ export async function generateAllProductWebpImages() {
     }
     const sourceSha256 = sha256File(srcPath);
     const webpBuffer = await processPhotoToWebp(srcPath, spec);
+    const dhash64 = await computeImageDHash64(webpBuffer);
     const fileName = `${code}.webp`;
     const outPath = path.join(PARTES_DIR, fileName);
     fs.writeFileSync(outPath, webpBuffer);
@@ -324,11 +330,14 @@ export async function generateAllProductWebpImages() {
       sourceRoot: spec.root,
       sourceRelPath: spec.relPath,
       source_sha256: sourceSha256,
+      verified_by_physical_check: spec.verified_by_physical_check === true,
       bytes: webpBuffer.length,
-      sha256: crypto.createHash('sha256').update(webpBuffer).digest('hex')
+      sha256: crypto.createHash('sha256').update(webpBuffer).digest('hex'),
+      dhash64
     });
   }
   pruneOrphanWebps(PARTES_DIR, keepPartesFiles);
+  assertUniqueAtomicMediaAndPhysicalCheck(atomicResults, specDoc.atomic_parts, 8);
 
   const galleriesBySku = {};
   for (const slide of allProductSlides) {

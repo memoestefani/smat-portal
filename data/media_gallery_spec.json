@@ -432,6 +432,32 @@
       "slides": [
         {
           "slot": "primary",
+          "root": "memo",
+          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/celda tanque.JPG",
+          "fit": "cover",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "FLOTATION_MECHANISM",
+          "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
+          "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
+        },
+        {
+          "slot": "v2",
+          "root": "memo",
+          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/mecanismo.JPG",
+          "fit": "contain",
+          "background": {
+            "r": 241,
+            "g": 245,
+            "b": 249,
+            "alpha": 1
+          },
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "FLOTATION_MECHANISM",
+          "captionEs": "Mecanismo suspendido de flotación con rotor, flecha vertical y puente motriz",
+          "captionEn": "Suspended flotation mechanism with rotor, vertical shaft and drive bridge"
+        },
+        {
+          "slot": "v3",
           "root": "curada",
           "relPath": "tanque_acondicionador_puente_15hp.jpg",
           "fit": "cover",
@@ -445,32 +471,6 @@
           "material_class": "FLOTATION_MECHANISM",
           "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
           "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
-        },
-        {
-          "slot": "v2",
-          "root": "fotos",
-          "relPath": "tanuqes/tanque  15hp 2000x200.jpg",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "FLOTATION_MECHANISM",
-          "captionEs": "Celda y tanque agitador 2000×2000 con puente motriz 15 HP",
-          "captionEn": "2000×2000 agitation tank cell with 15 HP drive bridge"
-        },
-        {
-          "slot": "v3",
-          "root": "fotos",
-          "relPath": "MECANIZMO ESPESADOR/IMG-20220126-WA0036.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "FLOTATION_MECHANISM",
-          "captionEs": "Cabezal reductor pesado, flecha vertical y volante de elevación",
-          "captionEn": "Heavy-duty geared drive head, vertical shaft and lifting handwheel"
         }
       ]
     },
@@ -1002,13 +1002,13 @@
         },
         {
           "slot": "v3",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/bomba nash2 vacio.jpg",
+          "root": "fotos",
+          "relPath": "bOMBA lODOS vERTICAL/bomba verti.jpg",
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "VERTICAL_SLURRY_PUMP",
-          "captionEs": "Paquete de bombeo y vacío industrial montado sobre patín metálico",
-          "captionEn": "Skid-mounted plant pump and vacuum package prepared for dispatch"
+          "captionEs": "Bomba vertical cantilever para cárcamo sin sello sumergido ni agua de sellado",
+          "captionEn": "Cantilever vertical sump pump without submerged shaft seal or gland water"
         }
       ]
     }
@@ -1149,77 +1149,88 @@
       "relPath": "parte_d3147_impulsor_4x3_a05.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "e4147": {
       "root": "curada",
       "relPath": "parte_e4147_impulsor_6x4_a05.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "f6147": {
       "root": "curada",
       "relPath": "parte_f6147_impulsor_8x6.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "dam028": {
       "root": "curada",
       "relPath": "parte_dam028_anillo_expulsor_4x3.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL"
+      "material_class": "EXPELLER_DRY_SEAL",
+      "verified_by_physical_check": true
     },
     "eam028": {
       "root": "curada",
       "relPath": "parte_eam028_anillo_expulsor_6x4.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL"
+      "material_class": "EXPELLER_DRY_SEAL",
+      "verified_by_physical_check": true
     },
     "e4083": {
       "root": "curada",
       "relPath": "parte_e4083_plato_succion_6x4.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "d075c21": {
       "root": "curada",
       "relPath": "parte_d075c21_camisa_flecha.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE"
+      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE",
+      "verified_by_physical_check": true
     },
     "dam005": {
       "root": "curada",
       "relPath": "parte_dam005_cartucho_rodamientos.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "SAE4140_DUCTILE_IRON"
+      "material_class": "SAE4140_DUCTILE_IRON",
+      "verified_by_physical_check": true
     },
     "e4132": {
       "root": "curada",
       "relPath": "parte_e4132_plato_posterior_6x4.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "R55_ELASTOMER",
+      "verified_by_physical_check": true
     },
     "d3110": {
       "root": "curada",
       "relPath": "parte_d3110_voluta_4x3_a05.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "d4018": {
       "root": "curada",
       "relPath": "parte_d4018_forro_succion_4x3.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "BIMODAL_A05_OR_R55"
+      "material_class": "R55_ELASTOMER",
+      "verified_by_physical_check": true
     },
     "d4028": {
       "root": "curada",
@@ -1232,7 +1243,8 @@
         "heightRatio": 0.28
       },
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL"
+      "material_class": "EXPELLER_DRY_SEAL",
+      "verified_by_physical_check": true
     },
     "d4029": {
       "root": "fotos",
@@ -1245,42 +1257,48 @@
         "heightRatio": 0.42
       },
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL"
+      "material_class": "EXPELLER_DRY_SEAL",
+      "verified_by_physical_check": true
     },
     "e4018": {
-      "root": "curada",
-      "relPath": "parte_d4018_forro_succion_4x3.jpg",
+      "root": "fotos",
+      "relPath": "COVER PLATE LINER/IMG-20220314-WA0041.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "R55_ELASTOMER",
+      "verified_by_physical_check": true
     },
     "e4036": {
-      "root": "curada",
-      "relPath": "parte_e4083_plato_succion_6x4.jpg",
+      "root": "fotos",
+      "relPath": "FRAME PLATE LINER/IMG-20220110-WA0000.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "R55_ELASTOMER",
+      "verified_by_physical_check": true
     },
     "e4075": {
-      "root": "curada",
-      "relPath": "parte_d075c21_camisa_flecha.jpg",
+      "root": "memo",
+      "relPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/Pin sleeves.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE"
+      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE",
+      "verified_by_physical_check": true
     },
     "b150": {
-      "root": "curada",
-      "relPath": "parte_e4083_plato_succion_6x4.jpg",
+      "root": "fotos",
+      "relPath": "TROAHT BUSH/IMG-20220110-WA0003.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL"
+      "material_class": "A05_METAL",
+      "verified_by_physical_check": true
     },
     "eam005": {
-      "root": "curada",
-      "relPath": "parte_dam005_cartucho_rodamientos.jpg",
+      "root": "fotos",
+      "relPath": "assembly AH Y hh/Complete Bearing Assembly smat minerals.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "SAE4140_DUCTILE_IRON"
+      "material_class": "SAE4140_DUCTILE_IRON",
+      "verified_by_physical_check": true
     }
   }
 }

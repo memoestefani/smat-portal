@@ -50,11 +50,14 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
         decoding="async"
         class="smat-diag-thumb"
       />
-      <span class="diag-station-chip smat-diag-float-badge">
-        {isEs ? `Pieza de reemplazo SMAT · ${humanCircuit}` : `SMAT replacement part · ${humanCircuit}`}
-      </span>
     </div>
   )}
+
+  <div class="diag-meta-row">
+    <span class="diag-station-chip">
+      {isEs ? `Refacción SMAT · ${humanCircuit}` : `SMAT spare · ${humanCircuit}`}
+    </span>
+  </div>
 
   <div class="diag-header">
     <span class="pulsing-dot pulsing-dot-amber"></span>
@@ -90,10 +93,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
     </div>
   )}
 
-  <details class="diag-actions-drawer">
-    <summary class="diag-actions-summary">
-      {isEs ? `Ver fundamento técnico y cotizar · Caso 0${idx + 1} ▾` : `View technical basis & quote · Mode 0${idx + 1} ▾`}
-    </summary>
+  <div class="diag-actions-direct">
     <div class="diag-threshold-strip" data-diag-threshold={item.threshold} data-station-id={item.stationIdLabel}>
       <span class="diag-station-chip">{humanCircuit}</span>
       <span class="diag-threshold-chip">{isEs ? 'Umbral Físico:' : 'Physical Threshold:'} {item.threshold}</span>
@@ -121,7 +121,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
             href={isEs ? `/cotizar/?sku=${encodeURIComponent(skuCode)}#rfq` : `/en/quote/?sku=${encodeURIComponent(skuCode)}#rfq`}
             class="diag-station-chip smat-diag-link"
           >
-            SKU: {skuCode}
+            BOM: {skuCode}
           </a>
         ))}
       </div>
@@ -156,7 +156,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
         {isEs ? 'Cotizar Refacción →' : 'Quote Spares →'}
       </a>
     </div>
-  </details>
+  </div>
 </article>
 
 <style>
@@ -189,9 +189,8 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
   .smat-diag-buy-meta { display: flex; flex-direction: column; font-size: 0.76rem; line-height: 1.25; }
   .smat-diag-buy-meta strong { color: #7c2d12; font-family: var(--smat-font-mono, monospace); }
   .smat-diag-buy-meta span { color: #0f172a; font-weight: 600; }
-  .diag-actions-drawer { border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 0.35rem 0.75rem 0.75rem; }
-  .diag-actions-summary { min-height: 48px; min-width: 48px; width: 100%; padding: 0.55rem 0.25rem; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 800; color: #7c2d12; cursor: pointer; list-style: none; }
-  .diag-actions-summary::-webkit-details-marker { display: none; }
+  .diag-meta-row { margin: 0.65rem 0 0.35rem; }
+  .diag-actions-direct { border-top: 1px solid #e2e8f0; padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.65rem; }
   .smat-diag-pills-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
   .smat-diag-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0.45rem 0.75rem; text-decoration: none; }
   .diag-footer { display: flex; flex-wrap: wrap; gap: 0.75rem; border-top: 1px solid var(--smat-border-light); padding-top: 1rem; }

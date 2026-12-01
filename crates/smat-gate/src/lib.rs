@@ -72,9 +72,9 @@ pub fn run_all_checks(site_root: &Path) -> Vec<GateReport> {
             "OK: 301s deterministas 1-hop y cero enlaces rotos.",
         ),
         make_gate_report(
-            "6. Integridad 23 SKUs (19+4 Proyecto), 13 Piezas Atomicas, 52 Minas y 23+ WebP",
+            "6. Integridad Grafo BOM SSOT (>= 19 SKUs, >= 13 Atomos, 52 Minas, WebP Unicos)",
             seo_and_i18n::verify_catalog_mining_groups_and_webp(site_root),
-            "OK: Catalogo canonico 23 SKUs, grupos mineros y assets WebP verificados.",
+            "OK: Catalogo BOM SSOT, matriz Material x Pieza, grupos mineros y WebP verificados.",
         ),
         make_gate_report(
             "7. Limites Fisicos y Termicos (R55 <= 70 C, SiC <= 28.0 m/s)",
@@ -102,9 +102,9 @@ pub fn run_all_checks(site_root: &Path) -> Vec<GateReport> {
             "OK: Checkout /cotizar/ ligero, plano y con IDs unicos.",
         ),
         make_gate_report(
-            "12. V10.1 Alcanzabilidad 23/23, Titulo Unico, Contraste Footer y /en/quote/ Puro",
+            "12. V10.1 Alcanzabilidad 100% SSOT, Titulo Unico, Contraste Footer y /en/quote/ Puro",
             storefront_reachability_and_a11y::verify_storefront_reachability_and_a11y(site_root),
-            "OK: 0 titulos duplicados, 23/23 SKUs alcanzables, Footer WCAG y /en/quote/ sin fugas.",
+            "OK: 0 titulos duplicados, 100% SKUs SSOT alcanzables, Footer WCAG y /en/quote/ sin fugas.",
         ),
     ]
 }

@@ -38,12 +38,92 @@ export function initPumpAssemblyReport(root = typeof document !== 'undefined' ? 
     const xrayLayer = section.querySelector('[data-layer="xray-wear"]');
     const orderHashBadge = section.querySelector('[data-selection-order-hash]');
     const rows = section.querySelectorAll('[data-bom-row]');
+    const ssotRows = Array.from(section.querySelectorAll('[data-bom-ssot-row]'));
+    const seriesBtns = Array.from(section.querySelectorAll('[data-bom-series-btn]'));
+    const zoneBtns = Array.from(section.querySelectorAll('[data-bom-zone-btn]'));
+    const ssotCountEl = section.querySelector('[data-bom-ssot-count]');
+    const fastenerKitBtn = section.querySelector('[data-add-fastener-kit]');
+    const fastenerStatusEl = section.querySelector('[data-fastener-kit-status]');
     const bomLinks = section.querySelectorAll('[data-bom-quote-link]');
     const stationCtas = section.querySelectorAll('[data-station-cta]');
     const lotCta = section.querySelector('.assembly-report__lot-cta');
     const svgBranches = section.querySelectorAll('[data-svg-branch]');
     let activeBranch = 'metal';
     let activeMaterialKey = 'alto_cromo_cr27';
+    let activeSeries = 'all';
+    let activeZone = 'all';
+
+    const applySsotBomFilter = () => {
+      let visibleCount = 0;
+      ssotRows.forEach((row) => {
+        const seriesTags = (row.getAttribute('data-series-tags') || 'all').split('|');
+        const rowZone = row.getAttribute('data-zone') || '';
+        const rowFamily = row.getAttribute('data-material-family') || 'METAL';
+        const matchSeries = activeSeries === 'all' || seriesTags.includes('all') || seriesTags.includes(activeSeries);
+        const matchZone = activeZone === 'all' || rowZone === activeZone;
+        const matchBranch = activeMaterialKey === 'all'
+          || (activeMaterialKey === 'hule_natural' && rowFamily === 'ELASTOMER')
+          || (activeMaterialKey === 'alto_cromo_cr27' && rowFamily === 'METAL')
+          || activeMaterialKey === 'hybrid_a05_r55'
+          || activeMaterialKey === 'ceramica_sic';
+        const show = matchSeries && matchZone && matchBranch;
+        row.style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+      if (ssotCountEl) {
+        ssotCountEl.textContent = isEnDoc
+          ? `Showing ${visibleCount} BOM codes`
+          : `Mostrando ${visibleCount} códigos BOM`;
+      }
+    };
+
+    seriesBtns.forEach((btn) => {
+      if (btn.dataset.bomSeriesBound === '1') return;
+      btn.dataset.bomSeriesBound = '1';
+      btn.addEventListener('click', () => {
+        activeSeries = btn.getAttribute('data-bom-series-btn') || 'all';
+        seriesBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applySsotBomFilter();
+      });
+    });
+
+    zoneBtns.forEach((btn) => {
+      if (btn.dataset.bomZoneBound === '1') return;
+      btn.dataset.bomZoneBound = '1';
+      btn.addEventListener('click', () => {
+        activeZone = btn.getAttribute('data-bom-zone-btn') || 'all';
+        zoneBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applySsotBomFilter();
+      });
+    });
+
+    if (fastenerKitBtn && fastenerKitBtn.dataset.bomFastenerBound !== '1') {
+      fastenerKitBtn.dataset.bomFastenerBound = '1';
+      fastenerKitBtn.addEventListener('click', () => {
+        const fastenerRows = ssotRows.filter((row) => {
+          const isFast = row.getAttribute('data-is-fastener') === 'true';
+          const tags = (row.getAttribute('data-series-tags') || 'all').split('|');
+          return isFast && (activeSeries === 'all' || tags.includes('all') || tags.includes(activeSeries));
+        });
+        fastenerRows.forEach((row) => {
+          const addBtn = row.querySelector('[data-add-tray-sku]');
+          if (addBtn && typeof addBtn.click === 'function') addBtn.click();
+        });
+        if (fastenerStatusEl) {
+          fastenerStatusEl.textContent = isEnDoc
+            ? `Added ${fastenerRows.length} fasteners to quote tray`
+            : `${fastenerRows.length} tornillos agregados a cotización`;
+        }
+      });
+    }
 
     const slider = section.querySelector('[data-clearance-slider]');
     const b2Select = section.querySelector('[data-clearance-b2]');
@@ -247,6 +327,8 @@ export function initPumpAssemblyReport(root = typeof document !== 'undefined' ? 
             || (selectedBranch === 'hybrid_a05_r55' && rowBranch === 'hule_natural');
           row.style.display = visible ? '' : 'none';
         });
+        if (selectedBranch === 'all') activeMaterialKey = 'all';
+        applySsotBomFilter();
 
         svgBranches.forEach((g) => {
           const gBranch = g.getAttribute('data-svg-branch');
@@ -277,6 +359,7 @@ export function initPumpAssemblyReport(root = typeof document !== 'undefined' ? 
           : (nextState ? 'Rayos X de Desgaste: ACTIVO' : 'Rayos X de Desgaste: OCULTO');
       });
     }
+    applySsotBomFilter();
     updateClearanceSimulation();
     initializedCount += 1;
   });

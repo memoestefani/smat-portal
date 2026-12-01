@@ -12,6 +12,7 @@ interface Props {
   sku: any;
   lang: 'es' | 'en';
   title: string;
+  altLangSubtitle?: string;
   baseTitle: string;
   isAtomic: boolean;
   displayCode: string;
@@ -29,6 +30,7 @@ const {
   sku,
   lang = 'es',
   title,
+  altLangSubtitle = '',
   baseTitle,
   isAtomic,
   displayCode,
@@ -84,6 +86,11 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 
   <div>
     <h1 class="smat-slug-h1 smat-slug-pdp-title">{title}</h1>
+    {isEs && altLangSubtitle && (
+      <p class="smat-slug-oc-subtitle">
+        PO / OC: {altLangSubtitle}
+      </p>
+    )}
     {isAtomic && (
       <p class="smat-slug-coupled-note">
         <a href={parentSkuSlug} class="smat-slug-nav-link">
@@ -217,6 +224,13 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 
 <style>
   @layer components {
+    .smat-slug-oc-subtitle {
+      margin: 0.1rem 0 0.2rem 0;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.3;
+    }
     .smat-slug-specs-compact dt {
       display: inline;
       font-weight: 700;

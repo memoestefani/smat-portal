@@ -1,20 +1,18 @@
 // @ts-check
 /**
- * catalogOmniboxSearch.js
- * ---------------------------------------------------------------------------
- * Omnibox B2B de 1 línea para Portada y Header ES/EN (`SLICE-V10-C09`):
- * - Busca sobre los 23 SKUs canónicos (19 stock + 4 bajo proyecto) + 13 piezas atómicas en `<= 150 ms`.
- * - Invoca silenciosamente `verifyDropInEquivalence` (FNV-1a, 0 raíces OEM)
- *   cuando la consulta parece un código de 5+ caracteres.
- * - Cero lecturas/escrituras en `localStorage` (preserva lista blanca V5.9).
+ * catalogOmniboxSearch.js — Buscador Omnibox Bilingüe ES/EN con Alias de OC y Catálogo BOM SSOT (`SLICE-BOM-A14`)
+ * - Normaliza consultas ES/EN sin depender de espacios/guiones ("throat bush" = "throatbush" = "E4083" = "cuello de succion").
+ * - Busca sobre los SKUs de proceso y los 91+ átomos reales de `bom_catalog.json`.
+ * - Muestra resultado bilingüe inline (ES + término técnico EN de OC).
+ * - Ofrece cotizar código bajo pedido cuando el término corresponde a referencia histórica externa (`oem_lookup_index.json`).
+ * - Cero lecturas/escrituras en `localStorage`.
  */
 
-import atomicPartsCatalog from '../../data/atomic_parts.json' with { type: 'json' };
 import { verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
-import { getQuickProductsCatalog } from './quickProductsCatalog.js';
+import { getBomCatalog, getQuickProductsCatalog } from './quickProductsCatalog.js';
 
 /**
- * Normaliza un texto para comparación insensible a acentos y mayúsculas.
+ * Normaliza un texto para comparación insensible a acentos, mayúsculas y signos.
  * @param {string} raw
  * @returns {string}
  */
@@ -23,57 +21,103 @@ function normalizeSearchText(raw) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
 
 /**
- * Ejecuta búsqueda unificada sobre 19 SKUs + 13 piezas atómicas + Drop-In FNV-1a.
+ * Forma compacta alfanumérica para emparejar compuestos como "throat bush" vs "throatbush".
+ * @param {string} raw
+ * @returns {string}
+ */
+function compactAlnumToken(raw) {
+  return normalizeSearchText(raw).replace(/\s+/g, '');
+}
+
+/** @type {Array<[string, string[]]>} */
+const OC_SYNONYM_GROUPS = [
+  ['throatbush', ['throat bush', 'throatbush', 'throat bushing', 'cuello de succion', '083', 'e4083']],
+  ['coverplateliner', ['cover plate liner', 'cover liner', 'cpl', 'forro tapa succion', 'forro de tapa', '017', '018', 'enlainado']],
+  ['frameplateliner', ['frame plate liner', 'frame liner', 'fpl', 'fpli', 'forro plato posterior', 'inserto plato', '036', '041', 'enlainado']],
+  ['frameplate', ['frame plate', 'plato armazon', 'plato posterior', '032']],
+  ['volute', ['volute', 'voluta', 'volute liner', 'carcasa interior', '110']],
+  ['impeller', ['impeller', 'impulsor', 'impeller 5 vane', '5 alabes', '147']],
+  ['expellerring', ['expeller ring', 'expeller', 'anillo expulsor', 'expulsor', '028', '029']],
+  ['shaftsleeve', ['shaft sleeve', 'camisa de flecha', 'camisa flecha', 'casquillo', '075']],
+  ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '009']],
+  ['slurrypump', ['slurry pump', 'bomba de lodos', 'bombas para lodos', 'refacciones bombas para lodos', 'ah']],
+];
+
+/**
+ * Expande tokens de búsqueda usando alias bilingües de órdenes de compra (OC).
+ * @param {string} rawQuery
+ * @returns {{ tokens: string[], expandedCompact: string[] }}
+ */
+function expandQueryAliases(rawQuery) {
+  const norm = normalizeSearchText(rawQuery);
+  const compact = compactAlnumToken(rawQuery);
+  const tokens = norm.split(/\s+/).filter(Boolean);
+  const expandedCompact = [compact].filter(Boolean);
+  for (const [canonicalKey, group] of OC_SYNONYM_GROUPS) {
+    if (group.some((alias) => compact.includes(compactAlnumToken(alias)) || norm.includes(alias))) {
+      expandedCompact.push(canonicalKey, ...group.map(compactAlnumToken));
+    }
+  }
+  return { tokens, expandedCompact: [...new Set(expandedCompact)] };
+}
+
+/**
+ * Busca coincidencias bilingües ES/EN en SKUs de proceso y átomos BOM (`bom_catalog.json`).
  * @param {string} rawQuery
  * @param {'es'|'en'} [lang='es']
- * @returns {{ dropInMatch: Record<string, any> | null, items: Array<{ kind: 'sku'|'atomic', code: string, title: string, href: string, subtitle: string }> }}
+ * @returns {{ dropInMatch: Record<string, any> | null, items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
  */
-function searchCatalogAndAtomic(rawQuery = '', lang = 'es') {
+export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
   const query = String(rawQuery || '').trim();
   if (!query) return { dropInMatch: null, items: [] };
 
   const normQuery = normalizeSearchText(query);
-  const tokens = normQuery.split(/\s+/).filter(Boolean);
-  const compactAlnum = query.replace(/[^a-z0-9]/gi, '');
+  const compactQuery = compactAlnumToken(query);
+  const { tokens, expandedCompact } = expandQueryAliases(query);
 
   let dropInMatch = null;
-  if (compactAlnum.length >= 4) {
+  if (compactQuery.length >= 4) {
     const eq = verifyDropInEquivalence(query);
     if (eq && eq.matched && eq.sku) {
       dropInMatch = eq;
     }
   }
 
-  /** @type {Array<{ kind: 'sku'|'atomic', code: string, title: string, href: string, subtitle: string, score: number }>} */
+  /** @type {Array<Record<string, any>>} */
   const ranked = [];
-  const seenHref = new Set();
+  const seenKey = new Set();
 
   if (dropInMatch?.sku) {
     const s = dropInMatch.sku;
     const href = isEn ? `/en/products/${s.slug_en}/` : `/productos/${s.slug_es}/`;
-    seenHref.add(href);
+    seenKey.add(s.id);
     ranked.push({
       kind: 'sku',
       code: s.id,
-      title: isEn ? s.title_en : s.title_es,
+      title: isEn ? `${s.title_en} / ${s.short_title_es || s.title_es}` : `${s.title_es} / ${s.short_title_en || s.title_en}`,
+      titleEs: s.title_es,
+      titleEn: s.title_en,
       href,
       subtitle: isEn
         ? `1:1 Verified Fit · ${dropInMatch.alloySuffix || s.default_material || 'A05'}`
         : `Acople 1:1 Verificado · ${dropInMatch.alloySuffix || s.default_material || 'A05'}`,
+      materialCode: s.default_material || 'A05',
+      weightKg: s.mass_kg || null,
+      circuit: s.vertical || 'bombeo',
       score: 100,
     });
   }
 
   const catalog = getQuickProductsCatalog();
   for (const sku of catalog) {
+    if (seenKey.has(sku.id)) continue;
     const href = isEn ? `/en/products/${sku.slug_en}/` : `/productos/${sku.slug_es}/`;
-    if (seenHref.has(href)) continue;
-    const title = isEn ? sku.title_en : sku.title_es;
     const blob = normalizeSearchText([
       sku.id,
       sku.title_es,
@@ -83,42 +127,73 @@ function searchCatalogAndAtomic(rawQuery = '', lang = 'es') {
       sku.vertical,
       ...(Array.isArray(sku.atomic_codes) ? sku.atomic_codes : []),
     ].join(' '));
-    if (tokens.every((tok) => blob.includes(tok))) {
-      seenHref.add(href);
+    const blobCompact = blob.replace(/\s+/g, '');
+    const matchTokens = tokens.length > 0 && tokens.every((tok) => blob.includes(tok));
+    const matchCompact = compactQuery.length >= 3 && (blobCompact.includes(compactQuery) || expandedCompact.some((ex) => ex.length >= 4 && blobCompact.includes(ex)));
+    if (matchTokens || matchCompact) {
+      seenKey.add(sku.id);
+      const bilingTitle = isEn
+        ? `${sku.title_en} · (${sku.short_title_es || sku.title_es})`
+        : `${sku.title_es} · (${sku.short_title_en || sku.title_en})`;
       ranked.push({
         kind: 'sku',
         code: sku.id,
-        title,
+        title: bilingTitle,
+        titleEs: sku.title_es,
+        titleEn: sku.title_en,
         href,
         subtitle: (isEn ? (sku.oem_cross_ref_en || sku.oem_cross_ref) : sku.oem_cross_ref) || sku.default_material || 'A05',
-        score: normalizeSearchText(sku.id).includes(normQuery) ? 80 : 50,
+        materialCode: sku.default_material || 'A05',
+        weightKg: sku.mass_kg || null,
+        circuit: sku.vertical || 'bombeo',
+        score: normalizeSearchText(sku.id) === normQuery ? 95 : matchTokens ? 65 : 42,
       });
     }
   }
 
-  for (const part of /** @type {Array<Record<string, any>>} */ (atomicPartsCatalog)) {
-    const href = isEn ? `/en/catalog/${part.code}/` : `/catalogo/${part.code}/`;
-    if (seenHref.has(href)) continue;
-    const title = isEn ? part.name_en : part.name_es;
+  const bomAtoms = Array.isArray(getBomCatalog()?.atoms) ? getBomCatalog().atoms : [];
+  for (const atom of bomAtoms) {
+    const atomKey = String(atom.atom_id || atom.part_number || atom.code);
+    if (seenKey.has(atomKey)) continue;
+    const partCode = String(atom.part_number || atom.code).toUpperCase();
+    const href = atom.has_dedicated_pdp
+      ? (isEn ? `/en/catalog/${String(atom.code).toLowerCase()}/` : `/catalogo/${String(atom.code).toLowerCase()}/`)
+      : `${isEn ? '/en/quote/' : '/cotizar/'}?codigo=${encodeURIComponent(partCode)}&serie=${encodeURIComponent((atom.series_list && atom.series_list[0]) || '6-4 E-AH')}#rfq`;
+
     const blob = normalizeSearchText([
-      part.part_number,
-      part.code,
-      part.frame,
-      part.name_es,
-      part.name_en,
-      part.type_es,
-      part.type_en,
-      part.metallurgy,
+      partCode,
+      atom.es_label,
+      atom.en_label,
+      atom.zone,
+      atom.material_code,
+      ...(Array.isArray(atom.series_list) ? atom.series_list : []),
+      ...(Array.isArray(atom.search_aliases) ? atom.search_aliases : []),
     ].join(' '));
-    if (tokens.every((tok) => blob.includes(tok))) {
-      seenHref.add(href);
+    const blobCompact = blob.replace(/\s+/g, '');
+
+    const exactCode = compactAlnumToken(partCode) === compactQuery || compactAlnumToken(partCode).includes(compactQuery);
+    const matchTokens = tokens.length > 0 && tokens.every((tok) => blob.includes(tok));
+    const matchAlias = expandedCompact.some((ex) => ex.length >= 4 && blobCompact.includes(ex));
+
+    if (exactCode || matchTokens || matchAlias) {
+      seenKey.add(atomKey);
+      const seriesLabel = Array.isArray(atom.series_list) && atom.series_list[0] ? atom.series_list[0] : 'Serie AH';
+      const boxLabel = atom.availability_box || 'Durango';
+      const bilingTitle = isEn
+        ? `${atom.en_label} / ${atom.es_label}`
+        : `${atom.es_label} / ${atom.en_label}`;
       ranked.push({
         kind: 'atomic',
-        code: String(part.part_number || part.code),
-        title,
+        code: partCode,
+        title: bilingTitle,
+        titleEs: atom.es_label,
+        titleEn: atom.en_label,
         href,
-        subtitle: `${isEn ? 'Frame' : 'Serie'} ${part.frame} · ${part.weight_kg} kg`,
-        score: normalizeSearchText(part.part_number).includes(normQuery) ? 90 : 45,
+        subtitle: `${seriesLabel} · ${atom.material_code} · ${boxLabel}${atom.weight_kg ? ` · ${atom.weight_kg} kg` : ''}`,
+        materialCode: atom.material_code,
+        weightKg: atom.weight_kg || null,
+        circuit: 'bombeo',
+        score: exactCode ? 96 : matchTokens ? 72 : 48,
       });
     }
   }
@@ -126,12 +201,24 @@ function searchCatalogAndAtomic(rawQuery = '', lang = 'es') {
   ranked.sort((a, b) => b.score - a.score);
   return {
     dropInMatch,
-    items: ranked.slice(0, 6).map(({ kind, code, title, href, subtitle }) => ({ kind, code, title, href, subtitle })),
+    items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, subtitle, materialCode, weightKg, circuit }) => ({
+      kind,
+      code,
+      title,
+      titleEs,
+      titleEn,
+      href,
+      subtitle,
+      materialCode,
+      weightKg,
+      circuit,
+    })),
   };
 }
 
 /**
- * Conecta un Omnibox 1:1 (Portada o Cabecera Global) sobre IDs configurables (`debounce 150 ms`, `0 localStorage`).
+ * Conecta un Omnibox 1:1 sobre IDs configurables (`debounce 150 ms`, `0 localStorage`)
+ * con respaldo perezoso sobre `oem_lookup_index.json` cuando no hay coincidencias locales.
  * @param {{ root?: ParentNode | Document | null, lang?: 'es'|'en', inputSelector?: string, resultsSelector?: string, formSelector?: string }} [opts={}]
  */
 function bindOmniboxInstance(opts = {}) {
@@ -166,16 +253,18 @@ function bindOmniboxInstance(opts = {}) {
       return;
     }
 
-    const { items } = searchCatalogAndAtomic(q, lang);
+    const { items } = searchBilingualCatalogMatches(q, lang);
     const doc = input.ownerDocument || document;
     const nodes = [];
 
     if (items.length === 0) {
       const emptyEl = doc.createElement('a');
       emptyEl.className = 'home-omnibox-item';
-      emptyEl.href = `${isEn ? '/en/quote/' : '/cotizar/'}?pieza=${encodeURIComponent(q)}#rfq`;
+      emptyEl.href = `${isEn ? '/en/quote/' : '/cotizar/'}?pieza=${encodeURIComponent(q)}&origen=bajo_pedido#rfq`;
       const strong = doc.createElement('strong');
-      strong.textContent = isEn ? `Quote custom part "${q}" →` : `Cotizar código "${q}" directamente →`;
+      strong.textContent = isEn
+        ? `Special order check "${q}" · Verify Durango supply →`
+        : `Verificar referencia "${q}" bajo pedido en Durango →`;
       emptyEl.appendChild(strong);
       nodes.push(emptyEl);
     } else {
@@ -232,7 +321,7 @@ function bindOmniboxInstance(opts = {}) {
     form.addEventListener('submit', (ev) => {
       const q = input.value.trim();
       if (!q) return;
-      const { items } = searchCatalogAndAtomic(q, lang);
+      const { items } = searchBilingualCatalogMatches(q, lang);
       if (items.length === 1 && items[0].href && typeof window !== 'undefined') {
         ev.preventDefault();
         window.location.href = items[0].href;

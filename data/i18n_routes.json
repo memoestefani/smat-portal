@@ -1,5 +1,6 @@
 {
-  "version": "13.0",
+  "version": "14.0",
+  "bom_code_route_template": { "es": "/catalogo/{code}/", "en": "/en/catalog/{code}/" },
   "static_pairs": [
     { "es": "/", "en": "/en/", "sitemap": true, "precache": true },
     { "es": "/catalogo/", "en": "/en/catalog/", "sitemap": true, "precache": true },

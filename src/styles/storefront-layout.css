@@ -186,6 +186,17 @@
     overflow: hidden;
   }
 
+  .smat-sf-oc-ref {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #475569;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .smat-sf-actions {
     margin-top: auto;
     padding-top: 0.55rem;
@@ -193,6 +204,21 @@
     grid-template-columns: 1fr auto;
     gap: 0.45rem;
     align-items: stretch;
+  }
+
+  .smat-sf-btn-add,
+  .smat-sf-btn-detail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
   }
 
   /* Shared symmetric layout primitives (institutional hero alignment & 2-col split) */
@@ -307,9 +333,9 @@
 
   @media (max-width: 640px) {
     .smat-qcard-stage {
-      aspect-ratio: 4 / 3;
-      min-height: 240px;
-      max-height: 320px;
+      aspect-ratio: 16 / 10;
+      min-height: 168px;
+      max-height: 196px;
     }
 
     .smat-pdp-alloy-chips {

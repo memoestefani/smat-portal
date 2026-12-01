@@ -6,29 +6,29 @@
  * Desacoplada de calculadoras verticales e inline projectors obsoletos.
  */
 
-import {
-  bindVendorPassportDownloadButtons,
-  initCoreTradeInWidgets,
-} from './vendorPassportAndTradeInController.js';
-import { initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
-import { getDomainRouteMode } from './schemaRuntimeBinder.js';
-import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
+import { getTrayState } from './requisitionTrayBus.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   RFQ_SESSION_UPDATE_EVENT,
   hydrateRfqSessionFromUrl,
   loadRfqSession,
 } from './rfqSessionStore.js';
-import { getTrayState } from './requisitionTrayBus.js';
+import { getDomainRouteMode } from './schemaRuntimeBinder.js';
 import { PIPE_SERIES_DIAMETER_MM } from './slurryEngine.js';
+import {
+  bindVendorPassportDownloadButtons,
+  initCoreTradeInWidgets,
+} from './vendorPassportAndTradeInController.js';
+import { projectLiveDossierSummary, switchDossierTabView } from './wizardDossierProjector.js';
+import { bindAllWizardEventListeners, collectWizardDomRefs } from './wizardEventBindings.js';
+import { initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
+import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
 import {
   generateSmatPartCode,
   getAtomicPartSpecs,
   parseUrlContextParams,
   resolveInternalBudgetCategory,
 } from './workbenchBus.js';
-import { projectLiveDossierSummary, switchDossierTabView } from './wizardDossierProjector.js';
-import { bindAllWizardEventListeners, collectWizardDomRefs } from './wizardEventBindings.js';
 
 /**
  * Resuelve vista canónica determinista de checkout sin efectos laterales DOM.

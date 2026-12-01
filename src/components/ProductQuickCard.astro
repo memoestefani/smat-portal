@@ -375,7 +375,7 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
   .smat-qcard-scale-title { color: #7c2d12; font-size: 0.95rem; }
   .smat-qcard-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.9rem; background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
   .smat-qcard-thumbs-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.45rem; overflow-x: auto; scrollbar-width: thin; }
-  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 240px; max-height: 320px; aspect-ratio: 4 / 3; } }
+  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 128px; max-height: 144px; aspect-ratio: 2 / 1; } }
   @media print { .smat-qcard-panel[data-qcard-panel="cad"] { display: block !important; } }
   .smat-qcard-footer { padding: 0.8rem 0.95rem; background: #ffffff; }
   .smat-qcard-footer-row { display: flex; flex-direction: column; gap: 0.7rem; }
@@ -384,10 +384,11 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
   .smat-qcard-triplet-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-family: var(--smat-font-mono, monospace); font-size: 0.74rem; }
   .smat-qcard-triplet-badge { padding: 0.15rem 0.5rem; border-radius: 4px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; font-weight: 600; }
   .smat-qcard-tolerance-badge { padding: 0.15rem 0.5rem; border-radius: 4px; background: #ecfdf5; border: 1px solid #059669; color: #064e3b; font-weight: 700; text-decoration: none; }
+  a.smat-qcard-tolerance-badge { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
   .smat-qcard-fiscal-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
   .smat-qcard-lane-pill { font-family: var(--smat-font-mono, monospace); font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid #7c2d12; background: #fffbeb; color: #7c2d12; font-weight: 600; }
   .smat-qcard-controls { display: flex; flex-direction: column; gap: 0.45rem; min-width: 240px; }
-  .smat-qcard-config-select { min-height: 44px; padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.78rem; font-weight: 600; }
+  .smat-qcard-config-select { min-height: 48px; padding: 0.35rem 0.6rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; font-size: 0.78rem; font-weight: 600; }
   .smat-qcard-actions { display: flex; gap: 0.45rem; }
   .smat-qcard-wa-btn, .smat-qcard-cta-btn { min-height: 48px; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.78rem; font-weight: 700; text-decoration: none; cursor: pointer; }
   .smat-qcard-wa-btn { border: 1px solid #064e3b; background: #065f46; color: #ffffff; }

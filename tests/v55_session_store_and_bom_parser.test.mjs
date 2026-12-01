@@ -92,6 +92,10 @@ test('SLICE-V55-06: bomPasteParser tolera BOM UTF-8, CSV/TSV y texto libre; wiza
   assert.equal(parsed.matched.length, 2);
   assert.equal(parsed.totalUnits, 7);
   assert.equal(parsed.unmatched.length, 1);
+
+  const ocPaste = parseBomPasteInput('Throat Bush x 2\nC2017MR55\t3');
+  assert.equal(ocPaste.matched.length, 2);
+  assert.equal(ocPaste.totalUnits, 5);
 });
 
 test('SLICE-V55-07/08: interactiveRoutes vs readonlyRoutes y clasificacion nominal spray al inicio', () => {

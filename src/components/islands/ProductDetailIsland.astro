@@ -20,9 +20,13 @@ const { sku, lang = 'es', atomicPart = null, primaryPhotoOverride = '' } = Astro
 const isEs = lang === 'es';
 const isAtomic = Boolean(atomicPart && (atomicPart.part_number || atomicPart.code));
 const baseTitle = String(isEs ? sku.title_es : sku.title_en || sku.title_es);
+const altTitle = String(isEs ? sku.title_en : sku.title_es || sku.title_en);
 const title = isAtomic
   ? `${atomicPart.part_number} — ${isEs ? atomicPart.name_es : atomicPart.name_en}`
   : baseTitle;
+const altLangSubtitle = isAtomic
+  ? `${atomicPart.part_number} · ${isEs ? atomicPart.name_en : atomicPart.name_es}`
+  : altTitle;
 const summary = isAtomic
   ? String((isEs ? atomicPart.summary_es : atomicPart.summary_en) || (isEs ? sku.summary_es : sku.summary_en))
   : String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
@@ -30,19 +34,100 @@ const displayMass = isAtomic && atomicPart.weight_kg ? atomicPart.weight_kg : sk
 const atomicMetallurgy = isEs ? (atomicPart?.metallurgy_es || atomicPart?.metallurgy) : (atomicPart?.metallurgy_en || atomicPart?.metallurgy);
 const atomicHardness = atomicPart ? (isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) : '';
 const skuHardnessSpec = isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec);
-const skuOemCrossRef = isEs ? sku.oem_cross_ref : (sku.oem_cross_ref_en || sku.oem_cross_ref);
 const displayHardness = isAtomic && atomicHardness ? `${atomicMetallurgy} (${atomicHardness})` : skuHardnessSpec;
 const displayCode = isAtomic ? String(atomicPart.part_number || atomicPart.code).toUpperCase() : (sku.atomic_codes?.[0] || sku.id);
-const displayKicker = isAtomic ? `${displayCode} · ${sku.id}` : sku.id;
+const displayKicker = isAtomic ? `${displayCode} · SERIE ${atomicPart.frame || 'AH'}` : sku.id;
 const resolvedPhotoOverride = primaryPhotoOverride || (isAtomic ? (atomicPart.photo_webp || `/images/partes/${String(atomicPart.code).toLowerCase()}.webp`) : '');
-const triplet = sku.geometric_triplet_mm || {
-  a_id_mm: 100,
-  b_od_mm: 400,
-  c_thickness_mm: 80,
-  tolerance_std: 'ISO 2768-m',
-  label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
-  label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
-};
+
+function deriveAtomicConfig(part: any, es: boolean) {
+  const code = String(part?.part_number || part?.code || '').toUpperCase();
+  const metalText = `${part?.metallurgy || ''} ${part?.metallurgy_es || ''} ${part?.type_en || ''}`.toLowerCase();
+  if (code.includes('R55') || ['D4018', 'E4018', 'E4036', 'E4132'].includes(code) || metalText.includes('r55') || metalText.includes('natural rubber') || metalText.includes('hule')) {
+    return {
+      defaultMat: 'R55',
+      options: [{ value: 'R55', label: es ? 'R55 Hule Natural' : 'R55 Natural Rubber' }],
+    };
+  }
+  if (code.includes('028') || code.includes('4029') || metalText.includes('expeller')) {
+    return {
+      defaultMat: 'A05',
+      options: [
+        { value: 'A05', label: es ? 'A05 Alto Cromo' : 'A05 High Chrome' },
+        { value: 'A49', label: es ? 'A49 Anti-Ácido' : 'A49 Acid-Resist' },
+      ],
+    };
+  }
+  if (code === 'DAM005') {
+    return {
+      defaultMat: 'SAE4140',
+      options: [{ value: 'SAE4140', label: 'SAE 4140 / F-AH' }],
+    };
+  }
+  if (code.includes('C21') || metalText.includes('420')) {
+    return {
+      defaultMat: 'C21',
+      options: [{ value: 'C21', label: es ? 'C21 Acero 420' : 'C21 420 SS' }],
+    };
+  }
+  return {
+    defaultMat: 'A05',
+    options: [
+      { value: 'A05', label: es ? 'A05 Alto Cromo' : 'A05 High Chrome' },
+      { value: 'A49', label: es ? 'A49 Anti-Ácido' : 'A49 Acid-Resist' },
+    ],
+  };
+}
+
+function clipChipLabel(rawLabel: string) {
+  const clean = String(rawLabel || '').trim();
+  if (clean.length <= 24) return clean;
+  const noParen = clean.replace(/\s*\([^)]*\)/g, '').trim();
+  return noParen.length <= 24 ? noParen : noParen.slice(0, 23).trim();
+}
+
+const atomicConfig = isAtomic ? deriveAtomicConfig(atomicPart, isEs) : null;
+const atomicStockRegime = isAtomic
+  ? (atomicPart.availability_regime === 'fabricacion_programada' ? 'bajo_proyecto' : (atomicPart.availability_regime === 'stock_durango' ? 'hay' : sku.stock_regime))
+  : sku.stock_regime;
+const effectiveStockLabelEs = atomicStockRegime === 'hay' ? 'Almacén Durango' : 'Fabricación Programada';
+const effectiveStockLabelEn = atomicStockRegime === 'hay' ? 'Durango Warehouse' : 'Scheduled Build';
+const atomicCompatibilityLineEs = isAtomic
+  ? `Serie ${atomicPart.frame || 'AH'} · ${displayCode} (${effectiveStockLabelEs})`
+  : sku.oem_cross_ref;
+const atomicCompatibilityLineEn = isAtomic
+  ? `Frame ${atomicPart.frame || 'AH'} · ${displayCode} (${effectiveStockLabelEn})`
+  : (sku.oem_cross_ref_en || sku.oem_cross_ref);
+const skuOemCrossRef = isEs ? atomicCompatibilityLineEs : atomicCompatibilityLineEn;
+
+const triplet = isAtomic
+  ? {
+      a_id_mm: atomicPart.impeller_diameter_mm || sku.geometric_triplet_mm?.a_id_mm || 100,
+      b_od_mm: atomicPart.impeller_diameter_mm || sku.geometric_triplet_mm?.b_od_mm || 400,
+      c_thickness_mm: atomicPart.max_particle_mm || sku.geometric_triplet_mm?.c_thickness_mm || 28,
+      tolerance_std: 'ISO 2768-m',
+      label_es: `Serie ${atomicPart.frame || 'AH'}${atomicPart.impeller_diameter_mm ? ` · Ø ${atomicPart.impeller_diameter_mm} mm` : ''} · Masa ${displayMass} kg`,
+      label_en: `Frame ${atomicPart.frame || 'AH'}${atomicPart.impeller_diameter_mm ? ` · Ø ${atomicPart.impeller_diameter_mm} mm` : ''} · Mass ${displayMass} kg`,
+    }
+  : (sku.geometric_triplet_mm || {
+      a_id_mm: 100,
+      b_od_mm: 400,
+      c_thickness_mm: 80,
+      tolerance_std: 'ISO 2768-m',
+      label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
+      label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
+    });
+
+const buyBoxSku = isAtomic
+  ? {
+      ...sku,
+      stock_regime: atomicStockRegime,
+      default_material: atomicConfig?.defaultMat || 'A05',
+      geometric_triplet_mm: triplet,
+      oem_cross_ref: atomicCompatibilityLineEs,
+      oem_cross_ref_en: atomicCompatibilityLineEn,
+      niosh_mode: atomicPart.niosh_handling_mode || sku.niosh_mode,
+    }
+  : sku;
 
 const hasAtomicPumpCodes = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0;
 const castCodeLabel = hasAtomicPumpCodes ? sku.atomic_codes.join(', ') : sku.id;
@@ -85,11 +170,17 @@ const telLabels = telLabelsMap[sku.vertical] || {
   life: isEs ? 'Vida Útil en Planta' : 'Typical Plant Wear Life',
 };
 
-const configOptions = (isEs ? sku.config_options_es : sku.config_options_en) ||
-  (Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05']).map((m: string) => ({
-    value: m,
-    label: m === sku.default_material ? `${m} (${isEs ? 'Estándar' : 'Standard'})` : m,
-  }));
+const rawConfigOptions = atomicConfig
+  ? atomicConfig.options
+  : ((isEs ? sku.config_options_es : sku.config_options_en) ||
+    (Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05']).map((m: string) => ({
+      value: m,
+      label: m === sku.default_material ? `${m} (${isEs ? 'Estándar' : 'Standard'})` : m,
+    })));
+const configOptions = rawConfigOptions.map((opt: { value: string; label: string }) => ({
+  value: opt.value,
+  label: clipChipLabel(opt.label),
+}));
 
 const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
 const catalogBase = isEs ? '/catalogo/' : '/en/catalog/';
@@ -134,9 +225,10 @@ const companionSpares = getCompanionSparesForItem({
     </div>
 
     <ProductBuyBox
-      sku={sku}
+      sku={buyBoxSku}
       lang={lang}
       title={title}
+      altLangSubtitle={altLangSubtitle}
       baseTitle={baseTitle}
       isAtomic={isAtomic}
       displayCode={displayCode}

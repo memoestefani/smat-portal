@@ -120,13 +120,13 @@ describe('v12.0 Fase 2 — Schema Product, Titulos MX, Sitemap Hreflang y llms.t
     assert.equal(links[1].url, 'https://smatminerals.com/en/pumping/');
   });
 
-  test('SLICE-VIS-08: sync_llms_txt emite v12.0, 23 SKUs y 0 marcas externas de terceros', () => {
+  test('SLICE-VIS-08: sync_llms_txt emite v12.0, conteo SSOT dinamico y 0 marcas externas de terceros', () => {
     const company = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/company.json'), 'utf8'));
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
     const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
     const { llmsTxt, llmsFullTxt } = buildLlmsManifests({ company, quickSkus, atomicParts, guidesDoc: { guides: [] } });
     assert.ok(llmsTxt.includes('v12.0'));
-    assert.ok(llmsTxt.includes('23 SKUs'));
+    assert.ok(llmsTxt.includes(`${quickSkus.length} SKUs`));
     assert.equal(/\b(WEG|Siemens|Baldor|Timken|SKF|Warman|Metso|Weir|Tyler)\b/i.test(llmsFullTxt), false);
   });
 });

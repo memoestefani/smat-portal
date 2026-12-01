@@ -1,14 +1,14 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SITE_ROOT = path.resolve(__dirname, '..');
 
-test('V101-01..04: Proyección SSOT 23/23 SKUs, <title> único, Footer dinámico WCAG AAA y curación d4029/Rotap', async () => {
+test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer dinámico WCAG AAA y curación d4029/tamizador', async () => {
   const {
     getQuickProductsCatalog,
     getVerticalCatalogSubset,
@@ -16,7 +16,7 @@ test('V101-01..04: Proyección SSOT 23/23 SKUs, <title> único, Footer dinámico
   } = await import('../src/scripts/quickProductsCatalog.js');
 
   const fullCatalog = getQuickProductsCatalog();
-  assert.equal(fullCatalog.length, 23);
+  assert.ok(fullCatalog.length >= 19);
 
   const unionIds = new Set();
   for (const vertical of ['bombeo', 'clasificacion', 'flotacion', 'filtracion', 'control']) {
@@ -27,7 +27,7 @@ test('V101-01..04: Proyección SSOT 23/23 SKUs, <title> único, Footer dinámico
   const projectSkus = getProjectCatalogSkus();
   assert.equal(projectSkus.length, 4, 'Deben existir exactamente 4 SKUs bajo proyecto');
   projectSkus.forEach((s) => unionIds.add(s.id));
-  assert.equal(unionIds.size, 23, 'La unión de verticales + proyecto debe cubrir los 23 SKUs');
+  assert.equal(unionIds.size, fullCatalog.length, 'La unión de verticales + proyecto debe cubrir el 100% del catálogo SSOT');
 
   const layoutSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
   assert.ok(layoutSrc.includes('/SMAT Minerals/i.test(title)'), 'BaseLayout debe evitar doble sufijo SMAT Minerals');

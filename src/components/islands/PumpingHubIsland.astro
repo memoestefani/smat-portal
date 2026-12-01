@@ -6,6 +6,7 @@
  */
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import PumpingParametricTable from '../PumpingParametricTable.astro';
+import PumpAssemblyReport from '../PumpAssemblyReport.astro';
 import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
@@ -60,6 +61,12 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
             <PumpingParametricTable locale={locale} />
           </div>
         </details>
+      )}
+
+      {showVerticalShell && (
+        <div class="smat-mt-md">
+          <PumpAssemblyReport lang={locale} />
+        </div>
       )}
     </div>
   </section>

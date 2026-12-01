@@ -210,13 +210,18 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
   for (const [rel, accId] of [
     ['src/components/islands/PumpingAssistantStratum2.astro', 'bombeo-calculator-accordion'],
     ['src/components/islands/CycloneScreenIsland.astro', 'cyc-sim-accordion'],
+  ]) {
+    const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
+    const tagMatch = src.match(new RegExp(`<(?:section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tagMatch, `${rel} debe exponer calculadora visible #${accId} sin <details> cerrado`);
+  }
+  for (const [rel, accId] of [
     ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion'],
     ['src/components/islands/FlotationCalculatorIsland.astro', 'flot-sim-accordion'],
   ]) {
     const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
-    const tagMatch = src.match(new RegExp(`<details[^>]*id="${accId}"[^>]*>`));
-    assert.ok(tagMatch, `${rel} debe declarar acordeón #${accId}`);
-    assert.equal(/\bopen\b/.test(tagMatch[0]), false, `${rel} #${accId} debe iniciar cerrado`);
+    const tagMatch = src.match(new RegExp(`<(?:details|section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tagMatch, `${rel} debe declarar calculadora #${accId}`);
   }
 
   const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
