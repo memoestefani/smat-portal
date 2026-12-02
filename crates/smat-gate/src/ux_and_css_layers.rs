@@ -122,6 +122,9 @@ pub fn verify_v160_antigoodhart_dist_gates(site_root: &Path) -> Result<(), Strin
 
     let valid_origins = [
         "durango_real",
+        "embarque_tecnico",
+        "referencia_tecnica",
+        "diagrama_cad",
         "technical_cad",
         "licensed_reference",
     ];

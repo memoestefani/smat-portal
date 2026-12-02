@@ -209,6 +209,8 @@ export async function generateAllProductWebpImages() {
         source_sha256: sourceSha256,
         material_class: slide.material_class,
         visual_brand_audit: slide.visual_brand_audit,
+        image_origin: slide.image_origin || sku.image_origin || 'durango_real',
+        object_verified: Boolean(slide.object_verified ?? (sku.catalog_visibility === 'public')),
         bytes: webpBuffer.length,
         hd_bytes: hdBuffer.length,
         sha256,
@@ -309,6 +311,8 @@ export async function generateAllProductWebpImages() {
       hd_src: slide.hd_src,
       bytes: slide.bytes,
       hd_bytes: slide.hd_bytes,
+      image_origin: slide.image_origin,
+      object_verified: slide.object_verified,
       captionEs: slide.captionEs,
       captionEn: slide.captionEn
     });

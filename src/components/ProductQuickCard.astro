@@ -2,6 +2,7 @@
 import TechnicalDiagrams from './TechnicalDiagrams.astro';
 import { formatDiagramHumanTitle } from '../scripts/verticalCalculatorsAndLabelsBridge.js';
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
+import { formatImageOriginLabel } from '../scripts/variantConstraintEngine.js';
 
 interface GeometricTriplet {
   a_id_mm: number;
@@ -121,7 +122,12 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
 >
   <div class="smat-qcard-stage smat-qcard-stage-ratio" data-qcard-media-only={isMediaOnly ? '1' : '0'}>
     {/* Slide 0 literal por invariante smat-gate V6/V7 + slides multiángulo adicionales */}
-    <div data-qcard-panel="photo" class="smat-qcard-panel smat-qcard-panel--photo">
+    <div
+      data-qcard-panel="photo"
+      class="smat-qcard-panel smat-qcard-panel--photo"
+      data-lightbox-trigger={isMediaOnly ? '1' : undefined}
+      title={isMediaOnly ? (isEs ? 'Clic para ampliar fotografía HD' : 'Click for HD zoom') : undefined}
+    >
       <img
         src={pdpHeroPhotoSrc}
         onerror={`this.onerror=null;this.src='${photoSlides[0].src}';`}
@@ -135,7 +141,13 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
       />
     </div>
     {photoSlides.slice(1).map((slide) => (
-      <div data-qcard-panel={slide.tabKey} class="smat-qcard-panel smat-qcard-panel--photo hidden" hidden>
+      <div
+        data-qcard-panel={slide.tabKey}
+        class="smat-qcard-panel smat-qcard-panel--photo hidden"
+        data-lightbox-trigger={isMediaOnly ? '1' : undefined}
+        title={isMediaOnly ? (isEs ? 'Clic para ampliar fotografía HD' : 'Click for HD zoom') : undefined}
+        hidden
+      >
         <img
           src={slide.src}
           alt={slide.caption || skuTitle}
@@ -168,12 +180,6 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
         </p>
       </div>
     </div>
-    {isMediaOnly && (
-      <button type="button" class="smat-pdp-lightbox-overlay" data-lightbox-open aria-label={isEs ? 'Ampliar fotografía HD' : 'Zoom HD photo'}>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-        <span>{isEs ? 'Ampliar HD' : 'Zoom HD'}</span>
-      </button>
-    )}
   </div>
 
   <!-- Galería multiángulo siempre visible (3 miniaturas) + planos técnicos en drawer opt-in (D07-V16 / Cowan <= 8.5) -->
@@ -227,12 +233,8 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
           {avail.label}
         </span>
       ) : (
-        <span class="smat-qcard-origin-tag" data-image-origin={(sku as any).image_origin || 'durango_real'}>
-          {(sku as any).image_origin === 'licensed_reference'
-            ? (isEs ? 'Imagen ilustrativa de referencia' : 'Licensed reference image')
-            : (sku as any).image_origin === 'technical_cad'
-              ? (isEs ? 'Vista técnica preliminar' : 'Preliminary CAD view')
-              : (isEs ? 'Fotografía real · Durango' : 'Shop photo · Durango')}
+        <span class="smat-qcard-origin-tag" data-image-origin={(sku as any).image_origin || 'referencia_tecnica'}>
+          {formatImageOriginLabel((sku as any).image_origin || 'referencia_tecnica', lang)}
         </span>
       )}
     </div>
@@ -358,6 +360,7 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
 <style>
   .product-quick-card { background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
   .smat-qcard-stage { position: relative; width: 100%; background: #f8fafc; aspect-ratio: 4 / 3; }
+  .smat-qcard-panel[data-lightbox-trigger] { cursor: zoom-in; }
   .smat-qcard-panel { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 0.75rem; overflow: auto; }
   .smat-qcard-panel--photo { padding: 0; overflow: hidden; background: #f8fafc; }
   .smat-qcard-panel.hidden, .smat-qcard-panel[hidden] { display: none !important; }

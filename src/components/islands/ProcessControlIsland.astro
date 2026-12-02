@@ -16,7 +16,7 @@ import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
-import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -28,8 +28,17 @@ const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
-const controlAllSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'control');
-const controlPublicSkus = controlAllSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only');
+const controlAllSkus = getVerticalCatalogSubset('control', { includeRfqOnly: true });
+const processPriorityOrder: Record<string, number> = {
+  'SMAT-LAB-FILTRO-BATCH': 1,
+  'SMAT-LAB-PULV-DISC': 2,
+  'SMAT-LAB-VASO-1000': 3,
+  'SMAT-LAB-TAMIZ-E11': 4,
+  'SMAT-LAB-PLATO-TENT': 5,
+};
+const controlPublicSkus = getVerticalCatalogSubset('control').sort(
+  (a, b) => (processPriorityOrder[a.id] ?? 99) - (processPriorityOrder[b.id] ?? 99)
+);
 const controlRfqSkus = controlAllSkus.filter((s) => s.catalog_visibility === 'rfq_list_only');
 
 const ctrlVertical = rolesData.verticals.find((v) => v.id === 'control_procesos');

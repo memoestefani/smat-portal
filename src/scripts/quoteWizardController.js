@@ -7,6 +7,7 @@
  */
 
 import { getTrayState } from './requisitionTrayBus.js';
+import { resolveEmptyRequisitionViewState } from './emptyRequisitionGate.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   RFQ_SESSION_UPDATE_EVENT,
@@ -125,7 +126,9 @@ export function initQuoteWizardController() {
     const items = tray.items || [];
     const sess = loadRfqSession();
     const hasPrivateLines = Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0;
-    const hasAny = items.length > 0 || hasPrivateLines;
+    const effectiveTray = hasPrivateLines ? { items: [...items, { id: 'PRIVATE_LIST' }] } : { items };
+    const emptyState = resolveEmptyRequisitionViewState(effectiveTray, isEs ? 'es' : 'en', false);
+    const hasAny = emptyState.allowNextStep;
     document.querySelector('.workbench-split')?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
     document.querySelectorAll('[data-qw-step-tab="2"], [data-qw-step-tab="3"], [data-qw-next-step="2"]').forEach((el) => {
       const btn = /** @type {HTMLButtonElement} */ (el);
@@ -133,6 +136,26 @@ export function initQuoteWizardController() {
       if (hasAny) btn.removeAttribute('aria-disabled');
       else btn.setAttribute('aria-disabled', 'true');
     });
+    const dossierWrap = document.getElementById('qw-dossier-disclosure');
+    if (dossierWrap) {
+      dossierWrap.classList.toggle('hidden', !emptyState.showDossierBody);
+      dossierWrap.hidden = !emptyState.showDossierBody;
+    }
+    const dossierTabs = document.querySelector('.dossier-tabs, [data-dossier-tabs]');
+    if (dossierTabs instanceof HTMLElement) {
+      dossierTabs.classList.toggle('hidden', !emptyState.showDossierTabs);
+      dossierTabs.hidden = !emptyState.showDossierTabs;
+    }
+    const headerThumb = document.querySelector('.workbench-header-photo');
+    if (headerThumb instanceof HTMLElement) {
+      headerThumb.classList.toggle('hidden', !emptyState.showHeaderThumb);
+      headerThumb.hidden = !emptyState.showHeaderThumb;
+    }
+    const cmuStrip = document.querySelector('#cmu-summary-strip, [data-cmu-strip]');
+    if (cmuStrip instanceof HTMLElement) {
+      cmuStrip.classList.toggle('hidden', !emptyState.showCmuStrip);
+      cmuStrip.hidden = !emptyState.showCmuStrip;
+    }
     const fabWrap = document.getElementById('wb-fab-advance-wrap');
     if (fabWrap) {
       const needsFab = hasFabricacionItem(items);

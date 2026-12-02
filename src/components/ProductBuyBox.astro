@@ -1,6 +1,7 @@
 ---
 import JrpReorderCore from './cores/JrpReorderCore.astro';
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
+import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
 import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
 
 interface ConfigOption {
@@ -15,7 +16,7 @@ interface Props {
   title: string;
   compatShort: string;
   displayKicker: string;
-  displayMass: number;
+  displayMass: number | null;
   displayHardness: string;
   sizeOptions: string[];
   defaultSize: string;
@@ -38,12 +39,15 @@ const {
   configOptions,
   showTradeIn,
   waInitialMsg,
-  quoteBase,
 } = Astro.props;
 
 const isEs = lang === 'es';
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
-const massLabel = formatSkuMassLabel(sku, lang);
+const hasNumericMass = displayMass !== null && Number.isFinite(Number(displayMass)) && Number(displayMass) > 0;
+const massLabel = hasNumericMass
+  ? formatSkuMassLabel(sku, lang)
+  : (isEs ? 'Confirmado en cotización según diámetro' : 'Confirmed on quote by diameter');
+const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : null, lang);
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
 const primaryCtaLabel = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido →' : 'Request quote →')
@@ -58,25 +62,9 @@ const triplet = sku.geometric_triplet_mm || {
   label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
   label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
 };
-
-const nioshBadges: Record<string, { label: string; cls: string }> = {
-  MANUAL_SAFE: {
-    label: isEs ? 'Manejo manual (< 11.1 kg)' : 'Manual handling (< 11.1 kg)',
-    cls: 'smat-slug-badge--emerald',
-  },
-  ASSISTED_SHAFT_MOUNT_2P: {
-    label: isEs ? 'Maniobra 2 personas (11–23 kg)' : '2-person mount (11–23 kg)',
-    cls: 'smat-slug-badge--amber',
-  },
-  HOIST_REQUIRED: {
-    label: isEs ? 'Requiere polipasto (≥ 23 kg)' : 'Hoist required (≥ 23 kg)',
-    cls: 'smat-slug-badge--rose',
-  },
-};
-const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 ---
 
-<aside class="smat-slug-checkout-aside" data-product-buybox="v15">
+<aside class="smat-slug-checkout-aside" data-product-buybox="v17">
   <div class="smat-slug-aside-head">
     <span class="smat-slug-aside-kicker">{displayKicker}</span>
     <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>{avail.label}</span>
@@ -88,13 +76,20 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 
   <div class="smat-slug-badge-row">
     <span class="smat-slug-badge smat-slug-badge--neutral" data-pdp-mass-badge>{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
-    <span class={`smat-slug-badge ${niosh.cls}`} data-pdp-niosh-badge>{niosh.label}</span>
+    <span
+      class={`smat-slug-badge${hasNumericMass ? '' : ' hidden'}`}
+      data-pdp-niosh-badge
+      data-niosh-tone={niosh.cssTone}
+      hidden={!hasNumericMass}
+    >
+      {niosh.badgeText}
+    </span>
   </div>
 
   <dl class="smat-slug-specs-compact" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
     <div><dt>{isEs ? 'Aplicación:' : 'Application:'}</dt> <dd>{compatShort}</dd></div>
-    <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
-    <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd>{displayHardness}</dd></div>
+    <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd data-pdp-abc>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
+    <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd data-pdp-metallurgy>{displayHardness}</dd></div>
   </dl>
 
   <div class="smat-slug-buybox-controls">
@@ -124,23 +119,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
           ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
           : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
       </label>
-      <div class="smat-slug-mat-pills" role="group" aria-label={isEs ? 'Selector de material' : 'Material selector'}>
-        {configOptions.map((opt) => {
-          const isSelected = opt.value === sku.default_material;
-          return (
-            <button
-              type="button"
-              data-alloy-chip={opt.value}
-              aria-pressed={isSelected ? 'true' : 'false'}
-              title={opt.fullLabel || opt.label}
-              class={`smat-slug-mat-chip${isSelected ? ' is-active is-default' : ''}`}
-            >
-              {opt.label}
-            </button>
-          );
-        })}
-      </div>
-      <select id="slug-mat-select" data-slug-mat-select class="wb-select font-mono-tech smat-slug-select-sr">
+      <select id="slug-mat-select" data-slug-mat-select data-alloy-selector class="wb-select font-mono-tech smat-slug-mat-select">
         {configOptions.map((opt) => (
           <option value={opt.value} selected={opt.value === sku.default_material}>{opt.fullLabel || opt.label}</option>
         ))}
@@ -173,7 +152,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
       data-sku-series={defaultSize}
       data-sku-material={sku.default_material || 'A05'}
       data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-      data-sku-mass={String(displayMass || 15)}
+      data-sku-mass={hasNumericMass ? String(displayMass) : ''}
       data-sku-qty="1"
       data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
       class="smat-slug-btn-primary smat-buy-cta"
@@ -190,7 +169,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
         data-sku-id={sku.id}
         data-sku-title={title}
         data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-        data-sku-mass={String(displayMass)}
+        data-sku-mass={hasNumericMass ? String(displayMass) : ''}
         data-sku-lang={lang}
         class="smat-slug-link-wa"
       >
@@ -199,9 +178,9 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
           : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
       </a>
 
-      <button type="button" class="smat-slug-link-workbench no-print" onclick="window.print()">
+      <a href="#print" data-pdp-print-trigger class="smat-slug-link-workbench no-print">
         {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
-      </button>
+      </a>
     </div>
   </div>
 

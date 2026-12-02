@@ -230,7 +230,7 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/pages/catalogo/[code].astro')), false);
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'data/atomic_parts.json')), false);
   const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
-  assert.ok(buyBoxSrc.includes('slug-size-select') && buyBoxSrc.includes('smat-slug-mat-pills'));
+  assert.ok(buyBoxSrc.includes('slug-size-select') && buyBoxSrc.includes('smat-slug-mat-select'));
 
   const distEnQuote = path.join(SITE_ROOT, 'dist/en/quote/index.html');
   if (fs.existsSync(distEnQuote)) {

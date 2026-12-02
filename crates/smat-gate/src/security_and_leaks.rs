@@ -374,10 +374,19 @@ pub fn find_v80_oem_brand_in_spec(raw: &str) -> Option<&'static str> {
         "flsmidth",
         "brass cover",
         "poliuretano expo",
+        "keystone",
+        "at pump",
+        "zrb",
+        "warman usadas",
+        "grupo estemon",
     ] {
         if lower.contains(tok) {
             return Some(tok);
         }
+    }
+    let lmi_re = Regex::new(r"\blmi\b").unwrap();
+    if lmi_re.is_match(&lower) {
+        return Some("lmi");
     }
     None
 }

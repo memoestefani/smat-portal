@@ -56,11 +56,11 @@ const MATERIAL_CATALOG_LABELS = Object.freeze({
   },
   C21: {
     code: 'C21',
-    chipEs: 'Cerámica HVOF',
-    chipEn: 'HVOF Ceramic',
-    labelEs: 'Camisa Recubierta Cerámica HVOF (≥68 HRC)',
-    labelEn: 'HVOF Ceramic-Coated Sleeve (≥68 HRC)',
-    materialClass: 'C21_CERAMIC'
+    chipEs: 'Inox 420 (C21)',
+    chipEn: '420 SS (C21)',
+    labelEs: 'Acero Inoxidable 420 templado (C21 · HVOF cerámico opcional)',
+    labelEn: 'Hardened 420 Stainless Steel (C21 · optional ceramic HVOF)',
+    materialClass: 'C21_INOX_420'
   },
   INOX304: {
     code: 'INOX304',
@@ -70,6 +70,14 @@ const MATERIAL_CATALOG_LABELS = Object.freeze({
     labelEn: '304 Stainless Steel',
     materialClass: 'INOX_304'
   },
+  INOX316: {
+    code: 'INOX316',
+    chipEs: 'Inox / Inox 316',
+    chipEn: '316 Stainless',
+    labelEs: 'Marco y Malla en Acero Inoxidable AISI 316',
+    labelEn: 'AISI 316 Stainless Frame & Mesh',
+    materialClass: 'INOX_316'
+  },
   INOX316L: {
     code: 'INOX316L',
     chipEs: 'Malla Inox 316L',
@@ -77,6 +85,22 @@ const MATERIAL_CATALOG_LABELS = Object.freeze({
     labelEs: 'Acero Inoxidable 316L Certificado',
     labelEn: 'Certified 316L Stainless Steel',
     materialClass: 'INOX_316L'
+  },
+  BRONCE_BRONCE: {
+    code: 'BRONCE_BRONCE',
+    chipEs: 'Bronce-Bronce',
+    chipEn: 'Brass-Brass',
+    labelEs: 'Marco Bronce con Malla Bronce (ASTM E11)',
+    labelEn: 'Brass Frame & Brass Mesh (ASTM E11)',
+    materialClass: 'BRONZE_LAB'
+  },
+  BRONCE_INOX: {
+    code: 'BRONCE_INOX',
+    chipEs: 'Bronce-Inox',
+    chipEn: 'Brass-SS',
+    labelEs: 'Marco Bronce con Malla Acero Inoxidable AISI 316',
+    labelEn: 'Brass Frame with AISI 316 Stainless Mesh',
+    materialClass: 'BRONZE_INOX_LAB'
   },
   BRONCE: {
     code: 'BRONCE',
@@ -221,7 +245,7 @@ export function evaluateVariantConstraints(familyId, selectedSize, selectedMater
  * @param {LocaleCode} [locale='es']
  * @returns {{ massKg: number, freightTier: 'EXPRESS-30KG'|'LTL-TARIMA-POLIPASTO'|'DEDICADO-GRUA', freightLabel: string, liftingIndexShaft: number, handlingLabel: string }}
  */
-export function computeVariantLogistics(massKg, locale = 'es') {
+function computeVariantLogistics(massKg, locale = 'es') {
   const safeMass = Number.isFinite(Number(massKg)) && Number(massKg) > 0 ? Number(massKg) : 0;
   const isEn = locale === 'en';
   const liShaft = Number((safeMass / 11.1).toFixed(2));
@@ -282,7 +306,8 @@ export function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale 
   }
 
   const massBySize = matrix.mass_by_size_kg || {};
-  const massKg = Number(massBySize[resolvedSize] ?? sku?.mass_kg ?? 0);
+  const rawMass = resolvedSize in massBySize ? massBySize[resolvedSize] : sku?.mass_kg;
+  const massKg = rawMass === null ? null : Number(rawMass ?? 0);
   const photoByMat = matrix.photo_by_material || {};
   const photoSrc = photoByMat[resolvedMaterial] || sku?.photo_webp || '';
   const logistics = computeVariantLogistics(massKg, locale);
@@ -296,5 +321,80 @@ export function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale 
     massKg,
     photoSrc,
     logistics
+  };
+}
+
+const IMAGE_ORIGIN_LABELS = Object.freeze({
+  durango_real: { es: 'Fotografía · Almacén Durango', en: 'Shop photo · Durango' },
+  embarque_tecnico: { es: 'Fotografía técnica de equipo', en: 'Technical equipment photo' },
+  referencia_tecnica: { es: 'Referencia técnica', en: 'Technical reference' },
+  licensed_reference: { es: 'Referencia técnica', en: 'Technical reference' },
+  diagrama_cad: { es: 'Diagrama CAD de ingeniería', en: 'Engineering CAD diagram' },
+  technical_cad: { es: 'Diagrama CAD de ingeniería', en: 'Engineering CAD diagram' },
+});
+
+/**
+ * Formatea etiqueta bilingüe honesta para `image_origin` (D04-V17).
+ * @param {string} [imageOrigin='durango_real']
+ * @param {LocaleCode} [lang='es']
+ */
+export function formatImageOriginLabel(imageOrigin = 'durango_real', lang = 'es') {
+  const key = String(imageOrigin || 'durango_real');
+  const entry = IMAGE_ORIGIN_LABELS[key] || IMAGE_ORIGIN_LABELS.referencia_tecnica;
+  return lang === 'en' ? entry.en : entry.es;
+}
+
+/**
+ * Proyección atómica pura `(SKU × Talla × Material)` para Buy Box y hojas técnicas (`D03-V17`, `D05-V17`).
+ * Cero dependencias DOM, LCOM4 = 1.
+ * @param {any} sku
+ * @param {string} [size='']
+ * @param {string} [material='']
+ * @param {LocaleCode} [lang='es']
+ */
+export function resolveVariantProjection(sku, size = '', material = '', lang = 'es') {
+  const resolved = resolveBuyableVariant(sku, size, material, lang);
+  const matrix = sku?.variant_matrix || {};
+  const isEn = lang === 'en';
+  const rawMass = resolved.massKg;
+  const hasMass = rawMass !== null && Number.isFinite(Number(rawMass)) && Number(rawMass) > 0;
+  const massKg = hasMass ? Number(rawMass) : null;
+  const massStr = hasMass
+    ? (Number.isInteger(massKg) ? String(massKg) : massKg.toFixed(1).replace(/\.0$/, ''))
+    : '';
+  const massDisplay = hasMass
+    ? `${massStr} kg`
+    : (isEn ? 'Confirmed on quote by diameter' : 'Confirmado en cotización según diámetro');
+
+  const dimEntry = matrix.dimensions_by_size?.[resolved.sizeId];
+  const fallbackTriplet = sku?.geometric_triplet_mm || {};
+  const abcDims = isEn
+    ? (dimEntry?.label_en || fallbackTriplet.label_en || '')
+    : (dimEntry?.label_es || fallbackTriplet.label_es || '');
+  const toleranceStd = dimEntry?.tolerance_std || fallbackTriplet.tolerance_std || 'ISO 2768-m';
+
+  const metEntry = matrix.metallurgy_by_material?.[resolved.materialId];
+  const metallurgyText = isEn
+    ? (metEntry?.en || sku?.hardness_spec_en || resolved.materialDescriptor.labelEn || '')
+    : (metEntry?.es || sku?.hardness_spec || resolved.materialDescriptor.labelEs || '');
+
+  const imageOrigin = String(sku?.image_origin || 'referencia_tecnica');
+  const photoByMat = matrix.photo_by_material || {};
+  const imageSrc = photoByMat[resolved.materialId] || null;
+
+  return {
+    size: resolved.sizeId,
+    material: resolved.materialId,
+    massKg,
+    massDisplay,
+    showNiosh: hasMass,
+    abcDims,
+    toleranceStd,
+    metallurgyText,
+    imageOrigin,
+    imageOriginLabel: formatImageOriginLabel(imageOrigin, lang),
+    imageSrc,
+    blockedMaterials: resolved.constraintCheck.blockedMaterials,
+    reason: resolved.constraintCheck.reason,
   };
 }

@@ -2,7 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { SMAT_SUPPLY_DOORS } from '../scripts/i18nDomainLabels.js';
-import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
+import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -13,6 +13,7 @@ const { lang = 'es', alternatePath } = Astro.props;
 const isEs = lang === 'es';
 const resolvedAlternatePath = alternatePath || (isEs ? '/en/' : '/');
 const catalogCount = getQuickProductsCatalog().length;
+const visibilityCounts = getCatalogVisibilityCounts();
 ---
 
 <footer class="site-footer">
@@ -89,7 +90,7 @@ const catalogCount = getQuickProductsCatalog().length;
       <div class="footer-col">
         <h4 class="col-heading">{isEs ? 'Ingeniería y Protocolo' : 'Facility & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
-          <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo Completo (${catalogCount} Familias)` : `Full Catalog (${catalogCount} Families)`}</strong></a></li>
+          <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo con fotos (${visibilityCounts.publicCount} líneas · ${catalogCount} totales)` : `Photo Catalog (${visibilityCounts.publicCount} lines · ${catalogCount} total)`}</strong></a></li>
           <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor y CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta e Ingeniería Durango' : 'Durango Engineering Facility'}</a></li>

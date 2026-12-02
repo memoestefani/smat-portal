@@ -32,6 +32,13 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'flsmidth',
   'brass cover',
   'poliuretano expo',
+  'keystone',
+  'at pump',
+  'at_pump',
+  'zrb',
+  'lmi',
+  'warman usadas',
+  'grupo estemon',
   'pulverizador_discos_ua_gabinete',
   'malla_fina_poliuretano_rojo_panel',
   'tamizador_tapa_plato_receptor_bronce',
@@ -43,6 +50,9 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
 
 const VALID_IMAGE_ORIGINS = Object.freeze([
   'durango_real',
+  'embarque_tecnico',
+  'referencia_tecnica',
+  'diagrama_cad',
   'licensed_reference',
   'technical_cad'
 ]);

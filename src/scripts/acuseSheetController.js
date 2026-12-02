@@ -50,7 +50,7 @@ export function buildAcuseViewModel(input = {}) {
   const leadItem = items[0] || null;
 
   const folio = isEmptyRequisition
-    ? ''
+    ? emptyView.emptyFolioLabel
     : (input.folioParam || ('SMAT-' + new Date().getFullYear() + '-REQ'));
 
   const urgencia = isEmptyRequisition

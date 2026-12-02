@@ -2,7 +2,7 @@
   "schema_version": "v7.0",
   "hygiene_version": "v9.0-zero-oem",
   "exif_stripped_all": true,
-  "generated_at": "2026-12-02T04:45:18.022Z",
+  "generated_at": "2026-12-02T15:30:31.420Z",
   "width": 640,
   "height": 480,
   "hd_width": 1200,
@@ -22,8 +22,8 @@
     9
   ],
   "cross_folder_sha256_clones": 0,
-  "total_product_slides": 63,
-  "total_hd_slides": 63,
+  "total_product_slides": 61,
+  "total_hd_slides": 61,
   "skus": [
     {
       "id": "SMAT-PUMP-WETKIT-554",
@@ -38,12 +38,14 @@
       "source_sha256": "82112e165d5e00a4016d9378cda6ee11c63453d026bf9cb69dc325f2192462ce",
       "material_class": "A05_METAL",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 32988,
       "hd_bytes": 82826,
       "sha256": "729412d30418a995f156bedbb209a88fe993a0a0b11835b3269fa46b273cb25d",
       "dhash64": "603d549c8cce769f",
-      "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo para suministro directo",
-      "captionEn": "27% High-Chrome 5-5-4 wet-end lot for direct industrial supply"
+      "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo para suministro",
+      "captionEn": "27% High-Chrome 5-5-4 wet-end lot ready for mill service"
     },
     {
       "id": "SMAT-PUMP-IMP-AH",
@@ -58,12 +60,14 @@
       "source_sha256": "7fdf1a830549012ecc16ec7770a728fb1ade6f44d7ac893fe5cda20c347f737c",
       "material_class": "A05_METAL",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 40672,
       "hd_bytes": 91336,
       "sha256": "9a82f61653992584b161a56c07612ef45aca79291c0460dd8735ca45dbd6441a",
       "dhash64": "63e94a20b8c2cccc",
       "captionEs": "Impulsores cerrados de 5 álabes en Alto Cromo A05 (≥ 650 HB)",
-      "captionEn": "Machined 5-vane High-Chrome A05 (≥ 650 HB) closed slurry impellers"
+      "captionEn": "Closed 5-vane A05 High-Chrome impellers (>= 650 HB)"
     },
     {
       "id": "SMAT-PUMP-LINERS-AH",
@@ -73,17 +77,19 @@
       "hd_src": "/images/productos/lainas-succion-y-platos-ah-hd.webp",
       "fileName": "lainas-succion-y-platos-ah.webp",
       "hdFileName": "lainas-succion-y-platos-ah-hd.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "laina_succion_bomba_ah.jpg",
-      "source_sha256": "a86a1ff9c6fac22dd524b57eec9ff069f594fa3e6e5c336f4bb06c64b17020a9",
+      "sourceRoot": "fotos",
+      "sourceRelPath": "volute and troatbush metal/IMG-20220317-WA0001.jpg",
+      "source_sha256": "d0d88c022bd348398d68d8ca10c3a382d8b6166fe657b97ef30d10faa0fee34f",
       "material_class": "BIMODAL_A05_OR_R55",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "bytes": 23772,
-      "hd_bytes": 54322,
-      "sha256": "3bcfd4e70ce992969d58f08f852c8e1855f4615e89a0a3683d5e09274408b415",
-      "dhash64": "2905c5cee7e787cd",
-      "captionEs": "Forros de voluta, plato frontal y posterior Cr27 y R55",
-      "captionEn": "Cr27 and R55 volute, cover plate and frame plate liners"
+      "image_origin": "durango_real",
+      "object_verified": true,
+      "bytes": 35848,
+      "hd_bytes": 109076,
+      "sha256": "3b2ac28033276001c141f9e3fd97e43a9043807f0a89b70a561fd9ab45467b60",
+      "dhash64": "27f8d6c292c4e183",
+      "captionEs": "Voluta y plato de succión rectificados en guacal de embarque",
+      "captionEn": "Precision-machined volute and throatbush in shipping crate"
     },
     {
       "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -93,17 +99,19 @@
       "hd_src": "/images/productos/kit-sellado-seco-expeller-ah-hd.webp",
       "fileName": "kit-sellado-seco-expeller-ah.webp",
       "hdFileName": "kit-sellado-seco-expeller-ah-hd.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "expeller_alabes_a05_mecanizado.jpg",
-      "source_sha256": "89f893d36b5bc535171bb22273bdfa3737d73bc2e07fb3dda7a5e4530dbbdde1",
+      "sourceRoot": "fotos",
+      "sourceRelPath": "EXPELLER AMARILLO.jpg",
+      "source_sha256": "d083757481226aec9f393d97c14c8d702040b9b891c67f2edf0cb2890d8169fd",
       "material_class": "EXPELLER_DRY_SEAL",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "bytes": 41446,
-      "hd_bytes": 88558,
-      "sha256": "01b70600312519ef6a6844e9525f749f43304ee0eb312aeab7fe08a0b01df4f9",
-      "dhash64": "1919132321515125",
-      "captionEs": "Expulsor centrífugo de álabes en Alto Cromo 27% para sellado en seco",
-      "captionEn": "27% High-Chrome vaned expeller rotor for dry centrifugal shaft sealing"
+      "image_origin": "durango_real",
+      "object_verified": true,
+      "bytes": 17032,
+      "hd_bytes": 40858,
+      "sha256": "f347f00bf1ba1d03713eecdda676c090df9a09fa7565f7c935f0b01ea0eb1522",
+      "dhash64": "3113313117174621",
+      "captionEs": "Expulsor centrífugo de álabes radiales en Alto Cromo A05",
+      "captionEn": "Radial-vane centrifugal expeller in High-Chrome A05"
     },
     {
       "id": "SMAT-PUMP-BRG-005M",
@@ -118,6 +126,8 @@
       "source_sha256": "c1ae6b4afdb7931ede22102ba0e2ef2e99204e091b1398413dcf2f7679e0bdb9",
       "material_class": "SAE4140_DUCTILE_IRON",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 31670,
       "hd_bytes": 70544,
       "sha256": "c5c10d6429dc22b8f5ff86b95d847195d142e43670266c09c859428d512ccc81",
@@ -138,6 +148,8 @@
       "source_sha256": "bd13f2a4ae90b5c23b29af50f1a1338e4dae831d610060bec8fa7aa7f1179c47",
       "material_class": "SLURRY_PUMP_ASSEMBLY",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "diagrama_cad",
+      "object_verified": false,
       "bytes": 22542,
       "hd_bytes": 52028,
       "sha256": "479c7594f62e62720228af4bf794b0b6b73964984cbbc957cad99d3b8011be74",
@@ -158,6 +170,8 @@
       "source_sha256": "9868d29dfd4cf5bbde097f3fe83bbd02f4bfc8d03993ac2514b737c8841492c2",
       "material_class": "PU_OR_SIC_CYCLONE",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 14122,
       "hd_bytes": 29448,
       "sha256": "ad0fec905d30ebd104a3c05c60bdda77057ea40289d19cea94596fc447de899b",
@@ -178,6 +192,8 @@
       "source_sha256": "3db539f83e8d0ec1bd351380c5518edec83c4600497469bab570c71f3095f218",
       "material_class": "PU_URETHANE",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "diagrama_cad",
+      "object_verified": false,
       "bytes": 12026,
       "hd_bytes": 37238,
       "sha256": "97823163754b1b99cd9e93ff7e20706dc0e8201edc8c31cfcc0ec5e942ccf0dd",
@@ -198,6 +214,8 @@
       "source_sha256": "83ac82e55f03700571f8910d700a93a87a245d4118d3ab18493e391a7e73b27c",
       "material_class": "PU_URETHANE",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 22616,
       "hd_bytes": 48188,
       "sha256": "60e0200ca81c88f81766d2233038233b27c2833008c7f9e31e65ff7fdffd3556",
@@ -218,6 +236,8 @@
       "source_sha256": "bbcc1e7c15a451e3354eda25b2f41c1c1c6492f619baab3fb4a2a79c37ada1fd",
       "material_class": "PP_AND_CLOTH",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 36854,
       "hd_bytes": 96302,
       "sha256": "1efd612fec4ee931edf83f30ef5e0281726612e6554b315dca8a7b2dfa9cb0a9",
@@ -238,6 +258,8 @@
       "source_sha256": "d080197781fb9ed4f03bacbc2cb1af189ed46f26aaac44309f85a5b5b052e4a7",
       "material_class": "SHIFTER_CARRIAGE",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "diagrama_cad",
+      "object_verified": false,
       "bytes": 36208,
       "hd_bytes": 85342,
       "sha256": "b3f5b58affa6b67abe0a3689f18ad28aefd729d4fd6c58d30b57d9eaba68309c",
@@ -253,17 +275,19 @@
       "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-hd.webp",
       "fileName": "mecanismo-suspendido-flotacion-18sp.webp",
       "hdFileName": "mecanismo-suspendido-flotacion-18sp-hd.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "tanque_acondicionador_puente_15hp.jpg",
-      "source_sha256": "491c13c8562d12a63aea40b24b174113b5347b6f93795f96b63ed28ff75d0768",
+      "sourceRoot": "memo",
+      "sourceRelPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/mecanismo.JPG",
+      "source_sha256": "c3f6b773f5d516409100ced2f675e963f7c839aa05f678c283fd195c29b94a03",
       "material_class": "FLOTATION_MECHANISM",
-      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "bytes": 23262,
-      "hd_bytes": 52020,
-      "sha256": "3f095a75cd739cd99e02c02ccfec28f5b7ed62283442df506b4a153fa7042736",
-      "dhash64": "e526a34d78337b6b",
-      "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
-      "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
+      "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "diagrama_cad",
+      "object_verified": false,
+      "bytes": 8418,
+      "hd_bytes": 20606,
+      "sha256": "ff403baf4b08fb174908dcc7421f80feb4be52461f318857fb6a3bf640ad25c5",
+      "dhash64": "3313706868686868",
+      "captionEs": "Vista técnica de mecanismo suspendido de flotación con rotor y tubo tiro",
+      "captionEn": "Technical view of suspended flotation mechanism rotor and standpipe"
     },
     {
       "id": "SMAT-LAB-MARCY-1000",
@@ -278,6 +302,8 @@
       "source_sha256": "a6edfb9f8095a19e797006e74def05ff53f323638f292a5a6d641542c41fc7c2",
       "material_class": "LAB_METROLOGY_STEEL",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 27430,
       "hd_bytes": 59444,
       "sha256": "27a08ec37c469f21da677fd4be79f2489226b2edc90e78e787def54455bc3a1c",
@@ -298,6 +324,8 @@
       "source_sha256": "ad37b6421500e9278e2d8c63eab54524581fbe72d169000ca49f5004334f0f38",
       "material_class": "STAINLESS_304",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 6482,
       "hd_bytes": 17370,
       "sha256": "d9100651f432f1f8fed68f230545f03bf4eb56f890386c961b980d4be129820a",
@@ -318,6 +346,8 @@
       "source_sha256": "333eeeaf73c6d6e4cb5969b066d2cb25ed0c1451902baac185dd183e01a98c94",
       "material_class": "BRASS_WIRE_SIEVE",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 24140,
       "hd_bytes": 49196,
       "sha256": "280c0e09adbe734a67adc476f3fb22008645003836b63e80d55923cf4140ab77",
@@ -338,6 +368,8 @@
       "source_sha256": "293d0213d660499f1cbaa6e5b16729da51e8871804b64b7ef16e01f6ac485090",
       "material_class": "LAB_SIEVE_SHAKER",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "diagrama_cad",
+      "object_verified": false,
       "bytes": 9478,
       "hd_bytes": 21122,
       "sha256": "0747711c357dea6076b392a0bf87ea6b6ecf02f94bc80aa45e54f8c9ea8d88ed",
@@ -358,6 +390,8 @@
       "source_sha256": "ebbded473f9317db505880cb2e6caea358e631e0850102d15217d19e97db0d47",
       "material_class": "STAINLESS_PAN",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 41042,
       "hd_bytes": 97246,
       "sha256": "7af7183f6bed4324d23474743ce55b05ae160e25d0bc9f8eab26913fa13272fe",
@@ -378,6 +412,8 @@
       "source_sha256": "b417e928ae7f23813e36a5c85f45d84f5a4029eb4898601c6a6c4b2081d1bf52",
       "material_class": "CR_NI_GRINDING_DISC",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "referencia_tecnica",
+      "object_verified": false,
       "bytes": 42668,
       "hd_bytes": 117116,
       "sha256": "d76d588a5f8bfddfc6a2ca1f21cd4be1cd12ee2c62a480c3f78d2b714e58dd03",
@@ -398,6 +434,8 @@
       "source_sha256": "cac747448ec246a5618f4b47765b7d8382faa578e99ed7e4e26af77c208a2f00",
       "material_class": "LAB_PRESSURE_FILTER",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "durango_real",
+      "object_verified": true,
       "bytes": 23262,
       "hd_bytes": 52402,
       "sha256": "f2dce610dad4ca78b354eeb8e05d87af9d843733adea59be71712884bc17344a",
@@ -418,6 +456,8 @@
       "source_sha256": "c84418437e50f31e09030236ee334b747f53d450eb98e67133e3939b1a088da5",
       "material_class": "MN18_CRUSHER",
       "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "embarque_tecnico",
+      "object_verified": true,
       "bytes": 21494,
       "hd_bytes": 49410,
       "sha256": "c63585dccd8b8c25e5c62498d2bbdacafc7feed23aa9c1440449747c0164bf2e",
@@ -438,6 +478,8 @@
       "source_sha256": "405c13ac5e29b5ebdd5cc57ad215decc364d5ebabe91e9bac50486db492cb0cb",
       "material_class": "CRMO_MILL_LINER",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
+      "image_origin": "embarque_tecnico",
+      "object_verified": true,
       "bytes": 43190,
       "hd_bytes": 96188,
       "sha256": "12b9124b96bbe1270700fadd4b61d72b1cc6a07187ee92504acd15dc51b94818",
@@ -457,11 +499,13 @@
       "sourceRelPath": "MECANIZMO ESPESADOR/IMG-20220126-WA0037.jpg",
       "source_sha256": "4d48fdf7005803bc732a4dd784a5250162c4be72bc58db71c72c39ec589cfdf7",
       "material_class": "THICKENER_DRIVE",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "bytes": 37490,
-      "hd_bytes": 87044,
-      "sha256": "1e2aa6be45e5c88dffbef066c79e8625587710773cbafd2f60d00820c6899a20",
-      "dhash64": "1618184889393c59",
+      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "embarque_tecnico",
+      "object_verified": true,
+      "bytes": 37552,
+      "hd_bytes": 83448,
+      "sha256": "ef2197da62e0307afee81286a8209321a52151924a02b39b60491240ae602534",
+      "dhash64": "0d0c2e27c61c1d4e",
       "captionEs": "Cabezal reductor de espesador con levante de rastras y puente",
       "captionEn": "Thickener center-drive reducer, torque guard and bridge lift frame"
     },
@@ -474,16 +518,18 @@
       "fileName": "bomba-vertical-lodos-sumidero-sp.webp",
       "hdFileName": "bomba-vertical-lodos-sumidero-sp-hd.webp",
       "sourceRoot": "fotos",
-      "sourceRelPath": "bOMBA lODOS vERTICAL/VERTICAL PUMP.webp",
-      "source_sha256": "214605677f1f17f40cf561c1c9d1799321414977a676e279f146dd0ee2bf0aa0",
+      "sourceRelPath": "bOMBA lODOS vERTICAL/bombas vertica.jpg",
+      "source_sha256": "b1bf8d6cbb5ea1535c3788cd5bf574974625df7e2024617653b148fa02eefdc6",
       "material_class": "VERTICAL_SLURRY_PUMP",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "bytes": 5274,
-      "hd_bytes": 10948,
-      "sha256": "a01ffba2088f35203a32cef35a5bdc67efc8decc7585da27a0091868f6104f94",
-      "dhash64": "0333333313131313",
-      "captionEs": "Bomba vertical cantilever erguida para sumidero libre de sellos",
-      "captionEn": "Upright cantilever vertical sump pump free of submerged seals"
+      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+      "image_origin": "embarque_tecnico",
+      "object_verified": true,
+      "bytes": 38380,
+      "hd_bytes": 103436,
+      "sha256": "46a086a9014a20bd8d491d2f41cd42f037a2208042703aa78fc1cf9b7f20e274",
+      "dhash64": "6769e86a8ddd8999",
+      "captionEs": "Bombas verticales cantilever de sumidero listas para embarque",
+      "captionEn": "Cantilever vertical sump pumps staged for shipment"
     }
   ],
   "galleries": {
@@ -494,26 +540,32 @@
         "hd_src": "/images/productos/lote-humedo-554-bomba-ah-hd.webp",
         "bytes": 32988,
         "hd_bytes": 82826,
-        "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo para suministro directo",
-        "captionEn": "27% High-Chrome 5-5-4 wet-end lot for direct industrial supply"
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo para suministro",
+        "captionEn": "27% High-Chrome 5-5-4 wet-end lot ready for mill service"
       },
       {
         "slot": "v2",
         "src": "/images/productos/lote-humedo-554-bomba-ah-v2.webp",
         "hd_src": "/images/productos/lote-humedo-554-bomba-ah-v2-hd.webp",
-        "bytes": 35516,
-        "hd_bytes": 73180,
-        "captionEs": "Vista de voluta y plato de succión A05 mecanizados",
-        "captionEn": "Machined A05 volute liner and throatbush view"
+        "bytes": 14584,
+        "hd_bytes": 41798,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Cuello de succión Throatbush en elastómero/uretano rectificado",
+        "captionEn": "Precision-lined elastomer/urethane suction throatbush collar"
       },
       {
         "slot": "v3",
         "src": "/images/productos/lote-humedo-554-bomba-ah-v3.webp",
         "hd_src": "/images/productos/lote-humedo-554-bomba-ah-v3-hd.webp",
-        "bytes": 18292,
-        "hd_bytes": 47620,
-        "captionEs": "Inserto de plato posterior balanceado en lote 5-5-4",
-        "captionEn": "Balanced frame plate liner insert for 5-5-4 wear lot"
+        "bytes": 19660,
+        "hd_bytes": 47090,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Juego de forros frontal/posterior e impulsor elastomérico 5-5-4",
+        "captionEn": "Matched 5-5-4 cover plate liner, FPL & elastomer impeller set"
       }
     ],
     "SMAT-PUMP-IMP-AH": [
@@ -523,26 +575,32 @@
         "hd_src": "/images/productos/impulsor-bomba-lodos-serie-ah-hd.webp",
         "bytes": 40672,
         "hd_bytes": 91336,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Impulsores cerrados de 5 álabes en Alto Cromo A05 (≥ 650 HB)",
-        "captionEn": "Machined 5-vane High-Chrome A05 (≥ 650 HB) closed slurry impellers"
+        "captionEn": "Closed 5-vane A05 High-Chrome impellers (>= 650 HB)"
       },
       {
         "slot": "v2",
         "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp",
         "hd_src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2-hd.webp",
-        "bytes": 40050,
-        "hd_bytes": 98446,
-        "captionEs": "Verificación metalúrgica XRF en impulsor A05 (Cr 27.209%)",
-        "captionEn": "Live XRF alloy assay on A05 slurry impeller (Cr 27.209%)"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3.webp",
-        "hd_src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3-hd.webp",
         "bytes": 42862,
         "hd_bytes": 99556,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Geometría de ojo de succión y álabes expulsadores posteriores",
         "captionEn": "Suction eye geometry and rear pump-out vanes"
+      },
+      {
+        "slot": "r55",
+        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
+        "hd_src": "/images/productos/impulsor-bomba-lodos-serie-ah-r55-hd.webp",
+        "bytes": 15408,
+        "hd_bytes": 37500,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Impulsor moldeado en hule natural R55 para pulpa abrasiva fina",
+        "captionEn": "Molded R55 natural rubber impeller for fine abrasive slurry"
       }
     ],
     "SMAT-PUMP-LINERS-AH": [
@@ -550,19 +608,23 @@
         "slot": "primary",
         "src": "/images/productos/lainas-succion-y-platos-ah.webp",
         "hd_src": "/images/productos/lainas-succion-y-platos-ah-hd.webp",
-        "bytes": 23772,
-        "hd_bytes": 54322,
-        "captionEs": "Forros de voluta, plato frontal y posterior Cr27 y R55",
-        "captionEn": "Cr27 and R55 volute, cover plate and frame plate liners"
+        "bytes": 35848,
+        "hd_bytes": 109076,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Voluta y plato de succión rectificados en guacal de embarque",
+        "captionEn": "Precision-machined volute and throatbush in shipping crate"
       },
       {
-        "slot": "v2",
-        "src": "/images/productos/lainas-succion-y-platos-ah-v2.webp",
-        "hd_src": "/images/productos/lainas-succion-y-platos-ah-v2-hd.webp",
-        "bytes": 24794,
-        "hd_bytes": 56030,
-        "captionEs": "Comparativa de revestimiento metálico A05 vs hule R55",
-        "captionEn": "A05 hard metal vs R55 molded elastomer liner comparison"
+        "slot": "r55",
+        "src": "/images/productos/lainas-succion-y-platos-ah-r55.webp",
+        "hd_src": "/images/productos/lainas-succion-y-platos-ah-r55-hd.webp",
+        "bytes": 18920,
+        "hd_bytes": 42226,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Forro bipartido en hule natural R55 con cuellos moldeados",
+        "captionEn": "Split R55 natural rubber volute liner and throatbushes"
       },
       {
         "slot": "v3",
@@ -570,6 +632,8 @@
         "hd_src": "/images/productos/lainas-succion-y-platos-ah-v3-hd.webp",
         "bytes": 10958,
         "hd_bytes": 26322,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Revestimiento elastomérico moldeado con insertos",
         "captionEn": "Molded elastomer cover plate liner with steel inserts"
       }
@@ -579,28 +643,34 @@
         "slot": "primary",
         "src": "/images/productos/kit-sellado-seco-expeller-ah.webp",
         "hd_src": "/images/productos/kit-sellado-seco-expeller-ah-hd.webp",
-        "bytes": 41446,
-        "hd_bytes": 88558,
-        "captionEs": "Expulsor centrífugo de álabes en Alto Cromo 27% para sellado en seco",
-        "captionEn": "27% High-Chrome vaned expeller rotor for dry centrifugal shaft sealing"
+        "bytes": 17032,
+        "hd_bytes": 40858,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Expulsor centrífugo de álabes radiales en Alto Cromo A05",
+        "captionEn": "Radial-vane centrifugal expeller in High-Chrome A05"
       },
       {
         "slot": "v2",
         "src": "/images/productos/kit-sellado-seco-expeller-ah-v2.webp",
         "hd_src": "/images/productos/kit-sellado-seco-expeller-ah-v2-hd.webp",
-        "bytes": 23126,
-        "hd_bytes": 56194,
-        "captionEs": "Camisa de flecha cerámica de alta resistencia para conjunto expulsor",
-        "captionEn": "Wear-resistant shaft sleeve matched to dry expeller seal chamber"
+        "bytes": 13126,
+        "hd_bytes": 33086,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Vista frontal SMAT D028A05 con barreno rectificado",
+        "captionEn": "Front face SMAT D028A05 with precision-machined bore"
       },
       {
         "slot": "v3",
         "src": "/images/productos/kit-sellado-seco-expeller-ah-v3.webp",
         "hd_src": "/images/productos/kit-sellado-seco-expeller-ah-v3-hd.webp",
-        "bytes": 32184,
-        "hd_bytes": 84540,
-        "captionEs": "Anillo expulsor de cámara en Alto Cromo 27% inspeccionado",
-        "captionEn": "Inspected 27% High-Chrome expeller ring for slurry pump dry seal"
+        "bytes": 23126,
+        "hd_bytes": 56194,
+        "image_origin": "durango_real",
+        "object_verified": true,
+        "captionEs": "Camisa de flecha C21 en acero inoxidable 420 templado",
+        "captionEn": "C21 hardened 420 stainless steel shaft sleeve"
       }
     ],
     "SMAT-PUMP-BRG-005M": [
@@ -610,6 +680,8 @@
         "hd_src": "/images/productos/cartucho-rodamientos-005m-hd.webp",
         "bytes": 31670,
         "hd_bytes": 70544,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Cartucho completo de rodamientos con eje SAE 4140",
         "captionEn": "Complete heavy-duty bearing assembly cartridge with SAE 4140 shaft"
       },
@@ -619,6 +691,8 @@
         "hd_src": "/images/productos/cartucho-rodamientos-005m-v2-hd.webp",
         "bytes": 25524,
         "hd_bytes": 64266,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Montaje en carcasa de hierro dúctil y ajuste axial",
         "captionEn": "Ductile iron pedestal mounting and axial impeller adjustment"
       },
@@ -628,6 +702,8 @@
         "hd_src": "/images/productos/cartucho-rodamientos-005m-v3-hd.webp",
         "bytes": 15372,
         "hd_bytes": 35420,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Flechas templadas y roscadas de repuesto serie AH",
         "captionEn": "Hardened replacement alloy shafts for AH series pumps"
       }
@@ -639,6 +715,8 @@
         "hd_src": "/images/productos/paquete-casado-bomba-hidrociclon-hd.webp",
         "bytes": 22542,
         "hd_bytes": 52028,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Bomba centrífuga de lodos 8x6 armada para batería de ciclones",
         "captionEn": "8x6 horizontal slurry pump staged for hydrocyclone feed"
       },
@@ -648,6 +726,8 @@
         "hd_src": "/images/productos/paquete-casado-bomba-hidrociclon-v2-hd.webp",
         "bytes": 15840,
         "hd_bytes": 48724,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Bomba horizontal bridada 3x2 ensamblada sobre bastidor",
         "captionEn": "Flanged 3x2 horizontal slurry pump unit on structural base"
       },
@@ -657,6 +737,8 @@
         "hd_src": "/images/productos/paquete-casado-bomba-hidrociclon-v3-hd.webp",
         "bytes": 19796,
         "hd_bytes": 48792,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Conjunto completo inspeccionado en patio de Durango",
         "captionEn": "Inspected heavy-duty slurry pump unit in Durango yard"
       }
@@ -668,6 +750,8 @@
         "hd_src": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20-hd.webp",
         "bytes": 14122,
         "hd_bytes": 29448,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Batería radial de hidrociclones y cabezal distribuidor",
         "captionEn": "Radial hydrocyclone cluster with distributor manifold"
       },
@@ -677,6 +761,8 @@
         "hd_src": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20-v2-hd.webp",
         "bytes": 39052,
         "hd_bytes": 91206,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Hidrociclones con forro interno reemplazable en campo",
         "captionEn": "Field-ready hydrocyclones with replaceable wear liners"
       },
@@ -686,6 +772,8 @@
         "hd_src": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20-v3-hd.webp",
         "bytes": 6284,
         "hd_bytes": 12418,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Cuerpo modular con cono superior, medio e inferior y ápex",
         "captionEn": "Modular cyclone stack with upper/lower cones & apex"
       }
@@ -697,6 +785,8 @@
         "hd_src": "/images/productos/mallas-finas-uretano-th48-30-hd.webp",
         "bytes": 12026,
         "hd_bytes": 37238,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Poliuretano colado para cribado (fotografía de malla TH48-30 en curso)",
         "captionEn": "Cast polyurethane screen material (TH48-30 studio shoot pending)"
       }
@@ -708,6 +798,8 @@
         "hd_src": "/images/productos/modulos-poliuretano-1x1-pin-camisa-hd.webp",
         "bytes": 22616,
         "hd_bytes": 48188,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Módulos 1'×1' de poliuretano con kit pin y camisa",
         "captionEn": "1'×1' modular polyurethane deck panels with pin & sleeve kit"
       },
@@ -717,6 +809,8 @@
         "hd_src": "/images/productos/modulos-poliuretano-1x1-pin-camisa-v2-hd.webp",
         "bytes": 12312,
         "hd_bytes": 27278,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Detalle de fijación rápida pin-camisa libre de soldadura",
         "captionEn": "Weld-free pin and sleeve rapid locking fastener detail"
       },
@@ -726,6 +820,8 @@
         "hd_src": "/images/productos/modulos-poliuretano-1x1-pin-camisa-v3-hd.webp",
         "bytes": 26456,
         "hd_bytes": 86150,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Juego de repuestos de fijación para cubiertas modulares",
         "captionEn": "Replacement deck fastening pin and sleeve hardware set"
       }
@@ -737,6 +833,8 @@
         "hd_src": "/images/productos/lonas-y-placas-filtro-prensa-16bar-hd.webp",
         "bytes": 36854,
         "hd_bytes": 96302,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Paquete de placas 16 bar en polipropileno virgen con lonas",
         "captionEn": "16-bar virgin polypropylene filter plate pack with cloths"
       },
@@ -746,6 +844,8 @@
         "hd_src": "/images/productos/lonas-y-placas-filtro-prensa-16bar-v2-hd.webp",
         "bytes": 24500,
         "hd_bytes": 63086,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Alineación lateral de placas en viga principal",
         "captionEn": "Side-bar alignment of filter plates on press beam"
       },
@@ -755,6 +855,8 @@
         "hd_src": "/images/productos/lonas-y-placas-filtro-prensa-16bar-v3-hd.webp",
         "bytes": 13946,
         "hd_bytes": 32838,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Cabeza hidráulica de cierre y banco de filtrado",
         "captionEn": "Hydraulic closing ram and filtrate manifold bank"
       }
@@ -766,6 +868,8 @@
         "hd_src": "/images/productos/mecanismo-plate-shifter-y-cadenas-hd.webp",
         "bytes": 36208,
         "hd_bytes": 85342,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Mecanismo corre-placas (Plate Shifter) sobre viga lateral",
         "captionEn": "Automatic plate shifter carriage on side beam"
       },
@@ -775,6 +879,8 @@
         "hd_src": "/images/productos/mecanismo-plate-shifter-y-cadenas-v2-hd.webp",
         "bytes": 43710,
         "hd_bytes": 115054,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Carro transmisor sobre viga lateral con motorreductor",
         "captionEn": "Side-beam shifter carriage and geared drive detail"
       },
@@ -784,6 +890,8 @@
         "hd_src": "/images/productos/mecanismo-plate-shifter-y-cadenas-v3-hd.webp",
         "bytes": 42712,
         "hd_bytes": 122646,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Conjunto completo de riel, uñas y carro de descarga",
         "captionEn": "Complete shifter rail, pawls and discharge carriage assembly"
       }
@@ -793,28 +901,23 @@
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
         "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-hd.webp",
-        "bytes": 23262,
-        "hd_bytes": 52020,
-        "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
-        "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
+        "bytes": 8418,
+        "hd_bytes": 20606,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
+        "captionEs": "Vista técnica de mecanismo suspendido de flotación con rotor y tubo tiro",
+        "captionEn": "Technical view of suspended flotation mechanism rotor and standpipe"
       },
       {
         "slot": "v2",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp",
         "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2-hd.webp",
-        "bytes": 9298,
-        "hd_bytes": 21908,
-        "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
-        "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v3.webp",
-        "hd_src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v3-hd.webp",
-        "bytes": 8418,
-        "hd_bytes": 20606,
-        "captionEs": "Mecanismo suspendido de flotación con rotor, flecha vertical y puente motriz",
-        "captionEn": "Suspended flotation mechanism with rotor, vertical shaft and drive bridge"
+        "bytes": 8184,
+        "hd_bytes": 17044,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
+        "captionEs": "Esquema general de celda tanque y agitador de flotación",
+        "captionEn": "General tank cell and flotation agitator arrangement"
       }
     ],
     "SMAT-LAB-MARCY-1000": [
@@ -824,6 +927,8 @@
         "hd_src": "/images/productos/balanza-marcy-hd.webp",
         "bytes": 27430,
         "hd_bytes": 59444,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Carátula completa graduada en gravedad específica sin recorte",
         "captionEn": "Full direct-reading specific gravity Marcy dial without bezel clip"
       },
@@ -833,6 +938,8 @@
         "hd_src": "/images/productos/balanza-marcy-v2-hd.webp",
         "bytes": 12024,
         "hd_bytes": 37980,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Balanza Marcy con vaso inoxidable de 1,000 ml ensamblado",
         "captionEn": "Marcy scale assembly with 1,000 ml stainless steel cup"
       },
@@ -842,6 +949,8 @@
         "hd_src": "/images/productos/balanza-marcy-v3-hd.webp",
         "bytes": 12612,
         "hd_bytes": 40684,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Equipo calibrado en mostrador listo para despacho",
         "captionEn": "Bench-calibrated unit ready for scheduled dispatch"
       }
@@ -853,6 +962,8 @@
         "hd_src": "/images/productos/vaso-balanza-marcy-1000ml-hd.webp",
         "bytes": 6482,
         "hd_bytes": 17370,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Vaso tarado 1,000 ml en acero inoxidable con asas",
         "captionEn": "Tared 1,000 ml stainless steel slurry cup with bail"
       },
@@ -862,6 +973,8 @@
         "hd_src": "/images/productos/vaso-balanza-marcy-1000ml-v2-hd.webp",
         "bytes": 11234,
         "hd_bytes": 47488,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Cilindro de acero inoxidable de espesor calibrado",
         "captionEn": "Calibrated stainless steel sample cylinder"
       },
@@ -871,6 +984,8 @@
         "hd_src": "/images/productos/vaso-balanza-marcy-1000ml-v3-hd.webp",
         "bytes": 18974,
         "hd_bytes": 63156,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Orificios de enrase exacto a 1,000 ml en borde superior",
         "captionEn": "Precision 1,000 ml overflow ports on upper rim"
       }
@@ -882,6 +997,8 @@
         "hd_src": "/images/productos/tamices-certificados-astm-e11-hd.webp",
         "bytes": 24140,
         "hd_bytes": 49196,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Tamiz ASTM E11 de 8\" con malla tejida inspeccionada",
         "captionEn": "8-inch ASTM E11 certified woven-wire test sieve bed"
       },
@@ -891,6 +1008,8 @@
         "hd_src": "/images/productos/tamices-certificados-astm-e11-v2-hd.webp",
         "bytes": 16844,
         "hd_bytes": 35190,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Malla certificada ASTM E11 para corte granulométrico P80",
         "captionEn": "Calibrated ASTM E11 test sieve mesh for P80 sizing control"
       },
@@ -900,6 +1019,8 @@
         "hd_src": "/images/productos/tamices-certificados-astm-e11-v3-hd.webp",
         "bytes": 7216,
         "hd_bytes": 17006,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Aro interno en bronce y costura perimetral de laboratorio",
         "captionEn": "Internal brass sieve wall and perimeter wire cloth bond"
       }
@@ -911,6 +1032,8 @@
         "hd_src": "/images/productos/tamizador-mecanico-laboratorio-hd.webp",
         "bytes": 9478,
         "hd_bytes": 21122,
+        "image_origin": "diagrama_cad",
+        "object_verified": false,
         "captionEs": "Tamiz #70 de 8 pulgadas para tamizador orbital (fotografía de equipo en curso)",
         "captionEn": "8-inch No. 70 sieve for orbital shaker (equipment photo pending)"
       }
@@ -922,6 +1045,8 @@
         "hd_src": "/images/productos/plato-tentadura-metalurgico-hd.webp",
         "bytes": 41042,
         "hd_bytes": 97246,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Plato cónico liso de tentadura en acero inoxidable 304",
         "captionEn": "Smooth conical 304 stainless steel metallurgical gold panning dish"
       },
@@ -931,6 +1056,8 @@
         "hd_src": "/images/productos/plato-tentadura-metalurgico-v2-hd.webp",
         "bytes": 14898,
         "hd_bytes": 35178,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Prueba en húmedo con concentrado mineral en laboratorio",
         "captionEn": "Wet mineral concentrate assay panning test in plant lab"
       },
@@ -940,6 +1067,8 @@
         "hd_src": "/images/productos/plato-tentadura-metalurgico-v3-hd.webp",
         "bytes": 6950,
         "hd_bytes": 15914,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Detalle superior del acabado espejo en acero inoxidable",
         "captionEn": "Top mirror finish detail of stainless assay panning bowl"
       }
@@ -951,6 +1080,8 @@
         "hd_src": "/images/productos/pulverizador-discos-laboratorio-hd.webp",
         "bytes": 42668,
         "hd_bytes": 117116,
+        "image_origin": "referencia_tecnica",
+        "object_verified": false,
         "captionEs": "Discos de molienda en aleación Alto Cromo para pulverizador UA",
         "captionEn": "High-Chrome alloy UA grinding plates machined for analytical sizing"
       }
@@ -962,6 +1093,8 @@
         "hd_src": "/images/productos/filtro-prensa-batch-laboratorio-hd.webp",
         "bytes": 23262,
         "hd_bytes": 52402,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Filtro a presión batch de laboratorio 100 psi en cámara metálica sobre base fija",
         "captionEn": "100 psi laboratory batch pressure filter with heavy painted steel chamber on fixed base"
       },
@@ -971,6 +1104,8 @@
         "hd_src": "/images/productos/filtro-prensa-batch-laboratorio-v2-hd.webp",
         "bytes": 13104,
         "hd_bytes": 30814,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Bastidor fijo de doble columna y husillo superior de cierre",
         "captionEn": "Fixed twin-column bench frame with top screw clamp"
       },
@@ -980,6 +1115,8 @@
         "hd_src": "/images/productos/filtro-prensa-batch-laboratorio-v3-hd.webp",
         "bytes": 25800,
         "hd_bytes": 58420,
+        "image_origin": "durango_real",
+        "object_verified": true,
         "captionEs": "Detalle de válvula superior de aire comprimido y sello",
         "captionEn": "Top pneumatic air valve and chamber O-ring seal detail"
       }
@@ -991,6 +1128,8 @@
         "hd_src": "/images/productos/trituradora-quijada-cono-mn18-hd.webp",
         "bytes": 21494,
         "hd_bytes": 49410,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Trituradora de quijada y blindajes Mn18Cr2 con volantes balanceados",
         "captionEn": "Heavy-duty primary jaw crusher assembly with balanced flywheels"
       },
@@ -1000,6 +1139,8 @@
         "hd_src": "/images/productos/trituradora-quijada-cono-mn18-v2-hd.webp",
         "bytes": 37192,
         "hd_bytes": 82510,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Mantos y cóncavos fundidos en acero al manganeso Mn18Cr2",
         "captionEn": "Mn18Cr2 manganese steel cone crusher mantles and bowls"
       },
@@ -1009,8 +1150,10 @@
         "hd_src": "/images/productos/trituradora-quijada-cono-mn18-v3-hd.webp",
         "bytes": 40984,
         "hd_bytes": 90200,
-        "captionEs": "Volante motriz acanalado de trituración en patio Durango SMAT",
-        "captionEn": "Machined multi-groove crusher flywheel sheave in SMAT Durango yard"
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
+        "captionEs": "Volante motriz acanalado de trituración en embarque",
+        "captionEn": "Grooved crusher flywheel drive prepared for shipment"
       }
     ],
     "SMAT-MILL-BALL-LINER": [
@@ -1020,6 +1163,8 @@
         "hd_src": "/images/productos/molino-bolas-forros-crmo-hd.webp",
         "bytes": 43190,
         "hd_bytes": 96188,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Corazas elevadoras en Cr-Mo y parrillas de descarga para molino de bolas",
         "captionEn": "Cr-Mo alloy ball mill lifter liners and discharge grates in yard"
       },
@@ -1029,6 +1174,8 @@
         "hd_src": "/images/productos/molino-bolas-forros-crmo-v2-hd.webp",
         "bytes": 33564,
         "hd_bytes": 73184,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Juego completo de revestimientos mecanizados y barrenados",
         "captionEn": "Complete drilled Cr-Mo mill shell liner set staged for dispatch"
       },
@@ -1038,6 +1185,8 @@
         "hd_src": "/images/productos/molino-bolas-forros-crmo-v3-hd.webp",
         "bytes": 24468,
         "hd_bytes": 52428,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Inspección dimensional de corazas y tapas de molino",
         "captionEn": "Dimensional inspection of mill shell and feed-head liners"
       }
@@ -1047,8 +1196,10 @@
         "slot": "primary",
         "src": "/images/productos/mecanismo-espesador-puente-rastras.webp",
         "hd_src": "/images/productos/mecanismo-espesador-puente-rastras-hd.webp",
-        "bytes": 37490,
-        "hd_bytes": 87044,
+        "bytes": 37552,
+        "hd_bytes": 83448,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Cabezal reductor de espesador con levante de rastras y puente",
         "captionEn": "Thickener center-drive reducer, torque guard and bridge lift frame"
       },
@@ -1058,6 +1209,8 @@
         "hd_src": "/images/productos/mecanismo-espesador-puente-rastras-v2-hd.webp",
         "bytes": 28774,
         "hd_bytes": 61664,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Corona dentada, piñón y columna motriz en armado",
         "captionEn": "Thickener bull gear, pinion drive and vertical torque shaft"
       },
@@ -1067,6 +1220,8 @@
         "hd_src": "/images/productos/mecanismo-espesador-puente-rastras-v3-hd.webp",
         "bytes": 27296,
         "hd_bytes": 60850,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
         "captionEs": "Sistema motriz de puente para espesadores de concentrado y jales",
         "captionEn": "Bridge-mounted thickener drive assembly for tailings and concentrate"
       }
@@ -1076,28 +1231,23 @@
         "slot": "primary",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp.webp",
         "hd_src": "/images/productos/bomba-vertical-lodos-sumidero-sp-hd.webp",
-        "bytes": 5274,
-        "hd_bytes": 10948,
-        "captionEs": "Bomba vertical cantilever erguida para sumidero libre de sellos",
-        "captionEn": "Upright cantilever vertical sump pump free of submerged seals"
+        "bytes": 38380,
+        "hd_bytes": 103436,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
+        "captionEs": "Bombas verticales cantilever de sumidero listas para embarque",
+        "captionEn": "Cantilever vertical sump pumps staged for shipment"
       },
       {
         "slot": "v2",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v2.webp",
         "hd_src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v2-hd.webp",
-        "bytes": 36352,
-        "hd_bytes": 99064,
-        "captionEs": "Conjunto de columnas cantilever preparadas para embarque",
-        "captionEn": "Cantilever vertical sump slurry pump assemblies staged for dispatch"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v3.webp",
-        "hd_src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v3-hd.webp",
-        "bytes": 42108,
-        "hd_bytes": 90446,
-        "captionEs": "Bomba vertical cantilever sin sello sumergido ni agua de sello",
-        "captionEn": "Seal-less vertical cantilever sump pump without gland water"
+        "bytes": 35188,
+        "hd_bytes": 74330,
+        "image_origin": "embarque_tecnico",
+        "object_verified": true,
+        "captionEs": "Columna vertical sin sello sumergido y guarda de poleas",
+        "captionEn": "Vertical cantilever column with belt guard and zero submerged seal"
       }
     ]
   },
@@ -1130,13 +1280,13 @@
       "id": "almacen-rodamientos-ah",
       "fileName": "almacen-rodamientos-ah.webp",
       "src": "/images/almacen/almacen-rodamientos-ah.webp",
-      "sourceRoot": "curada",
-      "sourceRelPath": "almacen_rodamientos_sae4140_patio.jpg",
-      "source_sha256": "bad64d3a5da5eade35786473b2679486892cd8f5b3803af74f65d3528694d113",
-      "bytes": 28010,
-      "sha256": "b8ade06a36ce0ee41e3f17a1b3296771c4cb736d1696518fb2103629369e476d",
-      "captionEs": "Cartuchos de rodamientos Bearing Assembly armados con eje SAE 4140 y sellos laberinto en patio.",
-      "captionEn": "Pre-assembled Bearing Assembly cartridges with SAE 4140 shafts and labyrinth seals on warehouse rack."
+      "sourceRoot": "fotos",
+      "sourceRelPath": "assembly AH Y hh/Bearing Assembly.jpg",
+      "source_sha256": "cdec305a2f2e3b2508e6f92b0831e82beccdcc41ae3841cc3b258cb2e42f272f",
+      "bytes": 29200,
+      "sha256": "33a2677581a08563151c6e3574f3a72a44ae2ac5cac51dee756a8a3374f52c60",
+      "captionEs": "Cartuchos de rodamientos Bearing Assembly empaquetados para envío",
+      "captionEn": "Packaged AH heavy-duty bearing assembly cartridges ready to ship"
     },
     {
       "id": "almacen-filtro-prensa-planta",
@@ -1167,12 +1317,12 @@
       "fileName": "almacen-bomba-zvz-patio.webp",
       "src": "/images/almacen/almacen-bomba-zvz-patio.webp",
       "sourceRoot": "fotos",
-      "sourceRelPath": "bOMBAS LODOS/IMG-20220614-WA0038.jpg",
-      "source_sha256": "91d58946a4bf4145e687aebdc5a31513d7b65e8d16e0cefc9195e63841f7cfd8",
-      "bytes": 45160,
-      "sha256": "049426ce03f092c902f006ff5f241d6cf935d024a5865b457e9c2bcd7189cf92",
-      "captionEs": "Bomba centrífuga de lodos en montaje superior lista en patio Durango.",
-      "captionEn": "Overhead-mounted centrifugal slurry pump package ready at Durango yard."
+      "sourceRelPath": "bOMBAS LODOS/Bomba  Lodos Tipo 2 X 1 .5 BAH.jpg",
+      "source_sha256": "65a3611aef0e55c37c7ab3281b79c35b9a72ffab043561ad3730966b564f3de1",
+      "bytes": 28902,
+      "sha256": "0f52023f053a4bb3d93e5c60516cffd99879e35898ba5f84430e3efa9b0e28ea",
+      "captionEs": "Bombas centrífugas de lodos AH listas para despacho sobre tarima",
+      "captionEn": "AH horizontal slurry pumps staged on timber pallets for dispatch"
     },
     {
       "id": "almacen-patio-cotizador",

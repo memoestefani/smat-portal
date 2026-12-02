@@ -31,7 +31,7 @@ describe('V16 Anti-Goodhart, Debris Closure & Buy Box AABB Contract', () => {
     assert.match(qw, /id="qw-private-parts-input"/);
     assert.ok(!qw.includes('wb-empty-starter-card'), 'wb-empty-starter-card duplicado debe estar eliminado');
     assert.ok(!qw.includes('wb-header-durango-thumb'), 'wb-header-durango-thumb duplicado debe estar eliminado');
-    assert.ok(qw.includes('workbench-header-photo'), 'INV-ERG-33: fotografía única de Durango presente en cabecera');
+    assert.ok(!qw.includes('workbench-header-photo'), 'DEB-V17-04: miniatura flotante desconectada retirada de cabecera desktop');
 
     const home = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/HomeLandingIsland.astro'), 'utf8');
     assert.ok(!home.includes('home-project-equipment'), 'ERG-SMAT-003/004: #home-project-equipment duplicado debe estar eliminado');
@@ -58,7 +58,7 @@ describe('V16 Anti-Goodhart, Debris Closure & Buy Box AABB Contract', () => {
     assert.match(buybox, /smat-slug-buybox-top-row/);
     assert.match(buybox, /smat-slug-secondary-links/);
     assert.match(buybox, /smat-slug-link-wa/);
-    assert.match(buybox, /window\.print\(\)/);
+    assert.match(buybox, /data-pdp-print-trigger/);
     assert.ok(!buybox.includes('smat-slug-more-actions'), 'Acciones secundarias no deben ocultarse en <details>');
 
     assert.match(qcard, /smat-qcard-thumb-img/);
@@ -127,7 +127,7 @@ describe('V16 Anti-Goodhart, Debris Closure & Buy Box AABB Contract', () => {
     if (fs.existsSync(wetkitPdp)) {
       const pdpHtml = fs.readFileSync(wetkitPdp, 'utf8');
       assert.match(pdpHtml, /smat-slug-buybox-top-row/);
-      assert.match(pdpHtml, /smat-slug-mat-pills/);
+      assert.match(pdpHtml, /smat-slug-mat-select/);
       assert.match(pdpHtml, /data-pdp-add-cta/);
     }
   });

@@ -514,10 +514,14 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
           : '14-Component Exploded Parts Breakdown & Direct Quote Selection'}
       </h3>
       <a
-        href={`${quoteBase}?equipo=bombeo_hule_cromo&pieza=lote_554&material=alto_cromo_cr27#rfq`}
+        href={isEs
+          ? '/productos/lote-humedo-554-bomba-ah/?serie=6x4&mat=A05&qty=1'
+          : '/en/products/slurry-pump-554-wet-end-lot/?serie=6x4&mat=A05&qty=1'}
         class="assembly-report__lot-cta"
+        data-pdp-bridge-cta="SMAT-PUMP-WETKIT-554"
+        data-assembly-lot-bridge
       >
-        {isEs ? 'Cotizar Lote Húmedo 5-5-4 Completo →' : 'Quote Complete 5-5-4 Wet-End Kit →'}
+        {isEs ? 'Aplicar configuración en Buy Box →' : 'Apply configuration in Buy Box →'}
       </a>
     </div>
 

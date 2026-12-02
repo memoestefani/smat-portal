@@ -106,7 +106,27 @@ const { seriesRows } = buildCatalogFacetedViewModel({ rolesData, locale });
           <td>{row.power}</td>
           <td>{isEs ? row.materialsEs : row.materialsEn}</td>
           <td>{isEs ? row.appEs : row.appEn}</td>
-          <td class="no-print"><span class="series-pill">{row.key}</span></td>
+          <td class="no-print">
+            {['3x2', '4x3', '6x4', '8x6', '10x8'].includes(row.key) ? (
+              <a
+                href={isEs
+                  ? `/productos/impulsor-bomba-lodos-serie-ah/?serie=${encodeURIComponent(row.key)}&mat=A05&qty=1`
+                  : `/en/products/ah-series-slurry-pump-impeller/?serie=${encodeURIComponent(row.key)}&mat=A05&qty=1`}
+                class="series-pill smat-bridge-link"
+                data-pdp-bridge-cta={row.key}
+              >
+                {isEs ? `Cotizar ${row.key} →` : `Quote ${row.key} →`}
+              </a>
+            ) : (
+              <a
+                href={isEs ? `/cotizar/?serie=${encodeURIComponent(row.key)}#rfq` : `/en/quote/?serie=${encodeURIComponent(row.key)}#rfq`}
+                class="series-pill smat-bridge-link"
+                data-pdp-bridge-cta={row.key}
+              >
+                {isEs ? `Cotizar ${row.key} →` : `Quote ${row.key} →`}
+              </a>
+            )}
+          </td>
         </tr>
       ))}
     </tbody>

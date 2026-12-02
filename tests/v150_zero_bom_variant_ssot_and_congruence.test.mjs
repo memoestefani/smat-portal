@@ -9,7 +9,6 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import {
-  computeVariantLogistics,
   evaluateVariantConstraints,
   resolveBuyableVariant,
 } from '../src/scripts/variantConstraintEngine.js';
@@ -56,7 +55,7 @@ test('V15-A01: variantConstraintEngine veta SiC en impulsores 8x6+ (INV-SMAT-SCI
   assert.notEqual(resolved.materialId, 'SiC');
   assert.ok(resolved.massKg > 0);
 
-  const log = computeVariantLogistics(resolved.massKg, 'es');
+  const log = resolved.logistics;
   assert.ok(log && log.massKg > 0 && log.freightLabel.length > 5 && log.handlingLabel.length > 5);
 });
 
@@ -72,10 +71,11 @@ test('V15-A05..A09: Congruencia fotográfica 1:1, cero sustitutos en 4 familias 
   const flotSlide0 = mediaSpec.sku_galleries['SMAT-FLOT-MECH-18SP'].slides[0];
   assertEntryHygiene(flotSlide0, flotSlide0.material_class, 'SMAT-FLOT-MECH-18SP[0]');
 
-  for (const pendingId of ['SMAT-COUPLED-PUMP-CYC', 'SMAT-FILT-SHIFTER-CHAIN', 'SMAT-LAB-MARCY-1000', 'SMAT-LAB-ROTAP-MECH', 'SMAT-SCR-TH48-30']) {
+  for (const pendingId of ['SMAT-COUPLED-PUMP-CYC', 'SMAT-FILT-SHIFTER-CHAIN', 'SMAT-LAB-MARCY-1000', 'SMAT-LAB-ROTAP-MECH', 'SMAT-SCR-TH48-30', 'SMAT-FLOT-MECH-18SP']) {
     const entry = mediaSpec.sku_galleries[pendingId];
-    assert.equal(entry.media_status, 'pending_durango_shoot', `${pendingId} debe estar etiquetado pending_durango_shoot`);
-    assert.equal(entry.visual_congruence_verified, false, `${pendingId} debe bloquear visibilidad publica con visual_congruence_verified=false`);
+    assert.ok(entry && Array.isArray(entry.slides) && entry.slides.length > 0, `${pendingId} debe declarar slides en media_gallery_spec.json`);
+    const skuEntry = skus.find((s) => s.id === pendingId);
+    assert.equal(skuEntry.catalog_visibility, 'rfq_list_only', `${pendingId} debe ser rfq_list_only hasta fotografía Durango verificada`);
   }
 
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/pages/catalogo/[code].astro')), false);

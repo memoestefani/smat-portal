@@ -19,7 +19,7 @@ const { sku, lang = 'es', primaryPhotoOverride = '' } = Astro.props;
 const isEs = lang === 'es';
 const title = String(isEs ? sku.title_es : sku.title_en || sku.title_es);
 const summary = String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
-const displayMass = Number(sku.mass_kg || 0);
+const displayMass = sku.mass_kg === null ? null : Number(sku.mass_kg || 0);
 const displayHardness = String(isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec) || '');
 const compatShort = String((isEs ? sku.compat_short_es : sku.compat_short_en) || displayHardness);
 const familyKicker = String(sku.id || '');
@@ -97,19 +97,54 @@ const configOptions = rawMaterials.map((matCode: string) => {
 const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
 const catalogBase = isEs ? '/catalogo/' : '/en/catalog/';
 const refRoute = isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`;
+const waMassLabel = displayMass !== null && displayMass > 0
+  ? `${displayMass} kg`
+  : (isEs ? 'confirmado en cotización' : 'confirmed on quote');
 const waInitialMsg = isEs
-  ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito cotización y tiempo de entrega para ${title} (Medida: ${variantMatrix.default_size}, Material: ${sku.default_material}, Masa: ${displayMass} kg).`
-  : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please share quote and lead time for ${title} (Size: ${variantMatrix.default_size}, Material: ${sku.default_material}, Mass: ${displayMass} kg).`;
+  ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito cotización y tiempo de entrega para ${title} (Medida: ${variantMatrix.default_size}, Material: ${sku.default_material}, Masa: ${waMassLabel}).`
+  : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please share quote and lead time for ${title} (Size: ${variantMatrix.default_size}, Material: ${sku.default_material}, Mass: ${waMassLabel}).`;
 const showTradeIn = sku.id === 'SMAT-PUMP-BRG-005M';
 const coupledSku = getQuickProductBySlugOrAlias(sku.coupled_pair_sku);
 const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `/en/products/${coupledSku.slug_en}/`) : catalogBase;
+const localizedVariantMatrix = {
+  ...variantMatrix,
+  dimensions_by_size: Object.fromEntries(
+    Object.entries(variantMatrix.dimensions_by_size || {}).map(([sz, dim]: [string, any]) => [
+      sz,
+      isEs
+        ? { label_es: dim?.label_es || '', tolerance_std: dim?.tolerance_std || 'ISO 2768-m' }
+        : { label_en: dim?.label_en || '', tolerance_std: dim?.tolerance_std || 'ISO 2768-m' },
+    ])
+  ),
+  metallurgy_by_material: Object.fromEntries(
+    Object.entries(variantMatrix.metallurgy_by_material || {}).map(([mat, desc]: [string, any]) => [
+      mat,
+      isEs ? { es: desc?.es || '' } : { en: desc?.en || '' },
+    ])
+  ),
+};
+const pdpSpecPayload = {
+  id: sku.id,
+  image_origin: sku.image_origin || 'referencia_tecnica',
+  mass_kg: sku.mass_kg,
+  ...(isEs
+    ? { hardness_spec: sku.hardness_spec }
+    : { hardness_spec_en: sku.hardness_spec_en || sku.hardness_spec }),
+  geometric_triplet_mm: isEs
+    ? { label_es: triplet.label_es, tolerance_std: triplet.tolerance_std || 'ISO 2768-m' }
+    : { label_en: triplet.label_en, tolerance_std: triplet.tolerance_std || 'ISO 2768-m' },
+  default_material: sku.default_material,
+  available_materials: sku.available_materials,
+  variant_matrix: localizedVariantMatrix,
+};
 ---
 
 <section
   class="smat-slug-main"
   data-pdp-root={sku.id}
   data-lang={lang}
-  data-variant-matrix={JSON.stringify(variantMatrix)}
+  data-variant-matrix={JSON.stringify(localizedVariantMatrix)}
+  data-pdp-spec-payload={JSON.stringify(pdpSpecPayload)}
 >
   <nav class="smat-slug-breadcrumb" aria-label="Breadcrumb">
     <div class="smat-slug-breadcrumb-links">
@@ -157,7 +192,7 @@ const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Metalurgia / Dureza Certificada' : 'Certified Metallurgy / Hardness'}</div>
-        <div class="smat-slug-kpi-value">{displayHardness}</div>
+        <div class="smat-slug-kpi-value" data-pdp-metallurgy>{displayHardness}</div>
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Ventana Preventiva Sugerida' : 'Preventive Reorder Window'}</div>
@@ -180,7 +215,7 @@ const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `
         </li>
         <li class="smat-slug-step-item">
           <strong class="smat-slug-step-title">{isEs ? 'PASO 2 · MEDIDAS A·B·C' : 'STEP 2 · A·B·C DIMENSIONS'}</strong>
-          <span class="smat-slug-mono-inline">{isEs ? triplet.label_es : triplet.label_en}</span> ({triplet.tolerance_std || 'ISO 2768-m'}).
+          <span class="smat-slug-mono-inline" data-pdp-abc>{isEs ? triplet.label_es : triplet.label_en}</span> ({triplet.tolerance_std || 'ISO 2768-m'}).
         </li>
         <li class="smat-slug-step-item">
           <strong class="smat-slug-step-title">{isEs ? 'PASO 3 · ESCALA FÍSICA' : 'STEP 3 · PHYSICAL SCALE'}</strong>

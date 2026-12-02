@@ -33,7 +33,7 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
   data-workbench-event={SMAT_WORKBENCH_EVENT}
   data-hq-city={companyData.address.city}
 >
-  <section class="workbench-header workbench-header-with-thumb">
+  <section class="workbench-header">
     <div class="workbench-header-copy">
       <div class="badge-row">
         <span class="badge badge-copper"><span class="live-dot"></span>{isEs ? 'INGENIERÍA Y COTIZACIÓN DIRECTA · DURANGO' : 'DIRECT ENGINEERING QUOTE · DURANGO'}</span>
@@ -45,17 +45,22 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           ? 'Confirme sus partidas o pegue su lista privada de códigos, capture sus datos de planta y envíe su cotización directa a Durango.'
           : 'Confirm your line items or paste your private part list, enter your plant details, and submit your direct quote to Durango.'}
       </p>
+      <div class="qw-durango-dispatch-strip">
+        <img
+          src="/images/almacen/almacen-bomba-6x4-dah.webp"
+          alt={isEs ? 'Patio de embarque y verificación metalúrgica SMAT en Durango' : 'SMAT metallurgical inspection and dispatch yard in Durango'}
+          width="112"
+          height="74"
+          loading="eager"
+          decoding="async"
+          class="qw-durango-dispatch-img"
+        />
+        <div class="qw-durango-dispatch-meta">
+          <strong>{isEs ? 'Almacén Central y Verificación Metalúrgica' : 'Central Warehouse & Metallurgical Verification'}</strong>
+          <span>{isEs ? 'Durango, México · CFDI 4.0 · Envío nacional e internacional' : 'Durango, Mexico · CFDI 4.0 · Domestic & export freight'}</span>
+        </div>
+      </div>
     </div>
-    <figure class="workbench-header-photo">
-      <img
-        src="/images/almacen/almacen-patio-cotizador.webp"
-        alt={isEs ? 'Embarque industrial SMAT Durango en patio' : 'SMAT Durango freight staging yard'}
-        width="120"
-        height="90"
-        loading="eager"
-        decoding="async"
-      />
-    </figure>
   </section>
 
   <div class="workbench-split" data-wb-has-items="0">
@@ -101,12 +106,12 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
             placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
           ></textarea>
           <div class="smat-cta-row smat-mt-sm">
+            <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
+              {isEs ? 'Guardar lista y continuar al Paso 2 →' : 'Save list & continue to Step 2 →'}
+            </button>
             <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-nav-cta smat-tap-btn">
               {isEs ? 'Explorar catálogo con fotos →' : 'Browse catalog with photos →'}
             </a>
-            <button type="button" id="qw-private-parts-apply-btn" class="btn btn-outline smat-tap-btn">
-              {isEs ? 'Guardar lista en cotización' : 'Save list to quote'}
-            </button>
             <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -345,7 +350,7 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       }
     }
 
-    const syncPrivateList = () => {
+    const syncPrivateList = (advanceIfSaved = false) => {
       const updated = savePrivatePartList(inputEl.value);
       const count = updated.privatePartList.length;
       if (count > 0) {
@@ -357,10 +362,13 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
           : '';
       }
+      if (advanceIfSaved && count > 0) {
+        step2Tab?.click();
+      }
     };
 
-    applyBtn?.addEventListener('click', syncPrivateList);
-    inputEl.addEventListener('blur', syncPrivateList);
+    applyBtn?.addEventListener('click', () => syncPrivateList(true));
+    inputEl.addEventListener('blur', () => syncPrivateList(false));
     if (window.location.search.includes('privateList=1') || window.location.search.includes('private_code=')) {
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
       const bannerEl = document.getElementById('qw-private-mode-banner');
@@ -384,43 +392,9 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     .workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"] {
       display: none;
     }
-    .workbench-header-with-thumb {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .workbench-header-with-thumb {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: nowrap;
-    }
     .workbench-header-copy {
       flex: 1 1 auto;
       min-width: 0;
-    }
-    .workbench-header-photo {
-      margin: 0;
-      flex: 0 0 auto;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-    }
-    .workbench-header-photo img {
-      display: block;
-      width: 120px;
-      height: 90px;
-      object-fit: cover;
-    }
-    @media (max-width: 640px) {
-      .workbench-header-photo img {
-        width: 84px;
-        height: 63px;
-      }
     }
     .wb-private-parts-card {
       background: #f8fafc;

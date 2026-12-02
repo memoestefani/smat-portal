@@ -5,7 +5,7 @@
  */
 import TrustMatrix from '../TrustMatrix.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
+import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -16,6 +16,7 @@ const isEs = locale === 'es';
 const lang = locale;
 
 const quickCatalog = getQuickProductsCatalog();
+const visibilityCounts = getCatalogVisibilityCounts();
 const publicCatalog = quickCatalog.filter((s) => s.catalog_visibility !== 'rfq_list_only');
 const featuredIds = [
   'SMAT-PUMP-IMP-AH',
@@ -98,7 +99,7 @@ const plantAreas = [
 
       <div class="hero-actions">
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
-          {isEs ? `Ver catálogo con fotos (${publicCatalog.length} líneas) →` : `Browse photo catalog (${publicCatalog.length} lines) →`}
+          {isEs ? `Ver catálogo con fotos (${visibilityCounts.publicCount} líneas) →` : `Browse photo catalog (${visibilityCounts.publicCount} lines) →`}
         </a>
       </div>
     </div>

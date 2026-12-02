@@ -48,7 +48,6 @@ function normalizeMaterialToken(raw = '') {
  *   locale?: 'es' | 'en'
  * }} [input={}]
  * @returns {{
- *   domainCategory: string,
  *   badge: string,
  *   hardnessSpec: string,
  *   impellerMaterialCode: string,
@@ -59,7 +58,6 @@ export function resolveDomainMaterialSpec(input = {}) {
   const isEs = String(input.locale || 'es').toLowerCase() !== 'en';
   if (input.isEmpty) {
     return {
-      domainCategory: 'draft',
       badge: isEs ? 'Borrador • Sin partidas seleccionadas' : 'Draft • No active items',
       hardnessSpec: isEs ? 'Por especificar (Borrador)' : 'Pending part selection (Draft)',
       impellerMaterialCode: '',
@@ -87,7 +85,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (isFlotation) {
     return {
-      domainCategory: 'flotacion',
       badge: isEs ? 'Poliuretano Shore A 85–95 / Hule R55' : 'Mining PU Shore A 85–95 / R55',
       hardnessSpec: isEs ? 'Shore A 85–95 (Elastómero de Celda)' : '85–95 Shore A (Cell Elastomer)',
       impellerMaterialCode: 'U01',
@@ -97,7 +94,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (isFiltration) {
     return {
-      domainCategory: 'filtracion',
       badge: isEs ? 'Polipropileno Virgen 16 bar + Lona Calandrada' : 'Virgin PP 16 bar + Calendered Cloth',
       hardnessSpec: isEs ? 'PP Copolímero 16 bar (NOM-141)' : 'Virgin PP 16 bar (NOM-141)',
       impellerMaterialCode: 'PP-16BAR',
@@ -108,7 +104,6 @@ export function resolveDomainMaterialSpec(input = {}) {
   if (isClassification) {
     const useSiC = sku.includes('APEX') || sku.includes('CYC') || normalizeMaterialToken(matRaw) === 'ceramica_sic';
     return {
-      domainCategory: 'clasificacion',
       badge: isEs ? 'SiC Sinterizado / Poliuretano TH48-30' : 'Sintered SiC / TH48-30 Polyurethane',
       hardnessSpec: useSiC
         ? (isEs ? '≥ 2200 HV / Mohs 9.2 (SiC) • PU 85 Shore A' : '≥ 2200 HV / Mohs 9.2 (SiC) • 85 Shore A PU')
@@ -120,7 +115,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (isMetrology) {
     return {
-      domainCategory: 'control_procesos',
       badge: isEs ? 'Acero Inoxidable 304 / Latón Certificado ASTM E11' : '304 Stainless / ASTM E11 Certified Brass',
       hardnessSpec: isEs ? 'Inox 304 / Latón Calibrado ASTM E11' : '304 Stainless / Calibrated ASTM E11',
       impellerMaterialCode: 'SS304',
@@ -133,7 +127,6 @@ export function resolveDomainMaterialSpec(input = {}) {
     const impCode = String(input.impellerMaterialCode || 'A05');
     const linCode = String(input.linerMaterialCode || 'R55');
     return {
-      domainCategory: 'bombeo_hybrid',
       badge: isEs
         ? `Rama D Híbrida: Impulsor ${impCode} + Forros ${linCode}`
         : `Hybrid Branch D: ${impCode} Impeller + ${linCode} Liners`,
@@ -147,7 +140,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (mat === 'hule_natural') {
     return {
-      domainCategory: 'bombeo_elastomer',
       badge: isEs ? 'Hule Natural Antiabrasivo R55' : 'Natural Anti-Abrasion Rubber R55',
       hardnessSpec: isEs ? '55–65 Shore A (Resiliencia R55)' : '55–65 Shore A (R55 Resilience)',
       impellerMaterialCode: 'R55',
@@ -157,7 +149,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (mat === 'poliuretano') {
     return {
-      domainCategory: 'bombeo_pu',
       badge: isEs ? 'Poliuretano Grado Minero U01' : 'Mining Polyurethane U01',
       hardnessSpec: isEs ? '85–95 Shore A (Elastómero U01)' : '85–95 Shore A (U01 Elastomer)',
       impellerMaterialCode: 'U01',
@@ -167,7 +158,6 @@ export function resolveDomainMaterialSpec(input = {}) {
 
   if (mat === 'ceramica_sic') {
     return {
-      domainCategory: 'bombeo_ceramic',
       badge: isEs ? 'Carburo de Silicio Sinterizado SiC' : 'Sintered Silicon Carbide SiC',
       hardnessSpec: isEs ? '≥ 2200 HV / Mohs 9.2 (K_Ic = 4.1 MPa·√m)' : '≥ 2200 HV / Mohs 9.2 (K_Ic = 4.1 MPa·√m)',
       impellerMaterialCode: 'SiC',
@@ -176,7 +166,6 @@ export function resolveDomainMaterialSpec(input = {}) {
   }
 
   return {
-    domainCategory: 'bombeo_cr27',
     badge: isEs ? 'Alto Cromo ASTM A532 Cr27% (A05)' : '27% High Chrome ASTM A532 (A05)',
     hardnessSpec: isEs ? '≥ 650 HB (Brinell) / 58–62 HRC' : '≥ 650 HB (Brinell) / 58–62 HRC',
     impellerMaterialCode: 'A05',

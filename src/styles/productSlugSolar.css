@@ -283,19 +283,27 @@
     min-width: 0;
   }
 
-  :global(.smat-slug-mat-pills) {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 0.4rem;
-    width: 100%;
+  .smat-slug-badge[data-niosh-tone="danger"] {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #991b1b;
   }
 
-  :global(.smat-slug-mat-chip) {
-    min-width: 0;
-    min-height: 44px;
-    padding: 0.35rem 0.5rem;
-    overflow-wrap: break-word;
-    white-space: normal;
+  .smat-slug-badge[data-niosh-tone="warning"] {
+    background: #fffbeb;
+    border-color: #d97706;
+    color: #92400e;
+  }
+
+  .smat-slug-badge[data-niosh-tone="safe"] {
+    background: #ecfdf5;
+    border-color: #059669;
+    color: #064e3b;
+  }
+
+  .smat-slug-mat-select {
+    width: 100%;
+    min-height: 48px;
   }
 
   .smat-slug-qty-input {
@@ -520,25 +528,6 @@
 
     .smat-slug-buybox-qty-wrap .smat-slug-aside-h2 {
       margin: 0;
-    }
-
-    .smat-slug-mat-pills {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.3rem;
-    }
-
-    .smat-slug-mat-chip {
-      min-height: 48px;
-      height: auto;
-      padding: 0.25rem 0.45rem;
-      font-size: 0.72rem;
-      line-height: 1.15;
-      text-align: center;
-      white-space: normal;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .smat-slug-qty-input {

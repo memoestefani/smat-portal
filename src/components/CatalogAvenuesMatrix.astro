@@ -4,7 +4,7 @@
  * Reemplaza las antiguas tarjetas de texto plano + barra Master-Detail redundante.
  */
 import ProductStorefrontCard from './ProductStorefrontCard.astro';
-import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
+import { getCatalogVisibilityCounts, getQuickProductsCatalog, mapSkuToAreaBucket } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -15,41 +15,48 @@ const isEs = lang === 'es';
 const allSkus = getQuickProductsCatalog();
 const publicSkus = allSkus.filter((s: any) => s.catalog_visibility !== 'rfq_list_only' && s.catalog_visibility !== 'quote_only');
 const rfqOnlySkus = allSkus.filter((s: any) => s.catalog_visibility === 'rfq_list_only' || s.catalog_visibility === 'quote_only');
+const counts = getCatalogVisibilityCounts();
+const projectOrderCount = counts.projectOrderCount;
 
-function mapCategoryBucket(sku: any): string {
-  if (sku.vertical === 'clasificacion') return 'clasificacion';
-  if (sku.vertical === 'flotacion') return 'flotacion';
-  if (sku.vertical === 'filtracion') return 'filtracion';
-  if (sku.vertical === 'control') return 'control';
-  return 'bombeo';
-}
+const areaDefinitions = [
+  { id: 'bombeo', count: counts.byBucket.bombeo, es: `Bombeo (${counts.byBucket.bombeo})`, en: `Pumping (${counts.byBucket.bombeo})` },
+  { id: 'clasificacion', count: counts.byBucket.clasificacion, es: `Trituración, Molienda y Cribas (${counts.byBucket.clasificacion})`, en: `Comminution & Screens (${counts.byBucket.clasificacion})` },
+  { id: 'flotacion', count: counts.byBucket.flotacion, es: `Flotación (${counts.byBucket.flotacion})`, en: `Flotation (${counts.byBucket.flotacion})` },
+  { id: 'filtracion', count: counts.byBucket.filtracion, es: `Espesamiento y Filtración (${counts.byBucket.filtracion})`, en: `Thickening & Filtration (${counts.byBucket.filtracion})` },
+  { id: 'control', count: counts.byBucket.control, es: `Laboratorio (${counts.byBucket.control})`, en: `Laboratory (${counts.byBucket.control})` },
+].filter((area) => area.count > 0);
 
-const countBucket = (id: string) => publicSkus.filter((s: any) => mapCategoryBucket(s) === id).length;
-const projectOrderCount = publicSkus.filter((s: any) => s.stock_regime === 'ingenieria_proyecto').length;
 const categoryFilters = [
-  { id: 'all', es: `Todos (${publicSkus.length})`, en: `All (${publicSkus.length})` },
-  { id: 'bombeo', es: `Bombeo (${countBucket('bombeo')})`, en: `Pumping (${countBucket('bombeo')})` },
-  { id: 'clasificacion', es: `Trituración, Molienda y Cribas (${countBucket('clasificacion')})`, en: `Comminution & Screens (${countBucket('clasificacion')})` },
-  { id: 'flotacion', es: `Flotación (${countBucket('flotacion')})`, en: `Flotation (${countBucket('flotacion')})` },
-  { id: 'filtracion', es: `Espesamiento y Filtración (${countBucket('filtracion')})`, en: `Thickening & Filtration (${countBucket('filtracion')})` },
-  { id: 'control', es: `Laboratorio (${countBucket('control')})`, en: `Laboratory (${countBucket('control')})` },
-  { id: 'ingenieria_proyecto', es: `Ingeniería y fabricación (${projectOrderCount})`, en: `Engineering & Fabrication (${projectOrderCount})` },
+  { id: 'all', es: `Todos (${counts.publicCount})`, en: `All (${counts.publicCount})` },
+  ...areaDefinitions,
 ];
 ---
 
 <section class="catalog-avenues-ssot-section" id="indice-19-skus-7-avenidas" data-testid="catalog-avenues-matrix">
   <div class="avenues-toolbar">
-    <div class="avenues-filter-row" role="group" aria-label={isEs ? 'Filtrar catálogo por área' : 'Filter catalog by area'}>
-      {categoryFilters.map((cat, idx) => (
+    <div class="avenues-filter-cluster">
+      <div class="avenues-filter-row" role="group" aria-label={isEs ? 'Filtrar catálogo por área' : 'Filter catalog by area'}>
+        {categoryFilters.map((cat, idx) => (
+          <button
+            type="button"
+            class={`smat-cat-filter-btn${idx === 0 ? ' is-active' : ''}`}
+            data-cat-filter={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {isEs ? cat.es : cat.en}
+          </button>
+        ))}
+      </div>
+      {projectOrderCount > 0 && (
         <button
           type="button"
-          class={`smat-cat-filter-btn${idx === 0 ? ' is-active' : ''}`}
-          data-cat-filter={cat.id}
-          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class="smat-cat-filter-btn smat-cat-regime-btn"
+          data-regime-filter="ingenieria_proyecto"
+          aria-pressed="false"
         >
-          {isEs ? cat.es : cat.en}
+          {isEs ? `Solo Ingeniería y fabricación (${projectOrderCount})` : `Engineering & Fabrication only (${projectOrderCount})`}
         </button>
-      ))}
+      )}
     </div>
     <span class="avenues-count-readout" id="catalog-visible-readout">
       {isEs ? 'Mostrando ' : 'Showing '}
@@ -60,7 +67,7 @@ const categoryFilters = [
 
   <div class="smat-sf-grid" id="catalog-open-sku-grid">
     {publicSkus.map((sku: any, idx: number) => {
-      const catBucket = mapCategoryBucket(sku);
+      const catBucket = mapSkuToAreaBucket(sku);
       const searchBlob = [
         sku.id,
         sku.title_es,
@@ -126,6 +133,7 @@ const categoryFilters = [
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
     const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]'));
+    const regimeBtn = document.querySelector<HTMLButtonElement>('[data-regime-filter]');
     const headerInput = document.getElementById('header-omnibox-input') as HTMLInputElement | null;
     const readout = document.getElementById('catalog-visible-readout');
     const countBadge = document.getElementById('catalog-visible-sku-count');
@@ -135,6 +143,7 @@ const categoryFilters = [
       headerInput.value = initialQ;
     }
     let activeCat = 'all';
+    let onlyProjectRegime = false;
 
     const applyFilter = () => {
       const rawQuery = headerInput?.value || '';
@@ -144,11 +153,10 @@ const categoryFilters = [
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
         const regime = slot.getAttribute('data-stock-regime') || 'cotizacion_directa';
         const blob = slot.getAttribute('data-search-blob') || '';
-        const matchCat =
-          activeCat === 'all' ||
-          (activeCat === 'ingenieria_proyecto' ? regime === 'ingenieria_proyecto' : bucket === activeCat);
+        const matchCat = activeCat === 'all' || bucket === activeCat;
+        const matchRegime = !onlyProjectRegime || regime === 'ingenieria_proyecto';
         const matchQuery = tokens.length === 0 || tokens.every((t) => blob.includes(t));
-        const show = matchCat && matchQuery;
+        const show = matchCat && matchRegime && matchQuery;
         slot.hidden = !show;
         slot.style.display = show ? '' : 'none';
         if (show) visible += 1;
@@ -176,6 +184,16 @@ const categoryFilters = [
       });
     });
 
+    if (regimeBtn && regimeBtn.dataset.regimeBound !== '1') {
+      regimeBtn.dataset.regimeBound = '1';
+      regimeBtn.addEventListener('click', () => {
+        onlyProjectRegime = !onlyProjectRegime;
+        regimeBtn.classList.toggle('is-active', onlyProjectRegime);
+        regimeBtn.setAttribute('aria-pressed', onlyProjectRegime ? 'true' : 'false');
+        applyFilter();
+      });
+    }
+
     if (headerInput && headerInput.dataset.openGridHeaderBound !== '1') {
       headerInput.dataset.openGridHeaderBound = '1';
       headerInput.addEventListener('input', applyFilter);
@@ -192,7 +210,9 @@ const categoryFilters = [
 <style>
   .catalog-avenues-ssot-section { margin: 0 0 1.75rem; }
   .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; }
+  .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; max-width: 100%; }
   .avenues-filter-row { display: flex; flex-wrap: wrap; max-width: 100%; padding: 0; gap: 0.45rem; }
+  .smat-cat-regime-btn { border-style: dashed; border-color: #7c2d12; color: #7c2d12; }
   @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
   .smat-cat-filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
   .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }

@@ -53,13 +53,13 @@ test('V15-B03..B08: Buy Box Tamaño x Material, ergonomia movil 393px, Fitts >= 
   const detail = readSiteFile('src/components/islands/ProductDetailIsland.astro');
   assert.equal(detail.includes('deriveAtomicConfig'), false);
   assert.ok(
-    readSiteFile('src/scripts/pdpBuyBoxController.js').includes('evaluateVariantConstraints') &&
+    readSiteFile('src/scripts/pdpBuyBoxController.js').includes('resolveVariantProjection') &&
       readSiteFile('src/scripts/quickProductsCatalog.js').includes('resolveBuyableVariant')
   );
 
   const buyBox = readSiteFile('src/components/ProductBuyBox.astro');
-  assert.ok(buyBox.includes('data-product-buybox="v15"'));
-  assert.ok(buyBox.includes('smat-slug-mat-pills'));
+  assert.ok(buyBox.includes('data-product-buybox="v17"'));
+  assert.ok(buyBox.includes('smat-slug-mat-select'));
 
   const pumpCore = readSiteFile('src/components/cores/PumpingHydraulicsCore.astro');
   assert.match(pumpCore, /#wb-strict-blind-check\s*\{[\s\S]*?width:\s*48px/, '#wb-strict-blind-check debe tener hit target >= 48x48 px');

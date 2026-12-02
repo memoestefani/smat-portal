@@ -34,7 +34,7 @@
       "A49",
       "PU"
     ],
-    "mass_kg": 202,
+    "mass_kg": 245.0,
     "hardness_spec": "Alto Cromo 27% (≥650 HB) / Híbrido Cr27 + Hule R55 (55 Shore A)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -73,20 +73,20 @@
       {
         "slot": "primary",
         "src": "/images/productos/lote-humedo-554-bomba-ah.webp",
-        "caption_es": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo en almacén",
-        "caption_en": "27% High-Chrome 5-5-4 wet-end lot staged in warehouse"
+        "caption_es": "Voluta A05 de extremo húmedo 5-5-4 maquinada",
+        "caption_en": "Machined A05 5-5-4 wet-end volute casing"
       },
       {
         "slot": "v2",
         "src": "/images/productos/lote-humedo-554-bomba-ah-v2.webp",
-        "caption_es": "Vista de voluta y plato de succión A05 mecanizados",
-        "caption_en": "Machined A05 volute liner and throatbush view"
+        "caption_es": "Cuello de succión Throatbush revestido en elastómero/uretano",
+        "caption_en": "Elastomer/urethane-lined suction throatbush collar"
       },
       {
         "slot": "v3",
         "src": "/images/productos/lote-humedo-554-bomba-ah-v3.webp",
-        "caption_es": "Inserto de plato posterior balanceado en lote 5-5-4",
-        "caption_en": "Balanced frame plate liner insert for 5-5-4 wear lot"
+        "caption_es": "Juego de forros frontal/posterior e impulsor elastomérico 5-5-4",
+        "caption_en": "Matched 5-5-4 cover plate liner, FPL & elastomer impeller set"
       }
     ],
     "short_title_es": "Lote Húmedo 5:5:4 Completo Cr27 / Hule R55 (Series AH)",
@@ -112,16 +112,67 @@
         "PU"
       ],
       "mass_by_size_kg": {
-        "3x2": 78,
-        "4x3": 128,
-        "6x4": 202,
-        "8x6": 365,
-        "10x8": 590
+        "3x2": 52.0,
+        "4x3": 112.0,
+        "6x4": 245.0,
+        "8x6": 640.0,
+        "10x8": 991.3
+      },
+      "dimensions_by_size": {
+        "3x2": {
+          "label_es": "A: Ø Succión 76.2 mm | B: Ø Voluta 420.0 mm | C: Conjunto 158.0 mm",
+          "label_en": "A: Suction ID 76.2 mm | B: Volute OD 420.0 mm | C: Stack 158.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "4x3": {
+          "label_es": "A: Ø Succión 101.6 mm | B: Ø Voluta 525.0 mm | C: Conjunto 195.0 mm",
+          "label_en": "A: Suction ID 101.6 mm | B: Volute OD 525.0 mm | C: Stack 195.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4": {
+          "label_es": "A: Ø Succión 152.4 mm | B: Ø Voluta 685.0 mm | C: Conjunto 246.5 mm",
+          "label_en": "A: Suction ID 152.4 mm | B: Volute OD 685.0 mm | C: Stack 246.5 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6": {
+          "label_es": "A: Ø Succión 203.2 mm | B: Ø Voluta 860.0 mm | C: Conjunto 312.0 mm",
+          "label_en": "A: Suction ID 203.2 mm | B: Volute OD 860.0 mm | C: Stack 312.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10x8": {
+          "label_es": "A: Ø Succión 254.0 mm | B: Ø Voluta 1050.0 mm | C: Conjunto 385.0 mm",
+          "label_en": "A: Suction ID 254.0 mm | B: Volute OD 1050.0 mm | C: Stack 385.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Lote completo en Alto Cromo 27% A05 (≥650 HB / 58–62 HRC)",
+          "en": "Full 27% High-Chrome A05 Lot (≥650 HB / 58–62 HRC)"
+        },
+        "R55": {
+          "es": "Configuración Híbrida: Impulsor A05 + Forros Hule Natural R55 (55 Shore A)",
+          "en": "Hybrid Lot: A05 Impeller + R55 Natural Rubber Liners (55 Shore A)"
+        },
+        "A49": {
+          "es": "Extremo húmedo resistente a corrosión ácida en Aleación A49",
+          "en": "Acid-Corrosion Resistant A49 High-Chrome Wet-End Lot"
+        },
+        "PU": {
+          "es": "Forros y cuello en Poliuretano colado + impulsor de alta resiliencia",
+          "en": "Cast Polyurethane Liners & Throatbush + High-Resilience Impeller"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/lote-humedo-554-bomba-ah.webp",
+        "A49": "/images/productos/lote-humedo-554-bomba-ah.webp",
+        "R55": "/images/productos/lote-humedo-554-bomba-ah-v2.webp",
+        "PU": "/images/productos/lote-humedo-554-bomba-ah-v3.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-PUMP-IMP-AH",
@@ -159,7 +210,7 @@
       "R55",
       "PU"
     ],
-    "mass_kg": 68,
+    "mass_kg": 68.0,
     "hardness_spec": "≥ 650 HB (58–62 HRC, ASTM A532 Clase III Tipo A)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -208,10 +259,10 @@
         "caption_en": "Suction eye geometry and rear pump-out vanes"
       },
       {
-        "slot": "v3",
-        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3.webp",
-        "caption_es": "Opción elastomérica / recubrimiento para pulpa fina",
-        "caption_en": "Elastomer molded option for fine abrasive slurries"
+        "slot": "r55",
+        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
+        "caption_es": "Impulsor moldeado en hule natural R55 para pulpa fina",
+        "caption_en": "Molded R55 natural rubber impeller for fine slurry duty"
       }
     ],
     "short_title_es": "Impulsor Cerrado 5 Álabes A05 (Cr27) / R55 · Serie AH",
@@ -237,16 +288,67 @@
         "PU"
       ],
       "mass_by_size_kg": {
-        "3x2": 24,
-        "4x3": 42,
-        "6x4": 68,
-        "8x6": 135,
-        "10x8": 240
+        "3x2": 12.2,
+        "4x3": 23.6,
+        "6x4": 68.0,
+        "8x6": 186.0,
+        "10x8": 353.8
+      },
+      "dimensions_by_size": {
+        "3x2": {
+          "label_es": "A: Ø Rosca 44.5 mm | B: Ø Ext. 330.0 mm | C: Ancho 76.0 mm",
+          "label_en": "A: Thread ID 44.5 mm | B: OD 330.0 mm | C: Width 76.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "4x3": {
+          "label_es": "A: Ø Rosca 50.8 mm | B: Ø Ext. 406.0 mm | C: Ancho 95.0 mm",
+          "label_en": "A: Thread ID 50.8 mm | B: OD 406.0 mm | C: Width 95.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4": {
+          "label_es": "A: Ø Rosca 63.5 mm | B: Ø Ext. 546.0 mm | C: Ancho 124.0 mm",
+          "label_en": "A: Thread ID 63.5 mm | B: OD 546.0 mm | C: Width 124.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6": {
+          "label_es": "A: Ø Rosca 88.9 mm | B: Ø Ext. 685.0 mm | C: Ancho 162.0 mm",
+          "label_en": "A: Thread ID 88.9 mm | B: OD 685.0 mm | C: Width 162.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10x8": {
+          "label_es": "A: Ø Rosca 108.0 mm | B: Ø Ext. 838.0 mm | C: Ancho 198.0 mm",
+          "label_en": "A: Thread ID 108.0 mm | B: OD 838.0 mm | C: Width 198.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Alto Cromo 27% A05 (≥650 HB / 58–62 HRC, ASTM A532)",
+          "en": "27% High Chrome A05 (≥650 HB / 58–62 HRC, ASTM A532)"
+        },
+        "A49": {
+          "es": "Aleación Inox Alto Cromo-Níquel A49 para pH ácido (1.5–4.0)",
+          "en": "A49 Acid-Resistant High-Chrome Alloy (pH 1.5–4.0)"
+        },
+        "R55": {
+          "es": "Hule Natural Antiabrasivo R55 (55 ± 5 Shore A, pulpa fina)",
+          "en": "Anti-Abrasion Natural Rubber R55 (55 ± 5 Shore A, fine slurry)"
+        },
+        "PU": {
+          "es": "Poliuretano Colado U01 de Alta Resiliencia (85 Shore A)",
+          "en": "High-Resilience Cast Polyurethane U01 (85 Shore A)"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/impulsor-bomba-lodos-serie-ah.webp",
+        "A49": "/images/productos/impulsor-bomba-lodos-serie-ah.webp",
+        "R55": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
+        "PU": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-PUMP-LINERS-AH",
@@ -295,7 +397,7 @@
       "PU",
       "A49"
     ],
-    "mass_kg": 44,
+    "mass_kg": 96.2,
     "hardness_spec": "Cr27 A05 ≥ 650 HB (58–62 HRC) / Elastómero R55 (55 ± 5 Shore A, Resiliencia ≥ 70%)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -334,14 +436,14 @@
       {
         "slot": "primary",
         "src": "/images/productos/lainas-succion-y-platos-ah.webp",
-        "caption_es": "Forros de voluta, plato frontal y posterior Cr27 y R55",
-        "caption_en": "Cr27 and R55 volute, cover plate and frame plate liners"
+        "caption_es": "Voluta y plato de succión rectificados en guacal de embarque",
+        "caption_en": "Precision-machined volute and throatbush in shipping crate"
       },
       {
-        "slot": "v2",
-        "src": "/images/productos/lainas-succion-y-platos-ah-v2.webp",
-        "caption_es": "Comparativa de revestimiento metálico A05 vs hule R55",
-        "caption_en": "A05 hard metal vs R55 molded elastomer liner comparison"
+        "slot": "r55",
+        "src": "/images/productos/lainas-succion-y-platos-ah-r55.webp",
+        "caption_es": "Forro bipartido en hule natural R55 con cuellos moldeados",
+        "caption_en": "Split R55 natural rubber volute liner and throatbushes"
       },
       {
         "slot": "v3",
@@ -373,16 +475,67 @@
         "A49"
       ],
       "mass_by_size_kg": {
-        "3x2": 19,
-        "4x3": 29,
-        "6x4": 44,
-        "8x6": 86,
-        "10x8": 152
+        "3x2": 24.9,
+        "4x3": 59.4,
+        "6x4": 96.2,
+        "8x6": 264.4,
+        "10x8": 342.5
+      },
+      "dimensions_by_size": {
+        "3x2": {
+          "label_es": "A: Ø Succión 76.2 mm | B: Ø Asiento 285.0 mm | C: Espesor 58.0 mm",
+          "label_en": "A: Suction ID 76.2 mm | B: Seat OD 285.0 mm | C: Depth 58.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "4x3": {
+          "label_es": "A: Ø Succión 101.6 mm | B: Ø Asiento 356.0 mm | C: Espesor 72.0 mm",
+          "label_en": "A: Suction ID 101.6 mm | B: Seat OD 356.0 mm | C: Depth 72.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4": {
+          "label_es": "A: Ø Succión 152.4 mm | B: Ø Asiento 438.0 mm | C: Espesor 88.5 mm",
+          "label_en": "A: Suction ID 152.4 mm | B: Seat OD 438.0 mm | C: Depth 88.5 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6": {
+          "label_es": "A: Ø Succión 203.2 mm | B: Ø Asiento 584.0 mm | C: Espesor 114.0 mm",
+          "label_en": "A: Suction ID 203.2 mm | B: Seat OD 584.0 mm | C: Depth 114.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10x8": {
+          "label_es": "A: Ø Succión 254.0 mm | B: Ø Asiento 720.0 mm | C: Espesor 138.0 mm",
+          "label_en": "A: Suction ID 254.0 mm | B: Seat OD 720.0 mm | C: Depth 138.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Alto Cromo 27% A05 (≥650 HB / 58–62 HRC, voluta y cuello metálico)",
+          "en": "27% High Chrome A05 (≥650 HB / 58–62 HRC, hard metal volute & throatbush)"
+        },
+        "R55": {
+          "es": "Elastómero Hule Natural R55 (55 ± 5 Shore A, Resiliencia ≥70%)",
+          "en": "R55 Natural Rubber Elastomer (55 ± 5 Shore A, Resilience >= 70%)"
+        },
+        "PU": {
+          "es": "Poliuretano Colado U01 de alta resistencia al desgarre",
+          "en": "Tear-Resistant Cast Polyurethane U01 Liner"
+        },
+        "A49": {
+          "es": "Aleación Alto Cromo-Níquel A49 para circuitos ácidos corrosivos",
+          "en": "A49 Chrome-Nickel Alloy for corrosive acid service"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/lainas-succion-y-platos-ah.webp",
+        "A49": "/images/productos/lainas-succion-y-platos-ah.webp",
+        "R55": "/images/productos/lainas-succion-y-platos-ah-r55.webp",
+        "PU": "/images/productos/lainas-succion-y-platos-ah-v3.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -414,8 +567,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G1",
-    "title_es": "Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa Cerámica)",
-    "title_en": "Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + Ceramic Shaft Sleeve)",
+    "title_es": "Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa C21 Inox 420)",
+    "title_en": "Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + C21 420 SS Shaft Sleeve)",
     "coupled_pair_sku": "SMAT-PUMP-WETKIT-554",
     "reorder_window_days": 90,
     "kit_id": 3,
@@ -432,8 +585,8 @@
       "C21",
       "A49"
     ],
-    "mass_kg": 46.7,
-    "hardness_spec": "Expulsor Cr27 (≥58 HRC) + Camisa Cerámica HVOF (≥68 HRC)",
+    "mass_kg": 24.0,
+    "hardness_spec": "Expulsor Cr27 A05 (≥58 HRC) + Camisa Eje Acero Inox 420 Templado C21 (HVOF opcional)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 75,
@@ -465,33 +618,33 @@
         5400
       ]
     },
-    "summary_es": "Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor y camisa cerámica de larga vida.",
-    "summary_en": "Complete centrifugal dry-sealing assembly with dynamic expeller, ring and HVOF ceramic shaft sleeve to eliminate gland leaks and pulp dilution.",
+    "summary_es": "Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor A05 y camisa protectora en acero inoxidable 420 templado (C21).",
+    "summary_en": "Complete centrifugal dry-sealing assembly with A05 dynamic expeller, expeller ring, and C21 hardened 420 stainless shaft sleeve to eliminate gland dilution.",
     "gallery_webp": [
       {
         "slot": "primary",
         "src": "/images/productos/kit-sellado-seco-expeller-ah.webp",
-        "caption_es": "Kit de sello seco dinámico con anillo y expulsor Cr27",
-        "caption_en": "Dry centrifugal seal kit with Cr27 expeller and ring"
+        "caption_es": "Expulsor centrífugo de álabes radiales en Alto Cromo A05",
+        "caption_en": "Radial-vane centrifugal expeller in High-Chrome A05"
       },
       {
         "slot": "v2",
         "src": "/images/productos/kit-sellado-seco-expeller-ah-v2.webp",
-        "caption_es": "Anillo expulsor centrífugo, cámara de expulsor y bridas rectificadas",
-        "caption_en": "Precision machined centrifugal expeller ring & collars"
+        "caption_es": "Vista frontal SMAT D028A05 con barreno rectificado",
+        "caption_en": "Front face SMAT D028A05 with precision-machined bore"
       },
       {
         "slot": "v3",
         "src": "/images/productos/kit-sellado-seco-expeller-ah-v3.webp",
-        "caption_es": "Álabes centrífugos mecanizados de alto cromo A05",
-        "caption_en": "Machined A05 high-chrome centrifugal expeller vanes"
+        "caption_es": "Camisa de flecha C21 en acero inoxidable 420 templado",
+        "caption_en": "C21 hardened 420 stainless steel shaft protection sleeve"
       }
     ],
-    "short_title_es": "Kit Sello Seco: Expulsor + Anillo + Camisa HVOF",
-    "short_title_en": "Dry Centrifugal Seal Kit: Expeller + Ring + Sleeve",
+    "short_title_es": "Kit Sello Seco: Expulsor + Anillo + Camisa C21 Inox 420",
+    "short_title_en": "Dry Centrifugal Seal Kit: Expeller + Ring + C21 Sleeve",
     "compat_short_es": "Series 3x2, 4x3, 6x4 y 8x6 · Cero dilución de sello",
     "compat_short_en": "3x2, 4x3, 6x4 & 8x6 Frames · Zero Dilution Dry Seal",
-    "hardness_spec_en": "Expeller & Ring >= 58 HRC (Cr27 A05) + Shaft Sleeve D075C21 >= 68 HRC (HVOF WC-Co-Cr Coating)",
+    "hardness_spec_en": "Expeller & Ring >= 58 HRC (Cr27 A05) + C21 Hardened 420 SS Shaft Sleeve (optional HVOF)",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
@@ -508,15 +661,56 @@
         "A49"
       ],
       "mass_by_size_kg": {
-        "3x2": 18.5,
-        "4x3": 29,
-        "6x4": 46.7,
-        "8x6": 82
+        "3x2": 7.2,
+        "4x3": 10.2,
+        "6x4": 24.0,
+        "8x6": 53.1
+      },
+      "dimensions_by_size": {
+        "3x2": {
+          "label_es": "A: Ø Eje 48.0 mm (H7) | B: Ø Cámara 225.0 mm | C: Largo Camisa 115.0 mm",
+          "label_en": "A: Shaft ID 48.0 mm (H7) | B: Chamber OD 225.0 mm | C: Sleeve 115.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "4x3": {
+          "label_es": "A: Ø Eje 60.0 mm (H7) | B: Ø Cámara 285.0 mm | C: Largo Camisa 138.0 mm",
+          "label_en": "A: Shaft ID 60.0 mm (H7) | B: Chamber OD 285.0 mm | C: Sleeve 138.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4": {
+          "label_es": "A: Ø Eje 75.0 mm (H7) | B: Ø Cámara 368.0 mm | C: Largo Camisa 165.0 mm",
+          "label_en": "A: Shaft ID 75.0 mm (H7) | B: Chamber OD 368.0 mm | C: Sleeve Length 165.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6": {
+          "label_es": "A: Ø Eje 95.0 mm (H7) | B: Ø Cámara 455.0 mm | C: Largo Camisa 198.0 mm",
+          "label_en": "A: Shaft ID 95.0 mm (H7) | B: Chamber OD 455.0 mm | C: Sleeve 198.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Expulsor y Anillo en Alto Cromo 27% A05 (≥650 HB / 58–62 HRC) + Camisa C21",
+          "en": "27% High Chrome A05 Expeller & Ring (≥650 HB) + C21 Sleeve"
+        },
+        "C21": {
+          "es": "Camisa protectora de eje en Acero Inoxidable 420 templado (C21 · recubrimiento cerámico HVOF opcional)",
+          "en": "Hardened 420 Stainless Steel shaft sleeve (C21 · optional HVOF ceramic coating)"
+        },
+        "A49": {
+          "es": "Expulsor en Aleación Inox Anticorrosiva A49 para servicio ácido",
+          "en": "Acid-Resistant A49 Stainless Alloy Expeller & Ring"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/kit-sellado-seco-expeller-ah.webp",
+        "C21": "/images/productos/kit-sellado-seco-expeller-ah-v3.webp",
+        "A49": "/images/productos/kit-sellado-seco-expeller-ah-v2.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-PUMP-BRG-005M",
@@ -548,7 +742,7 @@
     "available_materials": [
       "SAE4140"
     ],
-    "mass_kg": 54,
+    "mass_kg": 117.0,
     "hardness_spec": "Eje bonificado SAE 4140 (280–320 HB) + Rodamientos cónicos ISO 281 (60–62 HRC) + Sellos laberinto",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -605,30 +799,70 @@
     ],
     "short_title_es": "Cartucho Rodamientos Completo 005M · Eje SAE 4140",
     "short_title_en": "Complete Bearing Assembly Cartridge 005M · SAE 4140",
-    "compat_short_es": "Cartucho motriz intercambiable · Bastidores medianos y pesados",
-    "compat_short_en": "Drop-in Bearing Cartridge · Medium & Heavy Frames",
+    "compat_short_es": "Cartucho motriz intercambiable · Bastidores 3x2 a 10x8",
+    "compat_short_en": "Drop-in Bearing Cartridge · 3x2 to 10x8 Frames",
     "hardness_spec_en": "Heat-Treated SAE 4140 Shaft (280-320 HB) + ISO 281 Tapered Roller Bearings (60-62 HRC) + Labyrinth Seals",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "6x4",
       "sizes": [
+        "3x2",
         "4x3",
         "6x4",
-        "8x6"
+        "8x6",
+        "10x8"
       ],
       "materials": [
         "SAE4140"
       ],
       "mass_by_size_kg": {
-        "4x3": 38,
-        "6x4": 54,
-        "8x6": 96
+        "3x2": 34.0,
+        "4x3": 62.6,
+        "6x4": 117.0,
+        "8x6": 181.4,
+        "10x8": 408.2
+      },
+      "dimensions_by_size": {
+        "3x2": {
+          "label_es": "A: Ø Eje 48.0 mm | B: Ø Barril 180.0 mm | C: Largo Total 445.0 mm",
+          "label_en": "A: Shaft OD 48.0 mm | B: Barrel OD 180.0 mm | C: Length 445.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "4x3": {
+          "label_es": "A: Ø Eje 60.0 mm | B: Ø Barril 215.0 mm | C: Largo Total 520.0 mm",
+          "label_en": "A: Shaft OD 60.0 mm | B: Barrel OD 215.0 mm | C: Length 520.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4": {
+          "label_es": "A: Ø Eje 75.0 mm | B: Ø Barril 260.0 mm | C: Largo Total 620.0 mm",
+          "label_en": "A: Shaft OD 75.0 mm | B: Barrel OD 260.0 mm | C: Overall Length 620.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6": {
+          "label_es": "A: Ø Eje 95.0 mm | B: Ø Barril 310.0 mm | C: Largo Total 740.0 mm",
+          "label_en": "A: Shaft OD 95.0 mm | B: Barrel OD 310.0 mm | C: Length 740.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10x8": {
+          "label_es": "A: Ø Eje 120.0 mm | B: Ø Barril 395.0 mm | C: Largo Total 890.0 mm",
+          "label_en": "A: Shaft OD 120.0 mm | B: Barrel OD 395.0 mm | C: Length 890.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "SAE4140": {
+          "es": "Eje bonificado SAE 4140 (280–320 HB) + Rodamientos cónicos ISO 281 (60–62 HRC) + Sellos laberinto",
+          "en": "Heat-Treated SAE 4140 Shaft (280–320 HB) + ISO 281 Tapered Roller Bearings (60–62 HRC)"
+        }
+      },
+      "photo_by_material": {
+        "SAE4140": "/images/productos/cartucho-rodamientos-005m.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-COUPLED-PUMP-CYC",
@@ -743,11 +977,47 @@
         "4x3+D10": 142,
         "6x4+D15": 228,
         "8x6+D20": 415
+      },
+      "dimensions_by_size": {
+        "4x3+D10": {
+          "label_es": "A: Ø Succión Bomba 152.4 mm | B: Ø Voluta 685.0 mm | C: Ø Ciclón D15 380.0 mm",
+          "label_en": "A: Pump Suction 152.4 mm | B: Volute OD 685.0 mm | C: D15 Cyclone 380.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "6x4+D15": {
+          "label_es": "A: Ø Succión Bomba 152.4 mm | B: Ø Voluta 685.0 mm | C: Ø Ciclón D15 380.0 mm",
+          "label_en": "A: Pump Suction 152.4 mm | B: Volute OD 685.0 mm | C: D15 Cyclone 380.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x6+D20": {
+          "label_es": "A: Ø Succión Bomba 152.4 mm | B: Ø Voluta 685.0 mm | C: Ø Ciclón D15 380.0 mm",
+          "label_en": "A: Pump Suction 152.4 mm | B: Volute OD 685.0 mm | C: D15 Cyclone 380.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
+        },
+        "SiC": {
+          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
+        },
+        "R55": {
+          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/paquete-casado-bomba-hidrociclon.webp",
+        "SiC": "/images/productos/paquete-casado-bomba-hidrociclon.webp",
+        "R55": "/images/productos/paquete-casado-bomba-hidrociclon.webp"
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "technical_cad",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "diagrama_cad",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-CYC-D6-D20",
@@ -884,11 +1154,57 @@
         "D10": 210,
         "D15": 480,
         "D20": 760
+      },
+      "dimensions_by_size": {
+        "D6": {
+          "label_es": "A: Ø Ápex du 50.8 mm | B: Ø Cilindro Dc 254.0 mm (D10) | C: Largo Inserto 340.0 mm",
+          "label_en": "A: Apex Bore du 50.8 mm | B: Cylinder ID Dc 254.0 mm (D10) | C: Insert Length 340.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "D10": {
+          "label_es": "A: Ø Ápex du 50.8 mm | B: Ø Cilindro Dc 254.0 mm (D10) | C: Largo Inserto 340.0 mm",
+          "label_en": "A: Apex Bore du 50.8 mm | B: Cylinder ID Dc 254.0 mm (D10) | C: Insert Length 340.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "D15": {
+          "label_es": "A: Ø Ápex du 50.8 mm | B: Ø Cilindro Dc 254.0 mm (D10) | C: Largo Inserto 340.0 mm",
+          "label_en": "A: Apex Bore du 50.8 mm | B: Cylinder ID Dc 254.0 mm (D10) | C: Insert Length 340.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "D20": {
+          "label_es": "A: Ø Ápex du 50.8 mm | B: Ø Cilindro Dc 254.0 mm (D10) | C: Largo Inserto 340.0 mm",
+          "label_en": "A: Apex Bore du 50.8 mm | B: Cylinder ID Dc 254.0 mm (D10) | C: Insert Length 340.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "SiC": {
+          "es": "Ápex y Vortex SiC ≥ 2200 HV (Mohs 9.2) + Conos de Poliuretano 85 Shore A (Escalón δ_r ≤ 0.76 mm)",
+          "en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)"
+        },
+        "PU": {
+          "es": "Ápex y Vortex SiC ≥ 2200 HV (Mohs 9.2) + Conos de Poliuretano 85 Shore A (Escalón δ_r ≤ 0.76 mm)",
+          "en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)"
+        },
+        "R55": {
+          "es": "Ápex y Vortex SiC ≥ 2200 HV (Mohs 9.2) + Conos de Poliuretano 85 Shore A (Escalón δ_r ≤ 0.76 mm)",
+          "en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)"
+        },
+        "A05": {
+          "es": "Ápex y Vortex SiC ≥ 2200 HV (Mohs 9.2) + Conos de Poliuretano 85 Shore A (Escalón δ_r ≤ 0.76 mm)",
+          "en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)"
+        }
+      },
+      "photo_by_material": {
+        "SiC": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp",
+        "PU": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp",
+        "R55": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp",
+        "A05": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-SCR-TH48-30",
@@ -962,45 +1278,52 @@
         "src": "/images/productos/mallas-finas-uretano-th48-30.webp",
         "caption_es": "Panel de cribado fino de alta área abierta en poliuretano",
         "caption_en": "High open-area fine screening panel in abrasion-resistant urethane"
-      },
-      {
-        "slot": "v2",
-        "src": "/images/productos/mallas-finas-uretano-th48-30-v2.webp",
-        "caption_es": "Control de abertura calibrada para corte en malla fina",
-        "caption_en": "Calibrated aperture inspection for fine dewatering cut"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/mallas-finas-uretano-th48-30-v3.webp",
-        "caption_es": "Lote de refacciones y paneles modulares en tarima",
-        "caption_en": "Palletized modular screening panels & inserts in warehouse"
       }
     ],
     "short_title_es": "Malla Fina Poliuretano Alta Frecuencia TH48-30",
     "short_title_en": "TH48-30 High-Frequency Fine Urethane Screen Panel",
-    "compat_short_es": "Malla fina de uretano · Alta frecuencia y alivio 3°–5°",
-    "compat_short_en": "Fine Urethane Mesh · High-Frequency 3°–5° Relief",
+    "compat_short_es": "Malla tensada 1044 × 700 mm · Ranura fina TH48-30",
+    "compat_short_en": "Tensioned screen deck 1044 × 700 mm · Fine-slot TH48-30",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2",
     "media_status": "pending_durango_shoot",
     "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
-      "default_size": "48x30",
+      "default_size": "1044x700mm",
       "sizes": [
-        "48x30",
-        "48x60"
+        "1044x700mm"
       ],
       "materials": [
         "PU",
         "R55"
       ],
       "mass_by_size_kg": {
-        "48x30": 9.4,
-        "48x60": 18.8
+        "1044x700mm": 9.4
+      },
+      "dimensions_by_size": {
+        "1044x700mm": {
+          "label_es": "A: Largo 1044 mm | B: Ancho 700 mm | C: Espesor 45 mm",
+          "label_en": "A: Length 1044 mm | B: Width 700 mm | C: Thickness 45 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "PU": {
+          "es": "Poliuretano Colado 85 Shore A con Nitidez de Partición Weibull α ≥ 4.2",
+          "en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2"
+        },
+        "R55": {
+          "es": "Poliuretano Colado 85 Shore A con Nitidez de Partición Weibull α ≥ 4.2",
+          "en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2"
+        }
+      },
+      "photo_by_material": {
+        "PU": "/images/productos/mallas-finas-uretano-th48-30.webp",
+        "R55": "/images/productos/mallas-finas-uretano-th48-30.webp"
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "technical_cad",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "diagrama_cad",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-SCR-MOD-1X1",
@@ -1108,11 +1431,37 @@
       "mass_by_size_kg": {
         "305x305x30": 3.4,
         "305x610x30": 6.8
+      },
+      "dimensions_by_size": {
+        "305x305x30": {
+          "label_es": "A: Paso 304.8 mm (1') | B: Ancho 304.8 mm (1') | C: Espesor 30.0 mm",
+          "label_en": "A: Pitch 304.8 mm (1') | B: Width 304.8 mm (1') | C: Thickness 30.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "305x610x30": {
+          "label_es": "A: Paso 304.8 mm (1') | B: Ancho 304.8 mm (1') | C: Espesor 30.0 mm",
+          "label_en": "A: Pitch 304.8 mm (1') | B: Width 304.8 mm (1') | C: Thickness 30.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "PU": {
+          "es": "Poliuretano Elastómero 85 ± 3 Shore A con Alma de Acero Estructural Encapsulada",
+          "en": "85 +/- 3 Shore A Polyurethane Elastomer with Encapsulated Structural Steel Frame"
+        },
+        "R55": {
+          "es": "Poliuretano Elastómero 85 ± 3 Shore A con Alma de Acero Estructural Encapsulada",
+          "en": "85 +/- 3 Shore A Polyurethane Elastomer with Encapsulated Structural Steel Frame"
+        }
+      },
+      "photo_by_material": {
+        "PU": "/images/productos/modulos-poliuretano-1x1-pin-camisa.webp",
+        "R55": "/images/productos/modulos-poliuretano-1x1-pin-camisa.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-FILT-CLOTH-PLATE",
@@ -1259,11 +1608,47 @@
         "1000x1000": 36,
         "1200x1200": 48,
         "1500x1500": 74
+      },
+      "dimensions_by_size": {
+        "800x800": {
+          "label_es": "A: Bastidor 1200.0 mm | B: Alto 1200.0 mm | C: Espesor Placa 70.0 mm",
+          "label_en": "A: Plate Width 1200.0 mm | B: Height 1200.0 mm | C: Plate Thickness 70.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "1000x1000": {
+          "label_es": "A: Bastidor 1200.0 mm | B: Alto 1200.0 mm | C: Espesor Placa 70.0 mm",
+          "label_en": "A: Plate Width 1200.0 mm | B: Height 1200.0 mm | C: Plate Thickness 70.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "1200x1200": {
+          "label_es": "A: Bastidor 1200.0 mm | B: Alto 1200.0 mm | C: Espesor Placa 70.0 mm",
+          "label_en": "A: Plate Width 1200.0 mm | B: Height 1200.0 mm | C: Plate Thickness 70.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "1500x1500": {
+          "label_es": "A: Bastidor 1200.0 mm | B: Alto 1200.0 mm | C: Espesor Placa 70.0 mm",
+          "label_en": "A: Plate Width 1200.0 mm | B: Height 1200.0 mm | C: Plate Thickness 70.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "PP": {
+          "es": "Polipropileno Isostático Prensado (σ_adm ≥ 18 MPa, Timoshenko) + Lona Monofilamento Calandrada",
+          "en": "Isostatic Pressed Polypropylene (allowable stress >= 18 MPa) + Calendered Monofilament Cloth"
+        },
+        "PU": {
+          "es": "Polipropileno Isostático Prensado (σ_adm ≥ 18 MPa, Timoshenko) + Lona Monofilamento Calandrada",
+          "en": "Isostatic Pressed Polypropylene (allowable stress >= 18 MPa) + Calendered Monofilament Cloth"
+        }
+      },
+      "photo_by_material": {
+        "PP": "/images/productos/lonas-y-placas-filtro-prensa-16bar.webp",
+        "PU": "/images/productos/lonas-y-placas-filtro-prensa-16bar.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-FILT-SHIFTER-CHAIN",
@@ -1373,11 +1758,42 @@
         "800mm": 14,
         "1200mm": 18.5,
         "1500mm": 24.5
+      },
+      "dimensions_by_size": {
+        "800mm": {
+          "label_es": "A: Paso Cadena 38.1 mm | B: Ø Piñón 165.0 mm | C: Carro 420.0 mm",
+          "label_en": "A: Chain Pitch 38.1 mm | B: Sprocket OD 165.0 mm | C: Carriage 420.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "1200mm": {
+          "label_es": "A: Paso Cadena 38.1 mm | B: Ø Piñón 165.0 mm | C: Carro 420.0 mm",
+          "label_en": "A: Chain Pitch 38.1 mm | B: Sprocket OD 165.0 mm | C: Carriage 420.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "1500mm": {
+          "label_es": "A: Paso Cadena 38.1 mm | B: Ø Piñón 165.0 mm | C: Carro 420.0 mm",
+          "label_en": "A: Chain Pitch 38.1 mm | B: Sprocket OD 165.0 mm | C: Carriage 420.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Gatillos y piñones en acero aleado templado 52–56 HRC + Rodillos guía de poliuretano",
+          "en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers"
+        },
+        "A05": {
+          "es": "Gatillos y piñones en acero aleado templado 52–56 HRC + Rodillos guía de poliuretano",
+          "en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp",
+        "A05": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp"
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "technical_cad",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "diagrama_cad",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-FLOT-MECH-18SP",
@@ -1407,8 +1823,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G4",
-    "title_es": "Mecanismo Suspendido de Flotación y Acondicionamiento (#18 SP / #24 / #30)",
-    "title_en": "Suspended Flotation & Conditioning Mechanism (#18 SP / #24 / #30)",
+    "title_es": "Mecanismo de Flotación (#18 SP, #24, #30) y Celdas Tanque 6×6 / 9×9 ft",
+    "title_en": "Suspended Flotation Mechanism (#18 SP, #24, #30) & 6×6 / 9×9 ft Tank Cells",
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -1424,7 +1840,7 @@
       "PU",
       "R55"
     ],
-    "mass_kg": 185,
+    "mass_kg": 185.0,
     "mass_is_estimate": true,
     "hardness_spec": "Poliuretano Colado 85 Shore A / Elastómero R55 (60 Shore A) + Eje en Acero 4140 Rectificado",
     "niosh_mode": "HOIST_REQUIRED",
@@ -1464,51 +1880,88 @@
       {
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
-        "caption_es": "Puente motriz de 15 HP y mecanismo suspendido en almacén",
-        "caption_en": "15 HP drive bridge and suspended mechanism in warehouse"
+        "caption_es": "Vista técnica de mecanismo suspendido con rotor, flecha y tubo tiro",
+        "caption_en": "Technical diagram of suspended flotation mechanism rotor & shaft"
       },
       {
         "slot": "v2",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp",
-        "caption_es": "Celda y tanque agitador 2000×2000 con puente motriz 15 HP",
-        "caption_en": "2000×2000 agitation tank cell with 15 HP drive bridge"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v3.webp",
-        "caption_es": "Cabezal reductor pesado, flecha vertical y volante de elevación",
-        "caption_en": "Heavy-duty geared drive head, vertical shaft and lifting handwheel"
+        "caption_es": "Esquema general de celda tanque y agitador de flotación",
+        "caption_en": "General tank cell and flotation agitator arrangement"
       }
     ],
-    "short_title_es": "Mecanismo de Flotación y Acondicionador (#18 SP–#30)",
-    "short_title_en": "Flotation & Conditioning Mechanism (#18 SP–#30)",
-    "compat_short_es": "Celdas #18 SP, #24 y #30 · Acople directo sobre tanque existente",
-    "compat_short_en": "#18 SP, #24 & #30 Cells · Drop-In Retrofit on Existing Tank",
+    "short_title_es": "Mecanismo de Flotación #18 SP / #24 / #30",
+    "short_title_en": "Flotation Mechanism #18 SP / #24 / #30",
+    "compat_short_es": "Modelos #18 SP, #24, #30 y Celdas Tanque 6×6 / 9×9 ft",
+    "compat_short_en": "#18 SP, #24, #30 Models & 6×6 / 9×9 ft Tank Cells",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft",
-    "media_status": "verified",
-    "catalog_visibility": "public",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
-      "default_size": "100ft",
+      "default_size": "#18 SP",
       "sizes": [
-        "50ft",
-        "100ft",
-        "200ft",
-        "300ft"
+        "#18 SP",
+        "#24",
+        "#30",
+        "Celda Tanque 6×6 ft",
+        "Celda Tanque 9×9 ft"
       ],
       "materials": [
         "PU",
         "R55"
       ],
       "mass_by_size_kg": {
-        "50ft": 155,
-        "100ft": 210,
-        "200ft": 340,
-        "300ft": 490
+        "#18 SP": 185.0,
+        "#24": 340.0,
+        "#30": 620.0,
+        "Celda Tanque 6×6 ft": 1450.0,
+        "Celda Tanque 9×9 ft": 2850.0
+      },
+      "dimensions_by_size": {
+        "#18 SP": {
+          "label_es": "A: Ø Rotor 381 mm | B: Ø Estator 540 mm | C: Tubo tiro #18 SP",
+          "label_en": "A: Rotor OD 381 mm | B: Stator OD 540 mm | C: #18 SP Standpipe",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "#24": {
+          "label_es": "A: Ø Rotor 508 mm | B: Ø Estator 710 mm | C: Modelo #24",
+          "label_en": "A: Rotor OD 508 mm | B: Stator OD 710 mm | C: Model #24",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "#30": {
+          "label_es": "A: Ø Rotor 635 mm | B: Ø Estator 890 mm | C: Modelo #30",
+          "label_en": "A: Rotor OD 635 mm | B: Stator OD 890 mm | C: Model #30",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "Celda Tanque 6×6 ft": {
+          "label_es": "A: Sección 1.83 × 1.83 m (6×6 ft) | B: Altura 1.83 m | C: Celda completa",
+          "label_en": "A: Tank 6×6 ft (1.83 m) | B: Depth 1.83 m | C: Complete Cell",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "Celda Tanque 9×9 ft": {
+          "label_es": "A: Sección 2.74 × 2.74 m (9×9 ft) | B: Altura 2.74 m | C: Celda completa",
+          "label_en": "A: Tank 9×9 ft (2.74 m) | B: Depth 2.74 m | C: Complete Cell",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "PU": {
+          "es": "Rotor-estator en Poliuretano colado de alta resistencia al desgarre",
+          "en": "Cast Polyurethane High-Resilience Rotor-Stator"
+        },
+        "R55": {
+          "es": "Elastómero Hule Natural R55 vulcanizado sobre alma de acero",
+          "en": "R55 Natural Rubber Vulcanized Over Steel Core"
+        }
+      },
+      "photo_by_material": {
+        "PU": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
+        "R55": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp"
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "diagrama_cad",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-MARCY-1000",
@@ -1637,11 +2090,27 @@
       ],
       "mass_by_size_kg": {
         "1000ml": 6.5
+      },
+      "dimensions_by_size": {
+        "1000ml": {
+          "label_es": "A: Ø Vaso 105.0 mm | B: Ø Carátula 254.0 mm | C: Altura Vaso 185.0 mm",
+          "label_en": "A: Cup ID 105.0 mm | B: Dial OD 254.0 mm | C: Cup Height 185.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Acero Inoxidable AISI 304 (Vaso 1000 cm³) + Carátula sellada",
+          "en": "Sealed Dial Face + Calibrated 1000 cm3 +/- 0.5 cm3 304/316L Stainless Steel Cup"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/balanza-marcy.webp"
       }
     },
     "purchase_mode": "fixed_unit",
-    "image_origin": "technical_cad",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-VASO-1000",
@@ -1663,8 +2132,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Vaso Calibrado de 1000 mL en Acero Inoxidable 304 / Acrílico para Balanza Marcy",
-    "title_en": "1000 mL Calibrated 304 Stainless Steel / Acrylic Cup for Marcy Pulp Scale",
+    "title_es": "Vaso Tarado de 1,000 mL en Acero Inoxidable 304 para Balanza Marcy",
+    "title_en": "1,000 mL Calibrated 304 Stainless Steel Marcy Pulp Density Vessel",
     "coupled_pair_sku": "SMAT-LAB-MARCY-1000",
     "reorder_window_days": 180,
     "kit_id": 4,
@@ -1673,8 +2142,7 @@
     "photo_webp": "/images/productos/vaso-balanza-marcy-1000ml.webp",
     "default_material": "INOX304",
     "available_materials": [
-      "INOX304",
-      "PU"
+      "INOX304"
     ],
     "config_options_es": [
       {
@@ -1697,7 +2165,7 @@
       }
     ],
     "mass_kg": 1.2,
-    "hardness_spec": "Acero Inoxidable 304 grado laboratorio / Polímero graduado",
+    "hardness_spec": "Acero Inoxidable 304 grado laboratorio calibrado a 1,000 mL ± 1.0 mL",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
       "a_id_mm": 100,
@@ -1755,7 +2223,7 @@
     "short_title_en": "1000 mL Calibrated 304 Stainless Cup for Marcy Scale",
     "compat_short_es": "Vaso tarado 1000.0 g con ranuras laterales de enrase",
     "compat_short_en": "Calibrated 1000.0 g Tare Cup with Overflow Slots",
-    "hardness_spec_en": "304 / 316L Stainless Steel with 1000.0 +/- 0.5 cm3 Volume & Calibrated Suspension Bail",
+    "hardness_spec_en": "Lab-grade 304 Stainless Steel calibrated to 1,000 mL +/- 1.0 mL",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
@@ -1764,16 +2232,31 @@
         "1000ml"
       ],
       "materials": [
-        "INOX304",
-        "PU"
+        "INOX304"
       ],
       "mass_by_size_kg": {
         "1000ml": 1.2
+      },
+      "dimensions_by_size": {
+        "1000ml": {
+          "label_es": "A: Ø Boca 89.0 mm | B: Ø Base 98.0 mm | C: Altura 168.0 mm (1,000 mL)",
+          "label_en": "A: Top ID 89.0 mm | B: Base OD 98.0 mm | C: Height 168.0 mm (1,000 mL)",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Acero Inoxidable 304 grado laboratorio calibrado a 1,000 mL ± 1.0 mL",
+          "en": "Lab-grade 304 Stainless Steel calibrated to 1,000 mL +/- 1.0 mL"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/vaso-balanza-marcy-1000ml.webp"
       }
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-TAMIZ-E11",
@@ -1795,18 +2278,19 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Tamices de Prueba Certificados ASTM E11 de 8\" y 12\" (Bronce / Inox)",
-    "title_en": "Certified 8\" & 12\" ASTM E11 Test Sieves (Brass Frame / Stainless Steel)",
+    "title_es": "Tamiz de Prueba ASTM E11 de 8\" y 12\" (Bronce-Bronce, Bronce-Inox o Inox AISI 316, #10–#635)",
+    "title_en": "ASTM E11 Test Sieve 8\" & 12\" (Brass-Brass, Brass-SS or AISI 316 SS, #10–#635)",
     "coupled_pair_sku": "SMAT-LAB-ROTAP-MECH",
     "reorder_window_days": 120,
     "kit_id": 4,
     "diagram_id": "astm_sieves",
     "secondary_diagram_id": "clasificacion",
     "photo_webp": "/images/productos/tamices-certificados-astm-e11.webp",
-    "default_material": "BRONCE",
+    "default_material": "BRONCE_INOX",
     "available_materials": [
-      "BRONCE",
-      "INOX316L"
+      "BRONCE_BRONCE",
+      "BRONCE_INOX",
+      "INOX316"
     ],
     "config_options_es": [
       {
@@ -1883,10 +2367,10 @@
         "caption_en": "Serial identification plate and perimeter mesh solder"
       }
     ],
-    "short_title_es": "Tamices Certificados ASTM E11 8\" Inox (#100–#635)",
-    "short_title_en": "8\" ASTM E11 Certified Test Sieves (#100 to #635)",
-    "compat_short_es": "Serie ASTM E11 / ISO 3310 · Marcos en Bronce o Acero Inox",
-    "compat_short_en": "ASTM E11 / ISO 3310 Series · Brass or Stainless Steel Frame",
+    "short_title_es": "Tamiz ASTM E11 (8\" y 12\" · Bronce / Inox 316)",
+    "short_title_en": "ASTM E11 Sieve (8\" & 12\" · Brass / 316 SS)",
+    "compat_short_es": "Diámetros 8\" y 12\" · Malla #10 a #635",
+    "compat_short_en": "8\" & 12\" Diameters · #10 to #635 Mesh",
     "hardness_spec_en": "316L Stainless Steel Woven Wire Cloth Tensioned to ASTM E11 / ISO 3310-1",
     "media_status": "verified",
     "catalog_visibility": "public",
@@ -1897,17 +2381,49 @@
         "12in"
       ],
       "materials": [
-        "BRONCE",
-        "INOX316L"
+        "BRONCE_BRONCE",
+        "BRONCE_INOX",
+        "INOX316"
       ],
       "mass_by_size_kg": {
         "8in": 0.45,
-        "12in": 0.95
+        "12in": 0.85
+      },
+      "dimensions_by_size": {
+        "8in": {
+          "label_es": "A: Ø Nominal 203.2 mm (8\") | B: Ø Exterior 214.0 mm | C: Altura 50.8 mm",
+          "label_en": "A: Nominal ID 203.2 mm (8\") | B: OD 214.0 mm | C: Height 50.8 mm",
+          "tolerance_std": "ASTM E11"
+        },
+        "12in": {
+          "label_es": "A: Ø Nominal 304.8 mm (12\") | B: Ø Exterior 318.0 mm | C: Altura 76.2 mm",
+          "label_en": "A: Nominal ID 304.8 mm (12\") | B: OD 318.0 mm | C: Height 76.2 mm",
+          "tolerance_std": "ASTM E11"
+        }
+      },
+      "metallurgy_by_material": {
+        "BRONCE_BRONCE": {
+          "es": "Marco en Bronce trefilado con malla tejido Bronce ASTM E11",
+          "en": "Spun Brass Frame with Brass Wire Cloth (ASTM E11)"
+        },
+        "BRONCE_INOX": {
+          "es": "Marco en Bronce trefilado con malla Acero Inoxidable AISI 316",
+          "en": "Spun Brass Frame with AISI 316 Stainless Wire Mesh"
+        },
+        "INOX316": {
+          "es": "Marco y malla en Acero Inoxidable AISI 316 grado corrosión",
+          "en": "Full AISI 316 Stainless Steel Frame & Wire Mesh"
+        }
+      },
+      "photo_by_material": {
+        "BRONCE_BRONCE": "/images/productos/tamices-certificados-astm-e11.webp",
+        "BRONCE_INOX": "/images/productos/tamices-certificados-astm-e11.webp",
+        "INOX316": "/images/productos/tamices-certificados-astm-e11-v2.webp"
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-ROTAP-MECH",
@@ -2002,18 +2518,6 @@
         "src": "/images/productos/tamizador-mecanico-laboratorio.webp",
         "caption_es": "Cabezal mecánico, placas base y cilindros para torre de tamices",
         "caption_en": "Mechanical sieve-shaker base plates and support cylinders"
-      },
-      {
-        "slot": "v2",
-        "src": "/images/productos/tamizador-mecanico-laboratorio-v2.webp",
-        "caption_es": "Tapa superior y plato receptor en bronce para torre de tamices 8\"",
-        "caption_en": "Brass cover and receiver pan for 8-inch sieve stack"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/tamizador-mecanico-laboratorio-v3.webp",
-        "caption_es": "Vista superior de malla tejida ASTM E11 de 8\" montada en aro",
-        "caption_en": "Top view of 8-inch ASTM E11 woven wire sieve frame"
       }
     ],
     "short_title_es": "Tamizador Mecánico Orbital con Martillo (Tamices 8\")",
@@ -2033,11 +2537,27 @@
       ],
       "mass_by_size_kg": {
         "8in_stack": 82
+      },
+      "dimensions_by_size": {
+        "8in_stack": {
+          "label_es": "A: Ø Columna 203.2 mm (8\") | B: Base 710.0 mm | C: Altura 640.0 mm",
+          "label_en": "A: Sieve Stack 203.2 mm (8\") | B: Base 710.0 mm | C: Height 640.0 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Bastidor de acero tratado con timer digital y martillo percutor",
+          "en": "Heat-Treated 55 HRC Cam & Gear Train + Neoprene Vibration Isolators"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/tamizador-mecanico-laboratorio.webp"
       }
     },
     "purchase_mode": "fixed_unit",
-    "image_origin": "technical_cad",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "diagrama_cad",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-PLATO-TENT",
@@ -2059,8 +2579,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Plato Cónico de Tentadura Metalúrgico en Acero Inoxidable",
-    "title_en": "Conical Stainless Steel Metallurgical Gold / Sulfide Pan",
+    "title_es": "Plato Cónico de Tentadura 12\" en Acero Inoxidable (y 10\" esmaltado)",
+    "title_en": "Conical Gold & Mineral Panning Dish 12\" in Stainless Steel (10\" enamel opt.)",
     "coupled_pair_sku": "SMAT-LAB-VASO-1000",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -2091,7 +2611,7 @@
         "label": "RUBBER-RIFFLED — Vulcanized Natural Rubber Panning Dish for Sulfide Tailings Inspection"
       }
     ],
-    "mass_kg": 0.38,
+    "mass_kg": 0.45,
     "hardness_spec": "Lámina calibrada de Acero Inoxidable 304 resistente a ácidos de pulpa",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
@@ -2146,30 +2666,51 @@
         "caption_en": "Balanced conical dish profile for assay washing"
       }
     ],
-    "short_title_es": "Plato de Tentadura Inox 304 · Control Metalúrgico",
-    "short_title_en": "304 Stainless Assay Panning Dish for Mill Control",
-    "compat_short_es": "Cono liso en Acero Inoxidable · Oro, Plata y Sulfuros",
-    "compat_short_en": "Smooth Stainless Steel Cone · Gold, Silver & Sulfides",
+    "short_title_es": "Plato de Tentadura 12\" Inox / 10\" Esmaltado",
+    "short_title_en": "Conical Panning Dish 12\" SS / 10\"",
+    "compat_short_es": "Diámetros 12\" (Inox) y 10\" (Esmaltado) · Peso ligero < 0.5 kg",
+    "compat_short_en": "12\" (SS) & 10\" (Enamel) · Lightweight < 0.5 kg",
     "hardness_spec_en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "16in",
+      "default_size": "12in",
       "sizes": [
-        "14in",
-        "16in"
+        "12in",
+        "10in"
       ],
       "materials": [
         "INOX304"
       ],
       "mass_by_size_kg": {
-        "14in": 0.95,
-        "16in": 1.25
+        "12in": 0.45,
+        "10in": 0.35
+      },
+      "dimensions_by_size": {
+        "12in": {
+          "label_es": "A: Ø Cono 304.8 mm (12\") | B: Profundidad 68.0 mm | C: Calibre 0.9 mm",
+          "label_en": "A: Dish OD 304.8 mm (12\") | B: Depth 68.0 mm | C: Gauge 0.9 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10in": {
+          "label_es": "A: Ø Cono 254.0 mm (10\") | B: Profundidad 55.0 mm | C: Calibre 0.8 mm",
+          "label_en": "A: Dish OD 254.0 mm (10\") | B: Depth 55.0 mm | C: Gauge 0.8 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Lámina calibrada de Acero Inoxidable 304 resistente a ácidos de pulpa",
+          "en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/plato-tentadura-metalurgico.webp"
       }
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-PULV-DISC",
@@ -2206,9 +2747,9 @@
       "A05",
       "INOX304"
     ],
-    "mass_kg": 115,
+    "mass_kg": null,
     "hardness_spec": "Discos de molienda fundidos en Alto Cromo ≥ 620 HB (58–60 HRC)",
-    "niosh_mode": "HOIST_REQUIRED",
+    "niosh_mode": "BY_QUOTE",
     "geometric_triplet_mm": {
       "a_id_mm": 50.8,
       "b_od_mm": 203.2,
@@ -2247,18 +2788,6 @@
         "src": "/images/productos/pulverizador-discos-laboratorio.webp",
         "caption_es": "Discos de molienda en aleación Cr-Ni de alta dureza",
         "caption_en": "High-hardness Cr-Ni alloy UA grinding discs"
-      },
-      {
-        "slot": "v2",
-        "src": "/images/productos/pulverizador-discos-laboratorio-v2.webp",
-        "caption_es": "Pulverizador de discos UA para muestra analítica fina",
-        "caption_en": "UA disc pulverizer for analytical assay preparation"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/pulverizador-discos-laboratorio-v3.webp",
-        "caption_es": "Unidad instalada en gabinete con acceso a cámara de discos",
-        "caption_en": "Cabinet-mounted pulverizer with hinged grinding chamber"
       }
     ],
     "short_title_es": "Discos Alto Cromo para Pulverizador UA",
@@ -2269,23 +2798,49 @@
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "8in_set",
+      "default_size": "UA-6",
       "sizes": [
-        "8in_set",
-        "10in_set"
+        "UA-6",
+        "UA-8"
       ],
       "materials": [
         "A05",
         "INOX304"
       ],
       "mass_by_size_kg": {
-        "8in_set": 115,
-        "10in_set": 168
+        "UA-6": null,
+        "UA-8": null
+      },
+      "dimensions_by_size": {
+        "UA-6": {
+          "label_es": "A: Ø Disco 152 mm (6\") | B: Diámetro maza 44 mm | C: Par fijo + rotatorio",
+          "label_en": "A: Disc OD 152 mm (6\") | B: Hub 44 mm | C: Stationary + rotating pair",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "UA-8": {
+          "label_es": "A: Ø Disco 203 mm (8\") | B: Diámetro maza 52 mm | C: Par fijo + rotatorio",
+          "label_en": "A: Disc OD 203 mm (8\") | B: Hub 52 mm | C: Stationary + rotating pair",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Discos de molienda fundidos en Alto Cromo ≥ 620 HB (58–60 HRC)",
+          "en": "Cast High-Chrome Alloy Grinding Discs >= 620 HB (58-60 HRC)"
+        },
+        "INOX304": {
+          "es": "Discos de molienda fundidos en Alto Cromo ≥ 620 HB (58–60 HRC)",
+          "en": "Cast High-Chrome Alloy Grinding Discs >= 620 HB (58-60 HRC)"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/pulverizador-discos-laboratorio.webp",
+        "INOX304": "/images/productos/pulverizador-discos-laboratorio.webp"
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "referencia_tecnica",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-LAB-FILTRO-BATCH",
@@ -2309,17 +2864,17 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G5",
-    "title_es": "Filtro a Presión Batch de Laboratorio (100 psi) sobre Base Fija",
-    "title_en": "Laboratory Batch Pressure Filter (100 psi) on Fixed Base Frame",
+    "title_es": "Filtro Batch a Presión 8\" (100 psi) con Válvula de Alivio y Empaque Neopreno",
+    "title_en": "8\" Batch Pressure Filter (100 psi) with Relief Valve & Neoprene Gasket",
     "coupled_pair_sku": "SMAT-LAB-MARCY-1000",
     "reorder_window_days": 180,
     "kit_id": 4,
     "diagram_id": "batch_filter",
     "secondary_diagram_id": "desaguado",
     "photo_webp": "/images/productos/filtro-prensa-batch-laboratorio.webp",
-    "default_material": "INOX304",
+    "default_material": "ACERO_PINTADO",
     "available_materials": [
-      "INOX304"
+      "ACERO_PINTADO"
     ],
     "config_options_es": [
       {
@@ -2342,7 +2897,7 @@
       }
     ],
     "mass_kg": 21.5,
-    "hardness_spec": "Cilindro metálico reforzado con pintura industrial y base fija de banco",
+    "hardness_spec": "Cilindro estructural con pintura epóxica industrial (100 psi) + empaque neopreno + válvula de alivio",
     "niosh_mode": "ASSISTED_SHAFT_MOUNT_2P",
     "geometric_triplet_mm": {
       "a_id_mm": 203.2,
@@ -2396,28 +2951,44 @@
         "caption_en": "Top pneumatic air valve and chamber O-ring seal detail"
       }
     ],
-    "short_title_es": "Filtro Prensa Batch Lab 100 psi en Acero Inox 304",
-    "short_title_en": "100 psi Stainless Batch Pressure Filter (8 L Lab)",
+    "short_title_es": "Filtro Batch a Presión 8\" (100 psi)",
+    "short_title_en": "8\" Pressure Batch Filter (100 psi)",
     "compat_short_es": "Cámara cilíndrica 100 psi · Desaguado de testigos en laboratorio",
     "compat_short_en": "100 psi Cylindrical Chamber · Lab Sample Dewatering",
-    "hardness_spec_en": "304 Stainless Steel Flanged Cylinder Hydrostatically Tested to 150 psi (100 psi Operating)",
+    "hardness_spec_en": "Epoxy-coated structural pressure cylinder (100 psi) + neoprene gasket + safety relief valve",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "100psi",
+      "default_size": "8in_100psi",
       "sizes": [
-        "100psi"
+        "8in_100psi"
       ],
       "materials": [
-        "INOX304"
+        "ACERO_PINTADO"
       ],
       "mass_by_size_kg": {
-        "100psi": 21.5
+        "8in_100psi": 21.5
+      },
+      "dimensions_by_size": {
+        "8in_100psi": {
+          "label_es": "A: Ø Cámara 203.2 mm (8\") | B: Marco 340.0 mm | C: Altura 580.0 mm (100 psi)",
+          "label_en": "A: Chamber ID 203.2 mm (8\") | B: Frame 340.0 mm | C: Height 580.0 mm (100 psi)",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "ACERO_PINTADO": {
+          "es": "Cilindro estructural con pintura epóxica industrial (100 psi) + empaque neopreno + válvula de alivio",
+          "en": "Epoxy-coated structural pressure cylinder (100 psi) + neoprene gasket + safety relief valve"
+        }
+      },
+      "photo_by_material": {
+        "ACERO_PINTADO": "/images/productos/filtro-prensa-batch-laboratorio.webp"
       }
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-CRUSH-JAW-CONE",
@@ -2526,8 +3097,8 @@
       {
         "slot": "v3",
         "src": "/images/productos/trituradora-quijada-cono-mn18-v3.webp",
-        "caption_es": "Cámara de trituración y blindajes laterales antiabrasivos",
-        "caption_en": "Crushing chamber and Mn18Cr2 cheek wear plates"
+        "caption_es": "Volante motriz acanalado de trituración en embarque",
+        "caption_en": "Grooved crusher flywheel drive prepared for shipment"
       }
     ],
     "hardness_spec_en": "Austenitic Manganese Steel Mn18Cr2 (Work-Hardens 220 -> 520 HB under Impact, ASTM A128)",
@@ -2545,11 +3116,32 @@
       "mass_by_size_kg": {
         "PE-400x600": 1420,
         "PE-600x900": 1850
+      },
+      "dimensions_by_size": {
+        "PE-400x600": {
+          "label_es": "A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm",
+          "label_en": "A: Feed Gap 600 mm | B: Jaw Width 900 mm | C: Plate Thickness 125 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "PE-600x900": {
+          "label_es": "A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm",
+          "label_en": "A: Feed Gap 600 mm | B: Jaw Width 900 mm | C: Plate Thickness 125 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "MN18": {
+          "es": "Acero Austenítico al Manganeso Mn18Cr2 (Endurecible 220 → 520 HB en impacto, ASTM A128)",
+          "en": "Austenitic Manganese Steel Mn18Cr2 (Work-Hardens 220 -> 520 HB under Impact, ASTM A128)"
+        }
+      },
+      "photo_by_material": {
+        "MN18": "/images/productos/trituradora-quijada-cono-mn18.webp"
       }
     },
     "purchase_mode": "engineering_rfq",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "embarque_tecnico",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-MILL-BALL-LINER",
@@ -2681,11 +3273,42 @@
         "6x10": 1650,
         "8x12": 2400,
         "10x16": 3600
+      },
+      "dimensions_by_size": {
+        "6x10": {
+          "label_es": "A: Barreno Ø 42 mm | B: Largo Coraza 980 mm | C: Espesor 110 mm",
+          "label_en": "A: Bolt Hole 42 mm | B: Liner Length 980 mm | C: Wave Thickness 110 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "8x12": {
+          "label_es": "A: Barreno Ø 42 mm | B: Largo Coraza 980 mm | C: Espesor 110 mm",
+          "label_en": "A: Bolt Hole 42 mm | B: Liner Length 980 mm | C: Wave Thickness 110 mm",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "10x16": {
+          "label_es": "A: Barreno Ø 42 mm | B: Largo Coraza 980 mm | C: Espesor 110 mm",
+          "label_en": "A: Bolt Hole 42 mm | B: Liner Length 980 mm | C: Wave Thickness 110 mm",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "CRMO": {
+          "es": "Acero Aleado Cromo-Molibdeno (320–380 HB resistente al impacto, cero fractura frágil en caída de bola)",
+          "en": "Chrome-Moly Alloy Steel (320-380 HB High-Impact Toughness, Zero Brittle Ball-Drop Fracture)"
+        },
+        "R55": {
+          "es": "Acero Aleado Cromo-Molibdeno (320–380 HB resistente al impacto, cero fractura frágil en caída de bola)",
+          "en": "Chrome-Moly Alloy Steel (320-380 HB High-Impact Toughness, Zero Brittle Ball-Drop Fracture)"
+        }
+      },
+      "photo_by_material": {
+        "CRMO": "/images/productos/molino-bolas-forros-crmo.webp",
+        "R55": "/images/productos/molino-bolas-forros-crmo.webp"
       }
     },
     "purchase_mode": "engineering_rfq",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "embarque_tecnico",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-THICK-MECH",
@@ -2709,8 +3332,8 @@
     "gate_lock": "G5",
     "short_title_es": "Mecanismo Espesador de Puente, Reductor y Levante",
     "short_title_en": "Thickener Drive Head, Torque Reducer & Lift Bridge",
-    "compat_short_es": "Espesadores 6 m a 24 m · Puente, corona y rastras",
-    "compat_short_en": "6–24 m Thickeners · Drive Head, Bull Gear & Rakes",
+    "compat_short_es": "Cabezales motrices modelos NZS-3.6, NZS-5 y NZS-6",
+    "compat_short_en": "Thickener Drive Heads NZS-3.6, NZS-5 & NZS-6",
     "title_es": "Mecanismo Central de Espesador con Puente Motriz, Corona Reductora y Sistema de Levante",
     "title_en": "Center-Drive Thickener Mechanism with Bridge Frame, Bull Gear & Rake Lift System",
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
@@ -2744,7 +3367,7 @@
         "label": "GEAR-RAKE-KIT — Bull Gear, Pinion Shaft & Abrasion Coated Rake Arms"
       }
     ],
-    "mass_kg": 1120,
+    "mass_kg": 680.0,
     "hardness_spec": "Acero Estructural A36 con Corona SAE 4140 Cementada (58–60 HRC en flanco de diente)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -2803,25 +3426,56 @@
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "12m",
+      "default_size": "NZS-3.6",
       "sizes": [
-        "6m",
-        "12m",
-        "24m"
+        "NZS-3.6",
+        "NZS-5",
+        "NZS-6"
       ],
       "materials": [
         "INOX304",
         "PU"
       ],
       "mass_by_size_kg": {
-        "6m": 780,
-        "12m": 1120,
-        "24m": 2450
+        "NZS-3.6": 680.0,
+        "NZS-5": 1120.0,
+        "NZS-6": 1680.0
+      },
+      "dimensions_by_size": {
+        "NZS-3.6": {
+          "label_es": "A: Ø Corona NZS-3.6 (3.6 m) | B: Levante hidr. 250 mm | C: Torque std",
+          "label_en": "A: NZS-3.6 Drive | B: Rake lift 250 mm | C: Standard torque",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "NZS-5": {
+          "label_es": "A: Ø Corona NZS-5 (5.0 m) | B: Levante hidr. 300 mm | C: Alto torque",
+          "label_en": "A: NZS-5 Drive | B: Rake lift 300 mm | C: High torque",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "NZS-6": {
+          "label_es": "A: Ø Corona NZS-6 (6.0 m) | B: Levante hidr. 350 mm | C: Trabajo pesado",
+          "label_en": "A: NZS-6 Drive | B: Rake lift 350 mm | C: Heavy duty",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "INOX304": {
+          "es": "Rastras e inmersiones en Acero Inoxidable 304 / Acero estructural",
+          "en": "304 Stainless Rakes & Structural Steel Drive Head"
+        },
+        "PU": {
+          "es": "Corona en acero aleado + rastras/descarga revestidas en PU",
+          "en": "Alloy Gear Ring + PU-Lined Rakes & Discharge Cone"
+        }
+      },
+      "photo_by_material": {
+        "INOX304": "/images/productos/mecanismo-espesador-puente-rastras.webp",
+        "PU": "/images/productos/mecanismo-espesador-puente-rastras.webp"
       }
     },
     "purchase_mode": "engineering_rfq",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "embarque_tecnico",
+    "human_verified_by": "pendiente_don_guillermo"
   },
   {
     "id": "SMAT-PUMP-VERT-SP",
@@ -2845,8 +3499,8 @@
     "gate_lock": "G1",
     "short_title_es": "Bomba Vertical de Sumidero (SP/SPR) Libre de Sellos",
     "short_title_en": "Cantilever Vertical Sump Slurry Pump (Seal-Less SP)",
-    "compat_short_es": "Cantilever sumidero SP/SPR · 65QV, 100RV y 150SV",
-    "compat_short_en": "Vertical Cantilever Sump Pump · 65QV, 100RV & 150SV",
+    "compat_short_es": "Modelos 65QV-SP/SPR (48\"), 100RV y 150SV · Cantilever sin sello sumergido",
+    "compat_short_en": "Models 65QV-SP/SPR (48\"), 100RV & 150SV · Cantilever Sump Pump",
     "title_es": "Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos",
     "title_en": "Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals",
     "coupled_pair_sku": "SMAT-PUMP-IMP-AH",
@@ -2880,7 +3534,7 @@
         "label": "SPR-R55-RUBBER — Molded R55 Elastomer Covered Volute & Impeller for Acidic Sumps"
       }
     ],
-    "mass_kg": 480,
+    "mass_kg": 480.0,
     "hardness_spec": "Impulsor y Cuerpo Sumergido en Alto Cromo A05 (≥650 HB) o Elastómero R55 sin rodamientos bajo nivel de pulpa",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -2919,29 +3573,23 @@
       {
         "slot": "primary",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp.webp",
-        "caption_es": "Bombas verticales cantilever serie SP/SPR con guarda y tubería de descarga",
-        "caption_en": "Vertical cantilever SP/SPR slurry sump pumps with belt guard and riser pipe"
+        "caption_es": "Bombas verticales cantilever de sumidero listas para embarque",
+        "caption_en": "Cantilever vertical sump pumps staged for shipment"
       },
       {
         "slot": "v2",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v2.webp",
-        "caption_es": "Columna cantilever libre de sellos con canastilla de succión",
-        "caption_en": "Seal-less vertical cantilever column with bottom suction strainer"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/bomba-vertical-lodos-sumidero-sp-v3.webp",
-        "caption_es": "Patín de bombeo y vacío industrial montado sobre bastidor",
-        "caption_en": "Skid-mounted plant pump and vacuum package staged on chassis"
+        "caption_es": "Columna vertical sin sello sumergido y guarda de poleas",
+        "caption_en": "Vertical cantilever column with belt guard and zero submerged seal"
       }
     ],
     "hardness_spec_en": "Submerged Impeller & Casing in A05 High Chrome (>= 650 HB) or R55 Rubber · Zero Submerged Bearings",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "100RV",
+      "default_size": "65QV-SP/SPR (48\")",
       "sizes": [
-        "65QV",
+        "65QV-SP/SPR (48\")",
         "100RV",
         "150SV"
       ],
@@ -2950,13 +3598,44 @@
         "R55"
       ],
       "mass_by_size_kg": {
-        "65QV": 310,
-        "100RV": 480,
-        "150SV": 740
+        "65QV-SP/SPR (48\")": 480.0,
+        "100RV": 720.0,
+        "150SV": 1180.0
+      },
+      "dimensions_by_size": {
+        "65QV-SP/SPR (48\")": {
+          "label_es": "A: Descarga 65 mm | B: Columna 48\" (1220 mm) | C: 65QV-SP/SPR",
+          "label_en": "A: 65 mm Discharge | B: 48\" Column (1220 mm) | C: 65QV-SP/SPR",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "100RV": {
+          "label_es": "A: Descarga 100 mm | B: Columna 1500 mm | C: Modelo 100RV",
+          "label_en": "A: 100 mm Discharge | B: 1500 mm Column | C: 100RV",
+          "tolerance_std": "ISO 2768-m"
+        },
+        "150SV": {
+          "label_es": "A: Descarga 150 mm | B: Columna 1800 mm | C: Modelo 150SV",
+          "label_en": "A: 150 mm Discharge | B: 1800 mm Column | C: 150SV",
+          "tolerance_std": "ISO 2768-m"
+        }
+      },
+      "metallurgy_by_material": {
+        "A05": {
+          "es": "Extremo sumergido e impulsor doble succión en Alto Cromo 27% A05",
+          "en": "27% High-Chrome A05 Double-Suction Wet End"
+        },
+        "R55": {
+          "es": "Revestimiento elastomérico R55 en columna y voluta sumergida (SPR)",
+          "en": "R55 Elastomer-Lined Column & Submerged Casing (SPR)"
+        }
+      },
+      "photo_by_material": {
+        "A05": "/images/productos/bomba-vertical-lodos-sumidero-sp.webp",
+        "R55": "/images/productos/bomba-vertical-lodos-sumidero-sp-v2.webp"
       }
     },
     "purchase_mode": "engineering_rfq",
-    "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_manuel"
+    "image_origin": "embarque_tecnico",
+    "human_verified_by": "pendiente_don_guillermo"
   }
 ]

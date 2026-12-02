@@ -19,7 +19,7 @@ test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer
 
   const unionIds = new Set();
   for (const vertical of ['bombeo', 'clasificacion', 'flotacion', 'filtracion', 'control']) {
-    const subset = getVerticalCatalogSubset(vertical);
+    const subset = getVerticalCatalogSubset(vertical, { includeRfqOnly: true });
     assert.ok(subset.length >= 1, `Vertical ${vertical} debe proyectar >= 1 SKU`);
     subset.forEach((s) => unionIds.add(s.id));
   }
@@ -78,10 +78,10 @@ test('V101-09..12: PDP compacto móvil, QuoteWizard sin fugas EN, Header Cotizac
   const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
   assert.ok(pdpSrc.includes('showPrimaryTrayBtn={false}') && pdpSrc.includes('showPairBtn={false}'));
   assert.equal(pdpSrc.includes('id="slug-coupled-and-codes-drawer" open'), false);
-  assert.ok(buyBoxSrc.includes('window.print()'));
+  assert.ok(buyBoxSrc.includes('data-pdp-print-trigger'));
 
   const pdpCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/productSlugSolar.css'), 'utf8');
-  assert.ok(pdpCss.includes('grid-template-columns: repeat(2, minmax(0, 1fr))'));
+  assert.ok(pdpCss.includes('smat-slug-mat-select'));
   assert.ok(pdpCss.includes('@media print'));
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');

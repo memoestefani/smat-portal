@@ -5,6 +5,7 @@ pub mod security_and_leaks;
 pub mod seo_and_i18n;
 pub mod storefront_reachability_and_a11y;
 pub mod ux_and_css_layers;
+pub mod v17_commerce_truth_gates;
 
 pub struct GateReport {
     pub name: String,
@@ -105,6 +106,11 @@ pub fn run_all_checks(site_root: &Path) -> Vec<GateReport> {
             "12. V10.1 Alcanzabilidad 100% SSOT, Titulo Unico, Contraste Footer y /en/quote/ Puro",
             storefront_reachability_and_a11y::verify_storefront_reachability_and_a11y(site_root),
             "OK: 0 titulos duplicados, 100% SKUs SSOT alcanzables, Footer WCAG y /en/quote/ sin fugas.",
+        ),
+        make_gate_report(
+            "13. V17 Verdad Comercial (lb->kg, image_origin, Paridad Filtros y 0 Fugas rfq_only)",
+            v17_commerce_truth_gates::verify_v17_commerce_truth_gates(site_root),
+            "OK: Pesos SI lb->kg monotonos, image_origin honesto, sum(areas)==publicos y 0 fugas rfq_list_only.",
         ),
     ]
 }

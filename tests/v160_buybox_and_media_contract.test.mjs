@@ -43,7 +43,8 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.equal(crush.variant_matrix.default_size, 'PE-600x900');
 
     const vert = specDoc.sku_galleries['SMAT-PUMP-VERT-SP'];
-    assert.equal(vert.slides[0].relPath, 'bOMBA lODOS vERTICAL/VERTICAL PUMP.webp');
+    assert.equal(vert.slides[0].relPath, 'bOMBA lODOS vERTICAL/bombas vertica.jpg');
+    assert.equal(vert.slides[0].image_origin, 'embarque_tecnico');
   });
 
   it('assertEntryHygiene rechaza licensed_reference sin license_ref y tokens prohibidos', () => {
@@ -71,7 +72,7 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     const specDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
     const html = buildDonManuelSignoffHtml(catalog, specDoc);
     assert.match(html, /APROBADA/);
-    assert.match(html, /CAMBIAR/);
-    assert.match(html, /SMAT-PUMP-WETKIT-554/);
+    assert.match(html, /TOMAR FOTO DURANGO/);
+    assert.match(html, /SMAT-FLOT-MECH-18SP/);
   });
 });

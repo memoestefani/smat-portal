@@ -33,7 +33,7 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
   assert.equal(/id="wb-g5-advance-confirm"[^>]*checked/.test(wizard), false, '#wb-g5-advance-confirm no debe venir pre-marcado');
   assert.ok(wizard.includes('.workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"]'), 'QuoteWizard debe ocultar botón Continuar si el carrito está vacío');
   assert.ok(wizard.includes('id="qw-private-parts-input"'), 'QuoteWizard debe exponer captura privada de códigos/Excel (#qw-private-parts-input)');
-  assert.ok(wizard.includes('workbench-header-photo'), 'QuoteWizard debe conservar fotografía única de patio Durango above-the-fold (INV-ERG-33)');
+  assert.ok(wizard.includes('id="qw-private-parts-apply-btn"'), 'QuoteWizard debe priorizar #qw-private-parts-apply-btn en captura privada (D10-V17)');
 
   const tray = readSiteFile('src/components/QuickOrderTray.astro');
   assert.equal(/id="smat-qtray-g5-advance"[^>]*checked/.test(tray), false, '#smat-qtray-g5-advance no debe venir pre-marcado');

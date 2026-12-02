@@ -7,7 +7,7 @@
  */
 
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
-import { getMaterialDescriptor, resolveBuyableVariant } from './variantConstraintEngine.js';
+import { evaluateVariantConstraints, getMaterialDescriptor, resolveBuyableVariant } from './variantConstraintEngine.js';
 
 const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
@@ -360,7 +360,13 @@ export function verifyCatalogReferentialIntegrity() {
   for (const sku of CANONICAL_QUICK_SKUS) {
     const hasMatrix = sku.variant_matrix && Array.isArray(sku.variant_matrix.sizes) && sku.variant_matrix.sizes.length > 0;
     const hasBomLeak = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0;
-    if (!hasMatrix || hasBomLeak) {
+    const defaultCheck = evaluateVariantConstraints(
+      sku.sku_id || sku.id,
+      sku.variant_matrix?.default_size || sku.variant_matrix?.sizes?.[0] || '',
+      sku.default_material || 'A05',
+      'es'
+    );
+    if (!hasMatrix || hasBomLeak || !defaultCheck.valid) {
       invalidVariants.push(sku.sku_id || sku.id);
     }
   }
@@ -395,9 +401,54 @@ export function verifyDiagramSurjectivity() {
   };
 }
 
-export function getVerticalCatalogSubset(vertical) {
+export function getVerticalCatalogSubset(vertical, options = {}) {
+  const { includeRfqOnly = false } = options;
   const target = String(vertical || '').trim().toLowerCase();
-  const catalog = getQuickProductsCatalog();
-  if (!target || target === 'all' || target === 'todos') return catalog;
-  return catalog.filter((sku) => String(sku.vertical || '').toLowerCase() === target);
+  const baseCatalog = getQuickProductsCatalog();
+  const filtered = includeRfqOnly
+    ? baseCatalog
+    : baseCatalog.filter((sku) => sku.catalog_visibility !== 'rfq_list_only' && sku.catalog_visibility !== 'quote_only');
+  if (!target || target === 'all' || target === 'todos') return filtered;
+  return filtered.filter((sku) => String(sku.vertical || '').toLowerCase() === target);
+}
+
+/**
+ * Mapea cada SKU al área de planta mutuamente excluyente usada en Home y `/catalogo/`.
+ * @param {any} sku
+ * @returns {'bombeo'|'clasificacion'|'flotacion'|'filtracion'|'control'}
+ */
+export function mapSkuToAreaBucket(sku) {
+  const v = String(sku?.vertical || 'bombeo').toLowerCase();
+  if (v === 'clasificacion') return 'clasificacion';
+  if (v === 'flotacion') return 'flotacion';
+  if (v === 'filtracion') return 'filtracion';
+  if (v === 'control') return 'control';
+  return 'bombeo';
+}
+
+/**
+ * Fuente única SSOT para contadores de vitrina pública vs solicitud directa (D09-V17).
+ */
+export function getCatalogVisibilityCounts() {
+  const allSkus = getQuickProductsCatalog();
+  const publicSkus = allSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only' && s.catalog_visibility !== 'quote_only');
+  const rfqOnlySkus = allSkus.filter((s) => s.catalog_visibility === 'rfq_list_only' || s.catalog_visibility === 'quote_only');
+  const byBucket = {
+    bombeo: 0,
+    clasificacion: 0,
+    flotacion: 0,
+    filtracion: 0,
+    control: 0,
+  };
+  for (const sku of publicSkus) {
+    byBucket[mapSkuToAreaBucket(sku)] += 1;
+  }
+  const projectOrderCount = publicSkus.filter((s) => s.stock_regime === 'ingenieria_proyecto').length;
+  return {
+    totalCount: allSkus.length,
+    publicCount: publicSkus.length,
+    rfqOnlyCount: rfqOnlySkus.length,
+    byBucket,
+    projectOrderCount,
+  };
 }

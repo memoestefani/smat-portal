@@ -330,12 +330,29 @@ function resolveRawAtomicPartSpecs(codeOrSlug = '', pipeSeries = '6x4') {
  */
 export function formatNioshErgonomicStatus(specOrWeight = {}, lang = 'es') {
   const isEs = lang !== 'en';
-  const weightKg = typeof specOrWeight === 'number'
-    ? Number(specOrWeight)
-    : Number(specOrWeight?.weight_kg ?? specOrWeight?.peso_kg ?? 0);
+  const rawVal = typeof specOrWeight === 'number'
+    ? specOrWeight
+    : (specOrWeight?.weight_kg ?? specOrWeight?.peso_kg ?? null);
+  if (rawVal === null || rawVal === undefined || !Number.isFinite(Number(rawVal)) || Number(rawVal) <= 0) {
+    return {
+      mode: 'BY_QUOTE',
+      tier: 'BY_QUOTE',
+      hoistRequired: false,
+      twoPersonAssistRequired: false,
+      weightKg: null,
+      liShaft: 0,
+      liftingIndexShaft: 0,
+      cssTone: 'neutral',
+      badgeEs: 'Peso confirmado en cotización',
+      badgeEn: 'Mass confirmed on quote',
+      badgeText: isEs ? 'Peso confirmado en cotización' : 'Mass confirmed on quote',
+      detailText: isEs ? 'Peso confirmado en cotización según diámetro' : 'Mass confirmed on quote by diameter'
+    };
+  }
+  const weightKg = Number(rawVal);
   const rwlShaftKg = 11.1;
   const rwlStdKg = 23.0;
-  const safeWeight = Number.isFinite(weightKg) && weightKg > 0 ? weightKg : 0;
+  const safeWeight = weightKg;
   const liShaft = Number((safeWeight / rwlShaftKg).toFixed(2));
 
   if (safeWeight >= rwlStdKg) {
