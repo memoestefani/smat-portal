@@ -16,6 +16,7 @@ import {
   saveEphemeralStationTelemetry,
 } from './ephemeralTelemetryStore.js';
 import { addTrayItem } from './requisitionTrayBus.js';
+import { buildVariantUrl, normalizeUnitWeightKg } from './cartLineResolver.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   SMAT_ENGINEERING_CONTEXT_KEY,
@@ -600,9 +601,26 @@ export function bindCalculatedKitToTrayButtons(
             category: 'CALCULATED_KIT',
             partCode: item.code || item.id,
             material: activeMaterial || item.defaultMaterial || 'A05',
+            size: activeSeries,
             series: activeSeries,
+            unitWeightKg: normalizeUnitWeightKg(item.unitWeightKg),
             qty: 1,
             source: `vertical_calc_${kitKey}`,
+          });
+        }
+        const pdpSlugMap = /** @type {Record<string, string>} */ ({
+          bombeo: isEn ? '/en/products/ah-series-slurry-pump-impeller/' : '/productos/impulsor-bomba-lodos-serie-ah/',
+          flotacion: isEn ? '/en/products/suspended-flotation-mechanism-18sp/' : '/productos/mecanismo-suspendido-flotacion-18sp/',
+          filtracion: isEn ? '/en/products/filter-press-cloths-and-pp-plates-16bar/' : '/productos/lonas-y-placas-filtro-prensa-16bar/',
+          clasificacion: isEn ? '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/' : '/productos/hidrociclon-completo-y-boquillas-d6-d20/',
+          control: isEn ? '/en/products/marcy-pulp-density-scale/' : '/productos/balanza-marcy/',
+        });
+        const buyBoxLink = root.querySelector?.(`[data-pdp-variant-bridge="${kitKey}"]`);
+        if (buyBoxLink && 'href' in buyBoxLink) {
+          buyBoxLink.href = buildVariantUrl(pdpSlugMap[kitKey] || '/catalogo/', {
+            serie: activeSeries,
+            mat: activeMaterial || entries[0]?.defaultMaterial || '',
+            qty: 1,
           });
         }
 

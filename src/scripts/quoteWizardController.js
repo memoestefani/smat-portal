@@ -162,6 +162,15 @@ export function initQuoteWizardController() {
       fabWrap.classList.toggle('hidden', !needsFab);
       fabWrap.hidden = !needsFab;
     }
+    const isDesktop = Boolean(win?.matchMedia?.('(min-width: 960px)')?.matches);
+    if (isDesktop && hasAny) {
+      ['stage-specs-contact', 'stage-3'].forEach((id) => {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        panel.removeAttribute('hidden');
+      });
+    }
     const step2TradeInWrap = document.getElementById('wb-step2-tradein-wrap');
     if (step2TradeInWrap) {
       const hasCoreSku = items.some((it) => String(it?.id || '').includes('005M') || String(it?.atomicCode || '').includes('DAM005'));

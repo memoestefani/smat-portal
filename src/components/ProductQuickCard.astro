@@ -1,7 +1,5 @@
 ---
 import TechnicalDiagrams from './TechnicalDiagrams.astro';
-import { formatDiagramHumanTitle } from '../scripts/verticalCalculatorsAndLabelsBridge.js';
-import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
 import { formatImageOriginLabel } from '../scripts/variantConstraintEngine.js';
 
 interface GeometricTriplet {
@@ -11,18 +9,6 @@ interface GeometricTriplet {
   tolerance_std?: string;
   label_es?: string;
   label_en?: string;
-}
-
-interface SatTuple {
-  clave_prod_serv?: string;
-  clave_unidad?: string;
-  uso_cfdi?: string;
-  fraccion_arancelaria?: string;
-}
-
-interface ConfigOption {
-  value: string;
-  label: string;
 }
 
 interface GallerySlideSpec {
@@ -40,33 +26,24 @@ interface Props {
     title_es: string;
     title_en: string;
     diagram_id: string;
-    secondary_diagram_id?: string;
     photo_webp?: string;
     gallery_webp?: GallerySlideSpec[];
-    default_material: string;
-    available_materials?: string[];
-    config_options_es?: ConfigOption[];
-    config_options_en?: ConfigOption[];
-    sat_tuple?: SatTuple;
     stock_regime?: string;
     availability_regime?: string;
     kit_id?: number;
     gate_lock?: string;
-    mass_kg: number;
-    atomic_codes: string[];
-    linked_atomic_codes?: string[];
     everyday_scale_es: string;
     everyday_scale_en: string;
     geometric_triplet_mm?: GeometricTriplet;
   };
   lang?: 'es' | 'en';
-  mode?: 'card' | 'media-only';
   primaryPhotoOverride?: string;
 }
 
-const { sku, lang = 'es', mode = 'card', primaryPhotoOverride = '' } = Astro.props;
-const isMediaOnly = mode === 'media-only';
+const { sku, lang = 'es', primaryPhotoOverride = '' } = Astro.props;
+const isMediaOnly = true;
 const isEs = lang === 'es';
+const skuTitle = isEs ? sku.title_es : sku.title_en;
 const photoUrl = primaryPhotoOverride || sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
 const baseGallery: GallerySlideSpec[] = Array.isArray(sku.gallery_webp) && sku.gallery_webp.length > 0
   ? sku.gallery_webp
@@ -83,10 +60,10 @@ if (primaryPhotoOverride) {
   addSlide(primaryPhotoOverride, isEs ? `Fotografía real · ${sku.title_es}` : `Real part photo · ${sku.title_en}`);
 }
 for (const g of baseGallery) {
-  addSlide(g.src, String((isEs ? g.caption_es : g.caption_en) || (isEs ? sku.title_es : sku.title_en)));
+  addSlide(g.src, String((isEs ? g.caption_es : g.caption_en) || skuTitle));
 }
-const photoSlides = mergedSlides.length > 0 ? mergedSlides : [{ tabKey: 'photo', src: photoUrl, caption: isEs ? sku.title_es : sku.title_en }];
-const pdpHeroPhotoSrc = isMediaOnly && !primaryPhotoOverride
+const photoSlides = mergedSlides.length > 0 ? mergedSlides : [{ tabKey: 'photo', src: photoUrl, caption: skuTitle }];
+const pdpHeroPhotoSrc = !primaryPhotoOverride
   ? photoSlides[0].src.replace(/\.webp$/, '-hd.webp')
   : photoSlides[0].src;
 const triplet = sku.geometric_triplet_mm || {
@@ -97,19 +74,6 @@ const triplet = sku.geometric_triplet_mm || {
   label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
   label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm'
 };
-const satTuple = sku.sat_tuple || { clave_prod_serv: '40151510', clave_unidad: 'H87', uso_cfdi: 'G03' };
-const fallbackMaterials = Array.isArray(sku.available_materials) && sku.available_materials.length > 0
-  ? sku.available_materials
-  : [sku.default_material || 'A05'];
-const configOptions: ConfigOption[] = (isEs ? sku.config_options_es : sku.config_options_en) ||
-  fallbackMaterials.map((mat) => ({ value: mat, label: mat }));
-
-const skuTitle = isEs ? sku.title_es : sku.title_en;
-const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
-const waText = isEs
-  ? `Hola SMAT Durango, solicito disponibilidad e información para ${skuTitle} (SKU: ${sku.id}, Material: ${sku.default_material}).`
-  : `Hello SMAT Durango, requesting stock availability for ${skuTitle} (SKU: ${sku.id}, Material: ${sku.default_material}).`;
-const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waText)}`;
 ---
 
 <section
@@ -228,15 +192,9 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
         ))}
       </div>
 
-      {!isMediaOnly ? (
-        <span class={`smat-sf-badge smat-sf-badge--${avail.tone} smat-stock-badge`}>
-          {avail.label}
-        </span>
-      ) : (
         <span class="smat-qcard-origin-tag" data-image-origin={(sku as any).image_origin || 'referencia_tecnica'}>
-          {formatImageOriginLabel((sku as any).image_origin || 'referencia_tecnica', lang)}
+          {formatImageOriginLabel((sku as any).image_origin || 'referencia_tecnica', lang, (sku as any).human_verified_by || 'pendiente_don_guillermo')}
         </span>
-      )}
     </div>
 
     <details class="smat-qcard-tech-details">
@@ -270,42 +228,6 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
       </div>
     </details>
   </div>
-
-  {!isMediaOnly && (
-  <div class="smat-qcard-footer">
-    <div class="smat-qcard-footer-row">
-      <div class="smat-qcard-meta">
-        <div class="smat-qcard-triplet-row">
-          <span class="smat-qcard-triplet-badge">{isEs ? triplet.label_es : triplet.label_en}</span>
-          <span class="smat-qcard-tolerance-badge">{triplet.tolerance_std || 'ISO 2768-m'}</span>
-        </div>
-        {sku.secondary_diagram_id && (
-          <div class="smat-qcard-fiscal-row" data-qcard-ssot-links={sku.id}>
-            <span class="smat-qcard-lane-pill" data-secondary-diagram-id={sku.secondary_diagram_id}>
-              {formatDiagramHumanTitle(sku.secondary_diagram_id, lang)}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div class="smat-qcard-controls">
-        <select class="smat-qcard-config-select" data-qcard-config={sku.id} aria-label={isEs ? `Material para ${sku.title_es}` : `Material for ${sku.title_en}`}>
-          {configOptions.map((opt) => (
-            <option value={opt.value} selected={opt.value === sku.default_material}>{opt.label}</option>
-          ))}
-        </select>
-        <div class="smat-qcard-actions">
-          <a href={waDefaultHref} target="_blank" rel="noopener noreferrer" data-qcard-wa-btn={sku.id} data-sku-id={sku.id} data-sku-title={skuTitle} data-sku-sat={`${satTuple.clave_prod_serv}/${satTuple.clave_unidad}`} data-sku-lang={lang} class="smat-qcard-wa-btn">
-            {isEs ? 'WhatsApp' : 'WhatsApp'}
-          </a>
-          <button type="button" data-qcard-add-btn={sku.id} data-quick-tray-add={sku.id} data-sku-title={skuTitle} data-sku-code={sku.id} data-sku-material={sku.default_material} data-sku-regime={sku.stock_regime || 'cotizacion_directa'} data-sku-mass={sku.mass_kg} class="smat-qcard-cta-btn">
-            {isEs ? '+ Agregar a cotización' : '+ Add to quote'}
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  )}
 </section>
 
 <script>
@@ -331,25 +253,6 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
           });
         });
       });
-
-      const configSelect = card.querySelector('[data-qcard-config]');
-      const addBtn = card.querySelector('[data-qcard-add-btn]');
-      const waBtn = card.querySelector('[data-qcard-wa-btn]');
-      if (configSelect instanceof HTMLSelectElement) {
-        configSelect.addEventListener('change', () => {
-          const mat = configSelect.value;
-          if (addBtn instanceof HTMLElement) addBtn.setAttribute('data-sku-material', mat);
-          if (waBtn instanceof HTMLAnchorElement) {
-            const id = waBtn.getAttribute('data-sku-id') || '';
-            const title = waBtn.getAttribute('data-sku-title') || '';
-            const isEn = waBtn.getAttribute('data-sku-lang') === 'en';
-            const msg = isEn
-              ? `Hello SMAT Durango, requesting quote for ${title} (SKU: ${id}, Material: ${mat}).`
-              : `Hola SMAT Durango, solicito cotización para ${title} (SKU: ${id}, Material: ${mat}).`;
-            waBtn.href = `https://wa.me/526183670664?text=${encodeURIComponent(msg)}`;
-          }
-        });
-      }
     });
   }
 
@@ -375,7 +278,7 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
   .smat-qcard-tech-summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.74rem; font-weight: 700; color: #7c2d12; list-style: none; }
   .smat-qcard-tech-summary::-webkit-details-marker { display: none; }
   .smat-qcard-tech-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.2rem 0 0.45rem; }
-  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 136px; max-height: 150px; aspect-ratio: 4 / 3; } .smat-qcard-header { padding: 0.22rem 0.45rem; gap: 0.28rem; } }
+  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 220px; aspect-ratio: 4 / 3; } .smat-qcard-header { padding: 0.22rem 0.45rem; gap: 0.28rem; } }
   @media print { .smat-qcard-panel[data-qcard-panel="cad"] { display: block !important; } }
   .smat-qcard-footer { padding: 0.8rem 0.95rem; background: #ffffff; }
   .smat-qcard-footer-row { display: flex; flex-direction: column; gap: 0.7rem; }

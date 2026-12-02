@@ -32,8 +32,8 @@ const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
 const filtrationAllSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'filtracion');
-const filtrationPublicSkus = filtrationAllSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only');
-const filtrationRfqSkus = filtrationAllSkus.filter((s) => s.catalog_visibility === 'rfq_list_only');
+const filtrationPublicSkus = filtrationAllSkus;
+const filtrationRfqSkus: any[] = [];
 
 const filtVertical = rolesData.verticals.find((v) => v.id === 'filtracion');
 const roleIdTarget = variant === 'parts' ? 'repuestos_prensa' : 'prensa_completa';
@@ -115,6 +115,13 @@ const quoteEquipo = variant === 'parts' ? 'placas_telas' : 'filtro_prensa';
                     <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="filtracion">
                       {isEs ? '+ Agregar paquete de filtración a cotización' : '+ Add filtration kit to quote'}
                     </button>
+                    <a
+                      href={isEs ? '/productos/lonas-y-placas-filtro-prensa-16bar/?serie=1200&mat=PP&qty=1' : '/en/products/filter-press-cloths-and-pp-plates-16bar/?serie=1200&mat=PP&qty=1'}
+                      class="btn btn-outline smat-tap-btn"
+                      data-pdp-variant-bridge="filtracion"
+                    >
+                      {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
+                    </a>
                   </div>
               {variant === 'hub' ? (
                 <FiltrationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="filt-core-standalone" />
@@ -141,8 +148,8 @@ const quoteEquipo = variant === 'parts' ? 'placas_telas' : 'filtro_prensa';
                     <a href={`${filtBase}?variant=${variant}#filtracion-main-section`} class="btn btn-primary smat-tap-btn">
                       {isEs ? 'Abrir Simulador de Filtración →' : 'Open Filtration Simulator →'}
                     </a>
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=${quoteEquipo}#rfq`} class="btn btn-outline smat-tap-btn">
-                      {isEs ? 'Cotizar Calibrado →' : 'Quote Calibrated Unit →'}
+                    <a href={isEs ? '/productos/lonas-y-placas-filtro-prensa-16bar/?serie=1200&mat=PP&qty=1' : '/en/products/filter-press-cloths-and-pp-plates-16bar/?serie=1200&mat=PP&qty=1'} class="btn btn-outline smat-tap-btn">
+                      {isEs ? 'Configurar medida / placas →' : 'Configure plate & cloth size →'}
                     </a>
                   </div>
                 </div>
@@ -162,51 +169,7 @@ const quoteEquipo = variant === 'parts' ? 'placas_telas' : 'filtro_prensa';
             </div>
           </details>
 
-          {variant === 'hub' ? (
-            <details class="wb-progressive-drawer smat-mb-md" id="filt-sublines-drawer">
-              <summary class="wb-progressive-summary">
-                <span>{isEs ? 'Ver líneas de equipo: Filtros Prensa 800–1500 mm y Placas / Telas' : 'View Equipment Lines: 800–1500 mm Filter Presses & Plates / Cloths'}</span>
-                <span>▾</span>
-              </summary>
-              <div class="grid-2 smat-mt-sm">
-                <div class="card">
-                  <h3>{isEs ? 'Filtros Prensa Electrohidráulicos' : 'Electro-Hydraulic Filter Presses'}</h3>
-                  <p>
-                    {isEs
-                      ? 'Filtros prensa de placas empotradas con cierre electrohidráulico para desaguado de concentrados y jales hasta 16 bar.'
-                      : 'Recessed chamber filter presses with automated hydraulic closure up to 16 bar for concentrates and dry tailings.'}
-                  </p>
-                  <p class="smat-mono-val">{isEs ? 'Cámara empotrada: 800 mm a 1500 mm • Ciclos 20–40 min' : 'Recessed plates: 800 mm to 1500 mm • 20–40 min cycles'}</p>
-                  <div class="smat-cta-row">
-                    <a href={isEs ? '/productos/lonas-y-placas-filtro-prensa-16bar/' : '/en/products/filter-press-cloths-and-pp-plates-16bar/'} class="btn btn-outline">
-                      {isEs ? 'Ficha Técnica' : 'Technical Sheet'}
-                    </a>
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=filtro_prensa&serie=1500&filt_condition=jales_secos#rfq`} class="btn btn-primary">
-                      {isEs ? 'Cotizar →' : 'Quote →'}
-                    </a>
-                  </div>
-                </div>
-
-                <div class="card">
-                  <h3>{isEs ? 'Placas Filtrantes, Telas y Repuestos Hidráulicos' : 'Filter Plates, Cloths & Hydraulic Spares'}</h3>
-                  <p>
-                    {isEs
-                      ? 'Telas filtrantes cortadas por láser con termosellado perimetral y placas en polipropileno virgen copolímero.'
-                      : 'Laser-cut filter cloths with thermally sealed borders and virgin copolymer polypropylene chamber plates.'}
-                  </p>
-                  <p class="smat-mono-val">{isEs ? 'Polipropileno Virgen y Fieltro Agujado Calibrado al P80' : 'Virgin Polypropylene & P80-Matched Needlefelt'}</p>
-                  <div class="smat-cta-row">
-                    <a href={isEs ? '/productos/mecanismo-plate-shifter-y-cadenas/' : '/en/products/filter-press-plate-shifter-and-chains/'} class="btn btn-outline">
-                      {isEs ? 'Ficha Técnica' : 'Technical Sheet'}
-                    </a>
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=placas_telas&serie=1500&filt_condition=fuga_chorreo#rfq`} class="btn btn-primary">
-                      {isEs ? 'Cotizar →' : 'Quote →'}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </details>
-          ) : (
+          {variant === 'hub' ? null : (
             <>
               <h2>
                 {variant === 'press'
@@ -280,9 +243,9 @@ const quoteEquipo = variant === 'parts' ? 'placas_telas' : 'filtro_prensa';
                   <span class="badge badge-copper">{isEs ? 'PRE-SELECCIÓN CONTEXTUAL • PUENTE A COTIZADOR' : 'CONTEXTUAL PRE-SELECTION • QUOTE BRIDGE'}</span>
                   <h3>{isEs ? 'Seleccione Dimensión de Placa y Condición' : 'Select Plate Format & Dewatering Duty'}</h3>
                   <div class="smat-cta-row">
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=${quoteEquipo}&serie=800&filt_condition=ciclo_lento#rfq`} class="btn btn-outline">800×800 mm</a>
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=${quoteEquipo}&serie=1200&filt_condition=${variant === 'parts' ? 'fuga_chorreo' : 'jales_secos'}#rfq`} class="btn btn-outline">1200×1200 mm</a>
-                    <a href={`${quoteBase}?circuito=filtracion&equipo=${quoteEquipo}&serie=1500&filt_condition=jales_secos#rfq`} class="btn btn-outline">{isEs ? '1500×1500 mm (Apilado seco)' : '1500×1500 mm (Dry Stacking)'}</a>
+                    <a href={`${productsBase}${isEs ? 'lonas-y-placas-filtro-prensa-16bar/' : 'filter-press-cloths-and-pp-plates-16bar/'}?serie=800&mat=PP&qty=1`} class="btn btn-outline">800×800 mm</a>
+                    <a href={`${productsBase}${isEs ? 'lonas-y-placas-filtro-prensa-16bar/' : 'filter-press-cloths-and-pp-plates-16bar/'}?serie=1200&mat=PP&qty=1`} class="btn btn-outline">1200×1200 mm</a>
+                    <a href={`${productsBase}${isEs ? 'lonas-y-placas-filtro-prensa-16bar/' : 'filter-press-cloths-and-pp-plates-16bar/'}?serie=1500&mat=PP&qty=1`} class="btn btn-outline">{isEs ? '1500×1500 mm (Apilado seco)' : '1500×1500 mm (Dry Stacking)'}</a>
                   </div>
                 </div>
               </details>

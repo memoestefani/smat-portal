@@ -78,8 +78,13 @@ const tcoRows = PUMPING_TCO_ROWS;
             />
 
             <div class="smat-bombeo-sim-actions">
-              <a id="pumping-island-quote-cta" href={`${quoteBase}?circuito=bombeo#rfq`} class="btn btn-primary">
-                {isEs ? 'Cotizar con esta Calibración Hidráulica →' : 'Quote With This Hydraulic Calibration →'}
+              <a
+                id="pumping-island-quote-cta"
+                href={isEs ? '/productos/impulsor-bomba-lodos-serie-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/ah-series-slurry-pump-impeller/?serie=6x4&mat=A05&qty=1'}
+                class="btn btn-primary"
+                data-pdp-variant-bridge="bombeo"
+              >
+                {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
               </a>
               <button type="button" class="btn btn-outline smat-tap-btn" data-add-calculated-kit="bombeo">
                 {isEs ? '+ Agregar kit calculado a cotización' : '+ Add calculated kit to quote'}
@@ -125,8 +130,8 @@ const tcoRows = PUMPING_TCO_ROWS;
                 <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline smat-tap-btn">
                   {isEs ? 'Cotizar lista privada o códigos →' : 'Quote private part list →'}
                 </a>
-                <a href={`${quoteBase}?circuito=bombeo&equipo=kit_wet_end#rfq`} class="btn btn-primary smat-buy-cta smat-tap-btn">
-                  {isEs ? 'Cotizar Lote Húmedo 5-5-4 →' : 'Quote 5-5-4 Wet-End Lot →'}
+                <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/slurry-pump-554-wet-end-lot/?serie=6x4&mat=A05&qty=1'} class="btn btn-primary smat-buy-cta smat-tap-btn">
+                  {isEs ? 'Configurar Lote Húmedo 5-5-4 →' : 'Configure 5-5-4 Wet-End Lot →'}
                 </a>
               </div>
             </section>

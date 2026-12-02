@@ -126,6 +126,7 @@ const localizedVariantMatrix = {
 const pdpSpecPayload = {
   id: sku.id,
   image_origin: sku.image_origin || 'referencia_tecnica',
+  human_verified_by: sku.human_verified_by || 'pendiente_don_guillermo',
   mass_kg: sku.mass_kg,
   ...(isEs
     ? { hardness_spec: sku.hardness_spec }
@@ -160,7 +161,7 @@ const pdpSpecPayload = {
 
   <div class="smat-slug-layout-grid">
     <div class="smat-slug-col-left">
-      <ProductQuickCard sku={sku} lang={lang} mode="media-only" primaryPhotoOverride={resolvedPhotoOverride} />
+      <ProductQuickCard sku={sku} lang={lang} primaryPhotoOverride={resolvedPhotoOverride} />
     </div>
 
     <ProductBuyBox
@@ -184,22 +185,6 @@ const pdpSpecPayload = {
     <div class="smat-slug-below-lead">
       <h2 class="smat-slug-section-kicker">{isEs ? 'Descripción Operativa y Aplicación en Planta' : 'Operational Summary & Mill Application'}</h2>
       <p>{summary}</p>
-    </div>
-    <div class="smat-slug-kpi-grid">
-      <div class="smat-slug-kpi-box">
-        <div class="smat-slug-kpi-label">{isEs ? 'Compatibilidad y Aplicación' : 'Application & Direct Fit'}</div>
-        <div class="smat-slug-kpi-value smat-slug-kpi-value--amber">{compatShort}</div>
-      </div>
-      <div class="smat-slug-kpi-box">
-        <div class="smat-slug-kpi-label">{isEs ? 'Metalurgia / Dureza Certificada' : 'Certified Metallurgy / Hardness'}</div>
-        <div class="smat-slug-kpi-value" data-pdp-metallurgy>{displayHardness}</div>
-      </div>
-      <div class="smat-slug-kpi-box">
-        <div class="smat-slug-kpi-label">{isEs ? 'Ventana Preventiva Sugerida' : 'Preventive Reorder Window'}</div>
-        <div class="smat-slug-kpi-value smat-slug-kpi-value--sky">
-          {isEs ? `Cada ${sku.reorder_window_days} días` : `Every ${sku.reorder_window_days} days`}
-        </div>
-      </div>
     </div>
 
     <section class="smat-slug-validation-card">
@@ -316,7 +301,7 @@ const pdpSpecPayload = {
                     data-sku-code={coupledSku.id}
                     data-sku-material={coupledSku.default_material || 'A05'}
                     data-sku-regime={coupledSku.stock_regime || 'cotizacion_directa'}
-                    data-sku-mass={String(coupledSku.mass_kg || 15)}
+                    data-sku-mass={coupledSku.mass_kg ? String(coupledSku.mass_kg) : ''}
                     class="smat-sf-btn-add"
                   >
                     {isEs ? '+ Agregar complemento' : '+ Add companion'}

@@ -49,19 +49,19 @@ const acuseHref = isEs
 
 <details class="share-purchasing-widget share-purchasing-drawer" data-canonical-erp-drawer="true">
   <summary class="share-purchasing-summary">
-    <span class="share-badge">{isEs ? 'Herramientas ERP para Compras / SAP' : 'ERP & Purchasing Export Tools'}</span>
+    <span class="share-badge">{isEs ? 'Exportar cotización para Compras / SAP' : 'Export Quote for Purchasing / SAP'}</span>
     <span class="share-summary-hint">
       {isEs
-        ? 'Expandir utilidades de exportación individual (Texto SAP, Tabla TSV o Acuse A4)'
-        : 'Expand single-item ERP export utilities (SAP Text, TSV Row or A4 Spec Sheet)'}
+        ? 'Expandir utilidades de exportación (Texto SAP, Tabla TSV o Acuse A4)'
+        : 'Expand export utilities (SAP Text, TSV Row or A4 Spec Sheet)'}
     </span>
   </summary>
   <div class="share-box">
     <div class="share-info">
       <p class="share-desc">
         {isEs 
-          ? 'Copie la especificación técnica en formato SAP/ERP, agregue la partida a su Bandeja Global o abra el acuse membretado A4 listo para impresión.'
-          : 'Copy the technical specification in SAP/ERP format, add the line item to your Global Requisition Tray, or open the printable A4 requisition sheet.'}
+          ? 'Copie la especificación técnica en formato SAP/ERP, agregue la partida a su bandeja de cotización o abra la hoja técnica A4.'
+          : 'Copy the technical specification in SAP/ERP format, add the line item to your Quote Tray, or open the printable A4 requisition sheet.'}
       </p>
     </div>
     <div class="share-actions">
@@ -74,7 +74,7 @@ const acuseHref = isEs
         data-atomic-code={partCode}
         data-circuit={circuit}
       >
-        {isEs ? '+ Consolidar en Bandeja Global' : '+ Add to Global Requisition Tray'}
+        {isEs ? '+ Agregar a cotización' : '+ Add to Quote Tray'}
       </button>
       <button 
         type="button" 

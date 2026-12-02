@@ -30,7 +30,7 @@ const {
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const flotationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'flotacion' && s.catalog_visibility !== 'rfq_list_only');
+const flotationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'flotacion');
 
 const flotVertical = rolesData.verticals.find((v) => v.id === 'flotacion');
 const roleIdTarget = variant === 'mechanisms' ? 'mecanismos_flotacion' : 'celda_completa';
@@ -94,6 +94,13 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                   <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="flotacion">
                     {isEs ? '+ Agregar kit calculado a cotización' : '+ Add calculated kit to quote'}
                   </button>
+                  <a
+                    href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}?serie=100ft&mat=U01&qty=1`}
+                    class="btn btn-outline smat-tap-btn"
+                    data-pdp-variant-bridge="flotacion"
+                  >
+                    {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
+                  </a>
                 </div>
             {variant === 'hub' ? (
               <FlotationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="flot-core-standalone" />
@@ -120,8 +127,8 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                   <a href={`${flotBase}?variant=${variant}#flotacion-main-section`} class="btn btn-primary smat-tap-btn smat-nav-cta">
                     {isEs ? 'Abrir Simulador de Flotación →' : 'Open Flotation Simulator →'}
                   </a>
-                  <a href={`${quoteBase}?circuito=flotacion&equipo=${quoteEquipo}&serie=100ft#rfq`} class="btn btn-outline smat-tap-btn">
-                    {isEs ? 'Cotizar Calibrado →' : 'Quote Calibrated Unit →'}
+                  <a href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}?serie=100ft&mat=U01&qty=1`} class="btn btn-outline smat-tap-btn">
+                    {isEs ? 'Configurar mecanismo 18 SP →' : 'Configure 18 SP Mechanism →'}
                   </a>
                 </div>
               </div>
@@ -143,48 +150,11 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
           {variant === 'hub' ? (
             <details class="wb-progressive-drawer smat-mb-md" id="flot-catalog-matrix-drawer">
               <summary class="wb-progressive-summary">
-                <span>{isEs ? 'Ver líneas de equipo (Celdas 50–300 ft³ / Rotores) y matriz de acople 1:1' : 'View Equipment Lines (50–300 ft³ Cells / Rotors) & 1:1 Compatibility Matrix'}</span>
+                <span>{isEs ? 'Ver matriz geométrica drop-in (Celdas 50–300 ft³ / Rotores)' : 'View Drop-In Dimensional Compatibility Matrix (50–300 ft³ Cells)'}</span>
                 <span>▾</span>
               </summary>
-              <div class="grid-2 smat-mt-sm smat-mb-md">
-                <div class="card">
-                  <h3>{isEs ? 'Mecanismos para Celdas de Flotación y Acondicionadores' : 'Flotation Cell & Conditioner Mechanisms'}</h3>
-                  <p>
-                    {isEs
-                      ? 'Conjuntos motrices completos (cabezal vertical, polea, columna concéntrica y flecha) para bancos Rougher, Cleaner y Scavenger y acondicionadores.'
-                      : 'Complete vertical drive units (bearing pedestal, pulley, concentric air column & shaft) for Rougher, Cleaner & Scavenger cells.'}
-                  </p>
-                  <p class="smat-mono-val">{isEs ? 'Capacidad: 50 ft³ a 300 ft³ • 15 a 60 HP' : 'Capacity: 50 ft³ to 300 ft³ • 15 to 60 HP'}</p>
-                  <div class="smat-cta-row">
-                    <a href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}`} class="btn btn-outline">
-                      {isEs ? 'Ficha Técnica' : 'Technical Sheet'}
-                    </a>
-                    <a href={`${quoteBase}?circuito=flotacion&equipo=celda_flotacion&serie=100ft&flot_condition=sulfuros_alta_agitacion#rfq`} class="btn btn-primary">
-                      {isEs ? 'Cotizar →' : 'Quote →'}
-                    </a>
-                  </div>
-                </div>
 
-                <div class="card">
-                  <h3>{isEs ? 'Rotores, Estatores, Propelas y Flechas' : 'Rotors, Stators, Propellers & Shafts'}</h3>
-                  <p>
-                    {isEs
-                      ? 'Impulsores/rotores, difusores/estatores y propelas recubiertos en hule natural o poliuretano minero para resistir reactivos.'
-                      : 'Wear-molded rotors, diffusers & agitator propellers in natural rubber or mining polyurethane.'}
-                  </p>
-                  <p class="smat-mono-val">{isEs ? 'Material: Hule R55 y Poliuretano U01' : 'Material: R55 Rubber & U01 Polyurethane'}</p>
-                  <div class="smat-cta-row">
-                    <a href={`${quoteBase}?circuito=flotacion&equipo=rotores_estatores&serie=100ft&flot_condition=desgaste_rotores#rfq`} class="btn btn-primary">
-                      {isEs ? 'Cotizar Repuestos →' : 'Quote Spares →'}
-                    </a>
-                    <a href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}`} class="btn btn-outline">
-                      SMAT-FLOT-MECH-18SP →
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card dropin-matrix-card" id="flotation-dropin-matrix">
+              <div class="card dropin-matrix-card smat-mt-sm" id="flotation-dropin-matrix">
                 <span class="badge badge-copper" data-smat-decision="D8">
                   {isEs ? 'INTERCAMBIABILIDAD HIDRODINÁMICA 1:1' : '1:1 HYDRODYNAMIC DROP-IN FIT'}
                 </span>

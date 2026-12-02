@@ -69,7 +69,7 @@ function expandQueryAliases(rawQuery) {
  * Busca coincidencias bilingües ES/EN en SKUs de proceso y átomos BOM (`bom_catalog.json`).
  * @param {string} rawQuery
  * @param {'es'|'en'} [lang='es']
- * @returns {{ items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
+ * @returns {{ items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, thumbSrc?: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
  */
 export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
@@ -88,6 +88,7 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   for (const sku of catalog) {
     if (seenKey.has(sku.id)) continue;
     const href = isEn ? `/en/products/${sku.slug_en}/` : `/productos/${sku.slug_es}/`;
+    const thumbSrc = String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`);
     const blob = normalizeSearchText([
       sku.id,
       sku.title_es,
@@ -95,6 +96,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
       sku.compat_short_es,
       sku.compat_short_en,
       sku.vertical,
+      ...(Array.isArray(sku.search_aliases_es) ? sku.search_aliases_es : []),
+      ...(Array.isArray(sku.aliases_es) ? sku.aliases_es : []),
+      ...(Array.isArray(sku.aliases_en) ? sku.aliases_en : []),
       ...(Array.isArray(sku.available_materials) ? sku.available_materials : []),
       ...(Array.isArray(sku.variant_matrix?.sizes) ? sku.variant_matrix.sizes : []),
     ].join(' '));
@@ -113,6 +117,7 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
         titleEs: sku.title_es,
         titleEn: sku.title_en,
         href,
+        thumbSrc,
         subtitle: (isEn ? sku.compat_short_en : sku.compat_short_es) || sku.default_material || 'A05',
         materialCode: sku.default_material || 'A05',
         weightKg: sku.mass_kg || null,
@@ -124,13 +129,14 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
 
   ranked.sort((a, b) => b.score - a.score);
   return {
-    items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, subtitle, materialCode, weightKg, circuit }) => ({
+    items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, thumbSrc, subtitle, materialCode, weightKg, circuit }) => ({
       kind,
       code,
       title,
       titleEs,
       titleEn,
       href,
+      thumbSrc,
       subtitle,
       materialCode,
       weightKg,
@@ -195,6 +201,18 @@ function bindOmniboxInstance(opts = {}) {
         const link = doc.createElement('a');
         link.className = 'home-omnibox-item';
         link.href = item.href;
+
+        if (item.thumbSrc) {
+          const thumbEl = doc.createElement('img');
+          thumbEl.className = 'home-omnibox-thumb';
+          thumbEl.src = item.thumbSrc;
+          thumbEl.alt = item.titleEs || item.title;
+          thumbEl.width = 48;
+          thumbEl.height = 48;
+          thumbEl.loading = 'lazy';
+          thumbEl.decoding = 'async';
+          link.appendChild(thumbEl);
+        }
 
         const codeBadge = doc.createElement('span');
         codeBadge.className = 'home-omnibox-code';

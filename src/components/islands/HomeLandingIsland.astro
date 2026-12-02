@@ -17,7 +17,6 @@ const lang = locale;
 
 const quickCatalog = getQuickProductsCatalog();
 const visibilityCounts = getCatalogVisibilityCounts();
-const publicCatalog = quickCatalog.filter((s) => s.catalog_visibility !== 'rfq_list_only');
 const featuredIds = [
   'SMAT-PUMP-IMP-AH',
   'SMAT-PUMP-WETKIT-554',
@@ -37,40 +36,40 @@ const plantAreas = [
   {
     href: isEs ? '/bombeo/' : '/en/pumping/',
     img: '/images/productos/impulsor-bomba-lodos-serie-ah.webp',
-    titleEs: 'Bombas y Extremo Húmedo.',
-    titleEn: 'Slurry Pumps & Wet-End.',
+    titleEs: 'Bombas y Extremo Húmedo',
+    titleEn: 'Slurry Pumps & Wet-End',
     subEs: 'Impulsores Cr27%, volutas, sellos secos y rodamientos listos para entrega.',
     subEn: '27% Cr impellers, volutes, dry expellers & Bearing Assemblies.',
   },
   {
     href: isEs ? '/clasificacion/' : '/en/classification/',
     img: '/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp',
-    titleEs: 'Hidrociclones y Molienda.',
-    titleEn: 'Hydrocyclones & Grinding.',
+    titleEs: 'Hidrociclones y Molienda',
+    titleEn: 'Hydrocyclones & Grinding',
     subEs: 'Baterías D6–D20, boquillas SiC, mallas de uretano y piezas de molino.',
     subEn: 'D6–D20 clusters, SiC spigots, urethane screens & mill liners.',
   },
   {
     href: isEs ? '/flotacion/' : '/en/flotation/',
     img: '/images/productos/mecanismo-suspendido-flotacion-18sp.webp',
-    titleEs: 'Celdas de Flotación.',
-    titleEn: 'Flotation Cells.',
+    titleEs: 'Celdas de Flotación',
+    titleEn: 'Flotation Cells',
     subEs: 'Mecanismos #18 SP, #24 y #30 con rotores y estatores en poliuretano.',
     subEn: '#18 SP / #24 / #30 mechanisms & drop-in urethane rotor-stators.',
   },
   {
     href: isEs ? '/filtracion/' : '/en/filtration/',
     img: '/images/productos/lonas-y-placas-filtro-prensa-16bar.webp',
-    titleEs: 'Filtros Prensa y Espesadores.',
-    titleEn: 'Filter Presses & Thickeners.',
+    titleEs: 'Filtros Prensa y Espesadores',
+    titleEn: 'Filter Presses & Thickeners',
     subEs: 'Placas de polipropileno, lonas selladas y mecanismos de espesador.',
     subEn: '800–1500 mm virgin PP plates, cloths & thickener mechanisms.',
   },
   {
     href: isEs ? '/control-de-procesos/' : '/en/process-control/',
     img: '/images/productos/pulverizador-discos-laboratorio.webp',
-    titleEs: 'Laboratorio y Control.',
-    titleEn: 'Metallurgical Lab & Control.',
+    titleEs: 'Laboratorio y Control',
+    titleEn: 'Metallurgical Lab & Control',
     subEs: 'Pulverizadores de discos, filtros de prensa y tamices ASTM E11.',
     subEn: 'Disc pulverizers, batch filters & ASTM E11 sieves.',
   },
@@ -83,17 +82,17 @@ const plantAreas = [
     <div class="smat-home-hero-copy">
       <div class="hero-badge-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>{isEs ? 'Ingeniería Minera · Durango.' : 'Mining Engineering · Durango.'}</span>
+        <span>{isEs ? 'Ingeniería Minera · Durango' : 'Mining Engineering · Durango'}</span>
       </div>
 
       <h1>
         {isEs
-          ? 'Refacciones para Bombas de Lodos, Ciclones, Flotación y Filtros.'
+          ? 'Refacciones para Bombas de Lodos, Ciclones, Flotación y Filtros'
           : 'Slurry Pump Spares, Hydrocyclones, Flotation & Filter Press Parts'}
       </h1>
       <p class="smat-home-lead">
         {isEs
-          ? 'Ajuste exacto 1:1. Factura CFDI 4.0. Envío directo desde Durango.'
+          ? 'Ajuste exacto 1:1 · Factura CFDI 4.0 · Envío directo desde Durango'
           : '1:1 dimensional interchangeability, domestic invoicing, and direct dispatch from Durango.'}
       </p>
 
@@ -143,8 +142,8 @@ const plantAreas = [
   <div class="container">
     <div class="showcase-header smat-flex-between">
       <div>
-        <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN.' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
-        <h2>{isEs ? 'Más pedidos. Envío directo desde Durango.' : 'Most requested · Direct quote from Durango'}</h2>
+        <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
+        <h2>{isEs ? 'Más pedidos · Envío directo desde Durango' : 'Most requested · Direct quote from Durango'}</h2>
       </div>
     </div>
 
@@ -160,8 +159,8 @@ const plantAreas = [
 <section class="quick-sku-home-section" aria-label={isEs ? 'Áreas de planta' : 'Plant areas'}>
   <div class="container">
     <div class="showcase-header">
-      <span class="section-eyebrow">{isEs ? 'ÁREAS DE PLANTA.' : 'SHOP BY PLANT CIRCUIT'}</span>
-      <h2>{isEs ? 'Busca por área de planta.' : 'Shop by concentrator plant area'}</h2>
+      <span class="section-eyebrow">{isEs ? 'ÁREAS DE PLANTA' : 'SHOP BY PLANT CIRCUIT'}</span>
+      <h2>{isEs ? 'Busca por área de planta' : 'Shop by concentrator plant area'}</h2>
     </div>
 
     <div class="smat-home-areas-grid">
@@ -176,23 +175,14 @@ const plantAreas = [
         </a>
       ))}
     </div>
-
-    <div class="home-avenues-disclosure smat-mt-sm">
-      <div class="home-avenues-summary">
-        {isEs ? 'Herramientas de cálculo por área.' : 'Direct sizing assistants & process equipment lines'}
-      </div>
-      <div class="part-chip-strip smat-mt-sm">
-        <a href={isEs ? '/bombeo/#bombeo-asistente' : '/en/pumping/#bombeo-asistente'} class="part-chip">{isEs ? 'Calculadora Hidráulica Bombeo →' : 'Slurry Pumping Calculator →'}</a>
-        <a href={isEs ? '/clasificacion/#marcy-3cup-cyclone-calculator' : '/en/classification/#marcy-3cup-cyclone-calculator'} class="part-chip">{isEs ? 'Balance 3 Vasos Hidrociclón →' : '3-Cup Hydrocyclone Balance →'}</a>
-        <a href={isEs ? '/flotacion/#flotacion-main-section' : '/en/flotation/#flotacion-main-section'} class="part-chip">{isEs ? 'Cinética de Flotación →' : 'Flotation Cell Sizing →'}</a>
-        <a href={isEs ? '/filtracion/#filtracion-main-section' : '/en/filtration/#filtracion-main-section'} class="part-chip">{isEs ? 'Ciclo Filtro Prensa →' : 'Filter Press Cycle →'}</a>
-        <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="part-chip">{isEs ? 'Cotizar lista privada / Excel →' : 'Quote private Excel / SAP list →'}</a>
-      </div>
-    </div>
   </div>
 </section>
 
-<TrustMatrix lang={lang} hideBoundaries={true} />
+<section class="smat-home-trust-section">
+  <div class="container">
+    <TrustMatrix lang={lang} hideBoundaries={true} />
+  </div>
+</section>
 
 <script>
   import { bindAtomicPartTrayButtons } from '../../scripts/verticalStateAndCtaSyncBridge.js';
@@ -234,20 +224,17 @@ const plantAreas = [
   .smat-home-area-body h3 { margin: 0; font-size: 1rem; color: #0f172a; }
   .smat-home-area-body p { margin: 0; font-size: 0.8rem; line-height: 1.4; color: #334155; }
   .smat-home-area-cta { margin-top: auto; padding-top: 0.4rem; font-size: 0.8rem; font-weight: 800; color: #7c2d12; }
-  .home-avenues-disclosure { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.4rem 0.95rem 0.85rem; }
-  .home-avenues-summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; font-size: 0.86rem; color: #0f172a; }
-  .part-chip-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .part-chip { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; padding: 0.45rem 0.85rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
   @media (max-width: 900px) {
-    .hero-home { padding: 0.45rem 0 0.55rem; }
-    .smat-home-hero-grid { grid-template-columns: 1fr; gap: 0.45rem; }
-    .smat-home-hero-copy { gap: 0.35rem; }
-    .hero-badge-pill, .smat-home-lead, .smat-home-hero-thumbs, .showcase-header .section-eyebrow { display: none; }
+    .hero-home { padding: 0.35rem 0 0.4rem; }
+    .smat-home-hero-grid { grid-template-columns: 1fr; gap: 0.35rem; }
+    .smat-home-hero-copy { gap: 0.28rem; }
+    .hero-badge-pill, .smat-home-hero-thumbs, .showcase-header .section-eyebrow { display: none; }
+    .smat-home-lead { font-size: 0.82rem; line-height: 1.3; }
     .hero-home h1 { font-size: 1.12rem; line-height: 1.15; }
-    .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: auto; max-height: 185px; aspect-ratio: 16 / 9; }
+    .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: auto; max-height: 155px; aspect-ratio: 16 / 9; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .hero-actions .btn-lg { min-height: 48px; padding: 0.38rem 0.68rem; font-size: 0.8rem; }
-    .equipment-showcase-section { padding: 0.55rem 0 1.25rem; }
-    .showcase-header { margin-bottom: 0.35rem; }
+    .equipment-showcase-section { padding: 0.35rem 0 1.25rem; }
+    .showcase-header { margin-bottom: 0.2rem; }
   }
 </style>

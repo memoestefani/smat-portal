@@ -31,7 +31,17 @@ import {
 import { ENGINE_SCHEMA_REGISTRY } from '../src/scripts/engineSchemaRegistry.js';
 import { getDomainRouteMode } from '../src/scripts/schemaRuntimeBinder.js';
 import { calculateThreeCupMarcyCycloneBalance } from '../src/scripts/slurryEngine.js';
-import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from '../src/scripts/emptyRequisitionGate.js';
+import {
+  resolveEmptyRequisitionViewState,
+  shouldSuppressEmptyFolio,
+} from '../src/scripts/emptyRequisitionGate.js';
+import {
+  buildLineKey,
+  buildVariantUrl,
+  normalizeUnitWeightKg,
+  summarizeCartMassAndFreight,
+} from '../src/scripts/cartLineResolver.js';
+import { addTrayItem, getTrayState, removeTrayItem, updateTrayItemQty } from '../src/scripts/requisitionTrayBus.js';
 
 function installStorageStub() {
   const localMap = new Map();
@@ -140,4 +150,45 @@ test('SLICE-V10-C23/C25: EMPTY_CART_GATE suprime folios sintéticos y expone arr
   const acuseSrc = fs.readFileSync(path.join(siteRoot, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8');
   assert.equal(acuseSrc.includes('SMAT-2026-RFQ'), false, 'AcuseSheetIsland SSR vacío no debe emitir SMAT-2026-RFQ');
   assert.ok(acuseSrc.includes('id="acuse-empty-state-card"'), 'AcuseSheetIsland debe renderizar tarjeta honesta vacía');
+});
+
+test('SLICE-V18A-09/10: cartLineResolver separa variantes por talla/material, preserva masa null y suprime flete express si hay desconocidos', () => {
+  installStorageStub();
+  clearRfqSession();
+
+  assert.equal(buildLineKey({ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05' }), 'SMAT-PUMP-IMP-AH::3X2::A05');
+  assert.equal(normalizeUnitWeightKg(null), null);
+  assert.equal(normalizeUnitWeightKg(''), null);
+  assert.equal(normalizeUnitWeightKg(0), null);
+  assert.equal(normalizeUnitWeightKg(14.5), 14.5);
+  assert.equal(
+    buildVariantUrl('/productos/impulsor-bomba-lodos/', { serie: '4x3', mat: 'R55', qty: 3 }),
+    '/productos/impulsor-bomba-lodos/?serie=4x3&mat=R55&qty=3'
+  );
+
+  addTrayItem({ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05', unitWeightKg: 18, qty: 1 });
+  addTrayItem({ skuId: 'SMAT-PUMP-IMP-AH', size: '4x3', material: 'R55', unitWeightKg: null, qty: 2 });
+  addTrayItem({ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05', unitWeightKg: 18, qty: 2 });
+
+  const state = getTrayState();
+  assert.equal(state.items.length, 2, 'Dos variantes del mismo SKU deben mantenerse como líneas separadas');
+  const line3x2 = state.items.find((i) => i.lineKey === 'SMAT-PUMP-IMP-AH::3X2::A05');
+  const line4x3 = state.items.find((i) => i.lineKey === 'SMAT-PUMP-IMP-AH::4X3::R55');
+  assert.equal(line3x2.qty, 3);
+  assert.equal(line4x3.unitWeightKg, null, 'Nunca debe inventar 12/15 kg cuando falta masa');
+
+  const summaryWithUnknown = summarizeCartMassAndFreight(state.items);
+  assert.equal(summaryWithUnknown.hasUnknownMass, true);
+  assert.equal(summaryWithUnknown.showExpressFreightBadge, false);
+
+  updateTrayItemQty('SMAT-PUMP-IMP-AH::4X3::R55', 4);
+  assert.equal(getTrayState().items.find((i) => i.lineKey === 'SMAT-PUMP-IMP-AH::4X3::R55').qty, 4);
+
+  removeTrayItem('SMAT-PUMP-IMP-AH::4X3::R55');
+  const remaining = getTrayState();
+  assert.equal(remaining.items.length, 1);
+  const knownSummary = summarizeCartMassAndFreight(remaining.items);
+  assert.equal(knownSummary.hasUnknownMass, false);
+  assert.equal(knownSummary.totalKnownMassKg, 54);
+  assert.equal(knownSummary.showExpressFreightBadge, true);
 });

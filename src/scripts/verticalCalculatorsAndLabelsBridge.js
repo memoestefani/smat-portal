@@ -4,7 +4,7 @@
  * ---------------------------------------------------------------------------
  * Fachada Cohesiva LCOM4 = 1 (< 220 LOC, `SLICE-V56-07` / `D4-V56`).
  * Retiene los diccionarios biyectivos cero-snake_case (`formatMaterialHumanLabel`,
- * `formatStationHumanBadge`, `formatDiagramHumanTitle`) y re-exporta los puentes
+ * `formatStationHumanBadge`) y re-exporta los puentes
  * especializados desde `flotationFiltrationBridge.js`, `cycloneScreenBridge.js`,
  * `pumpingSealAndTribologyCalculators.js` y `verticalStateAndCtaSyncBridge.js`.
  */
@@ -98,17 +98,4 @@ export function formatStationHumanBadge(stationId, lang = 'es') {
   const entry = BRIDGE_RUNTIME_REGISTRY.stationMap[key];
   if (entry) return isEn ? entry.en : entry.es;
   return isEn ? 'STATION · ASSEMBLY' : 'ESTACIÓN · ENSAMBLE';
-}
-
-/**
- * @param {string} diagramId
- * @param {string} [lang='es']
- */
-export function formatDiagramHumanTitle(diagramId, lang = 'es') {
-  const key = String(diagramId || '').trim();
-  const isEn = String(lang).toLowerCase() === 'en';
-  BRIDGE_RUNTIME_REGISTRY.lastUpdatedIso = new Date().toISOString();
-  const entry = BRIDGE_RUNTIME_REGISTRY.diagramMap[key];
-  if (entry) return isEn ? entry.en : entry.es;
-  return isEn ? 'SMAT Engineering CAD Blueprint' : 'Plano CAD de Ingeniería SMAT';
 }

@@ -284,7 +284,7 @@ function computeVariantLogistics(massKg, locale = 'es') {
  * @param {string} [materialId='']
  * @param {LocaleCode} [locale='es']
  */
-export function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale = 'es') {
+function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale = 'es') {
   const matrix = sku?.variant_matrix || {};
   const sizes = Array.isArray(matrix.sizes) && matrix.sizes.length > 0 ? matrix.sizes : [matrix.default_size || 'estandar'];
   const resolvedSize = sizes.includes(sizeId) ? sizeId : (matrix.default_size || sizes[0]);
@@ -326,6 +326,7 @@ export function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale 
 
 const IMAGE_ORIGIN_LABELS = Object.freeze({
   durango_real: { es: 'Fotografía · Almacén Durango', en: 'Shop photo · Durango' },
+  durango_pending: { es: 'Fotografía física · Verificación en curso', en: 'Physical photo · Verification in progress' },
   embarque_tecnico: { es: 'Fotografía técnica de equipo', en: 'Technical equipment photo' },
   referencia_tecnica: { es: 'Referencia técnica', en: 'Technical reference' },
   licensed_reference: { es: 'Referencia técnica', en: 'Technical reference' },
@@ -334,18 +335,23 @@ const IMAGE_ORIGIN_LABELS = Object.freeze({
 });
 
 /**
- * Formatea etiqueta bilingüe honesta para `image_origin` (D04-V17).
+ * Formatea etiqueta bilingüe honesta para `image_origin` (D04-V17 / D05-V18).
+ * Prohibe emitir "Fotografía · Almacén Durango" sin firma humana aprobada (`approved_don_guillermo_*`).
  * @param {string} [imageOrigin='durango_real']
  * @param {LocaleCode} [lang='es']
+ * @param {string} [humanVerifiedBy='']
  */
-export function formatImageOriginLabel(imageOrigin = 'durango_real', lang = 'es') {
+export function formatImageOriginLabel(imageOrigin = 'durango_real', lang = 'es', humanVerifiedBy = '') {
   const key = String(imageOrigin || 'durango_real');
+  if (key === 'durango_real' && !String(humanVerifiedBy || '').startsWith('approved_don_guillermo_')) {
+    return lang === 'en' ? IMAGE_ORIGIN_LABELS.durango_pending.en : IMAGE_ORIGIN_LABELS.durango_pending.es;
+  }
   const entry = IMAGE_ORIGIN_LABELS[key] || IMAGE_ORIGIN_LABELS.referencia_tecnica;
   return lang === 'en' ? entry.en : entry.es;
 }
 
 /**
- * Proyección atómica pura `(SKU × Talla × Material)` para Buy Box y hojas técnicas (`D03-V17`, `D05-V17`).
+ * Proyección atómica pura `(SKU × Talla × Material)` para Buy Box y hojas técnicas (`D03-V17`, `D05-V18`).
  * Cero dependencias DOM, LCOM4 = 1.
  * @param {any} sku
  * @param {string} [size='']
@@ -379,20 +385,37 @@ export function resolveVariantProjection(sku, size = '', material = '', lang = '
     : (metEntry?.es || sku?.hardness_spec || resolved.materialDescriptor.labelEs || '');
 
   const imageOrigin = String(sku?.image_origin || 'referencia_tecnica');
+  const humanVerifiedBy = String(sku?.human_verified_by || '');
   const photoByMat = matrix.photo_by_material || {};
   const imageSrc = photoByMat[resolved.materialId] || null;
+  const exactMap = matrix.photo_is_exact_material;
+  const photoIsExactMaterial =
+    exactMap && typeof exactMap === 'object' && resolved.materialId in exactMap
+      ? Boolean(exactMap[resolved.materialId])
+      : typeof exactMap === 'boolean'
+        ? exactMap
+        : true;
+  const matLabelHuman = isEn ? resolved.materialDescriptor.chipEn : resolved.materialDescriptor.chipEs;
+  const photoOriginNotice = !photoIsExactMaterial
+    ? (isEn
+        ? `Geometric reference (selected unit is supplied in ${matLabelHuman})`
+        : `Referencia geométrica (el material seleccionado se fabrica en ${matLabelHuman})`)
+    : '';
 
   return {
     size: resolved.sizeId,
     material: resolved.materialId,
     massKg,
     massDisplay,
-    showNiosh: hasMass,
+    showNiosh: hasMass && massKg <= 150,
     abcDims,
     toleranceStd,
     metallurgyText,
     imageOrigin,
-    imageOriginLabel: formatImageOriginLabel(imageOrigin, lang),
+    humanVerifiedBy,
+    imageOriginLabel: formatImageOriginLabel(imageOrigin, lang, humanVerifiedBy),
+    photoIsExactMaterial,
+    photoOriginNotice,
     imageSrc,
     blockedMaterials: resolved.constraintCheck.blockedMaterials,
     reason: resolved.constraintCheck.reason,

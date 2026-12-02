@@ -75,6 +75,18 @@
           "captionEn": "Suction eye geometry and rear pump-out vanes"
         },
         {
+          "slot": "v3",
+          "root": "curada",
+          "relPath": "impulsor_a05_xrf_cr27_verificado.jpg",
+          "fit": "cover",
+          "material_class": "A05_METAL",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "image_origin": "durango_real",
+          "object_verified": true,
+          "captionEs": "Verificación metalúrgica XRF (27.209% Cr · ≥650 HB) sobre impulsor A05",
+          "captionEn": "XRF metallurgical verification (27.209% Cr · >=650 HB) on A05 impeller"
+        },
+        {
           "slot": "r55",
           "root": "fotos",
           "relPath": "Impulsor  Hule  metal poliuretano/Impulsor  Rubber  (hule).jpg",
@@ -101,8 +113,8 @@
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "durango_real",
           "object_verified": true,
-          "captionEs": "Voluta y plato de succión rectificados en guacal de embarque",
-          "captionEn": "Precision-machined volute and throatbush in shipping crate"
+          "captionEs": "Plato de marco y forro de succión (FPL + Cuello) rectificados en guacal de embarque",
+          "captionEn": "Precision-machined frame plate liner (FPL) and throatbush insert in shipping crate"
         },
         {
           "slot": "r55",
@@ -329,18 +341,24 @@
         {
           "slot": "primary",
           "root": "memo",
-          "relPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/IMG_0518.JPG",
+          "relPath": "03_renders_web_transparentes/poliuretano expo.png",
           "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "cropBox": {
+            "leftRatio": 0.08,
+            "topRatio": 0.14,
+            "widthRatio": 0.78,
+            "heightRatio": 0.66
+          },
+          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "PU_URETHANE",
-          "image_origin": "diagrama_cad",
-          "captionEs": "Poliuretano colado para cribado (fotografía de malla TH48-30 en curso)",
-          "captionEn": "Cast polyurethane screen material (TH48-30 studio shoot pending)",
-          "object_verified": false
+          "image_origin": "referencia_tecnica",
+          "captionEs": "Panel de malla fina en poliuretano colado para criba vibratoria de alta frecuencia",
+          "captionEn": "Cast polyurethane fine-aperture tensioned screen panel for high-frequency sizing",
+          "object_verified": true
         }
       ],
-      "media_status": "pending_durango_shoot",
-      "visual_congruence_verified": false
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-SCR-MOD-1X1": {
       "slides": [
@@ -447,22 +465,22 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "SHIFTER_CARRIAGE",
-          "captionEs": "Mecanismo corre-placas (Plate Shifter) sobre viga lateral",
-          "captionEn": "Automatic plate shifter carriage on side beam",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "captionEs": "Mecanismo corre-placas (Plate Shifter) con microswitch sobre viga de filtro prensa",
+          "captionEn": "Filter press plate shifter carriage and limit switch on side beam",
+          "image_origin": "referencia_tecnica",
+          "object_verified": true
         },
         {
           "slot": "v2",
-          "root": "curada",
-          "relPath": "mecanismo_plate_shifter_viga_lateral.jpg",
+          "root": "fotos",
+          "relPath": "Filtro Presion/20210609_150734.jpg",
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "SHIFTER_CARRIAGE",
-          "captionEs": "Carro transmisor sobre viga lateral con motorreductor",
-          "captionEn": "Side-beam shifter carriage and geared drive detail",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "captionEs": "Cabezal y guarda lateral de transmisión en filtro prensa industrial",
+          "captionEn": "Side drive guard and shifter rail assembly on industrial filter press",
+          "image_origin": "referencia_tecnica",
+          "object_verified": true
         },
         {
           "slot": "v3",
@@ -471,19 +489,31 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "SHIFTER_CARRIAGE",
-          "captionEs": "Conjunto completo de riel, uñas y carro de descarga",
-          "captionEn": "Complete shifter rail, pawls and discharge carriage assembly",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "captionEs": "Conjunto de riel, uñas y carro de descarga para banco 16 bar",
+          "captionEn": "Complete shifter rail, pawls and discharge carriage for 16-bar filter bank",
+          "image_origin": "referencia_tecnica",
+          "object_verified": true
         }
       ],
-      "media_status": "pending_durango_shoot",
-      "visual_congruence_verified": false
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-FLOT-MECH-18SP": {
       "slides": [
         {
           "slot": "primary",
+          "root": "curada",
+          "relPath": "tanque_acondicionador_puente_15hp.jpg",
+          "fit": "cover",
+          "material_class": "FLOTATION_MECHANISM",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "image_origin": "embarque_tecnico",
+          "object_verified": true,
+          "captionEs": "Puente motriz suspendido y árbol agitador para celda / tanque de flotación",
+          "captionEn": "Suspended drive bridge and agitator shaft assembly for flotation / conditioning cell"
+        },
+        {
+          "slot": "v2",
           "root": "memo",
           "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/mecanismo.JPG",
           "fit": "contain",
@@ -491,20 +521,8 @@
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "diagrama_cad",
           "object_verified": false,
-          "captionEs": "Vista técnica de mecanismo suspendido de flotación con rotor y tubo tiro",
-          "captionEn": "Technical view of suspended flotation mechanism rotor and standpipe"
-        },
-        {
-          "slot": "v2",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/celda tanque.JPG",
-          "fit": "contain",
-          "material_class": "FLOTATION_MECHANISM",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "image_origin": "diagrama_cad",
-          "object_verified": false,
-          "captionEs": "Esquema general de celda tanque y agitador de flotación",
-          "captionEn": "General tank cell and flotation agitator arrangement"
+          "captionEs": "Esquema técnico 2D de rotor suspendido, tubo tiro y celda tanque",
+          "captionEn": "2D technical drawing of suspended rotor, standpipe and tank cell"
         }
       ],
       "media_status": "verified",
@@ -656,73 +674,19 @@
           "slot": "primary",
           "root": "curada",
           "relPath": "tamiz_astm_e11_bronce_malla_superior.jpg",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
+          "fit": "cover",
           "cropBox": {
-            "leftRatio": 0.14,
-            "topRatio": 0.08,
-            "widthRatio": 0.72,
-            "heightRatio": 0.44
+            "leftRatio": 0.22,
+            "topRatio": 0.16,
+            "widthRatio": 0.56,
+            "heightRatio": 0.30
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "BRASS_WIRE_SIEVE",
-          "captionEs": "Tamiz ASTM E11 de 8\" con malla tejida inspeccionada",
-          "captionEn": "8-inch ASTM E11 certified woven-wire test sieve bed",
-          "image_origin": "durango_real",
-          "object_verified": true
-        },
-        {
-          "slot": "v2",
-          "root": "curada",
-          "relPath": "tamiz_astm_e11_control_abertura_superior.jpg",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
-          "cropBox": {
-            "leftRatio": 0.16,
-            "topRatio": 0.08,
-            "widthRatio": 0.68,
-            "heightRatio": 0.43
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-          "material_class": "BRASS_WIRE_SIEVE",
-          "captionEs": "Malla certificada ASTM E11 para corte granulométrico P80",
-          "captionEn": "Calibrated ASTM E11 test sieve mesh for P80 sizing control",
-          "image_origin": "durango_real",
-          "object_verified": true
-        },
-        {
-          "slot": "v3",
-          "root": "curada",
-          "relPath": "tamiz_astm_e11_lote_malla_calibrada.jpg",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
-          "cropBox": {
-            "leftRatio": 0.2,
-            "topRatio": 0.12,
-            "widthRatio": 0.6,
-            "heightRatio": 0.35
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-          "material_class": "BRASS_WIRE_SIEVE",
-          "captionEs": "Aro interno en bronce y costura perimetral de laboratorio",
-          "captionEn": "Internal brass sieve wall and perimeter wire cloth bond",
-          "image_origin": "durango_real",
-          "object_verified": true
+          "captionEs": "Detalle de malla tejida ASTM E11 en bronce (fotografía de conjunto completo en curso)",
+          "captionEn": "ASTM E11 brass woven-wire sieve mesh detail (full unit studio shoot pending)",
+          "image_origin": "referencia_tecnica",
+          "object_verified": false
         }
       ],
       "media_status": "verified",

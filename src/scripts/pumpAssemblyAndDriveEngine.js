@@ -565,8 +565,6 @@ export function calculateDriveAndBearingKinematics(params = {}) {
     dynamicCapacityCkN: capacityCkN,
     bearingFrameCode: frameSelection.frameCode,
     bearingCartridgeCode: frameSelection.cartridgeCode,
-    bearingFrameLabelEs: frameSelection.labelEs,
-    bearingFrameLabelEn: frameSelection.labelEn,
     bearingServiceFactor: frameSelection.serviceFactor,
     wetEndMaterial: matRaw || 'alto_cromo_cr27',
     pumpRpm,

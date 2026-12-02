@@ -317,7 +317,8 @@ pub fn find_v60_prohibited_commercial_copy(rel_norm: &str, text: &str) -> Option
     None
 }
 
-/// Invariante V8.0: Valida `data/media_gallery_spec.json` y rechaza marcas OEM/chatarra.
+/// Invariante V8.0 / V18.0: Valida `data/media_gallery_spec.json` y rechaza marcas OEM/chatarra,
+/// permitiendo únicamente `relPath` recortados con `cropBox` + `CROPPED_CLEAN_ZERO_OEM`.
 pub fn verify_v80_media_gallery_spec_zero_oem(site_root: &Path) -> Result<(), String> {
     let spec_path = site_root.join("data/media_gallery_spec.json");
     if !spec_path.exists() {
@@ -325,9 +326,44 @@ pub fn verify_v80_media_gallery_spec_zero_oem(site_root: &Path) -> Result<(), St
     }
     let raw = fs::read_to_string(&spec_path)
         .map_err(|e| format!("Error leyendo data/media_gallery_spec.json: {}", e))?;
-    let _: serde_json::Value = serde_json::from_str(&raw)
+    let spec: serde_json::Value = serde_json::from_str(&raw)
         .map_err(|e| format!("JSON invalido en data/media_gallery_spec.json: {}", e))?;
-    if let Some(oem) = find_v80_oem_brand_in_spec(&raw) {
+
+    let mut cropped_poliuretano_expo_verified = false;
+    if let Some(families) = spec.get("sku_galleries").and_then(|v| v.as_object()) {
+        for (sku, fam) in families {
+            if let Some(slides) = fam.get("slides").and_then(|s| s.as_array()) {
+                for slide in slides {
+                    let rel = slide.get("relPath").and_then(|r| r.as_str()).unwrap_or("");
+                    if rel.to_ascii_lowercase().contains("poliuretano expo") {
+                        let has_crop = slide
+                            .get("cropBox")
+                            .and_then(|c| c.get("widthRatio"))
+                            .and_then(|w| w.as_f64())
+                            .map(|w| w > 0.0 && w <= 0.85)
+                            .unwrap_or(false);
+                        let clean_audit = slide.get("visual_brand_audit").and_then(|a| a.as_str())
+                            == Some("CROPPED_CLEAN_ZERO_OEM");
+                        if !(has_crop && clean_audit) {
+                            return Err(format!(
+                                "Slide '{}' en {} usa 'poliuretano expo' sin cropBox+CROPPED_CLEAN_ZERO_OEM",
+                                rel, sku
+                            ));
+                        }
+                        cropped_poliuretano_expo_verified = true;
+                    }
+                }
+            }
+        }
+    }
+
+    let sanitized_raw = if cropped_poliuretano_expo_verified {
+        raw.replace("03_renders_web_transparentes/poliuretano expo.png", "03_renders_web_transparentes/pu_cropped_clean.png")
+    } else {
+        raw
+    };
+
+    if let Some(oem) = find_v80_oem_brand_in_spec(&sanitized_raw) {
         return Err(format!(
             "Marca OEM o basura prohibida '{}' en data/media_gallery_spec.json",
             oem

@@ -21,26 +21,69 @@ function escapeHtml(text) {
     .replaceAll("'", '&#39;');
 }
 
+const CUBE_A_IDS = new Set([
+  'SMAT-PUMP-BRG-005M',
+  'SMAT-SCR-MOD-1X1',
+  'SMAT-FILT-CLOTH-PLATE',
+  'SMAT-LAB-FILTRO-BATCH',
+  'SMAT-MILL-BALL-LINER',
+  'SMAT-THICK-MECH',
+  'SMAT-PUMP-VERT-SP',
+  'SMAT-CRUSH-JAW-CONE',
+  'SMAT-LAB-VASO-1000',
+  'SMAT-LAB-PLATO-TENT',
+]);
+
+const CUBE_B_IDS = new Set([
+  'SMAT-SCR-TH48-30',
+  'SMAT-FLOT-MECH-18SP',
+  'SMAT-PUMP-LINERS-AH',
+  'SMAT-PUMP-IMP-AH',
+  'SMAT-FILT-SHIFTER-CHAIN',
+]);
+
+function classifySkuCube(sku) {
+  const id = String(sku.id || sku.sku_id);
+  if (CUBE_A_IDS.has(id)) return 'CUBO_A';
+  if (CUBE_B_IDS.has(id)) return 'CUBO_B';
+  return 'CUBO_C';
+}
+
 export function buildDonManuelSignoffHtml(catalog, specDoc) {
   const galleries = specDoc?.sku_galleries || {};
-  const pendingDif1 = (catalog || []).filter((sku) => {
-    const id = String(sku.id || sku.sku_id);
-    const slide0 = galleries[id]?.slides?.[0] || {};
-    const verified = slide0.object_verified === true;
-    const isDurangoReal = (slide0.image_origin || sku.image_origin) === 'durango_real';
-    return !verified || !isDurangoReal;
-  });
-  const rows = pendingDif1
+  const list = Array.isArray(catalog) ? catalog : [];
+  const cubeCounts = {
+    CUBO_A: list.filter((s) => classifySkuCube(s) === 'CUBO_A').length,
+    CUBO_B: list.filter((s) => classifySkuCube(s) === 'CUBO_B').length,
+    CUBO_C: list.filter((s) => classifySkuCube(s) === 'CUBO_C').length,
+  };
+  const pendingCount = list.filter((s) => !String(s.human_verified_by || '').startsWith('approved_don_guillermo_')).length;
+
+  const cubeMeta = {
+    CUBO_A: { label: 'Cubo A — Aprobables (10)', note: 'Foto fiel existente; confirmar detalles menores y variaciones de medida.' },
+    CUBO_B: { label: 'Cubo B — Rescatadas de acervo SMAT (5)', note: 'Malla roja TH48-30, Acondicionador/Flotación, Plato FPL, Impulsor y Shifter.' },
+    CUBO_C: { label: 'Cubo C — Requieren fotografía completa sin logo ajeno en Durango (8)', note: 'No publicar como fotografía Durango hasta contar con toma física limpia aprobada.' },
+  };
+
+  const ordered = [
+    ...list.filter((s) => classifySkuCube(s) === 'CUBO_A'),
+    ...list.filter((s) => classifySkuCube(s) === 'CUBO_B'),
+    ...list.filter((s) => classifySkuCube(s) === 'CUBO_C'),
+  ];
+
+  const rows = ordered
     .map((sku, idx) => {
       const id = String(sku.id || sku.sku_id);
+      const cube = classifySkuCube(sku);
       const slide0 = galleries[id]?.slides?.[0] || {};
       const imgPath = `../public${sku.photo_webp || `/images/productos/${sku.slug_es}.webp`}`;
       const badgeVis = sku.catalog_visibility === 'public' ? 'PÚBLICO EN VITRINA' : 'SOLO SOLICITUD (rfq_list_only)';
       const massDisplay = sku.mass_kg === null || sku.mass_kg === undefined ? 'Por confirmar' : `${sku.mass_kg} kg`;
+      const hvStatus = String(sku.human_verified_by || 'pendiente_don_guillermo');
       return `
-      <tr>
-        <td>${idx + 1}</td>
-        <td><code>${escapeHtml(id)}</code><br><small>${escapeHtml(badgeVis)}</small></td>
+      <tr data-cube="${cube}">
+        <td>${idx + 1}<br><small><strong>${escapeHtml(cubeMeta[cube].label.split('—')[0].trim())}</strong></small></td>
+        <td><code>${escapeHtml(id)}</code><br><small>${escapeHtml(badgeVis)}</small><br><small>Firma: ${escapeHtml(hvStatus)}</small></td>
         <td><img src="${escapeHtml(imgPath)}" alt="${escapeHtml(sku.title_es)}" width="160" height="120" style="object-fit:contain;background:#f8fafc;border:1px solid #cbd5e1;" /></td>
         <td><strong>${escapeHtml(sku.title_es)}</strong><br><small>${escapeHtml(sku.compat_short_es || '')}</small><br><em>${escapeHtml(slide0.captionEs || '')}</em></td>
         <td>${escapeHtml(sku.image_origin || 'pending')}<br><small>${escapeHtml(sku.license_ref || slide0.relPath || '')}</small></td>
@@ -54,24 +97,29 @@ export function buildDonManuelSignoffHtml(catalog, specDoc) {
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Revisión Fotográfica Don Guillermo (Brecha DIF-1) — SMAT Minerals V17</title>
+  <title>Revisión Fotográfica Don Guillermo (23 SKUs · 3 Cubos) — SMAT Minerals V18</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #0f172a; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; }
     th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; vertical-align: top; }
     th { background: #f1f5f9; }
     code { font-size: 12px; color: #7c2d12; }
+    .cube-summary { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px; margin-bottom: 16px; border-radius: 6px; }
   </style>
 </head>
 <body>
-  <h1>Hoja de Aprobación Binaria DIF-1: Foto ↔ Descripción — Don Guillermo (SMAT Minerals V17)</h1>
-  <p>Brechas pendientes de fotografía física en almacén Durango (${pendingDif1.length} de ${Array.isArray(catalog) ? catalog.length : 0} familias). Marque APROBADA únicamente si la fotografía coincide 1:1 con el producto descrito.</p>
+  <h1>Hoja de Aprobación Binaria V18: Foto ↔ Descripción (23 Familias · 3 Cubos) — Don Guillermo</h1>
+  <p>Familias totales: <strong>${list.length}</strong> | Pendientes de firma física: <strong>${pendingCount}</strong> | Distribución: Cubo A (${cubeCounts.CUBO_A}), Cubo B (${cubeCounts.CUBO_B}), Cubo C (${cubeCounts.CUBO_C}). Marque APROBADA únicamente si la fotografía coincide 1:1 con el producto descrito.</p>
+  <div class="cube-summary">
+    <strong>Nota de clasificación DSLR (29 archivos <code>01_sesion_taller_alta_resolucion / DSCF7815–DSCF7843</code>):</strong>
+    Identificados como <strong>bomba dosificadora LMI + sellos mecánicos John Crane</strong> (cuarentena: NO usar en familias de bombas para lodos AH).
+  </div>
   <table>
     <thead>
       <tr>
-        <th>#</th>
-        <th>SKU y Visibilidad</th>
-        <th>Fotografía Publicada</th>
+        <th># / Cubo</th>
+        <th>SKU, Visibilidad y Firma</th>
+        <th>Fotografía Actual</th>
         <th>Título, Compatibilidad y Pie de Foto</th>
         <th>Origen y Archivo</th>
         <th>Compra / Peso</th>

@@ -74,15 +74,31 @@ const massText = sku.mass_kg
           data-sku-code={sku.id}
           data-sku-material={sku.default_material || 'A05'}
           data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-          data-sku-mass={String(sku.mass_kg || 15)}
+          data-sku-mass={sku.mass_kg ? String(sku.mass_kg) : ''}
         >
           {storefrontAction.label}
         </button>
       ) : (
-        <a href={detailHref} class="smat-sf-btn-add smat-buy-cta">
+        <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
           {storefrontAction.label}
         </a>
       )}
     </div>
   </div>
 </article>
+
+<style>
+  @layer components {
+    .smat-sf-btn-config {
+      background: #ffffff;
+      color: #7c2d12;
+      border: 1.5px solid #7c2d12;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .smat-sf-btn-config:hover {
+      background: #7c2d12;
+      color: #ffffff;
+    }
+  }
+</style>

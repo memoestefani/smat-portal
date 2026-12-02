@@ -284,9 +284,9 @@
   }
 
   .smat-slug-badge[data-niosh-tone="danger"] {
-    background: #fef2f2;
-    border-color: #dc2626;
-    color: #991b1b;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #334155;
   }
 
   .smat-slug-badge[data-niosh-tone="warning"] {
@@ -442,8 +442,7 @@
 
     .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
       aspect-ratio: 4 / 3;
-      min-height: 136px;
-      max-height: 150px;
+      min-height: 220px;
     }
 
     :global(.smat-qcard-photo) {

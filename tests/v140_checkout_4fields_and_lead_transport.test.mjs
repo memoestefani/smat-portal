@@ -9,6 +9,10 @@ import {
   canonicalizeValue,
   dispatchLeadWebhookAsync,
 } from '../src/scripts/leadWebhookTransport.js';
+import {
+  buildFullQuoteOutboxPayload,
+  buildWhatsappOrderUrl,
+} from '../src/scripts/quoteOutboxDomBinder.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -98,4 +102,24 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
 
   const csvHeader = readSiteFile('tools/sheets_template/leads_header_template.csv').split(/\r?\n/)[0];
   assert.ok(csvHeader.includes('idempotency_key') && csvHeader.includes('lista_partidas_privada'));
+
+  const outboxPayload = buildFullQuoteOutboxPayload({
+    folio: 'SMAT-2026-9910',
+    name: 'Ing. Ruiz',
+    company: 'Minera San Martín',
+    phone: '6181234567',
+    email: 'compras@mina.mx',
+    details: 'Bomba #2',
+    items: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05', qty: 2, unitWeightKg: 18 }],
+    privatePartList: ['D4147A05 x 1'],
+    lang: 'es',
+  });
+  assert.equal(outboxPayload.items.length, 1);
+  assert.equal(outboxPayload.items[0].size, '3x2');
+  assert.equal(outboxPayload.lista_partidas_privada, 'D4147A05 x 1');
+  const waUrl = buildWhatsappOrderUrl(outboxPayload);
+  assert.ok(waUrl.startsWith('https://wa.me/526183670664?text='));
+  assert.ok(decodeURIComponent(waUrl).includes('SMAT-PUMP-IMP-AH (3x2 A05) x2'));
+  assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-wa-fallback-link"'));
+  assert.ok(fs.existsSync(path.join(SITE_ROOT, '.env.example')));
 });

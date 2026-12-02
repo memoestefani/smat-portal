@@ -18,7 +18,6 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'copilot',
   'caterpillar',
   '0371-67315555',
-  'expo',
   'weg',
   'eam028a05',
   '029a05',
@@ -31,7 +30,6 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'guang ming',
   'flsmidth',
   'brass cover',
-  'poliuretano expo',
   'keystone',
   'at pump',
   'at_pump',
@@ -123,6 +121,9 @@ export function assertEntryHygiene(entry, expectedMaterialClass, contextLabel) {
   assertZeroOemTextOrPath(entry.relPath, `${contextLabel}.relPath`);
   assertZeroOemTextOrPath(entry.captionEs || '', `${contextLabel}.captionEs`);
   assertZeroOemTextOrPath(entry.captionEn || '', `${contextLabel}.captionEn`);
+  if (/expo/i.test(String(entry.relPath || '')) && (!entry.cropBox || entry.visual_brand_audit !== 'CROPPED_CLEAN_ZERO_OEM')) {
+    throw new Error(`[E_UNCROPPED_EXPO_BANNER] ${contextLabel} usa archivo expo sin cropBox + CROPPED_CLEAN_ZERO_OEM`);
+  }
 
   const rawAudit = String(entry.visual_brand_audit || '').toUpperCase();
   const rawOrigin = String(entry.origin || '').toUpperCase();

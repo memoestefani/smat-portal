@@ -42,30 +42,15 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'B2B Equipment & Spares Requisition'}</h1>
       <p class="workbench-subtitle">
         {isEs
-          ? 'Confirme sus partidas o pegue su lista privada de códigos, capture sus datos de planta y envíe su cotización directa a Durango.'
-          : 'Confirm your line items or paste your private part list, enter your plant details, and submit your direct quote to Durango.'}
+          ? 'Confirme sus partidas, capture sus 4 datos de contacto y envíe su cotización directa a Durango.'
+          : 'Confirm your line items, enter your 4 contact details, and submit your direct quote to Durango.'}
       </p>
-      <div class="qw-durango-dispatch-strip">
-        <img
-          src="/images/almacen/almacen-bomba-6x4-dah.webp"
-          alt={isEs ? 'Patio de embarque y verificación metalúrgica SMAT en Durango' : 'SMAT metallurgical inspection and dispatch yard in Durango'}
-          width="112"
-          height="74"
-          loading="eager"
-          decoding="async"
-          class="qw-durango-dispatch-img"
-        />
-        <div class="qw-durango-dispatch-meta">
-          <strong>{isEs ? 'Almacén Central y Verificación Metalúrgica' : 'Central Warehouse & Metallurgical Verification'}</strong>
-          <span>{isEs ? 'Durango, México · CFDI 4.0 · Envío nacional e internacional' : 'Durango, Mexico · CFDI 4.0 · Domestic & export freight'}</span>
-        </div>
-      </div>
     </div>
   </section>
 
   <div class="workbench-split" data-wb-has-items="0">
     <div class="workbench-controls-panel console-bay">
-      <div class="console-bay-banner">{isEs ? '1. QUÉ NECESITA • PARTIDAS DE TU PEDIDO' : '1. WHAT YOU NEED • ORDER LINE ITEMS'}</div>
+      <div class="console-bay-banner">{isEs ? 'COTIZACIÓN B2B EN 1 PANTALLA • DURANGO' : '1-SCREEN B2B CHECKOUT • DURANGO'}</div>
 
       <div id="offline-network-pill" class="offline-network-pill hidden" role="status">
         <span class="offline-dot"></span>
@@ -84,52 +69,62 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
         </button>
       </div>
 
-      <section class="control-card" id="stage-diagnostic" data-testid="stage-diagnostic" data-stage="stage-diagnostic" data-wb-step-panel="1" data-qw-step-section="1">
+      <div class="qw-one-screen-grid">
+      <section class="control-card qw-col-items" id="stage-diagnostic" data-testid="stage-diagnostic" data-stage="stage-diagnostic" data-wb-step-panel="1" data-qw-step-section="1">
         <div class="control-card-header">
           <span class="step-num">01</span>
           <h2>{isEs ? 'Partidas en tu Cotización' : 'Items in Your Quote'}</h2>
         </div>
 
-        <div id="qw-private-parts-wrap" class="wb-private-parts-card">
-          <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
-            <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
-            <span>{isEs ? 'Sus códigos internos y medidas se envían directo a ingeniería Durango.' : 'Your internal codes and measurements go straight to Durango engineering.'}</span>
-          </div>
-          <label for="qw-private-parts-input" class="wb-private-parts-label">
-            <strong>{isEs ? 'Elija productos del catálogo o pegue abajo su lista privada de Excel, SAP o planta:' : 'Choose catalog products or paste your private Excel, SAP, or plant list below:'}</strong>
-          </label>
-          <textarea
-            id="qw-private-parts-input"
-            name="lista_partidas_privada"
-            class="wb-input font-mono-tech wb-private-parts-textarea"
-            rows="3"
-            placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
-          ></textarea>
-          <div class="smat-cta-row smat-mt-sm">
-            <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
-              {isEs ? 'Guardar lista y continuar al Paso 2 →' : 'Save list & continue to Step 2 →'}
-            </button>
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-nav-cta smat-tap-btn">
-              {isEs ? 'Explorar catálogo con fotos →' : 'Browse catalog with photos →'}
-            </a>
-            <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
-          </div>
+        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" hidden>
+          <button type="button" id="qw-mobile-summary-toggle" class="btn btn-outline qw-mobile-summary-btn" aria-expanded="false">
+            {isEs ? 'Ver partidas (3+)' : 'Show items (3+)'}
+          </button>
         </div>
 
         <RequisitionTraySummary lang={lang} />
+
+        <details id="qw-private-parts-drawer" class="wb-progressive-drawer qw-private-drawer smat-mt-sm">
+          <summary class="wb-progressive-summary">
+            <span>{isEs ? '¿Prefieres pegar códigos de Excel, SAP o planta? (Lista privada) ▾' : 'Need to paste Excel, SAP, or internal codes? (Private list) ▾'}</span>
+          </summary>
+          <div id="qw-private-parts-wrap" class="wb-private-parts-card">
+            <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
+              <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
+              <span>{isEs ? 'Sus códigos internos y medidas se envían directo a ingeniería Durango.' : 'Your internal codes and measurements go straight to Durango engineering.'}</span>
+            </div>
+            <label for="qw-private-parts-input" class="wb-private-parts-label">
+              <strong>{isEs ? 'Pegue su lista privada (1 código o partida por línea):' : 'Paste your private list (1 code or line per row):'}</strong>
+            </label>
+            <textarea
+              id="qw-private-parts-input"
+              name="lista_partidas_privada"
+              class="wb-input font-mono-tech wb-private-parts-textarea"
+              rows="3"
+              placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
+            ></textarea>
+            <div class="smat-cta-row smat-mt-sm">
+              <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
+                {isEs ? 'Adjuntar lista a cotización →' : 'Attach list to quote →'}
+              </button>
+              <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </details>
 
         <div id="attached-station-snapshots" class="checkout-snapshots-card hidden">
           <strong class="checkout-snapshots-title">{isEs ? 'Memorias Técnicas Sincronizadas:' : 'Synchronized Station Notes:'}</strong>
           <ul id="attached-station-snapshots-list" class="checkout-snapshots-list font-mono-tech"></ul>
         </div>
 
-        <div class="smat-cta-row smat-mt-sm">
+        <div class="smat-cta-row smat-mt-sm qw-mobile-next-row">
           <button type="button" class="btn btn-primary smat-buy-cta" data-qw-next-step="2" disabled aria-disabled="true">
             {isEs ? 'Continuar con mis datos →' : 'Continue to Contact & Mine Site →'}
           </button>
         </div>
       </section>
 
+      <div class="qw-col-checkout">
       <section class="control-card hidden" id="stage-specs-contact" data-stage="stage-specs-contact" data-wb-step-panel="2" data-qw-step-section="2" hidden>
         <div class="control-card-header">
           <span class="step-num">02</span>
@@ -283,6 +278,15 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           <button type="button" id="wb-submit-outbox-btn" class="btn btn-primary qw-submit-outbox-btn">
             {isEs ? 'Enviar Solicitud a Ingeniería Durango' : 'Submit Request to Durango Engineering'}
           </button>
+          <a
+            id="qw-wa-fallback-link"
+            href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline qw-wa-fallback-btn"
+          >
+            {isEs ? 'Enviar pedido directo por WhatsApp' : 'Send direct order via WhatsApp'}
+          </a>
           <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" role="status" aria-live="polite"></p>
         </div>
 
@@ -295,12 +299,14 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           </a>
         </div>
 
-        <div class="smat-cta-row smat-mt-sm">
+        <div class="smat-cta-row smat-mt-sm qw-mobile-prev-row">
           <button type="button" class="btn btn-outline" data-qw-prev-step="2">
             {isEs ? '← Anterior: Operación y Contacto' : '← Back: Duty & Contact'}
           </button>
         </div>
       </section>
+      </div>
+      </div>
     </div>
 
     <section class="smat-mt-md hidden" id="qw-dossier-disclosure" hidden>
@@ -311,7 +317,7 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
 
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
-  import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
+  import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl, initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
   import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList } from '../scripts/rfqSessionStore.js';
 
   initQuoteWizardController();
@@ -353,6 +359,15 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     const syncPrivateList = (advanceIfSaved = false) => {
       const updated = savePrivatePartList(inputEl.value);
       const count = updated.privatePartList.length;
+      const waLink = document.getElementById('qw-wa-fallback-link') as HTMLAnchorElement | null;
+      if (waLink) {
+        waLink.href = buildWhatsappOrderUrl(buildFullQuoteOutboxPayload({
+          folio: document.getElementById('live-folio')?.textContent?.trim() || 'SMAT-2026-8810',
+          items: updated.items || [],
+          privatePartList: updated.privatePartList || [],
+          lang: isEn ? 'en' : 'es',
+        }));
+      }
       if (count > 0) {
         unlockStepper(true);
         window.dispatchEvent(new CustomEvent('smat:tray-updated'));
@@ -371,12 +386,18 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     inputEl.addEventListener('blur', () => syncPrivateList(false));
     if (window.location.search.includes('privateList=1') || window.location.search.includes('private_code=')) {
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
+      const drawerEl = document.getElementById('qw-private-parts-drawer') as HTMLDetailsElement | null;
+      if (drawerEl) drawerEl.open = true;
       const bannerEl = document.getElementById('qw-private-mode-banner');
       if (bannerEl) {
         bannerEl.classList.remove('hidden');
         bannerEl.removeAttribute('hidden');
       }
       inputEl.focus();
+    }
+    if (Array.isArray(current.privatePartList) && current.privatePartList.length > 0) {
+      const drawerEl = document.getElementById('qw-private-parts-drawer') as HTMLDetailsElement | null;
+      if (drawerEl) drawerEl.open = true;
     }
   }
 
@@ -385,57 +406,25 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
 
 <style>
   @layer components {
-    .workbench-split[data-wb-has-items="0"] {
-      grid-template-columns: minmax(0, 760px);
-      justify-content: center;
+    .workbench-split[data-wb-has-items="0"] { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"] { display: none; }
+    .workbench-header-copy { flex: 1 1 auto; min-width: 0; }
+    .wb-private-parts-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.9rem; }
+    .qw-private-mode-banner { background: #7c2d12; color: #ffffff; padding: 0.6rem 0.8rem; border-radius: 8px; margin-bottom: 0.6rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; }
+    .qw-private-mode-banner.hidden, .qw-mobile-compact-wrap.hidden { display: none; }
+    #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card { border: 2px solid #7c2d12; background: #fffbeb; }
+    .wb-private-parts-label { display: block; margin-bottom: 0.45rem; font-size: 0.85rem; color: #0f172a; }
+    .wb-private-parts-textarea { width: 100%; min-height: 76px; resize: vertical; }
+    .wb-private-parts-status { font-size: 0.78rem; color: #065f46; font-weight: 700; }
+    .qw-wa-fallback-btn { width: 100%; margin-top: 0.5rem; justify-content: center; border-color: #065f46; color: #065f46; }
+    .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+    @media (min-width: 960px) {
+      .workbench-split[data-wb-has-items="1"] .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+      .workbench-split[data-wb-has-items="1"] .qw-col-checkout > .control-card.hidden { display: block !important; }
+      .workbench-split[data-wb-has-items="1"] .qw-mobile-next-row, .workbench-split[data-wb-has-items="1"] .qw-mobile-prev-row { display: none; }
     }
-    .workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"] {
-      display: none;
-    }
-    .workbench-header-copy {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .wb-private-parts-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.9rem;
-    }
-    .qw-private-mode-banner {
-      background: #7c2d12;
-      color: #ffffff;
-      padding: 0.6rem 0.8rem;
-      border-radius: 8px;
-      margin-bottom: 0.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-      font-size: 0.82rem;
-    }
-    .qw-private-mode-banner.hidden {
-      display: none;
-    }
-    #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card {
-      border: 2px solid #7c2d12;
-      background: #fffbeb;
-    }
-    .wb-private-parts-label {
-      display: block;
-      margin-bottom: 0.45rem;
-      font-size: 0.85rem;
-      color: #0f172a;
-    }
-    .wb-private-parts-textarea {
-      width: 100%;
-      min-height: 76px;
-      resize: vertical;
-    }
-    .wb-private-parts-status {
-      font-size: 0.78rem;
-      color: #065f46;
-      font-weight: 700;
+    @media (max-width: 959px) {
+      #stage-diagnostic[data-mobile-compact="1"] :global(#smat-requisition-tray-summary) { display: none; }
     }
   }
 </style>

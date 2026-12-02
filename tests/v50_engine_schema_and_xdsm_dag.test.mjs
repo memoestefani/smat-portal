@@ -356,10 +356,11 @@ test('SLICE-V53-21: Outbox idempotente, Sobol Dossier (live-table-sobol-drivers)
   assert.ok(projectorSrc.includes('live-table-sobol-drivers'));
   assert.ok(projectorSrc.includes('computeSobolFirstOrderIndices'));
 
-  const [projMod, xdsmMod, homeMod, wbMod, catMod, bindMod, routeMod] = await Promise.all([
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/homeAndEquipmentCatalogFilter.js')), false);
+
+  const [projMod, xdsmMod, wbMod, catMod, bindMod, routeMod] = await Promise.all([
     import('../src/scripts/wizardDossierProjector.js'),
     import('../src/scripts/wizardXdsmDagSolver.js'),
-    import('../src/scripts/homeAndEquipmentCatalogFilter.js'),
     import('../src/scripts/workbenchBus.js'),
     import('../src/scripts/catalogFacetedViewModel.js'),
     import('../src/scripts/schemaRuntimeBinder.js'),
@@ -367,7 +368,6 @@ test('SLICE-V53-21: Outbox idempotente, Sobol Dossier (live-table-sobol-drivers)
   ]);
   assert.equal('renderWetEndMaterialMatrix' in projMod, false);
   assert.equal('XDSM_DISCIPLINE_GRAPH' in xdsmMod, false);
-  assert.equal('applyHomeAvenueCatalogFilter' in homeMod, false);
   assert.equal('DEFAULT_WORKBENCH_STATE_V2' in wbMod, false);
   assert.equal('normalizeWorkbenchStateV2' in wbMod, false);
   assert.equal('CATALOG_FAMILY_CHIPS' in catMod, false);

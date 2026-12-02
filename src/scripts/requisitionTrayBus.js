@@ -6,6 +6,7 @@
  */
 
 import { resolveCanonicalSkuId } from './quickProductsCatalog.js';
+import { normalizeCartLineItem } from './cartLineResolver.js';
 import {
   calculateCoupledReorderWindowDays,
   computeCmuPriorityDescriptor,
@@ -37,25 +38,25 @@ const DEFAULT_TRAY_STATE = Object.freeze({
  * @returns {any}
  */
 function normalizeTrayItem(rawItem = {}) {
-  const rawId = String(rawItem.skuId || rawItem.code || rawItem.id || 'SMAT-PUMP-IMP-AH').trim().toUpperCase();
-  const id = String(resolveCanonicalSkuId(rawId) || rawId).trim().toUpperCase();
-  const qty = Math.max(1, Math.min(999, Math.round(Number(rawItem.qty) || 1)));
-  const criticalityMode = String(rawItem.criticalityMode || 'PARO_DE_LINEA').toUpperCase() === 'STOCK_SS'
-    ? 'STOCK_SS'
-    : 'PARO_DE_LINEA';
-
-  return {
-    id,
-    skuId: id,
-    atomicCode: String(rawItem.atomicCode || rawItem.code || id).trim().toUpperCase(),
-    nameEs: String(rawItem.nameEs || rawItem.name_es || `Componente Industrial ${id}`).trim(),
-    nameEn: String(rawItem.nameEn || rawItem.name_en || `Industrial Component ${id}`).trim(),
-    circuit: String(rawItem.circuit || 'bombeo').trim().toLowerCase(),
-    material: String(rawItem.material || 'Cr27 ASTM A532').trim(),
-    unitWeightKg: Math.max(0.1, Number(rawItem.unitWeightKg ?? rawItem.weight_kg ?? 12.0)),
-    qty,
-    criticalityMode
-  };
+  const fallback = String(rawItem.skuId || rawItem.code || rawItem.id || 'SMAT-PUMP-IMP-AH').trim().toUpperCase();
+  return (
+    normalizeCartLineItem({ ...rawItem, skuId: rawItem.skuId || rawItem.code || rawItem.id || fallback }, resolveCanonicalSkuId) || {
+      id: 'SMAT-PUMP-IMP-AH',
+      skuId: 'SMAT-PUMP-IMP-AH',
+      lineKey: 'SMAT-PUMP-IMP-AH::STD::STD',
+      atomicCode: 'SMAT-PUMP-IMP-AH',
+      variantId: '',
+      size: '',
+      material: 'STD',
+      nameEs: 'Familia SMAT-PUMP-IMP-AH',
+      nameEn: 'Family SMAT-PUMP-IMP-AH',
+      circuit: 'bombeo',
+      unitWeightKg: null,
+      qty: 1,
+      stockRegime: 'cotizacion_directa',
+      criticalityMode: 'PARO_DE_LINEA'
+    }
+  );
 }
 
 /**
@@ -143,7 +144,7 @@ export function saveTrayState(nextState = {}) {
 export function addTrayItem(item = {}, currentState = null) {
   const state = getTrayState(currentState);
   const incoming = normalizeTrayItem(item);
-  const existingIndex = state.items.findIndex((i) => i.id === incoming.id);
+  const existingIndex = state.items.findIndex((i) => (i.lineKey || i.id) === incoming.lineKey);
 
   const nextItems = [...state.items];
   if (existingIndex >= 0) {
@@ -171,18 +172,22 @@ export function addTrayItem(item = {}, currentState = null) {
  * @param {any} [currentState=null]
  * @returns {any}
  */
-export function removeTrayItem(skuOrCode = '', currentState = null) {
+export function removeTrayItem(skuOrLineKey = '', currentState = null) {
   const state = getTrayState(currentState);
-  const rawTarget = String(skuOrCode || '').trim().toUpperCase();
+  const rawTarget = String(skuOrLineKey || '').trim().toUpperCase();
+  if (!rawTarget) return state;
+  const hasLineKeyMatch = state.items.some((i) => i.lineKey === rawTarget);
   const canonicalTarget = String(resolveCanonicalSkuId(rawTarget) || rawTarget).trim().toUpperCase();
-  const nextItems = state.items.filter(
-    (i) =>
-      i.id !== rawTarget &&
-      i.id !== canonicalTarget &&
-      i.skuId !== rawTarget &&
-      i.skuId !== canonicalTarget &&
-      i.atomicCode !== rawTarget
-  );
+  const nextItems = hasLineKeyMatch
+    ? state.items.filter((i) => i.lineKey !== rawTarget)
+    : state.items.filter(
+        (i) =>
+          i.id !== rawTarget &&
+          i.id !== canonicalTarget &&
+          i.skuId !== rawTarget &&
+          i.skuId !== canonicalTarget &&
+          i.atomicCode !== rawTarget
+      );
   return saveTrayState({
     ...state,
     items: nextItems,
@@ -192,30 +197,32 @@ export function removeTrayItem(skuOrCode = '', currentState = null) {
 
 /**
  * Actualiza la cantidad y/o el modo de criticidad (PARO_DE_LINEA vs STOCK_SS) de una partida.
- * @param {string} skuOrCode
+ * @param {string} skuOrLineKey
  * @param {number} qty
  * @param {string|null} [criticalityMode=null]
  * @param {any} [currentState=null]
  * @returns {any}
  */
-export function updateTrayItemQty(skuOrCode = '', qty = 1, criticalityMode = null, currentState = null) {
+export function updateTrayItemQty(skuOrLineKey = '', qty = 1, criticalityMode = null, currentState = null) {
   const state = getTrayState(currentState);
-  const rawTarget = String(skuOrCode || '').trim().toUpperCase();
+  const rawTarget = String(skuOrLineKey || '').trim().toUpperCase();
+  const hasLineKeyMatch = state.items.some((i) => i.lineKey === rawTarget);
   const canonicalTarget = String(resolveCanonicalSkuId(rawTarget) || rawTarget).trim().toUpperCase();
   const safeQty = Math.max(0, Math.min(999, Math.round(Number(qty) || 0)));
 
   if (safeQty === 0) {
-    return removeTrayItem(canonicalTarget, state);
+    return removeTrayItem(hasLineKeyMatch ? rawTarget : canonicalTarget, state);
   }
 
   const nextItems = state.items.map((item) => {
-    if (
-      item.id === rawTarget ||
-      item.id === canonicalTarget ||
-      item.skuId === rawTarget ||
-      item.skuId === canonicalTarget ||
-      item.atomicCode === rawTarget
-    ) {
+    const matched = hasLineKeyMatch
+      ? item.lineKey === rawTarget
+      : item.id === rawTarget ||
+        item.id === canonicalTarget ||
+        item.skuId === rawTarget ||
+        item.skuId === canonicalTarget ||
+        item.atomicCode === rawTarget;
+    if (matched) {
       return normalizeTrayItem({
         ...item,
         qty: safeQty,

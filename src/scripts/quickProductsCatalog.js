@@ -7,7 +7,7 @@
  */
 
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
-import { evaluateVariantConstraints, getMaterialDescriptor, resolveBuyableVariant } from './variantConstraintEngine.js';
+import { evaluateVariantConstraints, getMaterialDescriptor } from './variantConstraintEngine.js';
 
 const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
@@ -243,25 +243,21 @@ export function getQuickProductsCatalog() {
       ? 'ingenieria_proyecto'
       : 'cotizacion_directa';
     const regimeMeta = SUPPLY_REGIME_LABELS[regimeKey];
-    const avenueMeta = AVENUE_METADATA[sku.avenue] || AVENUE_METADATA.avenida_1_bombeo;
     const materials = Array.isArray(sku.available_materials) && sku.available_materials.length > 0
       ? sku.available_materials
       : [sku.default_material || 'A05'];
-
     const configOptionsEs = Array.isArray(sku.config_options_es) && sku.config_options_es.length > 0
       ? sku.config_options_es
       : materials.map((mat) => {
         const desc = getMaterialDescriptor(mat);
-        return { value: mat, label: desc.labelEs, shortLabel: desc.chipEs };
+        return { value: mat, label: desc.labelEs };
       });
     const configOptionsEn = Array.isArray(sku.config_options_en) && sku.config_options_en.length > 0
       ? sku.config_options_en
       : materials.map((mat) => {
         const desc = getMaterialDescriptor(mat);
-        return { value: mat, label: desc.labelEn, shortLabel: desc.chipEn };
+        return { value: mat, label: desc.labelEn };
       });
-
-    const defaultVariant = resolveBuyableVariant(sku);
 
     return {
       ...sku,
@@ -280,9 +276,7 @@ export function getQuickProductsCatalog() {
         : [{ slot: 'primary', src: sku.photo_webp || `/images/productos/${sku.slug_es}.webp`, caption_es: sku.title_es, caption_en: sku.title_en }],
       config_options_es: configOptionsEs,
       config_options_en: configOptionsEn,
-      default_variant: defaultVariant,
-      regimeMeta,
-      avenueMeta
+      regimeMeta
     };
   });
 }
@@ -373,7 +367,6 @@ export function verifyCatalogReferentialIntegrity() {
   return {
     valid: invalidVariants.length === 0 && CANONICAL_QUICK_SKUS.length >= 19,
     skuCount: CANONICAL_QUICK_SKUS.length,
-    atomicPartCount: 0,
     coveredAtomicPartCount: 0,
     nonPumpContamination: [],
     orphanCodes: invalidVariants
@@ -402,7 +395,7 @@ export function verifyDiagramSurjectivity() {
 }
 
 export function getVerticalCatalogSubset(vertical, options = {}) {
-  const { includeRfqOnly = false } = options;
+  const { includeRfqOnly = true } = options;
   const target = String(vertical || '').trim().toLowerCase();
   const baseCatalog = getQuickProductsCatalog();
   const filtered = includeRfqOnly
@@ -427,12 +420,12 @@ export function mapSkuToAreaBucket(sku) {
 }
 
 /**
- * Fuente única SSOT para contadores de vitrina pública vs solicitud directa (D09-V17).
+ * Fuente única SSOT para contadores de vitrina pública (23/23 familias visibles, D06-V18).
  */
 export function getCatalogVisibilityCounts() {
   const allSkus = getQuickProductsCatalog();
-  const publicSkus = allSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only' && s.catalog_visibility !== 'quote_only');
-  const rfqOnlySkus = allSkus.filter((s) => s.catalog_visibility === 'rfq_list_only' || s.catalog_visibility === 'quote_only');
+  const publicSkus = allSkus;
+  const rfqOnlySkus = [];
   const byBucket = {
     bombeo: 0,
     clasificacion: 0,

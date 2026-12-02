@@ -2,13 +2,11 @@
  * catalogDropInAndJrpProjector.js
  * ---------------------------------------------------------------------------
  * Costura Modular Cohesiva LCOM4 = 1 ($\partial(C) = 0$) para:
- *   1. Verificador Zero-OEM FNV-1a + Triplete Geométrico $(A,B,C)$ en `/` y `/catalogo/` (`D8-V48`).
- *   2. Tarjeta Armónica JRP `(s, c, S)` de 3 etapas hidratada desde el bus unificado con toggle
+ *   1. Tarjeta Armónica JRP `(s, c, S)` de 3 etapas hidratada desde el bus unificado con toggle
  *      `normal` vs `paro_planta` + Par Casado sincronizado en `/catalogo/[code]/` y `/productos/[slug]/` (`D7-V48`).
- *   3. Clausura `Def-Use` 100% en `/control-de-procesos/` (`MARCY_STANDARD_RINGS`, Gy, ASTM E11) (`D6/D10-V48`).
+ *   2. Clausura `Def-Use` 100% en `/control-de-procesos/` (`MARCY_STANDARD_RINGS`, Gy, ASTM E11) (`D6/D10-V48`).
  */
 
-import { verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
 import { calculateCoupledReorderWindowDays, addTrayItem } from './requisitionTrayBus.js';
 import {
   loadUnifiedEngineeringAndWorkbenchState,
@@ -16,112 +14,6 @@ import {
 } from './verticalStateAndCtaSyncBridge.js';
 import { MARCY_STANDARD_RINGS } from './tribologyAndCompatibilityEngine.js';
 import { buildMetrologyViewModel, projectViewModelToDom } from './instrumentViewModels.js';
-
-/**
- * Enlaza el verificador dimensional equivalente FNV-1a + triplete geométrico $(A, B, C)$
- * con acción directa 1-clic `+ Bandeja` (`[data-add-tray-sku]`) (`D8-V48`, purga `DEB-V48-05`).
- */
-export function bindDropInEquivalenceVerifier(
-  root = typeof document !== 'undefined' ? document : null,
-  lang = 'es'
-) {
-  if (!root || typeof root.querySelectorAll !== 'function') return 0;
-  const isEn = String(lang).toLowerCase() === 'en';
-  const boxes = Array.from(root.querySelectorAll('[data-dropin-verifier], [data-dropin-verifier-en]'));
-  let bound = 0;
-
-  for (const verifierBox of boxes) {
-    if (verifierBox.dataset && verifierBox.dataset.bound === 'true') continue;
-    if (verifierBox.dataset) verifierBox.dataset.bound = 'true';
-
-    const input = verifierBox.querySelector('[data-dropin-input], [data-dropin-input-en]');
-    const btn = verifierBox.querySelector('[data-dropin-btn], [data-dropin-btn-en]');
-    const resultEl = verifierBox.querySelector('[data-dropin-result], [data-dropin-result-en]');
-    const rootEl = verifierBox.querySelector('[data-dropin-root]');
-    const alloyEl = verifierBox.querySelector('[data-dropin-alloy]');
-    const satEl = verifierBox.querySelector('[data-dropin-sat]');
-
-    const runCheck = () => {
-      const code = input && typeof input.value === 'string' ? input.value : '';
-      const res = verifyDropInEquivalence(code);
-      if (rootEl) {
-        rootEl.textContent = res.normalizedRoot
-          ? `${res.normalizedRoot} · #${res.fnv1aHash || '00000000'}`
-          : '—';
-      }
-      if (alloyEl && res.alloyCode) {
-        alloyEl.textContent = res.alloyCode;
-      }
-      if (satEl && res.satTuple) {
-        satEl.textContent = `SAT ${res.satTuple.clave_prod_serv || '40151700'}/${res.satTuple.clave_unidad || 'H87'}`;
-      }
-      if (!resultEl) return res;
-      if (resultEl.style) resultEl.style.display = 'block';
-      resultEl.hidden = false;
-      if (resultEl.classList) resultEl.classList.remove('smat-hidden-init');
-
-      if (res.matched && res.geometricTripletMm) {
-        const trayBtnHtml = isEn
-          ? `<button type="button" class="btn btn-outline smat-dropin-tray-btn" data-add-tray-sku="${res.canonicalSkuId}" data-tray-part-code="${res.atomicCode || res.canonicalSkuId}" data-tray-title="${res.titleEn}" data-tray-material="${res.alloyCode}" data-tray-circuit="catalogo">+ Add to Tray</button>`
-          : `<button type="button" class="btn btn-outline smat-dropin-tray-btn" data-add-tray-sku="${res.canonicalSkuId}" data-tray-part-code="${res.atomicCode || res.canonicalSkuId}" data-tray-title="${res.titleEs}" data-tray-material="${res.alloyCode}" data-tray-circuit="catalogo">+ Bandeja</button>`;
-        const satBadge = res.satTuple
-          ? ` | SAT ${res.satTuple.clave_prod_serv || '40151700'}/${res.satTuple.clave_unidad || 'H87'}${res.satTuple.fraccion_arancelaria ? ` · TIGIE ${res.satTuple.fraccion_arancelaria}` : ''}`
-          : '';
-        const skuLegacyTag = res.smatSkuId ? ` [Ref: ${res.smatSkuId}]` : '';
-        const isoScaleTag = res.iso7810Scale ? ` · ${res.iso7810Scale}` : '';
-        if (isEn) {
-          resultEl.innerHTML = `<span class="smat-badge-solar">DROP-IN MATCH</span> <strong>${res.canonicalSkuId}</strong>${skuLegacyTag} (${res.titleEn}) | Alloy: <strong>${res.alloyCode}</strong> | ${res.geometricTripletMm.label_en} (${res.toleranceStd}${isoScaleTag}) | Regime: <strong>${res.regimeBadgeEn}</strong>${satBadge} · <a href="/en/products/${res.slugEn}/" class="smat-dropin-link">Open Sheet →</a> ${trayBtnHtml}`;
-        } else {
-          resultEl.innerHTML = `<span class="smat-badge-solar">MATCH DROP-IN</span> <strong>${res.canonicalSkuId}</strong>${skuLegacyTag} (${res.titleEs}) | Aleación: <strong>${res.alloyCode}</strong> | ${res.geometricTripletMm.label_es} (${res.toleranceStd}${isoScaleTag}) | Régimen: <strong>${res.regimeBadgeEs}</strong>${satBadge} · <a href="/productos/${res.slugEs}/" class="smat-dropin-link">Abrir Ficha →</a> ${trayBtnHtml}`;
-        }
-        bindAtomicPartTrayButtons(resultEl);
-      } else {
-        const msg = isEn ? res.reasonEn : res.reasonEs;
-        resultEl.textContent = msg;
-      }
-      return res;
-    };
-
-    if (btn && typeof btn.addEventListener === 'function') {
-      btn.addEventListener('click', runCheck);
-    }
-    if (input && typeof input.addEventListener === 'function') {
-      input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          if (typeof e.preventDefault === 'function') e.preventDefault();
-          runCheck();
-        }
-      });
-      if (input.hasAttribute?.('data-omnibox-dropin')) {
-        input.addEventListener('input', () => {
-          const val = typeof input.value === 'string' ? input.value.trim() : '';
-          if (val.length >= 4) {
-            runCheck();
-          } else {
-            if (rootEl) rootEl.textContent = '—';
-            if (alloyEl) alloyEl.textContent = '—';
-            if (satEl) satEl.textContent = '—';
-            if (resultEl) {
-              resultEl.hidden = true;
-              if (resultEl.style) resultEl.style.display = 'none';
-            }
-          }
-        });
-      }
-    }
-    if (typeof window !== 'undefined' && window.location && window.location.search && input) {
-      const params = new URLSearchParams(window.location.search);
-      const urlSku = params.get('sku');
-      if (urlSku) {
-        input.value = urlSku;
-        runCheck();
-      }
-    }
-    bound += 1;
-  }
-
-  return bound;
-}
 
 /**
  * Inicializa la tarjeta Armónica JRP `(s, c, S)` de 3 etapas (`T0/2, T0, 2T0`)

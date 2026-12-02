@@ -350,41 +350,57 @@ export function formatNioshErgonomicStatus(specOrWeight = {}, lang = 'es') {
     };
   }
   const weightKg = Number(rawVal);
-  const rwlShaftKg = 11.1;
-  const rwlStdKg = 23.0;
-  const safeWeight = weightKg;
-  const liShaft = Number((safeWeight / rwlShaftKg).toFixed(2));
+  const liShaft = Number((weightKg / 23.0).toFixed(2));
 
-  if (safeWeight >= rwlStdKg) {
-    const badgeEs = `${safeWeight.toFixed(1)} kg (Polipasto ≥23 kg • LI_eje=${liShaft.toFixed(2)})`;
-    const badgeEn = `${safeWeight.toFixed(1)} kg (Hoist ≥23 kg • LI_shaft=${liShaft.toFixed(2)})`;
+  if (weightKg > 150) {
+    const badgeEs = `${weightKg.toFixed(1)} kg · Requiere grúa / montacargas`;
+    const badgeEn = `${weightKg.toFixed(1)} kg · Crane / forklift required`;
+    return {
+      mode: 'CRANE_REQUIRED',
+      tier: 'CRANE_REQUIRED',
+      hoistRequired: true,
+      twoPersonAssistRequired: false,
+      weightKg,
+      liShaft: 0,
+      liftingIndexShaft: 0,
+      cssTone: 'neutral',
+      badgeEs,
+      badgeEn,
+      badgeText: isEs ? badgeEs : badgeEn,
+      detailText: badgeEs
+    };
+  }
+
+  if (weightKg > 50) {
+    const badgeEs = `${weightKg.toFixed(1)} kg · Polipasto / montaje mecánico`;
+    const badgeEn = `${weightKg.toFixed(1)} kg · Hoist / mechanical assist`;
     return {
       mode: 'HOIST_REQUIRED',
       tier: 'HOIST_REQUIRED',
       hoistRequired: true,
       twoPersonAssistRequired: false,
-      weightKg: safeWeight,
+      weightKg,
       liShaft,
       liftingIndexShaft: liShaft,
-      cssTone: 'danger',
+      cssTone: 'neutral',
       badgeEs,
       badgeEn,
       badgeText: isEs ? badgeEs : badgeEn,
       detailText: isEs
-        ? `Requiere Polipasto / Grúa (≥ 23 kg NIOSH • LI_eje=${liShaft.toFixed(2)} vs RWL_eje=${rwlShaftKg} kg)`
-        : `Mechanical Hoist Required (≥ 23 kg NIOSH • LI_shaft=${liShaft.toFixed(2)} vs RWL_shaft=${rwlShaftKg} kg)`
+        ? `Manejo mecánico recomendado (50.1–150 kg)`
+        : `Mechanical hoist recommended (50.1–150 kg)`
     };
   }
 
-  if (safeWeight > rwlShaftKg) {
-    const badgeEs = `${safeWeight.toFixed(1)} kg (Montaje Asistido 2P 11.1–23 kg • LI_eje=${liShaft.toFixed(2)} vs 11.1 kg)`;
-    const badgeEn = `${safeWeight.toFixed(1)} kg (2-Tech Shaft Mount 11.1–23 kg • LI_shaft=${liShaft.toFixed(2)} vs 11.1 kg)`;
+  if (weightKg > 23) {
+    const badgeEs = `${weightKg.toFixed(1)} kg · Maniobra asistida / polipasto`;
+    const badgeEn = `${weightKg.toFixed(1)} kg · Assisted lift / hoist`;
     return {
       mode: 'ASSISTED_SHAFT_MOUNT_2P',
       tier: 'ASSISTED_SHAFT_MOUNT_2P',
       hoistRequired: false,
       twoPersonAssistRequired: true,
-      weightKg: safeWeight,
+      weightKg,
       liShaft,
       liftingIndexShaft: liShaft,
       cssTone: 'warning',
@@ -392,19 +408,19 @@ export function formatNioshErgonomicStatus(specOrWeight = {}, lang = 'es') {
       badgeEn,
       badgeText: isEs ? badgeEs : badgeEn,
       detailText: isEs
-        ? `Montaje en Flecha Asistido 2 Técnicos (< 23 kg NIOSH • LI_eje=${liShaft.toFixed(2)} vs RWL_eje=${rwlShaftKg} kg @ H=42 cm)`
-        : `2-Technician Assisted Shaft Mount (< 23 kg NIOSH • LI_shaft=${liShaft.toFixed(2)} vs RWL_shaft=${rwlShaftKg} kg @ H=42 cm)`
+        ? `Maniobra asistida entre 2 personas o polipasto (23.1–50 kg)`
+        : `2-person or hoist assisted handling (23.1–50 kg)`
     };
   }
 
-  const badgeEs = `${safeWeight.toFixed(1)} kg (Manual 1P Seguro ≤11.1 kg • LI_eje=${liShaft.toFixed(2)})`;
-  const badgeEn = `${safeWeight.toFixed(1)} kg (1-Tech Manual Safe ≤11.1 kg • LI_shaft=${liShaft.toFixed(2)})`;
+  const badgeEs = `${weightKg.toFixed(1)} kg · Manejo manual estándar (≤ 23 kg)`;
+  const badgeEn = `${weightKg.toFixed(1)} kg · Standard manual handling (≤ 23 kg)`;
   return {
     mode: 'MANUAL_SAFE_1P',
     tier: 'MANUAL_SAFE_1P',
     hoistRequired: false,
     twoPersonAssistRequired: false,
-    weightKg: safeWeight,
+    weightKg,
     liShaft,
     liftingIndexShaft: liShaft,
     cssTone: 'safe',
@@ -412,8 +428,8 @@ export function formatNioshErgonomicStatus(specOrWeight = {}, lang = 'es') {
     badgeEn,
     badgeText: isEs ? badgeEs : badgeEn,
     detailText: isEs
-      ? `Manejo Manual Seguro 1 Técnico (< 23 kg NIOSH • LI_eje=${liShaft.toFixed(2)} ≤ RWL_eje=${rwlShaftKg} kg)`
-      : `1-Technician Safe Manual Handling (< 23 kg NIOSH • LI_shaft=${liShaft.toFixed(2)} ≤ RWL_shaft=${rwlShaftKg} kg)`
+      ? `Manejo manual estándar de 1 persona (≤ 23 kg)`
+      : `Standard 1-person manual handling (≤ 23 kg)`
   };
 }
 

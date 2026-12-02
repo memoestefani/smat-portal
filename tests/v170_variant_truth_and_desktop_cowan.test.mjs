@@ -52,7 +52,13 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.notEqual(a05Small.metallurgyText, r55Large.metallurgyText);
     assert.notEqual(a05Small.imageSrc, r55Large.imageSrc);
     assert.match(r55Large.imageSrc || '', /-r55\.webp$/);
-    assert.equal(a05Small.imageOriginLabel, 'Fotografía · Almacén Durango');
+    assert.equal(a05Small.imageOriginLabel, 'Fotografía física · Verificación en curso');
+    assert.equal(formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_20261202'), 'Fotografía · Almacén Durango');
+
+    const puLarge = resolveVariantProjection(imp, '6x4', 'PU', 'es');
+    assert.equal(puLarge.photoIsExactMaterial, false);
+    assert.match(puLarge.photoOriginNotice, /Referencia geométrica/);
+    assert.equal(r55Large.showNiosh, false, 'Equipos >150 kg suprimen LI_eje NIOSH');
 
     const disc = catalog.find((s) => s.id === 'SMAT-LAB-PULV-DISC');
     const discProj = resolveVariantProjection(disc, 'UA-6', 'A05', 'es');
@@ -72,10 +78,15 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
 
     const counts = getCatalogVisibilityCounts();
     const bucketSum = Object.values(counts.byBucket).reduce((a, b) => a + b, 0);
+    assert.equal(counts.totalCount, 23);
+    assert.equal(counts.publicCount, 23, '23/23 familias visibles en vitrina V18');
+    assert.equal(counts.rfqOnlyCount, 0, 'Cero familias ocultas en rfq_list_only');
     assert.equal(bucketSum, counts.publicCount, 'La suma de pills de área debe ser exactamente publicCount');
 
     const pumpSubset = getVerticalCatalogSubset('bombeo');
-    assert.equal(pumpSubset.some((s) => s.id === 'SMAT-COUPLED-PUMP-CYC'), false, '/bombeo/ debe excluir SKUs rfq_list_only');
+    assert.equal(pumpSubset.some((s) => s.id === 'SMAT-COUPLED-PUMP-CYC'), true, '/bombeo/ expone también el paquete acoplado V18');
+    const flotSubset = getVerticalCatalogSubset('flotacion');
+    assert.equal(flotSubset.some((s) => s.id === 'SMAT-FLOT-MECH-18SP'), true, '/flotacion/ expone SMAT-FLOT-MECH-18SP');
 
     const garantia = readSiteFile('src/pages/garantia.astro');
     const warranty = readSiteFile('src/pages/en/warranty.astro');

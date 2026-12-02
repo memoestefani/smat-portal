@@ -15,6 +15,8 @@ struct SkuTruthEntry {
     #[serde(default)]
     image_origin: Option<String>,
     #[serde(default)]
+    human_verified_by: Option<String>,
+    #[serde(default)]
     mass_kg: Option<f64>,
     #[serde(default)]
     variant_matrix: Option<VariantMatrixTruth>,
@@ -109,18 +111,21 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         return Ok(());
     }
 
-    // 1. Verificar leyenda image_origin honesta en PDPs compiladas
+    // 1. Verificar leyenda image_origin honesta en PDPs compiladas (nunca 'Almacén Durango' sin firma aprobada)
     for sku in &skus {
         let origin = sku.image_origin.as_deref().unwrap_or("");
-        if origin != "durango_real" {
+        let human_verified = sku.human_verified_by.as_deref().unwrap_or("");
+        let approved_durango = origin == "durango_real" && human_verified.starts_with("approved_don_guillermo_");
+        if !approved_durango {
             let pdp_path = dist_dir.join(format!("productos/{}/index.html", sku.slug_es));
             if pdp_path.exists() {
                 let html = fs::read_to_string(&pdp_path).unwrap_or_default();
                 if html.contains("Fotografía real · Durango") || html.contains("Fotografía · Almacén Durango") {
                     return Err(format!(
-                        "V17: SKU {} con image_origin='{}' muestra falsa etiqueta de foto real Durango en {}",
+                        "V18: SKU {} (origin='{}', firma='{}') muestra falsa etiqueta de foto real Durango en {}",
                         sku.id,
                         origin,
+                        human_verified,
                         pdp_path.display()
                     ));
                 }
@@ -128,7 +133,7 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         }
     }
 
-    // 2. Verificar paridad exacta de filtros por area en dist/catalogo/index.html
+    // 2. Verificar paridad exacta 23/23 de filtros por area en dist/catalogo/index.html
     let cat_html_path = dist_dir.join("catalogo/index.html");
     if cat_html_path.exists() {
         let cat_html = fs::read_to_string(&cat_html_path).unwrap_or_default();
@@ -144,28 +149,36 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
                 area_sum += count;
             }
         }
-        if found_all != public_count || area_sum != public_count {
+        let expected_total = skus.len();
+        if found_all != expected_total || area_sum != expected_total {
             return Err(format!(
-                "V17: Paridad de filtros rota en dist/catalogo/index.html (all={}, sum_areas={}, public_ssot={})",
-                found_all, area_sum, public_count
+                "V18: Paridad 23/23 de filtros rota en dist/catalogo/index.html (all={}, sum_areas={}, ssot={})",
+                found_all, area_sum, expected_total
             ));
         }
     }
 
-    // 3. Verificar cero fuga rfq_list_only en dist/bombeo/index.html
-    let pump_html_path = dist_dir.join("bombeo/index.html");
-    if pump_html_path.exists() {
-        let pump_html = fs::read_to_string(&pump_html_path).unwrap_or_default();
-        for rfq_id in &rfq_only_ids {
-            let needle = format!("data-sf-sku=\"{}\"", rfq_id);
-            if pump_html.contains(&needle) {
-                return Err(format!(
-                    "V17: Fuga de SKU rfq_list_only '{}' como tarjeta publica en dist/bombeo/index.html",
-                    rfq_id
-                ));
-            }
+    // 3. Verificar que /flotacion/ renderiza >= 1 tarjeta visible (INV-ERG-40)
+    let flot_html_path = dist_dir.join("flotacion/index.html");
+    if flot_html_path.exists() {
+        let flot_html = fs::read_to_string(&flot_html_path).unwrap_or_default();
+        if !flot_html.contains("data-sf-sku=") {
+            return Err("V18: dist/flotacion/index.html no renderiza ninguna tarjeta visible (data-sf-sku)".to_string());
         }
     }
+
+    // 4. V18 Higiene visual movil PDP y bandeja limpia (sin max-height: 150px ni fallback || 15)
+    let slug_css = fs::read_to_string(site_root.join("src/styles/productSlugSolar.css")).unwrap_or_default();
+    let qcard = fs::read_to_string(site_root.join("src/components/ProductQuickCard.astro")).unwrap_or_default();
+    if slug_css.contains("max-height: 150px") || qcard.contains("max-height: 150px") {
+        return Err("V18: ProductQuickCard / productSlugSolar.css no deben mutilar el visor PDP movil con max-height: 150px".to_string());
+    }
+    let sf_card = fs::read_to_string(site_root.join("src/components/ProductStorefrontCard.astro")).unwrap_or_default();
+    if sf_card.contains("|| 15") {
+        return Err("V18: ProductStorefrontCard.astro no debe inyectar masa sintetica '|| 15'".to_string());
+    }
+
+    let _ = (public_count, &rfq_only_ids);
 
     Ok(())
 }

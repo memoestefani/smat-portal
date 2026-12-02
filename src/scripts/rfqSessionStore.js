@@ -17,6 +17,7 @@ import {
   decodeRfqSharePayload,
   encodeRfqSharePayload,
 } from './rfqShareCodec.js';
+import { buildLineKey, normalizeCartLineItem } from './cartLineResolver.js';
 export { EPHEMERAL_TELEMETRY_KEY };
 
 export const RFQ_SESSION_STORAGE_KEY = 'smat_rfq_session_v3';
@@ -50,22 +51,7 @@ const CIRCUIT_TO_STATION = Object.freeze({
  * @param {Record<string, any>} [raw={}]
  */
 function normalizeItem(raw = {}) {
-  const skuId = String(raw.skuId || raw.id || raw.code || '').trim().toUpperCase();
-  if (!skuId) return null;
-  return {
-    id: skuId,
-    skuId,
-    variantId: String(raw.variantId || '').trim(),
-    size: String(raw.size || '').trim(),
-    nameEs: String(raw.nameEs || raw.name_es || `Familia ${skuId}`).trim(),
-    nameEn: String(raw.nameEn || raw.name_en || `Family ${skuId}`).trim(),
-    circuit: String(raw.circuit || 'bombeo').trim().toLowerCase(),
-    material: String(raw.material || 'Cr27 ASTM A532').trim(),
-    unitWeightKg: Math.max(0.1, Number(raw.unitWeightKg ?? raw.weight_kg ?? 12.0)),
-    qty: Math.max(1, Math.min(999, Math.round(Number(raw.qty) || 1))),
-    stockRegime: String(raw.stockRegime || raw.stock_regime || 'cotizacion_directa').trim(),
-    criticalityMode: String(raw.criticalityMode || '').toUpperCase() === 'STOCK_SS' ? 'STOCK_SS' : 'PARO_DE_LINEA',
-  };
+  return normalizeCartLineItem(raw);
 }
 
 /**
@@ -390,15 +376,21 @@ export function upsertSessionItem(rawItem = {}) {
   const item = normalizeItem(rawItem);
   if (!item) return loadRfqSession();
   const items = [...loadRfqSession().items];
-  const idx = items.findIndex((i) => i.id === item.id);
-  if (idx >= 0) items[idx] = { ...items[idx], ...item, qty: items[idx].qty + item.qty };
+  const idx = items.findIndex((i) => (i.lineKey || buildLineKey(i) || i.id) === item.lineKey);
+  if (idx >= 0) items[idx] = { ...items[idx], ...item, qty: Math.min(999, items[idx].qty + item.qty) };
   else items.push(item);
   return saveRfqSession({ items });
 }
 
-export function removeSessionItem(skuOrId = '') {
-  const id = String(skuOrId || '').trim().toUpperCase();
-  return saveRfqSession({ items: loadRfqSession().items.filter((i) => i.id !== id && i.skuId !== id) });
+export function removeSessionItem(skuOrLineKey = '') {
+  const target = String(skuOrLineKey || '').trim().toUpperCase();
+  if (!target) return loadRfqSession();
+  const current = loadRfqSession();
+  const matchesLineKey = current.items.some((i) => (i.lineKey || buildLineKey(i)) === target);
+  const nextItems = matchesLineKey
+    ? current.items.filter((i) => (i.lineKey || buildLineKey(i)) !== target)
+    : current.items.filter((i) => i.id !== target && i.skuId !== target);
+  return saveRfqSession({ items: nextItems });
 }
 
 export function clearRfqSession() {

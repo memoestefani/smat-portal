@@ -9,12 +9,9 @@
  *     cuando `mode === 'standalone'`.
  */
 import MetrologyLabCore from '../cores/MetrologyLabCore.astro';
-import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
-import SharePurchasing from '../SharePurchasing.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
-import rolesData from '../../../data/roles.json';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
@@ -36,18 +33,11 @@ const processPriorityOrder: Record<string, number> = {
   'SMAT-LAB-TAMIZ-E11': 4,
   'SMAT-LAB-PLATO-TENT': 5,
 };
-const controlPublicSkus = getVerticalCatalogSubset('control').sort(
+const controlPublicSkus = controlAllSkus.sort(
   (a, b) => (processPriorityOrder[a.id] ?? 99) - (processPriorityOrder[b.id] ?? 99)
 );
-const controlRfqSkus = controlAllSkus.filter((s) => s.catalog_visibility === 'rfq_list_only');
+const controlRfqSkus: any[] = [];
 
-const ctrlVertical = rolesData.verticals.find((v) => v.id === 'control_procesos');
-const marcyRole = ctrlVertical?.capex?.find((r) => r.role_id === 'balanza_marcy');
-const batchRole = ctrlVertical?.capex?.find((r) => r.role_id === 'filtro_batch_lab');
-const tamizRole = ctrlVertical?.opex?.find((r) => r.role_id === 'tamices_laboratorio');
-
-const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
-const classifHref = isEs ? '/clasificacion/#marcy-3cup-cyclone-calculator' : '/en/classification/#marcy-3cup-cyclone-calculator';
 const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pulp-density-scale/';
 ---
 
@@ -113,137 +103,18 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
             <MetrologyLabCore locale={locale} showRoleSelectors={false} panelClass="metrology-core-standalone" />
 
             <div class="met-calc-footer">
-              <a id="met-quote-cta" href={`${quoteBase}?circuito=control_procesos&equipo=balanza_marcy#rfq`} class="btn btn-primary smat-buy-cta smat-tap-btn">
-                {isEs ? 'Cotizar con esta Calibración Metrológica →' : 'Quote With This Metrology Calibration →'}
+              <a
+                id="met-quote-cta"
+                href={`${marcySkuHref}?serie=1000ml&mat=SS304&qty=1`}
+                class="btn btn-primary smat-buy-cta smat-tap-btn"
+                data-pdp-variant-bridge="control"
+              >
+                {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
               </a>
               <button type="button" class="btn btn-outline smat-tap-btn" data-add-calculated-kit="control">
                 {isEs ? '+ Agregar kit de control a cotización' : '+ Add control kit to quote'}
               </button>
             </div>
-          </div>
-        </details>
-
-        <details class="metrology-circuit-drawer smat-mb-md" id="metrology-equipment-drawer">
-          <summary class="metrology-circuit-drawer-summary">
-            <span>
-              <strong>
-                {isEs
-                  ? 'Fichas de Equipos (Balanza Marcy, Prensa de Laboratorio, Tamices ASTM) y Accesos Directos'
-                  : 'Equipment Sheets (Marcy Scale, Batch Filter, ASTM Sieves) & Cross-Circuit Links'}
-              </strong>
-            </span>
-            <span class="badge badge-copper">{isEs ? 'VER FICHAS ▾' : 'VIEW SHEETS ▾'}</span>
-          </summary>
-
-          <div class="met-calc-footer smat-mt-sm">
-            <a id="met-pump-precal-cta" href={`${quoteBase}?circuito=bombeo#rfq`} class="btn btn-outline">
-              {isEs ? 'Pre-calibrar Bomba con esta Densidad →' : 'Pre-Size Slurry Pump with This Density →'}
-            </a>
-            <a href={classifHref} class="btn btn-outline">
-              {isEs ? 'Ver Balance 3 Vasos en Clasificación →' : 'View 3-Cup Cyclone Balance →'}
-            </a>
-          </div>
-
-          <div class="metrology-segmented-bar smat-mt-sm" role="tablist" aria-label={isEs ? 'Equipos de laboratorio metalúrgico' : 'Metallurgical lab equipment'}>
-            <button type="button" class="metrology-seg-btn is-active" data-met-station-tab="1" aria-selected="true">
-              {isEs ? '1. Balanza Marcy (Ss / %Cw)' : '1. Marcy Scale (Ss / %Cw)'}
-            </button>
-            <button type="button" class="metrology-seg-btn" data-met-station-tab="2" aria-selected="false">
-              {isEs ? '2. Prensa de Laboratorio (60–100 psi)' : '2. Lab Batch Filter (60–100 psi)'}
-            </button>
-            <button type="button" class="metrology-seg-btn" data-met-station-tab="3" aria-selected="false">
-              {isEs ? '3. Tamices ASTM E11 / √2' : '3. ASTM E11 Sieves / √2'}
-            </button>
-          </div>
-
-          <div class="control-equipment-grid">
-            <article id={isEs ? 'balanza-marcy' : 'marcy-scale'} class="card control-block" data-instrument-card="1">
-              <div class="control-block-header">
-                <span class="badge badge-copper">{isEs ? 'DENSIDAD DE PULPA • 12 ANILLOS' : 'PULP DENSITY • 12 DIAL RINGS'}</span>
-                <h2>{isEs ? 'Balanza Marcy de Densidad de Pulpa y % de Sólidos' : 'Marcy Pulp Density & % Solids Scale'}</h2>
-                <p class="block-lead">
-                  {isEs
-                    ? 'Medición gravimétrica en planta concentradora con vaso de 1000 cm³ y carátulas intercambiables calibradas según gravedad específica del mineral (Ss 2.2 a 4.4).'
-                    : 'Gravimetric concentrator measurement with 1000 cm³ cup and interchangeable dial rings calibrated to ore specific gravity (Ss 2.2–4.4).'}
-                </p>
-              </div>
-              <TechnicalDiagrams diagram="marcy" lang={lang} />
-              <div class="specs-strip">
-                <div><strong>{isEs ? 'Capacidad:' : 'Cup Volume:'}</strong> {isEs ? '1000 cm³ (Acero Inox 304 / Acrílico)' : '1000 cm³ (304 Stainless / Acrylic)'}</div>
-                <div><strong>{isEs ? 'Anillos:' : 'Dials:'}</strong> {isEs ? '12 Carátulas (Ss 2.2 a 4.4)' : '12 Dials (SG 2.2 to 4.4)'}</div>
-                {marcyRole?.decision_criteria && (
-                  <div><strong>{isEs ? 'Regla:' : 'Rule:'}</strong> {isEs ? marcyRole.decision_criteria.metallurgy_rule_es : marcyRole.decision_criteria.metallurgy_rule_en}</div>
-                )}
-              </div>
-              <div class="control-actions">
-                <a href={marcySkuHref} class="btn btn-primary">{isEs ? 'Ver Ficha SKU Balanza Marcy →' : 'View Marcy Scale SKU →'}</a>
-                <button type="button" class="btn btn-outline" data-add-tray-sku="SMAT-LAB-MARCY-1000" data-tray-circuit="control_procesos">{isEs ? '+ Cotización' : '+ Quote'}</button>
-              </div>
-            </article>
-
-            <article id={isEs ? 'filtro-batch' : 'batch-filter'} class="card control-block ctrl-hidden-tab" data-instrument-card="2">
-              <div class="control-block-header">
-                <span class="badge badge-copper">{isEs ? 'MUESTREO DE LABORATORIO • 60–100 PSI' : 'LAB SAMPLE DEWATERING • 60–100 PSI'}</span>
-                <h2>{isEs ? 'Prensa de Laboratorio Neumática' : 'Laboratory Batch Pressure Filter'}</h2>
-                <p class="block-lead">
-                  {isEs
-                    ? 'Desaguado neumático rápido de muestras metalúrgicas para control de humedad y preparación hacia batería de tamizado ASTM E11.'
-                    : 'Fast pneumatic dewatering of metallurgical samples for residual cake moisture testing and ASTM E11 sieve preparation.'}
-                </p>
-              </div>
-              <TechnicalDiagrams diagram="batch_filter" lang={lang} />
-              <div class="specs-strip">
-                <div><strong>{isEs ? 'Presión:' : 'Pressure:'}</strong> {isEs ? '60–100 psi neumáticos' : '60–100 psi pneumatic'}</div>
-                <div><strong>{isEs ? 'Criterio:' : 'Basis:'}</strong> {isEs ? 'Masa mínima representativa para muestreo confiable' : 'Minimum representative sample mass standard'}</div>
-                {batchRole?.decision_criteria && (
-                  <div><strong>{isEs ? 'Regla:' : 'Rule:'}</strong> {isEs ? batchRole.decision_criteria.metallurgy_rule_es : batchRole.decision_criteria.metallurgy_rule_en}</div>
-                )}
-              </div>
-              <div class="control-actions">
-                <a href={`${quoteBase}?circuito=control_procesos&equipo=filtro_batch_lab#rfq`} class="btn btn-primary">{isEs ? 'Cotizar Prensa de Laboratorio →' : 'Quote Batch Filter →'}</a>
-                <button type="button" class="btn btn-outline" data-add-tray-sku="SMAT-LAB-FILTRO-BATCH" data-tray-circuit="control_procesos">{isEs ? '+ Cotización' : '+ Quote'}</button>
-              </div>
-            </article>
-
-            <article id={isEs ? 'tamices-astm' : 'astm-sieves'} class="card control-block ctrl-hidden-tab" data-instrument-card="3">
-              <div class="control-block-header">
-                <span class="badge badge-copper">{isEs ? 'GRANULOMETRÍA P80 • ASTM E11 / ISO 3310' : 'P80 PARTICLE SIZING • ASTM E11 / ISO 3310'}</span>
-                <h2>{isEs ? 'Tamices de Laboratorio Certificados ASTM E11 y Tamizadores' : 'Certified ASTM E11 Test Sieves & Shakers'}</h2>
-                <p class="block-lead">
-                  {isEs
-                    ? 'Tamices con malla tejida de precisión y marco embutido en Bronce o Acero Inoxidable (8" y 12") para control granulométrico P80.'
-                    : 'Precision woven-wire test sieves with seamless Bronze or Stainless Steel frames (8" and 12") for tight P80 control.'}
-                </p>
-              </div>
-              <TechnicalDiagrams diagram="sieves" lang={lang} />
-              <div class="specs-strip">
-                <div><strong>{isEs ? 'Aberturas:' : 'Aperture Range:'}</strong> 5" (125 mm) – #635 (20 µm) √2</div>
-                <div><strong>{isEs ? 'Marcos:' : 'Frames:'}</strong> 8" / 12" Acero Inox 304/316 o Bronce</div>
-                {tamizRole?.decision_criteria && (
-                  <div><strong>{isEs ? 'Regla:' : 'Rule:'}</strong> {isEs ? tamizRole.decision_criteria.metallurgy_rule_es : tamizRole.decision_criteria.metallurgy_rule_en}</div>
-                )}
-              </div>
-              <div class="control-actions">
-                <a href={`${quoteBase}?circuito=control_procesos&equipo=tamices_laboratorio#rfq`} class="btn btn-primary">{isEs ? 'Cotizar Tamices ASTM →' : 'Quote ASTM Sieves →'}</a>
-                <button type="button" class="btn btn-outline" data-add-tray-sku="SMAT-LAB-TAMIZ-E11" data-tray-circuit="control_procesos">{isEs ? '+ Cotización' : '+ Quote'}</button>
-              </div>
-            </article>
-          </div>
-
-          <div class="stage2-compact smat-mt-sm" id="stage-2">
-            <SharePurchasing
-              roleTitle={isEs
-                ? 'Paquete de Instrumentación de Control de Procesos (Balanza Marcy + Filtro Batch + Tamices ASTM E11)'
-                : 'Process Control Instrumentation Package (Marcy Scale + Lab Batch Filter + ASTM E11 Sieves)'}
-              specs={isEs
-                ? 'Balanza Marcy vaso 1000 cm³ (12 anillos SG 2.2-4.4), Filtro Presión Batch 100 psi y Tamices ASTM E11'
-                : 'Marcy Scale 1000 cm³ cup (12 dials SG 2.2-4.4), 100 psi Batch Pressure Filter & ASTM E11 Test Sieves'}
-              metallurgy={isEs ? 'Acero Inoxidable 304 / 316 y Bronce sin costuras' : 'Seamless 304 / 316 Stainless Steel & Brass'}
-              series={isEs ? 'Control Metalúrgico SMAT' : 'SMAT Metallurgical Control Line'}
-              roleId="balanza_marcy"
-              circuit="control_procesos"
-              lang={lang}
-            />
           </div>
         </details>
       </div>

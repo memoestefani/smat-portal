@@ -21,7 +21,7 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - ES URL: https://smatminerals.com/productos/lote-humedo-554-bomba-ah/
 - EN URL: https://smatminerals.com/en/products/slurry-pump-554-wet-end-lot/
 - Summary ES: Conjunto completo para bomba de lodos. Incluye impulsor, voluta, cuello de succión y platos en relación 5:5:4.
-- Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, A49, PU] | Reference Mass: 202 kg
+- Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, A49, PU] | Reference Mass: 245 kg
 
 ### SMAT-PUMP-IMP-AH — Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos / Closed 5-Vane Slurry Pump Impeller in 27% High Chrome (A05) / R55 Elastomer
 - ES URL: https://smatminerals.com/productos/impulsor-bomba-lodos-serie-ah/
@@ -33,19 +33,19 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - ES URL: https://smatminerals.com/productos/lainas-succion-y-platos-ah/
 - EN URL: https://smatminerals.com/en/products/throatbush-and-frame-plate-liners/
 - Summary ES: Revestimientos de desgaste para cámara húmeda. Sellan la recirculación interna y protegen la carcasa de bomba.
-- Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, PU, A49] | Reference Mass: 44 kg
+- Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, PU, A49] | Reference Mass: 96.2 kg
 
-### SMAT-PUMP-EXPELLER-KIT — Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa Cerámica) / Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + Ceramic Shaft Sleeve)
+### SMAT-PUMP-EXPELLER-KIT — Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa C21 Inox 420) / Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + C21 420 SS Shaft Sleeve)
 - ES URL: https://smatminerals.com/productos/kit-sellado-seco-expeller-ah/
 - EN URL: https://smatminerals.com/en/products/expeller-centrifugal-dry-seal-kit/
-- Summary ES: Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor y camisa cerámica de larga vida.
-- Configurations: Sizes [3x2, 4x3, 6x4, 8x6] | Materials [A05, C21, A49] | Reference Mass: 46.7 kg
+- Summary ES: Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor A05 y camisa protectora en acero inoxidable 420 templado (C21).
+- Configurations: Sizes [3x2, 4x3, 6x4, 8x6] | Materials [A05, C21, A49] | Reference Mass: 24 kg
 
 ### SMAT-PUMP-BRG-005M — Cartucho de Rodamientos Completo (Serie 005M) con Eje SAE 4140 y Sellos Laberinto / Complete Bearing Assembly Cartridge (005M) with SAE 4140 Shaft & Labyrinth Seals
 - ES URL: https://smatminerals.com/productos/cartucho-rodamientos-005m/
 - EN URL: https://smatminerals.com/en/products/bearing-assembly-cartridge-005m/
 - Summary ES: Cartucho completo de rodamientos serie 005M con flecha SAE 4140. Se instala en cuna existente en 45 minutos.
-- Configurations: Sizes [4x3, 6x4, 8x6] | Materials [SAE4140] | Reference Mass: 54 kg
+- Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [SAE4140] | Reference Mass: 117 kg
 
 ### SMAT-CYC-D6-D20 — Hidrociclón Completo (D6 a D20) y Boquillas Ápex / Vortex Finder en Carburo de Silicio (SiC) / Complete Hydrocyclone Assembly (D6 to D20) & Sintered Silicon Carbide (SiC) Apex / Vortex Spigots
 - ES URL: https://smatminerals.com/productos/hidrociclon-completo-y-boquillas-d6-d20/
@@ -65,41 +65,35 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - Summary ES: Placas de polipropileno para 16 bar y lonas filtrantes calandradas. Reducen humedad de torta debajo de 14%.
 - Configurations: Sizes [800x800, 1000x1000, 1200x1200, 1500x1500] | Materials [PP, PU] | Reference Mass: 48 kg
 
-### SMAT-FLOT-MECH-18SP — Mecanismo Suspendido de Flotación y Acondicionamiento (#18 SP / #24 / #30) / Suspended Flotation & Conditioning Mechanism (#18 SP / #24 / #30)
-- ES URL: https://smatminerals.com/productos/mecanismo-suspendido-flotacion-18sp/
-- EN URL: https://smatminerals.com/en/products/suspended-flotation-mechanism-18sp/
-- Summary ES: Mecanismo suspendido y kit rotor-estator en poliuretano para celdas #18 SP, #24 y #30. Encaja sin obra civil.
-- Configurations: Sizes [50ft, 100ft, 200ft, 300ft] | Materials [PU, R55] | Reference Mass: 185 kg
-
-### SMAT-LAB-VASO-1000 — Vaso Calibrado de 1000 mL en Acero Inoxidable 304 / Acrílico para Balanza Marcy / 1000 mL Calibrated 304 Stainless Steel / Acrylic Cup for Marcy Pulp Scale
+### SMAT-LAB-VASO-1000 — Vaso Tarado de 1,000 mL en Acero Inoxidable 304 para Balanza Marcy / 1,000 mL Calibrated 304 Stainless Steel Marcy Pulp Density Vessel
 - ES URL: https://smatminerals.com/productos/vaso-balanza-marcy-1000ml/
 - EN URL: https://smatminerals.com/en/products/marcy-scale-cup-1000ml/
-- Summary ES: Vaso calibrado de 1000 mL en Acero Inox 304 o acrílico. Permite muestreos rápidos de pulpa en planta.
-- Configurations: Sizes [1000ml] | Materials [INOX304, PU] | Reference Mass: 1.2 kg
+- Summary ES: Vaso calibrado de 1000 mL en Acero Inoxidable 304 con ranuras de enrase. Permite muestreos rápidos de pulpa en planta.
+- Configurations: Sizes [1000ml] | Materials [INOX304] | Reference Mass: 1.2 kg
 
-### SMAT-LAB-TAMIZ-E11 — Tamices de Prueba Certificados ASTM E11 de 8" y 12" (Bronce / Inox) / Certified 8" & 12" ASTM E11 Test Sieves (Brass Frame / Stainless Steel)
+### SMAT-LAB-TAMIZ-E11 — Tamiz de Prueba ASTM E11 de 8" y 12" (Bronce-Bronce, Bronce-Inox o Inox AISI 316, #10–#635) / ASTM E11 Test Sieve 8" & 12" (Brass-Brass, Brass-SS or AISI 316 SS, #10–#635)
 - ES URL: https://smatminerals.com/productos/tamices-certificados-astm-e11/
 - EN URL: https://smatminerals.com/en/products/astm-e11-certified-test-sieves/
 - Summary ES: Tamices de prueba certificados ASTM E11 de 8 y 12 pulgadas. Disponibles en marco de bronce o acero inoxidable.
-- Configurations: Sizes [8in, 12in] | Materials [BRONCE, INOX316L] | Reference Mass: 0.45 kg
+- Configurations: Sizes [8in, 12in] | Materials [BRONCE_BRONCE, BRONCE_INOX, INOX316] | Reference Mass: 0.45 kg
 
-### SMAT-LAB-PLATO-TENT — Plato Cónico de Tentadura Metalúrgico en Acero Inoxidable / Conical Stainless Steel Metallurgical Gold / Sulfide Pan
+### SMAT-LAB-PLATO-TENT — Plato Cónico de Tentadura en Acero Inoxidable 304 (12" / 10") / Conical Gold & Mineral Panning Dish in 304 Stainless Steel (12" / 10")
 - ES URL: https://smatminerals.com/productos/plato-tentadura-metalurgico/
 - EN URL: https://smatminerals.com/en/products/metallurgical-gold-pan/
 - Summary ES: Plato cónico de tentadura en acero inoxidable liso. Ideal para pruebas rápidas de oro libre y sulfuros.
-- Configurations: Sizes [14in, 16in] | Materials [INOX304] | Reference Mass: 0.38 kg
+- Configurations: Sizes [12in, 10in] | Materials [INOX304] | Reference Mass: 0.45 kg
 
 ### SMAT-LAB-PULV-DISC — Discos de Molienda Alto Cromo (Ø 8" y 10") para Pulverizador UA / High-Chrome Grinding Discs (Ø 8" & 10") for UA Pulverizer
 - ES URL: https://smatminerals.com/productos/pulverizador-discos-laboratorio/
 - EN URL: https://smatminerals.com/en/products/laboratory-disc-pulverizer/
 - Summary ES: Juegos de discos de molienda Ø 8 y 10 pulgadas en aleación Alto Cromo. Preparan muestras minerales a malla -200.
-- Configurations: Sizes [8in_set, 10in_set] | Materials [A05, INOX304] | Reference Mass: 115 kg
+- Configurations: Sizes [UA-6, UA-8] | Materials [A05, INOX304] | Reference Mass: null kg
 
-### SMAT-LAB-FILTRO-BATCH — Filtro a Presión Batch de Laboratorio (100 psi) sobre Base Fija / Laboratory Batch Pressure Filter (100 psi) on Fixed Base Frame
+### SMAT-LAB-FILTRO-BATCH — Filtro Batch a Presión 8" (100 psi) con Válvula de Alivio y Empaque Neopreno / 8" Batch Pressure Filter (100 psi) with Relief Valve & Neoprene Gasket
 - ES URL: https://smatminerals.com/productos/filtro-prensa-batch-laboratorio/
 - EN URL: https://smatminerals.com/en/products/laboratory-batch-pressure-filter/
 - Summary ES: Filtro neumático batch de laboratorio hasta 100 psi. Desagua testigos de pulpa de forma rápida y limpia.
-- Configurations: Sizes [100psi] | Materials [INOX304] | Reference Mass: 21.5 kg
+- Configurations: Sizes [8in_100psi] | Materials [ACERO_PINTADO] | Reference Mass: 21.5 kg
 
 ### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2 / Jaw Crusher & Mn18Cr2 Manganese Wear Liners (Project)
 - ES URL: https://smatminerals.com/productos/trituradora-quijada-cono-mn18/
@@ -117,13 +111,13 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - ES URL: https://smatminerals.com/productos/mecanismo-espesador-puente-rastras/
 - EN URL: https://smatminerals.com/en/products/thickener-drive-bridge-rakes/
 - Summary ES: Mecanismo central para espesadores de 6 a 24 metros. Incluye puente motriz, corona SAE 4140 y sistema de levante.
-- Configurations: Sizes [6m, 12m, 24m] | Materials [INOX304, PU] | Reference Mass: 1120 kg
+- Configurations: Sizes [NZS-3.6, NZS-5, NZS-6] | Materials [INOX304, PU] | Reference Mass: 680 kg
 
 ### SMAT-PUMP-VERT-SP — Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos / Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals
 - ES URL: https://smatminerals.com/productos/bomba-vertical-lodos-sumidero-sp/
 - EN URL: https://smatminerals.com/en/products/vertical-cantilever-sump-slurry-pump/
 - Summary ES: Bomba vertical cantilever para cárcamos y sumideros de lodos. Opera sin sellos ni rodamientos sumergidos.
-- Configurations: Sizes [65QV, 100RV, 150SV] | Materials [A05, R55] | Reference Mass: 480 kg
+- Configurations: Sizes [65QV-SP/SPR (48"), 100RV, 150SV] | Materials [A05, R55] | Reference Mass: 480 kg
 
 ================================================================================
 SECTION 3: MINING DISTRICT GUIDES & LOGISTICS COVERAGE (4 GUIDES)

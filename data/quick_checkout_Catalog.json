@@ -34,7 +34,7 @@
       "A49",
       "PU"
     ],
-    "mass_kg": 245.0,
+    "mass_kg": 245,
     "hardness_spec": "Alto Cromo 27% (≥650 HB) / Híbrido Cr27 + Hule R55 (55 Shore A)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -112,10 +112,10 @@
         "PU"
       ],
       "mass_by_size_kg": {
-        "3x2": 52.0,
-        "4x3": 112.0,
-        "6x4": 245.0,
-        "8x6": 640.0,
+        "3x2": 52,
+        "4x3": 112,
+        "6x4": 245,
+        "8x6": 640,
         "10x8": 991.3
       },
       "dimensions_by_size": {
@@ -168,6 +168,12 @@
         "A49": "/images/productos/lote-humedo-554-bomba-ah.webp",
         "R55": "/images/productos/lote-humedo-554-bomba-ah-v2.webp",
         "PU": "/images/productos/lote-humedo-554-bomba-ah-v3.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "R55": true,
+        "A49": false,
+        "PU": false
       }
     },
     "purchase_mode": "configurable",
@@ -210,7 +216,7 @@
       "R55",
       "PU"
     ],
-    "mass_kg": 68.0,
+    "mass_kg": 68,
     "hardness_spec": "≥ 650 HB (58–62 HRC, ASTM A532 Clase III Tipo A)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -263,6 +269,12 @@
         "src": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
         "caption_es": "Impulsor moldeado en hule natural R55 para pulpa fina",
         "caption_en": "Molded R55 natural rubber impeller for fine slurry duty"
+      },
+      {
+        "slot": "v3",
+        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3.webp",
+        "caption_es": "Verificación metalúrgica XRF (27.209% Cr · >=650 HB) sobre impulsor A05",
+        "caption_en": "XRF metallurgical verification (27.209% Cr · >=650 HB) on A05 impeller"
       }
     ],
     "short_title_es": "Impulsor Cerrado 5 Álabes A05 (Cr27) / R55 · Serie AH",
@@ -290,8 +302,8 @@
       "mass_by_size_kg": {
         "3x2": 12.2,
         "4x3": 23.6,
-        "6x4": 68.0,
-        "8x6": 186.0,
+        "6x4": 68,
+        "8x6": 186,
         "10x8": 353.8
       },
       "dimensions_by_size": {
@@ -344,6 +356,12 @@
         "A49": "/images/productos/impulsor-bomba-lodos-serie-ah.webp",
         "R55": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
         "PU": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "A49": false,
+        "R55": true,
+        "PU": false
       }
     },
     "purchase_mode": "configurable",
@@ -436,8 +454,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/lainas-succion-y-platos-ah.webp",
-        "caption_es": "Voluta y plato de succión rectificados en guacal de embarque",
-        "caption_en": "Precision-machined volute and throatbush in shipping crate"
+        "caption_es": "Plato de marco y forro de succión (FPL + Cuello) rectificados en guacal de embarque",
+        "caption_en": "Precision-machined frame plate liner (FPL) and throatbush insert in shipping crate"
       },
       {
         "slot": "r55",
@@ -531,11 +549,23 @@
         "A49": "/images/productos/lainas-succion-y-platos-ah.webp",
         "R55": "/images/productos/lainas-succion-y-platos-ah-r55.webp",
         "PU": "/images/productos/lainas-succion-y-platos-ah-v3.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "R55": true,
+        "PU": false,
+        "A49": false
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "search_aliases_es": [
+      "Laina succión",
+      "Laina motriz",
+      "Cuello de succión",
+      "Plato FPL"
+    ]
   },
   {
     "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -585,7 +615,7 @@
       "C21",
       "A49"
     ],
-    "mass_kg": 24.0,
+    "mass_kg": 24,
     "hardness_spec": "Expulsor Cr27 A05 (≥58 HRC) + Camisa Eje Acero Inox 420 Templado C21 (HVOF opcional)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -663,7 +693,7 @@
       "mass_by_size_kg": {
         "3x2": 7.2,
         "4x3": 10.2,
-        "6x4": 24.0,
+        "6x4": 24,
         "8x6": 53.1
       },
       "dimensions_by_size": {
@@ -706,6 +736,11 @@
         "A05": "/images/productos/kit-sellado-seco-expeller-ah.webp",
         "C21": "/images/productos/kit-sellado-seco-expeller-ah-v3.webp",
         "A49": "/images/productos/kit-sellado-seco-expeller-ah-v2.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "C21": true,
+        "A49": true
       }
     },
     "purchase_mode": "configurable",
@@ -742,7 +777,7 @@
     "available_materials": [
       "SAE4140"
     ],
-    "mass_kg": 117.0,
+    "mass_kg": 117,
     "hardness_spec": "Eje bonificado SAE 4140 (280–320 HB) + Rodamientos cónicos ISO 281 (60–62 HRC) + Sellos laberinto",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -817,9 +852,9 @@
         "SAE4140"
       ],
       "mass_by_size_kg": {
-        "3x2": 34.0,
+        "3x2": 34,
         "4x3": 62.6,
-        "6x4": 117.0,
+        "6x4": 117,
         "8x6": 181.4,
         "10x8": 408.2
       },
@@ -858,6 +893,9 @@
       },
       "photo_by_material": {
         "SAE4140": "/images/productos/cartucho-rodamientos-005m.webp"
+      },
+      "photo_is_exact_material": {
+        "SAE4140": true
       }
     },
     "purchase_mode": "configurable",
@@ -1013,6 +1051,11 @@
         "A05": "/images/productos/paquete-casado-bomba-hidrociclon.webp",
         "SiC": "/images/productos/paquete-casado-bomba-hidrociclon.webp",
         "R55": "/images/productos/paquete-casado-bomba-hidrociclon.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "SiC": false,
+        "R55": true
       }
     },
     "purchase_mode": "configurable",
@@ -1200,6 +1243,12 @@
         "PU": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp",
         "R55": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp",
         "A05": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp"
+      },
+      "photo_is_exact_material": {
+        "SiC": false,
+        "PU": false,
+        "R55": true,
+        "A05": true
       }
     },
     "purchase_mode": "configurable",
@@ -1276,8 +1325,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/mallas-finas-uretano-th48-30.webp",
-        "caption_es": "Panel de cribado fino de alta área abierta en poliuretano",
-        "caption_en": "High open-area fine screening panel in abrasion-resistant urethane"
+        "caption_es": "Panel de malla fina en poliuretano colado para criba vibratoria de alta frecuencia",
+        "caption_en": "Cast polyurethane fine-aperture tensioned screen panel for high-frequency sizing"
       }
     ],
     "short_title_es": "Malla Fina Poliuretano Alta Frecuencia TH48-30",
@@ -1319,11 +1368,19 @@
       "photo_by_material": {
         "PU": "/images/productos/mallas-finas-uretano-th48-30.webp",
         "R55": "/images/productos/mallas-finas-uretano-th48-30.webp"
+      },
+      "photo_is_exact_material": {
+        "PU": true,
+        "R55": true
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "diagrama_cad",
-    "human_verified_by": "pendiente_don_guillermo"
+    "image_origin": "referencia_tecnica",
+    "human_verified_by": "pendiente_don_guillermo",
+    "search_aliases_es": [
+      "Mallas autolimpiables",
+      "Malla fina poliuretano"
+    ]
   },
   {
     "id": "SMAT-SCR-MOD-1X1",
@@ -1457,11 +1514,19 @@
       "photo_by_material": {
         "PU": "/images/productos/modulos-poliuretano-1x1-pin-camisa.webp",
         "R55": "/images/productos/modulos-poliuretano-1x1-pin-camisa.webp"
+      },
+      "photo_is_exact_material": {
+        "PU": true,
+        "R55": true
       }
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "search_aliases_es": [
+      "Mallas autolimpiables",
+      "Módulo poliuretano 1x1"
+    ]
   },
   {
     "id": "SMAT-FILT-CLOTH-PLATE",
@@ -1644,6 +1709,10 @@
       "photo_by_material": {
         "PP": "/images/productos/lonas-y-placas-filtro-prensa-16bar.webp",
         "PU": "/images/productos/lonas-y-placas-filtro-prensa-16bar.webp"
+      },
+      "photo_is_exact_material": {
+        "PP": true,
+        "PU": true
       }
     },
     "purchase_mode": "configurable",
@@ -1789,10 +1858,14 @@
       "photo_by_material": {
         "INOX304": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp",
         "A05": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true,
+        "A05": true
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "diagrama_cad",
+    "image_origin": "referencia_tecnica",
     "human_verified_by": "pendiente_don_guillermo"
   },
   {
@@ -1840,7 +1913,7 @@
       "PU",
       "R55"
     ],
-    "mass_kg": 185.0,
+    "mass_kg": 185,
     "mass_is_estimate": true,
     "hardness_spec": "Poliuretano Colado 85 Shore A / Elastómero R55 (60 Shore A) + Eje en Acero 4140 Rectificado",
     "niosh_mode": "HOIST_REQUIRED",
@@ -1880,8 +1953,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
-        "caption_es": "Vista técnica de mecanismo suspendido con rotor, flecha y tubo tiro",
-        "caption_en": "Technical diagram of suspended flotation mechanism rotor & shaft"
+        "caption_es": "Puente motriz suspendido y árbol agitador para celda / tanque de flotación",
+        "caption_en": "Suspended drive bridge and agitator shaft assembly for flotation / conditioning cell"
       },
       {
         "slot": "v2",
@@ -1911,11 +1984,11 @@
         "R55"
       ],
       "mass_by_size_kg": {
-        "#18 SP": 185.0,
-        "#24": 340.0,
-        "#30": 620.0,
-        "Celda Tanque 6×6 ft": 1450.0,
-        "Celda Tanque 9×9 ft": 2850.0
+        "#18 SP": 185,
+        "#24": 340,
+        "#30": 620,
+        "Celda Tanque 6×6 ft": 1450,
+        "Celda Tanque 9×9 ft": 2850
       },
       "dimensions_by_size": {
         "#18 SP": {
@@ -1957,11 +2030,20 @@
       "photo_by_material": {
         "PU": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
         "R55": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp"
+      },
+      "photo_is_exact_material": {
+        "PU": true,
+        "R55": true
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "diagrama_cad",
-    "human_verified_by": "pendiente_don_guillermo"
+    "image_origin": "embarque_tecnico",
+    "human_verified_by": "pendiente_don_guillermo",
+    "search_aliases_es": [
+      "Reactiveros",
+      "Celda flotación",
+      "Acondicionador"
+    ]
   },
   {
     "id": "SMAT-LAB-MARCY-1000",
@@ -2005,7 +2087,7 @@
       },
       {
         "value": "A05",
-        "label": "KIT-2VASOS — Balanza Marcy + 2 Vasos 1000 cm³ (Inox 304 + Acrílico) para Balance 3 Vasos"
+        "label": "KIT-3VASOS — Balanza Marcy + 2 Vasos Inox 304 (1000 cm³) para Balance Alimentación / Gruesos / Finos"
       }
     ],
     "config_options_en": [
@@ -2015,7 +2097,7 @@
       },
       {
         "value": "A05",
-        "label": "2-CUP-KIT — Marcy Scale + 2 Cups 1000 cm³ (304 SS + Acrylic) for 3-Cup Cyclone Balance"
+        "label": "3-CUP-KIT — Marcy Scale + 2 Stainless 304 Cups (1000 cm³) for 3-Cup Cyclone Balance"
       }
     ],
     "mass_kg": 6.5,
@@ -2106,10 +2188,13 @@
       },
       "photo_by_material": {
         "INOX304": "/images/productos/balanza-marcy.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true
       }
     },
     "purchase_mode": "fixed_unit",
-    "image_origin": "durango_real",
+    "image_origin": "referencia_tecnica",
     "human_verified_by": "pendiente_don_guillermo"
   },
   {
@@ -2146,22 +2231,14 @@
     ],
     "config_options_es": [
       {
-        "value": "A49",
-        "label": "INOX-304 — Vaso de 1000 mL en Acero Inoxidable 304 con Ranuras de Enrase (Molienda / Ciclones)"
-      },
-      {
-        "value": "PU",
-        "label": "ACRILICO-1000 — Vaso de 1000 mL en Acrílico de Alto Impacto Transparente (Flotación / Espesadores)"
+        "value": "INOX304",
+        "label": "INOX-304 — Vaso de 1000 mL en Acero Inoxidable 304 con Ranuras de Enrase"
       }
     ],
     "config_options_en": [
       {
-        "value": "A49",
-        "label": "SS-304 — 1000 mL 304 Stainless Steel Slurry Cup with Overflow Slots (Grinding / Cyclones)"
-      },
-      {
-        "value": "PU",
-        "label": "ACRYLIC-1000 — 1000 mL High-Impact Clear Acrylic Slurry Cup (Flotation / Thickeners)"
+        "value": "INOX304",
+        "label": "SS-304 — 1000 mL 304 Stainless Steel Slurry Cup with Overflow Slots"
       }
     ],
     "mass_kg": 1.2,
@@ -2197,7 +2274,7 @@
         9000
       ]
     },
-    "summary_es": "Vaso calibrado de 1000 mL en Acero Inox 304 o acrílico. Permite muestreos rápidos de pulpa en planta.",
+    "summary_es": "Vaso calibrado de 1000 mL en Acero Inoxidable 304 con ranuras de enrase. Permite muestreos rápidos de pulpa en planta.",
     "summary_en": "Precision 1000 mL cylindrical slurry cup with side overflow slots for rapid sampling of cyclone feed, underflow, and overflow in 3-cup metallurgical mass balances.",
     "gallery_webp": [
       {
@@ -2219,7 +2296,7 @@
         "caption_en": "Precision 1,000 ml overflow ports on upper rim"
       }
     ],
-    "short_title_es": "Vaso Calibrado Inox 304 / Acrílico 1000 mL Marcy",
+    "short_title_es": "Vaso Calibrado Inox 304 de 1000 mL para Balanza Marcy",
     "short_title_en": "1000 mL Calibrated 304 Stainless Cup for Marcy Scale",
     "compat_short_es": "Vaso tarado 1000.0 g con ranuras laterales de enrase",
     "compat_short_en": "Calibrated 1000.0 g Tare Cup with Overflow Slots",
@@ -2252,6 +2329,9 @@
       },
       "photo_by_material": {
         "INOX304": "/images/productos/vaso-balanza-marcy-1000ml.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true
       }
     },
     "purchase_mode": "fixed_unit",
@@ -2351,20 +2431,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/tamices-certificados-astm-e11.webp",
-        "caption_es": "Tamiz certificado ASTM E11 de 8 pulgadas en bronce",
-        "caption_en": "8-inch ASTM E11 certified brass test sieve"
-      },
-      {
-        "slot": "v2",
-        "src": "/images/productos/tamices-certificados-astm-e11-v2.webp",
-        "caption_es": "Malla #30 serie Tyler / ASTM E11 para corte P80",
-        "caption_en": "No. 30 mesh Tyler / ASTM E11 sieve for P80 control"
-      },
-      {
-        "slot": "v3",
-        "src": "/images/productos/tamices-certificados-astm-e11-v3.webp",
-        "caption_es": "Placa de identificación e integridad de soldadura en malla",
-        "caption_en": "Serial identification plate and perimeter mesh solder"
+        "caption_es": "Detalle de malla tejida ASTM E11 en bronce (fotografía de conjunto completo en curso)",
+        "caption_en": "ASTM E11 brass woven-wire sieve mesh detail (full unit studio shoot pending)"
       }
     ],
     "short_title_es": "Tamiz ASTM E11 (8\" y 12\" · Bronce / Inox 316)",
@@ -2418,11 +2486,16 @@
       "photo_by_material": {
         "BRONCE_BRONCE": "/images/productos/tamices-certificados-astm-e11.webp",
         "BRONCE_INOX": "/images/productos/tamices-certificados-astm-e11.webp",
-        "INOX316": "/images/productos/tamices-certificados-astm-e11-v2.webp"
+        "INOX316": "/images/productos/tamices-certificados-astm-e11.webp"
+      },
+      "photo_is_exact_material": {
+        "BRONCE_BRONCE": true,
+        "BRONCE_INOX": true,
+        "INOX316": false
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "durango_real",
+    "image_origin": "referencia_tecnica",
     "human_verified_by": "pendiente_don_guillermo"
   },
   {
@@ -2553,6 +2626,9 @@
       },
       "photo_by_material": {
         "INOX304": "/images/productos/tamizador-mecanico-laboratorio.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true
       }
     },
     "purchase_mode": "fixed_unit",
@@ -2579,8 +2655,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Plato Cónico de Tentadura 12\" en Acero Inoxidable (y 10\" esmaltado)",
-    "title_en": "Conical Gold & Mineral Panning Dish 12\" in Stainless Steel (10\" enamel opt.)",
+    "title_es": "Plato Cónico de Tentadura en Acero Inoxidable 304 (12\" / 10\")",
+    "title_en": "Conical Gold & Mineral Panning Dish in 304 Stainless Steel (12\" / 10\")",
     "coupled_pair_sku": "SMAT-LAB-VASO-1000",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -2593,22 +2669,22 @@
     ],
     "config_options_es": [
       {
-        "value": "PU",
-        "label": "POLIMERO-14IN — Plato de Tentadura Negro/Azul Antirreflejo Ø 14\" (355 mm) con 3 Riflas"
+        "value": "INOX304",
+        "label": "INOX-304-12 — Plato Cónico de Tentadura 12\" (305 mm) en Acero Inoxidable 304"
       },
       {
-        "value": "R55",
-        "label": "HULE- ESTRIADO — Plato de Tentadura en Hule Natural Vulcanizado para Inspección de Sulfuros"
+        "value": "INOX304_10",
+        "label": "INOX-304-10 — Plato Cónico de Tentadura 10\" (254 mm) en Acero Inoxidable 304"
       }
     ],
     "config_options_en": [
       {
-        "value": "PU",
-        "label": "POLYMER-14IN — Matte Black/Blue Ø 14\" (355 mm) Panning Dish with 3 Rougher Riffles"
+        "value": "INOX304",
+        "label": "SS304-12 — 12\" (305 mm) Conical Gold & Mineral Panning Dish in 304 SS"
       },
       {
-        "value": "R55",
-        "label": "RUBBER-RIFFLED — Vulcanized Natural Rubber Panning Dish for Sulfide Tailings Inspection"
+        "value": "INOX304_10",
+        "label": "SS304-10 — 10\" (254 mm) Conical Gold & Mineral Panning Dish in 304 SS"
       }
     ],
     "mass_kg": 0.45,
@@ -2666,11 +2742,11 @@
         "caption_en": "Balanced conical dish profile for assay washing"
       }
     ],
-    "short_title_es": "Plato de Tentadura 12\" Inox / 10\" Esmaltado",
-    "short_title_en": "Conical Panning Dish 12\" SS / 10\"",
-    "compat_short_es": "Diámetros 12\" (Inox) y 10\" (Esmaltado) · Peso ligero < 0.5 kg",
-    "compat_short_en": "12\" (SS) & 10\" (Enamel) · Lightweight < 0.5 kg",
-    "hardness_spec_en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish",
+    "short_title_es": "Plato de Tentadura Inox 304 (12\" / 10\")",
+    "short_title_en": "Conical Panning Dish 304 SS (12\" / 10\")",
+    "compat_short_es": "Diámetros 12\" y 10\" en Acero Inox 304 · Peso ligero < 0.5 kg",
+    "compat_short_en": "12\" and 10\" 304 Stainless Steel · Lightweight < 0.5 kg",
+    "hardness_spec_en": "Calibrated 304 Stainless Steel sheet resistant to slurry acids",
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
@@ -2701,11 +2777,14 @@
       "metallurgy_by_material": {
         "INOX304": {
           "es": "Lámina calibrada de Acero Inoxidable 304 resistente a ácidos de pulpa",
-          "en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish"
+          "en": "Calibrated 304 Stainless Steel sheet resistant to slurry acids"
         }
       },
       "photo_by_material": {
         "INOX304": "/images/productos/plato-tentadura-metalurgico.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true
       }
     },
     "purchase_mode": "fixed_unit",
@@ -2836,6 +2915,10 @@
       "photo_by_material": {
         "A05": "/images/productos/pulverizador-discos-laboratorio.webp",
         "INOX304": "/images/productos/pulverizador-discos-laboratorio.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "INOX304": true
       }
     },
     "purchase_mode": "configurable",
@@ -2984,6 +3067,9 @@
       },
       "photo_by_material": {
         "ACERO_PINTADO": "/images/productos/filtro-prensa-batch-laboratorio.webp"
+      },
+      "photo_is_exact_material": {
+        "ACERO_PINTADO": true
       }
     },
     "purchase_mode": "fixed_unit",
@@ -3137,6 +3223,9 @@
       },
       "photo_by_material": {
         "MN18": "/images/productos/trituradora-quijada-cono-mn18.webp"
+      },
+      "photo_is_exact_material": {
+        "MN18": true
       }
     },
     "purchase_mode": "engineering_rfq",
@@ -3304,6 +3393,10 @@
       "photo_by_material": {
         "CRMO": "/images/productos/molino-bolas-forros-crmo.webp",
         "R55": "/images/productos/molino-bolas-forros-crmo.webp"
+      },
+      "photo_is_exact_material": {
+        "CRMO": true,
+        "R55": true
       }
     },
     "purchase_mode": "engineering_rfq",
@@ -3367,7 +3460,7 @@
         "label": "GEAR-RAKE-KIT — Bull Gear, Pinion Shaft & Abrasion Coated Rake Arms"
       }
     ],
-    "mass_kg": 680.0,
+    "mass_kg": 680,
     "hardness_spec": "Acero Estructural A36 con Corona SAE 4140 Cementada (58–60 HRC en flanco de diente)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -3437,9 +3530,9 @@
         "PU"
       ],
       "mass_by_size_kg": {
-        "NZS-3.6": 680.0,
-        "NZS-5": 1120.0,
-        "NZS-6": 1680.0
+        "NZS-3.6": 680,
+        "NZS-5": 1120,
+        "NZS-6": 1680
       },
       "dimensions_by_size": {
         "NZS-3.6": {
@@ -3471,6 +3564,10 @@
       "photo_by_material": {
         "INOX304": "/images/productos/mecanismo-espesador-puente-rastras.webp",
         "PU": "/images/productos/mecanismo-espesador-puente-rastras.webp"
+      },
+      "photo_is_exact_material": {
+        "INOX304": true,
+        "PU": true
       }
     },
     "purchase_mode": "engineering_rfq",
@@ -3534,7 +3631,7 @@
         "label": "SPR-R55-RUBBER — Molded R55 Elastomer Covered Volute & Impeller for Acidic Sumps"
       }
     ],
-    "mass_kg": 480.0,
+    "mass_kg": 480,
     "hardness_spec": "Impulsor y Cuerpo Sumergido en Alto Cromo A05 (≥650 HB) o Elastómero R55 sin rodamientos bajo nivel de pulpa",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
@@ -3598,9 +3695,9 @@
         "R55"
       ],
       "mass_by_size_kg": {
-        "65QV-SP/SPR (48\")": 480.0,
-        "100RV": 720.0,
-        "150SV": 1180.0
+        "65QV-SP/SPR (48\")": 480,
+        "100RV": 720,
+        "150SV": 1180
       },
       "dimensions_by_size": {
         "65QV-SP/SPR (48\")": {
@@ -3632,6 +3729,10 @@
       "photo_by_material": {
         "A05": "/images/productos/bomba-vertical-lodos-sumidero-sp.webp",
         "R55": "/images/productos/bomba-vertical-lodos-sumidero-sp-v2.webp"
+      },
+      "photo_is_exact_material": {
+        "A05": true,
+        "R55": true
       }
     },
     "purchase_mode": "engineering_rfq",

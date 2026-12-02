@@ -1,0 +1,142 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  getCatalogVisibilityCounts,
+  getQuickProductsCatalog,
+  getVerticalCatalogSubset,
+  verifyCatalogReferentialIntegrity,
+} from '../src/scripts/quickProductsCatalog.js';
+import { formatImageOriginLabel } from '../src/scripts/variantConstraintEngine.js';
+import {
+  buildLineKey,
+  normalizeUnitWeightKg,
+  summarizeCartMassAndFreight,
+} from '../src/scripts/cartLineResolver.js';
+import {
+  buildFullQuoteOutboxPayload,
+  buildWhatsappOrderUrl,
+} from '../src/scripts/quoteOutboxDomBinder.js';
+import { formatNioshErgonomicStatus } from '../src/scripts/districtProfilesAndSkuCatalog.js';
+import { searchBilingualCatalogMatches } from '../src/scripts/catalogOmniboxSearch.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SITE_ROOT = path.resolve(__dirname, '..');
+
+function readSiteFile(relPath) {
+  return fs.readFileSync(path.join(SITE_ROOT, relPath), 'utf8');
+}
+
+describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Carrito y 1-Screen Checkout', () => {
+  it('D06/D12: Paridad 23/23 SKUs visibles y rescate /flotacion/ con tarjetas comprables', () => {
+    const counts = getCatalogVisibilityCounts();
+    assert.equal(counts.totalCount, 23);
+    assert.equal(counts.publicCount, 23);
+    assert.equal(counts.rfqOnlyCount, 0);
+    assert.ok(counts.byBucket.flotacion >= 1, 'Flotación debe tener al menos 1 SKU visible en filtro');
+
+    const flotSubset = getVerticalCatalogSubset('flotacion');
+    assert.ok(flotSubset.some((s) => s.id === 'SMAT-FLOT-MECH-18SP'));
+
+    const flotIsland = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
+    assert.equal(flotIsland.includes("catalog_visibility !== 'rfq_list_only'"), false, 'FlotationCalculatorIsland no debe ocultar SKUs');
+
+    const ref = verifyCatalogReferentialIntegrity();
+    assert.equal(ref.valid, true);
+    assert.equal('atomicPartCount' in ref, false, 'Campo muerto INV-ERG-26 podado');
+
+    const catalog = getQuickProductsCatalog();
+    assert.equal('default_variant' in catalog[0], false, 'Campo muerto default_variant podado');
+    assert.equal('avenueMeta' in catalog[0], false, 'Campo muerto avenueMeta podado');
+  });
+
+  it('D03/D07/D10: Etiqueta fotográfica honesta pendiente Don Guillermo, cero materiales fantasma y alias mexicanos', () => {
+    const pendingLabelEs = formatImageOriginLabel('durango_real', 'es', 'pendiente_don_guillermo');
+    assert.equal(pendingLabelEs.includes('Almacén Durango'), false, 'No puede afirmar Almacén Durango sin firma');
+    assert.equal(pendingLabelEs, 'Fotografía física · Verificación en curso');
+
+    const approvedLabelEs = formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_2026-12-03');
+    assert.equal(approvedLabelEs, 'Fotografía · Almacén Durango');
+
+    const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const byId = new Map(catalog.map((s) => [s.id, s]));
+
+    const vaso = byId.get('SMAT-LAB-VASO-1000');
+    const marcy = byId.get('SMAT-LAB-MARCY-1000');
+    const plato = byId.get('SMAT-LAB-PLATO-TENT');
+    assert.equal(vaso.available_materials.includes('Acrílico'), false);
+    assert.equal(marcy.available_materials.includes('Acrílico'), false);
+    assert.equal(plato.available_materials.includes('POLIMERO-14IN'), false);
+    assert.ok(Array.isArray(byId.get('SMAT-PUMP-LINERS-AH').search_aliases_es));
+    assert.ok(byId.get('SMAT-PUMP-LINERS-AH').search_aliases_es.includes('Laina succión'));
+  });
+
+  it('D08/D09/D11/D14: Carrito por variante (lineKey), peso nullable, payload outbox y vitrina diferenciada', () => {
+    assert.notEqual(
+      buildLineKey({ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05' }),
+      buildLineKey({ skuId: 'SMAT-PUMP-IMP-AH', size: '4x3', material: 'R55' })
+    );
+    assert.equal(normalizeUnitWeightKg(undefined), null);
+    assert.equal(normalizeUnitWeightKg(15), 15);
+
+    const massCheck = summarizeCartMassAndFreight([
+      { skuId: 'SMAT-PUMP-IMP-AH', qty: 1, unitWeightKg: 18 },
+      { skuId: 'SMAT-LAB-PULV-DISC', qty: 1, unitWeightKg: null },
+    ]);
+    assert.equal(massCheck.hasUnknownMass, true);
+    assert.equal(massCheck.showExpressFreightBadge, false);
+
+    const payload = buildFullQuoteOutboxPayload({
+      folio: 'SMAT-2026-V18',
+      name: 'Ing. Ruiz',
+      company: 'Minera Norte',
+      phone: '6181000000',
+      email: 'compras@minanorte.mx',
+      details: 'Bomba 4x3',
+      items: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '4x3', material: 'R55', qty: 2, unitWeightKg: null }],
+      privatePartList: ['E4147A05 x 1'],
+      lang: 'es',
+    });
+    assert.equal(payload.items.length, 1);
+    assert.ok(buildWhatsappOrderUrl(payload).startsWith('https://wa.me/526183670664?text='));
+
+    const traySrc = readSiteFile('src/components/QuickOrderTray.astro');
+    assert.ok(traySrc.includes('?privateList=1#rfq'));
+    assert.equal(traySrc.includes('smat-qtray-share-btn'), false);
+
+    const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
+    assert.equal(cardSrc.includes('|| 15'), false, 'ProductStorefrontCard no debe inyectar fallback 15 kg');
+    assert.ok(cardSrc.includes('smat-sf-btn-config'), 'Debe diferenciar botón sólido vs configurar outline');
+  });
+
+  it('D11/D12/D13/D15: 4 bandas neutras sin rojo, visor móvil 4:3, omnibox miniatura/alias y consolidación 15 suites', () => {
+    const bandHeavy = formatNioshErgonomicStatus(220, 'es');
+    assert.equal(bandHeavy.cssTone, 'neutral');
+    assert.equal(bandHeavy.badgeText.includes('LI_eje'), false);
+    assert.equal(formatNioshErgonomicStatus(18, 'es').cssTone, 'safe');
+
+    const slugCss = readSiteFile('src/styles/productSlugSolar.css');
+    assert.equal(slugCss.includes('max-height: 150px'), false);
+    assert.equal(slugCss.includes('#dc2626'), false);
+
+    const qcardSrc = readSiteFile('src/components/ProductQuickCard.astro');
+    assert.equal(qcardSrc.includes('max-height: 150px'), false);
+    assert.equal(qcardSrc.includes("mode === 'card'"), false);
+
+    const lainaHits = searchBilingualCatalogMatches('laina', 'es').items;
+    const fplHits = searchBilingualCatalogMatches('plato fpl', 'es').items;
+    assert.ok(lainaHits.length >= 1 && lainaHits[0].thumbSrc, 'Omnibox debe resolver "laina" con miniatura');
+    assert.ok(fplHits.length >= 1 && fplHits[0].code === 'SMAT-PUMP-LINERS-AH');
+
+    assert.equal(readSiteFile('src/pages/cumplimiento.astro').includes('almacen-filtro-prensa-planta.webp'), false);
+    assert.equal(readSiteFile('src/pages/en/compliance.astro').includes('almacen-filtro-prensa-planta.webp'), false);
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/homeAndEquipmentCatalogFilter.js')), false);
+
+    const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
+    assert.equal(testFiles.length, 15, `Consolidación exacta esperada: 15 suites, actual: ${testFiles.length}`);
+  });
+});

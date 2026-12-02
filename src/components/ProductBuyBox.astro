@@ -48,6 +48,7 @@ const massLabel = hasNumericMass
   ? formatSkuMassLabel(sku, lang)
   : (isEs ? 'Confirmado en cotización según diámetro' : 'Confirmed on quote by diameter');
 const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : null, lang);
+const showNioshBadge = hasNumericMass && Number(displayMass) <= 150;
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
 const primaryCtaLabel = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido →' : 'Request quote →')
@@ -77,10 +78,10 @@ const triplet = sku.geometric_triplet_mm || {
   <div class="smat-slug-badge-row">
     <span class="smat-slug-badge smat-slug-badge--neutral" data-pdp-mass-badge>{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
     <span
-      class={`smat-slug-badge${hasNumericMass ? '' : ' hidden'}`}
+      class={`smat-slug-badge${showNioshBadge ? '' : ' hidden'}`}
       data-pdp-niosh-badge
       data-niosh-tone={niosh.cssTone}
-      hidden={!hasNumericMass}
+      hidden={!showNioshBadge}
     >
       {niosh.badgeText}
     </span>

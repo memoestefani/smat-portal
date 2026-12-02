@@ -13,8 +13,8 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const allSkus = getQuickProductsCatalog();
-const publicSkus = allSkus.filter((s: any) => s.catalog_visibility !== 'rfq_list_only' && s.catalog_visibility !== 'quote_only');
-const rfqOnlySkus = allSkus.filter((s: any) => s.catalog_visibility === 'rfq_list_only' || s.catalog_visibility === 'quote_only');
+const publicSkus = allSkus;
+const rfqOnlySkus: any[] = [];
 const counts = getCatalogVisibilityCounts();
 const projectOrderCount = counts.projectOrderCount;
 
@@ -75,6 +75,9 @@ const categoryFilters = [
         sku.vertical,
         sku.avenue,
         ...(Array.isArray(sku.available_materials) ? sku.available_materials : []),
+        ...(Array.isArray(sku.search_aliases_es) ? sku.search_aliases_es : []),
+        ...(Array.isArray(sku.aliases_es) ? sku.aliases_es : []),
+        ...(Array.isArray(sku.aliases_en) ? sku.aliases_en : []),
       ]
         .filter(Boolean)
         .join(' ')
@@ -213,6 +216,12 @@ const categoryFilters = [
   .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; max-width: 100%; }
   .avenues-filter-row { display: flex; flex-wrap: wrap; max-width: 100%; padding: 0; gap: 0.45rem; }
   .smat-cat-regime-btn { border-style: dashed; border-color: #7c2d12; color: #7c2d12; }
+  @media (max-width: 767px) {
+    .avenues-toolbar { gap: 0.4rem; margin-bottom: 0.55rem; }
+    .avenues-filter-cluster { width: 100%; gap: 0.35rem; }
+    .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.1rem; }
+    .avenues-filter-row::-webkit-scrollbar { display: none; }
+  }
   @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
   .smat-cat-filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
   .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }

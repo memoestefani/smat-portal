@@ -67,12 +67,17 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     );
   });
 
-  it('buildDonManuelSignoffHtml genera tabla binaria APROBADA/CAMBIAR completa', () => {
+  it('buildDonManuelSignoffHtml genera tabla binaria 23 SKUs x 3 Cubos y nota 29 DSLR', () => {
     const catalog = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
     const specDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
     const html = buildDonManuelSignoffHtml(catalog, specDoc);
     assert.match(html, /APROBADA/);
     assert.match(html, /TOMAR FOTO DURANGO/);
     assert.match(html, /SMAT-FLOT-MECH-18SP/);
+    assert.match(html, /data-cube="CUBO_A"/);
+    assert.match(html, /data-cube="CUBO_B"/);
+    assert.match(html, /data-cube="CUBO_C"/);
+    assert.match(html, /DSCF7815/);
+    assert.match(html, /John Crane/i);
   });
 });

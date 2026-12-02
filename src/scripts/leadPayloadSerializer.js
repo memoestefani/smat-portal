@@ -80,7 +80,6 @@ export function buildCanonicalEngineeringSnapshotImpl(d = {}) {
   return {
     folio: d.folio || 'SMAT-2026-RFQ',
     urgencia: (resolvedMision === 'equipos' || d.isOpex === false) ? 'proyecto' : 'paro',
-    puerta_interna: resolveInternalBudgetCategory(d),
     nombre: d.name || d.contact_name || d.nombre || '',
     empresa: d.company || d.company_name || d.empresa || '',
     telefono: d.phone || d.phone_number || d.telefono || '',

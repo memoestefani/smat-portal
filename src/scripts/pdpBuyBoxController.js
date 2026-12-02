@@ -113,17 +113,19 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
   const originBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-image-origin]'));
   const constraintNote = /** @type {HTMLElement | null} */ (root.querySelector('[data-variant-constraint-note]'));
 
-  // Hidratar query params ?serie=&mat=&qty= al montar desde calculadoras/enlaces directos (D12-V17)
+  // Hidratar query params ?serie=&mat=&qty= al montar desde calculadoras/enlaces directos (D12-V17 / V18)
   if (typeof window !== 'undefined' && window.location?.search) {
     const qs = new URLSearchParams(window.location.search);
-    const qsSerie = qs.get('serie');
-    const qsMat = qs.get('mat');
+    const qsSerie = String(qs.get('serie') || '').trim();
+    const qsMat = String(qs.get('mat') || '').trim();
     const qsQty = Number(qs.get('qty'));
-    if (qsSerie && sizeSelect && Array.from(sizeSelect.options).some((o) => o.value === qsSerie)) {
-      sizeSelect.value = qsSerie;
+    if (qsSerie && sizeSelect) {
+      const matchSerie = Array.from(sizeSelect.options).find((o) => o.value.toLowerCase() === qsSerie.toLowerCase());
+      if (matchSerie) sizeSelect.value = matchSerie.value;
     }
-    if (qsMat && matSelect && Array.from(matSelect.options).some((o) => o.value === qsMat)) {
-      matSelect.value = qsMat;
+    if (qsMat && matSelect) {
+      const matchMat = Array.from(matSelect.options).find((o) => o.value.toUpperCase() === qsMat.toUpperCase());
+      if (matchMat) matSelect.value = matchMat.value;
     }
     if (qtyInput && Number.isFinite(qsQty) && qsQty >= 1 && qsQty <= 999) {
       qtyInput.value = String(Math.round(qsQty));
@@ -228,6 +230,8 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     if (trayBtn) {
       if (mat) trayBtn.setAttribute('data-sku-material', mat);
       trayBtn.setAttribute('data-sku-series', proj.size);
+      trayBtn.setAttribute('data-sku-size', proj.size);
+      trayBtn.setAttribute('data-variant-id', `${familyId}::${proj.size}::${mat}`.toUpperCase());
       trayBtn.setAttribute('data-sku-mass', numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
