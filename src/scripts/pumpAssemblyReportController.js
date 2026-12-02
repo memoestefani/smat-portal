@@ -72,8 +72,8 @@ export function initPumpAssemblyReport(root = typeof document !== 'undefined' ? 
       });
       if (ssotCountEl) {
         ssotCountEl.textContent = isEnDoc
-          ? `Showing ${visibleCount} BOM codes`
-          : `Mostrando ${visibleCount} códigos BOM`;
+          ? `Showing ${visibleCount} components`
+          : `Mostrando ${visibleCount} componentes`;
       }
     };
 

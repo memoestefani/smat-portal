@@ -98,18 +98,25 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
   </dl>
 
   <div class="smat-slug-buybox-controls">
-    {sizeOptions.length > 1 && (
-      <div class="smat-slug-buybox-size-wrap">
-        <label for="slug-size-select" class="smat-slug-aside-h2">
-          {isEs ? '1. Medida / Serie:' : '1. Size / Series:'}
-        </label>
-        <select id="slug-size-select" data-slug-size-select class="wb-select font-mono-tech">
-          {sizeOptions.map((sz) => (
-            <option value={sz} selected={sz === defaultSize}>{sz}</option>
-          ))}
-        </select>
+    <div class={`smat-slug-buybox-top-row${sizeOptions.length <= 1 ? ' is-qty-only' : ''}`}>
+      {sizeOptions.length > 1 && (
+        <div class="smat-slug-buybox-size-wrap">
+          <label for="slug-size-select" class="smat-slug-aside-h2">
+            {isEs ? '1. Medida / Serie:' : '1. Size / Series:'}
+          </label>
+          <select id="slug-size-select" data-slug-size-select class="wb-select font-mono-tech">
+            {sizeOptions.map((sz) => (
+              <option value={sz} selected={sz === defaultSize}>{sz}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <div class="smat-slug-buybox-qty-wrap">
+        <label for="slug-qty-input" class="smat-slug-aside-h2">{isEs ? 'Cantidad:' : 'Qty:'}</label>
+        <input id="slug-qty-input" type="number" min="1" max="999" value="1" class="wb-input smat-slug-qty-input" />
       </div>
-    )}
+    </div>
 
     <div class="smat-slug-buybox-mat-wrap">
       <label for="slug-mat-select" class="smat-slug-aside-h2">
@@ -139,11 +146,6 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
         ))}
       </select>
       <p class="smat-variant-constraint-note hidden" data-variant-constraint-note aria-live="polite" hidden></p>
-    </div>
-
-    <div class="smat-slug-buybox-qty-wrap">
-      <label for="slug-qty-input" class="smat-slug-aside-h2">{isEs ? 'Cantidad:' : 'Qty:'}</label>
-      <input id="slug-qty-input" type="number" min="1" max="999" value="1" class="wb-input smat-slug-qty-input" />
     </div>
   </div>
 
@@ -179,43 +181,28 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
       {primaryCtaLabel}
     </button>
 
-    <details class="wb-progressive-drawer smat-slug-more-actions no-print">
-      <summary class="wb-progressive-summary">
-        <span>{isEs ? 'WhatsApp directo, Lista privada e Imprimir A4' : 'Direct WhatsApp, Private List & Print A4'}</span>
-        <span>▾</span>
-      </summary>
-      <div class="smat-slug-secondary-links smat-mt-sm">
-        <a
-          href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-slug-wa-btn={sku.id}
-          data-sku-id={sku.id}
-          data-sku-title={title}
-          data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-          data-sku-mass={String(displayMass)}
-          data-sku-lang={lang}
-          class="smat-slug-link-wa"
-        >
-          {isProjectSku
-            ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
-            : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
-        </a>
+    <div class="smat-slug-secondary-links no-print">
+      <a
+        href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-slug-wa-btn={sku.id}
+        data-sku-id={sku.id}
+        data-sku-title={title}
+        data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+        data-sku-mass={String(displayMass)}
+        data-sku-lang={lang}
+        class="smat-slug-link-wa"
+      >
+        {isProjectSku
+          ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
+          : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
+      </a>
 
-        <a
-          href={`${quoteBase}?sku=${encodeURIComponent(sku.id)}&serie=${encodeURIComponent(defaultSize)}&mat=${encodeURIComponent(sku.default_material || 'A05')}#rfq`}
-          data-slug-workbench-btn={sku.id}
-          data-sku-id={sku.id}
-          data-sku-lang={lang}
-          class="smat-slug-link-workbench"
-        >
-          {isEs ? 'Ir a cotizar / Lista privada →' : 'Go to Quote / Part list →'}
-        </a>
-        <button type="button" class="smat-slug-link-workbench no-print" onclick="window.print()">
-          {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
-        </button>
-      </div>
-    </details>
+      <button type="button" class="smat-slug-link-workbench no-print" onclick="window.print()">
+        {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
+      </button>
+    </div>
   </div>
 
   <div class="smat-slug-passport-box">

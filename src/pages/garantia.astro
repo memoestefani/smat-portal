@@ -20,7 +20,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
         <span class="trust-badge">POLÍTICA INSTITUCIONAL DE TRANSPARENCIA</span>
         <h1 class="page-title">Pacto de Certeza Técnica y Garantía en Almacén Durango</h1>
         <p class="page-lead">
-          En compras industriales mineras, la confianza no se pide: se exhibe. En SMAT Minerals delimitamos con exactitud qué cubre nuestro protocolo en el Almacén Central Durango (con domicilio fiscal en Mariano Salas #114): verificación dimensional de ensamble, compatibilidad 1:1 con marcos estándar de la industria y despacho verificado en almacén.
+          Cotejamos cada pieza contra plantilla dimensional 1:1 en Durango (Mariano Salas #114) antes de cada embarque.
         </p>
       </div>
 
@@ -50,7 +50,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
         </figure>
         <figure class="trust-evidence-fig">
           <img
-            src="/images/almacen/almacen-bomba-zvz-patio.webp"
+            src="/images/almacen/almacen-patio-cotizador.webp"
             alt="Conjunto de bombeo verificado y listo para despacho en patio Durango"
             width="640"
             height="480"
@@ -163,12 +163,16 @@ import FaqAccordion from '../components/FaqAccordion.astro';
   }
 
   @media (max-width: 640px) {
+    .trust-page-main {
+      padding-top: 0.4rem;
+    }
     .page-header {
       text-align: left;
+      margin-bottom: 0.45rem;
     }
     .page-lead {
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: 0.86rem;
+      line-height: 1.35;
     }
   }
 

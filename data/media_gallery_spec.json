@@ -119,38 +119,35 @@
         {
           "slot": "primary",
           "root": "curada",
-          "relPath": "kit_expeller_anillo_cr27_ah.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "EXPELLER_DRY_SEAL",
-          "captionEs": "Kit de sello seco dinámico con anillo y expulsor Cr27",
-          "captionEn": "Dry centrifugal seal kit with Cr27 expeller and ring"
-        },
-        {
-          "slot": "v2",
-          "root": "curada",
-          "relPath": "kit_expeller_a05_amarillo_patio.jpeg",
-          "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.02,
-            "topRatio": 0.3,
-            "widthRatio": 0.96,
-            "heightRatio": 0.39
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-          "material_class": "EXPELLER_DRY_SEAL",
-          "captionEs": "Anillos expulsores y cámaras A05 inspeccionados en almacén Durango",
-          "captionEn": "A05 dynamic expellers and rings inspected in Durango warehouse"
-        },
-        {
-          "slot": "v3",
-          "root": "curada",
           "relPath": "expeller_alabes_a05_mecanizado.jpg",
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "EXPELLER_DRY_SEAL",
-          "captionEs": "Álabes centrífugos mecanizados de alto cromo A05",
-          "captionEn": "Machined A05 high-chrome centrifugal expeller vanes"
+          "image_origin": "durango_real",
+          "captionEs": "Expulsor centrífugo de álabes en Alto Cromo 27% para sellado en seco",
+          "captionEn": "27% High-Chrome vaned expeller rotor for dry centrifugal shaft sealing"
+        },
+        {
+          "slot": "v2",
+          "root": "curada",
+          "relPath": "parte_d075c21_camisa_flecha.jpg",
+          "fit": "cover",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "EXPELLER_DRY_SEAL",
+          "image_origin": "durango_real",
+          "captionEs": "Camisa de flecha cerámica de alta resistencia para conjunto expulsor",
+          "captionEn": "Wear-resistant shaft sleeve matched to dry expeller seal chamber"
+        },
+        {
+          "slot": "v3",
+          "root": "curada",
+          "relPath": "kit_expeller_anillo_cr27_ah.jpg",
+          "fit": "cover",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "EXPELLER_DRY_SEAL",
+          "image_origin": "durango_real",
+          "captionEs": "Anillo expulsor de cámara en Alto Cromo 27% inspeccionado",
+          "captionEn": "Inspected 27% High-Chrome expeller ring for slurry pump dry seal"
         }
       ],
       "media_status": "verified",
@@ -292,49 +289,18 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "malla_fina_poliuretano_rojo_panel.png",
-          "fit": "contain",
-          "background": {
-            "r": 248,
-            "g": 250,
-            "b": 252,
-            "alpha": 1
-          },
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "PU_URETHANE",
-          "captionEs": "Malla fina de uretano TH48-30 con ranura cónica anticegamiento",
-          "captionEn": "TH48-30 fine urethane screen panel with tapered anti-blinding slots"
-        },
-        {
-          "slot": "v2",
-          "root": "curada",
-          "relPath": "malla_poliuretano_tarima_almacen.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "PU_URETHANE",
-          "captionEs": "Lote de paneles modulares y fijaciones listo en almacén",
-          "captionEn": "Modular polyurethane deck panel lot staged in warehouse"
-        },
-        {
-          "slot": "v3",
           "root": "memo",
-          "relPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/IMG_0516.JPG",
+          "relPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/IMG_0518.JPG",
           "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.15,
-            "topRatio": 0.28,
-            "widthRatio": 0.7,
-            "heightRatio": 0.42
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "PU_URETHANE",
-          "captionEs": "Superficie ranurada de poliuretano colado para cribado fino",
-          "captionEn": "Slotted cast polyurethane surface for high-frequency screening"
+          "image_origin": "technical_cad",
+          "captionEs": "Poliuretano colado para cribado (fotografía de malla TH48-30 en curso)",
+          "captionEn": "Cast polyurethane screen material (TH48-30 studio shoot pending)"
         }
       ],
-      "media_status": "verified",
-      "visual_congruence_verified": true
+      "media_status": "pending_durango_shoot",
+      "visual_congruence_verified": false
     },
     "SMAT-SCR-MOD-1X1": {
       "slides": [
@@ -708,40 +674,8 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "tamizador_tapa_plato_receptor_bronce.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "LAB_SIEVE_SHAKER",
-          "captionEs": "Cabezal de impacto, tapa superior y plato receptor en bronce para torre 8 pulgadas",
-          "captionEn": "Brass impact cover and receiver pan assembly for 8-inch shaker stack"
-        },
-        {
-          "slot": "v2",
           "root": "memo",
-          "relPath": "04_fototeca_de_productos/03_tamices_e_instrumental/IMG_0395.JPG",
-          "fit": "contain",
-          "background": {
-            "r": 248,
-            "g": 250,
-            "b": 252,
-            "alpha": 1
-          },
-          "cropBox": {
-            "leftRatio": 0.14,
-            "topRatio": 0.08,
-            "widthRatio": 0.72,
-            "heightRatio": 0.41
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-          "material_class": "LAB_SIEVE_SHAKER",
-          "captionEs": "Torre de tamizado granulométrico ASTM E11 de 8 pulgadas para tamizador orbital",
-          "captionEn": "8-inch ASTM E11 particle sizing stack arrangement for orbital shaker"
-        },
-        {
-          "slot": "v3",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/03_tamices_e_instrumental/IMG_0648.JPG",
+          "relPath": "04_fototeca_de_productos/03_tamices_e_instrumental/70bb8f.jpg",
           "fit": "contain",
           "background": {
             "r": 241,
@@ -750,15 +684,16 @@
             "alpha": 1
           },
           "cropBox": {
-            "leftRatio": 0.19,
-            "topRatio": 0.12,
-            "widthRatio": 0.62,
+            "leftRatio": 0.2,
+            "topRatio": 0.14,
+            "widthRatio": 0.6,
             "heightRatio": 0.34
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "LAB_SIEVE_SHAKER",
-          "captionEs": "Malla fina calibrada #70 montada en tren de tamizado",
-          "captionEn": "Calibrated No. 70 fine wire sieve mounted in test stack"
+          "image_origin": "technical_cad",
+          "captionEs": "Tamiz #70 de 8 pulgadas para tamizador orbital (fotografía de equipo en curso)",
+          "captionEn": "8-inch No. 70 sieve for orbital shaker (equipment photo pending)"
         }
       ],
       "media_status": "pending_durango_shoot",
@@ -811,38 +746,13 @@
         {
           "slot": "primary",
           "root": "curada",
-          "relPath": "pulverizador_discos_ua_gabinete.jpg",
-          "fit": "contain",
-          "background": {
-            "r": 248,
-            "g": 250,
-            "b": 252,
-            "alpha": 1
-          },
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "CR_NI_GRINDING_DISC",
-          "captionEs": "Pulverizador de discos UA para muestra analítica fina",
-          "captionEn": "UA disc pulverizer for analytical assay preparation"
-        },
-        {
-          "slot": "v2",
-          "root": "curada",
           "relPath": "pulverizador_discos_ua_cr_ni.jpg",
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "CR_NI_GRINDING_DISC",
-          "captionEs": "Discos de molienda en aleación Cr-Ni de alta dureza",
-          "captionEn": "High-hardness Cr-Ni alloy UA grinding discs"
-        },
-        {
-          "slot": "v3",
-          "root": "curada",
-          "relPath": "pulverizador_unidad_camara_discos.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "CR_NI_GRINDING_DISC",
-          "captionEs": "Unidad instalada en gabinete con acceso a cámara de discos",
-          "captionEn": "Cabinet-mounted pulverizer with hinged grinding chamber"
+          "image_origin": "durango_real",
+          "captionEs": "Discos de molienda en aleación Alto Cromo para pulverizador UA",
+          "captionEn": "High-Chrome alloy UA grinding plates machined for analytical sizing"
         }
       ],
       "media_status": "verified",
@@ -1021,6 +931,23 @@
         {
           "slot": "primary",
           "root": "fotos",
+          "relPath": "bOMBA lODOS vERTICAL/VERTICAL PUMP.webp",
+          "fit": "contain",
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          },
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "VERTICAL_SLURRY_PUMP",
+          "image_origin": "durango_real",
+          "captionEs": "Bomba vertical cantilever erguida para sumidero libre de sellos",
+          "captionEn": "Upright cantilever vertical sump pump free of submerged seals"
+        },
+        {
+          "slot": "v2",
+          "root": "fotos",
           "relPath": "bOMBA lODOS vERTICAL/bombas vertica.jpg",
           "fit": "cover",
           "cropBox": {
@@ -1031,24 +958,9 @@
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "VERTICAL_SLURRY_PUMP",
-          "captionEs": "Bombas verticales cantilever libre de sellos sumergidas para cárcamos",
-          "captionEn": "Seal-less cantilever vertical sump slurry pumps assembled in bay"
-        },
-        {
-          "slot": "v2",
-          "root": "fotos",
-          "relPath": "bOMBA lODOS vERTICAL/VERTICAL PUMP.webp",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "VERTICAL_SLURRY_PUMP",
-          "captionEs": "Vista de columna cantilever y succión sumergida en cárcamo",
-          "captionEn": "Cantilever column and submerged sump suction profile"
+          "image_origin": "durango_real",
+          "captionEs": "Conjunto de columnas cantilever preparadas para embarque",
+          "captionEn": "Cantilever vertical sump slurry pump assemblies staged for dispatch"
         },
         {
           "slot": "v3",
@@ -1057,8 +969,9 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "VERTICAL_SLURRY_PUMP",
-          "captionEs": "Bomba vertical cantilever para cárcamo sin sello sumergido ni agua de sellado",
-          "captionEn": "Cantilever vertical sump pump without submerged shaft seal or gland water"
+          "image_origin": "durango_real",
+          "captionEs": "Bomba vertical cantilever sin sello sumergido ni agua de sello",
+          "captionEn": "Seal-less vertical cantilever sump pump without gland water"
         }
       ],
       "media_status": "verified",

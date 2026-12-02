@@ -121,7 +121,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
             href={isEs ? `/cotizar/?sku=${encodeURIComponent(skuCode)}#rfq` : `/en/quote/?sku=${encodeURIComponent(skuCode)}#rfq`}
             class="diag-station-chip smat-diag-link"
           >
-            BOM: {skuCode}
+            {isEs ? `Refacción: ${skuCode}` : `Part: ${skuCode}`}
           </a>
         ))}
       </div>

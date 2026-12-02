@@ -79,8 +79,6 @@ export function buildAcuseViewModel(input = {}) {
     matSpec,
     orderCodeLabel: '',
     sapPreviewText: '',
-    emptyHeadline: emptyView.emptyStatusLabel,
-    emptyBody: emptyView.bodyText,
   };
 }
 

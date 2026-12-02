@@ -114,8 +114,8 @@ test('SLICE-V55-07/08: interactiveRoutes vs readonlyRoutes y clasificacion nomin
   assert.equal(nominalCyc.isRopingCritical, false);
 
   const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const bomSrc = fs.readFileSync(path.join(siteRoot, 'src/components/wizard/FastLaneBomBar.astro'), 'utf8');
-  assert.ok(bomSrc.includes('<dialog id="smat-bom-import-dialog"'), 'FastLaneBomBar debe abrirse en modal dialog opt-in');
+  const qwSrc = fs.readFileSync(path.join(siteRoot, 'src/components/QuoteWizard.astro'), 'utf8');
+  assert.ok(qwSrc.includes('id="qw-private-parts-input"'), 'QuoteWizard debe unificar la captura de listas/códigos en #qw-private-parts-input');
 });
 
 test('SLICE-V10-C23/C25: EMPTY_CART_GATE suprime folios sintéticos y expone arranque honesto', () => {

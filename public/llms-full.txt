@@ -20,115 +20,109 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 ### SMAT-PUMP-WETKIT-554 — Lote de Extremo Húmedo Sincronizado 5:5:4 (Impulsor + Voluta + Cuello de Succión + Platos) / Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)
 - ES URL: https://smatminerals.com/productos/lote-humedo-554-bomba-ah/
 - EN URL: https://smatminerals.com/en/products/slurry-pump-554-wet-end-lot/
-- Summary ES: Lote maestro de extremo húmedo sincronizado bajo relación de desgaste empírica 5:5:4 en Alto Cromo Cr27 o configuración híbrida (Impulsor A05 + Forros R55) para cambio en una sola parada.
+- Summary ES: Conjunto completo para bomba de lodos. Incluye impulsor, voluta, cuello de succión y platos en relación 5:5:4.
 - Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, A49, PU] | Reference Mass: 202 kg
 
 ### SMAT-PUMP-IMP-AH — Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos / Closed 5-Vane Slurry Pump Impeller in 27% High Chrome (A05) / R55 Elastomer
 - ES URL: https://smatminerals.com/productos/impulsor-bomba-lodos-serie-ah/
 - EN URL: https://smatminerals.com/en/products/ah-series-slurry-pump-impeller/
-- Summary ES: Impulsor centrífugo cerrado de 5 álabes con aletas expulsoras traseras para aliviar presión en el estopero y minimizar recirculación abrasiva en descarga de molinos y alimentación a ciclones.
+- Summary ES: Impulsor cerrado de 5 álabes con alivio posterior para sello. Disponible en Alto Cromo 27% o Hule Natural.
 - Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, A49, R55, PU] | Reference Mass: 68 kg
 
 ### SMAT-PUMP-LINERS-AH — Cuello de Succión, Platos de Desgaste (FPL) y Voluta en Cr27 / Hule R55 / Suction Throatbush, Frame Plate Liner Inserts (FPL) & Volute Liners in Cr27 / R55 Rubber
 - ES URL: https://smatminerals.com/productos/lainas-succion-y-platos-ah/
 - EN URL: https://smatminerals.com/en/products/throatbush-and-frame-plate-liners/
-- Summary ES: Revestimientos estáticos de extremo húmedo (cuello cónico E4083, plato frontal D4018, forro trasero R55 E4132 y voluta espiral D3110) para sellar la recirculación interna hacia el ojo del impulsor.
+- Summary ES: Revestimientos de desgaste para cámara húmeda. Sellan la recirculación interna y protegen la carcasa de bomba.
 - Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, R55, PU, A49] | Reference Mass: 44 kg
 
 ### SMAT-PUMP-EXPELLER-KIT — Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa Cerámica) / Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + Ceramic Shaft Sleeve)
 - ES URL: https://smatminerals.com/productos/kit-sellado-seco-expeller-ah/
 - EN URL: https://smatminerals.com/en/products/expeller-centrifugal-dry-seal-kit/
-- Summary ES: Conjunto completo de sellado centrífugo en seco con expulsor, cámara/anillo y camisa cerámica HVOF para eliminar fugas en eje y dilución de reactivos.
+- Summary ES: Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor y camisa cerámica de larga vida.
 - Configurations: Sizes [3x2, 4x3, 6x4, 8x6] | Materials [A05, C21, A49] | Reference Mass: 46.7 kg
 
 ### SMAT-PUMP-BRG-005M — Cartucho de Rodamientos Completo (Serie 005M) con Eje SAE 4140 y Sellos Laberinto / Complete Bearing Assembly Cartridge (005M) with SAE 4140 Shaft & Labyrinth Seals
 - ES URL: https://smatminerals.com/productos/cartucho-rodamientos-005m/
 - EN URL: https://smatminerals.com/en/products/bearing-assembly-cartridge-005m/
-- Summary ES: Conjunto motriz tipo cartucho listo para instalar en cuna existente (intercambio en 45 min), equipado con rodamientos de rodillos cónicos espalda con espalda y elegible para bonificación Core Trade-In (-22%).
+- Summary ES: Cartucho completo de rodamientos serie 005M con flecha SAE 4140. Se instala en cuna existente en 45 minutos.
 - Configurations: Sizes [4x3, 6x4, 8x6] | Materials [SAE4140] | Reference Mass: 54 kg
 
 ### SMAT-CYC-D6-D20 — Hidrociclón Completo (D6 a D20) y Boquillas Ápex / Vortex Finder en Carburo de Silicio (SiC) / Complete Hydrocyclone Assembly (D6 to D20) & Sintered Silicon Carbide (SiC) Apex / Vortex Spigots
 - ES URL: https://smatminerals.com/productos/hidrociclon-completo-y-boquillas-d6-d20/
 - EN URL: https://smatminerals.com/en/products/hydrocyclone-assembly-and-spigots-d6-d20/
-- Summary ES: Hidrociclón clasificador de 5 zonas geométricas (D6, D10, D15 y D20) con boquilla ápex en Carburo de Silicio (SiC) que sostiene estable la relación du/do y previene el colapso del núcleo de aire (Cv,u ≤ 0.52).
+- Summary ES: Hidrociclón completo D6 a D20 con boquillas en Carburo de Silicio. Mantiene estable la clasificación de finos y gruesos.
 - Configurations: Sizes [D6, D10, D15, D20] | Materials [SiC, PU, R55, A05] | Reference Mass: 480 kg
-
-### SMAT-SCR-TH48-30 — Mallas Finas de Uretano de Alta Frecuencia TH48-30 con Ángulo de Alivio Anti-Cegamiento / TH48-30 High-Frequency Fine Urethane Screens with Anti-Blinding Relief Angle
-- ES URL: https://smatminerals.com/productos/mallas-finas-uretano-th48-30/
-- EN URL: https://smatminerals.com/en/products/high-frequency-urethane-screens-th48-30/
-- Summary ES: Malla tensada de poliuretano de alta área abierta para zarandas vibratorias de alta frecuencia (TH48-30), diseñada con alivio cónico divergente (3°–5°) que erradica el cegamiento por partículas críticas (near-size).
-- Configurations: Sizes [48x30, 48x60] | Materials [PU, R55] | Reference Mass: 9.4 kg
 
 ### SMAT-SCR-MOD-1X1 — Módulos de Poliuretano de 1' x 1' (305 x 305 mm) con Fijación Pin y Camisa para Cribas / 1' x 1' (305 x 305 mm) Modular Polyurethane Screen Panels with Pin-and-Sleeve Fastening
 - ES URL: https://smatminerals.com/productos/modulos-poliuretano-1x1-pin-camisa/
 - EN URL: https://smatminerals.com/en/products/modular-polyurethane-screen-panels-1x1/
-- Summary ES: Paneles modulares de poliuretano de 305 x 305 mm para cribado húmedo, desaguado y lavado de carbón/mineral, permitiendo reemplazar únicamente la zona de impacto sin cambiar toda la cama.
+- Summary ES: Módulos de poliuretano de 305 × 305 mm con fijación pin y camisa. Cambia solo la zona desgastada de la criba.
 - Configurations: Sizes [305x305x30, 305x610x30] | Materials [PU, R55] | Reference Mass: 3.4 kg
 
 ### SMAT-FILT-CLOTH-PLATE — Lonas Filtrantes Calandradas y Placas Recesadas / Membrana en Polipropileno (16 bar) / Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)
 - ES URL: https://smatminerals.com/productos/lonas-y-placas-filtro-prensa-16bar/
 - EN URL: https://smatminerals.com/en/products/filter-press-cloths-and-pp-plates-16bar/
-- Summary ES: Placas de cámara recesada y membrana en polipropileno virgen diseñadas contra fractura por flexión asimétrica (Timoshenko ΔP > 3.5 bar) junto con lonas calandradas de cuello reforzado para tortas con < 14% de humedad.
+- Summary ES: Placas de polipropileno para 16 bar y lonas filtrantes calandradas. Reducen humedad de torta debajo de 14%.
 - Configurations: Sizes [800x800, 1000x1000, 1200x1200, 1500x1500] | Materials [PP, PU] | Reference Mass: 48 kg
 
-### SMAT-FLOT-MECH-18SP — Kit Rotor-Estator y Mecanismo de Flotación (#18 SP / #24 / #30) / Flotation Rotor-Stator Kit & Mechanism (#18 SP / #24 / #30)
+### SMAT-FLOT-MECH-18SP — Mecanismo Suspendido de Flotación y Acondicionamiento (#18 SP / #24 / #30) / Suspended Flotation & Conditioning Mechanism (#18 SP / #24 / #30)
 - ES URL: https://smatminerals.com/productos/mecanismo-suspendido-flotacion-18sp/
 - EN URL: https://smatminerals.com/en/products/suspended-flotation-mechanism-18sp/
-- Summary ES: Mecanismo suspendido completo y kit de reemplazo directo (Acople 1:1) de rotor estrella y difusor estatórico en poliuretano para celdas #18 SP, #24 y #30, sosteniendo la cinética de burbuja Sb ≥ 55 s⁻¹ sin cambiar el tanque.
+- Summary ES: Mecanismo suspendido y kit rotor-estator en poliuretano para celdas #18 SP, #24 y #30. Encaja sin obra civil.
 - Configurations: Sizes [50ft, 100ft, 200ft, 300ft] | Materials [PU, R55] | Reference Mass: 185 kg
 
 ### SMAT-LAB-VASO-1000 — Vaso Calibrado de 1000 mL en Acero Inoxidable 304 / Acrílico para Balanza Marcy / 1000 mL Calibrated 304 Stainless Steel / Acrylic Cup for Marcy Pulp Scale
 - ES URL: https://smatminerals.com/productos/vaso-balanza-marcy-1000ml/
 - EN URL: https://smatminerals.com/en/products/marcy-scale-cup-1000ml/
-- Summary ES: Recipiente cilíndrico de 1000 mL exactos con ranuras laterales de enrase para muestreo rápido de alimentación, descarga (underflow) y rebose (overflow) en el balance de 3 vasos de hidrociclones.
+- Summary ES: Vaso calibrado de 1000 mL en Acero Inox 304 o acrílico. Permite muestreos rápidos de pulpa en planta.
 - Configurations: Sizes [1000ml] | Materials [INOX304, PU] | Reference Mass: 1.2 kg
 
 ### SMAT-LAB-TAMIZ-E11 — Tamices de Prueba Certificados ASTM E11 de 8" y 12" (Bronce / Inox) / Certified 8" & 12" ASTM E11 Test Sieves (Brass Frame / Stainless Steel)
 - ES URL: https://smatminerals.com/productos/tamices-certificados-astm-e11/
 - EN URL: https://smatminerals.com/en/products/astm-e11-certified-test-sieves/
-- Summary ES: Serie de tamices granulométricos de 8 pulgadas en acero inoxidable con certificado individual de cumplimiento ASTM E11 para auditoría de molienda P80 y eficiencia de clasificación en hidrociclones.
+- Summary ES: Tamices de prueba certificados ASTM E11 de 8 y 12 pulgadas. Disponibles en marco de bronce o acero inoxidable.
 - Configurations: Sizes [8in, 12in] | Materials [BRONCE, INOX316L] | Reference Mass: 0.45 kg
 
 ### SMAT-LAB-PLATO-TENT — Plato Cónico de Tentadura Metalúrgico en Acero Inoxidable / Conical Stainless Steel Metallurgical Gold / Sulfide Pan
 - ES URL: https://smatminerals.com/productos/plato-tentadura-metalurgico/
 - EN URL: https://smatminerals.com/en/products/metallurgical-gold-pan/
-- Summary ES: Plato cónico liso en acero inoxidable para tentadura rápida de sulfuros, oro libre y concentrados en laboratorio y banco de flotación.
+- Summary ES: Plato cónico de tentadura en acero inoxidable liso. Ideal para pruebas rápidas de oro libre y sulfuros.
 - Configurations: Sizes [14in, 16in] | Materials [INOX304] | Reference Mass: 0.38 kg
 
-### SMAT-LAB-PULV-DISC — Pulverizador de Discos de Laboratorio y Discos de Repuesto en Aleación de Alto Cromo / Laboratory Disc Pulverizer & High-Chrome Replacement Grinding Discs
+### SMAT-LAB-PULV-DISC — Discos de Molienda Alto Cromo (Ø 8" y 10") para Pulverizador UA / High-Chrome Grinding Discs (Ø 8" & 10") for UA Pulverizer
 - ES URL: https://smatminerals.com/productos/pulverizador-discos-laboratorio/
 - EN URL: https://smatminerals.com/en/products/laboratory-disc-pulverizer/
-- Summary ES: Pulverizador mecánico de discos y juegos de discos de desgaste en Alto Cromo para conminución rápida de muestras de cabeza, concentrado y jales en el laboratorio químico-metalúrgico.
+- Summary ES: Juegos de discos de molienda Ø 8 y 10 pulgadas en aleación Alto Cromo. Preparan muestras minerales a malla -200.
 - Configurations: Sizes [8in_set, 10in_set] | Materials [A05, INOX304] | Reference Mass: 115 kg
 
 ### SMAT-LAB-FILTRO-BATCH — Filtro a Presión Batch de Laboratorio (100 psi) sobre Base Fija / Laboratory Batch Pressure Filter (100 psi) on Fixed Base Frame
 - ES URL: https://smatminerals.com/productos/filtro-prensa-batch-laboratorio/
 - EN URL: https://smatminerals.com/en/products/laboratory-batch-pressure-filter/
-- Summary ES: Unidad neumática por lotes a 100 psi con cámara cilíndrica reforzada y husillo superior de cierre para desaguado rápido de testigos de pulpa.
+- Summary ES: Filtro neumático batch de laboratorio hasta 100 psi. Desagua testigos de pulpa de forma rápida y limpia.
 - Configurations: Sizes [100psi] | Materials [INOX304] | Reference Mass: 21.5 kg
 
-### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada / Cono Hidráulico y Blindajes en Acero al Manganeso Mn18Cr2 / Heavy-Duty Jaw & Cone Crusher Assembly with Mn18Cr2 Manganese Wear Liners
+### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2 / Jaw Crusher & Mn18Cr2 Manganese Wear Liners (Project)
 - ES URL: https://smatminerals.com/productos/trituradora-quijada-cono-mn18/
 - EN URL: https://smatminerals.com/en/products/jaw-cone-crusher-mn18/
-- Summary ES: Suministro bajo proyecto de trituradoras primarias de quijada, trituradores de cono y juegos de blindajes Mn18Cr2 verificados dimensionalmente contra plano de planta en Durango.
-- Configurations: Sizes [PE-600x900, HP-CS] | Materials [MN18] | Reference Mass: 1850 kg
+- Summary ES: Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.
+- Configurations: Sizes [PE-400x600, PE-600x900] | Materials [MN18] | Reference Mass: 1850 kg
 
-### SMAT-MILL-BALL-LINER — Molino de Bolas Completo, Corazas Cr-Mo (ASTM A532 / ZG310) y Parrillas de Descarga / Complete Ball Mill Assembly, Cr-Mo Shell Lifter Liners & Discharge Grates
+### SMAT-MILL-BALL-LINER — Corazas Cr-Mo (ASTM A532) y Parrillas de Descarga para Molino de Bolas / Cr-Mo Ball Mill Shell Liners & Discharge Grates
 - ES URL: https://smatminerals.com/productos/molino-bolas-forros-crmo/
 - EN URL: https://smatminerals.com/en/products/ball-mill-crmo-liners/
-- Summary ES: Fabricación y suministro bajo proyecto de corazas en acero Cr-Mo, parrillas de descarga, tapas alimentadoras y conjuntos motrices para circuito de molienda húmeda.
+- Summary ES: Corazas en acero Cr-Mo y parrillas de descarga para molino de bolas. Resistentes al impacto en molienda húmeda.
 - Configurations: Sizes [6x10, 8x12, 10x16] | Materials [CRMO, R55] | Reference Mass: 2400 kg
 
 ### SMAT-THICK-MECH — Mecanismo Central de Espesador con Puente Motriz, Corona Reductora y Sistema de Levante / Center-Drive Thickener Mechanism with Bridge Frame, Bull Gear & Rake Lift System
 - ES URL: https://smatminerals.com/productos/mecanismo-espesador-puente-rastras/
 - EN URL: https://smatminerals.com/en/products/thickener-drive-bridge-rakes/
-- Summary ES: Mecanismos motrices completos y repuestos mayores de espesadores para recuperación de agua, espesamiento de concentrados y preparación de pulpa hacia filtro prensa.
+- Summary ES: Mecanismo central para espesadores de 6 a 24 metros. Incluye puente motriz, corona SAE 4140 y sistema de levante.
 - Configurations: Sizes [6m, 12m, 24m] | Materials [INOX304, PU] | Reference Mass: 1120 kg
 
 ### SMAT-PUMP-VERT-SP — Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos / Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals
 - ES URL: https://smatminerals.com/productos/bomba-vertical-lodos-sumidero-sp/
 - EN URL: https://smatminerals.com/en/products/vertical-cantilever-sump-slurry-pump/
-- Summary ES: Bombeo vertical cantilever diseñado para cárcamos de derrames, fosas de concentrado y limpieza continua de pisos de molienda sin sellos ni rodamientos sumergidos.
+- Summary ES: Bomba vertical cantilever para cárcamos y sumideros de lodos. Opera sin sellos ni rodamientos sumergidos.
 - Configurations: Sizes [65QV, 100RV, 150SV] | Materials [A05, R55] | Reference Mass: 480 kg
 
 ================================================================================

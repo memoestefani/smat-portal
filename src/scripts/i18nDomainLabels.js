@@ -124,12 +124,12 @@ const DOMAIN_LABELS_I18N = Object.freeze({
     es: {
       title: 'Catálogo Unificado de Equipos y Refacciones',
       integrityLabel: 'Trazabilidad Piezas <-> SKUs',
-      methodologyNote: 'Cobertura bidireccional verificada entre BOM atómica, catálogo maestro y diagramas técnicos.'
+      methodologyNote: 'Cobertura bidireccional verificada entre familias de catálogo maestro y diagramas técnicos.'
     },
     en: {
       title: 'Unified Process Equipment & Spares Catalog',
       integrityLabel: 'Parts <-> SKU Traceability',
-      methodologyNote: 'Verified bidirectional mapping across atomic BOM parts, master catalog, and CAD schematics.'
+      methodologyNote: 'Verified bidirectional mapping across master catalog families and CAD schematics.'
     }
   }
 });

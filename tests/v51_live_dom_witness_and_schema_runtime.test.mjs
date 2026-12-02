@@ -526,15 +526,12 @@ test('V52-T1 Zero-Crash Outbox FSM, Escritor Único Metrológico, Formateo Human
   const recovered = recoverInterruptedOutboxEntries([{ id: 1, status: 'sending' }]);
   assert.equal(recovered[0].status, 'pending');
 
-  // 2. ViewModel SSR de CatalogFacetedIsland sin atomic_parts.json (>= 23 familias y rango formateado)
+  // 2. ViewModel SSR de CatalogFacetedIsland sin atomic_parts.json (>= 23 familias) y sin prop muerta INV-ERG-26
   const rawCatalogSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
   const vm = buildCatalogFacetedViewModel({ catalogSkus: rawCatalogSkus, locale: 'es' });
   assert.ok(rawCatalogSkus.length >= 23, 'Deben existir al menos 23 familias en catalogo');
-  assert.equal(vm.enrichedAtomicParts.length, 0, 'Zero BOM: enrichedAtomicParts debe permanecer vacio');
-  const firstWithD80 = vm.wetEndMaterialsList.find((item) => item.d80RangeMicrons && item.d80RangeMicrons !== '—');
-  assert.ok(firstWithD80, 'Debe existir al menos 1 aleación con rango d80 formateado');
-  assert.equal(firstWithD80.d80RangeMicrons.includes('1506000'), false, 'd80RangeMicrons no debe concatenar [150, 6000]');
-  assert.ok(firstWithD80.d80RangeMicrons.includes('–'), 'd80RangeMicrons debe usar separador en-dash');
+  assert.equal(vm.enrichedAtomicParts, undefined, 'INV-ERG-26: enrichedAtomicParts muerta eliminada en V16');
+  assert.equal(vm.wetEndMaterialsList, undefined, 'INV-ERG-26: wetEndMaterialsList muerta eliminada en V16');
 
   // 3. formatSchemaOutputValue humaniza enums crudos y rangos
   assert.equal(formatSchemaOutputValue('tribology', 'recommendedMaterial', 'alto_cromo_cr27', 'es'), 'Alto Cromo Cr27 (≥650 HB)');

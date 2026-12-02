@@ -103,6 +103,130 @@ pub fn verify_print_pwa_and_core_hygiene(site_root: &Path) -> Result<(), String>
     verify_v80_zero_dossier_duplicate_cta(site_root)?;
     verify_v90_purchase_first_wave_a(site_root)?;
     verify_v110_root_closure_invariants(site_root)?;
+    verify_v160_antigoodhart_dist_gates(site_root)?;
+
+    Ok(())
+}
+
+/// Invariante V16.0 (Anti-Goodhart): 0 fugas de inventario/BOM/onboarding en dist/,
+/// 0 tarjetas clonadas por página (`data-sf-sku` único), contrato `purchase_mode`/`image_origin`/`human_verified_by`,
+/// y cierre estructural de `DEB-V16-02` / `ERG-SMAT-003/004`.
+pub fn verify_v160_antigoodhart_dist_gates(site_root: &Path) -> Result<(), String> {
+    let catalog_raw = fs::read_to_string(site_root.join("data/quick_checkout_Catalog.json"))
+        .map_err(|e| format!("Error leyendo quick_checkout_Catalog.json: {}", e))?;
+    let catalog_json: serde_json::Value = serde_json::from_str(&catalog_raw)
+        .map_err(|e| format!("JSON invalido en quick_checkout_Catalog.json: {}", e))?;
+    let items = catalog_json
+        .as_array()
+        .ok_or_else(|| "quick_checkout_Catalog.json debe ser un arreglo JSON".to_string())?;
+
+    let valid_origins = [
+        "durango_real",
+        "technical_cad",
+        "licensed_reference",
+    ];
+    let valid_modes = ["fixed_unit", "configurable", "engineering_rfq"];
+    let mut catalog_ids: HashSet<String> = HashSet::new();
+    let mut seen_public_photos: HashSet<String> = HashSet::new();
+
+    for sku in items {
+        let id = sku["id"].as_str().unwrap_or("").trim();
+        if id.is_empty() {
+            return Err("SKU sin id en quick_checkout_Catalog.json".to_string());
+        }
+        catalog_ids.insert(id.to_string());
+
+        let origin = sku["image_origin"].as_str().unwrap_or("");
+        if !valid_origins.contains(&origin) {
+            return Err(format!("SKU {} declara image_origin invalido '{}'", id, origin));
+        }
+        let mode = sku["purchase_mode"].as_str().unwrap_or("");
+        if !valid_modes.contains(&mode) {
+            return Err(format!("SKU {} declara purchase_mode invalido '{}'", id, mode));
+        }
+        let visibility = sku["catalog_visibility"].as_str().unwrap_or("public");
+        if visibility != "rfq_list_only" {
+            let verifier = sku["human_verified_by"].as_str().unwrap_or("").trim();
+            if verifier.is_empty() {
+                return Err(format!("SKU publico {} requiere human_verified_by no vacio (V16.0)", id));
+            }
+            let img = sku["photo_webp"]
+                .as_str()
+                .or_else(|| sku["image"].as_str())
+                .unwrap_or("")
+                .trim()
+                .to_string();
+            if img.is_empty() || !seen_public_photos.insert(img.clone()) {
+                return Err(format!(
+                    "SKU publico {} tiene foto primaria vacia o duplicada '{}'",
+                    id, img
+                ));
+            }
+        }
+    }
+
+    let flot = fs::read_to_string(site_root.join("src/components/islands/FlotationCalculatorIsland.astro"))
+        .unwrap_or_default();
+    if flot.contains("<article class=\"smat-sf-card\"") {
+        return Err("V16.0: FlotationCalculatorIsland.astro no debe reintroducir tarjetas <article class=\"smat-sf-card\"> fuera del SSOT (DEB-V16-02)".to_string());
+    }
+
+    let home = fs::read_to_string(site_root.join("src/components/islands/HomeLandingIsland.astro"))
+        .unwrap_or_default();
+    if home.contains("home-project-equipment") {
+        return Err("V16.0: HomeLandingIsland.astro no debe reintroducir #home-project-equipment (DEB-V16-06)".to_string());
+    }
+
+    let dist_dir = site_root.join("dist");
+    if !dist_dir.is_dir() {
+        return Ok(());
+    }
+
+    let script_re = Regex::new(r"(?is)<script\b[^>]*>[\s\S]*?</script>").unwrap();
+    let style_re = Regex::new(r"(?is)<style\b[^>]*>[\s\S]*?</style>").unwrap();
+    let tag_re = Regex::new(r"<[^>]+>").unwrap();
+    let sf_sku_re = Regex::new(r#"data-sf-sku\s*=\s*"([^"]+)""#).unwrap();
+    let forbidden_dist_re = Regex::new(
+        r"(?i)(inventario\s+real|in-country\s+stock|vendor\s+onboarding|\ben\s+stock\b|\bBOM:)"
+    ).unwrap();
+
+    for entry in WalkDir::new(&dist_dir).into_iter().filter_map(|e| e.ok()) {
+        if !entry.file_type().is_file()
+            || entry.path().extension().and_then(|s| s.to_str()) != Some("html")
+        {
+            continue;
+        }
+        let html = fs::read_to_string(entry.path()).unwrap_or_default();
+        let mut seen_page_skus: HashSet<String> = HashSet::new();
+        for cap in sf_sku_re.captures_iter(&html) {
+            let sku_id = cap[1].trim().to_string();
+            if !catalog_ids.contains(&sku_id) {
+                return Err(format!(
+                    "SKU fuera de SSOT data-sf-sku=\"{}\" en {}",
+                    sku_id,
+                    entry.path().display()
+                ));
+            }
+            if !seen_page_skus.insert(sku_id.clone()) {
+                return Err(format!(
+                    "Tarjeta clonada data-sf-sku=\"{}\" en {}",
+                    sku_id,
+                    entry.path().display()
+                ));
+            }
+        }
+
+        let no_scripts = script_re.replace_all(&html, " ");
+        let no_styles = style_re.replace_all(&no_scripts, " ");
+        let visible_text = tag_re.replace_all(&no_styles, " ");
+        if let Some(m) = forbidden_dist_re.find(&visible_text) {
+            return Err(format!(
+                "Fuga V16.0 '{}' detectada en {}",
+                m.as_str(),
+                entry.path().display()
+            ));
+        }
+    }
 
     Ok(())
 }
@@ -190,10 +314,13 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
         return Err("ProductDetailIsland.astro requiere lightbox nativo smat-pdp-lightbox y ProductBuyBox/PDP [data-pdp-add-cta]".to_string());
     }
 
-    let bom = fs::read_to_string(site_root.join("src/components/wizard/FastLaneBomBar.astro"))
-        .map_err(|e| format!("Error leyendo FastLaneBomBar.astro: {}", e))?;
-    if !bom.contains("smat-bom-import-dialog") {
-        return Err("FastLaneBomBar.astro debe encapsularse en <dialog id=\"smat-bom-import-dialog\">".to_string());
+    if site_root.join("src/components/wizard/FastLaneBomBar.astro").exists() {
+        return Err("V16.0: FastLaneBomBar.astro debe permanecer retirado (DEB-V16-01)".to_string());
+    }
+    let qw = fs::read_to_string(site_root.join("src/components/QuoteWizard.astro"))
+        .map_err(|e| format!("Error leyendo QuoteWizard.astro: {}", e))?;
+    if !qw.contains("id=\"qw-private-parts-input\"") {
+        return Err("QuoteWizard.astro debe exponer #qw-private-parts-input unificado (V16.0)".to_string());
     }
 
     let tray_sum = fs::read_to_string(site_root.join("src/components/RequisitionTraySummary.astro"))
@@ -651,5 +778,16 @@ mod tests {
         assert!(verify_baselayout_zero_unlayered_style(bad_layout).is_err());
         assert!(verify_baselayout_zero_unlayered_style(good_layout).is_ok());
         assert!(verify_baselayout_zero_unlayered_style(good_layered).is_ok());
+    }
+
+    #[test]
+    fn enforces_v160_buybox_row_and_zero_inventory_pattern() {
+        let re = regex::Regex::new(
+            r"(?i)(inventario\s+real|in-country\s+stock|vendor\s+onboarding|\ben\s+stock\b|\bBOM:)"
+        ).unwrap();
+        assert!(re.is_match("Inventario Real en Planta Durango"));
+        assert!(re.is_match("In-Country Stock Ready"));
+        assert!(re.is_match("BOM: SMAT-PUMP-WETKIT-554"));
+        assert!(!re.is_match("Compatibilidad dimensional 1:1 y despacho directo desde Durango."));
     }
 }

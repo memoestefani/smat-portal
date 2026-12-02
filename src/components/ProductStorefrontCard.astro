@@ -1,6 +1,6 @@
 ---
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
-import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
+import { formatSkuMassLabel, getSkuStorefrontAction } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   sku: any;
@@ -18,10 +18,7 @@ const detailHref = isEs ? `/productos/${slug}/` : `/en/products/${slug}/`;
 const photoSrc = String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`);
 const compatLine = String((isEs ? sku.compat_short_es : sku.compat_short_en) || sku.hardness_spec || '');
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
-const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
-const ctaLabel = isQuoteOnlyMedia
-  ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
-  : getSkuPrimaryCtaLabel(sku, lang);
+const storefrontAction = getSkuStorefrontAction(sku, lang);
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
@@ -67,19 +64,25 @@ const massText = sku.mass_kg
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
 
     <div class="smat-sf-actions">
-      <button
-        type="button"
-        class="smat-sf-btn-add smat-buy-cta"
-        data-add-tray-sku={sku.id}
-        data-quick-tray-add={sku.id}
-        data-sku-title={title}
-        data-sku-code={sku.id}
-        data-sku-material={sku.default_material || 'A05'}
-        data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-        data-sku-mass={String(sku.mass_kg || 15)}
-      >
-        {ctaLabel}
-      </button>
+      {storefrontAction.kind === 'add' ? (
+        <button
+          type="button"
+          class="smat-sf-btn-add smat-buy-cta"
+          data-add-tray-sku={sku.id}
+          data-quick-tray-add={sku.id}
+          data-sku-title={title}
+          data-sku-code={sku.id}
+          data-sku-material={sku.default_material || 'A05'}
+          data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+          data-sku-mass={String(sku.mass_kg || 15)}
+        >
+          {storefrontAction.label}
+        </button>
+      ) : (
+        <a href={detailHref} class="smat-sf-btn-add smat-buy-cta">
+          {storefrontAction.label}
+        </a>
+      )}
     </div>
   </div>
 </article>

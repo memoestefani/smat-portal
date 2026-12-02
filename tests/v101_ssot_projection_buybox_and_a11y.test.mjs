@@ -12,7 +12,6 @@ test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer
   const {
     getQuickProductsCatalog,
     getVerticalCatalogSubset,
-    getProjectCatalogSkus,
   } = await import('../src/scripts/quickProductsCatalog.js');
 
   const fullCatalog = getQuickProductsCatalog();
@@ -24,7 +23,7 @@ test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer
     assert.ok(subset.length >= 1, `Vertical ${vertical} debe proyectar >= 1 SKU`);
     subset.forEach((s) => unionIds.add(s.id));
   }
-  const projectSkus = getProjectCatalogSkus();
+  const projectSkus = fullCatalog.filter((s) => s.stock_regime === 'ingenieria_proyecto');
   assert.equal(projectSkus.length, 4, 'Deben existir exactamente 4 SKUs bajo proyecto');
   projectSkus.forEach((s) => unionIds.add(s.id));
   assert.equal(unionIds.size, fullCatalog.length, 'La unión de verticales + proyecto debe cubrir el 100% del catálogo SSOT');
@@ -40,7 +39,7 @@ test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer
 
   const mediaSpec = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
   assert.equal(mediaSpec.atomic_parts, undefined, 'Zero BOM: atomic_parts debe estar ausente de media_gallery_spec.json');
-  assert.ok(mediaSpec.sku_galleries['SMAT-LAB-ROTAP-MECH'].slides[0].relPath.includes('tamizador_tapa_plato_receptor_bronce.jpg'));
+  assert.ok(mediaSpec.sku_galleries['SMAT-LAB-ROTAP-MECH'].slides[0].relPath.includes('70bb8f.jpg'));
   assert.ok(mediaSpec.almacen_gallery.length >= 8, 'Deben existir >= 8 fotos exclusivas en almacen_gallery');
 
   const guard = await import('../tools/media_hygiene_guard.mjs');
@@ -54,12 +53,12 @@ test('V101-05..08: Hub Pumping limpio, Home con 4 equipos proyecto, Clasificaci�
   assert.equal(pumpStratum.includes('+ Bandeja'), false);
 
   const homeSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/HomeLandingIsland.astro'), 'utf8');
-  assert.ok(homeSrc.includes('id="home-project-equipment"'));
-  assert.ok(homeSrc.includes('getProjectCatalogSkus'));
+  assert.equal(homeSrc.includes('id="home-project-equipment"'), false, 'ERG-SMAT-003/004: Home no debe duplicar banda de proyecto');
+  assert.ok(homeSrc.includes('featuredIds') && homeSrc.includes('plantAreas'));
 
   const cycSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/CycloneScreenIsland.astro'), 'utf8');
   assert.ok(cycSrc.includes("getVerticalCatalogSubset('clasificacion')"));
-  assert.ok(cycSrc.includes('Trituración, Molienda, Hidrociclones y Cribas'));
+  assert.ok(cycSrc.includes('Trituración, Molienda y Clasificación'));
 
   for (const rel of ['src/pages/nosotros.astro', 'src/pages/en/about.astro']) {
     const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');

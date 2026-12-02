@@ -1,101 +1,30 @@
 /**
  * catalogFacetedViewModel.js
  * ---------------------------------------------------------------------------
- * ViewModel puro de preparación SSR para `CatalogFacetedIsland.astro` (SLICE-V52-03).
- * Importa `getAtomicPartSpecs` directamente desde `districtProfilesAndSkuCatalog.js`
- * evitando re-exportaciones ambiguas `export *` bajo Vite SSR, y formatea rangos
- * numéricos para erradicar concatenaciones de arreglos en plantilla.
+ * ViewModel puro de preparación SSR para `CatalogFacetedIsland.astro`
+ * y `PumpingParametricTable.astro` (`SLICE-V52-03`).
+ * Proyecta únicamente las propiedades consumidas en UI (`INV-ERG-26` = 0).
  */
 
 import {
-  AVENUE_METADATA,
   getQuickProductsByAvenue,
   verifyCatalogReferentialIntegrity,
   verifyDiagramSurjectivity,
 } from './quickProductsCatalog.js';
-import {
-  PIPE_DIAMETERS_MM,
-  PIPE_SERIES_DIAMETER_MM,
-  WET_END_MATERIAL_MATRIX,
-} from './slurryEngine.js';
-
-const CATALOG_ATOMIC_PARTS_COUNT = 0;
-
-function formatCatalogRange(val, locale = 'es') {
-  if (!Array.isArray(val) || val.length < 2) return String(val ?? '');
-  const nfLocale = locale === 'en' ? 'en-US' : 'es-MX';
-  const a = Number(val[0]);
-  const b = Number(val[1]);
-  const fa = Number.isFinite(a) ? a.toLocaleString(nfLocale) : String(val[0]);
-  const fb = Number.isFinite(b) ? b.toLocaleString(nfLocale) : String(val[1]);
-  return `${fa}–${fb}`;
-}
-
-const CATALOG_FAMILY_CHIPS = Object.freeze([
-  { id: 'all', labelEs: 'Todas las Líneas', labelEn: 'All Lines' },
-  { id: 'bombeo', labelEs: 'Bombas y Extremo Húmedo', labelEn: 'Pumps & Wet-End' },
-  { id: 'sello_potencia', labelEs: 'Sello Expulsor y Soporte', labelEn: 'Expeller Seal & Bearing' },
-  { id: 'clasificacion', labelEs: 'Hidrociclones y Cribas', labelEn: 'Cyclones & Screens' },
-  { id: 'flotacion', labelEs: 'Flotación', labelEn: 'Flotation' },
-  { id: 'filtracion', labelEs: 'Filtros Prensa', labelEn: 'Filter Presses' },
-  { id: 'control', labelEs: 'Metrología y Balanzas', labelEn: 'Metrology & Scales' },
-  { id: 'tamices', labelEs: 'Tamices ASTM E11 y Tamizado', labelEn: 'ASTM E11 Sieves & Shakers' },
-]);
+import { PIPE_SERIES_DIAMETER_MM } from './slurryEngine.js';
 
 /**
- * Construye el modelo de vista completo para el catálogo facetado bilingüe.
- * @param {{ atomicParts?: Array<any>, rolesData?: any, locale?: 'es'|'en' }} [options]
+ * Construye el modelo de vista proyectado para el catálogo facetado bilingüe.
+ * @param {{ rolesData?: any, locale?: 'es'|'en' }} [_options]
  */
-export function buildCatalogFacetedViewModel({
-  rolesData = { verticals: [] },
-  locale = 'es',
-} = {}) {
-  const lang = locale === 'en' ? 'en' : 'es';
-
-  const rawMaterials = [
-    ...Object.values(WET_END_MATERIAL_MATRIX),
-    ...(WET_END_MATERIAL_MATRIX.hybrid_a05_r55 ? [WET_END_MATERIAL_MATRIX.hybrid_a05_r55] : []),
-  ];
-  const seenKeys = new Set();
-  const wetEndMaterialsList = [];
-  for (const mat of rawMaterials) {
-    if (!mat || seenKeys.has(mat.key)) continue;
-    seenKeys.add(mat.key);
-    wetEndMaterialsList.push({
-      ...mat,
-      d80RangeMicrons: formatCatalogRange(mat.d80RangeMicrons, lang),
-      phRange: formatCatalogRange(mat.phRange, lang),
-    });
-  }
-
+export function buildCatalogFacetedViewModel(_options = {}) {
   const quickByAvenue = getQuickProductsByAvenue();
-  const avenueMetaMap = AVENUE_METADATA;
-  const avenueKeys = Object.keys(AVENUE_METADATA);
   const catalogIntegrity = verifyCatalogReferentialIntegrity();
   const diagramSurjectivity = verifyDiagramSurjectivity();
-  const canonicalSeriesCount = Object.keys(PIPE_DIAMETERS_MM).length;
   const totalCatalogSkusCount = Object.values(quickByAvenue).reduce(
     (sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0),
     0
   );
-
-  const isEs = lang !== 'en';
-  const verticals = Array.isArray(rolesData?.verticals) ? rolesData.verticals : [];
-  const bombeoVertical = verticals.find((v) => v.id === 'bombeo');
-  const bombeoPowerRange = (isEs ? bombeoVertical?.capex?.[0]?.power_range_es : bombeoVertical?.capex?.[0]?.power_range_en)
-    || (isEs ? '30 HP a 250 HP' : '30 HP to 250 HP');
-  const flotationVertical = verticals.find((v) => v.id === 'flotacion');
-  const flotationPowerRange = (isEs ? flotationVertical?.capex?.[0]?.power_range_es : flotationVertical?.capex?.[0]?.power_range_en)
-    || (isEs ? '15 HP a 60 HP' : '15 HP to 60 HP');
-  const filtrationVertical = verticals.find((v) => v.id === 'filtracion');
-  const filtrationPowerRange = (isEs ? filtrationVertical?.capex?.[0]?.power_range_es : filtrationVertical?.capex?.[0]?.power_range_en)
-    || '16 bar';
-  const controlVertical = verticals.find((v) => v.id === 'control_procesos' || v.id === 'balanzas_marcy');
-  const controlProcessItems = controlVertical
-    ? [...(controlVertical.capex || []), ...(controlVertical.opex || [])]
-    : [];
-
-  const enrichedAtomicParts = [];
 
   const seriesRows = [
     {
@@ -228,24 +157,10 @@ export function buildCatalogFacetedViewModel({
   ];
 
   return {
-    atomicPartsCount: CATALOG_ATOMIC_PARTS_COUNT,
-    bomAtomsCount: 0,
-    bomSeries: [],
-    bomKits: [],
-    wetEndMaterialsList,
     quickByAvenue,
-    avenueMetaMap,
-    avenueKeys,
     catalogIntegrity,
     diagramSurjectivity,
-    canonicalSeriesCount,
     totalCatalogSkusCount,
-    bombeoPowerRange,
-    flotationPowerRange,
-    filtrationPowerRange,
-    controlProcessItems,
-    enrichedAtomicParts,
     seriesRows,
-    familyChips: CATALOG_FAMILY_CHIPS,
   };
 }

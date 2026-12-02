@@ -36,9 +36,9 @@ const triplet = sku.geometric_triplet_mm || {
 
 const verticalAreaMap: Record<string, { es: string; en: string; hrefEs: string; hrefEn: string }> = {
   bombeo: { es: 'Bombas y Repuestos', en: 'Pumping & Spares', hrefEs: '/bombeo/', hrefEn: '/en/pumping/' },
-  clasificacion: { es: 'Hidrociclones y Cribas', en: 'Cyclones & Screens', hrefEs: '/clasificacion/', hrefEn: '/en/classification/' },
+  clasificacion: { es: 'Trituración, Molienda y Clasificación', en: 'Crushing, Grinding & Classification', hrefEs: '/clasificacion/', hrefEn: '/en/classification/' },
   flotacion: { es: 'Flotación', en: 'Flotation', hrefEs: '/flotacion/', hrefEn: '/en/flotation/' },
-  filtracion: { es: 'Filtración Prensa', en: 'Filter Press', hrefEs: '/filtracion/', hrefEn: '/en/filtration/' },
+  filtracion: { es: 'Espesamiento y Filtración', en: 'Thickening & Filtration', hrefEs: '/filtracion/', hrefEn: '/en/filtration/' },
   control: { es: 'Laboratorio y Control', en: 'Lab & Control', hrefEs: '/control-de-procesos/', hrefEn: '/en/process-control/' },
 };
 const areaMeta = verticalAreaMap[sku.vertical] || verticalAreaMap.bombeo;

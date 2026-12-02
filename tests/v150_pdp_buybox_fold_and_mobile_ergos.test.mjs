@@ -69,7 +69,7 @@ test('V15-B03..B08: Buy Box Tamaño x Material, ergonomia movil 393px, Fitts >= 
   assert.ok(cycCore.includes('overflow-wrap: anywhere'), 'CycloneScreenCore debe evitar truncamiento en móvil');
 
   const slugCss = readSiteFile('src/styles/productSlugSolar.css');
-  assert.ok(slugCss.includes('max-height: 144px'), 'productSlugSolar.css debe mantener visor móvil <= 144px');
+  assert.ok(slugCss.includes('aspect-ratio: 4 / 3'), 'productSlugSolar.css V16 debe preservar proporción 4:3 sin recorte panorámico en móvil');
   assert.equal(slugCss.includes('grid-template-columns: minmax(0, 1fr) 74px'), false, 'No debe estrechar #slug-qty-input en track 74px');
   assert.ok(slugCss.includes('max-width: 96px'));
 

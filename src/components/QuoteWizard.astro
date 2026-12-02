@@ -2,7 +2,6 @@
 import companyData from '../../data/company.json';
 import '../styles/workbench.css';
 import LiveEngineeringDossier from './LiveEngineeringDossier.astro';
-import FastLaneBomBar from './wizard/FastLaneBomBar.astro';
 import RequisitionTraySummary from './RequisitionTraySummary.astro';
 import { calculateDriveAndBearingKinematics } from '../scripts/slurryEngine.js';
 import { MINING_GROUPS_CATALOG, MINING_UNITS_COUNT } from '../scripts/wizardCatalogData.js';
@@ -51,22 +50,12 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       <img
         src="/images/almacen/almacen-patio-cotizador.webp"
         alt={isEs ? 'Embarque industrial SMAT Durango en patio' : 'SMAT Durango freight staging yard'}
-        width="160"
-        height="120"
+        width="120"
+        height="90"
         loading="eager"
         decoding="async"
       />
     </figure>
-    <img
-      src="/images/almacen/almacen-patio-cotizador.webp"
-      alt={isEs ? 'Embarque industrial SMAT Durango en patio' : 'SMAT Durango freight staging yard'}
-      width="144"
-      height="108"
-      loading="eager"
-      decoding="async"
-      class="wb-header-durango-thumb hidden"
-      data-wb-empty-hide="1"
-    />
   </section>
 
   <div class="workbench-split" data-wb-has-items="0">
@@ -82,10 +71,10 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
         <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-qw-step-tab="1">
           {isEs ? '1. Revisar Partidas' : '1. Review Items'}
         </button>
-        <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-qw-step-tab="2">
+        <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-qw-step-tab="2" disabled aria-disabled="true">
           {isEs ? '2. Unidad Minera y Contacto' : '2. Mine Site & Contact'}
         </button>
-        <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-qw-step-tab="3">
+        <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-qw-step-tab="3" disabled aria-disabled="true">
           {isEs ? '3. Enviar y Exportar' : '3. Dispatch & Export'}
         </button>
       </div>
@@ -96,25 +85,13 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
           <h2>{isEs ? 'Partidas en tu Cotización' : 'Items in Your Quote'}</h2>
         </div>
 
-        <div id="wb-empty-starter-card" data-wb-empty-starter="1" class="wb-empty-starter-card">
-          <p class="wb-empty-starter-lead">
-            {isEs
-              ? 'Tu cotización aún no tiene partidas. Selecciona equipos o refacciones con fotografía real en el catálogo, o pega abajo tu lista privada de códigos:'
-              : 'Your quote has no line items yet. Select equipment or spares in the photo catalog, or paste your private part list below:'}
-          </p>
-          <div class="smat-cta-row">
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
-              {isEs ? 'Explorar catálogo con fotos →' : 'Browse catalog with photos →'}
-            </a>
-            <button type="button" id="wb-open-bom-modal-btn" class="btn btn-outline smat-nav-cta">
-              {isEs ? 'Importar lista Excel / SAP' : 'Import Excel / SAP List'}
-            </button>
-          </div>
-        </div>
-
         <div id="qw-private-parts-wrap" class="wb-private-parts-card">
+          <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
+            <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
+            <span>{isEs ? 'Sus códigos internos y medidas se envían directo a ingeniería Durango.' : 'Your internal codes and measurements go straight to Durango engineering.'}</span>
+          </div>
           <label for="qw-private-parts-input" class="wb-private-parts-label">
-            <strong>{isEs ? '¿Ya tienes número de parte o lista interna de planta? Captúrala en privado:' : 'Already have part numbers or an internal plant list? Enter privately:'}</strong>
+            <strong>{isEs ? 'Elija productos del catálogo o pegue abajo su lista privada de Excel, SAP o planta:' : 'Choose catalog products or paste your private Excel, SAP, or plant list below:'}</strong>
           </label>
           <textarea
             id="qw-private-parts-input"
@@ -124,14 +101,16 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
             placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
           ></textarea>
           <div class="smat-cta-row smat-mt-sm">
+            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-nav-cta smat-tap-btn">
+              {isEs ? 'Explorar catálogo con fotos →' : 'Browse catalog with photos →'}
+            </a>
             <button type="button" id="qw-private-parts-apply-btn" class="btn btn-outline smat-tap-btn">
-              {isEs ? 'Guardar lista privada en cotización' : 'Save private list to quote'}
+              {isEs ? 'Guardar lista en cotización' : 'Save list to quote'}
             </button>
             <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
           </div>
         </div>
 
-        <FastLaneBomBar lang={lang} />
         <RequisitionTraySummary lang={lang} />
 
         <div id="attached-station-snapshots" class="checkout-snapshots-card hidden">
@@ -342,15 +321,23 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     if (!inputEl) return;
 
     const isEn = document.documentElement?.lang === 'en';
+    const step2Tab = document.querySelector('[data-qw-step-tab="2"]') as HTMLButtonElement | null;
+    const step3Tab = document.querySelector('[data-qw-step-tab="3"]') as HTMLButtonElement | null;
+    const unlockStepper = (on: boolean) => {
+      splitEl?.setAttribute('data-wb-has-items', on ? '1' : '0');
+      [nextBtn, step2Tab, step3Tab].forEach((btn) => {
+        if (!btn) return;
+        btn.disabled = !on;
+        if (on) btn.removeAttribute('aria-disabled');
+        else btn.setAttribute('aria-disabled', 'true');
+      });
+    };
+
     hydrateRfqSessionFromUrl(window.location.search);
     const current = loadRfqSession();
     if (Array.isArray(current.privatePartList) && current.privatePartList.length > 0) {
       inputEl.value = current.privatePartList.join('\n');
-      splitEl?.setAttribute('data-wb-has-items', '1');
-      if (nextBtn) {
-        nextBtn.disabled = false;
-        nextBtn.removeAttribute('aria-disabled');
-      }
+      unlockStepper(true);
       if (statusEl) {
         statusEl.textContent = isEn
           ? `${current.privatePartList.length} private line(s) attached`
@@ -362,11 +349,8 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       const updated = savePrivatePartList(inputEl.value);
       const count = updated.privatePartList.length;
       if (count > 0) {
-        splitEl?.setAttribute('data-wb-has-items', '1');
-        if (nextBtn) {
-          nextBtn.disabled = false;
-          nextBtn.removeAttribute('aria-disabled');
-        }
+        unlockStepper(true);
+        window.dispatchEvent(new CustomEvent('smat:tray-updated'));
       }
       if (statusEl) {
         statusEl.textContent = count > 0
@@ -379,6 +363,11 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
     inputEl.addEventListener('blur', syncPrivateList);
     if (window.location.search.includes('privateList=1') || window.location.search.includes('private_code=')) {
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
+      const bannerEl = document.getElementById('qw-private-mode-banner');
+      if (bannerEl) {
+        bannerEl.classList.remove('hidden');
+        bannerEl.removeAttribute('hidden');
+      }
       inputEl.focus();
     }
   }
@@ -402,8 +391,15 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       gap: 1rem;
       flex-wrap: wrap;
     }
+    .workbench-header-with-thumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: nowrap;
+    }
     .workbench-header-copy {
-      flex: 1 1 320px;
+      flex: 1 1 auto;
       min-width: 0;
     }
     .workbench-header-photo {
@@ -420,22 +416,11 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       height: 90px;
       object-fit: cover;
     }
-    .wb-empty-starter-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 0.95rem 1.05rem;
-      margin-bottom: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .wb-empty-starter-lead {
-      margin: 0;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: #1e293b;
-      font-weight: 500;
+    @media (max-width: 640px) {
+      .workbench-header-photo img {
+        width: 84px;
+        height: 63px;
+      }
     }
     .wb-private-parts-card {
       background: #f8fafc;
@@ -444,7 +429,18 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       padding: 0.85rem 1rem;
       margin-bottom: 0.9rem;
     }
-    #stage-diagnostic[data-private-mode="1"] #wb-empty-starter-card {
+    .qw-private-mode-banner {
+      background: #7c2d12;
+      color: #ffffff;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.82rem;
+    }
+    .qw-private-mode-banner.hidden {
       display: none;
     }
     #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card {

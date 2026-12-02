@@ -319,7 +319,7 @@ test('13. Consolidación Canónica Sin Debris (MS-01 / Decisión 8-C) e Invarian
 
 test('14. Paridad Científica 10 Decisiones (1-C+ a 10-C+): 9 Series de Tubería, pH Corrosivo, Inversión Bidireccional Marcy, S5a/S5b y Capacidad Dinámica C', async () => {
   const {
-    PIPE_DIAMETERS_MM,
+    PIPE_SERIES_DIAMETER_MM,
     calculateSlurryMetrics,
     selectOptimalMaterial,
     calculateMarcyScale,
@@ -329,7 +329,7 @@ test('14. Paridad Científica 10 Decisiones (1-C+ a 10-C+): 9 Series de Tubería
 
   // 1) Las 9 series de tubería desde 1.5x1 hasta 14x12 deben calcular métricas Durand válidas
   const expectedSeries = ['1.5x1', '2x1.5', '3x2', '4x3', '6x4', '8x6', '10x8', '12x10', '14x12'];
-  assert.deepEqual(Object.keys(PIPE_DIAMETERS_MM), expectedSeries, 'PIPE_DIAMETERS_MM debe exponer las 9 series de tubería');
+  assert.deepEqual(Object.keys(PIPE_SERIES_DIAMETER_MM), expectedSeries, 'PIPE_SERIES_DIAMETER_MM debe exponer las 9 series de tubería');
   for (const serie of expectedSeries) {
     const res = calculateSlurryMetrics({
       flowM3H: 180,

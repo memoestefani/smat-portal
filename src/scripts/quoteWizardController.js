@@ -120,26 +120,19 @@ export function initQuoteWizardController() {
   initCoreTradeInWidgets(document, isEs ? 'es' : 'en');
   initMiningPresetTelemetryBridge(document);
 
-  const bomDialog = /** @type {HTMLDialogElement | null} */ (document.getElementById('smat-bom-import-dialog'));
-  const openBomBtn = document.getElementById('wb-open-bom-modal-btn');
-  const closeBomBtn = document.getElementById('wb-close-bom-modal-btn');
-  if (bomDialog && openBomBtn && openBomBtn.dataset.bomModalBound !== '1') {
-    openBomBtn.dataset.bomModalBound = '1';
-    openBomBtn.addEventListener('click', () => {
-      if (typeof bomDialog.showModal === 'function' && !bomDialog.open) bomDialog.showModal();
-    });
-    closeBomBtn?.addEventListener('click', () => bomDialog.close());
-    bomDialog.addEventListener('click', (ev) => {
-      if (ev.target === bomDialog) bomDialog.close();
-    });
-    if (win?.location?.search?.includes('openBom=1') && typeof bomDialog.showModal === 'function' && !bomDialog.open) {
-      bomDialog.showModal();
-    }
-  }
-
   const syncFabricacionTerms = () => {
     const tray = getTrayState();
     const items = tray.items || [];
+    const sess = loadRfqSession();
+    const hasPrivateLines = Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0;
+    const hasAny = items.length > 0 || hasPrivateLines;
+    document.querySelector('.workbench-split')?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
+    document.querySelectorAll('[data-qw-step-tab="2"], [data-qw-step-tab="3"], [data-qw-next-step="2"]').forEach((el) => {
+      const btn = /** @type {HTMLButtonElement} */ (el);
+      btn.disabled = !hasAny;
+      if (hasAny) btn.removeAttribute('aria-disabled');
+      else btn.setAttribute('aria-disabled', 'true');
+    });
     const fabWrap = document.getElementById('wb-fab-advance-wrap');
     if (fabWrap) {
       const needsFab = hasFabricacionItem(items);

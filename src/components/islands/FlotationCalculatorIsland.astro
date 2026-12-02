@@ -11,6 +11,7 @@ import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
 import SharePurchasing from '../SharePurchasing.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
+import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
 import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
@@ -29,7 +30,7 @@ const {
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const flotationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'flotacion');
+const flotationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'flotacion' && s.catalog_visibility !== 'rfq_list_only');
 
 const flotVertical = rolesData.verticals.find((v) => v.id === 'flotacion');
 const roleIdTarget = variant === 'mechanisms' ? 'mecanismos_flotacion' : 'celda_completa';
@@ -54,33 +55,24 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
 {showVerticalShell && (
   <div class="flot-standalone-wrap" data-island-standalone="flotation">
-    <section class={`page-hero ${variant !== 'hub' ? 'smat-compact-hero' : ''}`}>
-      <div class="container">
-        <div class="smat-flex-between">
-          <h1>
-            {variant === 'mechanisms'
-              ? (isEs ? 'Impulsores y Difusores de Flotación' : 'Flotation Impellers, Diffusers & Spares')
-              : (isEs ? 'Mecanismos para Celdas de Flotación y Acondicionadores' : 'Flotation Cell Mechanisms & Conditioners')}
-          </h1>
-          <span class={`badge ${variant === 'cells' ? 'badge-opex' : 'badge-copper'}`}>
-            {variant === 'mechanisms'
-              ? (isEs ? 'REFACCIONES DE FLOTACIÓN • POLIURETANO Y HULE' : 'FLOTATION WEAR PARTS • POLYURETHANE & RUBBER')
-              : variant === 'cells'
-                ? (isEs ? 'MECANISMOS SUSPENDIDOS Y RETROFIT DROP-IN • 50 A 300 FT³' : 'SUSPENDED MECHANISMS & DROP-IN RETROFIT • 50 TO 300 FT³')
-                : (isEs ? 'FLOTACIÓN Y ACONDICIONAMIENTO' : 'FLOTATION & CONDITIONING')}
-          </span>
-        </div>
-        <p class={variant !== 'hub' ? 'smat-hero-sub' : 'hero-lead'}>
-          {variant === 'mechanisms'
-            ? (isEs
-                ? 'Repuestos en poliuretano y hule para mecanismos de celdas de flotación y acondicionadores (50 a 300 ft³).'
-                : 'Polyurethane and molded rubber replacement rotors, diffusers, and coated shafts for 50 to 300 ft³ cells.')
-            : (isEs
-                ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para bancos de flotación y acondicionadores sin obra civil.'
-                : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
-        </p>
-      </div>
-    </section>
+    <VerticalPageHeader
+      kicker={variant === 'mechanisms'
+        ? (isEs ? 'REFACCIONES DE FLOTACIÓN • POLIURETANO Y HULE' : 'FLOTATION WEAR PARTS • POLYURETHANE & RUBBER')
+        : variant === 'cells'
+          ? (isEs ? 'MECANISMOS SUSPENDIDOS Y RETROFIT DROP-IN • 50 A 300 FT³' : 'SUSPENDED MECHANISMS & DROP-IN RETROFIT • 50 TO 300 FT³')
+          : (isEs ? 'FLOTACIÓN Y ACONDICIONAMIENTO' : 'FLOTATION & CONDITIONING')}
+      title={variant === 'mechanisms'
+        ? (isEs ? 'Impulsores y Difusores de Flotación' : 'Flotation Impellers, Diffusers & Spares')
+        : (isEs ? 'Mecanismos para Celdas de Flotación y Acondicionadores' : 'Flotation Cell Mechanisms & Conditioners')}
+      subtitle={variant === 'mechanisms'
+        ? (isEs
+            ? 'Repuestos en poliuretano y hule para celdas de flotación y acondicionadores (50 a 300 ft³).'
+            : 'Polyurethane and molded rubber replacement rotors, diffusers, and coated shafts for 50 to 300 ft³ cells.')
+        : (isEs
+            ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para celdas y acondicionadores sin obra civil.'
+            : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
+      compact={variant !== 'hub'}
+    />
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
@@ -89,35 +81,6 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             {flotationSkus.map((sku) => (
               <ProductStorefrontCard sku={sku} lang={lang} eager={true} />
             ))}
-            <article class="smat-sf-card" aria-label={isEs ? 'Tanque acondicionador 15 HP en patio Durango' : '15 HP conditioning tank staged in Durango'}>
-              <div class="smat-sf-media">
-                <img
-                  src="/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp"
-                  alt={isEs ? 'Tanque acondicionador con puente motriz 15 HP para circuito de flotación' : '15 HP bridge-mounted conditioning tank for flotation circuit'}
-                  width="640"
-                  height="480"
-                  loading="eager"
-                  decoding="async"
-                />
-              </div>
-              <div class="smat-sf-body">
-                <div class="smat-sf-meta-row">
-                  <span class="smat-sf-badge smat-sf-badge--fabrica">{isEs ? 'Fabricación bajo plano' : 'Made to Order'}</span>
-                  <span class="smat-sf-mass">Desde 185 kg (15–60 HP)</span>
-                </div>
-                <span class="smat-sf-sku">SMAT-FLOT-MECH-18SP</span>
-                <h3 class="smat-sf-title">{isEs ? 'Tanques Acondicionadores de Pulpa y Cabezales' : 'Pulp Conditioning Tanks & Drive Heads'}</h3>
-                <p class="smat-sf-compat">{isEs ? '5×5 a 12×12 ft · Impulsor axial en poliuretano y hule' : '5×5 to 12×12 ft · Polyurethane & rubber axial agitator'}</p>
-                <div class="smat-sf-actions">
-                  <a href={`${quoteBase}?circuito=flotacion&equipo=celda_flotacion&serie=100ft#rfq`} class="btn btn-primary smat-sf-btn smat-buy-cta">
-                    {isEs ? 'Solicitar cotización de fabricación →' : 'Request manufacturing quote →'}
-                  </a>
-                  <button type="button" class="btn btn-outline smat-sf-btn" onclick="window.print()">
-                    {isEs ? 'Ficha A4' : 'A4 Spec'}
-                  </button>
-                </div>
-              </div>
-            </article>
           </div>
         </div>
         <div class={variant !== 'hub' ? 'card detail-card' : ''}>

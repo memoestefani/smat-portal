@@ -22,7 +22,7 @@ const catalogCount = getQuickProductsCatalog().length;
       <div class="footer-col brand-col">
         <div class="footer-brand">
           <LogoSmat variant="dark" height={36} />
-          <span class="brand-sub">{isEs ? 'Equipos de Proceso y Refaccionamiento' : 'Process Equipment & Critical Spares'}</span>
+          <span class="brand-sub">{isEs ? 'Equipos de proceso y repuestos.' : 'Process Equipment & Critical Spares'}</span>
         </div>
         <p class="brand-desc">
           {isEs
@@ -33,15 +33,15 @@ const catalogCount = getQuickProductsCatalog().length;
           <p class="nap-item">
             <strong>{isEs ? 'Domicilio Fiscal:' : 'Fiscal HQ:'}</strong><br />
             {companyData.address.street || 'Mariano Salas #114'}, {companyData.address.colonia}<br />
-            {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}, {companyData.address.country}
+            {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}, {companyData.address.country}.
           </p>
           <p class="nap-item">
             <strong>{isEs ? 'Planta y Despacho:' : 'Engineering & Dispatch:'}</strong><br />
-            {isEs ? 'Durango, Dgo. • Cotización directa y acople 1:1' : 'Durango, Mexico • Direct quote & 1:1 dimensional fit'}
+            {isEs ? 'Durango, Dgo. Cotización directa y ajuste 1:1.' : 'Durango, Mexico • Direct quote & 1:1 dimensional fit'}
           </p>
           <p class="nap-item">
             <strong>{isEs ? 'Horario de Atención:' : 'Operating Hours:'}</strong><br />
-            {isEs ? companyData.logistics.warehouse_hours : 'Mon - Fri: 08:00 to 18:00 (CST / Durango)'}
+            {isEs ? `${companyData.logistics.warehouse_hours}.` : 'Mon - Fri: 08:00 to 18:00 (CST / Durango)'}
           </p>
           <p class="nap-item">
             <strong>{isEs ? 'Teléfonos de Atención:' : 'Office Lines:'}</strong><br />
@@ -90,7 +90,7 @@ const catalogCount = getQuickProductsCatalog().length;
         <h4 class="col-heading">{isEs ? 'Ingeniería y Protocolo' : 'Facility & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
           <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo Completo (${catalogCount} Familias)` : `Full Catalog (${catalogCount} Families)`}</strong></a></li>
-          <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor y CFDI 4.0' : 'Vendor Onboarding & CFDI 4.0'}</a></li>
+          <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor y CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta e Ingeniería Durango' : 'Durango Engineering Facility'}</a></li>
           <li><a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura Minera MX (22 Estados)' : 'Mexico Mining Coverage (22 States)'}</a></li>

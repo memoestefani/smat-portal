@@ -67,7 +67,7 @@
         4800
       ]
     },
-    "summary_es": "Lote maestro de extremo húmedo sincronizado bajo relación de desgaste empírica 5:5:4 en Alto Cromo Cr27 o configuración híbrida (Impulsor A05 + Forros R55) para cambio en una sola parada.",
+    "summary_es": "Conjunto completo para bomba de lodos. Incluye impulsor, voluta, cuello de succión y platos en relación 5:5:4.",
     "summary_en": "Master wet-end overhaul lot synchronized under the empirical 5:5:4 wear ratio in 27% High Chrome or Hybrid architecture (A05 Impeller + R55 Liners) for single-window maintenance.",
     "gallery_webp": [
       {
@@ -118,7 +118,10 @@
         "8x6": 365,
         "10x8": 590
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-PUMP-IMP-AH",
@@ -189,7 +192,7 @@
         4200
       ]
     },
-    "summary_es": "Impulsor centrífugo cerrado de 5 álabes con aletas expulsoras traseras para aliviar presión en el estopero y minimizar recirculación abrasiva en descarga de molinos y alimentación a ciclones.",
+    "summary_es": "Impulsor cerrado de 5 álabes con alivio posterior para sello. Disponible en Alto Cromo 27% o Hule Natural.",
     "summary_en": "Closed 5-vane centrifugal slurry impeller with rear pump-out vanes to relieve stuffing box pressure and minimize abrasive recirculation in mill discharge and cyclone feed duty.",
     "gallery_webp": [
       {
@@ -240,7 +243,10 @@
         "8x6": 135,
         "10x8": 240
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-PUMP-LINERS-AH",
@@ -322,7 +328,7 @@
         4600
       ]
     },
-    "summary_es": "Revestimientos estáticos de extremo húmedo (cuello cónico E4083, plato frontal D4018, forro trasero R55 E4132 y voluta espiral D3110) para sellar la recirculación interna hacia el ojo del impulsor.",
+    "summary_es": "Revestimientos de desgaste para cámara húmeda. Sellan la recirculación interna y protegen la carcasa de bomba.",
     "summary_en": "Static wet-end wear liners (E4083 conical throatbush, D4018 cover plate liner, E4132 R55 frame plate liner insert, and D3110 spiral volute) to seal internal eye recirculation.",
     "gallery_webp": [
       {
@@ -373,7 +379,10 @@
         "8x6": 86,
         "10x8": 152
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -456,7 +465,7 @@
         5400
       ]
     },
-    "summary_es": "Conjunto completo de sellado centrífugo en seco con expulsor, cámara/anillo y camisa cerámica HVOF para eliminar fugas en eje y dilución de reactivos.",
+    "summary_es": "Kit completo de sellado centrífugo en seco. Incluye expulsor, anillo expulsor y camisa cerámica de larga vida.",
     "summary_en": "Complete centrifugal dry-sealing assembly with dynamic expeller, ring and HVOF ceramic shaft sleeve to eliminate gland leaks and pulp dilution.",
     "gallery_webp": [
       {
@@ -504,7 +513,10 @@
         "6x4": 46.7,
         "8x6": 82
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-PUMP-BRG-005M",
@@ -569,7 +581,7 @@
         25000
       ]
     },
-    "summary_es": "Conjunto motriz tipo cartucho listo para instalar en cuna existente (intercambio en 45 min), equipado con rodamientos de rodillos cónicos espalda con espalda y elegible para bonificación Core Trade-In (-22%).",
+    "summary_es": "Cartucho completo de rodamientos serie 005M con flecha SAE 4140. Se instala en cuna existente en 45 minutos.",
     "summary_en": "Drop-in cartridge drive-end assembly ready to mount into the existing base frame in 45 minutes, featuring back-to-back tapered roller bearings and eligible for -22% Core Trade-In credit.",
     "gallery_webp": [
       {
@@ -613,7 +625,10 @@
         "6x4": 54,
         "8x6": 96
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-COUPLED-PUMP-CYC",
@@ -683,7 +698,7 @@
         5200
       ]
     },
-    "summary_es": "Solución acoplada de molienda-clasificación que restablece en una sola parada la presión de alimentación de la bomba y la geometría de corte d50c del hidrociclón, eliminando el cortocircuito hidráulico.",
+    "summary_es": "Conjunto calculado de bomba de lodos e hidrociclón. Estabiliza la presión de alimentación y el corte mineral.",
     "summary_en": "Coupled grinding-classification package that restores both slurry pump feed pressure and hydrocyclone d50c cut geometry in a single maintenance window, eliminating hydraulic short-circuiting.",
     "gallery_webp": [
       {
@@ -711,7 +726,7 @@
     "compat_short_en": "Matched Packages 4x3+D10, 6x4+D15 & 8x6+D20",
     "hardness_spec_en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)",
     "media_status": "pending_durango_shoot",
-    "catalog_visibility": "quote_only",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
       "default_size": "6x4+D15",
       "sizes": [
@@ -729,7 +744,10 @@
         "6x4+D15": 228,
         "8x6+D20": 415
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "technical_cad",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-CYC-D6-D20",
@@ -818,7 +836,7 @@
         8000
       ]
     },
-    "summary_es": "Hidrociclón clasificador de 5 zonas geométricas (D6, D10, D15 y D20) con boquilla ápex en Carburo de Silicio (SiC) que sostiene estable la relación du/do y previene el colapso del núcleo de aire (Cv,u ≤ 0.52).",
+    "summary_es": "Hidrociclón completo D6 a D20 con boquillas en Carburo de Silicio. Mantiene estable la clasificación de finos y gruesos.",
     "summary_en": "5-zone classifying hydrocyclone (D6, D10, D15, and D20) featuring a sintered Silicon Carbide (SiC) apex spigot that stabilizes the du/do ratio and prevents air-core collapse (Cv,u ≤ 0.52).",
     "gallery_webp": [
       {
@@ -867,7 +885,10 @@
         "D15": 480,
         "D20": 760
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-SCR-TH48-30",
@@ -933,7 +954,7 @@
         5200
       ]
     },
-    "summary_es": "Malla tensada de poliuretano de alta área abierta para zarandas vibratorias de alta frecuencia (TH48-30), diseñada con alivio cónico divergente (3°–5°) que erradica el cegamiento por partículas críticas (near-size).",
+    "summary_es": "Malla fina tensada de poliuretano para alta frecuencia. Su ranura cónica evita el cegamiento por partículas críticas.",
     "summary_en": "High-open-area tensioned urethane screen mat for high-frequency vibrating screens (TH48-30), engineered with a 3°–5° divergent relief angle that eliminates near-size particle blinding.",
     "gallery_webp": [
       {
@@ -960,8 +981,8 @@
     "compat_short_es": "Malla fina de uretano · Alta frecuencia y alivio 3°–5°",
     "compat_short_en": "Fine Urethane Mesh · High-Frequency 3°–5° Relief",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2",
-    "media_status": "verified",
-    "catalog_visibility": "public",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
       "default_size": "48x30",
       "sizes": [
@@ -976,7 +997,10 @@
         "48x30": 9.4,
         "48x60": 18.8
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "technical_cad",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-SCR-MOD-1X1",
@@ -1042,7 +1066,7 @@
         6800
       ]
     },
-    "summary_es": "Paneles modulares de poliuretano de 305 x 305 mm para cribado húmedo, desaguado y lavado de carbón/mineral, permitiendo reemplazar únicamente la zona de impacto sin cambiar toda la cama.",
+    "summary_es": "Módulos de poliuretano de 305 × 305 mm con fijación pin y camisa. Cambia solo la zona desgastada de la criba.",
     "summary_en": "305 x 305 mm modular polyurethane screen panels for wet screening, dewatering, and washing decks, allowing localized replacement of high-impact zones without discarding the full deck.",
     "gallery_webp": [
       {
@@ -1085,7 +1109,10 @@
         "305x305x30": 3.4,
         "305x610x30": 6.8
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-FILT-CLOTH-PLATE",
@@ -1186,7 +1213,7 @@
         10000
       ]
     },
-    "summary_es": "Placas de cámara recesada y membrana en polipropileno virgen diseñadas contra fractura por flexión asimétrica (Timoshenko ΔP > 3.5 bar) junto con lonas calandradas de cuello reforzado para tortas con < 14% de humedad.",
+    "summary_es": "Placas de polipropileno para 16 bar y lonas filtrantes calandradas. Reducen humedad de torta debajo de 14%.",
     "summary_en": "Virgin polypropylene recessed chamber and membrane plates engineered against asymmetric flexural cracking (Timoshenko ΔP > 3.5 bar) paired with reinforced-neck calendered cloths for < 14% cake moisture.",
     "gallery_webp": [
       {
@@ -1233,7 +1260,10 @@
         "1200x1200": 48,
         "1500x1500": 74
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-FILT-SHIFTER-CHAIN",
@@ -1299,7 +1329,7 @@
         9000
       ]
     },
-    "summary_es": "Refacciones mecánicas del carro corre-placas (trinquete indexador, cadena de transmisión anticorrosiva y piñones motrices) para restaurar la secuencia automática de descarga de tortas en filtros prensa.",
+    "summary_es": "Refacciones mecánicas del carro corre-placas para filtro prensa. Incluye gatillos, cadena anticorrosiva y piñones.",
     "summary_en": "Mechanical replacement parts for filter press plate shifters (indexing pawls, corrosion-resistant drive chains, and sprockets) to restore automatic cake-discharge cycle times.",
     "gallery_webp": [
       {
@@ -1327,7 +1357,7 @@
     "compat_short_en": "800–1500 mm Filter Presses · Chains, Sprockets & Shifters",
     "hardness_spec_en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers",
     "media_status": "pending_durango_shoot",
-    "catalog_visibility": "quote_only",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
       "default_size": "1200mm",
       "sizes": [
@@ -1344,7 +1374,10 @@
         "1200mm": 18.5,
         "1500mm": 24.5
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "technical_cad",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-FLOT-MECH-18SP",
@@ -1374,8 +1407,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G4",
-    "title_es": "Kit Rotor-Estator y Mecanismo de Flotación (#18 SP / #24 / #30)",
-    "title_en": "Flotation Rotor-Stator Kit & Mechanism (#18 SP / #24 / #30)",
+    "title_es": "Mecanismo Suspendido de Flotación y Acondicionamiento (#18 SP / #24 / #30)",
+    "title_en": "Suspended Flotation & Conditioning Mechanism (#18 SP / #24 / #30)",
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -1425,7 +1458,7 @@
         9000
       ]
     },
-    "summary_es": "Mecanismo suspendido completo y kit de reemplazo directo (Acople 1:1) de rotor estrella y difusor estatórico en poliuretano para celdas #18 SP, #24 y #30, sosteniendo la cinética de burbuja Sb ≥ 55 s⁻¹ sin cambiar el tanque.",
+    "summary_es": "Mecanismo suspendido y kit rotor-estator en poliuretano para celdas #18 SP, #24 y #30. Encaja sin obra civil.",
     "summary_en": "Complete suspended drive mechanism and direct drop-in polyurethane star rotor and stator hood kit for #18 SP, #24, and #30 flotation cells, sustaining bubble surface area flux Sb ≥ 55 s⁻¹ without tank replacement.",
     "gallery_webp": [
       {
@@ -1447,8 +1480,8 @@
         "caption_en": "Heavy-duty geared drive head, vertical shaft and lifting handwheel"
       }
     ],
-    "short_title_es": "Mecanismo de Flotación #18 SP / #24 y Kit Rotor PU",
-    "short_title_en": "Suspended Flotation Mechanism #18 SP / #24 & PU Rotor",
+    "short_title_es": "Mecanismo de Flotación y Acondicionador (#18 SP–#30)",
+    "short_title_en": "Flotation & Conditioning Mechanism (#18 SP–#30)",
     "compat_short_es": "Celdas #18 SP, #24 y #30 · Acople directo sobre tanque existente",
     "compat_short_en": "#18 SP, #24 & #30 Cells · Drop-In Retrofit on Existing Tank",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft",
@@ -1472,7 +1505,10 @@
         "200ft": 340,
         "300ft": 490
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-MARCY-1000",
@@ -1562,7 +1598,7 @@
         20000
       ]
     },
-    "summary_es": "Báscula metalúrgica de suspensión para lectura directa de gravedad específica de pulpa (Sf, Su, So) y porcentaje de sólidos en peso (%Cw) sin tablas externas en circuitos de molienda e hidrociclones.",
+    "summary_es": "Báscula metalúrgica con vaso de 1000 mL en acero inox. Lee gravedad específica y porcentaje de sólidos al instante.",
     "summary_en": "Hanging metallurgical pulp scale for direct reading of slurry specific gravity (Sf, Su, So) and percent solids by weight (%Cw) without external charts across grinding and hydrocyclone circuits.",
     "gallery_webp": [
       {
@@ -1590,7 +1626,7 @@
     "compat_short_en": "12-Ring Dial Face + 1000 mL 304 Stainless Cup",
     "hardness_spec_en": "Sealed Dial Face + Calibrated 1000 cm3 +/- 0.5 cm3 304/316L Stainless Steel Cup",
     "media_status": "pending_durango_shoot",
-    "catalog_visibility": "quote_only",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
       "default_size": "1000ml",
       "sizes": [
@@ -1602,7 +1638,10 @@
       "mass_by_size_kg": {
         "1000ml": 6.5
       }
-    }
+    },
+    "purchase_mode": "fixed_unit",
+    "image_origin": "technical_cad",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-VASO-1000",
@@ -1690,7 +1729,7 @@
         9000
       ]
     },
-    "summary_es": "Recipiente cilíndrico de 1000 mL exactos con ranuras laterales de enrase para muestreo rápido de alimentación, descarga (underflow) y rebose (overflow) en el balance de 3 vasos de hidrociclones.",
+    "summary_es": "Vaso calibrado de 1000 mL en Acero Inox 304 o acrílico. Permite muestreos rápidos de pulpa en planta.",
     "summary_en": "Precision 1000 mL cylindrical slurry cup with side overflow slots for rapid sampling of cyclone feed, underflow, and overflow in 3-cup metallurgical mass balances.",
     "gallery_webp": [
       {
@@ -1731,7 +1770,10 @@
       "mass_by_size_kg": {
         "1000ml": 1.2
       }
-    }
+    },
+    "purchase_mode": "fixed_unit",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-TAMIZ-E11",
@@ -1819,7 +1861,7 @@
         5000
       ]
     },
-    "summary_es": "Serie de tamices granulométricos de 8 pulgadas en acero inoxidable con certificado individual de cumplimiento ASTM E11 para auditoría de molienda P80 y eficiencia de clasificación en hidrociclones.",
+    "summary_es": "Tamices de prueba certificados ASTM E11 de 8 y 12 pulgadas. Disponibles en marco de bronce o acero inoxidable.",
     "summary_en": "8-inch stainless steel test sieve series with individual ASTM E11 compliance certificates for grinding P80 auditing and hydrocyclone classification efficiency verification.",
     "gallery_webp": [
       {
@@ -1862,7 +1904,10 @@
         "8in": 0.45,
         "12in": 0.95
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-ROTAP-MECH",
@@ -1949,7 +1994,7 @@
         25000
       ]
     },
-    "summary_es": "Agitador mecánico de laboratorio que combina movimiento circular horizontal con percusión vertical sincronizada para garantizar análisis granulométricos reproducibles según normas ASTM.",
+    "summary_es": "Tamizador mecánico orbital con martillo percutor para torre de 8 pulgadas. Asegura análisis granulométricos repetibles.",
     "summary_en": "Laboratory mechanical sieve shaker combining horizontal circular motion with synchronized vertical tapping to ensure reproducible particle-size distributions per ASTM standards.",
     "gallery_webp": [
       {
@@ -1977,7 +2022,7 @@
     "compat_short_en": "6 × 8\" Sieves + Pan · Orbital + Hammer Action",
     "hardness_spec_en": "Heat-Treated 55 HRC Cam & Gear Train + Neoprene Vibration Isolators",
     "media_status": "pending_durango_shoot",
-    "catalog_visibility": "quote_only",
+    "catalog_visibility": "rfq_list_only",
     "variant_matrix": {
       "default_size": "8in_stack",
       "sizes": [
@@ -1989,7 +2034,10 @@
       "mass_by_size_kg": {
         "8in_stack": 82
       }
-    }
+    },
+    "purchase_mode": "fixed_unit",
+    "image_origin": "technical_cad",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-PLATO-TENT",
@@ -2076,7 +2124,7 @@
         8000
       ]
     },
-    "summary_es": "Plato cónico liso en acero inoxidable para tentadura rápida de sulfuros, oro libre y concentrados en laboratorio y banco de flotación.",
+    "summary_es": "Plato cónico de tentadura en acero inoxidable liso. Ideal para pruebas rápidas de oro libre y sulfuros.",
     "summary_en": "Smooth conical stainless steel panning dish for rapid assaying of free gold and sulfide concentrates in metallurgical laboratories.",
     "gallery_webp": [
       {
@@ -2118,7 +2166,10 @@
         "14in": 0.95,
         "16in": 1.25
       }
-    }
+    },
+    "purchase_mode": "fixed_unit",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-PULV-DISC",
@@ -2142,8 +2193,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Pulverizador de Discos de Laboratorio y Discos de Repuesto en Aleación de Alto Cromo",
-    "title_en": "Laboratory Disc Pulverizer & High-Chrome Replacement Grinding Discs",
+    "title_es": "Discos de Molienda Alto Cromo (Ø 8\" y 10\") para Pulverizador UA",
+    "title_en": "High-Chrome Grinding Discs (Ø 8\" & 10\") for UA Pulverizer",
     "coupled_pair_sku": "SMAT-LAB-TAMIZ-E11",
     "reorder_window_days": 150,
     "kit_id": 4,
@@ -2188,7 +2239,7 @@
         4200
       ]
     },
-    "summary_es": "Pulverizador mecánico de discos y juegos de discos de desgaste en Alto Cromo para conminución rápida de muestras de cabeza, concentrado y jales en el laboratorio químico-metalúrgico.",
+    "summary_es": "Juegos de discos de molienda Ø 8 y 10 pulgadas en aleación Alto Cromo. Preparan muestras minerales a malla -200.",
     "summary_en": "Mechanical laboratory disc pulverizer and high-chrome wear disc sets for rapid comminution of head, concentrate, and tailings assay samples.",
     "gallery_webp": [
       {
@@ -2210,10 +2261,10 @@
         "caption_en": "Cabinet-mounted pulverizer with hinged grinding chamber"
       }
     ],
-    "short_title_es": "Pulverizador de Discos Lab y Platos en Alto Cromo",
-    "short_title_en": "Laboratory Disc Pulverizer & High-Chrome Plates",
-    "compat_short_es": "Equipo pulverizador y juegos de discos Ø 8\" y 10\" para malla -200",
-    "compat_short_en": "Lab Disc Pulverizer & 8\"/10\" Plate Sets for -200 Mesh",
+    "short_title_es": "Discos Alto Cromo para Pulverizador UA",
+    "short_title_en": "High-Chrome UA Pulverizer Discs",
+    "compat_short_es": "Juegos de discos Ø 8\" y 10\" en Alto Cromo para malla -200",
+    "compat_short_en": "Ø 8\" & 10\" High-Chrome grinding plate sets for -200 mesh",
     "hardness_spec_en": "Cast High-Chrome Alloy Grinding Discs >= 620 HB (58-60 HRC)",
     "media_status": "verified",
     "catalog_visibility": "public",
@@ -2231,7 +2282,10 @@
         "8in_set": 115,
         "10in_set": 168
       }
-    }
+    },
+    "purchase_mode": "configurable",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-LAB-FILTRO-BATCH",
@@ -2320,7 +2374,7 @@
         15000
       ]
     },
-    "summary_es": "Unidad neumática por lotes a 100 psi con cámara cilíndrica reforzada y husillo superior de cierre para desaguado rápido de testigos de pulpa.",
+    "summary_es": "Filtro neumático batch de laboratorio hasta 100 psi. Desagua testigos de pulpa de forma rápida y limpia.",
     "summary_en": "Pneumatic 100 psi batch filter press with reinforced cylindrical barrel and T-bar screw clamp on a fixed base for rapid metallurgical cake dewatering.",
     "gallery_webp": [
       {
@@ -2360,7 +2414,10 @@
       "mass_by_size_kg": {
         "100psi": 21.5
       }
-    }
+    },
+    "purchase_mode": "fixed_unit",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-CRUSH-JAW-CONE",
@@ -2382,12 +2439,12 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
-    "short_title_es": "Trituradora Quijada / Cono y Muelas Mn18Cr2 (Proyecto)",
-    "short_title_en": "Jaw / Cone Crusher Assembly & Mn18Cr2 Wear Liners",
-    "compat_short_es": "Muelas, mantos y cóncavos en Manganeso Mn18Cr2",
-    "compat_short_en": "Jaw Dies, Mantles & Concaves in Mn18Cr2 Manganese",
-    "title_es": "Trituradora de Quijada / Cono Hidráulico y Blindajes en Acero al Manganeso Mn18Cr2",
-    "title_en": "Heavy-Duty Jaw & Cone Crusher Assembly with Mn18Cr2 Manganese Wear Liners",
+    "short_title_es": "Trituradora de Quijada y Muelas Mn18Cr2 (Proyecto)",
+    "short_title_en": "Jaw Crusher & Mn18Cr2 Liners (Project)",
+    "compat_short_es": "Series PE-400x600 y PE-600x900 · Muelas Mn18Cr2",
+    "compat_short_en": "PE-400x600 & PE-600x900 Series · Mn18Cr2 Jaws",
+    "title_es": "Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2",
+    "title_en": "Jaw Crusher & Mn18Cr2 Manganese Wear Liners (Project)",
     "coupled_pair_sku": "SMAT-SCR-TH48-30",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -2451,7 +2508,7 @@
         3200
       ]
     },
-    "summary_es": "Suministro bajo proyecto de trituradoras primarias de quijada, trituradores de cono y juegos de blindajes Mn18Cr2 verificados dimensionalmente contra plano de planta en Durango.",
+    "summary_es": "Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.",
     "summary_en": "Project-engineered primary jaw crushers, hydraulic cone units, and Mn18Cr2 manganese wear liner sets dimensionally inspected in Durango against plant drawings.",
     "gallery_webp": [
       {
@@ -2477,19 +2534,22 @@
     "media_status": "verified",
     "catalog_visibility": "public",
     "variant_matrix": {
-      "default_size": "HP-CS",
+      "default_size": "PE-600x900",
       "sizes": [
-        "PE-600x900",
-        "HP-CS"
+        "PE-400x600",
+        "PE-600x900"
       ],
       "materials": [
         "MN18"
       ],
       "mass_by_size_kg": {
-        "PE-600x900": 1850,
-        "HP-CS": 1420
+        "PE-400x600": 1420,
+        "PE-600x900": 1850
       }
-    }
+    },
+    "purchase_mode": "engineering_rfq",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-MILL-BALL-LINER",
@@ -2511,12 +2571,12 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
-    "short_title_es": "Molino de Bolas, Corazas Cr-Mo y Trunnions (Proyecto)",
-    "short_title_en": "Ball Mill Shell Assembly, Cr-Mo Liners & Trunnions",
+    "short_title_es": "Corazas Cr-Mo y Parrillas Molino de Bolas",
+    "short_title_en": "Ball Mill Cr-Mo Liners & Grates",
     "compat_short_es": "Corazas Cr-Mo (320–380 HB) y forros para molino de bolas",
     "compat_short_en": "Cr-Mo Shell Liners (320–380 HB) & Ball Mill Grates",
-    "title_es": "Molino de Bolas Completo, Corazas Cr-Mo (ASTM A532 / ZG310) y Parrillas de Descarga",
-    "title_en": "Complete Ball Mill Assembly, Cr-Mo Shell Lifter Liners & Discharge Grates",
+    "title_es": "Corazas Cr-Mo (ASTM A532) y Parrillas de Descarga para Molino de Bolas",
+    "title_en": "Cr-Mo Ball Mill Shell Liners & Discharge Grates",
     "coupled_pair_sku": "SMAT-CYC-D6-D20",
     "reorder_window_days": 240,
     "kit_id": 2,
@@ -2581,7 +2641,7 @@
         7200
       ]
     },
-    "summary_es": "Fabricación y suministro bajo proyecto de corazas en acero Cr-Mo, parrillas de descarga, tapas alimentadoras y conjuntos motrices para circuito de molienda húmeda.",
+    "summary_es": "Corazas en acero Cr-Mo y parrillas de descarga para molino de bolas. Resistentes al impacto en molienda húmeda.",
     "summary_en": "Project-engineered Cr-Mo steel ball mill lifter liners, discharge grate plates, feed trunnions, and complete grinding assemblies.",
     "gallery_webp": [
       {
@@ -2622,7 +2682,10 @@
         "8x12": 2400,
         "10x16": 3600
       }
-    }
+    },
+    "purchase_mode": "engineering_rfq",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-THICK-MECH",
@@ -2714,7 +2777,7 @@
         35000
       ]
     },
-    "summary_es": "Mecanismos motrices completos y repuestos mayores de espesadores para recuperación de agua, espesamiento de concentrados y preparación de pulpa hacia filtro prensa.",
+    "summary_es": "Mecanismo central para espesadores de 6 a 24 metros. Incluye puente motriz, corona SAE 4140 y sistema de levante.",
     "summary_en": "Heavy-duty thickener drive heads and major torque assemblies for tailings water recovery, concentrate thickening, and filter-press feed preparation.",
     "gallery_webp": [
       {
@@ -2755,7 +2818,10 @@
         "12m": 1120,
         "24m": 2450
       }
-    }
+    },
+    "purchase_mode": "engineering_rfq",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   },
   {
     "id": "SMAT-PUMP-VERT-SP",
@@ -2847,7 +2913,7 @@
         5200
       ]
     },
-    "summary_es": "Bombeo vertical cantilever diseñado para cárcamos de derrames, fosas de concentrado y limpieza continua de pisos de molienda sin sellos ni rodamientos sumergidos.",
+    "summary_es": "Bomba vertical cantilever para cárcamos y sumideros de lodos. Opera sin sellos ni rodamientos sumergidos.",
     "summary_en": "Vertical cantilever sump slurry pumps engineered for floor cleanup, spillage sumps, and intermittent froth pumping without submerged seals or bearings.",
     "gallery_webp": [
       {
@@ -2888,6 +2954,9 @@
         "100RV": 480,
         "150SV": 740
       }
-    }
+    },
+    "purchase_mode": "engineering_rfq",
+    "image_origin": "durango_real",
+    "human_verified_by": "pendiente_don_manuel"
   }
 ]

@@ -1,6 +1,6 @@
 ---
 // src/pages/en/compliance.astro
-// B2B Vendor Onboarding Passport (SAT CFDI 4.0, UNSPSC, EXW/DAP Durango Incoterms, ASTM A532 Certification)
+// B2B Supplier Registration Passport (SAT CFDI 4.0, UNSPSC, EXW/DAP Durango Incoterms, ASTM A532 Certification)
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildSmatVendorPassportPayload } from '../../scripts/requisitionTrayBus.js';
 
@@ -8,8 +8,8 @@ const passport = buildSmatVendorPassportPayload();
 ---
 
 <BaseLayout
-  title="B2B Vendor Onboarding & Compliance Passport (SAT CFDI 4.0) | SMAT Minerals"
-  description="Fast-Track Mining Vendor Onboarding Dossier (SAP Ariba, Coupa, Oracle): SAT CFDI 4.0 fiscal metadata, UNSPSC codes, EXW/DAP Durango Incoterms, and ASTM A532 certification."
+  title="B2B Supplier Registration & Compliance Passport (SAT CFDI 4.0) | SMAT Minerals"
+  description="Fast-Track Mining Supplier Registration Dossier (SAP Ariba, Coupa, Oracle): SAT CFDI 4.0 fiscal metadata, UNSPSC codes, EXW/DAP Durango Incoterms, and ASTM A532 certification."
   lang="en"
   canonicalPath="/en/compliance/"
   alternateEsPath="/cumplimiento/"
@@ -18,8 +18,8 @@ const passport = buildSmatVendorPassportPayload();
   <section class="compliance-page-main">
     <div class="container">
       <div class="compliance-header">
-        <span class="badge badge-copper">FAST-TRACK MINING PROCUREMENT VENDOR DOSSIER · SAT CFDI 4.0</span>
-        <h1 class="compliance-title">B2B Vendor Onboarding &amp; Compliance Passport (SAT CFDI 4.0)</h1>
+        <span class="badge badge-copper">FAST-TRACK MINING PROCUREMENT SUPPLIER DOSSIER · SAT CFDI 4.0</span>
+        <h1 class="compliance-title">B2B Supplier Registration &amp; Compliance Passport (SAT CFDI 4.0)</h1>
         <p class="compliance-lead">
           Streamline vendor registration across SAP Ariba, Coupa, and Oracle ERP. Download our corporate vCard (<code>.vcf</code>) or copy the structured JSON record containing UNSPSC commodity codes, SAT CFDI 4.0 fiscal status, EXW/DAP Durango Warehouse Incoterms, and ASTM A532 foundry heat traceability.
         </p>
@@ -56,8 +56,8 @@ const passport = buildSmatVendorPassportPayload();
             <figcaption>SMAT Central Warehouse &amp; Freight Staging Yard · Mariano Salas #114, Durango ZIP 34166</figcaption>
           </figure>
           <div class="smat-trust-split-summary">
-            <h3>Direct ERP Vendor Onboarding Ready</h3>
-            <p>Active Mexican fiscal entity with physical stock verification in Durango.</p>
+            <h3>Direct ERP Supplier Registration Ready</h3>
+            <p>Active Mexican fiscal entity with dimensional and metallurgical inspection in Durango.</p>
             <ul>
               <li>SAT CFDI 4.0 invoicing in MXN or USD</li>
               <li>Structured UNSPSC codes &amp; EXW / DAP Durango Incoterms</li>
@@ -156,7 +156,7 @@ const passport = buildSmatVendorPassportPayload();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
       }
-      if (statusEl) statusEl.textContent = 'Vendor Onboarding JSON copied to clipboard';
+      if (statusEl) statusEl.textContent = 'Supplier Registration JSON copied to clipboard';
     });
   }
 </script>

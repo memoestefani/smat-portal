@@ -175,14 +175,14 @@
   }
 
   .smat-slug-checkout-aside {
-    padding: 1.05rem 1.2rem;
+    padding: 0.9rem 1.05rem;
     border-radius: 16px;
     border: 2px solid var(--smat-solar-amber-border, #92400e);
     background: #ffffff;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 0.72rem;
+    gap: 0.52rem;
     min-width: 0;
   }
 
@@ -262,15 +262,40 @@
   }
 
   .smat-slug-buybox-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .smat-slug-buybox-top-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 88px;
+    grid-template-columns: minmax(0, 1fr) 96px;
     gap: 0.6rem;
     align-items: end;
+  }
+
+  .smat-slug-buybox-top-row.is-qty-only {
+    grid-template-columns: minmax(96px, 128px);
   }
 
   .smat-slug-buybox-mat-wrap,
   .smat-slug-buybox-qty-wrap {
     min-width: 0;
+  }
+
+  :global(.smat-slug-mat-pills) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.4rem;
+    width: 100%;
+  }
+
+  :global(.smat-slug-mat-chip) {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.35rem 0.5rem;
+    overflow-wrap: break-word;
+    white-space: normal;
   }
 
   .smat-slug-qty-input {
@@ -399,14 +424,24 @@
       gap: 0.35rem;
     }
 
+    .smat-slug-layout-grid {
+      gap: 0.4rem;
+    }
+
     .smat-slug-col-left {
       gap: 0.25rem;
     }
 
     .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
-      aspect-ratio: 2 / 1;
-      min-height: 128px;
-      max-height: 144px;
+      aspect-ratio: 4 / 3;
+      min-height: 136px;
+      max-height: 150px;
+    }
+
+    :global(.smat-qcard-photo) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .smat-slug-coupled-note {
@@ -421,23 +456,34 @@
     }
 
     .smat-slug-checkout-aside {
-      padding: 0.45rem 0.6rem;
-      gap: 0.28rem;
+      padding: 0.4rem 0.55rem;
+      gap: 0.2rem;
     }
 
     .smat-slug-aside-head {
-      padding-bottom: 0.25rem;
+      padding-bottom: 0.16rem;
+      gap: 0.25rem;
+      flex-wrap: nowrap;
+    }
+
+    .smat-slug-aside-kicker {
+      font-size: 0.64rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .smat-slug-badge-row {
       margin-bottom: 0;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: 0.22rem;
     }
 
     .smat-slug-badge {
+      padding: 0.1rem 0.34rem;
+      font-size: 0.64rem;
       white-space: nowrap;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .smat-slug-specs-compact {
@@ -445,26 +491,31 @@
     }
 
     .smat-slug-pdp-title {
-      font-size: 1.02rem;
-      line-height: 1.15;
-      margin-bottom: 0.05rem;
+      font-size: 0.94rem;
+      line-height: 1.12;
+      margin-bottom: 0;
     }
 
     .smat-slug-aside-h2 {
-      margin: 0 0 0.15rem 0;
-      font-size: 0.8rem;
+      margin: 0 0 0.1rem 0;
+      font-size: 0.74rem;
     }
 
     .smat-slug-buybox-controls {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.45rem;
-      align-items: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .smat-slug-buybox-top-row {
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: 0.35rem;
     }
 
     .smat-slug-buybox-qty-wrap {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      flex-direction: column;
+      gap: 0.1rem;
     }
 
     .smat-slug-buybox-qty-wrap .smat-slug-aside-h2 {
@@ -474,15 +525,15 @@
     .smat-slug-mat-pills {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
+      gap: 0.3rem;
     }
 
     .smat-slug-mat-chip {
       min-height: 48px;
       height: auto;
-      padding: 0.45rem 0.6rem;
-      font-size: 0.76rem;
-      line-height: 1.25;
+      padding: 0.25rem 0.45rem;
+      font-size: 0.72rem;
+      line-height: 1.15;
       text-align: center;
       white-space: normal;
       display: flex;

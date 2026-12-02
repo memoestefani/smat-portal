@@ -11,7 +11,7 @@ import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import SharePurchasing from '../SharePurchasing.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
+import VerticalPageHeader from '../VerticalPageHeader.astro';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -24,32 +24,44 @@ const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
-const cycloneSkus = getVerticalCatalogSubset('clasificacion');
+const cycloneAllSkus = getVerticalCatalogSubset('clasificacion');
+const cyclonePublicSkus = cycloneAllSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only');
+const cycloneRfqSkus = cycloneAllSkus.filter((s) => s.catalog_visibility === 'rfq_list_only');
 ---
 
 {showVerticalShell && (
   <div class="cyc-main" id="stage-diagnostic" data-island-standalone="cycloneScreen">
+    <VerticalPageHeader
+      kicker={isEs ? 'CONMINUCIÓN, MOLIENDA Y CLASIFICACIÓN' : 'COMMINUTION, GRINDING & CLASSIFICATION'}
+      title={isEs ? 'Trituración, Molienda y Clasificación' : 'Crushing, Grinding & Classification'}
+      subtitle={isEs
+        ? 'Quijadas, corazas de molino, hidrociclones D6–D20 y boquillas SiC con despacho directo desde Durango.'
+        : 'Jaw plates, mill liners, D6–D20 hydrocyclones, and SiC apex spigots dispatched directly from Durango.'}
+    />
     <div class="container">
-      <header class="cyc-hero">
-        <div class="smat-flex-between">
-          <h1>{isEs ? 'Trituración, Molienda, Hidrociclones y Cribas' : 'Comminution, Milling, Cyclones & Screens'}</h1>
-          <span class="cyc-badge" data-smat-decision="D7">
-            {isEs ? SMAT_SUPPLY_DOORS.classificationSubEs : SMAT_SUPPLY_DOORS.classificationSubEn}
-          </span>
-        </div>
-        <p class="cyc-lead">
-          {isEs
-            ? 'Trituración, molinos, hidrociclones D6–D20, boquillas Ápex SiC y mallas TH48-30 listas para cotización y despacho desde Durango.'
-            : 'Crushers, grinding mills, D6–D20 hydrocyclones, SiC apex spigots, and TH48-30 urethane screens ready for quoting from Durango.'}
-        </p>
-      </header>
-
-      <section class="smat-mb-md" aria-label={isEs ? 'Productos de clasificación y cribado' : 'Classification and screening products'}>
+      <section class="smat-mb-md" aria-label={isEs ? 'Equipos de trituración, molienda y clasificación' : 'Crushing, grinding and classification products'}>
         <div class="smat-sf-grid">
-          {cycloneSkus.map((sku, idx) => (
+          {cyclonePublicSkus.map((sku, idx) => (
             <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
           ))}
         </div>
+        {cycloneRfqSkus.length > 0 && (
+          <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos adicionales bajo cotización' : 'Additional lines under direct quote'}>
+            <summary class="wb-progressive-summary">
+              <span>{isEs ? `Líneas adicionales bajo especificación (${cycloneRfqSkus.length})` : `Additional engineered lines (${cycloneRfqSkus.length})`}</span>
+              <span>▾</span>
+            </summary>
+            <ul>
+              {cycloneRfqSkus.map((sku) => (
+                <li>
+                  <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
+                    <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </section>
 
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">

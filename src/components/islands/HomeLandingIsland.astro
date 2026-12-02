@@ -5,7 +5,7 @@
  */
 import TrustMatrix from '../TrustMatrix.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { getQuickProductsCatalog, getProjectCatalogSkus } from '../../scripts/quickProductsCatalog.js';
+import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -16,7 +16,7 @@ const isEs = locale === 'es';
 const lang = locale;
 
 const quickCatalog = getQuickProductsCatalog();
-const projectSkus = getProjectCatalogSkus();
+const publicCatalog = quickCatalog.filter((s) => s.catalog_visibility !== 'rfq_list_only');
 const featuredIds = [
   'SMAT-PUMP-IMP-AH',
   'SMAT-PUMP-WETKIT-554',
@@ -36,42 +36,42 @@ const plantAreas = [
   {
     href: isEs ? '/bombeo/' : '/en/pumping/',
     img: '/images/productos/impulsor-bomba-lodos-serie-ah.webp',
-    titleEs: 'Bombas y Extremo Húmedo',
-    titleEn: 'Slurry Pumps & Wet-End',
-    subEs: 'Impulsores Cr27%, volutas, sellos secos y Cartuchos de Rodamientos.',
+    titleEs: 'Bombas y Extremo Húmedo.',
+    titleEn: 'Slurry Pumps & Wet-End.',
+    subEs: 'Impulsores Cr27%, volutas, sellos secos y rodamientos listos para entrega.',
     subEn: '27% Cr impellers, volutes, dry expellers & Bearing Assemblies.',
   },
   {
     href: isEs ? '/clasificacion/' : '/en/classification/',
     img: '/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp',
-    titleEs: 'Hidrociclones y Cribas',
-    titleEn: 'Hydrocyclones & Screens',
-    subEs: 'Baterías D6–D20, boquillas SiC, mallas TH48-30 y módulos 1\'x1\'.',
-    subEn: 'D6–D20 clusters, SiC spigots, TH48-30 mats & 1\'x1\' panels.',
+    titleEs: 'Hidrociclones y Molienda.',
+    titleEn: 'Hydrocyclones & Grinding.',
+    subEs: 'Baterías D6–D20, boquillas SiC, mallas de uretano y piezas de molino.',
+    subEn: 'D6–D20 clusters, SiC spigots, urethane screens & mill liners.',
   },
   {
     href: isEs ? '/flotacion/' : '/en/flotation/',
     img: '/images/productos/mecanismo-suspendido-flotacion-18sp.webp',
-    titleEs: 'Flotación y Acondicionamiento',
-    titleEn: 'Flotation & Conditioners',
-    subEs: 'Mecanismos #18 SP / #24 / #30 y kits rotor-estator en poliuretano.',
+    titleEs: 'Celdas de Flotación.',
+    titleEn: 'Flotation Cells.',
+    subEs: 'Mecanismos #18 SP, #24 y #30 con rotores y estatores en poliuretano.',
     subEn: '#18 SP / #24 / #30 mechanisms & drop-in urethane rotor-stators.',
   },
   {
     href: isEs ? '/filtracion/' : '/en/filtration/',
     img: '/images/productos/lonas-y-placas-filtro-prensa-16bar.webp',
-    titleEs: 'Filtración Prensa 16 bar',
-    titleEn: '16-Bar Filter Press',
-    subEs: 'Placas de polipropileno 800–1500 mm, lonas y corre-placas.',
-    subEn: '800–1500 mm virgin PP plates, cloths & shifter mechanisms.',
+    titleEs: 'Filtros Prensa y Espesadores.',
+    titleEn: 'Filter Presses & Thickeners.',
+    subEs: 'Placas de polipropileno, lonas selladas y mecanismos de espesador.',
+    subEn: '800–1500 mm virgin PP plates, cloths & thickener mechanisms.',
   },
   {
     href: isEs ? '/control-de-procesos/' : '/en/process-control/',
     img: '/images/productos/pulverizador-discos-laboratorio.webp',
-    titleEs: 'Laboratorio y Control',
-    titleEn: 'Metallurgical Lab & Control',
-    subEs: 'Pulverizadores de discos, filtros batch, tamices ASTM E11 y densidad.',
-    subEn: 'Disc pulverizers, batch filters, ASTM E11 sieves & pulp density.',
+    titleEs: 'Laboratorio y Control.',
+    titleEn: 'Metallurgical Lab & Control.',
+    subEs: 'Pulverizadores de discos, filtros de prensa y tamices ASTM E11.',
+    subEn: 'Disc pulverizers, batch filters & ASTM E11 sieves.',
   },
 ];
 ---
@@ -82,23 +82,23 @@ const plantAreas = [
     <div class="smat-home-hero-copy">
       <div class="hero-badge-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>{isEs ? 'Ingeniería y Manufactura Minera · Durango' : 'Mining Engineering & Fabrication · Durango'}</span>
+        <span>{isEs ? 'Ingeniería Minera · Durango.' : 'Mining Engineering · Durango.'}</span>
       </div>
 
       <h1>
         {isEs
-          ? 'Refacciones para Bombas de Lodos, Hidrociclones, Flotación y Filtración'
+          ? 'Refacciones para Bombas de Lodos, Ciclones, Flotación y Filtros.'
           : 'Slurry Pump Spares, Hydrocyclones, Flotation & Filter Press Parts'}
       </h1>
       <p class="smat-home-lead">
         {isEs
-          ? 'Compatibilidad dimensional 1:1, facturación CFDI 4.0 y despacho directo desde Durango.'
+          ? 'Ajuste exacto 1:1. Factura CFDI 4.0. Envío directo desde Durango.'
           : '1:1 dimensional interchangeability, domestic invoicing, and direct dispatch from Durango.'}
       </p>
 
       <div class="hero-actions">
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
-          {isEs ? `Ver catálogo completo (${quickCatalog.length} productos) →` : `Browse full catalog (${quickCatalog.length} SKUs) →`}
+          {isEs ? `Ver catálogo con fotos (${publicCatalog.length} líneas) →` : `Browse photo catalog (${publicCatalog.length} lines) →`}
         </a>
       </div>
     </div>
@@ -106,8 +106,8 @@ const plantAreas = [
     <div class="smat-home-hero-media">
       <figure class="smat-home-hero-main-fig">
         <img
-          src="/images/almacen/almacen-bomba-6x4-dah.webp"
-          alt={isEs ? 'Bomba centrífuga de lodos 6x4 DAH SMAT en Durango' : 'SMAT 6x4 DAH slurry pump assembled in Durango'}
+          src="/images/almacen/almacen-bomba-zvz-patio.webp"
+          alt={isEs ? 'Bomba centrífuga de lodos armada en patio Durango SMAT' : 'Assembled slurry pump in SMAT Durango yard'}
           width="640"
           height="480"
           loading="eager"
@@ -142,8 +142,8 @@ const plantAreas = [
   <div class="container">
     <div class="showcase-header smat-flex-between">
       <div>
-        <span class="section-eyebrow">{isEs ? 'REFACCIONAMIENTO DE ALTA ROTACIÓN' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
-        <h2>{isEs ? 'Más solicitados · Cotización directa Durango' : 'Most requested · Direct quote from Durango'}</h2>
+        <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN.' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
+        <h2>{isEs ? 'Más pedidos. Envío directo desde Durango.' : 'Most requested · Direct quote from Durango'}</h2>
       </div>
     </div>
 
@@ -159,8 +159,8 @@ const plantAreas = [
 <section class="quick-sku-home-section" aria-label={isEs ? 'Áreas de planta' : 'Plant areas'}>
   <div class="container">
     <div class="showcase-header">
-      <span class="section-eyebrow">{isEs ? 'NAVEGACIÓN POR CIRCUITO' : 'SHOP BY PLANT CIRCUIT'}</span>
-      <h2>{isEs ? 'Compra por área de planta concentradora' : 'Shop by concentrator plant area'}</h2>
+      <span class="section-eyebrow">{isEs ? 'ÁREAS DE PLANTA.' : 'SHOP BY PLANT CIRCUIT'}</span>
+      <h2>{isEs ? 'Busca por área de planta.' : 'Shop by concentrator plant area'}</h2>
     </div>
 
     <div class="smat-home-areas-grid">
@@ -170,7 +170,7 @@ const plantAreas = [
           <div class="smat-home-area-body">
             <h3>{isEs ? area.titleEs : area.titleEn}</h3>
             <p>{isEs ? area.subEs : area.subEn}</p>
-            <span class="smat-home-area-cta">{isEs ? 'Ver refacciones y asistencia →' : 'Browse spares & sizing →'}</span>
+            <span class="smat-home-area-cta">{isEs ? 'Ver piezas y cálculo →' : 'Browse spares & sizing →'}</span>
           </div>
         </a>
       ))}
@@ -178,7 +178,7 @@ const plantAreas = [
 
     <div class="home-avenues-disclosure smat-mt-sm">
       <div class="home-avenues-summary">
-        {isEs ? 'Asistentes de selección y líneas de equipo por proceso' : 'Direct sizing assistants & process equipment lines'}
+        {isEs ? 'Herramientas de cálculo por área.' : 'Direct sizing assistants & process equipment lines'}
       </div>
       <div class="part-chip-strip smat-mt-sm">
         <a href={isEs ? '/bombeo/#bombeo-asistente' : '/en/pumping/#bombeo-asistente'} class="part-chip">{isEs ? 'Calculadora Hidráulica Bombeo →' : 'Slurry Pumping Calculator →'}</a>
@@ -187,27 +187,6 @@ const plantAreas = [
         <a href={isEs ? '/filtracion/#filtracion-main-section' : '/en/filtration/#filtracion-main-section'} class="part-chip">{isEs ? 'Ciclo Filtro Prensa →' : 'Filter Press Cycle →'}</a>
         <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="part-chip">{isEs ? 'Cotizar lista privada / Excel →' : 'Quote private Excel / SAP list →'}</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Sección 4: Equipos Mayores de Ingeniería y Proyecto -->
-<section class="smat-home-project-band" id="home-project-equipment" aria-label={isEs ? 'Equipos de ingeniería y proyecto' : 'Engineering and project equipment'}>
-  <div class="container">
-    <div class="showcase-header smat-flex-between">
-      <div>
-        <span class="section-eyebrow">{isEs ? 'INGENIERÍA Y EQUIPAMIENTO DE PROYECTO' : 'PROJECT & PLANT EQUIPMENT'}</span>
-        <h2>{isEs ? 'Equipos mayores bajo ingeniería y proyecto' : 'Engineered plant & project equipment'}</h2>
-      </div>
-      <a href={`${quotePath}#rfq`} class="showcase-cta-primary">
-        {isEs ? 'Solicitar ingeniería de proyecto →' : 'Request project quote →'}
-      </a>
-    </div>
-
-    <div class="smat-sf-grid">
-      {projectSkus.map((sku) => (
-        <ProductStorefrontCard sku={sku} lang={lang} />
-      ))}
     </div>
   </div>
 </section>
@@ -241,7 +220,6 @@ const plantAreas = [
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
   .btn-lg { min-height: 48px; padding: 0.55rem 1.05rem; font-size: 0.86rem; }
   .equipment-showcase-section { padding: 1.15rem 0 2rem; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
-  .smat-home-project-band { padding: 1.45rem 0; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
   .showcase-header { margin-bottom: 0.75rem; gap: 0.75rem; }
   .section-eyebrow { display: inline-block; font-family: var(--smat-font-mono, monospace); font-size: 0.72rem; font-weight: 800; color: #7c2d12; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.25rem; }
   .showcase-header h2 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); margin: 0; color: #0f172a; }

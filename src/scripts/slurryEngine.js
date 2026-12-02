@@ -66,7 +66,6 @@ export function calculateAltitudeCorrection(altitudeM = 0) {
   return { altitudeM: alt, pAtmHeadMca: Number(pAtm.toFixed(2)), barometricPressureKpa: Number((pAtm * 9.80665).toFixed(2)), deltaNpshLossM: Number(deltaNpsh.toFixed(2)), npshSafeMarginWarning: deltaNpsh >= 1.5, motorDeratingFactor: Number(motorDeratingFactor.toFixed(3)), altitudeTier, altitudeTierText };
 }
 export const PIPE_SERIES_DIAMETER_MM = { '1.5x1': 50, '2x1.5': 50, '3x2': 100, '4x3': 100, '6x4': 150, '8x6': 200, '10x8': 250, '12x10': 300, '14x12': 350 };
-export const PIPE_DIAMETERS_MM = PIPE_SERIES_DIAMETER_MM;
 export function resolvePipeDiameterMm(pipeSeriesOrMm = '6x4') {
   if (typeof pipeSeriesOrMm === 'number' && !Number.isNaN(pipeSeriesOrMm)) {
     return Math.max(50, Math.min(600, pipeSeriesOrMm));

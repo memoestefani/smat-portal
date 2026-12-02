@@ -69,18 +69,17 @@ function expandQueryAliases(rawQuery) {
  * Busca coincidencias bilingües ES/EN en SKUs de proceso y átomos BOM (`bom_catalog.json`).
  * @param {string} rawQuery
  * @param {'es'|'en'} [lang='es']
- * @returns {{ dropInMatch: Record<string, any> | null, items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
+ * @returns {{ items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
  */
 export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
   const query = String(rawQuery || '').trim();
-  if (!query) return { dropInMatch: null, items: [] };
+  if (!query) return { items: [] };
 
   const normQuery = normalizeSearchText(query);
   const compactQuery = compactAlnumToken(query);
   const { tokens, expandedCompact } = expandQueryAliases(query);
 
-  let dropInMatch = null;
   /** @type {Array<Record<string, any>>} */
   const ranked = [];
   const seenKey = new Set();
@@ -125,7 +124,6 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
 
   ranked.sort((a, b) => b.score - a.score);
   return {
-    dropInMatch,
     items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, subtitle, materialCode, weightKg, circuit }) => ({
       kind,
       code,

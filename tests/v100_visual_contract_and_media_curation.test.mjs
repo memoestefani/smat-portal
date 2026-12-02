@@ -94,7 +94,7 @@ test('V100-C09..C12: Buscador único global, Catálogo limpio, PDP Buy Box compa
   assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/styles/pdp-gallery-lightbox.css')));
 
   const qcard = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductQuickCard.astro'), 'utf8');
-  assert.ok(qcard.includes('smat-pdp-lightbox-overlay') && qcard.includes('smat-qcard-tech-tabs'));
+  assert.ok(qcard.includes('smat-pdp-lightbox-overlay') && qcard.includes('smat-qcard-thumbs-row'));
 
   const pdp = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
   const buyBox = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');

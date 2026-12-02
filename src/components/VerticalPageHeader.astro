@@ -1,0 +1,45 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  compact?: boolean;
+}
+
+const { kicker, title, subtitle, compact = false } = Astro.props;
+---
+
+<section class={`page-hero smat-vertical-hero${compact ? ' smat-compact-hero' : ''}`}>
+  <div class="container">
+    <div class="smat-vheader-row">
+      <span class="badge badge-copper smat-vheader-badge">{kicker}</span>
+      <h1 class="smat-vheader-title">{title}</h1>
+      <p class={compact ? 'smat-hero-sub smat-vheader-sub' : 'hero-lead smat-vheader-sub'}>{subtitle}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .smat-vheader-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    max-width: 60rem;
+  }
+  .smat-vheader-badge {
+    width: fit-content;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+  .smat-vheader-title {
+    margin: 0;
+    color: #0f172a;
+    line-height: 1.15;
+  }
+  .smat-vheader-sub {
+    margin: 0;
+    color: #334155;
+    max-width: 56rem;
+  }
+</style>

@@ -49,7 +49,7 @@ const CANONICAL_V32_DIAGRAM_KINDS = Object.freeze([
   'flotation_cell'
 ]);
 
-export const AVENUE_METADATA = Object.freeze({
+const AVENUE_METADATA = Object.freeze({
   avenida_1_bombeo: {
     id: 'avenida_1_bombeo',
     code: 'AV-01',
@@ -140,6 +140,31 @@ export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
     return lang === 'en' ? 'Request engineering quote' : 'Solicitar cotización técnica';
   }
   return lang === 'en' ? '+ Add to quote' : '+ Agregar a cotización';
+}
+
+/**
+ * Determina la acción de vitrina según purchase_mode (D08-V16):
+ * evita compra a ciegas en familias configurables y alinea proyectos.
+ */
+export function getSkuStorefrontAction(sku, lang = 'es') {
+  const isEn = lang === 'en';
+  const mode = String(sku?.purchase_mode || (sku?.stock_regime === 'ingenieria_proyecto' ? 'engineering_rfq' : 'configurable'));
+  if (mode === 'fixed_unit') {
+    return {
+      kind: 'add',
+      label: isEn ? '+ Add to quote' : '+ Agregar a cotización',
+    };
+  }
+  if (mode === 'engineering_rfq') {
+    return {
+      kind: 'link',
+      label: isEn ? 'Request engineering quote →' : 'Solicitar cotización técnica →',
+    };
+  }
+  return {
+    kind: 'link',
+    label: isEn ? 'Choose size & quote →' : 'Elegir medida y cotizar →',
+  };
 }
 
 const LEGACY_QC_TO_CANONICAL_SKU = Object.freeze({
@@ -375,8 +400,4 @@ export function getVerticalCatalogSubset(vertical) {
   const catalog = getQuickProductsCatalog();
   if (!target || target === 'all' || target === 'todos') return catalog;
   return catalog.filter((sku) => String(sku.vertical || '').toLowerCase() === target);
-}
-
-export function getProjectCatalogSkus() {
-  return getQuickProductsCatalog().filter((sku) => sku.stock_regime === 'ingenieria_proyecto');
 }

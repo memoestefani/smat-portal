@@ -63,9 +63,10 @@ test('V100-C23..C25: EMPTY_CART_GATE puro y sin folios ni badges sintéticos en 
   assert.equal(gateView.showDossierTabs, false);
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  assert.ok(qwSrc.includes('id="wb-empty-starter-card"'));
-  assert.ok(qwSrc.includes('wb-header-durango-thumb hidden'));
+  assert.ok(qwSrc.includes('id="qw-private-parts-wrap"'));
+  assert.equal(qwSrc.includes('wb-header-durango-thumb'), false);
   assert.ok(qwSrc.includes('data-qw-next-step="2" disabled'));
+  assert.ok(qwSrc.includes('data-qw-step-tab="2" disabled'));
   assert.equal((qwSrc.match(/class="wb-quick-sku-btn"/g) || []).length, 0);
 
   const traySrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/RequisitionTraySummary.astro'), 'utf8');

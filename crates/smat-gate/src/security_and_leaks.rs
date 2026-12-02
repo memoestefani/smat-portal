@@ -370,6 +370,10 @@ pub fn find_v80_oem_brand_in_spec(raw: &str) -> Option<&'static str> {
         "pinnxun",
         "allpumpscn",
         "029a05",
+        "guang",
+        "flsmidth",
+        "brass cover",
+        "poliuretano expo",
     ] {
         if lower.contains(tok) {
             return Some(tok);
@@ -582,6 +586,8 @@ mod tests {
         assert_eq!(find_v80_oem_brand_in_spec(r#"{"caption":"SHIBO crusher"}"#), Some("shibo"));
         assert_eq!(find_v80_oem_brand_in_spec(r#"{"src":"E029A05.jpg"}"#), Some("029a05"));
         assert_eq!(find_v80_oem_brand_in_spec(r#"{"src":"Copilot_20260412.png"}"#), Some("copilot_2026"));
+        assert_eq!(find_v80_oem_brand_in_spec(r#"{"src":"pulverizador_guang_ming.jpg"}"#), Some("guang"));
+        assert_eq!(find_v80_oem_brand_in_spec(r#"{"src":"pulverizador_flsmidth.jpg"}"#), Some("flsmidth"));
         assert_eq!(find_v80_oem_brand_in_spec(r#"{"src":"almacen-bomba-6x4-dah.webp"}"#), None);
     }
 

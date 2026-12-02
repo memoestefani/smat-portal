@@ -13,6 +13,8 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const allSkus = getQuickProductsCatalog();
+const publicSkus = allSkus.filter((s: any) => s.catalog_visibility !== 'rfq_list_only' && s.catalog_visibility !== 'quote_only');
+const rfqOnlySkus = allSkus.filter((s: any) => s.catalog_visibility === 'rfq_list_only' || s.catalog_visibility === 'quote_only');
 
 function mapCategoryBucket(sku: any): string {
   if (sku.vertical === 'clasificacion') return 'clasificacion';
@@ -22,14 +24,14 @@ function mapCategoryBucket(sku: any): string {
   return 'bombeo';
 }
 
-const countBucket = (id: string) => allSkus.filter((s: any) => mapCategoryBucket(s) === id).length;
-const projectOrderCount = allSkus.filter((s: any) => s.stock_regime === 'ingenieria_proyecto').length;
+const countBucket = (id: string) => publicSkus.filter((s: any) => mapCategoryBucket(s) === id).length;
+const projectOrderCount = publicSkus.filter((s: any) => s.stock_regime === 'ingenieria_proyecto').length;
 const categoryFilters = [
-  { id: 'all', es: `Todos (${allSkus.length})`, en: `All (${allSkus.length})` },
+  { id: 'all', es: `Todos (${publicSkus.length})`, en: `All (${publicSkus.length})` },
   { id: 'bombeo', es: `Bombeo (${countBucket('bombeo')})`, en: `Pumping (${countBucket('bombeo')})` },
-  { id: 'clasificacion', es: `Hidrociclones, Trituración y Cribas (${countBucket('clasificacion')})`, en: `Comminution & Screens (${countBucket('clasificacion')})` },
+  { id: 'clasificacion', es: `Trituración, Molienda y Cribas (${countBucket('clasificacion')})`, en: `Comminution & Screens (${countBucket('clasificacion')})` },
   { id: 'flotacion', es: `Flotación (${countBucket('flotacion')})`, en: `Flotation (${countBucket('flotacion')})` },
-  { id: 'filtracion', es: `Filtración y Espesado (${countBucket('filtracion')})`, en: `Filtration & Thickeners (${countBucket('filtracion')})` },
+  { id: 'filtracion', es: `Espesamiento y Filtración (${countBucket('filtracion')})`, en: `Thickening & Filtration (${countBucket('filtracion')})` },
   { id: 'control', es: `Laboratorio (${countBucket('control')})`, en: `Laboratory (${countBucket('control')})` },
   { id: 'ingenieria_proyecto', es: `Ingeniería y fabricación (${projectOrderCount})`, en: `Engineering & Fabrication (${projectOrderCount})` },
 ];
@@ -51,13 +53,13 @@ const categoryFilters = [
     </div>
     <span class="avenues-count-readout" id="catalog-visible-readout">
       {isEs ? 'Mostrando ' : 'Showing '}
-      <strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{allSkus.length}</strong>
-      {isEs ? ` de ${allSkus.length} productos` : ` of ${allSkus.length} products`}
+      <strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{publicSkus.length}</strong>
+      {isEs ? ` de ${publicSkus.length} productos` : ` of ${publicSkus.length} products`}
     </span>
   </div>
 
   <div class="smat-sf-grid" id="catalog-open-sku-grid">
-    {allSkus.map((sku: any, idx: number) => {
+    {publicSkus.map((sku: any, idx: number) => {
       const catBucket = mapCategoryBucket(sku);
       const searchBlob = [
         sku.id,
@@ -90,6 +92,32 @@ const categoryFilters = [
       );
     })}
   </div>
+
+  {rfqOnlySkus.length > 0 && (
+    <details class="wb-progressive-drawer smat-rfq-list-section" id="catalog-rfq-only-list">
+      <summary class="wb-progressive-summary">
+        <span>
+          {isEs
+            ? `Equipos adicionales bajo solicitud directa (${rfqOnlySkus.length} líneas)`
+            : `Additional direct-request lines (${rfqOnlySkus.length} items)`}
+        </span>
+        <span>▾</span>
+      </summary>
+      <ul class="smat-rfq-list-items">
+        {rfqOnlySkus.map((sku: any) => (
+          <li class="smat-rfq-list-row">
+            <div>
+              <strong>{isEs ? sku.title_es : sku.title_en}</strong>
+              <span class="smat-rfq-list-compat">{isEs ? sku.compat_short_es : sku.compat_short_en}</span>
+            </div>
+            <a href={isEs ? `/cotizar/?sku=${encodeURIComponent(sku.id)}#rfq` : `/en/quote/?sku=${encodeURIComponent(sku.id)}#rfq`} class="btn btn-outline smat-tap-btn">
+              {isEs ? `Cotizar ${sku.short_title_es || sku.id} →` : `Quote ${sku.short_title_en || sku.id} →`}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
 </section>
 
 <script>
@@ -174,4 +202,10 @@ const categoryFilters = [
   .catalog-sku-slot[hidden] { display: none; }
   .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
   .catalog-expand-row { display: flex; justify-content: center; }
+  .smat-rfq-list-section { margin-top: 1.5rem; padding: 1rem 1.1rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; }
+  .smat-rfq-list-title { margin: 0 0 0.75rem; font-size: 1rem; color: #0f172a; }
+  .smat-rfq-list-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+  .smat-rfq-list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+  .smat-rfq-list-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+  .smat-rfq-list-compat { font-size: 0.78rem; color: #475569; }
 </style>

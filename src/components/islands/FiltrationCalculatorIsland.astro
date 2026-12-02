@@ -11,6 +11,7 @@ import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
 import SharePurchasing from '../SharePurchasing.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
+import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
 import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
@@ -29,7 +30,10 @@ const {
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const filtrationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'filtracion');
+const productsBase = isEs ? '/productos/' : '/en/products/';
+const filtrationAllSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'filtracion');
+const filtrationPublicSkus = filtrationAllSkus.filter((s) => s.catalog_visibility !== 'rfq_list_only');
+const filtrationRfqSkus = filtrationAllSkus.filter((s) => s.catalog_visibility === 'rfq_list_only');
 
 const filtVertical = rolesData.verticals.find((v) => v.id === 'filtracion');
 const roleIdTarget = variant === 'parts' ? 'repuestos_prensa' : 'prensa_completa';
@@ -53,42 +57,50 @@ const quoteEquipo = variant === 'parts' ? 'placas_telas' : 'filtro_prensa';
 
 {showVerticalShell && (
   <div class="filt-standalone-wrap" data-island-standalone="filtration">
-    <section class={`page-hero ${variant !== 'hub' ? 'smat-compact-hero' : ''}`}>
-      <div class="container">
-        <div class="smat-flex-between">
-          <h1>
-            {variant === 'press'
-              ? (isEs ? 'Filtros Prensa — Simulador Hidráulico de Ciclo y Torta 16 bar' : 'Filter Presses — 16-Bar Dewatering Cycle & Cake Simulator')
-              : variant === 'parts'
-                ? (isEs ? 'Placas Filtrantes, Telas y Repuestos Hidráulicos' : 'Filter Plates, Cloths & Hydraulic Spares')
-                : (isEs ? 'Filtros Prensa — Desaguado de Concentrados y Torta Seca NOM-141' : 'Filter Presses — Concentrate Dewatering & NOM-141 Dry Cake')}
-          </h1>
-          <span class="badge badge-copper">
-            {variant === 'parts'
-              ? (isEs ? 'CÁMARA EMPOTRADA • 800 A 1500 MM' : 'RECESSED CHAMBER • 800 TO 1500 MM')
-              : (isEs ? 'FILTRACIÓN Y DESAGUADO • 800 A 1500 MM' : 'FILTRATION & DEWATERING • 800 TO 1500 MM')}
-          </span>
-        </div>
-        <p class={variant !== 'hub' ? 'smat-hero-sub' : 'hero-lead'}>
-          {variant === 'parts'
-            ? (isEs
-                ? 'Telas filtrantes cortadas por láser con sellado perimetral térmico y placas de polipropileno virgen de 800 a 1500 mm.'
-                : 'Laser-cut filter cloths with thermal perimeter sealing and virgin polypropylene plates from 800 to 1500 mm.')
-            : (isEs
-                ? 'Calibre presión de alimentación (hasta 16 bar), formato de placa (800–1500 mm) y humedad objetivo (≤ 16% NOM-141) en tiempo real.'
-                : 'Calibrate feed pressure (up to 16 bar), plate dimensions (800–1500 mm), and target cake moisture (≤ 16% NOM-141).')}
-        </p>
-      </div>
-    </section>
+    <VerticalPageHeader
+      kicker={variant === 'parts'
+        ? (isEs ? 'CÁMARA EMPOTRADA • 800 A 1500 MM' : 'RECESSED CHAMBER • 800 TO 1500 MM')
+        : (isEs ? 'ESPESAMIENTO Y FILTRACIÓN • 800 A 1500 MM' : 'THICKENING & FILTRATION • 800 TO 1500 MM')}
+      title={variant === 'press'
+        ? (isEs ? 'Filtros Prensa — Simulador Hidráulico 16 bar' : 'Filter Presses — 16-Bar Cycle Simulator')
+        : variant === 'parts'
+          ? (isEs ? 'Placas Filtrantes, Telas y Repuestos' : 'Filter Plates, Cloths & Hydraulic Spares')
+          : (isEs ? 'Espesamiento y Filtración Industrial' : 'Industrial Thickening & Filtration')}
+      subtitle={variant === 'parts'
+        ? (isEs
+            ? 'Telas filtrantes selladas y placas de polipropileno virgen de 800 a 1500 mm.'
+            : 'Laser-cut filter cloths and virgin polypropylene plates from 800 to 1500 mm.')
+        : (isEs
+            ? 'Mecanismos centrales de espesador, filtros prensa 16 bar, placas de polipropileno y lonas NOM-141.'
+            : 'Thickener center drives, 16-bar filter presses, polypropylene plates, and NOM-141 cloths.')}
+      compact={variant !== 'hub'}
+    />
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class="smat-mb-md" aria-label={isEs ? 'Productos de filtración prensa' : 'Filter press products'}>
+        <div class="smat-mb-md" aria-label={isEs ? 'Productos de espesamiento y filtración' : 'Thickening and filtration products'}>
           <div class="smat-sf-grid">
-            {filtrationSkus.map((sku, idx) => (
+            {filtrationPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
             ))}
           </div>
+          {filtrationRfqSkus.length > 0 && (
+            <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Refacciones de prensa bajo cotización' : 'Press spares under direct quote'}>
+              <summary class="wb-progressive-summary">
+                <span>{isEs ? `Refacciones adicionales bajo código y plano (${filtrationRfqSkus.length})` : `Additional press spares (${filtrationRfqSkus.length})`}</span>
+                <span>▾</span>
+              </summary>
+              <ul>
+                {filtrationRfqSkus.map((sku) => (
+                  <li>
+                    <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
+                      <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
         <div class={variant !== 'hub' ? 'card detail-card' : ''}>
           <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>

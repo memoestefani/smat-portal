@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import {
+  assertCatalogMediaTruth,
   assertSiblingVerticalDhashSeparation,
   assertUniqueSourceSha256,
   validateMediaGallerySpec
@@ -139,8 +140,9 @@ export async function generateAllProductWebpImages() {
   const specDoc = readGallerySpec();
   const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
 
-  // Compuerta Cero-OEM y congruencia material-visual (ARB-SMAT-71 / ARB-SMAT-80)
+  // Compuerta Cero-OEM y congruencia material-visual (ARB-SMAT-71 / ARB-SMAT-80 / ARB-SMAT-81)
   validateMediaGallerySpec(specDoc, catalog);
+  assertCatalogMediaTruth(catalog, specDoc);
 
   const primaryResults = [];
   const allProductSlides = [];

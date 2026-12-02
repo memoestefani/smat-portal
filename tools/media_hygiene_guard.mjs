@@ -26,10 +26,31 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'xkjgroup',
   'allpumpscn',
   'pinnxun',
+  'guang',
+  'ming',
+  'guang ming',
+  'flsmidth',
+  'brass cover',
+  'poliuretano expo',
+  'pulverizador_discos_ua_gabinete',
+  'malla_fina_poliuretano_rojo_panel',
+  'tamizador_tapa_plato_receptor_bronce',
   'equipo_rotatorio_laboratorio_verde',
   'celda_flotacion_mecanismo_suspendido',
   'celda_flotacion_rotor_estator_corte',
   'tamizador_cilindros_soporte_lab'
+]);
+
+const VALID_IMAGE_ORIGINS = Object.freeze([
+  'durango_real',
+  'licensed_reference',
+  'technical_cad'
+]);
+
+const VALID_PURCHASE_MODES = Object.freeze([
+  'configurable',
+  'fixed_unit',
+  'engineering_rfq'
 ]);
 
 const FORBIDDEN_VISUAL_AUDITS = Object.freeze([
@@ -110,6 +131,18 @@ export function assertEntryHygiene(entry, expectedMaterialClass, contextLabel) {
     throw new Error(
       `[E_MATERIAL_CLASS_MISMATCH] ${contextLabel} declara '${entry.material_class}' pero el SKU exige '${expectedMaterialClass}'`
     );
+  }
+  if (entry.image_origin) {
+    if (!VALID_IMAGE_ORIGINS.includes(entry.image_origin)) {
+      throw new Error(
+        `[E_INVALID_IMAGE_ORIGIN] ${contextLabel} tiene image_origin inválido: ${entry.image_origin}`
+      );
+    }
+    if (entry.image_origin === 'licensed_reference' && !String(entry.license_ref || '').trim()) {
+      throw new Error(
+        `[E_MISSING_LICENSE_REF] ${contextLabel} con image_origin='licensed_reference' exige license_ref verificable`
+      );
+    }
   }
   const keyLower = String(contextLabel || '').toLowerCase();
   if ((keyLower.includes('028') || keyLower.includes('029')) && entry.material_class !== 'EXPELLER_DRY_SEAL') {
@@ -282,4 +315,38 @@ export function assertBimodalAndFramingContract(manifest, specDoc) {
     maxBytes: manifest.max_bytes,
     maxHdBytes: manifest.max_hd_bytes,
   };
+}
+
+/**
+ * Compuerta contractual V16 (D01-V16, D03-V16, D05-V16, ARB-SMAT-81):
+ * exige purchase_mode, image_origin, licencia verificable si aplica, cero public con pending_durango_shoot
+ * y unicidad estricta de relPath primario entre SKUs publicos.
+ */
+export function assertCatalogMediaTruth(catalogSkus, specDoc) {
+  const seenPrimaryPaths = new Map();
+  for (const sku of catalogSkus || []) {
+    const skuKey = String(sku.sku_id || sku.id);
+    if (!VALID_PURCHASE_MODES.includes(sku.purchase_mode)) {
+      throw new Error(`[E_MISSING_PURCHASE_MODE] SKU ${skuKey} requiere purchase_mode válido`);
+    }
+    if (!VALID_IMAGE_ORIGINS.includes(sku.image_origin)) {
+      throw new Error(`[E_MISSING_IMAGE_ORIGIN] SKU ${skuKey} requiere image_origin válido`);
+    }
+    if (sku.image_origin === 'licensed_reference' && !String(sku.license_ref || '').trim()) {
+      throw new Error(`[E_MISSING_LICENSE_REF] SKU ${skuKey} licensed_reference requiere license_ref`);
+    }
+    if (sku.catalog_visibility === 'public' && sku.media_status === 'pending_durango_shoot') {
+      throw new Error(`[E_PUBLIC_PENDING_MEDIA] SKU ${skuKey} no puede ser 'public' con media_status='pending_durango_shoot'`);
+    }
+    const gallery = specDoc?.sku_galleries?.[skuKey];
+    const primary = gallery?.slides?.[0];
+    if (sku.catalog_visibility === 'public' && primary?.relPath) {
+      const srcKey = `${primary.root}:${primary.relPath}`;
+      if (seenPrimaryPaths.has(srcKey)) {
+        throw new Error(`[E_DUPLICATE_PRIMARY_MEDIA] ${skuKey} comparte foto primaria con ${seenPrimaryPaths.get(srcKey)}: ${srcKey}`);
+      }
+      seenPrimaryPaths.set(srcKey, skuKey);
+    }
+  }
+  return { checkedSkus: (catalogSkus || []).length, publicVerifiedPrimary: seenPrimaryPaths.size };
 }

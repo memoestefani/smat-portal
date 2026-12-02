@@ -166,8 +166,8 @@ test('V58-G3: Runtime EMPTY Guard, bilingual roles/catalog, reactive ViewModels 
   assert.equal(resolvePumpingTabDeepLink('', '#como-se-arma-una-bomba')?.station, 'assembly');
 
   const catVmEn = buildCatalogFacetedViewModel({ rolesData, catalogSkus: quickCatalog, locale: 'en' });
-  assert.ok(catVmEn.bombeoPowerRange.includes('30 HP to 250 HP'));
-  assert.equal(catVmEn.bombeoPowerRange.includes('30 HP a 250 HP'), false);
+  assert.equal(catVmEn.bombeoPowerRange, undefined, 'INV-ERG-26: bombeoPowerRange no proyectado eliminado');
+  assert.ok(catVmEn.totalCatalogSkusCount >= 23 && catVmEn.catalogIntegrity.valid);
 
   const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
   assert.equal(dossierSrc.includes("defaultPartSpecs.hardness || '≥ 650 HB"), false);
@@ -196,10 +196,9 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
   assert.ok(globalCss.includes('.header-mobile-trigger'));
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  const fastLaneSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/wizard/FastLaneBomBar.astro'), 'utf8');
   assert.ok(qwSrc.includes('id="qw-stepper-bar"'));
   assert.ok(qwSrc.includes('data-qw-step-tab="1"') && qwSrc.includes('data-qw-step-tab="2"') && qwSrc.includes('data-qw-step-tab="3"'));
-  assert.ok(qwSrc.includes('wb-mining-unit-select') && fastLaneSrc.includes('id="smat-bom-import-dialog"'));
+  assert.ok(qwSrc.includes('wb-mining-unit-select') && qwSrc.includes('id="qw-private-parts-input"'));
 
   const pumpingSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/PumpingAssistantStratum2.astro'), 'utf8');
   const pumpingCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pumpingStratum2Controller.js'), 'utf8');

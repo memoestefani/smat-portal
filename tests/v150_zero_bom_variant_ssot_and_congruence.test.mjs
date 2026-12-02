@@ -39,8 +39,7 @@ test('V15-A01..A04: Zero BOM y Zero Inventory en SSOT quick_checkout_Catalog.jso
   const mediaSpec = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
   assert.equal(mediaSpec.atomic_parts, undefined, 'media_gallery_spec.json no debe exponer atomic_parts');
   const firstDiscSlide = mediaSpec.sku_galleries['SMAT-LAB-PULV-DISC']?.slides?.[0]?.relPath || '';
-  const secondDiscSlide = mediaSpec.sku_galleries['SMAT-LAB-PULV-DISC']?.slides?.[1]?.relPath || '';
-  assert.ok(firstDiscSlide.includes('gabinete') && secondDiscSlide.includes('cr_ni'), 'PULV-DISC debe tener vista exterior primero y platos de molienda segundo');
+  assert.ok(firstDiscSlide.includes('pulverizador_discos_ua_cr_ni') && !firstDiscSlide.includes('gabinete'), 'PULV-DISC debe priorizar platos limpios Cr-Ni sin logos OEM');
 });
 
 test('V15-A01: variantConstraintEngine veta SiC en impulsores 8x6+ (INV-SMAT-SCI-26) y calcula logística 2 niveles', () => {
@@ -73,7 +72,7 @@ test('V15-A05..A09: Congruencia fotográfica 1:1, cero sustitutos en 4 familias 
   const flotSlide0 = mediaSpec.sku_galleries['SMAT-FLOT-MECH-18SP'].slides[0];
   assertEntryHygiene(flotSlide0, flotSlide0.material_class, 'SMAT-FLOT-MECH-18SP[0]');
 
-  for (const pendingId of ['SMAT-COUPLED-PUMP-CYC', 'SMAT-FILT-SHIFTER-CHAIN', 'SMAT-LAB-MARCY-1000', 'SMAT-LAB-ROTAP-MECH']) {
+  for (const pendingId of ['SMAT-COUPLED-PUMP-CYC', 'SMAT-FILT-SHIFTER-CHAIN', 'SMAT-LAB-MARCY-1000', 'SMAT-LAB-ROTAP-MECH', 'SMAT-SCR-TH48-30']) {
     const entry = mediaSpec.sku_galleries[pendingId];
     assert.equal(entry.media_status, 'pending_durango_shoot', `${pendingId} debe estar etiquetado pending_durango_shoot`);
     assert.equal(entry.visual_congruence_verified, false, `${pendingId} debe bloquear visibilidad publica con visual_congruence_verified=false`);
