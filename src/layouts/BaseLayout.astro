@@ -175,7 +175,7 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
           if (isOffline) {
             badge.textContent = isEn
               ? ('Offline Mode Active (' + pending + ' queued)')
-              : ('Sin conexión (EN_COLA_OFFLINE: ' + pending + ')');
+              : ('Sin conexión (' + pending + ' en espera)');
           } else if (pending > 0) {
             badge.textContent = isEn
               ? (pending + ' queued request(s) pending')

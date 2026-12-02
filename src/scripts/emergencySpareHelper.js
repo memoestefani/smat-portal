@@ -65,7 +65,7 @@ const SKU_COMPANION_CODES = Object.freeze({
  * @param {{ sku?: any, atomicPart?: any, allAtomicParts?: any[], lang?: string }} params
  * @returns {Array<{ partNumber: string, name: string, frame: string, availabilityRegime: string, href: string }>}
  */
-export function getCompanionSparesForItem({ sku, atomicPart = null, allAtomicParts = [], lang = 'es' }) {
+function getCompanionSparesForItem({ sku, atomicPart = null, allAtomicParts = [], lang = 'es' }) {
   const isEs = lang === 'es';
   const partMap = new Map(
     (Array.isArray(allAtomicParts) ? allAtomicParts : []).map((p) => [

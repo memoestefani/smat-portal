@@ -6,20 +6,19 @@ import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProdu
 interface ConfigOption {
   value: string;
   label: string;
+  fullLabel?: string;
 }
 
 interface Props {
   sku: any;
   lang: 'es' | 'en';
   title: string;
-  altLangSubtitle?: string;
-  baseTitle: string;
-  isAtomic: boolean;
-  displayCode: string;
+  compatShort: string;
   displayKicker: string;
   displayMass: number;
   displayHardness: string;
-  parentSkuSlug: string;
+  sizeOptions: string[];
+  defaultSize: string;
   configOptions: ConfigOption[];
   showTradeIn: boolean;
   waInitialMsg: string;
@@ -30,14 +29,12 @@ const {
   sku,
   lang = 'es',
   title,
-  altLangSubtitle = '',
-  baseTitle,
-  isAtomic,
-  displayCode,
+  compatShort,
   displayKicker,
   displayMass,
   displayHardness,
-  parentSkuSlug,
+  sizeOptions,
+  defaultSize,
   configOptions,
   showTradeIn,
   waInitialMsg,
@@ -46,11 +43,12 @@ const {
 
 const isEs = lang === 'es';
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
-const massLabel = isAtomic ? `${displayMass} kg` : formatSkuMassLabel(sku, lang);
-const primaryCtaLabel = isAtomic
-  ? (isEs ? `Agregar a cotización (${displayCode}) →` : `Add to quote (${displayCode}) →`)
-  : `${getSkuPrimaryCtaLabel(sku, lang)} (${sku.id}) →`;
-const isProjectSku = String(sku.stock_regime || '') === 'bajo_proyecto';
+const massLabel = formatSkuMassLabel(sku, lang);
+const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
+const primaryCtaLabel = isQuoteOnlyMedia
+  ? (isEs ? 'Cotizar bajo pedido →' : 'Request quote →')
+  : `${getSkuPrimaryCtaLabel(sku, lang)} →`;
+const isProjectSku = String(sku.stock_regime || '') === 'ingenieria_proyecto' || String(sku.stock_regime || '') === 'bajo_proyecto';
 const sat = sku.sat_tuple || {
   clave_prod_serv: '40142000',
   clave_unidad: 'H87',
@@ -71,52 +69,55 @@ const nioshBadges: Record<string, { label: string; cls: string }> = {
     cls: 'smat-slug-badge--amber',
   },
   HOIST_REQUIRED: {
-    label: isEs ? 'Requiere polipasto (> 23 kg)' : 'Hoist required (> 23 kg)',
+    label: isEs ? 'Requiere polipasto (≥ 23 kg)' : 'Hoist required (≥ 23 kg)',
     cls: 'smat-slug-badge--rose',
   },
 };
 const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 ---
 
-<aside class="smat-slug-checkout-aside" data-product-buybox="v11">
+<aside class="smat-slug-checkout-aside" data-product-buybox="v15">
   <div class="smat-slug-aside-head">
     <span class="smat-slug-aside-kicker">{displayKicker}</span>
-    <span class={`smat-sf-badge smat-sf-badge--${avail.tone} smat-stock-badge`}>{avail.label}</span>
+    <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>{avail.label}</span>
   </div>
 
   <div>
     <h1 class="smat-slug-h1 smat-slug-pdp-title">{title}</h1>
-    {isEs && altLangSubtitle && (
-      <p class="smat-slug-oc-subtitle">
-        PO / OC: {altLangSubtitle}
-      </p>
-    )}
-    {isAtomic && (
-      <p class="smat-slug-coupled-note">
-        <a href={parentSkuSlug} class="smat-slug-nav-link">
-          {isEs ? `Ver ensamble completo: ${baseTitle} →` : `View complete assembly: ${baseTitle} →`}
-        </a>
-      </p>
-    )}
   </div>
 
   <div class="smat-slug-badge-row">
-    <span class="smat-slug-badge smat-slug-badge--neutral">{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
-    <span class={`smat-slug-badge ${niosh.cls}`}>{niosh.label}</span>
+    <span class="smat-slug-badge smat-slug-badge--neutral" data-pdp-mass-badge>{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
+    <span class={`smat-slug-badge ${niosh.cls}`} data-pdp-niosh-badge>{niosh.label}</span>
   </div>
 
   <dl class="smat-slug-specs-compact" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
-    <div><dt>{isEs ? 'Compatibilidad 1:1:' : '1:1 Drop-In Fit:'}</dt> <dd>{isEs ? sku.oem_cross_ref : (sku.oem_cross_ref_en || sku.oem_cross_ref)}</dd></div>
+    <div><dt>{isEs ? 'Aplicación:' : 'Application:'}</dt> <dd>{compatShort}</dd></div>
     <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
     <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd>{displayHardness}</dd></div>
   </dl>
 
   <div class="smat-slug-buybox-controls">
+    {sizeOptions.length > 1 && (
+      <div class="smat-slug-buybox-size-wrap">
+        <label for="slug-size-select" class="smat-slug-aside-h2">
+          {isEs ? '1. Medida / Serie:' : '1. Size / Series:'}
+        </label>
+        <select id="slug-size-select" data-slug-size-select class="wb-select font-mono-tech">
+          {sizeOptions.map((sz) => (
+            <option value={sz} selected={sz === defaultSize}>{sz}</option>
+          ))}
+        </select>
+      </div>
+    )}
+
     <div class="smat-slug-buybox-mat-wrap">
       <label for="slug-mat-select" class="smat-slug-aside-h2">
-        {isEs ? '1. Material / Configuración:' : '1. Material / Configuration:'}
+        {sizeOptions.length > 1
+          ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
+          : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
       </label>
-      <div class="smat-slug-mat-pills" role="group" aria-label={isEs ? 'Selector de aleación y configuración' : 'Alloy & configuration selector'}>
+      <div class="smat-slug-mat-pills" role="group" aria-label={isEs ? 'Selector de material' : 'Material selector'}>
         {configOptions.map((opt) => {
           const isSelected = opt.value === sku.default_material;
           return (
@@ -124,6 +125,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
               type="button"
               data-alloy-chip={opt.value}
               aria-pressed={isSelected ? 'true' : 'false'}
+              title={opt.fullLabel || opt.label}
               class={`smat-slug-mat-chip${isSelected ? ' is-active is-default' : ''}`}
             >
               {opt.label}
@@ -133,9 +135,10 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
       </div>
       <select id="slug-mat-select" data-slug-mat-select class="wb-select font-mono-tech smat-slug-select-sr">
         {configOptions.map((opt) => (
-          <option value={opt.value} selected={opt.value === sku.default_material}>{opt.label}</option>
+          <option value={opt.value} selected={opt.value === sku.default_material}>{opt.fullLabel || opt.label}</option>
         ))}
       </select>
+      <p class="smat-variant-constraint-note hidden" data-variant-constraint-note aria-live="polite" hidden></p>
     </div>
 
     <div class="smat-slug-buybox-qty-wrap">
@@ -145,14 +148,14 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
   </div>
 
   {showTradeIn && (
-    <div class="smat-tradein-radio-group" role="radiogroup" aria-label={isEs ? 'Modalidad de suministro DAM005' : 'DAM005 supply option'}>
+    <div class="smat-tradein-radio-group" role="radiogroup" aria-label={isEs ? 'Modalidad de suministro 005M' : '005M supply option'}>
       <label class="smat-tradein-option">
         <input type="radio" name="smat-tradein-mode" value="exchange" data-tradein-mode="exchange" checked />
-        <span>{isEs ? 'Con intercambio de núcleo usado (-22% DAM005)' : 'With used core trade-in (-22% DAM005)'}</span>
+        <span>{isEs ? 'Con intercambio de casco usado (-22%)' : 'With used core trade-in (-22%)'}</span>
       </label>
       <label class="smat-tradein-option">
         <input type="radio" name="smat-tradein-mode" value="new" data-tradein-mode="new" />
-        <span>{isEs ? 'Compra nueva sin devolución de casco (100%)' : 'Outright new purchase (100%)'}</span>
+        <span>{isEs ? 'Compra nueva sin devolución de casco' : 'Outright new purchase'}</span>
       </label>
     </div>
   )}
@@ -164,9 +167,10 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
       data-slug-add-to-tray={sku.id}
       data-pdp-add-cta={sku.id}
       data-sku-title={title}
-      data-sku-code={displayCode}
+      data-sku-code={sku.id}
+      data-sku-series={defaultSize}
       data-sku-material={sku.default_material || 'A05'}
-      data-sku-regime={sku.stock_regime || 'hay'}
+      data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
       data-sku-mass={String(displayMass || 15)}
       data-sku-qty="1"
       data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
@@ -175,37 +179,43 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
       {primaryCtaLabel}
     </button>
 
-    <div class="smat-slug-secondary-links">
-      <a
-        href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-slug-wa-btn={sku.id}
-        data-sku-id={sku.id}
-        data-sku-title={title}
-        data-sku-regime={sku.stock_regime || 'hay'}
-        data-sku-mass={String(displayMass)}
-        data-sku-lang={lang}
-        class="smat-slug-link-wa"
-      >
-        {isProjectSku
-          ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
-          : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
-      </a>
+    <details class="wb-progressive-drawer smat-slug-more-actions no-print">
+      <summary class="wb-progressive-summary">
+        <span>{isEs ? 'WhatsApp directo, Lista privada e Imprimir A4' : 'Direct WhatsApp, Private List & Print A4'}</span>
+        <span>▾</span>
+      </summary>
+      <div class="smat-slug-secondary-links smat-mt-sm">
+        <a
+          href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-slug-wa-btn={sku.id}
+          data-sku-id={sku.id}
+          data-sku-title={title}
+          data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+          data-sku-mass={String(displayMass)}
+          data-sku-lang={lang}
+          class="smat-slug-link-wa"
+        >
+          {isProjectSku
+            ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
+            : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
+        </a>
 
-      <a
-        href={`${quoteBase}?sku=${encodeURIComponent(sku.id)}&mat=${encodeURIComponent(sku.default_material || 'A05')}#rfq`}
-        data-slug-workbench-btn={sku.id}
-        data-sku-id={sku.id}
-        data-sku-lang={lang}
-        class="smat-slug-link-workbench"
-      >
-        {isEs ? 'Cotizador formal →' : 'Formal RFQ →'}
-      </a>
-      <button type="button" class="smat-slug-link-workbench no-print" onclick="window.print()">
-        {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
-      </button>
-    </div>
+        <a
+          href={`${quoteBase}?sku=${encodeURIComponent(sku.id)}&serie=${encodeURIComponent(defaultSize)}&mat=${encodeURIComponent(sku.default_material || 'A05')}#rfq`}
+          data-slug-workbench-btn={sku.id}
+          data-sku-id={sku.id}
+          data-sku-lang={lang}
+          class="smat-slug-link-workbench"
+        >
+          {isEs ? 'Ir a cotizar / Lista privada →' : 'Go to Quote / Part list →'}
+        </a>
+        <button type="button" class="smat-slug-link-workbench no-print" onclick="window.print()">
+          {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
+        </button>
+      </div>
+    </details>
   </div>
 
   <div class="smat-slug-passport-box">
@@ -214,7 +224,7 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
     </div>
     <p>• {isEs ? 'Compra directa CFDI 4.0 u Orden de Compra SAP/ERP' : 'Direct CFDI 4.0 invoice or SAP/ERP Purchase Order'}</p>
     <p>• SAT {sat.clave_prod_serv} · {sat.clave_unidad} · {sat.fraccion_arancelaria}</p>
-    <p>• {avail.leadTime}</p>
+    <p data-pdp-freight-line>• {avail.leadTime}</p>
   </div>
 
   {showTradeIn && (
@@ -224,12 +234,20 @@ const niosh = nioshBadges[sku.niosh_mode] || nioshBadges.HOIST_REQUIRED;
 
 <style>
   @layer components {
-    .smat-slug-oc-subtitle {
-      margin: 0.1rem 0 0.2rem 0;
-      font-size: 0.76rem;
+    .smat-slug-buybox-size-wrap {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .smat-variant-constraint-note {
+      margin: 0.4rem 0 0;
+      padding: 0.45rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid #92400e;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.78rem;
+      line-height: 1.35;
       font-weight: 600;
-      color: #475569;
-      line-height: 1.3;
     }
     .smat-slug-specs-compact dt {
       display: inline;

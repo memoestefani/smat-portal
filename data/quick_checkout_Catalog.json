@@ -16,30 +16,11 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G2",
     "title_es": "Lote de Extremo Húmedo Sincronizado 5:5:4 (Impulsor + Voluta + Cuello de Succión + Platos)",
     "title_en": "Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)",
-    "oem_cross_ref": "SMAT-PUMP-WETKIT-554 (Impulsor E4147/D3147 + Voluta D3110 + Cuello E4083 + Plato D4018/E4132)",
-    "atomic_codes": [
-      "E4147",
-      "D3147",
-      "F6147",
-      "D3110",
-      "E4083",
-      "D4018",
-      "E4132"
-    ],
-    "linked_atomic_codes": [
-      "E4147",
-      "D3147",
-      "F6147",
-      "D3110",
-      "E4083",
-      "D4018",
-      "E4132"
-    ],
     "coupled_pair_sku": "SMAT-COUPLED-PUMP-CYC",
     "reorder_window_days": 90,
     "kit_id": 1,
@@ -51,10 +32,10 @@
       "A05",
       "R55",
       "A49",
-      "SiC"
+      "PU"
     ],
     "mass_kg": 202,
-    "hardness_spec": "≥ 650 HB (58–62 HRC, Certificado ASTM A532) / Híbrido A05 + Elastómero R55 (55 Shore A)",
+    "hardness_spec": "Alto Cromo 27% (≥650 HB) / Híbrido Cr27 + Hule R55 (55 Shore A)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 152.4,
@@ -88,15 +69,6 @@
     },
     "summary_es": "Lote maestro de extremo húmedo sincronizado bajo relación de desgaste empírica 5:5:4 en Alto Cromo Cr27 o configuración híbrida (Impulsor A05 + Forros R55) para cambio en una sola parada.",
     "summary_en": "Master wet-end overhaul lot synchronized under the empirical 5:5:4 wear ratio in 27% High Chrome or Hybrid architecture (A05 Impeller + R55 Liners) for single-window maintenance.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -119,10 +91,34 @@
     ],
     "short_title_es": "Lote Húmedo 5:5:4 Completo Cr27 / Hule R55 (Series AH)",
     "short_title_en": "Complete 5:5:4 Wet-End Lot Cr27 / R55 Rubber (AH Series)",
-    "compat_short_es": "Bastidores 4x3, 6x4 y 8x6 · Acople 1:1",
-    "compat_short_en": "4x3, 6x4 & 8x6 Horizontal Frames · 1:1 Drop-In",
-    "oem_cross_ref_en": "SMAT-PUMP-WETKIT-554 (Impeller E4147/D3147 + Volute D3110 + Throatbush E4083 + FPL Insert D4018/E4132)",
-    "hardness_spec_en": ">= 650 HB (58-62 HRC, ASTM A532 Certified) / Hybrid A05 + R55 Elastomer (55 Shore A)"
+    "compat_short_es": "Series 3x2, 4x3, 6x4, 8x6 y 10x8 · Ajuste directo",
+    "compat_short_en": "3x2, 4x3, 6x4, 8x6 & 10x8 Frames · Direct Fit",
+    "hardness_spec_en": ">= 650 HB (58-62 HRC, ASTM A532 Certified) / Hybrid A05 + R55 Elastomer (55 Shore A)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "6x4",
+      "sizes": [
+        "3x2",
+        "4x3",
+        "6x4",
+        "8x6",
+        "10x8"
+      ],
+      "materials": [
+        "A05",
+        "R55",
+        "A49",
+        "PU"
+      ],
+      "mass_by_size_kg": {
+        "3x2": 78,
+        "4x3": 128,
+        "6x4": 202,
+        "8x6": 365,
+        "10x8": 590
+      }
+    }
   },
   {
     "id": "SMAT-PUMP-IMP-AH",
@@ -142,22 +138,11 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G1",
     "title_es": "Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos",
     "title_en": "Closed 5-Vane Slurry Pump Impeller in 27% High Chrome (A05) / R55 Elastomer",
-    "oem_cross_ref": "E4147 / D3147 / F6147 (Bastidor Estándar Horizontal 4x3 / 6x4 / 8x6 Drop-In)",
-    "atomic_codes": [
-      "E4147",
-      "D3147",
-      "F6147"
-    ],
-    "linked_atomic_codes": [
-      "E4147",
-      "D3147",
-      "F6147"
-    ],
     "coupled_pair_sku": "SMAT-PUMP-WETKIT-554",
     "reorder_window_days": 90,
     "kit_id": 1,
@@ -169,7 +154,7 @@
       "A05",
       "A49",
       "R55",
-      "SiC"
+      "PU"
     ],
     "mass_kg": 68,
     "hardness_spec": "≥ 650 HB (58–62 HRC, ASTM A532 Clase III Tipo A)",
@@ -206,15 +191,6 @@
     },
     "summary_es": "Impulsor centrífugo cerrado de 5 álabes con aletas expulsoras traseras para aliviar presión en el estopero y minimizar recirculación abrasiva en descarga de molinos y alimentación a ciclones.",
     "summary_en": "Closed 5-vane centrifugal slurry impeller with rear pump-out vanes to relieve stuffing box pressure and minimize abrasive recirculation in mill discharge and cyclone feed duty.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -237,10 +213,34 @@
     ],
     "short_title_es": "Impulsor Cerrado 5 Álabes A05 (Cr27) / R55 · Serie AH",
     "short_title_en": "Closed 5-Vane Impeller A05 (27% Cr) / R55 · AH Series",
-    "compat_short_es": "E4147 / D3147 / F6147 · Series 4x3, 6x4, 8x6",
-    "compat_short_en": "E4147 / D3147 / F6147 · 4x3, 6x4, 8x6 Frames",
-    "oem_cross_ref_en": "E4147 / D3147 / F6147 (Horizontal Heavy-Duty Frame 4x3 / 6x4 / 8x6 Drop-In)",
-    "hardness_spec_en": ">= 650 HB (58-62 HRC, ASTM A532 Class III Type A)"
+    "compat_short_es": "Impulsor 5 álabes · Series 3x2, 4x3, 6x4, 8x6 y 10x8",
+    "compat_short_en": "5-Vane Impeller · 3x2, 4x3, 6x4, 8x6 & 10x8 Frames",
+    "hardness_spec_en": ">= 650 HB (58-62 HRC, ASTM A532 Class III Type A)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "6x4",
+      "sizes": [
+        "3x2",
+        "4x3",
+        "6x4",
+        "8x6",
+        "10x8"
+      ],
+      "materials": [
+        "A05",
+        "A49",
+        "R55",
+        "PU"
+      ],
+      "mass_by_size_kg": {
+        "3x2": 24,
+        "4x3": 42,
+        "6x4": 68,
+        "8x6": 135,
+        "10x8": 240
+      }
+    }
   },
   {
     "id": "SMAT-PUMP-LINERS-AH",
@@ -267,24 +267,11 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G1",
     "title_es": "Cuello de Succión, Platos de Desgaste (FPL) y Voluta en Cr27 / Hule R55",
     "title_en": "Suction Throatbush, Frame Plate Liner Inserts (FPL) & Volute Liners in Cr27 / R55 Rubber",
-    "oem_cross_ref": "E4083 / D4018 / E4132 / D3110 (Forros Estáticos de Cámara Húmeda 4x3 y 6x4 Drop-In)",
-    "atomic_codes": [
-      "E4083",
-      "D4018",
-      "E4132",
-      "D3110"
-    ],
-    "linked_atomic_codes": [
-      "E4083",
-      "D4018",
-      "E4132",
-      "D3110"
-    ],
     "coupled_pair_sku": "SMAT-PUMP-IMP-AH",
     "reorder_window_days": 90,
     "kit_id": 2,
@@ -300,7 +287,7 @@
       "A05",
       "R55",
       "PU",
-      "SiC"
+      "A49"
     ],
     "mass_kg": 44,
     "hardness_spec": "Cr27 A05 ≥ 650 HB (58–62 HRC) / Elastómero R55 (55 ± 5 Shore A, Resiliencia ≥ 70%)",
@@ -337,15 +324,6 @@
     },
     "summary_es": "Revestimientos estáticos de extremo húmedo (cuello cónico E4083, plato frontal D4018, forro trasero R55 E4132 y voluta espiral D3110) para sellar la recirculación interna hacia el ojo del impulsor.",
     "summary_en": "Static wet-end wear liners (E4083 conical throatbush, D4018 cover plate liner, E4132 R55 frame plate liner insert, and D3110 spiral volute) to seal internal eye recirculation.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -368,10 +346,34 @@
     ],
     "short_title_es": "Forros de Voluta, Succión y Plato Cr27 / R55 (5-5-4)",
     "short_title_en": "Volute, Throatbush & FPL Insert Liners Cr27 / R55",
-    "compat_short_es": "E4083 / E4110 / E4041 · Acople 1:1 Serie AH",
-    "compat_short_en": "E4083 / E4110 / E4041 · 1:1 AH Frame Fit",
-    "oem_cross_ref_en": "E4083 / D4018 / E4132 / D3110 (Wet-End Static Chamber Liners 4x3 & 6x4 Drop-In)",
-    "hardness_spec_en": "Cr27 A05 >= 650 HB (58-62 HRC) / R55 Elastomer (55 +/- 5 Shore A, Resilience >= 70%)"
+    "compat_short_es": "Volutas, cuellos y platos de desgaste · Series 3x2 a 10x8",
+    "compat_short_en": "Volutes, Throatbushes & Frame Liners · 3x2 to 10x8",
+    "hardness_spec_en": "Cr27 A05 >= 650 HB (58-62 HRC) / R55 Elastomer (55 +/- 5 Shore A, Resilience >= 70%)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "6x4",
+      "sizes": [
+        "3x2",
+        "4x3",
+        "6x4",
+        "8x6",
+        "10x8"
+      ],
+      "materials": [
+        "A05",
+        "R55",
+        "PU",
+        "A49"
+      ],
+      "mass_by_size_kg": {
+        "3x2": 19,
+        "4x3": 29,
+        "6x4": 44,
+        "8x6": 86,
+        "10x8": 152
+      }
+    }
   },
   {
     "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -400,26 +402,11 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G1",
-    "title_es": "Kit de Sellado Centrífugo en Seco (Expulsor Dinámico + Anillo Expulsor + Camisa HVOF D075C21)",
-    "title_en": "Centrifugal Dry-Seal Kit (Dynamic Expeller + Expeller Ring + D075C21 HVOF Shaft Sleeve)",
-    "oem_cross_ref": "D4028 / D4029 / DAM028 / EAM028 / D075C21 (Estación 02 Sellado Cero Agua de Glándula)",
-    "atomic_codes": [
-      "D4028",
-      "D4029",
-      "DAM028",
-      "EAM028",
-      "D075C21"
-    ],
-    "linked_atomic_codes": [
-      "D4028",
-      "D4029",
-      "DAM028",
-      "EAM028",
-      "D075C21"
-    ],
+    "title_es": "Kit de Sellado Centrífugo en Seco (Expulsor + Anillo + Camisa Cerámica)",
+    "title_en": "Centrifugal Dry-Seal Kit (Dynamic Expeller + Ring + Ceramic Shaft Sleeve)",
     "coupled_pair_sku": "SMAT-PUMP-WETKIT-554",
     "reorder_window_days": 90,
     "kit_id": 3,
@@ -437,7 +424,7 @@
       "A49"
     ],
     "mass_kg": 46.7,
-    "hardness_spec": "Expulsor y Anillo ≥ 58 HRC (Cr27 A05) + Camisa D075C21 ≥ 68 HRC (Recubrimiento HVOF WC-Co-Cr)",
+    "hardness_spec": "Expulsor Cr27 (≥58 HRC) + Camisa Cerámica HVOF (≥68 HRC)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 75,
@@ -469,17 +456,8 @@
         5400
       ]
     },
-    "summary_es": "Sub-ensamble completo de Estación 02 (expulsor centrífugo D4028, cámara/anillo D4029/DAM028/EAM028 y camisa cerámica HVOF D075C21) para erradicar fugas en eje y dilución de reactivos.",
-    "summary_en": "Complete Station 02 dry-seal sub-assembly (D4028 expeller, D4029/DAM028/EAM028 expeller ring, and D075C21 HVOF ceramic sleeve) to eliminate shaft leaks and reagent dilution.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
+    "summary_es": "Conjunto completo de sellado centrífugo en seco con expulsor, cámara/anillo y camisa cerámica HVOF para eliminar fugas en eje y dilución de reactivos.",
+    "summary_en": "Complete centrifugal dry-sealing assembly with dynamic expeller, ring and HVOF ceramic shaft sleeve to eliminate gland leaks and pulp dilution.",
     "gallery_webp": [
       {
         "slot": "primary",
@@ -502,10 +480,31 @@
     ],
     "short_title_es": "Kit Sello Seco: Expulsor + Anillo + Camisa HVOF",
     "short_title_en": "Dry Centrifugal Seal Kit: Expeller + Ring + Sleeve",
-    "compat_short_es": "DAM028 / EAM028 / D4029 / D075C21 · Cero Dilución",
-    "compat_short_en": "DAM028 / EAM028 / D4029 / D075C21 · Zero-Water Seal",
-    "oem_cross_ref_en": "D4028 / D4029 / DAM028 / EAM028 / D075C21 (Station 02 Zero Gland Flush Dry Seal)",
-    "hardness_spec_en": "Expeller & Ring >= 58 HRC (Cr27 A05) + Shaft Sleeve D075C21 >= 68 HRC (HVOF WC-Co-Cr Coating)"
+    "compat_short_es": "Series 3x2, 4x3, 6x4 y 8x6 · Cero dilución de sello",
+    "compat_short_en": "3x2, 4x3, 6x4 & 8x6 Frames · Zero Dilution Dry Seal",
+    "hardness_spec_en": "Expeller & Ring >= 58 HRC (Cr27 A05) + Shaft Sleeve D075C21 >= 68 HRC (HVOF WC-Co-Cr Coating)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "6x4",
+      "sizes": [
+        "3x2",
+        "4x3",
+        "6x4",
+        "8x6"
+      ],
+      "materials": [
+        "A05",
+        "C21",
+        "A49"
+      ],
+      "mass_by_size_kg": {
+        "3x2": 18.5,
+        "4x3": 29,
+        "6x4": 46.7,
+        "8x6": 82
+      }
+    }
   },
   {
     "id": "SMAT-PUMP-BRG-005M",
@@ -522,30 +521,20 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G2",
     "title_es": "Cartucho de Rodamientos Completo (Serie 005M) con Eje SAE 4140 y Sellos Laberinto",
     "title_en": "Complete Bearing Assembly Cartridge (005M) with SAE 4140 Shaft & Labyrinth Seals",
-    "oem_cross_ref": "DAM005 / EAM005 / 005M (Estación 01 Extremo Motriz Drop-In con Programa Core Trade-In -22%)",
-    "atomic_codes": [
-      "DAM005",
-      "D075C21"
-    ],
-    "linked_atomic_codes": [
-      "DAM005",
-      "D075C21"
-    ],
     "coupled_pair_sku": "SMAT-PUMP-WETKIT-554",
     "reorder_window_days": 360,
     "kit_id": 4,
     "diagram_id": "bearing_cartridge",
     "secondary_diagram_id": "soporte",
     "photo_webp": "/images/productos/cartucho-rodamientos-005m.webp",
-    "default_material": "A05",
+    "default_material": "SAE4140",
     "available_materials": [
-      "A05",
-      "C21"
+      "SAE4140"
     ],
     "mass_kg": 54,
     "hardness_spec": "Eje bonificado SAE 4140 (280–320 HB) + Rodamientos cónicos ISO 281 (60–62 HRC) + Sellos laberinto",
@@ -582,15 +571,6 @@
     },
     "summary_es": "Conjunto motriz tipo cartucho listo para instalar en cuna existente (intercambio en 45 min), equipado con rodamientos de rodillos cónicos espalda con espalda y elegible para bonificación Core Trade-In (-22%).",
     "summary_en": "Drop-in cartridge drive-end assembly ready to mount into the existing base frame in 45 minutes, featuring back-to-back tapered roller bearings and eligible for -22% Core Trade-In credit.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -613,10 +593,27 @@
     ],
     "short_title_es": "Cartucho Rodamientos Completo 005M · Eje SAE 4140",
     "short_title_en": "Complete Bearing Assembly Cartridge 005M · SAE 4140",
-    "compat_short_es": "DAM005M / EAM005M / FAM005M · Stock / Exchange",
-    "compat_short_en": "DAM005M / EAM005M / FAM005M · Outright / Trade-In",
-    "oem_cross_ref_en": "DAM005 / EAM005 / 005M (Station 01 Drive-End Drop-In Cartridge with -22% Core Trade-In)",
-    "hardness_spec_en": "Heat-Treated SAE 4140 Shaft (280-320 HB) + ISO 281 Tapered Roller Bearings (60-62 HRC) + Labyrinth Seals"
+    "compat_short_es": "Cartucho motriz intercambiable · Bastidores medianos y pesados",
+    "compat_short_en": "Drop-in Bearing Cartridge · Medium & Heavy Frames",
+    "hardness_spec_en": "Heat-Treated SAE 4140 Shaft (280-320 HB) + ISO 281 Tapered Roller Bearings (60-62 HRC) + Labyrinth Seals",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "6x4",
+      "sizes": [
+        "4x3",
+        "6x4",
+        "8x6"
+      ],
+      "materials": [
+        "SAE4140"
+      ],
+      "mass_by_size_kg": {
+        "4x3": 38,
+        "6x4": 54,
+        "8x6": 96
+      }
+    }
   },
   {
     "id": "SMAT-COUPLED-PUMP-CYC",
@@ -636,24 +633,11 @@
       "avenida_1_bombeo",
       "avenida_2_hidrociclones"
     ],
-    "stock_regime": "se_fabrica",
-    "availability_regime": "make_to_order",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G2",
     "title_es": "Paquete Casado Bomba de Lodos + Hidrociclón (4x3+D10, 6x4+D15 y 8x6+D20) Sincronizado 5:5:4",
     "title_en": "Coupled Slurry Pump + Hydrocyclone Package (4x3+D10, 6x4+D15 & 8x6+D20) 5:5:4 Synchronized",
-    "oem_cross_ref": "SMAT-COUPLED-PUMP-CYC (Lote Húmedo 5:5:4 E4147/D3110/E4083/D4018 + Kit Ápex SiC y Vortex Finder)",
-    "atomic_codes": [
-      "E4147",
-      "D3110",
-      "E4083",
-      "D4018"
-    ],
-    "linked_atomic_codes": [
-      "E4147",
-      "D3110",
-      "E4083",
-      "D4018"
-    ],
     "coupled_pair_sku": "SMAT-LAB-MARCY-1000",
     "reorder_window_days": 90,
     "kit_id": 1,
@@ -701,15 +685,6 @@
     },
     "summary_es": "Solución acoplada de molienda-clasificación que restablece en una sola parada la presión de alimentación de la bomba y la geometría de corte d50c del hidrociclón, eliminando el cortocircuito hidráulico.",
     "summary_en": "Coupled grinding-classification package that restores both slurry pump feed pressure and hydrocyclone d50c cut geometry in a single maintenance window, eliminating hydraulic short-circuiting.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -732,10 +707,29 @@
     ],
     "short_title_es": "Paquete Casado Bomba + Hidrociclón 5:5:4 (4x3–8x6)",
     "short_title_en": "Coupled Slurry Pump + Hydrocyclone Package (4x3–8x6)",
-    "compat_short_es": "D10 / D15 / D20 · Corte P80 Estabilizado",
-    "compat_short_en": "D10 / D15 / D20 · Tight d50c Classification",
-    "oem_cross_ref_en": "SMAT-COUPLED-PUMP-CYC (5:5:4 Wet-End Lot E4147/D3110/E4083/D4018 + SiC Apex & Vortex Finder Kit)",
-    "hardness_spec_en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
+    "compat_short_es": "Paquetes casados 4x3+D10, 6x4+D15 y 8x6+D20",
+    "compat_short_en": "Matched Packages 4x3+D10, 6x4+D15 & 8x6+D20",
+    "hardness_spec_en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "quote_only",
+    "variant_matrix": {
+      "default_size": "6x4+D15",
+      "sizes": [
+        "4x3+D10",
+        "6x4+D15",
+        "8x6+D20"
+      ],
+      "materials": [
+        "A05",
+        "SiC",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "4x3+D10": 142,
+        "6x4+D15": 228,
+        "8x6+D20": 415
+      }
+    }
   },
   {
     "id": "SMAT-CYC-D6-D20",
@@ -769,14 +763,11 @@
     "vertical": "clasificacion",
     "avenue": "avenida_2_hidrociclones",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Hidrociclón Completo (D6 a D20) y Boquillas Ápex / Vortex Finder en Carburo de Silicio (SiC)",
     "title_en": "Complete Hydrocyclone Assembly (D6 to D20) & Sintered Silicon Carbide (SiC) Apex / Vortex Spigots",
-    "oem_cross_ref": "SMAT-CYC-D6-D20 (Cabezal Involuta + Conos PU/R55 + Ápex SiC Monolítico + Vortex Finder)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-COUPLED-PUMP-CYC",
     "reorder_window_days": 90,
     "kit_id": 4,
@@ -829,15 +820,6 @@
     },
     "summary_es": "Hidrociclón clasificador de 5 zonas geométricas (D6, D10, D15 y D20) con boquilla ápex en Carburo de Silicio (SiC) que sostiene estable la relación du/do y previene el colapso del núcleo de aire (Cv,u ≤ 0.52).",
     "summary_en": "5-zone classifying hydrocyclone (D6, D10, D15, and D20) featuring a sintered Silicon Carbide (SiC) apex spigot that stabilizes the du/do ratio and prevents air-core collapse (Cv,u ≤ 0.52).",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -860,10 +842,32 @@
     ],
     "short_title_es": "Hidrociclón Completo D6–D20 y Ápex / Vortex en SiC",
     "short_title_en": "Complete Hydrocyclone D6–D20 & SiC Apex / Vortex",
-    "compat_short_es": "Carburo de Silicio (SiC) y PU · Series D6 a D20",
-    "compat_short_en": "Sintered SiC & PU Liners · D6 to D20 Series",
-    "oem_cross_ref_en": "SMAT-CYC-D6-D20 (Involute Feed Head + PU/R55 Cones + Monolithic SiC Apex + Vortex Finder)",
-    "hardness_spec_en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)"
+    "compat_short_es": "Hidrociclones D6, D10, D15 y D20 · Boquillas SiC / PU",
+    "compat_short_en": "Hydrocyclones D6, D10, D15 & D20 · SiC / PU Spigots",
+    "hardness_spec_en": "SiC Apex & Vortex >= 2200 HV (Mohs 9.2) + 85 Shore A Polyurethane Cones (Joint Step <= 0.76 mm)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "D15",
+      "sizes": [
+        "D6",
+        "D10",
+        "D15",
+        "D20"
+      ],
+      "materials": [
+        "SiC",
+        "PU",
+        "R55",
+        "A05"
+      ],
+      "mass_by_size_kg": {
+        "D6": 95,
+        "D10": 210,
+        "D15": 480,
+        "D20": 760
+      }
+    }
   },
   {
     "id": "SMAT-SCR-TH48-30",
@@ -880,14 +884,11 @@
     "vertical": "clasificacion",
     "avenue": "avenida_3_cribas_mallas",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Mallas Finas de Uretano de Alta Frecuencia TH48-30 con Ángulo de Alivio Anti-Cegamiento",
     "title_en": "TH48-30 High-Frequency Fine Urethane Screens with Anti-Blinding Relief Angle",
-    "oem_cross_ref": "TH48-30 / TH4830 (Bastidor 48\" x 30\" con Cuerdas de Aramida y Ranura Cónica 3°–5°)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-SCR-MOD-1X1",
     "reorder_window_days": 150,
     "kit_id": 2,
@@ -934,15 +935,6 @@
     },
     "summary_es": "Malla tensada de poliuretano de alta área abierta para zarandas vibratorias de alta frecuencia (TH48-30), diseñada con alivio cónico divergente (3°–5°) que erradica el cegamiento por partículas críticas (near-size).",
     "summary_en": "High-open-area tensioned urethane screen mat for high-frequency vibrating screens (TH48-30), engineered with a 3°–5° divergent relief angle that eliminates near-size particle blinding.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -965,10 +957,26 @@
     ],
     "short_title_es": "Malla Fina Poliuretano Alta Frecuencia TH48-30",
     "short_title_en": "TH48-30 High-Frequency Fine Urethane Screen Panel",
-    "compat_short_es": "48\"×30\" · Alivio Anti-Cegamiento (85 Shore A)",
-    "compat_short_en": "48\"×30\" · Anti-Blinding Relief (85 Shore A)",
-    "oem_cross_ref_en": "TH48-30 / TH4830 (48\" x 30\" Tensioned Frame with Aramid Cords & 3-5 deg Tapered Slot)",
-    "hardness_spec_en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2"
+    "compat_short_es": "Malla fina de uretano · Alta frecuencia y alivio 3°–5°",
+    "compat_short_en": "Fine Urethane Mesh · High-Frequency 3°–5° Relief",
+    "hardness_spec_en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "48x30",
+      "sizes": [
+        "48x30",
+        "48x60"
+      ],
+      "materials": [
+        "PU",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "48x30": 9.4,
+        "48x60": 18.8
+      }
+    }
   },
   {
     "id": "SMAT-SCR-MOD-1X1",
@@ -985,14 +993,11 @@
     "vertical": "clasificacion",
     "avenue": "avenida_3_cribas_mallas",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Módulos de Poliuretano de 1' x 1' (305 x 305 mm) con Fijación Pin y Camisa para Cribas",
     "title_en": "1' x 1' (305 x 305 mm) Modular Polyurethane Screen Panels with Pin-and-Sleeve Fastening",
-    "oem_cross_ref": "MOD1X1 / SMAT-SCR-MOD-1X1 (Panel Modular 305 x 305 x 30 mm Intercambiable en Bastidor Estándar)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-SCR-TH48-30",
     "reorder_window_days": 150,
     "kit_id": 2,
@@ -1039,15 +1044,6 @@
     },
     "summary_es": "Paneles modulares de poliuretano de 305 x 305 mm para cribado húmedo, desaguado y lavado de carbón/mineral, permitiendo reemplazar únicamente la zona de impacto sin cambiar toda la cama.",
     "summary_en": "305 x 305 mm modular polyurethane screen panels for wet screening, dewatering, and washing decks, allowing localized replacement of high-impact zones without discarding the full deck.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1070,10 +1066,26 @@
     ],
     "short_title_es": "Módulos Criba Poliuretano 1'×1' (Pin y Camisa)",
     "short_title_en": "1'×1' Modular Polyurethane Screen Panels (Pin-Lock)",
-    "compat_short_es": "305×305 mm · Fijación Rápida Libre de Soldadura",
-    "compat_short_en": "305×305 mm · Weld-Free Pin & Sleeve Lock",
-    "oem_cross_ref_en": "MOD1X1 / SMAT-SCR-MOD-1X1 (Interchangeable 305 x 305 x 30 mm Modular Panel on Standard Frame)",
-    "hardness_spec_en": "85 +/- 3 Shore A Polyurethane Elastomer with Encapsulated Structural Steel Frame"
+    "compat_short_es": "Módulos 305×305 mm · Fijación rápida pin y camisa",
+    "compat_short_en": "305×305 mm Panels · Quick Pin & Sleeve Fixation",
+    "hardness_spec_en": "85 +/- 3 Shore A Polyurethane Elastomer with Encapsulated Structural Steel Frame",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "305x305x30",
+      "sizes": [
+        "305x305x30",
+        "305x610x30"
+      ],
+      "materials": [
+        "PU",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "305x305x30": 3.4,
+        "305x610x30": 6.8
+      }
+    }
   },
   {
     "id": "SMAT-FILT-CLOTH-PLATE",
@@ -1105,24 +1117,21 @@
     "secondary_avenues": [
       "avenida_4_flotacion_valvulas"
     ],
-    "stock_regime": "se_pide",
-    "availability_regime": "fast_assembly",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G5",
     "title_es": "Lonas Filtrantes Calandradas y Placas Recesadas / Membrana en Polipropileno (16 bar)",
     "title_en": "Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)",
-    "oem_cross_ref": "FPPPP1200 / FPCPP1200 (Placas PP Virgen 1200x1200 / 1500x1500 mm y Lonas Monofilamento)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-FILT-SHIFTER-CHAIN",
     "reorder_window_days": 90,
     "kit_id": 4,
     "diagram_id": "filter_press",
     "secondary_diagram_id": "filter-press-plate-cloth",
     "photo_webp": "/images/productos/lonas-y-placas-filtro-prensa-16bar.webp",
-    "default_material": "PU",
+    "default_material": "PP",
     "available_materials": [
-      "PU",
-      "R55"
+      "PP",
+      "PU"
     ],
     "config_options_es": [
       {
@@ -1179,15 +1188,6 @@
     },
     "summary_es": "Placas de cámara recesada y membrana en polipropileno virgen diseñadas contra fractura por flexión asimétrica (Timoshenko ΔP > 3.5 bar) junto con lonas calandradas de cuello reforzado para tortas con < 14% de humedad.",
     "summary_en": "Virgin polypropylene recessed chamber and membrane plates engineered against asymmetric flexural cracking (Timoshenko ΔP > 3.5 bar) paired with reinforced-neck calendered cloths for < 14% cake moisture.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_2_SCHEDULED_PRODUCTION",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1210,10 +1210,30 @@
     ],
     "short_title_es": "Placas Polipropileno y Lonas Filtro Prensa (16 bar)",
     "short_title_en": "16-Bar Polypropylene Filter Plates & Calendered Cloths",
-    "compat_short_es": "Marcos 800 a 1500 mm · Cámara y Membrana",
-    "compat_short_en": "800 to 1500 mm Frames · Chamber & Membrane",
-    "oem_cross_ref_en": "FPPPP1200 / FPCPP1200 (1200x1200 / 1500x1500 mm Virgin PP Plates & Monofilament Cloths)",
-    "hardness_spec_en": "Isostatic Pressed Polypropylene (allowable stress >= 18 MPa) + Calendered Monofilament Cloth"
+    "compat_short_es": "Placas PP virgen 800 a 1500 mm + lonas calandradas 16 bar",
+    "compat_short_en": "800–1500 mm Virgin PP Plates + 16-Bar Calendered Cloths",
+    "hardness_spec_en": "Isostatic Pressed Polypropylene (allowable stress >= 18 MPa) + Calendered Monofilament Cloth",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "1200x1200",
+      "sizes": [
+        "800x800",
+        "1000x1000",
+        "1200x1200",
+        "1500x1500"
+      ],
+      "materials": [
+        "PP",
+        "PU"
+      ],
+      "mass_by_size_kg": {
+        "800x800": 26,
+        "1000x1000": 36,
+        "1200x1200": 48,
+        "1500x1500": 74
+      }
+    }
   },
   {
     "id": "SMAT-FILT-SHIFTER-CHAIN",
@@ -1230,25 +1250,21 @@
     "vertical": "filtracion",
     "avenue": "avenida_5_filtracion",
     "secondary_avenues": [],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G5",
     "title_es": "Mecanismo Corre-Placas, Gatillos de Arrastre, Piñones y Cadenas para Filtro Prensa",
     "title_en": "Filter Press Plate Shifter Mechanism, Catcher Pawls, Sprockets & Drive Chains",
-    "oem_cross_ref": "SMAT-FILT-SHIFTER-CHAIN (Carro Corre-Placas Bidireccional + Cadenas Paso ANSI/ISO en Acero Tratado)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
     "reorder_window_days": 180,
     "kit_id": 4,
     "diagram_id": "filter_plate_shifter",
     "secondary_diagram_id": "filter-press-plate-cloth",
     "photo_webp": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp",
-    "default_material": "A05",
+    "default_material": "INOX304",
     "available_materials": [
-      "A05",
-      "A49",
-      "PU"
+      "INOX304",
+      "A05"
     ],
     "mass_kg": 18.5,
     "hardness_spec": "Gatillos y piñones en acero aleado templado 52–56 HRC + Rodillos guía de poliuretano",
@@ -1285,15 +1301,6 @@
     },
     "summary_es": "Refacciones mecánicas del carro corre-placas (trinquete indexador, cadena de transmisión anticorrosiva y piñones motrices) para restaurar la secuencia automática de descarga de tortas en filtros prensa.",
     "summary_en": "Mechanical replacement parts for filter press plate shifters (indexing pawls, corrosion-resistant drive chains, and sprockets) to restore automatic cake-discharge cycle times.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1316,10 +1323,28 @@
     ],
     "short_title_es": "Corre-Placas Automático, Gatillos y Cadena (16 bar)",
     "short_title_en": "Automatic Plate Shifter, Catcher Pawls & Drive Chain",
-    "compat_short_es": "Filtro Prensa 800–1500 mm · Repuesto Inmediato",
-    "compat_short_en": "800–1500 mm Filter Press · Ready Spares",
-    "oem_cross_ref_en": "SMAT-FILT-SHIFTER-CHAIN (Bidirectional Plate-Shifter Carriage + ANSI/ISO Heat-Treated Chains)",
-    "hardness_spec_en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers"
+    "compat_short_es": "Filtros prensa 800–1500 mm · Cadenas, piñones y gatillos",
+    "compat_short_en": "800–1500 mm Filter Presses · Chains, Sprockets & Shifters",
+    "hardness_spec_en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "quote_only",
+    "variant_matrix": {
+      "default_size": "1200mm",
+      "sizes": [
+        "800mm",
+        "1200mm",
+        "1500mm"
+      ],
+      "materials": [
+        "INOX304",
+        "A05"
+      ],
+      "mass_by_size_kg": {
+        "800mm": 14,
+        "1200mm": 18.5,
+        "1500mm": 24.5
+      }
+    }
   },
   {
     "id": "SMAT-FLOT-MECH-18SP",
@@ -1346,14 +1371,11 @@
     "vertical": "flotacion",
     "avenue": "avenida_4_flotacion_valvulas",
     "secondary_avenues": [],
-    "stock_regime": "se_fabrica",
-    "availability_regime": "make_to_order",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G4",
-    "title_es": "Mecanismo Suspendido de Flotación (#18 SP / #24 / #30) y Kit Rotor + Estator 1:1 en Poliuretano",
-    "title_en": "Suspended Flotation Mechanism (#18 SP / #24 / #30) & Polyurethane Drop-In Rotor + Stator Kit",
-    "oem_cross_ref": "FLOTDROPIN1P1 / 18SP (Árbol Motriz Suspendido y Rotor/Estator #18 SP, #24 y #30 Drop-In)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
+    "title_es": "Kit Rotor-Estator y Mecanismo de Flotación (#18 SP / #24 / #30)",
+    "title_en": "Flotation Rotor-Stator Kit & Mechanism (#18 SP / #24 / #30)",
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -1367,8 +1389,7 @@
     "default_material": "PU",
     "available_materials": [
       "PU",
-      "R55",
-      "A05"
+      "R55"
     ],
     "mass_kg": 185,
     "mass_is_estimate": true,
@@ -1406,15 +1427,6 @@
     },
     "summary_es": "Mecanismo suspendido completo y kit de reemplazo directo (Acople 1:1) de rotor estrella y difusor estatórico en poliuretano para celdas #18 SP, #24 y #30, sosteniendo la cinética de burbuja Sb ≥ 55 s⁻¹ sin cambiar el tanque.",
     "summary_en": "Complete suspended drive mechanism and direct drop-in polyurethane star rotor and stator hood kit for #18 SP, #24, and #30 flotation cells, sustaining bubble surface area flux Sb ≥ 55 s⁻¹ without tank replacement.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_2_SCHEDULED_PRODUCTION",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1437,10 +1449,30 @@
     ],
     "short_title_es": "Mecanismo de Flotación #18 SP / #24 y Kit Rotor PU",
     "short_title_en": "Suspended Flotation Mechanism #18 SP / #24 & PU Rotor",
-    "compat_short_es": "Acople 1:1 Rotor-Estator en Poliuretano Antiabrasivo",
-    "compat_short_en": "Drop-In Abrasion Urethane Rotor-Stator Assembly",
-    "oem_cross_ref_en": "FLOTDROPIN1P1 / 18SP (Suspended Drive Assembly & #18 SP, #24 & #30 Drop-In Rotor/Stator)",
-    "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft"
+    "compat_short_es": "Celdas #18 SP, #24 y #30 · Acople directo sobre tanque existente",
+    "compat_short_en": "#18 SP, #24 & #30 Cells · Drop-In Retrofit on Existing Tank",
+    "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "100ft",
+      "sizes": [
+        "50ft",
+        "100ft",
+        "200ft",
+        "300ft"
+      ],
+      "materials": [
+        "PU",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "50ft": 155,
+        "100ft": 210,
+        "200ft": 340,
+        "300ft": 490
+      }
+    }
   },
   {
     "id": "SMAT-LAB-MARCY-1000",
@@ -1462,24 +1494,20 @@
       "avenida_2_hidrociclones",
       "avenida_1_bombeo"
     ],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Balanza de Densidad de Pulpa Tipo Marcy con Vaso de 1000 mL",
     "title_en": "Marcy-Type Pulp Density Scale with 1000 mL Slurry Cup",
-    "oem_cross_ref": "SMAT-LAB-MARCY-1000 (Carátula 12 Anillos Gravedad Específica 1.2 a 7.8 + Vaso 1000 cm³)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-LAB-VASO-1000",
     "reorder_window_days": 365,
     "kit_id": 4,
     "diagram_id": "marcy_scale",
     "secondary_diagram_id": "soporte",
     "photo_webp": "/images/productos/balanza-marcy.webp",
-    "default_material": "A49",
+    "default_material": "INOX304",
     "available_materials": [
-      "A49",
-      "A05"
+      "INOX304"
     ],
     "config_options_es": [
       {
@@ -1502,7 +1530,7 @@
       }
     ],
     "mass_kg": 6.5,
-    "hardness_spec": "Carátula sellada + Vaso calibrado 1000 cm³ ±0.5 cm³ en Acero Inoxidable 304/316L",
+    "hardness_spec": "Acero Inoxidable AISI 304 (Vaso 1000 cm³) + Carátula sellada",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
       "a_id_mm": 105,
@@ -1536,15 +1564,6 @@
     },
     "summary_es": "Báscula metalúrgica de suspensión para lectura directa de gravedad específica de pulpa (Sf, Su, So) y porcentaje de sólidos en peso (%Cw) sin tablas externas en circuitos de molienda e hidrociclones.",
     "summary_en": "Hanging metallurgical pulp scale for direct reading of slurry specific gravity (Sf, Su, So) and percent solids by weight (%Cw) without external charts across grinding and hydrocyclone circuits.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1567,10 +1586,23 @@
     ],
     "short_title_es": "Balanza Marcy de Densidad de Pulpa + Vaso 1000 mL",
     "short_title_en": "Marcy Pulp Density Scale with 1000 mL Calibrated Cup",
-    "compat_short_es": "Lectura Directa SG y % Sólidos en Campo / Lab",
-    "compat_short_en": "Direct SG & % Solids Reading · Lab / Mill",
-    "oem_cross_ref_en": "SMAT-LAB-MARCY-1000 (12-Ring Specific Gravity Dial 1.2 to 7.8 + 1000 cm3 Stainless Cup)",
-    "hardness_spec_en": "Sealed Dial Face + Calibrated 1000 cm3 +/- 0.5 cm3 304/316L Stainless Steel Cup"
+    "compat_short_es": "Carátula de 12 anillos + vaso 1000 mL en Acero Inox 304",
+    "compat_short_en": "12-Ring Dial Face + 1000 mL 304 Stainless Cup",
+    "hardness_spec_en": "Sealed Dial Face + Calibrated 1000 cm3 +/- 0.5 cm3 304/316L Stainless Steel Cup",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "quote_only",
+    "variant_matrix": {
+      "default_size": "1000ml",
+      "sizes": [
+        "1000ml"
+      ],
+      "materials": [
+        "INOX304"
+      ],
+      "mass_by_size_kg": {
+        "1000ml": 6.5
+      }
+    }
   },
   {
     "id": "SMAT-LAB-VASO-1000",
@@ -1589,23 +1621,20 @@
     "secondary_avenues": [
       "avenida_2_hidrociclones"
     ],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Vaso Calibrado de 1000 mL en Acero Inoxidable 304 / Acrílico para Balanza Marcy",
     "title_en": "1000 mL Calibrated 304 Stainless Steel / Acrylic Cup for Marcy Pulp Scale",
-    "oem_cross_ref": "SMAT-LAB-VASO-1000 (Capacidad Volumétrica 1000 cm³ con Orificios de Rebose)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-LAB-MARCY-1000",
     "reorder_window_days": 180,
     "kit_id": 4,
     "diagram_id": "marcy_scale",
     "secondary_diagram_id": "clasificacion",
     "photo_webp": "/images/productos/vaso-balanza-marcy-1000ml.webp",
-    "default_material": "A49",
+    "default_material": "INOX304",
     "available_materials": [
-      "A49",
+      "INOX304",
       "PU"
     ],
     "config_options_es": [
@@ -1629,7 +1658,7 @@
       }
     ],
     "mass_kg": 1.2,
-    "hardness_spec": "Acero Inoxidable 304 / 316L con volumen 1000.0 ± 0.5 cm³ y asa de suspensión calibrada",
+    "hardness_spec": "Acero Inoxidable 304 grado laboratorio / Polímero graduado",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
       "a_id_mm": 100,
@@ -1663,20 +1692,11 @@
     },
     "summary_es": "Recipiente cilíndrico de 1000 mL exactos con ranuras laterales de enrase para muestreo rápido de alimentación, descarga (underflow) y rebose (overflow) en el balance de 3 vasos de hidrociclones.",
     "summary_en": "Precision 1000 mL cylindrical slurry cup with side overflow slots for rapid sampling of cyclone feed, underflow, and overflow in 3-cup metallurgical mass balances.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
         "src": "/images/productos/vaso-balanza-marcy-1000ml.webp",
-        "caption_es": "Vaso taredo 1,000 ml en acero inoxidable con asas",
+        "caption_es": "Vaso tarado 1,000 ml en acero inoxidable con asas",
         "caption_en": "Tared 1,000 ml stainless steel slurry cup with bail"
       },
       {
@@ -1694,10 +1714,24 @@
     ],
     "short_title_es": "Vaso Calibrado Inox 304 / Acrílico 1000 mL Marcy",
     "short_title_en": "1000 mL Calibrated 304 Stainless Cup for Marcy Scale",
-    "compat_short_es": "Tara 1000.0 g Verificada · Orificios de Enrase",
-    "compat_short_en": "Verified 1000.0 g Tare · Overflow Gauge Holes",
-    "oem_cross_ref_en": "SMAT-LAB-VASO-1000 (1000 cm3 Volumetric Capacity with Overflow Calibration Slots)",
-    "hardness_spec_en": "304 / 316L Stainless Steel with 1000.0 +/- 0.5 cm3 Volume & Calibrated Suspension Bail"
+    "compat_short_es": "Vaso tarado 1000.0 g con ranuras laterales de enrase",
+    "compat_short_en": "Calibrated 1000.0 g Tare Cup with Overflow Slots",
+    "hardness_spec_en": "304 / 316L Stainless Steel with 1000.0 +/- 0.5 cm3 Volume & Calibrated Suspension Bail",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "1000ml",
+      "sizes": [
+        "1000ml"
+      ],
+      "materials": [
+        "INOX304",
+        "PU"
+      ],
+      "mass_by_size_kg": {
+        "1000ml": 1.2
+      }
+    }
   },
   {
     "id": "SMAT-LAB-TAMIZ-E11",
@@ -1716,23 +1750,21 @@
     "secondary_avenues": [
       "avenida_3_cribas_mallas"
     ],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Tamices de Prueba Certificados ASTM E11 de 8\" en Acero Inoxidable (#100 a #635)",
-    "title_en": "8\" ASTM E11 Certified Stainless Steel Test Sieves (#100 to #635 Mesh)",
-    "oem_cross_ref": "SMAT-LAB-TAMIZ-E11 (Bastidor 8\" Ø 203.2 mm sin Costuras · Mallas #100, #140, #200, #270, #325, #400, #635)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
+    "title_es": "Tamices de Prueba Certificados ASTM E11 de 8\" y 12\" (Bronce / Inox)",
+    "title_en": "Certified 8\" & 12\" ASTM E11 Test Sieves (Brass Frame / Stainless Steel)",
     "coupled_pair_sku": "SMAT-LAB-ROTAP-MECH",
     "reorder_window_days": 120,
     "kit_id": 4,
     "diagram_id": "astm_sieves",
     "secondary_diagram_id": "clasificacion",
     "photo_webp": "/images/productos/tamices-certificados-astm-e11.webp",
-    "default_material": "A49",
+    "default_material": "BRONCE",
     "available_materials": [
-      "A49"
+      "BRONCE",
+      "INOX316L"
     ],
     "config_options_es": [
       {
@@ -1755,7 +1787,7 @@
       }
     ],
     "mass_kg": 0.45,
-    "hardness_spec": "Malla tejida en Acero Inoxidable 316L tensada ópticamente bajo norma ASTM E11 / ISO 3310-1",
+    "hardness_spec": "Marco en Bronce / Acero Inox 304 + Malla Inox 316L certificada",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
       "a_id_mm": 203.2,
@@ -1789,15 +1821,6 @@
     },
     "summary_es": "Serie de tamices granulométricos de 8 pulgadas en acero inoxidable con certificado individual de cumplimiento ASTM E11 para auditoría de molienda P80 y eficiencia de clasificación en hidrociclones.",
     "summary_en": "8-inch stainless steel test sieve series with individual ASTM E11 compliance certificates for grinding P80 auditing and hydrocyclone classification efficiency verification.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1820,10 +1843,26 @@
     ],
     "short_title_es": "Tamices Certificados ASTM E11 8\" Inox (#100–#635)",
     "short_title_en": "8\" ASTM E11 Certified Test Sieves (#100 to #635)",
-    "compat_short_es": "Serie Malla Fina ISO 3310 · Certificado por Tamiz",
-    "compat_short_en": "Fine Mesh Series ISO 3310 · NIST Traceable",
-    "oem_cross_ref_en": "SMAT-LAB-TAMIZ-E11 (Seamless 8\" / 203.2 mm Brass/SS Frame · Mesh #100, #140, #200, #270, #325, #400, #635)",
-    "hardness_spec_en": "316L Stainless Steel Woven Wire Cloth Tensioned to ASTM E11 / ISO 3310-1"
+    "compat_short_es": "Serie ASTM E11 / ISO 3310 · Marcos en Bronce o Acero Inox",
+    "compat_short_en": "ASTM E11 / ISO 3310 Series · Brass or Stainless Steel Frame",
+    "hardness_spec_en": "316L Stainless Steel Woven Wire Cloth Tensioned to ASTM E11 / ISO 3310-1",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "8in",
+      "sizes": [
+        "8in",
+        "12in"
+      ],
+      "materials": [
+        "BRONCE",
+        "INOX316L"
+      ],
+      "mass_by_size_kg": {
+        "8in": 0.45,
+        "12in": 0.95
+      }
+    }
   },
   {
     "id": "SMAT-LAB-ROTAP-MECH",
@@ -1842,24 +1881,20 @@
     "secondary_avenues": [
       "avenida_3_cribas_mallas"
     ],
-    "stock_regime": "se_pide",
-    "availability_regime": "fast_assembly",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Tamizador Mecánico Orbital con Martillo Percutor (Tipo Ro-Tap) para Tamices de 8\"",
     "title_en": "Orbital Mechanical Sieve Shaker with Tapping Hammer (Ro-Tap Style) for 8\" Sieves",
-    "oem_cross_ref": "SMAT-LAB-ROTAP-MECH (278 Oscilaciones/min + 150 Golpes/min · Capacidad 6 Tamices + Fondo)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-LAB-TAMIZ-E11",
     "reorder_window_days": 365,
     "kit_id": 4,
     "diagram_id": "astm_sieves",
     "secondary_diagram_id": "soporte",
     "photo_webp": "/images/productos/tamizador-mecanico-laboratorio.webp",
-    "default_material": "A05",
+    "default_material": "INOX304",
     "available_materials": [
-      "A05",
-      "A49"
+      "INOX304"
     ],
     "config_options_es": [
       {
@@ -1882,7 +1917,7 @@
       }
     ],
     "mass_kg": 82,
-    "hardness_spec": "Leva y engranaje en acero tratado térmicamente 55 HRC + Amortiguadores de neopreno",
+    "hardness_spec": "Bastidor de acero tratado con timer digital y martillo percutor",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 203.2,
@@ -1916,15 +1951,6 @@
     },
     "summary_es": "Agitador mecánico de laboratorio que combina movimiento circular horizontal con percusión vertical sincronizada para garantizar análisis granulométricos reproducibles según normas ASTM.",
     "summary_en": "Laboratory mechanical sieve shaker combining horizontal circular motion with synchronized vertical tapping to ensure reproducible particle-size distributions per ASTM standards.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_2_SCHEDULED_PRODUCTION",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -1947,10 +1973,23 @@
     ],
     "short_title_es": "Tamizador Mecánico Orbital con Martillo (Tamices 8\")",
     "short_title_en": "Orbital Mechanical Sieve Shaker + Hammer (8\" Stack)",
-    "compat_short_es": "Torre ASTM E11 · Temporizador Digital Repetible",
-    "compat_short_en": "ASTM E11 Stack · Repeatable Timer & Tap Action",
-    "oem_cross_ref_en": "SMAT-LAB-ROTAP-MECH (278 Oscillations/min + 150 Taps/min · Holds 6 Full-Height Sieves + Pan)",
-    "hardness_spec_en": "Heat-Treated 55 HRC Cam & Gear Train + Neoprene Vibration Isolators"
+    "compat_short_es": "Capacidad 6 tamices de 8\" + fondo · Oscilación y percusión",
+    "compat_short_en": "6 × 8\" Sieves + Pan · Orbital + Hammer Action",
+    "hardness_spec_en": "Heat-Treated 55 HRC Cam & Gear Train + Neoprene Vibration Isolators",
+    "media_status": "pending_durango_shoot",
+    "catalog_visibility": "quote_only",
+    "variant_matrix": {
+      "default_size": "8in_stack",
+      "sizes": [
+        "8in_stack"
+      ],
+      "materials": [
+        "INOX304"
+      ],
+      "mass_by_size_kg": {
+        "8in_stack": 82
+      }
+    }
   },
   {
     "id": "SMAT-LAB-PLATO-TENT",
@@ -1969,24 +2008,20 @@
     "secondary_avenues": [
       "avenida_4_flotacion_valvulas"
     ],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
-    "title_es": "Plato de Tentadura Metalúrgico con Riflas Desbastadoras para Control en Celdas y Mesas",
-    "title_en": "Metallurgical Panning Dish with Rougher Riffles for Flotation & Gravity Control",
-    "oem_cross_ref": "SMAT-LAB-PLATO-TENT (Polímero Negro/Azul de Alto Contraste con 3 Riflas de Retención)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
+    "title_es": "Plato Cónico de Tentadura Metalúrgico en Acero Inoxidable",
+    "title_en": "Conical Stainless Steel Metallurgical Gold / Sulfide Pan",
     "coupled_pair_sku": "SMAT-LAB-VASO-1000",
     "reorder_window_days": 180,
     "kit_id": 2,
     "diagram_id": "lab_comminution_pan",
     "secondary_diagram_id": "flotacion",
     "photo_webp": "/images/productos/plato-tentadura-metalurgico.webp",
-    "default_material": "PU",
+    "default_material": "INOX304",
     "available_materials": [
-      "PU",
-      "R55"
+      "INOX304"
     ],
     "config_options_es": [
       {
@@ -2009,7 +2044,7 @@
       }
     ],
     "mass_kg": 0.38,
-    "hardness_spec": "Polímero de Alto Impacto Resistente a Xantatos y Espumantes con Superficie Mate Antirreflejo",
+    "hardness_spec": "Lámina calibrada de Acero Inoxidable 304 resistente a ácidos de pulpa",
     "niosh_mode": "MANUAL_SAFE",
     "geometric_triplet_mm": {
       "a_id_mm": 180,
@@ -2041,17 +2076,8 @@
         8000
       ]
     },
-    "summary_es": "Batea de tentadura de alto contraste óptico utilizada por operadores de flotación y molienda para inspección visual inmediata de colas, arrastre de sulfuros y liberación mineral en banco de celdas.",
-    "summary_en": "High-contrast metallurgical panning dish used by flotation and grinding operators for instant visual inspection of tailings losses, sulfide carryover, and mineral liberation at the cell bank.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
+    "summary_es": "Plato cónico liso en acero inoxidable para tentadura rápida de sulfuros, oro libre y concentrados en laboratorio y banco de flotación.",
+    "summary_en": "Smooth conical stainless steel panning dish for rapid assaying of free gold and sulfide concentrates in metallurgical laboratories.",
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2074,10 +2100,25 @@
     ],
     "short_title_es": "Plato de Tentadura Inox 304 · Control Metalúrgico",
     "short_title_en": "304 Stainless Assay Panning Dish for Mill Control",
-    "compat_short_es": "Cono Balanceado con Riflas · Oro / Plata / Sulfuros",
-    "compat_short_en": "Balanced Riffle Cone · Gold, Silver & Sulfides",
-    "oem_cross_ref_en": "SMAT-LAB-PLATO-TENT (High-Contrast Black/Blue Polymer with 3 Gold-Retention Riffles)",
-    "hardness_spec_en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish"
+    "compat_short_es": "Cono liso en Acero Inoxidable · Oro, Plata y Sulfuros",
+    "compat_short_en": "Smooth Stainless Steel Cone · Gold, Silver & Sulfides",
+    "hardness_spec_en": "High-Impact Polymer Resistant to Xanthates & Frothers with Matte Anti-Glare Finish",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "16in",
+      "sizes": [
+        "14in",
+        "16in"
+      ],
+      "materials": [
+        "INOX304"
+      ],
+      "mass_by_size_kg": {
+        "14in": 0.95,
+        "16in": 1.25
+      }
+    }
   },
   {
     "id": "SMAT-LAB-PULV-DISC",
@@ -2098,14 +2139,11 @@
     "secondary_avenues": [
       "avenida_3_cribas_mallas"
     ],
-    "stock_regime": "se_pide",
-    "availability_regime": "fast_assembly",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G3",
     "title_es": "Pulverizador de Discos de Laboratorio y Discos de Repuesto en Aleación de Alto Cromo",
     "title_en": "Laboratory Disc Pulverizer & High-Chrome Replacement Grinding Discs",
-    "oem_cross_ref": "SMAT-LAB-PULV-DISC (Discos Ø 8\" en Alto Cromo A05 para Preparación de Muestras a -200 Mallas)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-LAB-TAMIZ-E11",
     "reorder_window_days": 150,
     "kit_id": 4,
@@ -2115,7 +2153,7 @@
     "default_material": "A05",
     "available_materials": [
       "A05",
-      "A49"
+      "INOX304"
     ],
     "mass_kg": 115,
     "hardness_spec": "Discos de molienda fundidos en Alto Cromo ≥ 620 HB (58–60 HRC)",
@@ -2152,15 +2190,6 @@
     },
     "summary_es": "Pulverizador mecánico de discos y juegos de discos de desgaste en Alto Cromo para conminución rápida de muestras de cabeza, concentrado y jales en el laboratorio químico-metalúrgico.",
     "summary_en": "Mechanical laboratory disc pulverizer and high-chrome wear disc sets for rapid comminution of head, concentrate, and tailings assay samples.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_2_SCHEDULED_PRODUCTION",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2183,10 +2212,26 @@
     ],
     "short_title_es": "Pulverizador de Discos Lab y Platos en Alto Cromo",
     "short_title_en": "Laboratory Disc Pulverizer & High-Chrome Plates",
-    "compat_short_es": "Malla -100 / -200 · Discos Estáticos y Giratorios",
-    "compat_short_en": "-100 / -200 Mesh · Static & Rotating Hard Plates",
-    "oem_cross_ref_en": "SMAT-LAB-PULV-DISC (8\" Dia. A05 High-Chrome Grinding Plates for -200 Mesh Assay Prep)",
-    "hardness_spec_en": "Cast High-Chrome Alloy Grinding Discs >= 620 HB (58-60 HRC)"
+    "compat_short_es": "Equipo pulverizador y juegos de discos Ø 8\" y 10\" para malla -200",
+    "compat_short_en": "Lab Disc Pulverizer & 8\"/10\" Plate Sets for -200 Mesh",
+    "hardness_spec_en": "Cast High-Chrome Alloy Grinding Discs >= 620 HB (58-60 HRC)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "8in_set",
+      "sizes": [
+        "8in_set",
+        "10in_set"
+      ],
+      "materials": [
+        "A05",
+        "INOX304"
+      ],
+      "mass_by_size_kg": {
+        "8in_set": 115,
+        "10in_set": 168
+      }
+    }
   },
   {
     "id": "SMAT-LAB-FILTRO-BATCH",
@@ -2207,24 +2252,20 @@
     "secondary_avenues": [
       "avenida_5_filtracion"
     ],
-    "stock_regime": "hay",
-    "availability_regime": "stock_durango",
+    "stock_regime": "cotizacion_directa",
+    "availability_regime": "cotizacion_directa",
     "gate_lock": "G5",
-    "title_es": "Filtro a Presión Batch de Laboratorio (100 psi) en Acero Inoxidable con Bastidor de Volteo",
-    "title_en": "Laboratory Batch Pressure Filter (100 psi) in Stainless Steel with Tilting Stand",
-    "oem_cross_ref": "SMAT-LAB-FILTRO-BATCH (Barril Ø 8\" x 10\" a 100 psi con Regulador y Válvula de Alivio)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
+    "title_es": "Filtro a Presión Batch de Laboratorio (100 psi) sobre Base Fija",
+    "title_en": "Laboratory Batch Pressure Filter (100 psi) on Fixed Base Frame",
     "coupled_pair_sku": "SMAT-LAB-MARCY-1000",
     "reorder_window_days": 180,
     "kit_id": 4,
     "diagram_id": "batch_filter",
     "secondary_diagram_id": "desaguado",
     "photo_webp": "/images/productos/filtro-prensa-batch-laboratorio.webp",
-    "default_material": "A49",
+    "default_material": "INOX304",
     "available_materials": [
-      "A49",
-      "R55"
+      "INOX304"
     ],
     "config_options_es": [
       {
@@ -2247,7 +2288,7 @@
       }
     ],
     "mass_kg": 21.5,
-    "hardness_spec": "Cilindro bridado en Acero Inoxidable 304 probado hidrostáticamente a 150 psi (Operación 100 psi)",
+    "hardness_spec": "Cilindro metálico reforzado con pintura industrial y base fija de banco",
     "niosh_mode": "ASSISTED_SHAFT_MOUNT_2P",
     "geometric_triplet_mm": {
       "a_id_mm": 203.2,
@@ -2279,17 +2320,8 @@
         15000
       ]
     },
-    "summary_es": "Unidad de filtración neumática por lotes a 100 psi para deshidratación rápida de muestras de pulpa tomadas con vaso Marcy, permitiendo secar y pesar tortas para cálculo exacto de % de sólidos.",
-    "summary_en": "100 psi pneumatic batch filtration unit for rapid dewatering of Marcy cup slurry samples, enabling fast cake drying and weighing for exact percent solids determination.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
+    "summary_es": "Unidad neumática por lotes a 100 psi con cámara cilíndrica reforzada y husillo superior de cierre para desaguado rápido de testigos de pulpa.",
+    "summary_en": "Pneumatic 100 psi batch filter press with reinforced cylindrical barrel and T-bar screw clamp on a fixed base for rapid metallurgical cake dewatering.",
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2312,10 +2344,23 @@
     ],
     "short_title_es": "Filtro Prensa Batch Lab 100 psi en Acero Inox 304",
     "short_title_en": "100 psi Stainless Batch Pressure Filter (8 L Lab)",
-    "compat_short_es": "Bastidor de Volteo Ø 8\" · Desaguado Rápido Pulpa",
-    "compat_short_en": "Ø 8\" Tilting Frame · Fast Slurry Cake Dewatering",
-    "oem_cross_ref_en": "SMAT-LAB-FILTRO-BATCH (8\" x 10\" 100 psi Pressure Barrel with Regulator & Relief Valve)",
-    "hardness_spec_en": "304 Stainless Steel Flanged Cylinder Hydrostatically Tested to 150 psi (100 psi Operating)"
+    "compat_short_es": "Cámara cilíndrica 100 psi · Desaguado de testigos en laboratorio",
+    "compat_short_en": "100 psi Cylindrical Chamber · Lab Sample Dewatering",
+    "hardness_spec_en": "304 Stainless Steel Flanged Cylinder Hydrostatically Tested to 150 psi (100 psi Operating)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "100psi",
+      "sizes": [
+        "100psi"
+      ],
+      "materials": [
+        "INOX304"
+      ],
+      "mass_by_size_kg": {
+        "100psi": 21.5
+      }
+    }
   },
   {
     "id": "SMAT-CRUSH-JAW-CONE",
@@ -2334,28 +2379,24 @@
     "vertical": "clasificacion",
     "avenue": "avenida_3_cribas_mallas",
     "secondary_avenues": [],
-    "stock_regime": "bajo_proyecto",
-    "availability_regime": "project_order",
+    "stock_regime": "ingenieria_proyecto",
+    "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
     "short_title_es": "Trituradora Quijada / Cono y Muelas Mn18Cr2 (Proyecto)",
     "short_title_en": "Jaw / Cone Crusher Assembly & Mn18Cr2 Wear Liners",
-    "compat_short_es": "PE / Cono HP-CS · Muelas, Cóncavos y Mantos Mn18Cr2",
-    "compat_short_en": "PE Jaw & Cone Series · Mn18Cr2 Jaws, Concaves & Mantles",
+    "compat_short_es": "Muelas, mantos y cóncavos en Manganeso Mn18Cr2",
+    "compat_short_en": "Jaw Dies, Mantles & Concaves in Mn18Cr2 Manganese",
     "title_es": "Trituradora de Quijada / Cono Hidráulico y Blindajes en Acero al Manganeso Mn18Cr2",
     "title_en": "Heavy-Duty Jaw & Cone Crusher Assembly with Mn18Cr2 Manganese Wear Liners",
-    "oem_cross_ref": "Series PE 600×900 / 750×1060 y Conos HP-CS (Muelas, Mantos y Cóncavos Drop-In Mn18Cr2)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-SCR-TH48-30",
     "reorder_window_days": 180,
     "kit_id": 2,
     "diagram_id": "urethane_screen_th48",
     "secondary_diagram_id": "clasificacion",
     "photo_webp": "/images/productos/trituradora-quijada-cono-mn18.webp",
-    "default_material": "A05",
+    "default_material": "MN18",
     "available_materials": [
-      "A05",
-      "A49"
+      "MN18"
     ],
     "config_options_es": [
       {
@@ -2412,15 +2453,6 @@
     },
     "summary_es": "Suministro bajo proyecto de trituradoras primarias de quijada, trituradores de cono y juegos de blindajes Mn18Cr2 verificados dimensionalmente contra plano de planta en Durango.",
     "summary_en": "Project-engineered primary jaw crushers, hydraulic cone units, and Mn18Cr2 manganese wear liner sets dimensionally inspected in Durango against plant drawings.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2441,8 +2473,23 @@
         "caption_en": "Crushing chamber and Mn18Cr2 cheek wear plates"
       }
     ],
-    "oem_cross_ref_en": "PE 600x900 / 750x1060 Jaw Series & HP-CS Cone Series (Drop-In Mn18Cr2 Liners)",
-    "hardness_spec_en": "Austenitic Manganese Steel Mn18Cr2 (Work-Hardens 220 -> 520 HB under Impact, ASTM A128)"
+    "hardness_spec_en": "Austenitic Manganese Steel Mn18Cr2 (Work-Hardens 220 -> 520 HB under Impact, ASTM A128)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "HP-CS",
+      "sizes": [
+        "PE-600x900",
+        "HP-CS"
+      ],
+      "materials": [
+        "MN18"
+      ],
+      "mass_by_size_kg": {
+        "PE-600x900": 1850,
+        "HP-CS": 1420
+      }
+    }
   },
   {
     "id": "SMAT-MILL-BALL-LINER",
@@ -2461,27 +2508,24 @@
     "vertical": "clasificacion",
     "avenue": "avenida_2_hidrociclones",
     "secondary_avenues": [],
-    "stock_regime": "bajo_proyecto",
-    "availability_regime": "project_order",
+    "stock_regime": "ingenieria_proyecto",
+    "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
     "short_title_es": "Molino de Bolas, Corazas Cr-Mo y Trunnions (Proyecto)",
     "short_title_en": "Ball Mill Shell Assembly, Cr-Mo Liners & Trunnions",
-    "compat_short_es": "Corazas Acero Cr-Mo (320–380 HB), Parrillas y Corona",
-    "compat_short_en": "Cr-Mo Lifter Liners (320–380 HB), Grates & Girth Gear",
+    "compat_short_es": "Corazas Cr-Mo (320–380 HB) y forros para molino de bolas",
+    "compat_short_en": "Cr-Mo Shell Liners (320–380 HB) & Ball Mill Grates",
     "title_es": "Molino de Bolas Completo, Corazas Cr-Mo (ASTM A532 / ZG310) y Parrillas de Descarga",
     "title_en": "Complete Ball Mill Assembly, Cr-Mo Shell Lifter Liners & Discharge Grates",
-    "oem_cross_ref": "Molinos de Bolas 5'×10' a 10'×16' (Corazas Wave / Lifter Cr-Mo, Parrillas y Trunnions Bajo Plano)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-CYC-D6-D20",
     "reorder_window_days": 240,
     "kit_id": 2,
     "diagram_id": "cyclone_d6_d20",
     "secondary_diagram_id": "clasificacion",
     "photo_webp": "/images/productos/molino-bolas-forros-crmo.webp",
-    "default_material": "A05",
+    "default_material": "CRMO",
     "available_materials": [
-      "A05",
+      "CRMO",
       "R55"
     ],
     "config_options_es": [
@@ -2539,15 +2583,6 @@
     },
     "summary_es": "Fabricación y suministro bajo proyecto de corazas en acero Cr-Mo, parrillas de descarga, tapas alimentadoras y conjuntos motrices para circuito de molienda húmeda.",
     "summary_en": "Project-engineered Cr-Mo steel ball mill lifter liners, discharge grate plates, feed trunnions, and complete grinding assemblies.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2568,8 +2603,26 @@
         "caption_en": "Dimensional bolt-pattern and lifter profile check"
       }
     ],
-    "oem_cross_ref_en": "5'x10' to 10'x16' Ball Mills (Wave / Lifter Cr-Mo Liners, Grates & Custom Trunnions)",
-    "hardness_spec_en": "Chrome-Moly Alloy Steel (320-380 HB High-Impact Toughness, Zero Brittle Ball-Drop Fracture)"
+    "hardness_spec_en": "Chrome-Moly Alloy Steel (320-380 HB High-Impact Toughness, Zero Brittle Ball-Drop Fracture)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "8x12",
+      "sizes": [
+        "6x10",
+        "8x12",
+        "10x16"
+      ],
+      "materials": [
+        "CRMO",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "6x10": 1650,
+        "8x12": 2400,
+        "10x16": 3600
+      }
+    }
   },
   {
     "id": "SMAT-THICK-MECH",
@@ -2588,27 +2641,24 @@
     "vertical": "filtracion",
     "avenue": "avenida_5_filtracion",
     "secondary_avenues": [],
-    "stock_regime": "bajo_proyecto",
-    "availability_regime": "project_order",
+    "stock_regime": "ingenieria_proyecto",
+    "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G5",
     "short_title_es": "Mecanismo Espesador de Puente, Reductor y Levante",
     "short_title_en": "Thickener Drive Head, Torque Reducer & Lift Bridge",
-    "compat_short_es": "Espesadores 6–24 m · Volante, Rastras y Deslode",
-    "compat_short_en": "6–24 m Thickeners · Torque Guard, Rakes & Underflow",
+    "compat_short_es": "Espesadores 6 m a 24 m · Puente, corona y rastras",
+    "compat_short_en": "6–24 m Thickeners · Drive Head, Bull Gear & Rakes",
     "title_es": "Mecanismo Central de Espesador con Puente Motriz, Corona Reductora y Sistema de Levante",
     "title_en": "Center-Drive Thickener Mechanism with Bridge Frame, Bull Gear & Rake Lift System",
-    "oem_cross_ref": "Espesadores de Concentrado y Jales Ø 6 m a 24 m (Puente, Corona Dentada, Indicador de Torque y Rastras)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
     "reorder_window_days": 360,
     "kit_id": 4,
     "diagram_id": "filter_press",
     "secondary_diagram_id": "desaguado",
     "photo_webp": "/images/productos/mecanismo-espesador-puente-rastras.webp",
-    "default_material": "A49",
+    "default_material": "INOX304",
     "available_materials": [
-      "A49",
+      "INOX304",
       "PU"
     ],
     "config_options_es": [
@@ -2666,15 +2716,6 @@
     },
     "summary_es": "Mecanismos motrices completos y repuestos mayores de espesadores para recuperación de agua, espesamiento de concentrados y preparación de pulpa hacia filtro prensa.",
     "summary_en": "Heavy-duty thickener drive heads and major torque assemblies for tailings water recovery, concentrate thickening, and filter-press feed preparation.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2695,8 +2736,26 @@
         "caption_en": "Full torque-reducer housing assembly under dimensional check"
       }
     ],
-    "oem_cross_ref_en": "6 m to 24 m Concentrate & Tailings Thickeners (Bridge, Bull Gear, Torque Monitor & Rakes)",
-    "hardness_spec_en": "Structural A36 Steel Bridge with Case-Hardened SAE 4140 Ring Gear (58-60 HRC Tooth Flank)"
+    "hardness_spec_en": "Structural A36 Steel Bridge with Case-Hardened SAE 4140 Ring Gear (58-60 HRC Tooth Flank)",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "12m",
+      "sizes": [
+        "6m",
+        "12m",
+        "24m"
+      ],
+      "materials": [
+        "INOX304",
+        "PU"
+      ],
+      "mass_by_size_kg": {
+        "6m": 780,
+        "12m": 1120,
+        "24m": 2450
+      }
+    }
   },
   {
     "id": "SMAT-PUMP-VERT-SP",
@@ -2715,18 +2774,15 @@
     "vertical": "bombeo",
     "avenue": "avenida_1_bombeo",
     "secondary_avenues": [],
-    "stock_regime": "bajo_proyecto",
-    "availability_regime": "project_order",
+    "stock_regime": "ingenieria_proyecto",
+    "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G1",
     "short_title_es": "Bomba Vertical de Sumidero (SP/SPR) Libre de Sellos",
     "short_title_en": "Cantilever Vertical Sump Slurry Pump (Seal-Less SP)",
-    "compat_short_es": "65QV-SP a 150SV-SP · Cantilever A05 o Hule R55",
-    "compat_short_en": "65QV-SP to 150SV-SP · Seal-Less Cantilever A05 / R55",
+    "compat_short_es": "Cantilever sumidero SP/SPR · 65QV, 100RV y 150SV",
+    "compat_short_en": "Vertical Cantilever Sump Pump · 65QV, 100RV & 150SV",
     "title_es": "Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos",
     "title_en": "Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals",
-    "oem_cross_ref": "Bastidores Verticales 40PV / 65QV / 100RV / 150SV (A05 Alto Cromo o Elastómero R55 — Columna 900–1800 mm)",
-    "atomic_codes": [],
-    "linked_atomic_codes": [],
     "coupled_pair_sku": "SMAT-PUMP-IMP-AH",
     "reorder_window_days": 150,
     "kit_id": 1,
@@ -2793,15 +2849,6 @@
     },
     "summary_es": "Bombeo vertical cantilever diseñado para cárcamos de derrames, fosas de concentrado y limpieza continua de pisos de molienda sin sellos ni rodamientos sumergidos.",
     "summary_en": "Vertical cantilever sump slurry pumps engineered for floor cleanup, spillage sumps, and intermittent froth pumping without submerged seals or bearings.",
-    "warehouse_audit": {
-      "physical_audit_date": "2026-11-10",
-      "warehouse_total_mxn": 1646850,
-      "warehouse_total_units": 383,
-      "warehouse_active_sku_count": 35,
-      "availability_tier": "TIER_1_IN_PATIO_DURANGO",
-      "dehoratius_audit_badge_es": "Auditoría Física Durango (DeHoratius 2008) — 1,646,850 MXN / 383 pzas (35 SKUs)",
-      "dehoratius_audit_badge_en": "Durango Physical Audit (DeHoratius 2008) — 1,646,850 MXN / 383 pcs (35 SKUs)"
-    },
     "gallery_webp": [
       {
         "slot": "primary",
@@ -2822,7 +2869,25 @@
         "caption_en": "Skid-mounted plant pump and vacuum package staged on chassis"
       }
     ],
-    "oem_cross_ref_en": "Vertical Sump Frames 40PV / 65QV / 100RV / 150SV (A05 High Chrome or R55 Rubber · 900-1800 mm Column)",
-    "hardness_spec_en": "Submerged Impeller & Casing in A05 High Chrome (>= 650 HB) or R55 Rubber · Zero Submerged Bearings"
+    "hardness_spec_en": "Submerged Impeller & Casing in A05 High Chrome (>= 650 HB) or R55 Rubber · Zero Submerged Bearings",
+    "media_status": "verified",
+    "catalog_visibility": "public",
+    "variant_matrix": {
+      "default_size": "100RV",
+      "sizes": [
+        "65QV",
+        "100RV",
+        "150SV"
+      ],
+      "materials": [
+        "A05",
+        "R55"
+      ],
+      "mass_by_size_kg": {
+        "65QV": 310,
+        "100RV": 480,
+        "150SV": 740
+      }
+    }
   }
 ]

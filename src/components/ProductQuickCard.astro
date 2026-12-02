@@ -1,6 +1,5 @@
 ---
 import TechnicalDiagrams from './TechnicalDiagrams.astro';
-import atomicPartsCatalog from '../../data/atomic_parts.json';
 import { formatDiagramHumanTitle } from '../scripts/verticalCalculatorsAndLabelsBridge.js';
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
 
@@ -89,15 +88,6 @@ const photoSlides = mergedSlides.length > 0 ? mergedSlides : [{ tabKey: 'photo',
 const pdpHeroPhotoSrc = isMediaOnly && !primaryPhotoOverride
   ? photoSlides[0].src.replace(/\.webp$/, '-hd.webp')
   : photoSlides[0].src;
-const atomicSheetMap = new Map(
-  (atomicPartsCatalog as Array<{ part_number?: string; code?: string }>).map((part) => [
-    String(part.part_number || '').toUpperCase(),
-    String(part.code || part.part_number || '').toLowerCase()
-  ])
-);
-const linkedAtomicCodes = Array.isArray(sku.linked_atomic_codes) && sku.linked_atomic_codes.length > 0
-  ? sku.linked_atomic_codes
-  : (Array.isArray(sku.atomic_codes) ? sku.atomic_codes : []);
 const triplet = sku.geometric_triplet_mm || {
   a_id_mm: 100,
   b_od_mm: 400,
@@ -186,82 +176,88 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
     )}
   </div>
 
-  <!-- Miniaturas fotográficas debajo del visor (separadas de las pestañas técnicas CAD / A·B·C) -->
-  <div class="smat-qcard-header">
-    <div class="smat-qcard-tablist smat-qcard-thumbs-row smat-qcard-thumbs-photos" role="tablist" aria-label={isEs ? 'Galería fotográfica del producto' : 'Product photo gallery'}>
-      <button
-        type="button"
-        role="tab"
-        aria-selected="true"
-        data-qcard-tab="photo"
-        aria-label={photoSlides[0].caption || (isEs ? 'Vista principal' : 'Primary view')}
-        title={photoSlides[0].caption}
-        class="qcard-tab-btn qcard-thumb-btn is-active"
-      >
-        <img
-          src={photoSlides[0].src}
-          alt=""
-          width="48"
-          height="48"
-          loading="lazy"
-          decoding="async"
-          class="smat-qcard-thumb-img"
-        />
-      </button>
-      {photoSlides.slice(1).map((slide, idx) => (
+  <!-- Galería multiángulo y vistas técnicas CAD / A·B·C bajo revelación progresiva -->
+  <details class="wb-progressive-drawer smat-qcard-more-views">
+    <summary class="wb-progressive-summary">
+      <span>{isEs ? 'Más fotos, Diagrama CAD 2D y Medidas A·B·C' : 'More photos, 2D CAD & A·B·C Dimensions'}</span>
+      <span>▾</span>
+    </summary>
+    <div class="smat-qcard-header smat-mt-sm">
+      <div class="smat-qcard-tablist smat-qcard-thumbs-row smat-qcard-thumbs-photos" role="tablist" aria-label={isEs ? 'Galería fotográfica del producto' : 'Product photo gallery'}>
         <button
           type="button"
           role="tab"
-          aria-selected="false"
-          data-qcard-tab={slide.tabKey}
-          aria-label={slide.caption || (isEs ? `Vista ${idx + 2}` : `View ${idx + 2}`)}
-          title={slide.caption}
-          class="qcard-tab-btn qcard-thumb-btn"
+          aria-selected="true"
+          data-qcard-tab="photo"
+          aria-label={photoSlides[0].caption || (isEs ? 'Vista principal' : 'Primary view')}
+          title={photoSlides[0].caption}
+          class="qcard-tab-btn qcard-thumb-btn is-active"
         >
           <img
-            src={slide.src}
+            src={photoSlides[0].src}
             alt=""
             width="48"
             height="48"
-            loading="lazy"
+            loading="eager"
             decoding="async"
             class="smat-qcard-thumb-img"
           />
         </button>
-      ))}
+        {photoSlides.slice(1).map((slide, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-qcard-tab={slide.tabKey}
+            aria-label={slide.caption || (isEs ? `Vista ${idx + 2}` : `View ${idx + 2}`)}
+            title={slide.caption}
+            class="qcard-tab-btn qcard-thumb-btn"
+          >
+            <img
+              src={slide.src}
+              alt=""
+              width="48"
+              height="48"
+              loading="eager"
+              decoding="async"
+              class="smat-qcard-thumb-img"
+            />
+          </button>
+        ))}
+      </div>
+
+      {!isMediaOnly && (
+        <span class={`smat-sf-badge smat-sf-badge--${avail.tone} smat-stock-badge`}>
+          {avail.label}
+        </span>
+      )}
     </div>
 
-    {!isMediaOnly && (
-      <span class={`smat-sf-badge smat-sf-badge--${avail.tone} smat-stock-badge`}>
-        {avail.label}
-      </span>
-    )}
-  </div>
-
-  <div class="smat-qcard-tech-tabs" role="tablist" aria-label={isEs ? 'Vistas técnicas y dimensionales' : 'Technical and dimensional views'}>
-    <button
-      type="button"
-      role="tab"
-      aria-selected="false"
-      data-qcard-tab="cad"
-      aria-label={isEs ? 'Diagrama técnico' : 'Technical Diagram'}
-      title={isEs ? 'Diagrama técnico 2D' : '2D Technical Diagram'}
-      class="qcard-tab-btn smat-qcard-tech-pill"
-    >
-      <span>{isEs ? 'Diagrama CAD 2D' : '2D CAD Diagram'}</span>
-    </button>
-    <button
-      type="button"
-      role="tab"
-      aria-selected="false"
-      data-qcard-tab="xray"
-      aria-label={isEs ? 'Medidas A-B-C' : 'Dimensions A-B-C'}
-      title={isEs ? 'Medidas A-B-C y tolerancia' : 'A-B-C Dimensions & Tolerance'}
-      class="qcard-tab-btn smat-qcard-tech-pill"
-    >
-      <span>{isEs ? 'Medidas A·B·C' : 'A·B·C Dimensions'}</span>
-    </button>
-  </div>
+    <div class="smat-qcard-tech-tabs" role="tablist" aria-label={isEs ? 'Vistas técnicas y dimensionales' : 'Technical and dimensional views'}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-qcard-tab="cad"
+        aria-label={isEs ? 'Diagrama técnico' : 'Technical Diagram'}
+        title={isEs ? 'Diagrama técnico 2D' : '2D Technical Diagram'}
+        class="qcard-tab-btn smat-qcard-tech-pill"
+      >
+        <span>{isEs ? 'Diagrama CAD 2D' : '2D CAD Diagram'}</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-qcard-tab="xray"
+        aria-label={isEs ? 'Medidas A-B-C' : 'Dimensions A-B-C'}
+        title={isEs ? 'Medidas A-B-C y tolerancia' : 'A-B-C Dimensions & Tolerance'}
+        class="qcard-tab-btn smat-qcard-tech-pill"
+      >
+        <span>{isEs ? 'Medidas A·B·C' : 'A·B·C Dimensions'}</span>
+      </button>
+    </div>
+  </details>
 
   {!isMediaOnly && (
   <div class="smat-qcard-footer">
@@ -271,25 +267,11 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
           <span class="smat-qcard-triplet-badge">{isEs ? triplet.label_es : triplet.label_en}</span>
           <span class="smat-qcard-tolerance-badge">{triplet.tolerance_std || 'ISO 2768-m'}</span>
         </div>
-        {(linkedAtomicCodes.length > 0 || sku.secondary_diagram_id) && (
+        {sku.secondary_diagram_id && (
           <div class="smat-qcard-fiscal-row" data-qcard-ssot-links={sku.id}>
-            {sku.secondary_diagram_id && (
-              <span class="smat-qcard-lane-pill" data-secondary-diagram-id={sku.secondary_diagram_id}>
-                {formatDiagramHumanTitle(sku.secondary_diagram_id, lang)}
-              </span>
-            )}
-            {linkedAtomicCodes.map((rawCode) => {
-              const norm = String(rawCode || '').trim().toUpperCase();
-              const slug = atomicSheetMap.get(norm);
-              const isExplicitLink = Array.isArray(sku.linked_atomic_codes) && sku.linked_atomic_codes.length > 0;
-              return slug && isExplicitLink ? (
-                <a href={isEs ? `/catalogo/${slug}/` : `/en/catalog/${slug}/`} class="smat-qcard-tolerance-badge">
-                  {norm} →
-                </a>
-              ) : (
-                <span class="smat-qcard-tolerance-badge">{norm}</span>
-              );
-            })}
+            <span class="smat-qcard-lane-pill" data-secondary-diagram-id={sku.secondary_diagram_id}>
+              {formatDiagramHumanTitle(sku.secondary_diagram_id, lang)}
+            </span>
           </div>
         )}
       </div>
@@ -304,7 +286,7 @@ const waDefaultHref = `https://wa.me/526183670664?text=${encodeURIComponent(waTe
           <a href={waDefaultHref} target="_blank" rel="noopener noreferrer" data-qcard-wa-btn={sku.id} data-sku-id={sku.id} data-sku-title={skuTitle} data-sku-sat={`${satTuple.clave_prod_serv}/${satTuple.clave_unidad}`} data-sku-lang={lang} class="smat-qcard-wa-btn">
             {isEs ? 'WhatsApp' : 'WhatsApp'}
           </a>
-          <button type="button" data-qcard-add-btn={sku.id} data-quick-tray-add={sku.id} data-sku-title={skuTitle} data-sku-code={sku.atomic_codes[0] || sku.id} data-sku-material={sku.default_material} data-sku-regime={sku.stock_regime || 'hay'} data-sku-mass={sku.mass_kg} class="smat-qcard-cta-btn">
+          <button type="button" data-qcard-add-btn={sku.id} data-quick-tray-add={sku.id} data-sku-title={skuTitle} data-sku-code={sku.id} data-sku-material={sku.default_material} data-sku-regime={sku.stock_regime || 'cotizacion_directa'} data-sku-mass={sku.mass_kg} class="smat-qcard-cta-btn">
             {isEs ? '+ Agregar a cotización' : '+ Add to quote'}
           </button>
         </div>

@@ -33,12 +33,15 @@ const tcoRows = PUMPING_TCO_ROWS;
         </h2>
       </div>
 
-      <section class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" aria-labelledby="bombeo-calc-title">
-        <h3 id="bombeo-calc-title" class="wb-progressive-summary">
-          {isEs
-            ? '¿No sabes si tu pulpa requiere Alto Cromo A05 o Hule R55? Calcula aquí'
-            : 'Unsure whether your slurry requires A05 High Chrome or R55 Rubber? Size it here'}
-        </h3>
+      <details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" aria-labelledby="bombeo-calc-title">
+        <summary id="bombeo-calc-title" class="wb-progressive-summary">
+          <span>
+            {isEs
+              ? 'Asistente opcional: ¿Alto Cromo A05 o Hule R55? Calcula aquí'
+              : 'Optional sizer: A05 High Chrome or R55 Rubber? Calculate here'}
+          </span>
+          <span class="wb-step1-more-arrow">▾</span>
+        </summary>
         <div class="smat-mt-sm">
           <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
             <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
@@ -102,7 +105,7 @@ const tcoRows = PUMPING_TCO_ROWS;
           </div>
 
           <div class="card smat-bombeo-sim-card smat-station-panel" id="pumping-assembly-station" data-station-panel="assembly" hidden>
-            <section id={isEs ? 'como-se-arma-una-bomba' : 'how-a-slurry-pump-is-assembled'} class="smat-assembly-compact">
+            <section id={isEs ? 'guia-rapida-armado-bomba' : 'quick-pump-assembly-guide'} class="smat-assembly-compact">
               <span class="badge badge-copper">
                 {isEs ? 'ARMADO EN 5 ESTACIONES · CALIBRACIÓN AXIAL δ = 0.5–1.0 MM' : '5-STATION ASSEMBLY · AXIAL CLEARANCE δ = 0.5–1.0 MM'}
               </span>
@@ -112,15 +115,15 @@ const tcoRows = PUMPING_TCO_ROWS;
                   : 'Slurry Pump 5-Station Assembly Sequence'}
               </h3>
               <ol class="smat-assembly-steps">
-                <li><strong>S1 · DAM005:</strong> {isEs ? 'Cartucho de rodamientos con flecha SAE 4140 y ajuste H7.' : 'Bearing assembly cartridge with SAE 4140 shaft and H7 bore.'}</li>
-                <li><strong>S2 · D4028/D4029:</strong> {isEs ? 'Cámara de sello seco dinámico centrífugo (sin agua de sello).' : 'Dry centrifugal expeller seal ring (zero gland water option).'}</li>
-                <li><strong>S3 · E4110/E4036:</strong> {isEs ? 'Voluta y plato posterior en Alto Cromo A05 (≥650 HB) o elastómero R55.' : 'Volute and backplate in High Chrome A05 (≥650 HB) or R55 rubber.'}</li>
-                <li><strong>S4 · E4147/E4083:</strong> {isEs ? 'Impulsor cerrado y plato de succión (Cuello) acoplados 1:1.' : 'Closed impeller and 1:1 matched throatbush suction liner.'}</li>
-                <li><strong>S5 · CAL-AXIAL:</strong> {isEs ? 'Ajuste de claro axial frontal δ = 0.5–1.0 mm antes de arranque.' : 'Front axial clearance calibration δ = 0.5–1.0 mm prior to startup.'}</li>
+                <li><strong>{isEs ? 'Estación 1:' : 'Station 1:'}</strong> {isEs ? 'Cartucho de rodamientos con flecha SAE 4140 y ajuste H7.' : 'Bearing assembly cartridge with SAE 4140 shaft and H7 bore.'}</li>
+                <li><strong>{isEs ? 'Estación 2:' : 'Station 2:'}</strong> {isEs ? 'Cámara de sellado centrífugo seco o empaquetadura según presión.' : 'Dry centrifugal expeller seal ring or gland packing option.'}</li>
+                <li><strong>{isEs ? 'Estación 3:' : 'Station 3:'}</strong> {isEs ? 'Voluta y plato posterior en Alto Cromo 27% (≥650 HB) o Hule R55.' : 'Volute and backplate in 27% High Chrome (≥650 HB) or R55 rubber.'}</li>
+                <li><strong>{isEs ? 'Estación 4:' : 'Station 4:'}</strong> {isEs ? 'Impulsor cerrado y cuello de succión acoplados 1:1.' : 'Closed impeller and 1:1 matched throatbush suction liner.'}</li>
+                <li><strong>{isEs ? 'Estación 5:' : 'Station 5:'}</strong> {isEs ? 'Ajuste de claro axial frontal δ = 0.5–1.0 mm antes de arranque.' : 'Front axial clearance calibration δ = 0.5–1.0 mm prior to startup.'}</li>
               </ol>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/catalogo/#fichas-atomicas' : '/en/catalog/#fichas-atomicas'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Ver 18+ Refacciones por Código (fotos y CAD) →' : 'View 18+ Part Number Spares (photos & CAD) →'}
+                <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline smat-tap-btn">
+                  {isEs ? 'Cotizar lista privada o códigos →' : 'Quote private part list →'}
                 </a>
                 <a href={`${quoteBase}?circuito=bombeo&equipo=kit_wet_end#rfq`} class="btn btn-primary smat-buy-cta smat-tap-btn">
                   {isEs ? 'Cotizar Lote Húmedo 5-5-4 →' : 'Quote 5-5-4 Wet-End Lot →'}
@@ -129,15 +132,15 @@ const tcoRows = PUMPING_TCO_ROWS;
             </section>
           </div>
         </div>
-      </section>
+      </details>
 
       {showVerticalShell && (
         <details class="bombeo-circuit-drawer smat-mt-sm" id="bombeo-catalog-disclosure">
           <summary class="bombeo-circuit-drawer__summary">
             <span>
               {isEs
-                ? 'Kits 5-5-4 por Material y enlace a 18+ Refacciones por Código'
-                : '5-5-4 Material Kits & link to 18+ Part Number Spares'}
+                ? 'Lotes 5-5-4 por Material y Cotización Privada'
+                : '5-5-4 Material Lots & Private Part Quote'}
             </span>
             <span class="bombeo-circuit-drawer__badge">
               {isEs ? 'VER KITS 5-5-4 ▾' : 'VIEW 5-5-4 KITS ▾'}
@@ -175,8 +178,8 @@ const tcoRows = PUMPING_TCO_ROWS;
                 ))}
               </div>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/catalogo/#fichas-atomicas' : '/en/catalog/#fichas-atomicas'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Explorar 18+ Refacciones por Código (fotos y CAD) →' : 'Browse 18+ Part Number Spares (photos & CAD) →'}
+                <a href={isEs ? '/catalogo/?vertical=bombeo' : '/en/catalog/?vertical=bombeo'} class="btn btn-outline smat-tap-btn">
+                  {isEs ? 'Ver familias de bombeo con fotografía →' : 'Browse slurry pump families →'}
                 </a>
               </div>
             </div>

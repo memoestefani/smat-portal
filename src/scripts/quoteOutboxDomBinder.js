@@ -7,7 +7,11 @@ import {
   resolveHonestWebhookStatus,
   computeOutboxRetryJitterMs,
 } from './leadOutboxStateMachine.js';
-import { dispatchLeadWebhookAsync } from './leadWebhookTransport.js';
+import {
+  buildIdempotencyKey,
+  canonicalizeValue,
+  dispatchLeadWebhookAsync,
+} from './leadWebhookTransport.js';
 import { saveStationSnapshot } from './rfqSessionStore.js';
 
 /**
@@ -93,8 +97,9 @@ export function initQuoteOutboxController(
       const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
       const canDispatchNow = isOnline && !isPlaceholderWebhookUrl(endpointUrl);
 
+      const idempotencyKey = await buildIdempotencyKey(canonicalizeValue({ folio, email, company, details }));
       const updated = enqueueIdempotentOutboxEntry(readOutboxQueue(), {
-        idempotencyKey: `${folio}:${email || 'anon'}`,
+        idempotencyKey,
         folio,
         email,
         status: !isOnline ? 'pending' : (canDispatchNow ? 'sending' : 'draft'),

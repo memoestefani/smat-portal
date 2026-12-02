@@ -64,7 +64,8 @@ test('v11.0 D4/D6/D7/D8: Single global omnibox, 23+13 open catalog, ProductBuyBo
 
   const catalogFaceted = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
   assert.equal(catalogFaceted.includes('id="catalog-facet-search"'), false, 'CatalogFacetedIsland must not render redundant #catalog-facet-search');
-  assert.equal(catalogFaceted.includes('id="atomic-parts-catalog-drawer"'), false, 'CatalogFacetedIsland must expose atomic codes open in #fichas-atomicas without a closed drawer');
+  assert.equal(catalogFaceted.includes('id="atomic-parts-catalog-drawer"'), false, 'CatalogFacetedIsland must not render #atomic-parts-catalog-drawer');
+  assert.equal(catalogFaceted.includes('id="fichas-atomicas"'), false, 'Zero BOM: CatalogFacetedIsland must not render #fichas-atomicas');
 
   const avenues = readSiteFile('src/components/CatalogAvenuesMatrix.astro');
   assert.equal(avenues.includes('catalog-show-all-btn'), false, 'CatalogAvenuesMatrix must not cap SKUs behind catalog-show-all-btn');
@@ -89,8 +90,7 @@ test('v11.0 D5/B1..B3: Guard bimodal WebP/HD, encuadre limpio cero talleres y Sh
   const guardRes = assertBimodalAndFramingContract(manifest, mediaSpec);
   assert.equal(guardRes.checkedSlides, 69);
   assert.equal(guardRes.checkedHdSlides, 69);
-  assert.ok(mediaSpec.atomic_parts.d4029.cropBox, 'd4029 must define closed cropBox');
-  assert.equal(Boolean(mediaSpec.atomic_parts.d4028.rotateDeg), false, 'd4028 must use native vertical EXIF upright orientation');
+  assert.equal(mediaSpec.atomic_parts, undefined, 'Zero BOM: media_gallery_spec must not contain atomic_parts');
   const shotListPath = path.resolve(SITE_ROOT, '..', 'inventario', 'shot_list_durango_v11.md');
   assert.ok(fs.existsSync(shotListPath), 'shot_list_durango_v11.md must exist');
   const shotList = fs.readFileSync(shotListPath, 'utf8');

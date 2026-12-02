@@ -19,8 +19,8 @@ export function getStaticPaths() {
 const { sku, canonicalSlug } = Astro.props;
 const canonicalPath = `/productos/${canonicalSlug || sku.slug_es}/`;
 const primaryOgImage = sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
-const pageTitle = buildProductSeoTitle({ title: sku.title_es, code: sku.atomic_codes?.[0] || '', lang: 'es' });
-const pageDescription = `${sku.summary_es} Referencia dimensional 1:1: ${sku.oem_cross_ref}. Dureza: ${sku.hardness_spec}. Envío directo desde Durango a zonas mineras de México.`;
+const pageTitle = buildProductSeoTitle({ title: sku.title_es, code: '', lang: 'es' });
+const pageDescription = `${sku.summary_es} Aplicación 1:1: ${sku.compat_short_es || sku.hardness_spec}. Dureza: ${sku.hardness_spec}. Envío directo desde Durango a zonas mineras de México.`;
 const productSchema = buildProductSchemaNode({ sku, lang: 'es', canonicalPath, imagePath: primaryOgImage });
 ---
 

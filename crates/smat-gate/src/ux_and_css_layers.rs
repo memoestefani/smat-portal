@@ -210,11 +210,11 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
     }
     let catalog = fs::read_to_string(site_root.join("src/components/islands/CatalogFacetedIsland.astro"))
         .map_err(|e| format!("Error leyendo CatalogFacetedIsland.astro: {}", e))?;
-    if !catalog.contains("fichas-atomicas")
+    if catalog.contains("fichas-atomicas")
         || catalog.contains("#catalog-bombeo-drawer")
         || catalog.contains("#catalog-processes-drawer")
     {
-        return Err("V9.0: CatalogFacetedIsland.astro debe exponer #fichas-atomicas sin drawers heredados".to_string());
+        return Err("V15.0: CatalogFacetedIsland.astro no debe exponer #fichas-atomicas ni drawers heredados".to_string());
     }
 
     Ok(())

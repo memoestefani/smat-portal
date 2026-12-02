@@ -2,8 +2,6 @@
  * SMAT Minerals - District Profiles, Atomic SKU Catalog & Part Code Decoder (SLICE-V31-05 / SLICE-V34-11)
  * Extraído por costura limpia LCOM4 desde workbenchBus.js (D8 / DEB-V31-05 / DEB-V34-07).
  */
-import atomicPartsJson from '../../data/atomic_parts.json' with { type: 'json' };
-import bomCatalogJson from '../../data/bom_catalog.json' with { type: 'json' };
 import { resolveBomPartSpecs } from './pumpAssemblyAndDriveEngine.js';
 import { sanitizePublicAtomicPartSpecs } from './vendorPassportAndTradeInController.js';
 
@@ -118,62 +116,43 @@ const ATOMIC_ENGINEERING_ENRICHMENT = {
   }
 };
 
-/**
- * Mapa canónico de las 6 refacciones atómicas universales importado desde SSOT (data/atomic_parts.json)
- * para resolución determinista de deep-links (?codigo=D3147..E4083), dureza, garantía de ajuste y decodificación.
- */
-export const ATOMIC_PARTS_CATALOG = Object.fromEntries(
-  atomicPartsJson.map((item) => {
-    const key = String(item.part_number || item.code || '').toUpperCase();
-    const extra = ATOMIC_ENGINEERING_ENRICHMENT[key] || {};
-    const weightVal = Number(item.weight_kg) || 0;
-    const nioshRwlShaftKg = 11.1;
-    const nioshLiftingIndexShaft = Number((weightVal / nioshRwlShaftKg).toFixed(2));
-    const nioshErgonomicTier = weightVal <= nioshRwlShaftKg
-      ? 'MANUAL_1P_SAFE'
-      : (weightVal < 23.0 ? 'ASSISTED_SHAFT_MOUNT_2P' : 'HOIST_MANDATORY');
-    return [
-      key,
-      sanitizePublicAtomicPartSpecs({
-        ...item,
-        ...extra,
-        circuit: 'bombeo',
-        max_sphere_mm: item.max_particle_mm,
-        station: `S${item.station_number}`,
-        handling_mode: item.niosh_handling_mode,
-        niosh_rwl_shaft_kg: nioshRwlShaftKg,
-        niosh_lifting_index_shaft: nioshLiftingIndexShaft,
-        niosh_ergonomic_tier: nioshErgonomicTier,
-        everyday_equivalence_es: item.everyday_equivalence_es || '',
-        everyday_equivalence_en: item.everyday_equivalence_en || '',
-        kit_ids: Array.isArray(item.kit_ids) ? item.kit_ids : []
-      })
-    ];
-  })
-);
+const ATOMIC_PARTS_CATALOG = Object.freeze({});
+
+const INTERNAL_NIOSH_MASS_PROFILES = Object.freeze({
+  D3147: { weight_kg: 24.0, diameter_mm: 360, max_particle_mm: 24, station_number: 3, niosh_handling_mode: 'HOIST_REQUIRED', niosh_ergonomic_tier: 'HOIST_MANDATORY' },
+  E4147: { weight_kg: 68.0, diameter_mm: 510, max_particle_mm: 40, station_number: 3, niosh_handling_mode: 'HOIST_REQUIRED', niosh_ergonomic_tier: 'HOIST_MANDATORY' },
+  F6147: { weight_kg: 135.0, diameter_mm: 680, max_particle_mm: 64, station_number: 3, niosh_handling_mode: 'HOIST_REQUIRED', niosh_ergonomic_tier: 'HOIST_MANDATORY' },
+  DAM028: { weight_kg: 14.5, diameter_mm: 220, max_particle_mm: 0, station_number: 2, niosh_handling_mode: 'TWO_PERSON_ASSISTED', niosh_ergonomic_tier: 'ASSISTED_SHAFT_MOUNT_2P' },
+  EAM028: { weight_kg: 18.2, diameter_mm: 280, max_particle_mm: 0, station_number: 2, niosh_handling_mode: 'TWO_PERSON_ASSISTED', niosh_ergonomic_tier: 'ASSISTED_SHAFT_MOUNT_2P' },
+  E4083: { weight_kg: 42.0, diameter_mm: 310, max_particle_mm: 40, station_number: 3, niosh_handling_mode: 'HOIST_REQUIRED', niosh_ergonomic_tier: 'HOIST_MANDATORY' }
+});
 
 /**
- * Resuelve un código atómico universal (D3147..E4083) de forma insensible a mayúsculas
+ * Resuelve metadatos físicos de cálculo interno NIOSH sin importar JSONs de BOM ni stock.
  * @param {string} [rawCode='']
  */
 export function resolveAtomicPartCode(rawCode = '') {
   if (!rawCode || typeof rawCode !== 'string') return null;
   const key = rawCode.trim().toUpperCase();
-  if (ATOMIC_PARTS_CATALOG[key]) return ATOMIC_PARTS_CATALOG[key];
-  const bomAtom = (bomCatalogJson?.atoms || []).find(
-    (a) => String(a.part_number || '').toUpperCase() === key || String(a.atom_id || '').toUpperCase() === key
-  );
-  if (!bomAtom) return null;
+  const base = ATOMIC_ENGINEERING_ENRICHMENT[key];
+  const niosh = INTERNAL_NIOSH_MASS_PROFILES[key];
+  if (!base && !niosh) return null;
+  const w = niosh?.weight_kg ?? 44.0;
   return sanitizePublicAtomicPartSpecs({
-    ...bomAtom,
-    name_es: bomAtom.es_label,
-    name_en: bomAtom.en_label,
-    frame: (bomAtom.series_list && bomAtom.series_list[0]) || 'Serie AH',
-    metallurgy: bomAtom.material_code,
-    metallurgy_es: bomAtom.material_code,
-    metallurgy_en: bomAtom.material_code,
+    ...(base || {}),
+    code: key.toLowerCase(),
+    part_number: key,
+    weight_kg: w,
+    impeller_diameter_mm: niosh?.diameter_mm ?? 380,
+    max_particle_mm: niosh?.max_particle_mm ?? 35,
+    max_sphere_mm: niosh?.max_particle_mm ?? 35,
+    station_number: niosh?.station_number ?? 3,
+    station: `S${niosh?.station_number ?? 3}`,
     circuit: 'bombeo',
-    station: bomAtom.zone || 'Desgaste',
+    niosh_rwl_shaft_kg: 11.1,
+    niosh_lifting_index_shaft: Number((w / 11.1).toFixed(2)),
+    niosh_handling_mode: niosh?.niosh_handling_mode ?? (w >= 23 ? 'HOIST_REQUIRED' : 'TWO_PERSON_ASSISTED'),
+    niosh_ergonomic_tier: niosh?.niosh_ergonomic_tier ?? (w >= 23 ? 'HOIST_MANDATORY' : 'ASSISTED_SHAFT_MOUNT_2P')
   });
 }
 
@@ -197,8 +176,8 @@ function resolveRawAtomicPartSpecs(codeOrSlug = '', pipeSeries = '6x4') {
   const slug = String(codeOrSlug || '').trim().toLowerCase();
   const series = String(pipeSeries || '6x4').trim().toLowerCase();
 
-  if (slug.includes('d3147')) return ATOMIC_PARTS_CATALOG.D3147;
-  if (slug.includes('f6147')) return ATOMIC_PARTS_CATALOG.F6147;
+  if (slug.includes('d3147')) return resolveAtomicPartCode('D3147');
+  if (slug.includes('f6147')) return resolveAtomicPartCode('F6147');
   if (slug.includes('dam005') || slug.includes('cartucho') || slug.includes('bearing') || slug.includes('rodamientos')) {
     return {
       code: 'dam005', part_number: 'DAM005', frame: '6x4',
@@ -214,16 +193,16 @@ function resolveRawAtomicPartSpecs(codeOrSlug = '', pipeSeries = '6x4') {
   }
   if (slug.includes('e4132') || slug.includes('forro') || slug.includes('fpl_liner')) {
     return {
-      ...ATOMIC_PARTS_CATALOG.E4083, code: 'e4132', part_number: 'E4132',
+      ...(resolveAtomicPartCode('E4083') || {}), code: 'e4132', part_number: 'E4132',
       name_es: 'Forro de Plato (FPL Liner) en Hule / Poliuretano 6x4', name_en: 'Frame Plate Liner (FPL) in Rubber / Polyurethane 6x4',
       weight_kg: 9.8, station_number: 3, station: 'S3', niosh_handling_mode: 'MANUAL_SAFE', handling_mode: 'MANUAL_SAFE',
       niosh_rwl_shaft_kg: 11.1, niosh_lifting_index_shaft: 0.88, niosh_ergonomic_tier: 'MANUAL_SAFE_1P'
     };
   }
-  if (slug.includes('dam028') || slug.includes('camisa') || slug.includes('sleeve')) return ATOMIC_PARTS_CATALOG.DAM028;
-  if (slug.includes('eam028') || slug.includes('expeller') || slug.includes('sello')) return ATOMIC_PARTS_CATALOG.EAM028;
+  if (slug.includes('dam028') || slug.includes('camisa') || slug.includes('sleeve')) return resolveAtomicPartCode('DAM028');
+  if (slug.includes('eam028') || slug.includes('expeller') || slug.includes('sello')) return resolveAtomicPartCode('EAM028');
   if (slug.includes('e4083') || slug.includes('throatbush') || slug.includes('cuello') || slug.includes('voluta') || slug.includes('liner') || slug.includes('fpl')) {
-    return ATOMIC_PARTS_CATALOG.E4083;
+    return resolveAtomicPartCode('E4083');
   }
   if (slug.includes('hidrociclon') || slug.includes('apex') || slug.includes('vortex') || slug.includes('cyc')) {
     return {
@@ -335,12 +314,12 @@ function resolveRawAtomicPartSpecs(codeOrSlug = '', pipeSeries = '6x4') {
 
   const isMultiSeriesRange = /\b(?:1\.5x1|3x2|4x3)\b.*\b(?:a|to|-)\b.*\b(?:10x8|12x10|14x12)\b/i.test(series);
   if (!isMultiSeriesRange && (series.includes('3x2') || series.includes('4x3') || series.includes('1.5x1'))) {
-    return ATOMIC_PARTS_CATALOG.D3147;
+    return resolveAtomicPartCode('D3147');
   }
   if (!isMultiSeriesRange && (series.includes('8x6') || series.includes('10x8'))) {
-    return ATOMIC_PARTS_CATALOG.F6147;
+    return resolveAtomicPartCode('F6147');
   }
-  return ATOMIC_PARTS_CATALOG.E4147;
+  return resolveAtomicPartCode('E4147');
 }
 
 /**

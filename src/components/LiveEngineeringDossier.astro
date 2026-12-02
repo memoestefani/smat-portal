@@ -45,7 +45,7 @@ const inspectionProtocolText = isEs
       <div class="dossier-brand">
         <span class="brand-title">SMAT MINERALS</span>
         <span class="brand-sub">{isEs ? 'EQUIPOS DE PROCESO Y REFACCIONAMIENTO MINERO' : 'MINERAL PROCESSING EQUIPMENT & CRITICAL SPARES'}</span>
-        <span class="brand-address">{isEs ? 'Domicilio Fiscal: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166 • Almacén Central Durango' : 'Fiscal HQ: Mariano Salas #114, Durango, Mexico ZIP 34166 • Central Warehouse Durango'}</span>
+        <span class="brand-address">{isEs ? 'Domicilio Fiscal: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166 • Cotización Directa Durango' : 'Fiscal HQ: Mariano Salas #114, Durango, Mexico ZIP 34166 • Durango Direct Quote'}</span>
       </div>
       <div class="dossier-folio-wrap">
         <span class="folio-label">{isEs ? 'FOLIO INSTITUCIONAL' : 'OFFICIAL FOLIO'}</span>
@@ -78,7 +78,7 @@ const inspectionProtocolText = isEs
           <div class="spec-pair"><dt class="spec-label">{isEs ? 'Solicitante' : 'Requester'}</dt><dd class="spec-value" id="live-requester">{isEs ? 'Pendiente de captura' : 'Pending entry'}</dd></div>
           <div class="spec-pair"><dt class="spec-label">{isEs ? 'Mina / Corporativo' : 'Mine / Company'}</dt><dd class="spec-value" id="live-company">{isEs ? 'Pendiente de captura' : 'Pending entry'}</dd></div>
           <div class="spec-pair"><dt class="spec-label">{isEs ? 'Contacto Directo' : 'Direct Contact'}</dt><dd class="spec-value" id="live-contact">{isEs ? 'Pendiente de captura' : 'Pending entry'}</dd></div>
-          <div class="spec-pair"><dt class="spec-label">{isEs ? 'Punto de Despacho' : 'Dispatch Point'}</dt><dd class="spec-value" id="live-destination">{isEs ? 'Retiro en Almacén Central Durango' : 'Durango Central Warehouse Pickup'}</dd></div>
+          <div class="spec-pair"><dt class="spec-label">{isEs ? 'Punto de Despacho' : 'Dispatch Point'}</dt><dd class="spec-value" id="live-destination">{isEs ? 'Cotización directa · Durango, Dgo.' : 'Direct quote · Durango, Mexico'}</dd></div>
         </dl>
       </div>
 
@@ -89,7 +89,7 @@ const inspectionProtocolText = isEs
             <strong class="part-name" id="live-part-name">{isEs ? 'Sin partidas agregadas todavía' : 'No line items added yet'}</strong>
             <span class="part-fit-badge" id="dossier-part-hardness" data-testid="dossier-part-hardness">{isEs ? 'Por asignar según selección' : 'Assigned upon SKU selection'}</span>
           </div>
-          <p class="part-details-text" id="live-part-details">{isEs ? 'Verificación dimensional 1:1 en Almacén Central Durango.' : '1:1 dimensional verification at Durango Central Warehouse.'}</p>
+          <p class="part-details-text" id="live-part-details">{isEs ? 'Verificación dimensional 1:1 en Durango previo al embarque.' : '1:1 dimensional verification in Durango prior to dispatch.'}</p>
           <p class="part-details-text dossier-fit-guarantee" id="dossier-part-fit-guarantee" data-testid="dossier-part-fit-guarantee">{isEs ? 'Cotejo dimensional 1:1 previo al embarque.' : 'Pre-dispatch 1:1 dimensional fit check.'}</p>
           <div id="live-client-ref-box" class="live-client-ref-box hidden"><span class="ref-label">{isEs ? 'Referencia Cliente:' : 'Client Ref:'}</span> <strong id="live-client-ref-text"></strong></div>
           <div id="live-custom-box" class="live-client-ref-box hidden dossier-tight-top"><span class="ref-label">{isEs ? 'Equipo Especial:' : 'Custom Item:'}</span> <strong id="live-custom-text"></strong></div>
@@ -230,7 +230,7 @@ const inspectionProtocolText = isEs
       <span class="export-heading">{isEs ? 'ACCIONES DE EXPORTACIÓN Y DESPACHO:' : 'SPEC EXPORT & DISPATCH ACTIONS:'}</span>
       <button type="button" class="export-btn-king export-btn-whatsapp" id="wb-whatsapp-btn" data-schema-output="erpExport.whatsappUrl">
         <div class="king-text">
-          <strong>{isEs ? 'Enviar Requisición por WhatsApp a Durango' : 'Send Requisition via WhatsApp to Durango'}</strong>
+          <strong>{isEs ? 'WhatsApp Directo Durango' : 'WhatsApp Direct · Durango'}</strong>
           <small>{isEs ? 'Ingeniería de planta en Almacén Central • L-V 08:00–18:00 CST' : 'Plant engineering at Central Warehouse • Mon-Fri 08:00-18:00 CST'}</small>
         </div>
       </button>

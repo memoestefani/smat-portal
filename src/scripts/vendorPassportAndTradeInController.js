@@ -351,8 +351,8 @@ export function initCoreTradeInWidgets(
             : `Activo: -${evalResult.discountPct}% Crédito Core Trade-In (Factor ${evalResult.creditFactor.toFixed(2)}x • ${evalResult.rmaCode})`;
         } else {
           statusBadge.textContent = isEn
-            ? 'Available: -22% / -12% Core Exchange Credit (DAM005 H7)'
-            : 'Disponible: -22% / -12% Crédito Intercambio de Casco (DAM005 H7)';
+            ? 'Core Exchange Program: -22% / -12% Credit (005M H7)'
+            : 'Intercambio de casco: -22% / -12% crédito (005M H7)';
         }
       }
 

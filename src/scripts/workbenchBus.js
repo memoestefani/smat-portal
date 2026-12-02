@@ -1,10 +1,9 @@
-import atomicPartsJson from '../../data/atomic_parts.json' with { type: 'json' };
 import miningGroupsJson from '../../data/mining_groups.json' with { type: 'json' };
 import { buildCanonicalEngineeringSnapshotImpl, formatMailtoUrlImpl, formatSapPlaintextImpl, formatWhatsappUrlImpl, parseUrlContextParams } from './districtProfilesAndSkuCatalog.js';
 import { loadEphemeralStationTelemetry, saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 import { loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
 import { WET_END_MATERIAL_MATRIX } from './tribologyAndCompatibilityEngine.js';
-export const ATOMIC_PARTS_SSOT_COUNT = Array.isArray(atomicPartsJson) ? atomicPartsJson.length : 13;
+const ATOMIC_PARTS_SSOT_COUNT = 0;
 export * from './districtProfilesAndSkuCatalog.js';
 export { formatDualCheckoutPayload, formatSatTigieInvoiceLine, SAT_TIGIE_BY_VERTICAL } from './workbenchExportFormatters.js';
 export {
@@ -337,7 +336,7 @@ export function loadWorkbenchSession() {
     return null;
   }
 }
-export function buildWizardUrl(opts = {}) {
+function buildWizardUrl(opts = {}) {
   const lang = opts.lang === 'en' ? 'en' : 'es';
   const basePath = lang === 'en' ? '/en/quote/' : '/cotizar/';
   const params = new URLSearchParams();

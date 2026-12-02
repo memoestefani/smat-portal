@@ -53,12 +53,15 @@ const cycloneSkus = getVerticalCatalogSubset('clasificacion');
       </section>
 
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
-        <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion">
-          <h2 id="cyc-sim-heading" class="wb-progressive-summary">
-            {isEs
-              ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
-              : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
-          </h2>
+        <details class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion">
+          <summary id="cyc-sim-heading" class="wb-progressive-summary">
+            <span>
+              {isEs
+                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
+                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
+            </span>
+            <span>▾</span>
+          </summary>
           <div class="smat-mt-sm">
             <div class="cyc-cta-row smat-mb-sm">
               <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">
@@ -74,7 +77,7 @@ const cycloneSkus = getVerticalCatalogSubset('clasificacion');
 
             <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
           </div>
-        </div>
+        </details>
       </section>
 
       <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">

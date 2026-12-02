@@ -4,8 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import atomicParts from '../data/atomic_parts.json' with { type: 'json' };
 import rolesData from '../data/roles.json' with { type: 'json' };
+import quickCatalog from '../data/quick_checkout_Catalog.json' with { type: 'json' };
 import {
   buildAcuseViewModel,
 } from '../src/scripts/acuseSheetController.js';
@@ -165,7 +165,7 @@ test('V58-G3: Runtime EMPTY Guard, bilingual roles/catalog, reactive ViewModels 
   assert.equal(resolvePumpingTabDeepLink('?tab=tribology&focus=liners')?.focus, 'liners');
   assert.equal(resolvePumpingTabDeepLink('', '#como-se-arma-una-bomba')?.station, 'assembly');
 
-  const catVmEn = buildCatalogFacetedViewModel({ atomicParts, rolesData, locale: 'en' });
+  const catVmEn = buildCatalogFacetedViewModel({ rolesData, catalogSkus: quickCatalog, locale: 'en' });
   assert.ok(catVmEn.bombeoPowerRange.includes('30 HP to 250 HP'));
   assert.equal(catVmEn.bombeoPowerRange.includes('30 HP a 250 HP'), false);
 
@@ -212,8 +212,8 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
     ['src/components/islands/CycloneScreenIsland.astro', 'cyc-sim-accordion'],
   ]) {
     const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
-    const tagMatch = src.match(new RegExp(`<(?:section|div)[^>]*id="${accId}"[^>]*>`));
-    assert.ok(tagMatch, `${rel} debe exponer calculadora visible #${accId} sin <details> cerrado`);
+    const tagMatch = src.match(new RegExp(`<(?:details|section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tagMatch, `${rel} debe declarar calculadora #${accId}`);
   }
   for (const [rel, accId] of [
     ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion'],
@@ -228,11 +228,10 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
   assert.equal(dossierSrc.includes('SMAT-PUMP-6X4-WETKIT'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar SKU sintético');
   assert.equal(dossierSrc.includes('Kit Extremo Húmedo Completo'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar ficha sintética');
 
-  const partCodeRouteSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/catalogo/[code].astro'), 'utf8');
-  const atomicJsonRaw = fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8');
-  const qcardSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductQuickCard.astro'), 'utf8');
-  assert.ok(partCodeRouteSrc.includes('ProductDetailIsland') && atomicJsonRaw.includes('assembly_order') && atomicJsonRaw.includes('wet_end_kit_ratio'));
-  assert.ok(qcardSrc.includes('linked_atomic_codes') && qcardSrc.includes('secondary_diagram_id'));
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/pages/catalogo/[code].astro')), false);
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'data/atomic_parts.json')), false);
+  const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
+  assert.ok(buyBoxSrc.includes('slug-size-select') && buyBoxSrc.includes('smat-slug-mat-pills'));
 
   const distEnQuote = path.join(SITE_ROOT, 'dist/en/quote/index.html');
   if (fs.existsSync(distEnQuote)) {

@@ -1,45 +1,15 @@
 /**
  * quickProductsCatalog.js
  * ---------------------------------------------------------------------------
- * Fuente Única de Verdad (SSOT) para el Plano 1 de Compra Rápida (PRD v3.0/v3.2 §6.1).
- * 19 SKUs canónicos distribuidos en las 6 Avenidas Operativas (AV-01..AV-6A),
- * con Unión Discriminada Honesta (ARB-SMAT-37): los 6 SKUs de bombeo cubren
- * las 13 piezas atómicas de atomic_parts.json y los 13 SKUs de laboratorio,
- * ciclones, mallas, filtración y flotación tienen linked_atomic_codes = [].
+ * Fuente Única de Verdad (SSOT) v15.0 para el catálogo comercial SMAT Minerals:
+ * jerarquía de 2 niveles Familia -> Variante Comprable (Tamaño × Material),
+ * cero códigos BOM públicos y cero exposición de inventarios.
  */
 
-import atomicPartsCatalog from '../../data/atomic_parts.json' with { type: 'json' };
-import bomCatalogJson from '../../data/bom_catalog.json' with { type: 'json' };
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
+import { getMaterialDescriptor, resolveBuyableVariant } from './variantConstraintEngine.js';
 
-const CANONICAL_QUICK_SKUS = Array.isArray(bomCatalogJson?.process_equipment) && bomCatalogJson.process_equipment.length > 0
-  ? bomCatalogJson.process_equipment
-  : quickCheckoutCatalog;
-
-export function getBomCatalog() {
-  return bomCatalogJson;
-}
-
-export function getBomPumpSeries() {
-  return Array.isArray(bomCatalogJson?.series) ? bomCatalogJson.series : [];
-}
-
-export function getBomCompositeKits() {
-  return Array.isArray(bomCatalogJson?.composite_kits) ? bomCatalogJson.composite_kits : [];
-}
-
-export function getBomAtomsBySeriesAndZone(seriesId = '', zone = 'all', material = 'all') {
-  const atoms = Array.isArray(bomCatalogJson?.atoms) ? bomCatalogJson.atoms : [];
-  const normSeries = String(seriesId || '').trim().toLowerCase();
-  const normZone = String(zone || 'all').trim().toLowerCase();
-  const normMat = String(material || 'all').trim().toUpperCase();
-  return atoms.filter((atom) => {
-    const matchSeries = !normSeries || normSeries === 'all' || (atom.series_list || []).some((s) => s.toLowerCase() === normSeries);
-    const matchZone = !normZone || normZone === 'all' || String(atom.zone || '').toLowerCase().includes(normZone);
-    const matchMat = !normMat || normMat === 'ALL' || String(atom.material_code || '').toUpperCase() === normMat;
-    return matchSeries && matchZone && matchMat;
-  });
-}
+const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
 const CANONICAL_DIAGRAM_KINDS = Object.freeze([
   'impulsor',
@@ -84,117 +54,72 @@ export const AVENUE_METADATA = Object.freeze({
     id: 'avenida_1_bombeo',
     code: 'AV-01',
     gateLock: 'G1-G2',
-    labelEs: 'Avenida 1 — Bombeo de Lodos Horizontal (Extremo Húmedo + Potencia)',
-    labelEn: 'Avenue 1 — Horizontal Slurry Pumping (Wet-End + Power End)'
+    labelEs: 'Bombas para Lodos y Repuestos de Desgaste',
+    labelEn: 'Horizontal & Vertical Slurry Pumps and Wear Parts'
   },
   avenida_2_hidrociclones: {
     id: 'avenida_2_hidrociclones',
     code: 'AV-02',
     gateLock: 'G3',
-    labelEs: 'Avenida 2 — Hidrociclones e Inserciones SiC (D6 a D20)',
-    labelEn: 'Avenue 2 — Hydrocyclones & SiC Inserts (D6 to D20)'
+    labelEs: 'Clasificación — Hidrociclones y Molienda',
+    labelEn: 'Classification — Hydrocyclones & Grinding'
   },
   avenida_3_cribas_mallas: {
     id: 'avenida_3_cribas_mallas',
     code: 'AV-03',
     gateLock: 'G2-G3',
-    labelEs: 'Avenida 3 — Cribas Vibratorias, Mallas Finas TH48-30 y Módulos 1\'x1\'',
-    labelEn: 'Avenue 3 — Vibrating Screens, TH48-30 Fine Screens & 1\'x1\' Modules'
+    labelEs: 'Cribado — Mallas de Uretano y Trituración',
+    labelEn: 'Screening — Urethane Decks & Crushing'
   },
   avenida_4_flotacion_valvulas: {
     id: 'avenida_4_flotacion_valvulas',
     code: 'AV-04',
     gateLock: 'G4',
-    labelEs: 'Avenida 4 — Flotación (#18 SP, #24, #30) y Válvulas de Lodos (Pinch/Guillotina)',
-    labelEn: 'Avenue 4 — Flotation (#18 SP, #24, #30) & Slurry Valves (Pinch/Knife Gate)'
+    labelEs: 'Flotación — Kits Rotor-Estator y Mecanismos',
+    labelEn: 'Flotation — Rotor-Stator Kits & Mechanisms'
   },
   avenida_5_filtracion: {
     id: 'avenida_5_filtracion',
     code: 'AV-05',
     gateLock: 'G5',
-    labelEs: 'Avenida 5 — Filtros Prensa (Placas PP, Lonas Calandradas y Corre-Placas)',
-    labelEn: 'Avenue 5 — Filter Presses (PP Plates, Calendered Cloths & Plate Shifter)'
+    labelEs: 'Filtración — Placas, Lonas y Espesadores',
+    labelEn: 'Filtration — Plates, Cloths & Thickeners'
   },
   avenida_5_laboratorio: {
     id: 'avenida_5_laboratorio',
     code: 'AV-05-LAB',
     gateLock: 'G3-G5',
-    labelEs: 'Avenida 5 · Lab — Control Metalúrgico (Balanza Marcy, Tamices ASTM E11, Ro-Tap y Filtro Batch)',
-    labelEn: 'Avenue 5 · Lab — Metallurgical Control (Marcy Scale, ASTM E11 Sieves, Ro-Tap & Batch Filter)'
+    labelEs: 'Control de Procesos y Laboratorio Metalúrgico',
+    labelEn: 'Process Control & Metallurgical Laboratory'
   },
   avenida_6a_paquete_casado: {
     id: 'avenida_6a_paquete_casado',
     code: 'AV-6A',
     gateLock: 'G2',
-    labelEs: 'Avenida 6A — Paquete Casado Bomba de Lodos + Hidrociclón (5:5:4)',
-    labelEn: 'Avenue 6A — Married Slurry Pump + Hydrocyclone Package (5:5:4)'
+    labelEs: 'Conjuntos Acoplados Bomba + Hidrociclón',
+    labelEn: 'Coupled Slurry Pump + Hydrocyclone Packages'
   }
 });
 
-const STOCK_REGIME_LABELS = Object.freeze({
-  hay: {
-    code: 'hay',
-    badgeEs: 'Disponible · Durango',
-    badgeEn: 'Available · Durango',
-    leadTimeDaysRange: [1, 3],
+const SUPPLY_REGIME_LABELS = Object.freeze({
+  cotizacion_directa: {
+    code: 'cotizacion_directa',
+    badgeEs: 'Cotización directa · Durango',
+    badgeEn: 'Direct quote · Durango',
+    leadTimeDaysRange: [3, 14],
     advancePaymentRequiredPct: 0
   },
-  se_pide: {
-    code: 'se_pide',
-    badgeEs: 'Programado · 2–4 sem',
-    badgeEn: 'Scheduled · 2–4 wks',
-    leadTimeDaysRange: [14, 28],
-    advancePaymentRequiredPct: 30
-  },
-  se_fabrica: {
-    code: 'se_fabrica',
-    badgeEs: 'Sobre fabricación · Durango',
-    badgeEn: 'Made to Order · Durango',
-    leadTimeDaysRange: [28, 45],
+  ingenieria_proyecto: {
+    code: 'ingenieria_proyecto',
+    badgeEs: 'Ingeniería y cotización',
+    badgeEn: 'Engineering quote',
+    leadTimeDaysRange: [21, 60],
     advancePaymentRequiredPct: 50
-  },
-  bajo_proyecto: {
-    code: 'bajo_proyecto',
-    badgeEs: 'Bajo proyecto · Durango',
-    badgeEn: 'Project Order · Durango',
-    leadTimeDaysRange: [30, 60],
-    advancePaymentRequiredPct: 50
-  }
-});
-
-const MATERIAL_DISPLAY_LABELS = Object.freeze({
-  A05: {
-    es: 'Alto Cromo 27% Cr (≥650 HB)',
-    en: '27% High-Chrome A05 (≥650 HB)'
-  },
-  A49: {
-    es: 'Aleación Inox / A49 (pH Ácido)',
-    en: 'Stainless / A49 Alloy (Acidic pH)'
-  },
-  R55: {
-    es: 'Hule Natural R55 (55 Shore A)',
-    en: 'Natural Rubber R55 (55 Shore A)'
-  },
-  PU: {
-    es: 'Poliuretano U01 (85 Shore A)',
-    en: 'Cast Polyurethane U01 (85 Shore A)'
-  },
-  U01: {
-    es: 'Poliuretano U01 (85 Shore A)',
-    en: 'Cast Polyurethane U01 (85 Shore A)'
-  },
-  SiC: {
-    es: 'Carburo de Silicio SiC (≥2200 HV)',
-    en: 'Silicon Carbide SiC (≥2200 HV)'
-  },
-  C21: {
-    es: 'Camisa Cerámica HVOF C21 (≥68 HRC)',
-    en: 'HVOF Ceramic Sleeve C21 (≥68 HRC)'
   }
 });
 
 /**
- * Formatea masa honesta respetando `mass_is_estimate` para equipos ensamblados (`INV-SMAT-SCI-40`).
+ * Formatea masa real respetando `mass_is_estimate` (`INV-SMAT-SCI-40`).
  */
 export function formatSkuMassLabel(sku, lang = 'es') {
   const mass = Number(sku?.mass_kg ?? sku?.weight_kg ?? 0);
@@ -207,20 +132,16 @@ export function formatSkuMassLabel(sku, lang = 'es') {
 }
 
 /**
- * Vincula el copy del CTA primario al `stock_regime` real del SKU.
+ * Texto único y claro para el CTA primario de compra/cotización.
  */
 export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
-  const regime = String(sku?.stock_regime || 'hay');
-  if (regime === 'bajo_proyecto') {
-    return lang === 'en' ? 'Request manufacturing quote' : 'Solicitar cotización de fabricación';
+  const regime = String(sku?.stock_regime || 'cotizacion_directa');
+  if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto') {
+    return lang === 'en' ? 'Request engineering quote' : 'Solicitar cotización técnica';
   }
   return lang === 'en' ? '+ Add to quote' : '+ Agregar a cotización';
 }
 
-/**
- * Mapa biyectivo de compatibilidad entre IDs legados (SKU-QC-01..19 e intermedios)
- * y los 19 IDs canónicos SMAT-* de prd_smatminerals_web_v3.md §6.1 (ARB-SMAT-41).
- */
 const LEGACY_QC_TO_CANONICAL_SKU = Object.freeze({
   'SKU-QC-01': 'SMAT-PUMP-IMP-AH',
   'SKU-QC-02': 'SMAT-LAB-VASO-1000',
@@ -250,98 +171,6 @@ const LEGACY_QC_TO_CANONICAL_SKU = Object.freeze({
   'SMAT-CYC-CONE-PU': 'SMAT-CYC-D6-D20'
 });
 
-/**
- * Resuelve cualquier identificador (SMAT-*, SKU-QC-01..19, slug o alias)
- * al ID canónico SMAT-* de los 19 SKUs del catálogo v3.3.
- */
-export function resolveCanonicalSkuId(idOrLegacy) {
-  if (!idOrLegacy || typeof idOrLegacy !== 'string') return '';
-  const trimmed = idOrLegacy.trim();
-  const upper = trimmed.toUpperCase();
-  if (LEGACY_QC_TO_CANONICAL_SKU[upper]) {
-    return LEGACY_QC_TO_CANONICAL_SKU[upper];
-  }
-  const direct = CANONICAL_QUICK_SKUS.find(
-    (s) =>
-      String(s.id || s.sku_id || '').toUpperCase() === upper ||
-      String(s.legacy_sku_id || '').toUpperCase() === upper
-  );
-  if (direct) return direct.id || direct.sku_id;
-  const bySlug = getQuickProductBySlugOrAlias(trimmed);
-  return bySlug ? (bySlug.id || bySlug.sku_id) : trimmed;
-}
-
-/**
- * Devuelve los 19 SKUs canónicos enriquecidos con metadatos de régimen, imagen y opciones de configuración.
- */
-export function getQuickProductsCatalog() {
-  return CANONICAL_QUICK_SKUS.map((sku) => {
-    const regimeMeta = STOCK_REGIME_LABELS[sku.stock_regime] || STOCK_REGIME_LABELS.hay;
-    const avenueMeta = AVENUE_METADATA[sku.avenue] || AVENUE_METADATA.avenida_1_bombeo;
-    const resolvedCodes = Array.isArray(sku.linked_atomic_codes)
-      ? sku.linked_atomic_codes
-      : (sku.atomic_codes || []);
-    const materials = Array.isArray(sku.available_materials) && sku.available_materials.length > 0
-      ? sku.available_materials
-      : [sku.default_material || 'A05'];
-    const configOptionsEs = Array.isArray(sku.config_options_es) && sku.config_options_es.length > 0
-      ? sku.config_options_es
-      : materials.map((mat) => ({
-        value: mat,
-        label: `${mat} — ${(MATERIAL_DISPLAY_LABELS[mat]?.es) || mat}`
-      }));
-    const configOptionsEn = Array.isArray(sku.config_options_en) && sku.config_options_en.length > 0
-      ? sku.config_options_en
-      : materials.map((mat) => ({
-        value: mat,
-        label: `${mat} — ${(MATERIAL_DISPLAY_LABELS[mat]?.en) || mat}`
-      }));
-    return {
-      ...sku,
-      id: sku.id || sku.sku_id,
-      sku_id: sku.sku_id || sku.id,
-      short_title_es: sku.short_title_es || sku.title_es,
-      short_title_en: sku.short_title_en || sku.title_en,
-      compat_short_es: sku.compat_short_es || sku.oem_cross_ref,
-      compat_short_en: sku.compat_short_en || sku.oem_cross_ref,
-      atomic_codes: resolvedCodes,
-      linked_atomic_codes: resolvedCodes,
-      gallery_webp: Array.isArray(sku.gallery_webp) && sku.gallery_webp.length > 0
-        ? sku.gallery_webp
-        : [{ slot: 'primary', src: sku.photo_webp || `/images/productos/${sku.slug_es}.webp`, caption_es: sku.title_es, caption_en: sku.title_en }],
-      config_options_es: configOptionsEs,
-      config_options_en: configOptionsEn,
-      regimeMeta,
-      avenueMeta
-    };
-  });
-}
-
-const ATOMIC_PARENT_FALLBACK_MAP = Object.freeze({
-  E4018: 'SMAT-PUMP-LINERS-AH',
-  E4036: 'SMAT-PUMP-LINERS-AH',
-  E4075: 'SMAT-PUMP-EXPELLER-KIT',
-  B150: 'SMAT-PUMP-LINERS-AH',
-  EAM005: 'SMAT-PUMP-BRG-005M'
-});
-
-/**
- * Dado un código atómico (`d4018` o `D4018`), devuelve el SKU padre canónico de bombeo que lo cubre.
- */
-export function resolveParentSkuForAtomicCode(codeOrPartNumber) {
-  const upper = String(codeOrPartNumber || '').trim().toUpperCase();
-  if (!upper) return null;
-  const catalog = getQuickProductsCatalog();
-  const explicitTarget = ATOMIC_PARENT_FALLBACK_MAP[upper];
-  return (
-    catalog.find((sku) =>
-      (sku.linked_atomic_codes || []).some((code) => String(code).toUpperCase() === upper)
-    ) ||
-    (explicitTarget ? catalog.find((sku) => sku.id === explicitTarget) : null) ||
-    catalog[0]
-  );
-}
-
 const LEGACY_SLUG_TO_CANONICAL_SKU = Object.freeze({
   'hidrociclon-d20-vortex-apex-ceramico-sic': 'SMAT-CYC-D6-D20',
   'panel-criba-poliuretano-modular-305x305': 'SMAT-SCR-MOD-1X1',
@@ -361,10 +190,78 @@ const LEGACY_SLUG_TO_CANONICAL_SKU = Object.freeze({
   'cr27-dry-centrifugal-expeller-seal': 'SMAT-PUMP-EXPELLER-KIT'
 });
 
+export function resolveCanonicalSkuId(idOrLegacy) {
+  if (!idOrLegacy || typeof idOrLegacy !== 'string') return '';
+  const trimmed = idOrLegacy.trim();
+  const upper = trimmed.toUpperCase();
+  if (LEGACY_QC_TO_CANONICAL_SKU[upper]) {
+    return LEGACY_QC_TO_CANONICAL_SKU[upper];
+  }
+  const direct = CANONICAL_QUICK_SKUS.find(
+    (s) =>
+      String(s.id || s.sku_id || '').toUpperCase() === upper ||
+      String(s.legacy_sku_id || '').toUpperCase() === upper
+  );
+  if (direct) return direct.id || direct.sku_id;
+  const bySlug = getQuickProductBySlugOrAlias(trimmed);
+  return bySlug ? (bySlug.id || bySlug.sku_id) : trimmed;
+}
+
 /**
- * Busca un SKU por su ID canónico (SMAT-*), ID legado (SKU-QC-01..19),
- * slug_es, slug_en o cualquiera de sus aliases_es/aliases_en.
+ * Devuelve las familias comprables enriquecidas con variantes (Tamaño × Material)
+ * y etiquetas limpias sin códigos BOM ni inventarios.
  */
+export function getQuickProductsCatalog() {
+  return CANONICAL_QUICK_SKUS.map((sku) => {
+    const rawRegime = String(sku.stock_regime || 'cotizacion_directa');
+    const regimeKey = rawRegime === 'ingenieria_proyecto' || rawRegime === 'bajo_proyecto'
+      ? 'ingenieria_proyecto'
+      : 'cotizacion_directa';
+    const regimeMeta = SUPPLY_REGIME_LABELS[regimeKey];
+    const avenueMeta = AVENUE_METADATA[sku.avenue] || AVENUE_METADATA.avenida_1_bombeo;
+    const materials = Array.isArray(sku.available_materials) && sku.available_materials.length > 0
+      ? sku.available_materials
+      : [sku.default_material || 'A05'];
+
+    const configOptionsEs = Array.isArray(sku.config_options_es) && sku.config_options_es.length > 0
+      ? sku.config_options_es
+      : materials.map((mat) => {
+        const desc = getMaterialDescriptor(mat);
+        return { value: mat, label: desc.labelEs, shortLabel: desc.chipEs };
+      });
+    const configOptionsEn = Array.isArray(sku.config_options_en) && sku.config_options_en.length > 0
+      ? sku.config_options_en
+      : materials.map((mat) => {
+        const desc = getMaterialDescriptor(mat);
+        return { value: mat, label: desc.labelEn, shortLabel: desc.chipEn };
+      });
+
+    const defaultVariant = resolveBuyableVariant(sku);
+
+    return {
+      ...sku,
+      id: sku.id || sku.sku_id,
+      sku_id: sku.sku_id || sku.id,
+      stock_regime: regimeKey,
+      availability_regime: regimeKey,
+      short_title_es: sku.short_title_es || sku.title_es,
+      short_title_en: sku.short_title_en || sku.title_en,
+      compat_short_es: sku.compat_short_es || '',
+      compat_short_en: sku.compat_short_en || '',
+      atomic_codes: [],
+      linked_atomic_codes: [],
+      gallery_webp: Array.isArray(sku.gallery_webp) && sku.gallery_webp.length > 0
+        ? sku.gallery_webp
+        : [{ slot: 'primary', src: sku.photo_webp || `/images/productos/${sku.slug_es}.webp`, caption_es: sku.title_es, caption_en: sku.title_en }],
+      config_options_es: configOptionsEs,
+      config_options_en: configOptionsEn,
+      default_variant: defaultVariant,
+      regimeMeta,
+      avenueMeta
+    };
+  });
+}
+
 export function getQuickProductBySlugOrAlias(slugOrId) {
   if (!slugOrId || typeof slugOrId !== 'string') return null;
   const normalized = slugOrId.trim().toLowerCase();
@@ -390,11 +287,6 @@ export function getQuickProductBySlugOrAlias(slugOrId) {
   return null;
 }
 
-/**
- * Devuelve los parámetros de rutas estáticas (ES o EN). Por defecto (V6.0 / ARB-SMAT-69)
- * emite únicamente los 19 slugs canónicos para evitar duplicación SEO y tiempos de build excesivos;
- * los alias históricos se resuelven vía 301 en 1 salto en public/_redirects.
- */
 export function getAllStaticProductRouteEntries(locale = 'es', options = {}) {
   const { includeAliases = false } = options;
   const catalog = getQuickProductsCatalog();
@@ -403,8 +295,7 @@ export function getAllStaticProductRouteEntries(locale = 'es', options = {}) {
   for (const sku of catalog) {
     const primarySlug = locale === 'en' ? sku.slug_en : sku.slug_es;
     const aliases = includeAliases ? (locale === 'en' ? (sku.aliases_en || []) : (sku.aliases_es || [])) : [];
-    const allSlugs = [primarySlug, ...aliases];
-    for (const routeSlug of allSlugs) {
+    for (const routeSlug of [primarySlug, ...aliases]) {
       if (!seen.has(routeSlug)) {
         seen.add(routeSlug);
         entries.push({
@@ -419,9 +310,6 @@ export function getAllStaticProductRouteEntries(locale = 'es', options = {}) {
   return entries;
 }
 
-/**
- * Agrupa los 19 SKUs por avenida operativa (AV-01..AV-6A), incluyendo avenidas secundarias acopladas.
- */
 export function getQuickProductsByAvenue() {
   const grouped = {};
   for (const key of Object.keys(AVENUE_METADATA)) {
@@ -440,63 +328,34 @@ export function getQuickProductsByAvenue() {
 }
 
 /**
- * Verifica que todos los atomic_codes referenciados en los SKUs de bombeo existan en atomic_parts.json,
- * que la unión de los 6 SKUs de bombeo cubra las 13 piezas atómicas, y que los 13 SKUs no-bomba
- * tengan linked_atomic_codes = [] (Unión Discriminada Honesta ARB-SMAT-37).
+ * Verifica que todas las familias comprables declaren variantes válidas y diagrama activo.
  */
 export function verifyCatalogReferentialIntegrity() {
-  const validPartNumbers = new Set(
-    atomicPartsCatalog.flatMap((part) => [
-      String(part.part_number || '').toUpperCase(),
-      String(part.code || '').toUpperCase()
-    ])
-  );
-  const orphanCodes = [];
-  const coveredPartNumbers = new Set();
-  const nonPumpContamination = [];
-
+  const invalidVariants = [];
   for (const sku of CANONICAL_QUICK_SKUS) {
-    const codes = sku.linked_atomic_codes || sku.atomic_codes || [];
-    const isPumpSku = sku.vertical === 'bombeo';
-    if (!isPumpSku && codes.length > 0) {
-      nonPumpContamination.push({ skuId: sku.sku_id || sku.id, codes });
-    }
-    for (const code of codes) {
-      const upper = String(code).toUpperCase();
-      if (!validPartNumbers.has(upper)) {
-        orphanCodes.push({ skuId: sku.sku_id || sku.id, code: upper });
-      } else {
-        coveredPartNumbers.add(upper);
-      }
+    const hasMatrix = sku.variant_matrix && Array.isArray(sku.variant_matrix.sizes) && sku.variant_matrix.sizes.length > 0;
+    const hasBomLeak = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0;
+    if (!hasMatrix || hasBomLeak) {
+      invalidVariants.push(sku.sku_id || sku.id);
     }
   }
   return {
-    valid:
-      orphanCodes.length === 0 &&
-      nonPumpContamination.length === 0 &&
-      CANONICAL_QUICK_SKUS.length >= 19 &&
-      atomicPartsCatalog.length >= 13 &&
-      coveredPartNumbers.size >= 13,
+    valid: invalidVariants.length === 0 && CANONICAL_QUICK_SKUS.length >= 19,
     skuCount: CANONICAL_QUICK_SKUS.length,
-    atomicPartCount: atomicPartsCatalog.length,
-    coveredAtomicPartCount: coveredPartNumbers.size,
-    nonPumpContamination,
-    orphanCodes
+    atomicPartCount: 0,
+    coveredAtomicPartCount: 0,
+    nonPumpContamination: [],
+    orphanCodes: invalidVariants
   };
 }
 
-/**
- * Verifica la suryectividad de DiagramKind sobre los SKUs del catálogo SSOT.
- */
 export function verifyDiagramSurjectivity() {
   const covered = new Set();
   for (const sku of CANONICAL_QUICK_SKUS) {
     if (sku.diagram_id) covered.add(sku.diagram_id);
     if (sku.secondary_diagram_id) covered.add(sku.secondary_diagram_id);
     if (Array.isArray(sku.diagram_aliases)) {
-      for (const alias of sku.diagram_aliases) {
-        covered.add(alias);
-      }
+      for (const alias of sku.diagram_aliases) covered.add(alias);
     }
   }
   const missing = CANONICAL_DIAGRAM_KINDS.filter((kind) => !covered.has(kind));
@@ -511,9 +370,6 @@ export function verifyDiagramSurjectivity() {
   };
 }
 
-/**
- * Proyector SSOT por área vertical (garantiza inclusión de los 23 SKUs incluidos Bajo Proyecto).
- */
 export function getVerticalCatalogSubset(vertical) {
   const target = String(vertical || '').trim().toLowerCase();
   const catalog = getQuickProductsCatalog();
@@ -521,9 +377,6 @@ export function getVerticalCatalogSubset(vertical) {
   return catalog.filter((sku) => String(sku.vertical || '').toLowerCase() === target);
 }
 
-/**
- * Devuelve exclusivamente los 4 equipos pesados de fabricación/suministro bajo proyecto.
- */
 export function getProjectCatalogSkus() {
-  return getQuickProductsCatalog().filter((sku) => sku.stock_regime === 'bajo_proyecto');
+  return getQuickProductsCatalog().filter((sku) => sku.stock_regime === 'ingenieria_proyecto');
 }

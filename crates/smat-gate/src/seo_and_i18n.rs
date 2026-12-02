@@ -121,47 +121,27 @@ pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), Str
         ));
     }
 
-    let atomic_raw =
-        fs::read_to_string(site_root.join("data/atomic_parts.json")).map_err(|e| e.to_string())?;
-    let atomic_val: serde_json::Value =
-        serde_json::from_str(&atomic_raw).map_err(|e| e.to_string())?;
-    let parts_count = atomic_val
-        .get("parts")
-        .and_then(|p| p.as_array())
-        .map(|a| a.len())
-        .or_else(|| atomic_val.as_array().map(|a| a.len()))
-        .or_else(|| atomic_val.get("atoms").and_then(|v| v.as_array()).map(|a| a.len()))
-        .or_else(|| atomic_val.as_object().map(|o| o.len()))
-        .unwrap_or(0);
-    if parts_count < 13 {
-        return Err(format!("Faltan piezas atomicas canonicas (<13): {}", parts_count));
+    for forbidden in ["data/atomic_parts.json", "data/bom_catalog.json", "data/physical_bom_curation.json"] {
+        if site_root.join(forbidden).exists() {
+            return Err(format!("Zero-BOM V15.0: archivo retirado aun presente: {}", forbidden));
+        }
     }
 
-    let bom_path = site_root.join("data/bom_catalog.json");
-    if bom_path.exists() {
-        let bom_raw = fs::read_to_string(&bom_path).map_err(|e| e.to_string())?;
-        let bom_val: serde_json::Value =
-            serde_json::from_str(&bom_raw).map_err(|e| format!("bom_catalog.json invalido: {}", e))?;
-        let atoms = bom_val
-            .get("atoms")
-            .and_then(|v| v.as_array())
-            .ok_or("data/bom_catalog.json debe exponer arreglo atoms")?;
-        if atoms.len() < 13 {
-            return Err(format!("bom_catalog.json requiere >= 13 atomos (hay {})", atoms.len()));
-        }
-        for atom in atoms {
-            let zone = atom.get("zone").and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
-            let mat = atom.get("material_code").and_then(|v| v.as_str()).unwrap_or("").to_uppercase();
-            let part_name = atom.get("es_label").and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
-            if (zone.contains("sello") || part_name.contains("expeller") || part_name.contains("expulsor"))
-                && (mat == "R55" || mat == "PU" || mat == "U01")
-                && (part_name.contains("expeller") || part_name.contains("expulsor"))
-            {
-                return Err(format!(
-                    "Violacion matriz Material x Pieza: Expeller/Ring '{}' no puede ser elastomero '{}'",
-                    part_name, mat
-                ));
-            }
+    let redirects_path = site_root.join("public/_redirects");
+    if redirects_path.exists() {
+        let redirects_raw = fs::read_to_string(&redirects_path).map_err(|e| e.to_string())?;
+        let retired_301_count = redirects_raw
+            .lines()
+            .filter(|l| {
+                let t = l.trim();
+                (t.starts_with("/catalogo/") || t.starts_with("/en/catalog/")) && t.ends_with("301")
+            })
+            .count();
+        if retired_301_count < 36 {
+            return Err(format!(
+                "public/_redirects requiere >= 36 reglas 301 de 1 salto para rutas BOM retiradas (hay {})",
+                retired_301_count
+            ));
         }
     }
 
@@ -242,20 +222,13 @@ pub fn verify_catalog_mining_groups_and_webp(site_root: &Path) -> Result<(), Str
         return Err("Manifiesto V7.0 debe garantizar cross_folder_sha256_clones == 0".to_string());
     }
 
-    let partes_dir = site_root.join("public/images/partes");
-    let mut partes_webp = 0usize;
-    if partes_dir.is_dir() {
-        for entry in fs::read_dir(&partes_dir).map_err(|e| e.to_string())?.flatten() {
-            if entry.file_name().to_string_lossy().ends_with(".webp") {
-                partes_webp += 1;
-            }
+    if site_root.join("public/images/partes").exists() {
+        let has_part_webp = fs::read_dir(site_root.join("public/images/partes"))
+            .map(|rd| rd.flatten().any(|e| e.file_name().to_string_lossy().ends_with(".webp")))
+            .unwrap_or(false);
+        if has_part_webp {
+            return Err("Zero-BOM V15.0: public/images/partes/*.webp debe permanecer purgado".to_string());
         }
-    }
-    if partes_webp < 13 {
-        return Err(format!(
-            "V7.0 requiere >= 13 fotos reales .webp en public/images/partes (hay {})",
-            partes_webp
-        ));
     }
 
     for retired in [

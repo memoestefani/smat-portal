@@ -387,7 +387,7 @@ export function computeSelectionOrderCodeHash(payload = {}) {
 export { calculateUrethaneScreenPartitionWeibull, calculateFlotationGorainKineticRate } from './mechanicalAndSeparationEngine.js';
 export { evaluateCentrifugalSealPressureBalance } from './pumpingSealAndTribologyCalculators.js';
 export { MARCY_STANDARD_RINGS, ASTM_E11_SIEVE_TABLE, selectOptimalMaterial, calculateMarcyScaleReading, calculateGyMinimumSampleMass, recommendAstmSieveSeries, WET_END_MATERIAL_MATRIX, WET_END_MATERIAL_KITS } from './tribologyAndCompatibilityEngine.js';
-export const PART_ROLE_MATERIAL_MATRIX = Object.freeze({
+const PART_ROLE_MATERIAL_MATRIX = Object.freeze({
   expeller: ['A05', 'A49', 'D21'],
   expeller_ring: ['A05', 'A49', 'D21'],
   volute: ['A05', 'A49'],
@@ -410,7 +410,7 @@ export const PART_ROLE_MATERIAL_MATRIX = Object.freeze({
  * @param {string} materialCode
  * @returns {boolean}
  */
-export function isValidMaterialForPartRole(partRole = '', materialCode = '') {
+function isValidMaterialForPartRole(partRole = '', materialCode = '') {
   const role = String(partRole || '').trim().toLowerCase();
   const mat = String(materialCode || '').trim().toUpperCase();
   const allowed = PART_ROLE_MATERIAL_MATRIX[role];

@@ -140,7 +140,11 @@ const graphNodes: Record<string, unknown>[] = [
 ];
 
 if (productSchema && typeof productSchema === 'object') {
-  graphNodes.push(productSchema);
+  const sanitizedProduct = JSON.parse(JSON.stringify(productSchema));
+  if (sanitizedProduct?.offers?.availability === 'https://schema.org/InStock') {
+    sanitizedProduct.offers.availability = 'https://schema.org/OnlineOnly';
+  }
+  graphNodes.push(sanitizedProduct);
 }
 
 const schemaOrgData = {

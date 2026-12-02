@@ -72,10 +72,10 @@
       "summary_en": "Engineering guide to select High Chrome A05 (>=650 HB) vs Natural Rubber R55, manage impeller tip speed at high altitude (1,800–2,400 m ASL), and preserve axial clearance without cavitation.",
       "mineralogy_es": "Sulfuros polimetálicos con alto contenido de pirita y cuarzo abrasivo (d80 entre 75 y 300 micras, pH 7.5–9.5).",
       "mineralogy_en": "Polymetallic sulfide ores rich in abrasive quartz and pyrite (d80 75 to 300 microns, pH 7.5–9.5).",
-      "failure_mechanism_es": "Erosión por corte y recirculación turbulenta entre el impulsor E4147 y el cuello de succión E4083 cuando el claro frontal supera 2.0 mm, amplificada por menor NPSHa en sierra.",
-      "failure_mechanism_en": "Cutting erosion and front-shroud recirculation between the E4147 impeller and E4083 throatbush once axial clearance exceeds 2.0 mm, compounded by lower barometric NPSHa.",
-      "alloy_recommendation_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A, ≥650 HB) en descarga de molino gruesa; combinación híbrida con plato trasero R55 E4132 en alimentación secundaria a ciclones.",
-      "alloy_recommendation_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A, >=650 HB) on primary mill discharge; hybrid R55 rear liner E4132 on secondary cyclone feed.",
+      "failure_mechanism_es": "Erosión por corte y recirculación turbulenta entre el impulsor y el cuello de succión cuando el claro frontal supera 2.0 mm, amplificada por menor NPSHa en sierra.",
+      "failure_mechanism_en": "Cutting erosion and front-shroud recirculation between the impeller and suction throatbush once axial clearance exceeds 2.0 mm, compounded by lower barometric NPSHa.",
+      "alloy_recommendation_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A, ≥650 HB) en descarga de molino gruesa; combinación híbrida con plato trasero en Hule R55 para alimentación a ciclones.",
+      "alloy_recommendation_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A, >=650 HB) on primary mill discharge; hybrid R55 rubber rear liner configuration on cyclone feed.",
       "transit_es": "Despacho desde Durango en 12 a 24 horas hacia Fresnillo, Sombrerete, San Dimas y Velardeña.",
       "transit_en": "Dispatched from Durango within 12 to 24 hours to Fresnillo, Sombrerete, San Dimas, and Velardena.",
       "rows": [
@@ -100,9 +100,9 @@
       ],
       "linked_products": [
         { "href_es": "/productos/lote-humedo-554-bomba-ah/", "href_en": "/en/products/slurry-pump-554-wet-end-lot/", "label_es": "Lote Húmedo 5-5-4 Serie AH", "label_en": "5-5-4 Wet-End Wear Lot" },
-        { "href_es": "/catalogo/e4147/", "href_en": "/en/catalog/e4147/", "label_es": "Impulsor E4147 (6x4 A05)", "label_en": "Impeller E4147 (6x4 A05)" },
-        { "href_es": "/catalogo/e4083/", "href_en": "/en/catalog/e4083/", "label_es": "Cuello de Succión E4083", "label_en": "Throatbush E4083" },
-        { "href_es": "/catalogo/d3147/", "href_en": "/en/catalog/d3147/", "label_es": "Impulsor D3147 (4x3 A05)", "label_en": "Impeller D3147 (4x3 A05)" }
+        { "href_es": "/productos/impulsor-bomba-lodos-serie-ah/", "href_en": "/en/products/slurry-pump-impeller-ah/", "label_es": "Impulsor 5 Álabes (Alto Cromo / R55)", "label_en": "5-Vane Slurry Impeller (A05 / R55)" },
+        { "href_es": "/productos/lainas-succion-y-platos-ah/", "href_en": "/en/products/slurry-pump-throatbush-liners/", "label_es": "Cuello de Succión y Volutas", "label_en": "Throatbush & Volute Liners" },
+        { "href_es": "/cotizar/", "href_en": "/en/quote/", "label_es": "Cotizar código específico en privado", "label_en": "Quote specific part number privately" }
       ]
     },
     {
@@ -116,10 +116,10 @@
       "summary_en": "Selection criteria for high-flow 8x6 pump trains, roping prevention in D15/D20 hydrocyclone nests, and monolithic Silicon Carbide (SiC) inserts.",
       "mineralogy_es": "Pórfidos cupríferos y molibdeno con alta carga volumétrica de arenas sílicas (50–65% sólidos en peso, pH ácido a neutro según circuito).",
       "mineralogy_en": "Copper-molybdenum porphyries carrying high silica sand loadings (50–65% solids by weight across neutral to acidic circuits).",
-      "failure_mechanism_es": "Desgaste acelerado de álabes en periferia de impulsores 8x6 (F6147), pérdida de presión en alimentación a hidrociclones (< 8 psi) y erosión prematura de boquillas ápex.",
-      "failure_mechanism_en": "Accelerated vane-tip erosion on 8x6 impellers (F6147), pressure drop on cyclone headers (< 8 psi), and premature apex spigot wear leading to roping.",
-      "alloy_recommendation_es": "Impulsor F6147 en Cr27 A05 con refuerzo periférico junto a boquillas ápex y vortex en carburo de silicio SiC (≥2200 HV) y cartuchos de rodamientos SAE 4140 con sellos laberinto.",
-      "alloy_recommendation_en": "F6147 high-chrome A05 impeller with reinforced vane tips paired with monolithic SiC cyclone apex spigots (>=2200 HV) and SAE 4140 bearing cartridges.",
+      "failure_mechanism_es": "Desgaste acelerado de álabes en periferia de impulsores de gran caudal (8x6), pérdida de presión en alimentación a hidrociclones (< 8 psi) y erosión prematura de boquillas ápex.",
+      "failure_mechanism_en": "Accelerated vane-tip erosion on high-flow 8x6 impellers, pressure drop on cyclone headers (< 8 psi), and premature apex spigot wear leading to roping.",
+      "alloy_recommendation_es": "Impulsor 8x6 en Cr27 A05 con refuerzo periférico junto a boquillas ápex y vortex en carburo de silicio SiC (≥2200 HV) y cartuchos de rodamientos SAE 4140 con sellos laberinto.",
+      "alloy_recommendation_en": "8x6 high-chrome A05 impeller with reinforced vane tips paired with monolithic SiC cyclone apex spigots (>=2200 HV) and SAE 4140 bearing cartridges.",
       "transit_es": "Flete terrestre consolidado o dedicado Durango–Mazatlán–Hermosillo/Cananea/Caborca en 36 a 48 horas.",
       "transit_en": "Overland consolidated or dedicated flatbed Durango–Sonora within 36 to 48 hours.",
       "rows": [
@@ -143,8 +143,8 @@
         }
       ],
       "linked_products": [
-        { "href_es": "/catalogo/f6147/", "href_en": "/en/catalog/f6147/", "label_es": "Impulsor F6147 (8x6 A05)", "label_en": "Impeller F6147 (8x6 A05)" },
-        { "href_es": "/productos/paquete-casado-bomba-hidrociclon/", "href_en": "/en/products/coupled-pump-hydrocyclone-package/", "label_es": "Paquete Casado Bomba + Hidrociclón", "label_en": "Coupled Pump + Hydrocyclone Package" },
+        { "href_es": "/productos/impulsor-bomba-lodos-serie-ah/", "href_en": "/en/products/slurry-pump-impeller-ah/", "label_es": "Impulsor Alto Cromo A05 (3x2 a 10x8)", "label_en": "High-Chrome A05 Impeller (3x2 to 10x8)" },
+        { "href_es": "/productos/cartucho-rodamientos-005m/", "href_en": "/en/products/bearing-cartridge-assembly-005m/", "label_es": "Cartucho de Rodamientos SAE 4140", "label_en": "SAE 4140 Bearing Cartridge" },
         { "href_es": "/productos/hidrociclon-completo-y-boquillas-d6-d20/", "href_en": "/en/products/hydrocyclone-assembly-and-spigots-d6-d20/", "label_es": "Hidrociclones y Ápex SiC D6–D20", "label_en": "Hydrocyclones & SiC Apex D6–D20" },
         { "href_es": "/productos/mallas-finas-uretano-th48-30/", "href_en": "/en/products/high-frequency-urethane-screens-th48-30/", "label_es": "Mallas Uretano TH48-30", "label_en": "TH48-30 Urethane Screens" }
       ]
@@ -156,16 +156,16 @@
       "district_label_en": "Chihuahua · Sumps & Flushless Seals",
       "title_es": "Bombas Verticales de Cárcamo y Sellado Centrífugo en Seco para Plantas de Chihuahua",
       "title_en": "Cantilever Sump Pumps & Flushless Dynamic Seals for Chihuahua Polymetallic Plants",
-      "summary_es": "Cómo eliminar quemaduras de bombas sumergibles en pisos de molienda y reducir el consumo de agua limpia en estopas mediante expulsores centrífugos D4028/D4029.",
-      "summary_en": "How to eliminate submersible pump burnouts in grinding sumps and save gland water using flushless D4028/D4029 centrifugal expeller seals.",
+      "summary_es": "Cómo eliminar quemaduras de bombas sumergibles en pisos de molienda y reducir el consumo de agua limpia en estopas mediante expulsores centrífugos secos.",
+      "summary_en": "How to eliminate submersible pump burnouts in grinding sumps and save gland water using flushless centrifugal expeller seals.",
       "mineralogy_es": "Plomo, zinc, plata y cobre con derrames intermitentes de alta densidad en cárcamos de flotación y molienda (Parral, Santa Bárbara, Sierra).",
       "mineralogy_en": "Lead, zinc, silver, and copper with intermittent high-density floor spills in grinding and flotation sumps.",
       "failure_mechanism_es": "Atascos por sedimentación de arenas gruesas en cárcamos y dilución indeseada de pulpa hacia celdas #18 SP / #24 cuando falla el agua de sello.",
       "failure_mechanism_en": "Sump sanding failures and unintended flotation pulp dilution when external gland seal water fluctuates.",
-      "alloy_recommendation_es": "Bomba vertical en voladizo SP (cero rodamientos sumergidos) y kits de sellado seco dinámico D4028 + D4029 + camisa protectora D075C21/E4075.",
-      "alloy_recommendation_en": "Cantilever vertical sump pump SP (zero submerged bearings) plus D4028 + D4029 dry expeller kits with D075C21/E4075 shaft sleeves.",
-      "transit_es": "Despacho carretero Durango–Parral–Chihuahua en 24 a 36 horas con inventario en piso Durango.",
-      "transit_en": "Durango–Parral–Chihuahua road transit within 24 to 36 hours from Durango stock.",
+      "alloy_recommendation_es": "Bomba vertical en voladizo SP (cero rodamientos sumergidos) y kits de sellado seco dinámico con expulsor, anillo y camisa protectora de flecha HVOF.",
+      "alloy_recommendation_en": "Cantilever vertical sump pump SP (zero submerged bearings) plus dry centrifugal expeller kits with HVOF ceramic shaft sleeves.",
+      "transit_es": "Despacho carretero Durango–Parral–Chihuahua en 24 a 36 horas con atención directa desde Durango.",
+      "transit_en": "Durango–Parral–Chihuahua road transit within 24 to 36 hours dispatched directly from Durango.",
       "rows": [
         {
           "param_es": "Consumo externo de agua en sello seco",
@@ -176,8 +176,8 @@
         {
           "param_es": "Protección térmica y abrasiva de flecha",
           "param_en": "Shaft sleeve surface hardness",
-          "value_es": "Camisa D075C21 >= 68 HRC (HVOF) o E4075",
-          "value_en": "D075C21 >= 68 HRC (HVOF) or E4075"
+          "value_es": "Camisa cerámica HVOF >= 68 HRC o Acero Inox 420",
+          "value_en": "HVOF ceramic sleeve >= 68 HRC or 420 Stainless"
         },
         {
           "param_es": "Mecanismos de flotación compatibles",
@@ -188,9 +188,9 @@
       ],
       "linked_products": [
         { "href_es": "/productos/bomba-vertical-lodos-sumidero-sp/", "href_en": "/en/products/vertical-cantilever-sump-slurry-pump/", "label_es": "Bomba Vertical Sumidero SP", "label_en": "Vertical Sump Pump SP" },
-        { "href_es": "/productos/kit-sellado-seco-expeller-ah/", "href_en": "/en/products/expeller-centrifugal-dry-seal-kit/", "label_es": "Kit Sellado Seco Expulsor", "label_en": "Centrifugal Dry Expeller Kit" },
-        { "href_es": "/catalogo/d075c21/", "href_en": "/en/catalog/d075c21/", "label_es": "Camisa Cerámica D075C21", "label_en": "Shaft Sleeve D075C21" },
-        { "href_es": "/productos/mecanismo-suspendido-flotacion-18sp/", "href_en": "/en/products/suspended-flotation-mechanism-18sp/", "label_es": "Mecanismo Flotación #18 SP", "label_en": "#18 SP Flotation Mechanism" }
+        { "href_es": "/productos/kit-sellado-seco-expeller-ah/", "href_en": "/en/products/expeller-centrifugal-dry-seal-kit/", "label_es": "Kit Sellado Seco Expulsor + Camisa", "label_en": "Centrifugal Dry Expeller & Sleeve Kit" },
+        { "href_es": "/productos/mecanismo-suspendido-flotacion-18sp/", "href_en": "/en/products/suspended-flotation-mechanism-18sp/", "label_es": "Mecanismo Flotación #18 SP", "label_en": "#18 SP Flotation Mechanism" },
+        { "href_es": "/cotizar/", "href_en": "/en/quote/", "label_es": "Cotizar código específico en privado", "label_en": "Quote specific part number privately" }
       ]
     },
     {

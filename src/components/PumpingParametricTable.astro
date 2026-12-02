@@ -1,5 +1,4 @@
 ---
-import atomicParts from '../../data/atomic_parts.json';
 import rolesData from '../../data/roles.json';
 import { buildCatalogFacetedViewModel } from '../scripts/catalogFacetedViewModel.js';
 
@@ -9,7 +8,7 @@ interface Props {
 
 const { locale = 'es' } = Astro.props;
 const isEs = locale === 'es';
-const { seriesRows } = buildCatalogFacetedViewModel({ atomicParts, rolesData, locale });
+const { seriesRows } = buildCatalogFacetedViewModel({ rolesData, locale });
 ---
 
 <div class="catalog-table-wrap" id={isEs ? 'tabla-parametrica' : 'parametric-table'}>

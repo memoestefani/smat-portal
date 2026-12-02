@@ -128,7 +128,7 @@
       "link_mode": "hardlink"
     },
     {
-      "clean_file": "tamizador_cilindros_soporte_lab.jpg",
+      "clean_file": "filtro_batch_cilindros_soporte_lab.jpg",
       "source_root": "memo",
       "source_rel_path": "04_fototeca_de_productos/04_piezas_y_stock_almacen/IMG_3858.jpg",
       "source_sha256": "fba85e4474a4e40761f2549700d54e14e5e480461cfe065f66bd33a13a953a7e",

@@ -1,8 +1,29 @@
 /**
- * SMAT MINERALS - Google Apps Script Lead Intake Webhook
+ * SMAT MINERALS - Google Apps Script Lead Intake Webhook (`SLICE-V15A-14`)
  * Archivo: tools/google_apps_script/Code.gs
- * Versión: 3.1 (Pipeline Transaccional Completo + Memoria Hidráulica Durand + TCO + Piezas Atómicas + 9 Campos de Ingeniería)
+ * Versión: 4.0 (Rate Limit CacheService 4 cubetas + Deduplicación idempotency_key 600s + lista_partidas_privada + JSON code === 200)
  */
+
+var RATE_LIMIT_BUCKETS = [
+  { key: "rl_1m", ttlSec: 60, maxHits: 12 },
+  { key: "rl_5m", ttlSec: 300, maxHits: 40 },
+  { key: "rl_1h", ttlSec: 3600, maxHits: 180 },
+  { key: "rl_24h", ttlSec: 86400, maxHits: 1200 }
+];
+
+function checkRateLimitBuckets(cache) {
+  if (!cache) return { allowed: true };
+  for (var i = 0; i < RATE_LIMIT_BUCKETS.length; i++) {
+    var bucket = RATE_LIMIT_BUCKETS[i];
+    var rawCount = cache.get(bucket.key);
+    var count = rawCount ? parseInt(rawCount, 10) : 0;
+    if (count >= bucket.maxHits) {
+      return { allowed: false, bucket: bucket.key, retryAfterSec: bucket.ttlSec };
+    }
+    cache.put(bucket.key, String(count + 1), bucket.ttlSec);
+  }
+  return { allowed: true };
+}
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -27,12 +48,41 @@ function doPost(e) {
     }
     var data = params;
 
-    // 1. TRAMPA HONEYPOT ANTI-SPAM (Decisión 8-A / GOLD-121)
+    // 1. Trampa honeypot anti-spam
     if (data.website && String(data.website).trim().length > 0) {
       return ContentService.createTextOutput(JSON.stringify({
         status: "ok",
         code: 200,
         message: "Request accepted"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    var cache = CacheService.getScriptCache();
+
+    // 2. Deduplicacion idempotente por huella SHA-256 (`TTL 600 s`)
+    var idempotencyKey = String(data.idempotency_key || "").trim();
+    if (cache && idempotencyKey) {
+      var cachedFolio = cache.get("idem_" + idempotencyKey);
+      if (cachedFolio) {
+        return ContentService.createTextOutput(JSON.stringify({
+          status: "ok",
+          code: 200,
+          folio: cachedFolio,
+          duplicate: true,
+          message: "Duplicate submission deduplicated"
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    // 3. Rate limiting por 4 cubetas temporales en CacheService
+    var rateCheck = checkRateLimitBuckets(cache);
+    if (!rateCheck.allowed) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "rate_limited",
+        code: 429,
+        bucket: rateCheck.bucket,
+        retry_after_sec: rateCheck.retryAfterSec,
+        message: "Rate limit exceeded"
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -42,46 +92,16 @@ function doPost(e) {
     if (!sheet) {
       sheet = ss.insertSheet("LEADS");
       var headers = [
-        'created_at',
-        'folio',
-        'urgencia',
-        'puerta_interna',
-        'nombre',
-        'empresa',
-        'telefono',
-        'correo',
-        'equipo_solicitado',
-        'codigo_smat',
-        'codigo_pieza_atomica',
-        'referencia_cliente',
-        'medidas_flexometro',
-        'perfil_pulpa_mina',
-        'memoria_hidraulica_durand',
-        'proyeccion_tco',
-        'material_bombeo',
-        'arreglo_transmision',
-        'estacion_armado',
-        'peso_pieza_kg',
-        'claro_axial_mm',
-        'perdida_eficiencia_vol_pct',
-        'velocidad_periferica_u2_ms',
-        'rpm_bomba_n2',
-        'carga_radial_fr_kn',
-        'inmunidad_sumidero',
-        'dictamen_estructural',
-        'vida_rodamiento_l10h',
-        'derating_eficiencia_er',
-        'vida_estimada_impulsor_h',
-        'perdida_npsh_altitud_m',
-        'derating_motor_iec',
-        'multiplicador_motor_altitud',
-        'perdida_margen_vc_pct',
-        'clasificacion_compuerta',
-        'memoria_metrologica',
-        'detalles_pulpa',
-        'destino_entrega',
-        'canal_origen',
-        'estatus'
+        'created_at', 'folio', 'idempotency_key', 'urgencia', 'puerta_interna',
+        'nombre', 'empresa', 'telefono', 'correo', 'equipo_solicitado',
+        'codigo_smat', 'lista_partidas_privada', 'referencia_cliente', 'medidas_flexometro',
+        'perfil_pulpa_mina', 'memoria_hidraulica_durand', 'proyeccion_tco', 'material_bombeo',
+        'arreglo_transmision', 'peso_pieza_kg', 'claro_axial_mm', 'perdida_eficiencia_vol_pct',
+        'velocidad_periferica_u2_ms', 'rpm_bomba_n2', 'carga_radial_fr_kn', 'inmunidad_sumidero',
+        'dictamen_estructural', 'vida_rodamiento_l10h', 'derating_eficiencia_er', 'vida_estimada_impulsor_h',
+        'perdida_npsh_altitud_m', 'derating_motor_iec', 'multiplicador_motor_altitud', 'perdida_margen_vc_pct',
+        'clasificacion_compuerta', 'memoria_metrologica', 'detalles_pulpa', 'destino_entrega',
+        'canal_origen', 'estatus'
       ];
       sheet.appendRow(headers);
       sheet.setFrozenRows(1);
@@ -98,16 +118,15 @@ function doPost(e) {
     var telefono = data.telefono || data.phone_number || "";
     var correo = data.correo || data.email_address || "";
     var equipo = data.equipo || data.role_id || "";
-    var codigoSmat = data.codigo || data.smat_code || "";
-    var codigoAtomico = data.atomic_code || data.pieza || "";
+    var codigoSmat = data.codigo_smat || data.codigo || data.smat_code || "";
+    var listaPartidasPrivada = data.lista_partidas_privada || data.private_part_list || "";
     var refCliente = data.referencia_cliente || data.client_reference || "";
     var medidasFlex = data.medidas_flexometro || data.medidas || "";
-    var perfilPulpa = data.perfil_pulpa || data.pulp_profile || "";
+    var perfilPulpa = data.perfil_pulpa_mina || data.perfil_pulpa || data.pulp_profile || "";
     var memoriaHidraulica = data.memoria_hidraulica_durand || data.memoria_hidraulica || data.hidraulica || "";
     var tcoResumen = data.proyeccion_tco || data.tco_resumen || data.tco || "";
     var materialWetEnd = data.material_bombeo || data.material_wet_end || data.material || "";
     var arregloTransmision = data.arreglo_transmision || data.transmision || "";
-    var estacionDespiece = data.estacion_armado || data.estacion_despiece || data.estacion || "";
     var pesoPiezaKg = data.peso_pieza_kg || data.peso_kg || "";
     var claroAxialMm = data.claro_axial_mm || data.claro_mm || "";
     var perdidaEficienciaVolPct = data.perdida_eficiencia_vol_pct || data.delta_eta_v || "";
@@ -125,89 +144,46 @@ function doPost(e) {
     var perdidaMargenVcPct = data.perdida_margen_vc_pct || data.pipe_vel_loss_pct || "";
     var clasificacionCompuerta = data.clasificacion_compuerta || data.gate_classification || "";
     var cedulaMetrologia = data.memoria_metrologica || data.cedula_metrologia || data.metrologia || "";
-    var detalles = data.detalles || data.spec_details || "";
+    var detalles = data.detalles || data.especificacion_tecnica || data.spec_details || "";
     var destino = data.destino || data.destination || "Durango";
     var canal = data.canal || "web_quote_wizard";
     var estatus = "NUEVO_SIN_CONTACTAR";
 
     sheet.appendRow([
-      createdAt,
-      folio,
-      urgencia,
-      puertaInterna,
-      nombre,
-      empresa,
-      telefono,
-      correo,
-      equipo,
-      codigoSmat,
-      codigoAtomico,
-      refCliente,
-      medidasFlex,
-      perfilPulpa,
-      memoriaHidraulica,
-      tcoResumen,
-      materialWetEnd,
-      arregloTransmision,
-      estacionDespiece,
-      pesoPiezaKg,
-      claroAxialMm,
-      perdidaEficienciaVolPct,
-      velocidadPuntaU2,
-      rpmBombaN2,
-      cargaRadialFrKn,
-      inmunidadSumidero,
-      dictamenEstructural,
-      vidaRodamientoL10h,
-      deratingEficienciaEr,
-      vidaEstimadaImpulsorH,
-      perdidaNpshAltitudM,
-      deratingMotorIec,
-      multiplicadorMotorAlt,
-      perdidaMargenVcPct,
-      clasificacionCompuerta,
-      cedulaMetrologia,
-      detalles,
-      destino,
-      canal,
-      estatus
+      createdAt, folio, idempotencyKey, urgencia, puertaInterna,
+      nombre, empresa, telefono, correo, equipo,
+      codigoSmat, listaPartidasPrivada, refCliente, medidasFlex,
+      perfilPulpa, memoriaHidraulica, tcoResumen, materialWetEnd,
+      arregloTransmision, pesoPiezaKg, claroAxialMm, perdidaEficienciaVolPct,
+      velocidadPuntaU2, rpmBombaN2, cargaRadialFrKn, inmunidadSumidero,
+      dictamenEstructural, vidaRodamientoL10h, deratingEficienciaEr, vidaEstimadaImpulsorH,
+      perdidaNpshAltitudM, deratingMotorIec, multiplicadorMotorAlt, perdidaMargenVcPct,
+      clasificacionCompuerta, cedulaMetrologia, detalles, destino,
+      canal, estatus
     ]);
+
+    if (cache && idempotencyKey) {
+      cache.put("idem_" + idempotencyKey, folio, 600);
+    }
 
     var lastRow = sheet.getLastRow();
     var sheetUrl = ss.getUrl() + "#gid=" + sheet.getSheetId() + "&range=A" + lastRow;
 
-    var emailSubject = (urgencia === "paro" ? "🚨 [URGENTE - PARO] " : "🏭 [NUEVO LEAD] ") + "Folio: " + folio + " - " + empresa;
+    var emailSubject = (urgencia === "paro" ? "[URGENTE - PARO] " : "[NUEVO LEAD] ") + "Folio: " + folio + " - " + empresa;
     var emailBody =
       "NUEVA SOLICITUD RECIBIDA EN SMATMINERALS.COM\n" +
       "--------------------------------------------------\n" +
       "Folio Formal: " + folio + "\n" +
       "Puerta Comercial: " + puertaInterna + "\n" +
-      "Código SMAT: " + codigoSmat + (codigoAtomico ? " (Refacción: " + codigoAtomico + ")" : "") + "\n" +
-      "Prioridad: " + (urgencia === "paro" ? "🚨 PARO DE PLANTA / PRIORIDAD" : "🏭 PROYECTO DE EQUIPAMIENTO") + "\n" +
-      "Canal de Salida: " + canal + "\n" +
-      "Fecha: " + createdAt + "\n\n" +
-      "DATOS DEL CONTACTO:\n" +
+      "Familia SMAT: " + codigoSmat + "\n" +
+      (listaPartidasPrivada ? "Lista Privada de Partidas (Excel/Cliente): " + listaPartidasPrivada + "\n" : "") +
       "Nombre: " + nombre + "\n" +
       "Mina / Empresa: " + empresa + "\n" +
-      (perfilPulpa ? "Perfil Mineral Detectado: " + perfilPulpa + "\n" : "") +
       "Teléfono / WhatsApp: " + telefono + "\n" +
       "Correo: " + correo + "\n" +
-      "Destino: " + destino + "\n\n" +
-      "ESPECIFICACIÓN E INGENIERÍA (Cédula de Ingeniería Mecánica y Metrológica):\n" +
-      "Línea / Equipo: " + equipo + "\n" +
-      (refCliente ? "Referencia Interna Cliente: " + refCliente + "\n" : "") +
-      (medidasFlex ? "Medidas de Campo (Flexómetro): " + medidasFlex + "\n" : "") +
-      (memoriaHidraulica ? "Memoria Hidráulica Durand: " + memoriaHidraulica + "\n" : "") +
-      (tcoResumen ? "Proyección TCO / Continuidad: " + tcoResumen + "\n" : "") +
-      (materialWetEnd ? "Material Bombeo / Wet-End: " + materialWetEnd + "\n" : "") +
-      (arregloTransmision ? "Arreglo Transmisión V-Belt: " + arregloTransmision + "\n" : "") +
-      (estacionDespiece ? "Estación de Armado BOM: " + estacionDespiece + " (" + (pesoPiezaKg || "N/A") + " kg)\n" : "") +
-      (claroAxialMm ? "Claro Axial Frontal (δ): " + claroAxialMm + " mm (Pérdida Δηv: " + (perdidaEficienciaVolPct || "0") + "%)\n" : "") +
-      (velocidadPuntaU2 ? "Cinemática (u2 / L10h): u2=" + velocidadPuntaU2 + " m/s | L10h=" + (vidaRodamientoL10h || "N/A") + " h\n" : "") +
-      (cedulaMetrologia ? "Cédula Metrológica Lab: " + cedulaMetrologia + "\n" : "") +
-      "Detalles de Operación: " + detalles + "\n\n" +
-      "--------------------------------------------------\n" +
-      "Ver Fila en Google Sheets:\n" + sheetUrl + "\n";
+      "Destino: " + destino + "\n" +
+      "Detalles: " + detalles + "\n" +
+      "Ver Fila: " + sheetUrl + "\n";
 
     try {
       MailApp.sendEmail({
@@ -220,7 +196,7 @@ function doPost(e) {
     }
 
     return ContentService.createTextOutput(JSON.stringify({
-      status: "success",
+      status: "ok",
       code: 200,
       folio: folio,
       message: "Lead registrado exitosamente"

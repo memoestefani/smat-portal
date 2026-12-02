@@ -1,5 +1,5 @@
 {
-  "schema_version": "v10.0",
+  "schema_version": "v15.0",
   "dimensions": {
     "width": 640,
     "height": 480,
@@ -15,8 +15,8 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "A05_METAL",
-          "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo en almacén",
-          "captionEn": "27% High-Chrome 5-5-4 wet-end lot staged in warehouse"
+          "captionEs": "Paquete húmedo 5-5-4 en Alto Cromo 27% listo para suministro directo",
+          "captionEn": "27% High-Chrome 5-5-4 wet-end lot for direct industrial supply"
         },
         {
           "slot": "v2",
@@ -38,7 +38,9 @@
           "captionEs": "Inserto de plato posterior balanceado en lote 5-5-4",
           "captionEn": "Balanced frame plate liner insert for 5-5-4 wear lot"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-PUMP-IMP-AH": {
       "slides": [
@@ -49,8 +51,8 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "A05_METAL",
-          "captionEs": "Impulsores cerrados 5 álabes Alto Cromo A05 (≥ 650 HB) mecanizados en almacén",
-          "captionEn": "Machined 5-vane High-Chrome A05 (≥ 650 HB) closed impellers in stock"
+          "captionEs": "Impulsores cerrados de 5 álabes en Alto Cromo A05 (≥ 650 HB)",
+          "captionEn": "Machined 5-vane High-Chrome A05 (≥ 650 HB) closed slurry impellers"
         },
         {
           "slot": "v2",
@@ -72,7 +74,9 @@
           "captionEs": "Geometría de ojo de succión y álabes expulsadores posteriores",
           "captionEn": "Suction eye geometry and rear pump-out vanes"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-PUMP-LINERS-AH": {
       "slides": [
@@ -106,7 +110,9 @@
           "captionEs": "Revestimiento elastomérico moldeado con insertos",
           "captionEn": "Molded elastomer cover plate liner with steel inserts"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-PUMP-EXPELLER-KIT": {
       "slides": [
@@ -127,7 +133,7 @@
           "fit": "cover",
           "cropBox": {
             "leftRatio": 0.02,
-            "topRatio": 0.30,
+            "topRatio": 0.3,
             "widthRatio": 0.96,
             "heightRatio": 0.39
           },
@@ -146,7 +152,9 @@
           "captionEs": "Álabes centrífugos mecanizados de alto cromo A05",
           "captionEn": "Machined A05 high-chrome centrifugal expeller vanes"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-PUMP-BRG-005M": {
       "slides": [
@@ -180,7 +188,9 @@
           "captionEs": "Flechas templadas y roscadas de repuesto serie AH",
           "captionEn": "Hardened replacement alloy shafts for AH series pumps"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-COUPLED-PUMP-CYC": {
       "slides": [
@@ -226,7 +236,9 @@
           "captionEs": "Conjunto completo inspeccionado en patio de Durango",
           "captionEn": "Inspected heavy-duty slurry pump unit in Durango yard"
         }
-      ]
+      ],
+      "media_status": "pending_durango_shoot",
+      "visual_congruence_verified": false
     },
     "SMAT-CYC-D6-D20": {
       "slides": [
@@ -272,19 +284,27 @@
           "captionEs": "Cuerpo modular con cono superior, medio e inferior y ápex",
           "captionEn": "Modular cyclone stack with upper/lower cones & apex"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-SCR-TH48-30": {
       "slides": [
         {
           "slot": "primary",
           "root": "curada",
-          "relPath": "malla_poliuretano_abertura_modular.jpg",
-          "fit": "cover",
+          "relPath": "malla_fina_poliuretano_rojo_panel.png",
+          "fit": "contain",
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          },
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "PU_URETHANE",
-          "captionEs": "Panel de poliuretano anticegamiento con abertura calibrada",
-          "captionEn": "Anti-blinding polyurethane screen panel with calibrated slot aperture"
+          "captionEs": "Malla fina de uretano TH48-30 con ranura cónica anticegamiento",
+          "captionEn": "TH48-30 fine urethane screen panel with tapered anti-blinding slots"
         },
         {
           "slot": "v2",
@@ -312,7 +332,9 @@
           "captionEs": "Superficie ranurada de poliuretano colado para cribado fino",
           "captionEn": "Slotted cast polyurethane surface for high-frequency screening"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-SCR-MOD-1X1": {
       "slides": [
@@ -352,7 +374,9 @@
           "captionEs": "Juego de repuestos de fijación para cubiertas modulares",
           "captionEn": "Replacement deck fastening pin and sleeve hardware set"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-FILT-CLOTH-PLATE": {
       "slides": [
@@ -392,7 +416,9 @@
           "captionEs": "Cabeza hidráulica de cierre y banco de filtrado",
           "captionEn": "Hydraulic closing ram and filtrate manifold bank"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-FILT-SHIFTER-CHAIN": {
       "slides": [
@@ -426,38 +452,14 @@
           "captionEs": "Conjunto completo de riel, uñas y carro de descarga",
           "captionEn": "Complete shifter rail, pawls and discharge carriage assembly"
         }
-      ]
+      ],
+      "media_status": "pending_durango_shoot",
+      "visual_congruence_verified": false
     },
     "SMAT-FLOT-MECH-18SP": {
       "slides": [
         {
           "slot": "primary",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/celda tanque.JPG",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "FLOTATION_MECHANISM",
-          "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
-          "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
-        },
-        {
-          "slot": "v2",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/mecanismo.JPG",
-          "fit": "contain",
-          "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
-            "alpha": 1
-          },
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "FLOTATION_MECHANISM",
-          "captionEs": "Mecanismo suspendido de flotación con rotor, flecha vertical y puente motriz",
-          "captionEn": "Suspended flotation mechanism with rotor, vertical shaft and drive bridge"
-        },
-        {
-          "slot": "v3",
           "root": "curada",
           "relPath": "tanque_acondicionador_puente_15hp.jpg",
           "fit": "cover",
@@ -471,8 +473,36 @@
           "material_class": "FLOTATION_MECHANISM",
           "captionEs": "Puente motriz 15 HP, transmisión por poleas y flecha vertical",
           "captionEn": "15 HP drive bridge, belt-pulley guard and vertical impeller shaft"
+        },
+        {
+          "slot": "v2",
+          "root": "memo",
+          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/celda tanque.JPG",
+          "fit": "cover",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "FLOTATION_MECHANISM",
+          "captionEs": "Celda de flotación con mecanismo agitador rotor-estator ensamblado",
+          "captionEn": "Flotation tank cell with assembled rotor-stator agitator mechanism"
+        },
+        {
+          "slot": "v3",
+          "root": "memo",
+          "relPath": "04_fototeca_de_productos/02_bombas_y_equipos_de_planta/mecanismo.JPG",
+          "fit": "contain",
+          "background": {
+            "r": 241,
+            "g": 245,
+            "b": 249,
+            "alpha": 1
+          },
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "FLOTATION_MECHANISM",
+          "captionEs": "Mecanismo suspendido de flotación con rotor, flecha vertical y puente motriz",
+          "captionEn": "Suspended flotation mechanism with rotor, vertical shaft and drive bridge"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-MARCY-1000": {
       "slides": [
@@ -544,7 +574,9 @@
           "captionEs": "Equipo calibrado en mostrador listo para despacho",
           "captionEn": "Bench-calibrated unit ready for scheduled dispatch"
         }
-      ]
+      ],
+      "media_status": "pending_durango_shoot",
+      "visual_congruence_verified": false
     },
     "SMAT-LAB-VASO-1000": {
       "slides": [
@@ -579,7 +611,7 @@
             "leftRatio": 0.14,
             "topRatio": 0.04,
             "widthRatio": 0.72,
-            "heightRatio": 0.90
+            "heightRatio": 0.9
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "STAINLESS_304",
@@ -596,7 +628,9 @@
           "captionEs": "Orificios de enrase exacto a 1,000 ml en borde superior",
           "captionEn": "Precision 1,000 ml overflow ports on upper rim"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-TAMIZ-E11": {
       "slides": [
@@ -666,7 +700,9 @@
           "captionEs": "Aro interno en bronce y costura perimetral de laboratorio",
           "captionEn": "Internal brass sieve wall and perimeter wire cloth bond"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-ROTAP-MECH": {
       "slides": [
@@ -724,7 +760,9 @@
           "captionEs": "Malla fina calibrada #70 montada en tren de tamizado",
           "captionEn": "Calibrated No. 70 fine wire sieve mounted in test stack"
         }
-      ]
+      ],
+      "media_status": "pending_durango_shoot",
+      "visual_congruence_verified": false
     },
     "SMAT-LAB-PLATO-TENT": {
       "slides": [
@@ -735,8 +773,8 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "STAINLESS_PAN",
-          "captionEs": "Plato de tentadura cónico en acero inoxidable grado laboratorio",
-          "captionEn": "Conical 304 stainless steel metallurgical gold panning dish"
+          "captionEs": "Plato cónico liso de tentadura en acero inoxidable 304",
+          "captionEn": "Smooth conical 304 stainless steel metallurgical gold panning dish"
         },
         {
           "slot": "v2",
@@ -764,22 +802,14 @@
           "captionEs": "Detalle superior del acabado espejo en acero inoxidable",
           "captionEn": "Top mirror finish detail of stainless assay panning bowl"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-PULV-DISC": {
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "pulverizador_discos_ua_cr_ni.jpg",
-          "fit": "cover",
-          "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "material_class": "CR_NI_GRINDING_DISC",
-          "captionEs": "Discos de molienda en aleación Cr-Ni de alta dureza",
-          "captionEn": "High-hardness Cr-Ni alloy UA grinding discs"
-        },
-        {
-          "slot": "v2",
           "root": "curada",
           "relPath": "pulverizador_discos_ua_gabinete.jpg",
           "fit": "contain",
@@ -795,6 +825,16 @@
           "captionEn": "UA disc pulverizer for analytical assay preparation"
         },
         {
+          "slot": "v2",
+          "root": "curada",
+          "relPath": "pulverizador_discos_ua_cr_ni.jpg",
+          "fit": "cover",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
+          "material_class": "CR_NI_GRINDING_DISC",
+          "captionEs": "Discos de molienda en aleación Cr-Ni de alta dureza",
+          "captionEn": "High-hardness Cr-Ni alloy UA grinding discs"
+        },
+        {
           "slot": "v3",
           "root": "curada",
           "relPath": "pulverizador_unidad_camara_discos.jpg",
@@ -804,7 +844,9 @@
           "captionEs": "Unidad instalada en gabinete con acceso a cámara de discos",
           "captionEn": "Cabinet-mounted pulverizer with hinged grinding chamber"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-FILTRO-BATCH": {
       "slides": [
@@ -821,8 +863,8 @@
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "LAB_PRESSURE_FILTER",
-          "captionEs": "Filtro prensa batch de laboratorio con cámara de aluminio",
-          "captionEn": "Laboratory batch pressure filter with heavy aluminum cylinder"
+          "captionEs": "Filtro a presión batch de laboratorio 100 psi en cámara metálica sobre base fija",
+          "captionEn": "100 psi laboratory batch pressure filter with heavy painted steel chamber on fixed base"
         },
         {
           "slot": "v2",
@@ -831,8 +873,8 @@
           "fit": "cover",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "LAB_PRESSURE_FILTER",
-          "captionEs": "Bastidor de doble columna y tornillo de cierre rápido",
-          "captionEn": "Twin-column frame with quick-clamp top handwheel"
+          "captionEs": "Bastidor fijo de doble columna y husillo superior de cierre",
+          "captionEn": "Fixed twin-column bench frame with top screw clamp"
         },
         {
           "slot": "v3",
@@ -844,7 +886,9 @@
           "captionEs": "Detalle de válvula superior de aire comprimido y sello",
           "captionEn": "Top pneumatic air valve and chamber O-ring seal detail"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-CRUSH-JAW-CONE": {
       "slides": [
@@ -896,7 +940,9 @@
           "captionEs": "Volante motriz acanalado de trituración en patio Durango SMAT",
           "captionEn": "Machined multi-groove crusher flywheel sheave in SMAT Durango yard"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-MILL-BALL-LINER": {
       "slides": [
@@ -930,7 +976,9 @@
           "captionEs": "Inspección dimensional de corazas y tapas de molino",
           "captionEn": "Dimensional inspection of mill shell and feed-head liners"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-THICK-MECH": {
       "slides": [
@@ -964,7 +1012,9 @@
           "captionEs": "Sistema motriz de puente para espesadores de concentrado y jales",
           "captionEn": "Bridge-mounted thickener drive assembly for tailings and concentrate"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-PUMP-VERT-SP": {
       "slides": [
@@ -1010,7 +1060,9 @@
           "captionEs": "Bomba vertical cantilever para cárcamo sin sello sumergido ni agua de sellado",
           "captionEn": "Cantilever vertical sump pump without submerged shaft seal or gland water"
         }
-      ]
+      ],
+      "media_status": "verified",
+      "visual_congruence_verified": true
     }
   },
   "almacen_gallery": [
@@ -1138,167 +1190,9 @@
       "relPath": "impulsor/IMG-20210515-WA0008.jpg",
       "fit": "cover",
       "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
+      "material_class": "PU_URETHANE",
       "captionEs": "Impulsor de álabes en poliuretano antiabrasivo acondicionado en huacal de madera.",
       "captionEn": "Anti-abrasive polyurethane impeller packed inside wooden shipping crate."
     }
-  ],
-  "atomic_parts": {
-    "d3147": {
-      "root": "curada",
-      "relPath": "parte_d3147_impulsor_4x3_a05.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "e4147": {
-      "root": "curada",
-      "relPath": "parte_e4147_impulsor_6x4_a05.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "f6147": {
-      "root": "curada",
-      "relPath": "parte_f6147_impulsor_8x6.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "dam028": {
-      "root": "curada",
-      "relPath": "parte_dam028_anillo_expulsor_4x3.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL",
-      "verified_by_physical_check": true
-    },
-    "eam028": {
-      "root": "curada",
-      "relPath": "parte_eam028_anillo_expulsor_6x4.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL",
-      "verified_by_physical_check": true
-    },
-    "e4083": {
-      "root": "curada",
-      "relPath": "parte_e4083_plato_succion_6x4.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "d075c21": {
-      "root": "curada",
-      "relPath": "parte_d075c21_camisa_flecha.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE",
-      "verified_by_physical_check": true
-    },
-    "dam005": {
-      "root": "curada",
-      "relPath": "parte_dam005_cartucho_rodamientos.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "SAE4140_DUCTILE_IRON",
-      "verified_by_physical_check": true
-    },
-    "e4132": {
-      "root": "curada",
-      "relPath": "parte_e4132_plato_posterior_6x4.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "R55_ELASTOMER",
-      "verified_by_physical_check": true
-    },
-    "d3110": {
-      "root": "curada",
-      "relPath": "parte_d3110_voluta_4x3_a05.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "d4018": {
-      "root": "curada",
-      "relPath": "parte_d4018_forro_succion_4x3.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "R55_ELASTOMER",
-      "verified_by_physical_check": true
-    },
-    "d4028": {
-      "root": "curada",
-      "relPath": "parte_d4028_expulsor_6x4_amarillo.jpeg",
-      "fit": "cover",
-      "cropBox": {
-        "leftRatio": 0.0,
-        "topRatio": 0.69,
-        "widthRatio": 0.44,
-        "heightRatio": 0.28
-      },
-      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL",
-      "verified_by_physical_check": true
-    },
-    "d4029": {
-      "root": "fotos",
-      "relPath": "expeller expeller ring/IMG-20210224-WA0020.jpeg",
-      "fit": "cover",
-      "cropBox": {
-        "leftRatio": 0.02,
-        "topRatio": 0.01,
-        "widthRatio": 0.88,
-        "heightRatio": 0.42
-      },
-      "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
-      "material_class": "EXPELLER_DRY_SEAL",
-      "verified_by_physical_check": true
-    },
-    "e4018": {
-      "root": "fotos",
-      "relPath": "COVER PLATE LINER/IMG-20220314-WA0041.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "R55_ELASTOMER",
-      "verified_by_physical_check": true
-    },
-    "e4036": {
-      "root": "fotos",
-      "relPath": "FRAME PLATE LINER/IMG-20220110-WA0000.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "R55_ELASTOMER",
-      "verified_by_physical_check": true
-    },
-    "e4075": {
-      "root": "memo",
-      "relPath": "04_fototeca_de_productos/04_piezas_y_stock_almacen/Pin sleeves.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "CERAMIC_OR_STAINLESS_SLEEVE",
-      "verified_by_physical_check": true
-    },
-    "b150": {
-      "root": "fotos",
-      "relPath": "TROAHT BUSH/IMG-20220110-WA0003.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "A05_METAL",
-      "verified_by_physical_check": true
-    },
-    "eam005": {
-      "root": "fotos",
-      "relPath": "assembly AH Y hh/Complete Bearing Assembly smat minerals.jpg",
-      "fit": "cover",
-      "visual_brand_audit": "CLEAN_ZERO_OEM",
-      "material_class": "SAE4140_DUCTILE_IRON",
-      "verified_by_physical_check": true
-    }
-  }
+  ]
 }

@@ -37,6 +37,12 @@ pub fn verify_physics_and_thermal_bounds(site_root: &Path) -> Result<(), String>
         return Err("Falta calculateDriveAndBearingKinematics en pumpAssemblyAndDriveEngine.js".to_string());
     }
 
+    let vce = fs::read_to_string(site_root.join("src/scripts/variantConstraintEngine.js"))
+        .map_err(|e| format!("Error leyendo variantConstraintEngine.js: {}", e))?;
+    if !vce.contains("sic-impeller-brittle-fracture-limit") || !vce.contains("4.1 MPa") {
+        return Err("variantConstraintEngine.js debe fijar limite fisico K_Ic SiC (4.1 MPa·m^1/2) en impulsores 8x6+".to_string());
+    }
+
     Ok(())
 }
 
@@ -131,6 +137,12 @@ pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Resul
     verify_no_ts_nocheck_or_hidden_schema_text(&scripts_dir, &site_root.join("src/components"))?;
     verify_v59_schema_parity_tokens(&reg, &fs::read_to_string(scripts_dir.join("schemaRuntimeBinder.js")).unwrap_or_default())?;
 
+    let vce = fs::read_to_string(site_root.join("src/scripts/variantConstraintEngine.js"))
+        .map_err(|e| format!("Error leyendo variantConstraintEngine.js: {}", e))?;
+    if !vce.contains("sic-impeller-brittle-fracture-limit") || !vce.contains("4.1 MPa") {
+        return Err("variantConstraintEngine.js debe fijar limite fisico K_Ic SiC (4.1 MPa·m^1/2) en impulsores 8x6+".to_string());
+    }
+
     Ok(())
 }
 
@@ -152,6 +164,7 @@ pub fn verify_v59_schema_parity_tokens(registry_js: &str, binder_js: &str) -> Re
             return Err(format!("schemaRuntimeBinder.js omite contrato V5.9 '{}'", req));
         }
     }
+
     Ok(())
 }
 

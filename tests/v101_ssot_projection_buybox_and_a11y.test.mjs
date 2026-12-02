@@ -39,8 +39,7 @@ test('V101-01..04: Proyección SSOT dinámica >= 19 SKUs, <title> único, Footer
   assert.ok(footerSrc.includes('#e2e8f0') && footerSrc.includes('#cbd5e1'));
 
   const mediaSpec = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
-  assert.ok(mediaSpec.atomic_parts.d4029.relPath.includes('IMG-20210224-WA0020.jpeg'));
-  assert.ok(mediaSpec.atomic_parts.d4029.cropBox, 'd4029 debe recortar limpio sin letras con plumón');
+  assert.equal(mediaSpec.atomic_parts, undefined, 'Zero BOM: atomic_parts debe estar ausente de media_gallery_spec.json');
   assert.ok(mediaSpec.sku_galleries['SMAT-LAB-ROTAP-MECH'].slides[0].relPath.includes('tamizador_tapa_plato_receptor_bronce.jpg'));
   assert.ok(mediaSpec.almacen_gallery.length >= 8, 'Deben existir >= 8 fotos exclusivas en almacen_gallery');
 
@@ -77,9 +76,10 @@ test('V101-05..08: Hub Pumping limpio, Home con 4 equipos proyecto, Clasificaci�
 
 test('V101-09..12: PDP compacto móvil, QuoteWizard sin fugas EN, Header Cotización, Catálogo 6/23 y Diagnóstico homogéneo', () => {
   const pdpSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
+  const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
   assert.ok(pdpSrc.includes('showPrimaryTrayBtn={false}') && pdpSrc.includes('showPairBtn={false}'));
   assert.equal(pdpSrc.includes('id="slug-coupled-and-codes-drawer" open'), false);
-  assert.ok(pdpSrc.includes('window.print()'));
+  assert.ok(buyBoxSrc.includes('window.print()'));
 
   const pdpCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/productSlugSolar.css'), 'utf8');
   assert.ok(pdpCss.includes('grid-template-columns: repeat(2, minmax(0, 1fr))'));

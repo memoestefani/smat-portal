@@ -160,7 +160,9 @@ export function bindHomeCatalogDrawerAndDropIn(
 
   if (typeof window !== 'undefined' && window.location?.search) {
     const sp = new URLSearchParams(window.location.search);
-    if (sp.get('familia')) activeFamily = sp.get('familia') || 'all';
+    if (sp.get('familia') || sp.get('vertical')) {
+      activeFamily = sp.get('familia') || sp.get('vertical') || 'all';
+    }
     if (sp.get('avenida')) activeAvenue = sp.get('avenida') || 'all';
     if (sp.get('q') && facetSearch && !facetSearch.value) {
       facetSearch.value = sp.get('q') || '';

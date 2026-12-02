@@ -34,8 +34,8 @@ test('V100-C01..C04: Orden BEM :where(.smat-sf-card) antes de --horizontal y sim
 test('V100-C05..C08: SSOT >= 19 SKUs, short_title <= 62 chars, reuso almacén <= 2 familias y cero fotos defectuosas', () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
   assert.ok(catalog.length >= 19, `Se esperan >= 19 SKUs (hay ${catalog.length})`);
-  const projectSkus = catalog.filter((s) => s.stock_regime === 'bajo_proyecto');
-  assert.equal(projectSkus.length, 4, 'Deben existir exactamente 4 SKUs bajo_proyecto');
+  const projectSkus = catalog.filter((s) => s.stock_regime === 'ingenieria_proyecto' || s.stock_regime === 'bajo_proyecto');
+  assert.equal(projectSkus.length, 4, 'Deben existir exactamente 4 SKUs ingenieria_proyecto');
 
   for (const s of catalog) {
     assert.ok(s.short_title_es && s.short_title_es.length <= 62, `${s.sku_id} short_title_es inválido`);
@@ -44,13 +44,11 @@ test('V100-C05..C08: SSOT >= 19 SKUs, short_title <= 62 chars, reuso almacén <=
   }
 
   const specDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
-  const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
-  const validation = validateMediaGallerySpec(specDoc, catalog, atomicParts);
+  const validation = validateMediaGallerySpec(specDoc, catalog);
   assert.equal(validation.checkedSkus, catalog.length);
 
   const rawSpec = JSON.stringify(specDoc).toLowerCase();
   for (const banned of [
-    'malla_fina_poliuretano_rojo_panel',
     'tamizador_cilindros_soporte_lab',
     'malla para criba',
     '029a05',
@@ -87,7 +85,8 @@ test('V100-C09..C12: Buscador único global, Catálogo limpio, PDP Buy Box compa
   const catFacet = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/CatalogFacetedIsland.astro'), 'utf8');
   assert.equal(catFacet.includes('id="catalog-facet-search"'), false, 'CatalogFacetedIsland no debe duplicar buscador del Header');
   assert.equal(catFacet.includes('Piezas Atómicas'), false, 'CatalogFacetedIsland no debe usar Piezas Atómicas');
-  assert.ok(catFacet.includes('Refacciones por Código'));
+  assert.equal(catFacet.includes('fichas-atomicas'), false, 'CatalogFacetedIsland no debe exponer #fichas-atomicas');
+  assert.ok(catFacet.includes('Cotizar lista o códigos en privado'));
 
   const slugCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/productSlugSolar.css'), 'utf8');
   assert.ok(slugCss.split(/\r?\n/).length < 700, 'productSlugSolar.css debe quedar bajo 700 LOC');

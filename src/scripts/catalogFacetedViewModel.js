@@ -8,15 +8,7 @@
  */
 
 import {
-  ATOMIC_PARTS_CATALOG,
-  formatNioshErgonomicStatus,
-  getAtomicPartSpecs,
-} from './districtProfilesAndSkuCatalog.js';
-import {
   AVENUE_METADATA,
-  getBomCatalog,
-  getBomCompositeKits,
-  getBomPumpSeries,
   getQuickProductsByAvenue,
   verifyCatalogReferentialIntegrity,
   verifyDiagramSurjectivity,
@@ -26,11 +18,8 @@ import {
   PIPE_SERIES_DIAMETER_MM,
   WET_END_MATERIAL_MATRIX,
 } from './slurryEngine.js';
-import { buildWizardUrl } from './workbenchBus.js';
 
-const CATALOG_ATOMIC_PARTS_COUNT = Array.isArray(ATOMIC_PARTS_CATALOG)
-  ? ATOMIC_PARTS_CATALOG.length
-  : Object.keys(ATOMIC_PARTS_CATALOG || {}).length;
+const CATALOG_ATOMIC_PARTS_COUNT = 0;
 
 function formatCatalogRange(val, locale = 'es') {
   if (!Array.isArray(val) || val.length < 2) return String(val ?? '');
@@ -58,7 +47,6 @@ const CATALOG_FAMILY_CHIPS = Object.freeze([
  * @param {{ atomicParts?: Array<any>, rolesData?: any, locale?: 'es'|'en' }} [options]
  */
 export function buildCatalogFacetedViewModel({
-  atomicParts = ATOMIC_PARTS_CATALOG,
   rolesData = { verticals: [] },
   locale = 'es',
 } = {}) {
@@ -107,22 +95,7 @@ export function buildCatalogFacetedViewModel({
     ? [...(controlVertical.capex || []), ...(controlVertical.opex || [])]
     : [];
 
-  const enrichedAtomicParts = (Array.isArray(atomicParts) ? atomicParts : []).map((part) => {
-    const spec = getAtomicPartSpecs(part.part_number, '6x4');
-    const niosh = formatNioshErgonomicStatus(spec, lang);
-    const quoteHref = buildWizardUrl({
-      lang,
-      circuit: 'bombeo',
-      role: spec.role,
-      code: part.part_number,
-      series: spec.pipe_size || '6x4',
-      station: spec.station,
-      material: part.part_number === 'DAM005' ? undefined : 'alto_cromo_cr27',
-      weightKg: spec.weight_kg,
-      arrangement: 'CV',
-    });
-    return { ...part, spec, niosh, quoteHref };
-  });
+  const enrichedAtomicParts = [];
 
   const seriesRows = [
     {
@@ -254,12 +227,11 @@ export function buildCatalogFacetedViewModel({
     },
   ];
 
-  const bomCatalog = getBomCatalog();
   return {
     atomicPartsCount: CATALOG_ATOMIC_PARTS_COUNT,
-    bomAtomsCount: bomCatalog?.counts?.atoms_count || (bomCatalog?.atoms?.length || 0),
-    bomSeries: getBomPumpSeries(),
-    bomKits: getBomCompositeKits(),
+    bomAtomsCount: 0,
+    bomSeries: [],
+    bomKits: [],
     wetEndMaterialsList,
     quickByAvenue,
     avenueMetaMap,

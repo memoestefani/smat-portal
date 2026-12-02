@@ -8,7 +8,6 @@ pub fn verify_catalog_and_ssot_parity(site_root: &Path) -> Result<(), String> {
     let required_json = [
         "data/roles.json",
         "data/company.json",
-        "data/atomic_parts.json",
         "data/quick_checkout_Catalog.json",
         "data/mining_groups.json",
     ];
@@ -22,8 +21,15 @@ pub fn verify_catalog_and_ssot_parity(site_root: &Path) -> Result<(), String> {
             serde_json::from_str(&raw).map_err(|e| format!("JSON invalido en {}: {}", rel, e))?;
     }
 
-    if site_root.join("data/roles.copy.json").exists() {
-        return Err("Debris detectado: data/roles.copy.json debe permanecer eliminado".to_string());
+    for retired_bom in [
+        "data/roles.copy.json",
+        "data/atomic_parts.json",
+        "data/bom_catalog.json",
+        "data/physical_bom_curation.json",
+    ] {
+        if site_root.join(retired_bom).exists() {
+            return Err(format!("Debris/BOM retirado detectado: {} debe permanecer eliminado (V15.0)", retired_bom));
+        }
     }
 
     verify_v80_media_gallery_spec_zero_oem(site_root)?;
@@ -456,16 +462,44 @@ pub fn verify_v100_es_purity_and_empty_acuse(site_root: &Path) -> Result<(), Str
         if entry.path().extension().and_then(|s| s.to_str()) != Some("html") {
             continue;
         }
+        let html = fs::read_to_string(entry.path()).unwrap_or_default();
+        for forbidden_dist in [
+            "id=\"bom-explosion-explorer\"",
+            "id=\"fichas-atomicas\"",
+            "stock_units_durango",
+            "Disponible · Durango",
+            "https://schema.org/InStock",
+        ] {
+            if html.contains(forbidden_dist) {
+                return Err(format!(
+                    "Fuga Zero-BOM / Zero-Inventory V15.0 '{}' detectada en {}",
+                    forbidden_dist,
+                    entry.path().display()
+                ));
+            }
+        }
         if entry.path().starts_with(&dist_en_dir) {
             continue;
         }
-        let html = fs::read_to_string(entry.path()).unwrap_or_default();
         if let Some(leak) = find_v100_es_purity_leak_in_html(&html) {
             return Err(format!(
                 "Fuga bilingüe V10.0 '{}' detectada en ruta ES {}",
                 leak,
                 entry.path().display()
             ));
+        }
+    }
+    for sub in ["dist/catalogo", "dist/en/catalog"] {
+        let dir = site_root.join(sub);
+        if dir.is_dir() {
+            for ent in fs::read_dir(&dir).map_err(|e| e.to_string())?.flatten() {
+                if ent.path().is_dir() && ent.path().join("index.html").exists() {
+                    return Err(format!(
+                        "Ruta publica BOM retirada presente en dist/: {}",
+                        ent.path().display()
+                    ));
+                }
+            }
         }
     }
     for acuse_rel in ["dist/acuse/index.html", "dist/en/thank-you/index.html"] {

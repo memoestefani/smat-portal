@@ -1,6 +1,6 @@
 ---
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
-import { formatSkuMassLabel } from '../scripts/quickProductsCatalog.js';
+import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   sku: any;
@@ -16,17 +16,17 @@ const title = String((isEs ? (sku.short_title_es || sku.title_es) : (sku.short_t
 const slug = String(isEs ? sku.slug_es : sku.slug_en || sku.slug_es);
 const detailHref = isEs ? `/productos/${slug}/` : `/en/products/${slug}/`;
 const photoSrc = String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`);
-const compatLine = String((isEs ? (sku.compat_short_es || sku.oem_cross_ref) : (sku.compat_short_en || sku.oem_cross_ref)) || sku.hardness_spec || '');
-const ocAltName = String(isEs ? (sku.short_title_en || sku.title_en || '') : (sku.short_title_es || sku.title_es || '')).trim();
+const compatLine = String((isEs ? sku.compat_short_es : sku.compat_short_en) || sku.hardness_spec || '');
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
-const trayCode = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0 ? sku.atomic_codes[0] : sku.id;
+const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
+const ctaLabel = isQuoteOnlyMedia
+  ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
+  : getSkuPrimaryCtaLabel(sku, lang);
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
       : formatSkuMassLabel(sku, lang))
   : '';
-const isProjectSku = String(sku.stock_regime || '') === 'bajo_proyecto';
-void isProjectSku;
 ---
 
 <article
@@ -34,7 +34,7 @@ void isProjectSku;
   data-ergos-homogeneous-card="1"
   data-sf-sku={sku.id}
   data-sf-vertical={sku.vertical || 'bombeo'}
-  data-sf-regime={sku.stock_regime || 'hay'}
+  data-sf-regime={sku.stock_regime || 'cotizacion_directa'}
 >
   <a href={detailHref} class="smat-sf-media-link" aria-label={title}>
     <img
@@ -51,12 +51,11 @@ void isProjectSku;
   <div class="smat-sf-body">
     <div class="smat-sf-meta-row">
       <div class="smat-sf-meta-top">
-        <span class={`smat-sf-badge smat-sf-badge--${avail.tone} smat-stock-badge`}>
+        <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>
           {avail.label}
         </span>
       </div>
       <div class="smat-sf-meta-sub">
-        <span class="smat-sf-sku-code">{sku.id}</span>
         {massText && <span class="smat-sf-mass">{massText}</span>}
       </div>
     </div>
@@ -66,7 +65,6 @@ void isProjectSku;
     </h3>
 
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
-    {isEs && ocAltName && <p class="smat-sf-oc-ref">OC / EN: {ocAltName}</p>}
 
     <div class="smat-sf-actions">
       <button
@@ -75,16 +73,13 @@ void isProjectSku;
         data-add-tray-sku={sku.id}
         data-quick-tray-add={sku.id}
         data-sku-title={title}
-        data-sku-code={trayCode}
+        data-sku-code={sku.id}
         data-sku-material={sku.default_material || 'A05'}
-        data-sku-regime={sku.stock_regime || 'hay'}
+        data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
         data-sku-mass={String(sku.mass_kg || 15)}
       >
-        {isEs ? '+ Agregar' : '+ Add'}
+        {ctaLabel}
       </button>
-      <a href={detailHref} class="smat-sf-btn-detail smat-nav-cta">
-        {isEs ? 'Ver ficha →' : 'View specs →'}
-      </a>
     </div>
   </div>
 </article>

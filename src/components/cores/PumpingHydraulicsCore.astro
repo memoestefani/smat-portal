@@ -522,7 +522,7 @@ const defaultAltData = calculateAltitudeCorrection(2400);
         <div class="tco-body">
           <div class="form-group">
             <div class="slider-label-row">
-              <span>{isEs ? 'Horas Estimadas de Paro Evitadas con Stock Local:' : 'Estimated Downtime Hours Prevented with Local Stock:'}</span>
+              <span>{isEs ? 'Horas Estimadas de Paro Evitadas:' : 'Estimated Downtime Hours Avoided:'}</span>
               <strong class="slider-value pro-tabular-nums" id="val-downtime">4 hrs</strong>
             </div>
             <input type="range" id="slider-downtime" min="1" max="24" step="1" value="4" class="wb-slider" />
@@ -593,8 +593,55 @@ const defaultAltData = calculateAltitudeCorrection(2400);
 </script>
 
 <style>
-  .is-tier2-contextual-active {
-    border-color: #7c2d12;
-    background: #fffbeb;
+  @layer components {
+    .smat-pumping-core .sliders-wrap,
+    .smat-pumping-core .slider-group,
+    .smat-pumping-core .form-group,
+    .smat-pumping-core .smat-inputs-2col {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .smat-pumping-core select,
+    .smat-pumping-core .wb-select,
+    .smat-pumping-core .wb-input,
+    .smat-pumping-core .smat-input-control {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      box-sizing: border-box;
+      text-overflow: ellipsis;
+    }
+    .smat-pumping-core .smat-checkbox-inline-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .smat-pumping-core #wb-strict-blind-check {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 13px;
+      margin: 0;
+      flex: 0 0 48px;
+      box-sizing: border-box;
+      accent-color: #7c2d12;
+      cursor: pointer;
+    }
+    .smat-pumping-core .stress-chip,
+    .smat-pumping-core .alt-chip,
+    .smat-pumping-core .preset-chip,
+    .smat-pumping-core .tco-alloy-btn {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .is-tier2-contextual-active {
+      border-color: #7c2d12;
+      background: #fffbeb;
+    }
   }
 </style>

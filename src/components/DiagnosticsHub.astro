@@ -549,6 +549,9 @@ const diagnostics = diagData.diagnostics.map((item) => {
   import { bindAtomicPartTrayButtons } from '../scripts/verticalStateAndCtaSyncBridge.js';
 
   function initDiagFilters() {
+    const diagRoot = document.getElementById('diagnostico');
+    if (!diagRoot || diagRoot.dataset.diagBound === '1') return;
+    diagRoot.dataset.diagBound = '1';
     bindAtomicPartTrayButtons(document);
     const filterSelect = document.getElementById('diag-category-filter') as HTMLSelectElement | null;
     const pills = document.querySelectorAll<HTMLButtonElement>('.diag-pill');

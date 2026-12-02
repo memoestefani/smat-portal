@@ -34,19 +34,29 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
   data-workbench-event={SMAT_WORKBENCH_EVENT}
   data-hq-city={companyData.address.city}
 >
-  <section class="workbench-header">
+  <section class="workbench-header workbench-header-with-thumb">
     <div class="workbench-header-copy">
       <div class="badge-row">
-        <span class="badge badge-copper"><span class="live-dot"></span>{isEs ? 'CONSOLA DE REQUISICIÓN Y ALMACÉN DURANGO' : 'DURANGO REQUISITION & CENTRAL WAREHOUSE'}</span>
+        <span class="badge badge-copper"><span class="live-dot"></span>{isEs ? 'INGENIERÍA Y COTIZACIÓN DIRECTA · DURANGO' : 'DIRECT ENGINEERING QUOTE · DURANGO'}</span>
         <span class="badge badge-emerald">{isEs ? 'ATENCIÓN DE PLANTA: LUN-VIE 08:00 A 18:00 CST' : 'PLANT DESK: MON-FRI 08:00 TO 18:00 CST'}</span>
       </div>
       <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'B2B Equipment & Spares Requisition'}</h1>
       <p class="workbench-subtitle">
         {isEs
-          ? 'Confirme su lista de partidas, capture los datos de su unidad minera y envíe su cotización directa a Durango.'
-          : 'Confirm your line items, enter your mining facility details, and submit your quote directly to Durango.'}
+          ? 'Confirme sus partidas o pegue su lista privada de códigos, capture sus datos de planta y envíe su cotización directa a Durango.'
+          : 'Confirm your line items or paste your private part list, enter your plant details, and submit your direct quote to Durango.'}
       </p>
     </div>
+    <figure class="workbench-header-photo">
+      <img
+        src="/images/almacen/almacen-patio-cotizador.webp"
+        alt={isEs ? 'Embarque industrial SMAT Durango en patio' : 'SMAT Durango freight staging yard'}
+        width="160"
+        height="120"
+        loading="eager"
+        decoding="async"
+      />
+    </figure>
     <img
       src="/images/almacen/almacen-patio-cotizador.webp"
       alt={isEs ? 'Embarque industrial SMAT Durango en patio' : 'SMAT Durango freight staging yard'}
@@ -89,8 +99,8 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
         <div id="wb-empty-starter-card" data-wb-empty-starter="1" class="wb-empty-starter-card">
           <p class="wb-empty-starter-lead">
             {isEs
-              ? 'Tu cotización aún no tiene partidas. Selecciona equipos o refacciones con fotografía real en el catálogo, o importa tu lista desde Excel/SAP:'
-              : 'Your quote has no line items yet. Select equipment or spares in the photo catalog, or import your Excel/SAP list:'}
+              ? 'Tu cotización aún no tiene partidas. Selecciona equipos o refacciones con fotografía real en el catálogo, o pega abajo tu lista privada de códigos:'
+              : 'Your quote has no line items yet. Select equipment or spares in the photo catalog, or paste your private part list below:'}
           </p>
           <div class="smat-cta-row">
             <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
@@ -99,6 +109,25 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
             <button type="button" id="wb-open-bom-modal-btn" class="btn btn-outline smat-nav-cta">
               {isEs ? 'Importar lista Excel / SAP' : 'Import Excel / SAP List'}
             </button>
+          </div>
+        </div>
+
+        <div id="qw-private-parts-wrap" class="wb-private-parts-card">
+          <label for="qw-private-parts-input" class="wb-private-parts-label">
+            <strong>{isEs ? '¿Ya tienes número de parte o lista interna de planta? Captúrala en privado:' : 'Already have part numbers or an internal plant list? Enter privately:'}</strong>
+          </label>
+          <textarea
+            id="qw-private-parts-input"
+            name="lista_partidas_privada"
+            class="wb-input font-mono-tech wb-private-parts-textarea"
+            rows="3"
+            placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
+          ></textarea>
+          <div class="smat-cta-row smat-mt-sm">
+            <button type="button" id="qw-private-parts-apply-btn" class="btn btn-outline smat-tap-btn">
+              {isEs ? 'Guardar lista privada en cotización' : 'Save private list to quote'}
+            </button>
+            <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
           </div>
         </div>
 
@@ -299,9 +328,62 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
   import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
+  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList } from '../scripts/rfqSessionStore.js';
 
   initQuoteWizardController();
   initQuoteOutboxController();
+
+  function initPrivatePartListCapture() {
+    const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
+    const applyBtn = document.getElementById('qw-private-parts-apply-btn') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('qw-private-parts-status');
+    const splitEl = document.querySelector('.workbench-split');
+    const nextBtn = document.querySelector('[data-qw-next-step="2"]') as HTMLButtonElement | null;
+    if (!inputEl) return;
+
+    const isEn = document.documentElement?.lang === 'en';
+    hydrateRfqSessionFromUrl(window.location.search);
+    const current = loadRfqSession();
+    if (Array.isArray(current.privatePartList) && current.privatePartList.length > 0) {
+      inputEl.value = current.privatePartList.join('\n');
+      splitEl?.setAttribute('data-wb-has-items', '1');
+      if (nextBtn) {
+        nextBtn.disabled = false;
+        nextBtn.removeAttribute('aria-disabled');
+      }
+      if (statusEl) {
+        statusEl.textContent = isEn
+          ? `${current.privatePartList.length} private line(s) attached`
+          : `${current.privatePartList.length} partida(s) privada(s) adjunta(s)`;
+      }
+    }
+
+    const syncPrivateList = () => {
+      const updated = savePrivatePartList(inputEl.value);
+      const count = updated.privatePartList.length;
+      if (count > 0) {
+        splitEl?.setAttribute('data-wb-has-items', '1');
+        if (nextBtn) {
+          nextBtn.disabled = false;
+          nextBtn.removeAttribute('aria-disabled');
+        }
+      }
+      if (statusEl) {
+        statusEl.textContent = count > 0
+          ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
+          : '';
+      }
+    };
+
+    applyBtn?.addEventListener('click', syncPrivateList);
+    inputEl.addEventListener('blur', syncPrivateList);
+    if (window.location.search.includes('privateList=1') || window.location.search.includes('private_code=')) {
+      document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
+      inputEl.focus();
+    }
+  }
+
+  initPrivatePartListCapture();
 </script>
 
 <style>
@@ -354,6 +436,36 @@ const defaultPartSpecs = getAtomicPartSpecs('kit_wet_end', '6x4');
       line-height: 1.45;
       color: #1e293b;
       font-weight: 500;
+    }
+    .wb-private-parts-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    #stage-diagnostic[data-private-mode="1"] #wb-empty-starter-card {
+      display: none;
+    }
+    #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card {
+      border: 2px solid #7c2d12;
+      background: #fffbeb;
+    }
+    .wb-private-parts-label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.85rem;
+      color: #0f172a;
+    }
+    .wb-private-parts-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+    }
+    .wb-private-parts-status {
+      font-size: 0.78rem;
+      color: #065f46;
+      font-weight: 700;
     }
   }
 </style>

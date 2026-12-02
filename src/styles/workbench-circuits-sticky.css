@@ -773,4 +773,6 @@ summary.control-card-header,
 }
 }
 
-body .hidden { display: none; }
+@layer utilities {
+  body .hidden { display: none; }
+}

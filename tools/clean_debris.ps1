@@ -33,12 +33,20 @@ foreach ($Pattern in $DebrisPatterns) {
     }
 }
 
-# 1b. Purgar directorios efimeros .ortho_doctor_cache en el sitio y crates/smat-gate/target (DEB-V3-01)
+# 1b. Purgar directorios efimeros .ortho_doctor_cache y restos BOM retirados V15.0 (DEB-V3-01 / DEB-V15)
 $OrthoCaches = Get-ChildItem -Path $SiteRoot -Filter ".ortho_doctor_cache" -Directory -Recurse -Force -ErrorAction SilentlyContinue
 foreach ($CacheDir in $OrthoCaches) {
     Write-Host "   [BORRADO CACHE] $($CacheDir.FullName)" -ForegroundColor Yellow
     Remove-Item -Path $CacheDir.FullName -Recurse -Force -ErrorAction SilentlyContinue
     $DeletedCount++
+}
+foreach ($LegacyBom in @("data/atomic_parts.json", "data/bom_catalog.json", "data/physical_bom_curation.json", "tools/build_bom_catalog.mjs")) {
+    $LegacyPath = Join-Path $SiteRoot $LegacyBom
+    if (Test-Path -LiteralPath $LegacyPath) {
+        Write-Host "   [BORRADO BOM V15] $LegacyPath" -ForegroundColor Yellow
+        Remove-Item -LiteralPath $LegacyPath -Force
+        $DeletedCount++
+    }
 }
 
 # 2. Verificar que no existan archivos .env con secretos en el arbol publico

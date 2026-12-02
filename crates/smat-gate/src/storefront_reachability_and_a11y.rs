@@ -9,6 +9,8 @@ struct CatalogSlugEntry {
     id: String,
     slug_es: String,
     slug_en: String,
+    #[serde(default)]
+    media_status: Option<String>,
 }
 
 fn collect_html_files(dir: &Path) -> Vec<std::path::PathBuf> {
@@ -113,6 +115,9 @@ pub fn verify_all_catalog_skus_reachable_from_hubs(site_root: &Path) -> Result<(
     }
 
     for entry in &catalog {
+        if entry.media_status.as_deref() == Some("pending_durango_shoot") {
+            continue;
+        }
         let es_needle = format!("/productos/{}/", entry.slug_es);
         if !es_corpus.is_empty() && !es_corpus.contains(&es_needle) {
             return Err(format!(

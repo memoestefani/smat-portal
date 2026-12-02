@@ -23,7 +23,7 @@ const featuredIds = [
   'SMAT-PUMP-BRG-005M',
   'SMAT-CYC-D6-D20',
   'SMAT-FILT-CLOTH-PLATE',
-  'SMAT-LAB-MARCY-1000',
+  'SMAT-LAB-PULV-DISC',
 ];
 const featuredSkus = featuredIds
   .map((id) => quickCatalog.find((s) => s.id === id))
@@ -67,11 +67,11 @@ const plantAreas = [
   },
   {
     href: isEs ? '/control-de-procesos/' : '/en/process-control/',
-    img: '/images/productos/balanza-marcy.webp',
+    img: '/images/productos/pulverizador-discos-laboratorio.webp',
     titleEs: 'Laboratorio y Control',
     titleEn: 'Metallurgical Lab & Control',
-    subEs: 'Balanzas Marcy, filtros batch, tamices ASTM E11 y pulverizadores.',
-    subEn: 'Marcy scales, batch filters, ASTM E11 sieves & pulverizers.',
+    subEs: 'Pulverizadores de discos, filtros batch, tamices ASTM E11 y densidad.',
+    subEn: 'Disc pulverizers, batch filters, ASTM E11 sieves & pulp density.',
   },
 ];
 ---
@@ -82,7 +82,7 @@ const plantAreas = [
     <div class="smat-home-hero-copy">
       <div class="hero-badge-pill">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>{isEs ? 'Almacén Central en Durango · Despacho Directo a Mina' : 'Durango Central Warehouse · Direct Mine Dispatch'}</span>
+        <span>{isEs ? 'Ingeniería y Manufactura Minera · Durango' : 'Mining Engineering & Fabrication · Durango'}</span>
       </div>
 
       <h1>
@@ -107,7 +107,7 @@ const plantAreas = [
       <figure class="smat-home-hero-main-fig">
         <img
           src="/images/almacen/almacen-bomba-6x4-dah.webp"
-          alt={isEs ? 'Bomba centrífuga de lodos 6x4 DAH en Almacén Central SMAT Durango' : '6x4 DAH slurry pump assembled at SMAT Durango Central Warehouse'}
+          alt={isEs ? 'Bomba centrífuga de lodos 6x4 DAH SMAT en Durango' : 'SMAT 6x4 DAH slurry pump assembled in Durango'}
           width="640"
           height="480"
           loading="eager"
@@ -118,7 +118,7 @@ const plantAreas = [
       <div class="smat-home-hero-thumbs">
         <img
           src="/images/almacen/almacen-volutas-cromo-caja.webp"
-          alt={isEs ? 'Volutas de Alto Cromo 27% en Almacén Durango' : '27% High Chrome volutes staged in Durango'}
+          alt={isEs ? 'Volutas de Alto Cromo 27% preparadas para inspección en Durango' : '27% High Chrome volutes staged in Durango'}
           width="640"
           height="480"
           loading="eager"
@@ -126,7 +126,7 @@ const plantAreas = [
         />
         <img
           src="/images/almacen/almacen-rodamientos-ah.webp"
-          alt={isEs ? 'Cartuchos de rodamientos armados en Durango' : 'Assembled Bearing Assembly cartridges in stock'}
+          alt={isEs ? 'Cartuchos de rodamientos armados con verificación dimensional en Durango' : 'Dimensionally verified Bearing Assembly cartridges'}
           width="640"
           height="480"
           loading="eager"
@@ -137,13 +137,13 @@ const plantAreas = [
   </div>
 </section>
 
-<!-- Sección 2: Top 6 Productos de Despacho Directo desde Durango -->
+<!-- Sección 2: Top 6 Productos de Cotización Directa -->
 <section class="equipment-showcase-section" id="home-quick-checkout-catalog" aria-label={isEs ? 'Más solicitados' : 'Most requested spares'}>
   <div class="container">
     <div class="showcase-header smat-flex-between">
       <div>
-        <span class="section-eyebrow">{isEs ? 'INVENTARIO FÍSICO EN DURANGO' : 'IN-STOCK WAREHOUSE INVENTORY'}</span>
-        <h2>{isEs ? 'Más solicitados · Despacho desde Durango' : 'Most requested · Dispatched from Durango'}</h2>
+        <span class="section-eyebrow">{isEs ? 'REFACCIONAMIENTO DE ALTA ROTACIÓN' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
+        <h2>{isEs ? 'Más solicitados · Cotización directa Durango' : 'Most requested · Direct quote from Durango'}</h2>
       </div>
     </div>
 
@@ -178,14 +178,14 @@ const plantAreas = [
 
     <div class="home-avenues-disclosure smat-mt-sm">
       <div class="home-avenues-summary">
-        {isEs ? 'Explosión de bombas y calculadoras técnicas directas' : 'Direct pump BOM explosion & engineering calculators'}
+        {isEs ? 'Asistentes de selección y líneas de equipo por proceso' : 'Direct sizing assistants & process equipment lines'}
       </div>
       <div class="part-chip-strip smat-mt-sm">
-        <a href={isEs ? '/bombeo/#bom-explosion-explorer' : '/en/pumping/#bom-explosion-explorer'} class="part-chip">{isEs ? 'Explosión de Bomba AH (por Serie) →' : 'AH Pump BOM Explosion (by Series) →'}</a>
         <a href={isEs ? '/bombeo/#bombeo-asistente' : '/en/pumping/#bombeo-asistente'} class="part-chip">{isEs ? 'Calculadora Hidráulica Bombeo →' : 'Slurry Pumping Calculator →'}</a>
         <a href={isEs ? '/clasificacion/#marcy-3cup-cyclone-calculator' : '/en/classification/#marcy-3cup-cyclone-calculator'} class="part-chip">{isEs ? 'Balance 3 Vasos Hidrociclón →' : '3-Cup Hydrocyclone Balance →'}</a>
         <a href={isEs ? '/flotacion/#flotacion-main-section' : '/en/flotation/#flotacion-main-section'} class="part-chip">{isEs ? 'Cinética de Flotación →' : 'Flotation Cell Sizing →'}</a>
         <a href={isEs ? '/filtracion/#filtracion-main-section' : '/en/filtration/#filtracion-main-section'} class="part-chip">{isEs ? 'Ciclo Filtro Prensa →' : 'Filter Press Cycle →'}</a>
+        <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="part-chip">{isEs ? 'Cotizar lista privada / Excel →' : 'Quote private Excel / SAP list →'}</a>
       </div>
     </div>
   </div>

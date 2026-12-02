@@ -12,6 +12,7 @@ import {
   isFieldUserDirty,
   loadRfqSession,
   markFieldUserDirty,
+  savePrivatePartList,
   saveStationSnapshot,
   upsertSessionItem,
 } from '../src/scripts/rfqSessionStore.js';
@@ -79,9 +80,15 @@ test('SLICE-V55-05: rfqSessionStore + rfqShareCodec round-trip, dirty-flag y enl
   const hydrated = hydrateRfqSessionFromUrl(query);
   assert.equal(hydrated.hydrated, true);
   assert.equal(loadRfqSession().items[0].qty, 2);
+
+  savePrivatePartList('C2017MR55 x 2\nD4147A05 x 1');
+  assert.deepEqual(loadRfqSession().privatePartList, ['C2017MR55 x 2', 'D4147A05 x 1']);
+  const privHydrated = hydrateRfqSessionFromUrl('?private_code=E4147A05');
+  assert.equal(privHydrated.hydrated, true);
+  assert.ok(loadRfqSession().privatePartList.includes('E4147A05'));
 });
 
-test('SLICE-V55-06: bomPasteParser tolera BOM UTF-8, CSV/TSV y texto libre; wizardCatalogData expone 52 unidades mineras', () => {
+test('SLICE-V55-06: bomPasteParser tolera BOM UTF-8 y Excel/TSV; wizardCatalogData expone 52 unidades mineras', () => {
   assert.equal(MINING_GROUPS_CATALOG.length, 25);
   assert.equal(MINING_UNITS_COUNT, 52);
   const fresnillo = findMiningGroupById('fresnillo-plc');
@@ -92,10 +99,6 @@ test('SLICE-V55-06: bomPasteParser tolera BOM UTF-8, CSV/TSV y texto libre; wiza
   assert.equal(parsed.matched.length, 2);
   assert.equal(parsed.totalUnits, 7);
   assert.equal(parsed.unmatched.length, 1);
-
-  const ocPaste = parseBomPasteInput('Throat Bush x 2\nC2017MR55\t3');
-  assert.equal(ocPaste.matched.length, 2);
-  assert.equal(ocPaste.totalUnits, 5);
 });
 
 test('SLICE-V55-07/08: interactiveRoutes vs readonlyRoutes y clasificacion nominal spray al inicio', () => {

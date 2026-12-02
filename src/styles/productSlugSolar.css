@@ -431,6 +431,13 @@
 
     .smat-slug-badge-row {
       margin-bottom: 0;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .smat-slug-badge {
+      white-space: nowrap;
+      line-height: 1.25;
     }
 
     .smat-slug-specs-compact {
@@ -449,9 +456,9 @@
     }
 
     .smat-slug-buybox-controls {
-      grid-template-columns: minmax(0, 1fr) 74px;
-      gap: 0.35rem;
-      align-items: end;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+      align-items: stretch;
     }
 
     .smat-slug-buybox-qty-wrap {
@@ -467,7 +474,7 @@
     .smat-slug-mat-pills {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .smat-slug-mat-chip {
@@ -484,8 +491,11 @@
     }
 
     .smat-slug-qty-input {
-      width: 88px;
+      width: 100%;
+      max-width: 96px;
+      min-width: 48px;
       min-height: 48px;
+      box-sizing: border-box;
       font-variant-numeric: tabular-nums;
     }
   }

@@ -8,8 +8,7 @@
  * - Cero lecturas/escrituras en `localStorage`.
  */
 
-import { verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
-import { getBomCatalog, getQuickProductsCatalog } from './quickProductsCatalog.js';
+import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 
 /**
  * Normaliza un texto para comparación insensible a acentos, mayúsculas y signos.
@@ -82,37 +81,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   const { tokens, expandedCompact } = expandQueryAliases(query);
 
   let dropInMatch = null;
-  if (compactQuery.length >= 4) {
-    const eq = verifyDropInEquivalence(query);
-    if (eq && eq.matched && eq.sku) {
-      dropInMatch = eq;
-    }
-  }
-
   /** @type {Array<Record<string, any>>} */
   const ranked = [];
   const seenKey = new Set();
-
-  if (dropInMatch?.sku) {
-    const s = dropInMatch.sku;
-    const href = isEn ? `/en/products/${s.slug_en}/` : `/productos/${s.slug_es}/`;
-    seenKey.add(s.id);
-    ranked.push({
-      kind: 'sku',
-      code: s.id,
-      title: isEn ? `${s.title_en} / ${s.short_title_es || s.title_es}` : `${s.title_es} / ${s.short_title_en || s.title_en}`,
-      titleEs: s.title_es,
-      titleEn: s.title_en,
-      href,
-      subtitle: isEn
-        ? `1:1 Verified Fit · ${dropInMatch.alloySuffix || s.default_material || 'A05'}`
-        : `Acople 1:1 Verificado · ${dropInMatch.alloySuffix || s.default_material || 'A05'}`,
-      materialCode: s.default_material || 'A05',
-      weightKg: s.mass_kg || null,
-      circuit: s.vertical || 'bombeo',
-      score: 100,
-    });
-  }
 
   const catalog = getQuickProductsCatalog();
   for (const sku of catalog) {
@@ -122,10 +93,11 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
       sku.id,
       sku.title_es,
       sku.title_en,
-      sku.oem_cross_ref,
-      sku.oem_cross_ref_en,
+      sku.compat_short_es,
+      sku.compat_short_en,
       sku.vertical,
-      ...(Array.isArray(sku.atomic_codes) ? sku.atomic_codes : []),
+      ...(Array.isArray(sku.available_materials) ? sku.available_materials : []),
+      ...(Array.isArray(sku.variant_matrix?.sizes) ? sku.variant_matrix.sizes : []),
     ].join(' '));
     const blobCompact = blob.replace(/\s+/g, '');
     const matchTokens = tokens.length > 0 && tokens.every((tok) => blob.includes(tok));
@@ -142,58 +114,11 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
         titleEs: sku.title_es,
         titleEn: sku.title_en,
         href,
-        subtitle: (isEn ? (sku.oem_cross_ref_en || sku.oem_cross_ref) : sku.oem_cross_ref) || sku.default_material || 'A05',
+        subtitle: (isEn ? sku.compat_short_en : sku.compat_short_es) || sku.default_material || 'A05',
         materialCode: sku.default_material || 'A05',
         weightKg: sku.mass_kg || null,
         circuit: sku.vertical || 'bombeo',
         score: normalizeSearchText(sku.id) === normQuery ? 95 : matchTokens ? 65 : 42,
-      });
-    }
-  }
-
-  const bomAtoms = Array.isArray(getBomCatalog()?.atoms) ? getBomCatalog().atoms : [];
-  for (const atom of bomAtoms) {
-    const atomKey = String(atom.atom_id || atom.part_number || atom.code);
-    if (seenKey.has(atomKey)) continue;
-    const partCode = String(atom.part_number || atom.code).toUpperCase();
-    const href = atom.has_dedicated_pdp
-      ? (isEn ? `/en/catalog/${String(atom.code).toLowerCase()}/` : `/catalogo/${String(atom.code).toLowerCase()}/`)
-      : `${isEn ? '/en/quote/' : '/cotizar/'}?codigo=${encodeURIComponent(partCode)}&serie=${encodeURIComponent((atom.series_list && atom.series_list[0]) || '6-4 E-AH')}#rfq`;
-
-    const blob = normalizeSearchText([
-      partCode,
-      atom.es_label,
-      atom.en_label,
-      atom.zone,
-      atom.material_code,
-      ...(Array.isArray(atom.series_list) ? atom.series_list : []),
-      ...(Array.isArray(atom.search_aliases) ? atom.search_aliases : []),
-    ].join(' '));
-    const blobCompact = blob.replace(/\s+/g, '');
-
-    const exactCode = compactAlnumToken(partCode) === compactQuery || compactAlnumToken(partCode).includes(compactQuery);
-    const matchTokens = tokens.length > 0 && tokens.every((tok) => blob.includes(tok));
-    const matchAlias = expandedCompact.some((ex) => ex.length >= 4 && blobCompact.includes(ex));
-
-    if (exactCode || matchTokens || matchAlias) {
-      seenKey.add(atomKey);
-      const seriesLabel = Array.isArray(atom.series_list) && atom.series_list[0] ? atom.series_list[0] : 'Serie AH';
-      const boxLabel = atom.availability_box || 'Durango';
-      const bilingTitle = isEn
-        ? `${atom.en_label} / ${atom.es_label}`
-        : `${atom.es_label} / ${atom.en_label}`;
-      ranked.push({
-        kind: 'atomic',
-        code: partCode,
-        title: bilingTitle,
-        titleEs: atom.es_label,
-        titleEn: atom.en_label,
-        href,
-        subtitle: `${seriesLabel} · ${atom.material_code} · ${boxLabel}${atom.weight_kg ? ` · ${atom.weight_kg} kg` : ''}`,
-        materialCode: atom.material_code,
-        weightKg: atom.weight_kg || null,
-        circuit: 'bombeo',
-        score: exactCode ? 96 : matchTokens ? 72 : 48,
       });
     }
   }
@@ -260,11 +185,11 @@ function bindOmniboxInstance(opts = {}) {
     if (items.length === 0) {
       const emptyEl = doc.createElement('a');
       emptyEl.className = 'home-omnibox-item';
-      emptyEl.href = `${isEn ? '/en/quote/' : '/cotizar/'}?pieza=${encodeURIComponent(q)}&origen=bajo_pedido#rfq`;
+      emptyEl.href = `${isEn ? '/en/quote/' : '/cotizar/'}?private_code=${encodeURIComponent(q)}&privateList=1#rfq`;
       const strong = doc.createElement('strong');
       strong.textContent = isEn
-        ? `Special order check "${q}" · Verify Durango supply →`
-        : `Verificar referencia "${q}" bajo pedido en Durango →`;
+        ? `Quote private part code "${q}" directly in Durango →`
+        : `Cotizar código o pieza "${q}" en privado →`;
       emptyEl.appendChild(strong);
       nodes.push(emptyEl);
     } else {

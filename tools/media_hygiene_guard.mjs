@@ -29,7 +29,6 @@ const FORBIDDEN_BRAND_TOKENS = Object.freeze([
   'equipo_rotatorio_laboratorio_verde',
   'celda_flotacion_mecanismo_suspendido',
   'celda_flotacion_rotor_estator_corte',
-  'malla_fina_poliuretano_rojo_panel',
   'tamizador_cilindros_soporte_lab'
 ]);
 
@@ -163,7 +162,7 @@ export function assertUniqueSourceSha256(entries) {
   }
 }
 
-export function validateMediaGallerySpec(specDoc, catalogSkus, atomicParts) {
+export function validateMediaGallerySpec(specDoc, catalogSkus) {
   if (!specDoc || typeof specDoc !== 'object') {
     throw new Error('[E_INVALID_GALLERY_SPEC] media_gallery_spec.json inválido');
   }
@@ -176,6 +175,9 @@ export function validateMediaGallerySpec(specDoc, catalogSkus, atomicParts) {
       throw new Error(`[E_MISSING_SKU_GALLERY] Falta galería para ${skuKey}`);
     }
     const expectedMaterial = SKU_EXPECTED_MATERIAL_CLASS[skuKey] || null;
+    if (sku.catalog_visibility === 'public' && gallery.visual_congruence_verified === false) {
+      throw new Error(`[E_UNVERIFIED_VISUAL_CONGRUENCE] SKU público ${skuKey} exige visual_congruence_verified !== false`);
+    }
     gallery.slides.forEach((slide, idx) => {
       assertEntryHygiene(slide, idx === 0 ? expectedMaterial : slide.material_class ? expectedMaterial : null, `${skuKey}[${idx}]`);
     });
@@ -184,12 +186,7 @@ export function validateMediaGallerySpec(specDoc, catalogSkus, atomicParts) {
     assertZeroOemTextOrPath(item.fileName || '', `almacen[${item.id}].fileName`);
     assertEntryHygiene(item, null, `almacen[${item.id}]`);
   }
-  for (const part of atomicParts || []) {
-    const code = String(part.code || '').toLowerCase();
-    const spec = specDoc.atomic_parts?.[code];
-    assertEntryHygiene(spec, null, `atomic_parts[${code}]`);
-  }
-  return { checkedSkus: seenSkuDirs.size, checkedAtomic: (atomicParts || []).length };
+  return { checkedSkus: seenSkuDirs.size, checkedAtomic: 0 };
 }
 
 export function assertAlmacenPhotoReuseCap(routeImageMap, maxUses = 2) {

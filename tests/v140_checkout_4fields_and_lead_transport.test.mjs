@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { dispatchLeadWebhookAsync } from '../src/scripts/leadWebhookTransport.js';
+import {
+  buildIdempotencyKey,
+  canonicalizeValue,
+  dispatchLeadWebhookAsync,
+} from '../src/scripts/leadWebhookTransport.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,12 +32,22 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
   }
   assert.equal(/id="wb-g5-advance-confirm"[^>]*checked/.test(wizard), false, '#wb-g5-advance-confirm no debe venir pre-marcado');
   assert.ok(wizard.includes('.workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"]'), 'QuoteWizard debe ocultar botón Continuar si el carrito está vacío');
+  assert.ok(wizard.includes('id="qw-private-parts-input"'), 'QuoteWizard debe exponer captura privada de códigos/Excel (#qw-private-parts-input)');
+  assert.ok(wizard.includes('workbench-header-photo'), 'QuoteWizard debe mostrar foto real de Durango above-the-fold');
 
   const tray = readSiteFile('src/components/QuickOrderTray.astro');
   assert.equal(/id="smat-qtray-g5-advance"[^>]*checked/.test(tray), false, '#smat-qtray-g5-advance no debe venir pre-marcado');
 });
 
-test('V140-B11: Contrato transporte HTTP 200 honesto (Apps Script JSON code === 200 vs 503 busy) y Code.gs tryLock', async () => {
+test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privada, rate-limit y deduplicación TTL 600s en Code.gs', async () => {
+  const c1 = canonicalizeValue({ b: 2, a: { z: 9, m: 1 } });
+  const c2 = canonicalizeValue({ a: { m: 1, z: 9 }, b: 2 });
+  assert.equal(JSON.stringify(c1), JSON.stringify(c2));
+
+  const k1 = await buildIdempotencyKey({ folio: 'SMAT-1', correo: 'a@b.mx', empresa: 'Mina', lista_partidas_privada: 'D4147A05' });
+  const k2 = await buildIdempotencyKey({ lista_partidas_privada: 'D4147A05', empresa: 'Mina', correo: 'a@b.mx', folio: 'SMAT-1' });
+  assert.ok(k1.startsWith('smat-idem-') && k1 === k2, 'buildIdempotencyKey debe ser determinista independiente del orden');
+
   const hpRes = await dispatchLeadWebhookAsync({ website: 'bot-spam' }, 'web_quote_outbox', 'https://example.com/exec');
   assert.deepEqual(hpRes, { httpStatus: 403, dispatched: false, error: 'honeypot_blocked' });
 
@@ -42,14 +56,20 @@ test('V140-B11: Contrato transporte HTTP 200 honesto (Apps Script JSON code === 
 
   const origFetch = globalThis.fetch;
   try {
-    globalThis.fetch = async () => ({
-      status: 200,
-      ok: true,
-      text: async () => JSON.stringify({ status: 'success', code: 200, folio: 'SMAT-2026-1001' }),
-    });
-    const okRes = await dispatchLeadWebhookAsync({ contact_name: 'Ing. Pérez', email_address: 'p@mina.mx' }, 'web_quote_outbox', 'https://script.google.com/macros/s/LIVE_REAL_DEPLOY_ID/exec');
+    let seenBody = null;
+    globalThis.fetch = async (_url, opts) => {
+      seenBody = JSON.parse(opts.body);
+      return {
+        status: 200,
+        ok: true,
+        text: async () => JSON.stringify({ status: 'ok', code: 200, folio: 'SMAT-2026-1001' }),
+      };
+    };
+    const okRes = await dispatchLeadWebhookAsync({ contact_name: 'Ing. Pérez', email_address: 'p@mina.mx', lista_partidas_privada: 'C2017MR55 x 2' }, 'web_quote_outbox', 'https://script.google.com/macros/s/LIVE_REAL_DEPLOY_ID/exec');
     assert.equal(okRes.httpStatus, 200);
     assert.equal(okRes.dispatched, true);
+    assert.equal(seenBody.lista_partidas_privada, 'C2017MR55 x 2');
+    assert.ok(seenBody.idempotency_key.startsWith('smat-idem-'));
 
     globalThis.fetch = async () => ({
       status: 200,
@@ -72,4 +92,10 @@ test('V140-B11: Contrato transporte HTTP 200 honesto (Apps Script JSON code === 
 
   const gsSrc = readSiteFile('tools/google_apps_script/Code.gs');
   assert.ok(gsSrc.includes('if (!lock.tryLock(10000))') && gsSrc.includes('code: 503'), 'Code.gs debe validar lock.tryLock y responder 503 si está ocupado');
+  assert.ok(gsSrc.includes('checkRateLimitBuckets') && gsSrc.includes('code: 429'), 'Code.gs debe validar 4 cubetas CacheService y responder 429');
+  assert.ok(gsSrc.includes('cache.put("idem_" + idempotencyKey, folio, 600)'), 'Code.gs debe deduplicar idempotency_key con TTL 600s');
+  assert.ok(gsSrc.includes('lista_partidas_privada'), 'Code.gs debe registrar columna lista_partidas_privada');
+
+  const csvHeader = readSiteFile('tools/sheets_template/leads_header_template.csv').split(/\r?\n/)[0];
+  assert.ok(csvHeader.includes('idempotency_key') && csvHeader.includes('lista_partidas_privada'));
 });

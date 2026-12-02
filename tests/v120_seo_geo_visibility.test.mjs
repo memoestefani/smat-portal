@@ -13,7 +13,7 @@ import {
   resolveSitemapHreflangLinks,
 } from '../tools/sitemapHreflang.mjs';
 import { buildLlmsManifests } from '../tools/sync_llms_txt.mjs';
-import { DURANGO_FREIGHT_CORRIDORS, getCompanionSparesForItem } from '../src/scripts/emergencySpareHelper.js';
+import { DURANGO_FREIGHT_CORRIDORS } from '../src/scripts/emergencySpareHelper.js';
 import { verifyCatalogReferentialIntegrity } from '../src/scripts/quickProductsCatalog.js';
 
 const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -73,10 +73,9 @@ describe('v12.0 Fase 1 — Fugas P0, Redirecciones SSOT y Termometro', () => {
   });
 });
 
-describe('v12.0 Fase 2 — Schema Product, Titulos MX, Sitemap Hreflang y llms.txt SSOT', () => {
-  test('SLICE-VIS-05: buildProductSchemaNode emite Product con MPN/Weight sin precio ficticio', () => {
+describe('v15.0 Fase 2 — Schema Product sin InStock, Titulos MX, Sitemap Hreflang y llms.txt Zero-BOM', () => {
+  test('SLICE-VIS-05: buildProductSchemaNode emite Product con MPN/Weight sin precio ficticio ni InStock', () => {
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
-    const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
     const skuNode = buildProductSchemaNode({
       sku: quickSkus[1],
       lang: 'es',
@@ -85,23 +84,15 @@ describe('v12.0 Fase 2 — Schema Product, Titulos MX, Sitemap Hreflang y llms.t
     });
     assert.equal(skuNode['@type'], 'Product');
     assert.equal(skuNode.offers.price, undefined, 'No se debe inventar precio numerico en Product.offers');
+    assert.notEqual(skuNode.offers.availability, 'https://schema.org/InStock', 'Zero Inventory: sin InStock');
     assert.ok(skuNode.mpn);
     assert.ok(skuNode.image.startsWith('https://smatminerals.com/images/'));
-
-    const atomicNode = buildProductSchemaNode({
-      sku: quickSkus[1],
-      atomicPart: atomicParts[1],
-      lang: 'es',
-      canonicalPath: `/catalogo/${atomicParts[1].code}/`,
-      imagePath: atomicParts[1].photo_webp,
-    });
-    assert.equal(atomicNode.mpn, atomicParts[1].part_number);
-    assert.equal(atomicNode.weight.unitCode, 'KGM');
   });
 
-  test('SLICE-VIS-06A/06B/07: Titulos MX sin Compra Rapida/Fast Checkout y hreflang en rutas localizadas', () => {
+  test('SLICE-VIS-06A/06B/07: Titulos MX sin Stock Durango y hreflang en rutas localizadas', () => {
     const titleEs = buildProductSeoTitle({ title: 'Impulsor Cerrado', code: 'E4147', lang: 'es' });
     assert.ok(titleEs.includes('México') && titleEs.includes('Durango'));
+    assert.equal(titleEs.includes('Stock Durango'), false);
     assert.equal(titleEs.includes('Compra Rápida'), false);
 
     const homeEs = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/index.astro'), 'utf8');
@@ -113,44 +104,32 @@ describe('v12.0 Fase 2 — Schema Product, Titulos MX, Sitemap Hreflang y llms.t
     assert.ok(pdpSlugSrc.includes('ogImage={primaryOgImage}'));
 
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
-    const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
-    const pairMap = buildSitemapHreflangMap({ catalogSkus: quickSkus, atomicParts, guides: [] });
+    const pairMap = buildSitemapHreflangMap({ catalogSkus: quickSkus, atomicParts: [], guides: [] });
     const links = resolveSitemapHreflangLinks('https://smatminerals.com/bombeo/', pairMap);
     assert.ok(Array.isArray(links) && links.length === 3);
     assert.equal(links[1].url, 'https://smatminerals.com/en/pumping/');
   });
 
-  test('SLICE-VIS-08: sync_llms_txt emite v12.0, conteo SSOT dinamico y 0 marcas externas de terceros', () => {
+  test('SLICE-VIS-08: sync_llms_txt emite v15.0, familias comprables, privateList y 0 marcas externas ni BOM', () => {
     const company = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/company.json'), 'utf8'));
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
-    const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
-    const { llmsTxt, llmsFullTxt } = buildLlmsManifests({ company, quickSkus, atomicParts, guidesDoc: { guides: [] } });
-    assert.ok(llmsTxt.includes('v12.0'));
-    assert.ok(llmsTxt.includes(`${quickSkus.length} SKUs`));
+    const { llmsTxt, llmsFullTxt } = buildLlmsManifests({ company, quickSkus, guidesDoc: { guides: [] } });
+    assert.ok(llmsTxt.includes('v15.0'));
+    assert.ok(llmsTxt.includes(`${quickSkus.length} families`));
+    assert.ok(llmsTxt.includes('privateList=1'));
+    assert.equal(llmsTxt.includes('Durango Stock'), false);
     assert.equal(/\b(WEG|Siemens|Baldor|Timken|SKF|Warman|Metso|Weir|Tyler)\b/i.test(llmsFullTxt), false);
   });
 });
 
-describe('v12.0 Fase 3 — Codigos Verificados, Manual A4 y 4 Guias por Mineralogia', () => {
-  test('SLICE-VIS-09: atomic_parts expande a >= 18 codigos con availability_regime honesto y paridad de catalogo', () => {
-    const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
-    assert.ok(atomicParts.length >= 18, `Se esperaban >= 18 codigos atomicos (hay ${atomicParts.length})`);
-    for (const part of atomicParts) {
-      assert.ok(['stock_durango', 'fabricacion_programada'].includes(part.availability_regime), `${part.code} requiere availability_regime`);
-      assert.ok(part.verified_date);
-      assert.ok(fs.existsSync(path.join(SITE_ROOT, 'public/images/partes', `${part.code}.webp`)), `Falta ${part.code}.webp`);
-    }
+describe('v15.0 Fase 3 — Zero BOM, Manual A4 y 4 Guias por Mineralogia', () => {
+  test('SLICE-VIS-09: Catálogo referencial válido sin atomic_parts.json', () => {
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'data/atomic_parts.json')), false);
     const integrity = verifyCatalogReferentialIntegrity();
     assert.equal(integrity.valid, true, 'verifyCatalogReferentialIntegrity debe mantenerse valido');
   });
 
-  test('SLICE-VIS-10/11: emergencySpareHelper y specSheetPrint.css integrados en ProductDetailIsland', () => {
-    const atomicParts = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/atomic_parts.json'), 'utf8'));
-    const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
-    const e4147 = atomicParts.find((p) => p.code === 'e4147');
-    const companions = getCompanionSparesForItem({ sku: quickSkus[1], atomicPart: e4147, allAtomicParts: atomicParts, lang: 'es' });
-    assert.ok(companions.length >= 3 && companions.length <= 4);
-    assert.equal(companions.some((c) => c.partNumber === 'E4147'), false);
+  test('SLICE-VIS-10/11: corredores de flete Durango y specSheetPrint.css integrados en ProductDetailIsland', () => {
     assert.ok(DURANGO_FREIGHT_CORRIDORS.length >= 4);
 
     const printCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/specSheetPrint.css'), 'utf8');
@@ -183,25 +162,25 @@ describe('v12.0 Fase 4 — Auditoria Estática y Compilado dist/ + Playbook Exte
 
     const llmsTxt = fs.readFileSync(path.join(SITE_ROOT, 'public/llms.txt'), 'utf8');
     const llmsFull = fs.readFileSync(path.join(SITE_ROOT, 'public/llms-full.txt'), 'utf8');
-    assert.ok(llmsTxt.includes('v12.0') && llmsTxt.includes('/cobertura/'));
+    assert.ok(llmsTxt.includes('v15.0') && llmsTxt.includes('/cobertura/'));
     assert.equal(/\b(WEG|Siemens|Baldor|Timken|SKF|Warman|Metso|Weir|Tyler)\b/i.test(llmsFull), false);
 
     const distIndexPath = path.join(SITE_ROOT, 'dist/index.html');
-    const baseLayoutPath = path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro');
-    if (fs.existsSync(distIndexPath) && fs.statSync(distIndexPath).mtimeMs >= fs.statSync(baseLayoutPath).mtimeMs) {
+    const syncLlmsPath = path.join(SITE_ROOT, 'tools/sync_llms_txt.mjs');
+    if (fs.existsSync(distIndexPath) && fs.statSync(distIndexPath).mtimeMs >= fs.statSync(syncLlmsPath).mtimeMs) {
       const homeHtml = fs.readFileSync(distIndexPath, 'utf8');
       assert.equal(homeHtml.includes('window.location.replace'), false, 'dist/index.html no debe contener auto-redirect JS');
       assert.ok(homeHtml.includes('México'), 'dist/index.html debe incluir enfoque México');
 
       const pdpHtml = fs.readFileSync(path.join(SITE_ROOT, 'dist/productos/impulsor-bomba-lodos-serie-ah/index.html'), 'utf8');
       assert.ok(pdpHtml.includes('"@type":"Product"'), 'PDP debe emitir JSON-LD Product');
+      assert.equal(pdpHtml.includes('https://schema.org/InStock'), false, 'Zero Inventory: PDP no debe emitir schema.org/InStock');
       assert.ok(
         pdpHtml.includes('<meta property="og:image" content="https://smatminerals.com/images/productos/impulsor-bomba-lodos-serie-ah.webp">'),
         'PDP debe emitir meta og:image propio y no og-card.jpg'
       );
 
-      const codeHtml = fs.readFileSync(path.join(SITE_ROOT, 'dist/catalogo/e4075/index.html'), 'utf8');
-      assert.ok(codeHtml.includes('"@type":"Product"') && codeHtml.includes('E4075'));
+      assert.equal(fs.existsSync(path.join(SITE_ROOT, 'dist/catalogo/e4075/index.html')), false, 'Ruta BOM retirada no debe generarse en dist/');
 
       const acuseHtml = fs.readFileSync(path.join(SITE_ROOT, 'dist/acuse/index.html'), 'utf8');
       assert.ok(acuseHtml.includes('noindex, follow'), 'dist/acuse/index.html debe declarar noindex, follow');

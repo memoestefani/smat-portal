@@ -12,7 +12,6 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import {
   assertSiblingVerticalDhashSeparation,
-  assertUniqueAtomicMediaAndPhysicalCheck,
   assertUniqueSourceSha256,
   validateMediaGallerySpec
 } from './media_hygiene_guard.mjs';
@@ -21,11 +20,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const SITE_ROOT = path.resolve(__dirname, '..');
 const CATALOG_PATH = path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json');
-const ATOMIC_PARTS_PATH = path.join(SITE_ROOT, 'data/atomic_parts.json');
 const GALLERY_SPEC_PATH = path.join(SITE_ROOT, 'data/media_gallery_spec.json');
 const OUTPUT_DIR = path.join(SITE_ROOT, 'public/images/productos');
 const ALMACEN_DIR = path.join(SITE_ROOT, 'public/images/almacen');
-const PARTES_DIR = path.join(SITE_ROOT, 'public/images/partes');
 const MEMO_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/PAGINA SMAT MEMO');
 const FOTOS_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/fotos_sitio');
 const CURADA_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/fototeca_curada_smat/01_APROBADAS_LIMPIAS');
@@ -138,14 +135,12 @@ function pruneOrphanWebps(dirPath, keepSet) {
 export async function generateAllProductWebpImages() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   fs.mkdirSync(ALMACEN_DIR, { recursive: true });
-  fs.mkdirSync(PARTES_DIR, { recursive: true });
 
   const specDoc = readGallerySpec();
   const catalog = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
-  const atomicParts = JSON.parse(fs.readFileSync(ATOMIC_PARTS_PATH, 'utf8'));
 
-  // Compuerta Cero-OEM y congruencia material-visual (D03-C+, D04-C+, ARB-SMAT-71)
-  validateMediaGallerySpec(specDoc, catalog, atomicParts);
+  // Compuerta Cero-OEM y congruencia material-visual (ARB-SMAT-71 / ARB-SMAT-80)
+  validateMediaGallerySpec(specDoc, catalog);
 
   const primaryResults = [];
   const allProductSlides = [];
@@ -303,42 +298,6 @@ export async function generateAllProductWebpImages() {
   pruneOrphanWebps(ALMACEN_DIR, keepAlmacenFiles);
   assertUniqueSourceSha256([...primaryResults, ...almacenResults]);
 
-  const atomicResults = [];
-  const keepPartesFiles = new Set();
-  for (const part of atomicParts) {
-    const code = String(part.code || '').toLowerCase();
-    const spec = specDoc.atomic_parts?.[code];
-    if (!spec || !spec.relPath) {
-      throw new Error(`[E_ATOMIC_PART_PHOTO_MISSING] Pieza atómica ${code} carece de entrada en media_gallery_spec.json`);
-    }
-    const srcPath = resolveSourcePath(spec);
-    if (!fs.existsSync(srcPath)) {
-      throw new Error(`[E_ATOMIC_PART_SOURCE_NOT_FOUND] No existe fotografía para ${code}: ${srcPath}`);
-    }
-    const sourceSha256 = sha256File(srcPath);
-    const webpBuffer = await processPhotoToWebp(srcPath, spec);
-    const dhash64 = await computeImageDHash64(webpBuffer);
-    const fileName = `${code}.webp`;
-    const outPath = path.join(PARTES_DIR, fileName);
-    fs.writeFileSync(outPath, webpBuffer);
-    keepPartesFiles.add(fileName);
-    atomicResults.push({
-      code,
-      partNumber: part.part_number,
-      fileName,
-      src: `/images/partes/${fileName}`,
-      sourceRoot: spec.root,
-      sourceRelPath: spec.relPath,
-      source_sha256: sourceSha256,
-      verified_by_physical_check: spec.verified_by_physical_check === true,
-      bytes: webpBuffer.length,
-      sha256: crypto.createHash('sha256').update(webpBuffer).digest('hex'),
-      dhash64
-    });
-  }
-  pruneOrphanWebps(PARTES_DIR, keepPartesFiles);
-  assertUniqueAtomicMediaAndPhysicalCheck(atomicResults, specDoc.atomic_parts, 8);
-
   const galleriesBySku = {};
   for (const slide of allProductSlides) {
     if (!galleriesBySku[slide.id]) galleriesBySku[slide.id] = [];
@@ -376,18 +335,16 @@ export async function generateAllProductWebpImages() {
     cross_folder_sha256_clones: 0,
     total_product_slides: allProductSlides.length,
     total_hd_slides: allProductSlides.length,
-    total_atomic_part_photos: atomicResults.length,
     skus: primaryResults,
     galleries: galleriesBySku,
-    almacen_gallery: almacenResults,
-    atomic_parts: atomicResults
+    almacen_gallery: almacenResults
   };
   fs.writeFileSync(path.join(OUTPUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
   console.log(
-    `[build_product_images] Almacén: ${almacenResults.length} exclusivas | Partes atómicas: ${atomicResults.length} WebPs en public/images/partes/`
+    `[build_product_images] Almacén: ${almacenResults.length} exclusivas | Productos: ${primaryResults.length} SKUs`
   );
-  return { results: primaryResults, allProductSlides, almacenResults, atomicResults, manifest };
+  return { results: primaryResults, allProductSlides, almacenResults, manifest };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {

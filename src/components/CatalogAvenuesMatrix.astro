@@ -23,7 +23,7 @@ function mapCategoryBucket(sku: any): string {
 }
 
 const countBucket = (id: string) => allSkus.filter((s: any) => mapCategoryBucket(s) === id).length;
-const projectOrderCount = allSkus.filter((s: any) => s.stock_regime === 'bajo_proyecto').length;
+const projectOrderCount = allSkus.filter((s: any) => s.stock_regime === 'ingenieria_proyecto').length;
 const categoryFilters = [
   { id: 'all', es: `Todos (${allSkus.length})`, en: `All (${allSkus.length})` },
   { id: 'bombeo', es: `Bombeo (${countBucket('bombeo')})`, en: `Pumping (${countBucket('bombeo')})` },
@@ -31,7 +31,7 @@ const categoryFilters = [
   { id: 'flotacion', es: `Flotación (${countBucket('flotacion')})`, en: `Flotation (${countBucket('flotacion')})` },
   { id: 'filtracion', es: `Filtración y Espesado (${countBucket('filtracion')})`, en: `Filtration & Thickeners (${countBucket('filtracion')})` },
   { id: 'control', es: `Laboratorio (${countBucket('control')})`, en: `Laboratory (${countBucket('control')})` },
-  { id: 'bajo_proyecto', es: `Bajo proyecto (${projectOrderCount})`, en: `Project Order (${projectOrderCount})` },
+  { id: 'ingenieria_proyecto', es: `Ingeniería y fabricación (${projectOrderCount})`, en: `Engineering & Fabrication (${projectOrderCount})` },
 ];
 ---
 
@@ -63,10 +63,8 @@ const categoryFilters = [
         sku.id,
         sku.title_es,
         sku.title_en,
-        sku.oem_cross_ref,
         sku.vertical,
         sku.avenue,
-        ...(Array.isArray(sku.atomic_codes) ? sku.atomic_codes : []),
         ...(Array.isArray(sku.available_materials) ? sku.available_materials : []),
       ]
         .filter(Boolean)
@@ -79,7 +77,7 @@ const categoryFilters = [
           data-catalog-sku-id={sku.id}
           data-sku-id={sku.id}
           data-sku-family={sku.vertical || 'bombeo'}
-          data-stock-regime={sku.stock_regime || 'hay'}
+          data-stock-regime={sku.stock_regime || 'cotizacion_directa'}
           data-cat-bucket={catBucket}
           data-primary-avenue={sku.avenue || ''}
           data-facet-avenues={[sku.avenue, ...(sku.secondary_avenues || [])].filter(Boolean).join(',')}
@@ -116,11 +114,11 @@ const categoryFilters = [
       let visible = 0;
       slots.forEach((slot) => {
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
-        const regime = slot.getAttribute('data-stock-regime') || 'hay';
+        const regime = slot.getAttribute('data-stock-regime') || 'cotizacion_directa';
         const blob = slot.getAttribute('data-search-blob') || '';
         const matchCat =
           activeCat === 'all' ||
-          (activeCat === 'bajo_proyecto' ? regime === 'bajo_proyecto' : bucket === activeCat);
+          (activeCat === 'ingenieria_proyecto' ? regime === 'ingenieria_proyecto' : bucket === activeCat);
         const matchQuery = tokens.length === 0 || tokens.every((t) => blob.includes(t));
         const show = matchCat && matchQuery;
         slot.hidden = !show;

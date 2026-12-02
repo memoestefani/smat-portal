@@ -178,7 +178,7 @@ const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
       const headerCountEl = document.getElementById('header-qtray-count');
       if (headerCountEl) headerCountEl.textContent = String(totalQty);
 
-      const hasCoreSku = state.items.some((i: any) => String(i.id || '').includes('005M') || String(i.atomicCode || '').includes('DAM005'));
+      const hasCoreSku = state.items.some((i: any) => String(i.id || '').includes('005M') || String(i.id || '').includes('RODAMIENTOS'));
       if (coreWrap) {
         coreWrap.classList.toggle('hidden', !hasCoreSku);
         coreWrap.hidden = !hasCoreSku;
@@ -199,9 +199,9 @@ const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
           }</li>`;
         } else {
           itemsEl.innerHTML = state.items.map((item: any) => {
-            const regimeTag = item.stockRegime === 'se_fabrica' || item.stockRegime === 'se_pide'
-              ? (isEs ? 'Bajo fabricación' : 'Made to order')
-              : (isEs ? 'Rotación Durango' : 'Durango rotation');
+            const regimeTag = item.stockRegime === 'ingenieria_proyecto' || item.stockRegime === 'se_fabrica' || item.stockRegime === 'se_pide'
+              ? (isEs ? 'Ingeniería y fabricación' : 'Engineering & fabrication')
+              : (isEs ? 'Cotización directa' : 'Direct quote');
             return `
             <li class="smat-qtray-item-row">
               <div>

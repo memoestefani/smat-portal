@@ -19,8 +19,8 @@ export function getStaticPaths() {
 const { sku, canonicalSlug } = Astro.props;
 const canonicalPath = `/en/products/${canonicalSlug || sku.slug_en}/`;
 const primaryOgImage = sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
-const pageTitle = buildProductSeoTitle({ title: sku.title_en, code: sku.atomic_codes?.[0] || '', lang: 'en' });
-const pageDescription = `${sku.summary_en} 1:1 Dimensional Fit: ${sku.oem_cross_ref}. Hardness: ${sku.hardness_spec}. Dispatched from Durango Warehouse across Mexico.`;
+const pageTitle = buildProductSeoTitle({ title: sku.title_en, code: '', lang: 'en' });
+const pageDescription = `${sku.summary_en} 1:1 Dimensional Fit: ${sku.compat_short_en || sku.hardness_spec_en || sku.hardness_spec}. Hardness: ${sku.hardness_spec_en || sku.hardness_spec}. Dispatched from Durango across Mexico.`;
 const productSchema = buildProductSchemaNode({ sku, lang: 'en', canonicalPath, imagePath: primaryOgImage });
 ---
 

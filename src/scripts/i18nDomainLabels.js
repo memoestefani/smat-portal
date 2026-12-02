@@ -367,10 +367,10 @@ export const SMAT_SUPPLY_DOORS = Object.freeze({
 });
 
 const HUMAN_DISCHARGE_REGIME_LABELS = Object.freeze({
-  ROPING_CORDON: { es: 'Alerta de Acordonamiento (Roping en Ápex)', en: 'Roping Alert (Apex Volumetric Choking)' },
-  UMBRELLA_DILUTE: { es: 'Descarga Diluida en Paraguas', en: 'Dilute Umbrella Spray Discharge' },
-  SEMI_UMBRELLA: { es: 'Ángulo Semi-Paraguas Estable', en: 'Stable Semi-Umbrella Cone' },
-  SPRAY_NORMAL: { es: 'Descarga Normal en Cono Abierto', en: 'Normal Open-Cone Spray' },
+  ROPING_CORDON: { es: 'Alerta: acordonamiento en ápex', en: 'Alert: apex roping detected' },
+  UMBRELLA_DILUTE: { es: 'Descarga diluida en paraguas', en: 'Dilute umbrella spray' },
+  SEMI_UMBRELLA: { es: 'Cono estable semi-paraguas', en: 'Stable semi-umbrella cone' },
+  SPRAY_NORMAL: { es: 'Descarga normal en cono abierto', en: 'Normal open-cone spray' },
 });
 
 /**
@@ -389,20 +389,20 @@ export function formatDischargeRegimeHuman(rawRegime = '', lang = 'es') {
 
 const HUMAN_LOGISTICS_DESTINATIONS = Object.freeze({
   warehouse_durango_pickup: {
-    es: 'Retiro en Almacén Central Durango (Coordinación con Folio)',
-    en: 'Durango Central Warehouse Pickup (Scheduled by Folio)',
+    es: 'Retiro coordinado en Durango',
+    en: 'Coordinated pickup in Durango',
   },
   retiro_durango: {
-    es: 'Retiro en Almacén Central Durango (Coordinación con Folio)',
-    en: 'Durango Central Warehouse Pickup (Scheduled by Folio)',
+    es: 'Retiro coordinado en Durango',
+    en: 'Coordinated pickup in Durango',
   },
   mine_site_freight: {
-    es: 'Entrega DAP en Unidad Minera (Coordinación Logística)',
-    en: 'DAP Mine Site Delivery (Logistics Coordination)',
+    es: 'Envío directo a unidad minera',
+    en: 'Direct freight to mine site',
   },
   flete_mina: {
-    es: 'Entrega DAP en Unidad Minera (Coordinación Logística)',
-    en: 'DAP Mine Site Delivery (Logistics Coordination)',
+    es: 'Envío directo a unidad minera',
+    en: 'Direct freight to mine site',
   },
 });
 
@@ -470,14 +470,14 @@ export function formatScientificUnit(value, unit = '', decimals = undefined) {
  * @param {'es'|'en'} [lang='es']
  * @returns {{ label: string; tone: 'hay' | 'pide' | 'fabrica' | 'proyecto'; leadTime: string }}
  */
-export function formatAvailabilityBadgeHuman(stockRegime = 'hay', lang = 'es') {
+export function formatAvailabilityBadgeHuman(stockRegime = 'cotizacion_directa', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
-  const key = String(stockRegime || 'hay').trim().toLowerCase();
-  if (key === 'bajo_proyecto' || key === 'proyecto') {
+  const key = String(stockRegime || 'cotizacion_directa').trim().toLowerCase();
+  if (key === 'ingenieria_proyecto' || key === 'bajo_proyecto' || key === 'proyecto') {
     return {
-      label: isEn ? 'Project Order · Durango' : 'Bajo proyecto · Durango',
+      label: isEn ? 'Engineering & Fabrication' : 'Ingeniería y fabricación',
       tone: 'proyecto',
-      leadTime: isEn ? 'Engineered quote via Durango' : 'Ingeniería y suministro bajo proyecto',
+      leadTime: isEn ? 'Engineered quote via Durango' : 'Ingeniería y suministro directo',
     };
   }
   if (key === 'se_pide') {
@@ -495,8 +495,8 @@ export function formatAvailabilityBadgeHuman(stockRegime = 'hay', lang = 'es') {
     };
   }
   return {
-    label: isEn ? 'Available · Durango' : 'Disponible · Durango',
+    label: isEn ? 'Direct quote · Durango' : 'Cotización directa · Durango',
     tone: 'hay',
-    leadTime: isEn ? 'Direct dispatch from Durango' : 'Despacho directo desde Durango',
+    leadTime: isEn ? 'Direct quote & shipping from Durango' : 'Cotización y envío desde Durango',
   };
 }

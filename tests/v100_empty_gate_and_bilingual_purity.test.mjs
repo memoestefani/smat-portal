@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import atomicParts from '../data/atomic_parts.json' with { type: 'json' };
 import quickCatalog from '../data/quick_checkout_Catalog.json' with { type: 'json' };
 import { buildAcuseViewModel } from '../src/scripts/acuseSheetController.js';
+import { formatAvailabilityBadgeHuman } from '../src/scripts/i18nDomainLabels.js';
 import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from '../src/scripts/emptyRequisitionGate.js';
 import { buildCmuPrioritySubjectLine } from '../src/scripts/requisitionTrayBus.js';
 
@@ -87,8 +87,8 @@ test('V100-C16..C22: Calculadoras opt-in, catálogo abierto 23+13 y Diagnóstico
     ['src/components/islands/CycloneScreenIsland.astro', 'cyc-sim-accordion'],
   ]) {
     const src = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
-    const tag = src.match(new RegExp(`<(?:section|div)[^>]*id="${accId}"[^>]*>`));
-    assert.ok(tag, `${rel} debe exponer calculadora visible #${accId} sin <details> cerrado`);
+    const tag = src.match(new RegExp(`<(?:details|section|div)[^>]*id="${accId}"[^>]*>`));
+    assert.ok(tag, `${rel} debe declarar calculadora #${accId}`);
   }
   for (const [rel, accId] of [
     ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion'],
@@ -103,8 +103,8 @@ test('V100-C16..C22: Calculadoras opt-in, catálogo abierto 23+13 y Diagnóstico
   }
 
   const catSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/CatalogFacetedIsland.astro'), 'utf8');
-  assert.equal(catSrc.includes('id="atomic-parts-catalog-drawer"'), false, 'Las 13 refacciones deben estar abiertas sin drawer cerrado');
-  assert.ok(catSrc.includes('id="fichas-atomicas"'));
+  assert.equal(catSrc.includes('id="atomic-parts-catalog-drawer"'), false, 'CatalogFacetedIsland no debe mostrar drawer BOM');
+  assert.equal(catSrc.includes('id="fichas-atomicas"'), false, 'Zero BOM: #fichas-atomicas debe estar retirado');
 
   const avenuesSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CatalogAvenuesMatrix.astro'), 'utf8');
   assert.equal(avenuesSrc.includes('id="catalog-show-all-btn"'), false);
@@ -116,11 +116,10 @@ test('V100-C16..C22: Calculadoras opt-in, catálogo abierto 23+13 y Diagnóstico
   assert.ok(diagCardSrc.indexOf('smat-diag-thumb') < diagCardSrc.indexOf('diag-body'));
 });
 
-test('V100-C26..C28: Pureza Bilingüe ES/EN, Cero AISC en nosotros y Fernández-Huerta >= 55.0', () => {
-  for (const p of atomicParts) {
-    assert.ok(p.metallurgy_es && p.metallurgy_en, `${p.code} debe separar metallurgy_es y metallurgy_en`);
-    assert.equal(p.metallurgy_es.includes('Class III Type A'), false, `${p.code}.metallurgy_es no debe contener inglés`);
-  }
+test('V100-C26..C28: Pureza Bilingüe ES/EN, Cero AISC en nosotros, Zero Stock Badges y Fernández-Huerta >= 55.0', () => {
+  const badgeEs = formatAvailabilityBadgeHuman('cotizacion_directa', 'es');
+  assert.equal(badgeEs.label, 'Cotización directa · Durango');
+  assert.equal(badgeEs.label.includes('Disponible'), false);
 
   for (const sku of quickCatalog) {
     assert.equal(/Class III Type A|Throatbush|Plate Shifter|Bearing Assembly/i.test(sku.title_es), false, `${sku.id} title_es con anglicismo`);

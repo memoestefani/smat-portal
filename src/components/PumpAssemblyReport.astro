@@ -7,15 +7,8 @@ import {
   PUMP_554_BOM_14_PARTS,
   PUMP_554_ASSEMBLY_STATIONS,
   WET_END_MATERIAL_MATRIX,
-  PART_ROLE_MATERIAL_MATRIX,
-  isValidMaterialForPartRole,
   evaluateHybridWetEndConfiguration
 } from '../scripts/slurryEngine.js';
-import {
-  getBomPumpSeries,
-  getBomAtomsBySeriesAndZone,
-  getBomCompositeKits
-} from '../scripts/quickProductsCatalog.js';
 import { formatNioshErgonomicStatus } from '../scripts/workbenchBus.js';
 import { formatStationHumanBadge } from '../scripts/verticalCalculatorsAndLabelsBridge.js';
 
@@ -27,7 +20,7 @@ const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
 const primaryId = isEs ? 'como-se-arma-una-bomba' : 'how-a-slurry-pump-is-assembled';
-const secondaryId = isEs ? 'how-a-slurry-pump-is-assembled' : 'como-se-arma-una-bomba';
+const secondaryId = '';
 
 const stations = PUMP_554_ASSEMBLY_STATIONS.map((st) => ({
   rawId: st.id,
@@ -69,81 +62,6 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
     material: item.material
   };
 });
-
-const bomSeriesList = getBomPumpSeries();
-const bomZoneDefs = [
-  { key: 'Frame / Baleros', labelEs: 'Frame / Baleros', labelEn: 'Frame / Bearings' },
-  { key: 'Sello', labelEs: 'Sello', labelEn: 'Seal' },
-  { key: 'Desgaste', labelEs: 'Desgaste', labelEn: 'Wet-End Wear' },
-  { key: 'Carcasa', labelEs: 'Carcasa', labelEn: 'Casing' },
-  { key: 'Tornillería', labelEs: 'Tornillería', labelEn: 'Fasteners' },
-];
-const bomZoneLabelMap: Record<string, string> = Object.fromEntries(
-  bomZoneDefs.map((z) => [z.key, isEs ? z.labelEs : z.labelEn])
-);
-const bomCompositeKits = getBomCompositeKits();
-
-function inferBomAtomRole(atom: Record<string, unknown>) {
-  const lbl = `${atom.es_label || ''} ${atom.en_label || ''}`.toLowerCase();
-  if (lbl.includes('expeller ring')) return 'expeller_ring';
-  if (lbl.includes('expeller')) return 'expeller';
-  if (lbl.includes('impulsor') || lbl.includes('impeller')) return 'impeller';
-  if (lbl.includes('throatbush') || lbl.includes('cuello de succión')) return 'throatbush';
-  if (lbl.includes('cover plate liner') || lbl.includes('revestimiento plato frontal')) return 'cover_plate_liner';
-  if (lbl.includes('frame plate liner insert') || lbl.includes('inserto plato')) return 'frame_plate_liner_insert';
-  if (lbl.includes('frame plate liner') || lbl.includes('plato posterior')) return 'frame_plate_liner';
-  if (lbl.includes('volute') || lbl.includes('voluta')) return 'volute';
-  if (lbl.includes('sleeve') || lbl.includes('camisa')) return 'shaft_sleeve';
-  if (lbl.includes('bearing') || lbl.includes('rodamiento')) return 'bearing_assembly';
-  return 'frame_plate';
-}
-
-function normalizeAtomSeriesTags(seriesList: string[] = []) {
-  const tags = new Set<string>();
-  for (const raw of seriesList) {
-    const clean = String(raw || '').toLowerCase();
-    if (clean.includes('serie ah')) {
-      tags.add('all');
-      continue;
-    }
-    if (clean.includes('3/2') || clean.includes('3x2')) tags.add('3-2 c-ah');
-    if (clean.includes('4/3 c')) tags.add('4-3 c-ah');
-    if (clean.includes('4/3 d') || clean.includes('4x3')) tags.add('4-3 d-ah');
-    if (clean.includes('6/4 d') || clean.includes('6x4')) tags.add('6-4 d-ah');
-    if (clean.includes('6/4 e')) tags.add('6-4 e-ah');
-    if (clean.includes('8/6 e') || clean.includes('8x6')) tags.add('8-6 e-ah');
-    if (clean.includes('8/6 f')) tags.add('8-6 f-ah');
-    if (clean.includes('65qv')) tags.add('65qv-sp/spr');
-  }
-  return Array.from(tags).join('|') || 'all';
-}
-
-const bomSsotAtoms = getBomAtomsBySeriesAndZone().map((atom) => {
-  const roleKey = inferBomAtomRole(atom);
-  const allowedMaterials = PART_ROLE_MATERIAL_MATRIX[roleKey] || [atom.material_code];
-  const materialVerified = isValidMaterialForPartRole(roleKey, atom.material_code);
-  const pCode = String(atom.part_number || atom.code || '').toUpperCase();
-  const displayLabel = isEs ? (atom.es_label || pCode) : (atom.en_label || atom.es_label || pCode);
-  return {
-    code: String(atom.code || '').toLowerCase(),
-    partNumber: pCode,
-    label: displayLabel,
-    zone: atom.zone || 'Desgaste',
-    zoneLabel: bomZoneLabelMap[atom.zone || 'Desgaste'] || (atom.zone || 'Desgaste'),
-    materialCode: atom.material_code || 'A05',
-    materialFamily: atom.material_family || 'METAL',
-    isFastener: Boolean(atom.is_fastener),
-    seriesRaw: Array.isArray(atom.series_list) ? atom.series_list.join(', ') : 'Serie AH',
-    seriesTags: normalizeAtomSeriesTags(atom.series_list || []),
-    box: atom.availability_box || 'Durango',
-    stockUnits: Number(atom.stock_units_durango || 0),
-    regime: atom.availability_regime || 'stock_durango',
-    hasDedicatedPdp: Boolean(atom.has_dedicated_pdp),
-    roleKey,
-    materialVerified,
-    allowedSpecSummary: allowedMaterials.join('/')
-  };
-});
 ---
 
 <section
@@ -152,7 +70,7 @@ const bomSsotAtoms = getBomAtomsBySeriesAndZone().map((atom) => {
   data-pump-assembly-report
   aria-labelledby="assembly-report-heading"
 >
-  <span id={secondaryId} class="assembly-report__anchor-alias" aria-hidden="true"></span>
+  {secondaryId && <span id={secondaryId} class="assembly-report__anchor-alias" aria-hidden="true"></span>}
 
   <header class="assembly-report__header">
     <div class="assembly-report__title-group">
@@ -450,9 +368,9 @@ const bomSsotAtoms = getBomAtomsBySeriesAndZone().map((atom) => {
             </div>
             <div class="smat-bom-tradein-col">
               <select data-tradein-condition data-core-tradein-condition class="smat-bom-tradein-select">
-                <option value="h7_intact" selected>{isEs ? 'Carcasa Intacta Sin Fisuras (-22% • 0.78x)' : 'Intact Crack-Free Housing (-22% • 0.78x)'}</option>
-                <option value="minor_bearing_seizure">{isEs ? 'Alojamiento Recuperable (-12% • 0.88x)' : 'Recoverable Bore (-12% • 0.88x)'}</option>
-                <option value="cracked_housing">{isEs ? 'Carcasa Fisurada/Soldada (0% • 1.00x)' : 'Cracked/Welded Housing (0% • 1.00x)'}</option>
+                <option value="h7_intact" selected>{isEs ? 'Intacta (-22% · 0.78x)' : 'Intact (-22% · 0.78x)'}</option>
+                <option value="minor_bearing_seizure">{isEs ? 'Recuperable (-12% · 0.88x)' : 'Recoverable (-12% · 0.88x)'}</option>
+                <option value="cracked_housing">{isEs ? 'Fisurada (0% · 1.00x)' : 'Cracked (0% · 1.00x)'}</option>
               </select>
               <label class="smat-bom-tradein-check">
                 <input type="checkbox" data-tradein-not-welded data-core-tradein-toggle checked />
@@ -601,148 +519,6 @@ const bomSsotAtoms = getBomAtomsBySeriesAndZone().map((atom) => {
       >
         {isEs ? 'Cotizar Lote Húmedo 5-5-4 Completo →' : 'Quote Complete 5-5-4 Wet-End Kit →'}
       </a>
-    </div>
-
-    <div class="bom-explosion-explorer" id="bom-explosion-explorer" data-bom-ssot-explorer>
-      <div class="bom-explosion-explorer__head">
-        <div>
-          <span class="assembly-report__eyebrow">
-            {isEs ? 'EXPLOSIÓN POR SERIE Y ZONA AH • 91 CÓDIGOS SSOT' : 'AH SERIES & ZONE BOM EXPLOSION • 91 SSOT PART NUMBERS'}
-          </span>
-          <h3 class="assembly-report__bom-title">
-            {isEs
-              ? 'Explosión Interactiva de Bomba para Lodos (Frame / Sello / Desgaste / Carcasa / Tornillería)'
-              : 'Interactive Slurry Pump BOM Explosion (Frame / Seal / Wet-End / Casing / Fasteners)'}
-          </h3>
-        </div>
-        <div class="bom-explosion-kits">
-          {bomCompositeKits.map((kit) => (
-            <button
-              type="button"
-              class="bom-kit-pill"
-              data-add-tray-sku={kit.kit_id}
-              data-tray-part-code={kit.child_atom_codes.join(',')}
-              data-tray-title={isEs ? kit.title_es : kit.title_en}
-              data-tray-series="6-4 E-AH"
-              data-tray-material={kit.material_code}
-              data-tray-circuit="bombeo"
-              data-tray-source="bom_554_kit"
-            >
-              <span>{kit.material_code}</span> · {kit.material_code === 'A05' ? (isEs ? 'Lote 5:5:4 Alto Cromo (+ Cotizar)' : '5:5:4 High-Chrome Lot (+ Quote)') : (isEs ? 'Lote 5:5:4 Hule R55 (+ Cotizar)' : '5:5:4 R55 Rubber Lot (+ Quote)')}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="bom-explorer-controls">
-        <div class="bom-filter-group" role="group" aria-label={isEs ? 'Serie de Bomba AH' : 'AH Pump Frame'}>
-          <button type="button" class="bom-filter-pill is-active" data-bom-series-btn="all" aria-pressed="true">
-            {isEs ? 'Todas las Series' : 'All Series'}
-          </button>
-          {bomSeriesList.map((ser) => (
-            <button
-              type="button"
-              class="bom-filter-pill"
-              data-bom-series-btn={String(ser.series_id).toLowerCase()}
-              aria-pressed="false"
-            >
-              {ser.series_id}
-            </button>
-          ))}
-        </div>
-
-        <div class="bom-filter-group" role="group" aria-label={isEs ? 'Zona de Explosión BOM' : 'BOM Explosion Zone'}>
-          <button type="button" class="bom-filter-pill is-active" data-bom-zone-btn="all" aria-pressed="true">
-            {isEs ? 'Todas las Zonas' : 'All Zones'}
-          </button>
-          {bomZoneDefs.map((zn) => (
-            <button
-              type="button"
-              class="bom-filter-pill"
-              data-bom-zone-btn={zn.key}
-              aria-pressed="false"
-            >
-              {isEs ? zn.labelEs : zn.labelEn}
-            </button>
-          ))}
-        </div>
-
-        <div class="bom-fastener-bar">
-          <span class="bom-ssot-readout" data-bom-ssot-count>
-            {isEs ? `Mostrando ${bomSsotAtoms.length} códigos BOM` : `Showing ${bomSsotAtoms.length} BOM codes`}
-          </span>
-          <button type="button" class="bom-fastener-btn" data-add-fastener-kit>
-            {isEs ? 'Agregar juego completo de tornillería de esta serie →' : 'Add complete fastener kit for this series →'}
-          </button>
-          <span class="bom-fastener-status" data-fastener-kit-status aria-live="polite"></span>
-        </div>
-      </div>
-
-      <div class="assembly-report__table-scroll">
-        <table class="assembly-bom-table" data-bom-ssot-table>
-          <thead>
-            <tr>
-              <th>{isEs ? 'Código' : 'Part #'}</th>
-              <th>{isEs ? 'Zona' : 'Zone'}</th>
-              <th>{isEs ? 'Serie(s)' : 'Frame(s)'}</th>
-              <th>{isEs ? 'Material' : 'Alloy'}</th>
-              <th>{isEs ? 'Descripción Técnica' : 'Technical Description'}</th>
-              <th>{isEs ? 'Inventario' : 'Availability'}</th>
-              <th>{isEs ? 'Acción' : 'Action'}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bomSsotAtoms.map((atom) => {
-              const pdpHref = atom.hasDedicatedPdp
-                ? (isEs ? `/catalogo/${atom.code}/` : `/en/catalog/${atom.code}/`)
-                : `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=${encodeURIComponent(atom.partNumber)}&material=${encodeURIComponent(atom.materialCode)}#rfq`;
-              return (
-                <tr
-                  data-bom-ssot-row
-                  data-series-tags={atom.seriesTags}
-                  data-zone={atom.zone}
-                  data-material-family={atom.materialFamily}
-                  data-material-code={atom.materialCode}
-                  data-is-fastener={atom.isFastener ? 'true' : 'false'}
-                  data-part-verified={atom.materialVerified ? '1' : '0'}
-                >
-                  <td class="bom-col-pos"><code>{atom.partNumber}</code></td>
-                  <td><span class="bom-branch-pill branch-common">{atom.zoneLabel}</span></td>
-                  <td>{atom.seriesRaw}</td>
-                  <td>
-                    <span class={`bom-branch-pill ${atom.materialFamily === 'ELASTOMER' ? 'branch-hule_natural' : 'branch-alto_cromo_cr27'}`} title={atom.allowedSpecSummary}>
-                      {atom.materialCode}
-                    </span>
-                  </td>
-                  <td>
-                    <a href={pdpHref} class="bom-atom-link">{atom.label}</a>
-                  </td>
-                  <td>
-                    {atom.stockUnits > 0
-                      ? `${isEs ? 'Caja' : 'Box'} ${atom.box} (${atom.stockUnits})`
-                      : (isEs ? 'Sobre pedido' : 'Build to order')}
-                  </td>
-                  <td class="bom-col-action">
-                    <button
-                      type="button"
-                      class="bom-ssot-add-btn"
-                      data-add-tray-sku={atom.partNumber}
-                      data-tray-part-code={atom.partNumber}
-                      data-tray-title={atom.label}
-                      data-tray-series={atom.seriesRaw}
-                      data-tray-material={atom.materialCode}
-                      data-tray-circuit="bombeo"
-                      data-tray-source="bom_explosion_row"
-                    >
-                      {isEs ? '+ Agregar' : '+ Add'}
-                    </button>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
     </div>
 
     <div class="assembly-report__table-scroll smat-mt-md">
@@ -1090,24 +866,6 @@ const bomSsotAtoms = getBomAtomsBySeriesAndZone().map((atom) => {
   .clearance-metric-card__sub { font-size: 0.75rem; color: #334155; }
   .clearance-metric-card__cta { margin-top: 0.25rem; font-family: var(--smat-font-mono, monospace); font-size: 0.72rem; font-weight: 800; color: #082f49; text-decoration: underline; }
   .bom-quote-link:hover { text-decoration: underline; }
-  .bom-explosion-explorer { margin: 0 0 1.35rem; padding: 1rem; border: 1.5px solid #cbd5e1; border-radius: 10px; background: #f8fafc; }
-  .bom-explosion-explorer__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.85rem; }
-  .bom-explosion-kits { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .bom-kit-pill { min-height: 48px; padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid #0c4a6e; background: #ffffff; color: #0f172a; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-align: left; }
-  .bom-kit-pill:hover { background: #eff6ff; }
-  .bom-explorer-controls { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.85rem; }
-  .bom-filter-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .bom-filter-pill { min-height: 48px; min-width: 48px; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-  .bom-filter-pill.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
-  .bom-fastener-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-  .bom-ssot-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.78rem; font-weight: 800; color: #334155; }
-  .bom-fastener-btn { min-height: 48px; padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid #b45309; background: #fffbeb; color: #78350f; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
-  .bom-fastener-btn:hover { background: #fef3c7; }
-  .bom-fastener-status { font-size: 0.78rem; font-weight: 700; color: #047857; }
-  .bom-atom-link { color: #0f172a; font-weight: 700; text-decoration: none; }
-  .bom-atom-link:hover { text-decoration: underline; color: #0c4a6e; }
-  .bom-ssot-add-btn { min-height: 48px; min-width: 84px; padding: 0.35rem 0.7rem; border-radius: 6px; border: 1px solid #0c4a6e; background: #ffffff; color: #0c4a6e; font-family: var(--smat-font-mono, monospace); font-size: 0.74rem; font-weight: 800; cursor: pointer; }
-  .bom-ssot-add-btn:hover { background: #0c4a6e; color: #ffffff; }
   @media print {
     .assembly-report__controls, .bom-col-action { display: none !important; }
     .assembly-report { border: 1px solid #000; box-shadow: none; margin: 0; padding: 0.5rem; }

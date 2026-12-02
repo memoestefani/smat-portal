@@ -3,8 +3,8 @@ import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
-import atomicPartsCatalog from '../../../data/atomic_parts.json';
-import { DURANGO_FREIGHT_CORRIDORS, getCompanionSparesForItem } from '../../scripts/emergencySpareHelper.js';
+import { getMaterialDescriptor } from '../../scripts/variantConstraintEngine.js';
+import { DURANGO_FREIGHT_CORRIDORS } from '../../scripts/emergencySpareHelper.js';
 import '../../styles/pdp-gallery-lightbox.css';
 import '../../styles/specSheetPrint.css';
 
@@ -12,129 +12,30 @@ interface Props {
   sku: any;
   lang: 'es' | 'en';
   canonicalSlug?: string;
-  atomicPart?: any;
   primaryPhotoOverride?: string;
 }
 
-const { sku, lang = 'es', atomicPart = null, primaryPhotoOverride = '' } = Astro.props;
+const { sku, lang = 'es', primaryPhotoOverride = '' } = Astro.props;
 const isEs = lang === 'es';
-const isAtomic = Boolean(atomicPart && (atomicPart.part_number || atomicPart.code));
-const baseTitle = String(isEs ? sku.title_es : sku.title_en || sku.title_es);
-const altTitle = String(isEs ? sku.title_en : sku.title_es || sku.title_en);
-const title = isAtomic
-  ? `${atomicPart.part_number} — ${isEs ? atomicPart.name_es : atomicPart.name_en}`
-  : baseTitle;
-const altLangSubtitle = isAtomic
-  ? `${atomicPart.part_number} · ${isEs ? atomicPart.name_en : atomicPart.name_es}`
-  : altTitle;
-const summary = isAtomic
-  ? String((isEs ? atomicPart.summary_es : atomicPart.summary_en) || (isEs ? sku.summary_es : sku.summary_en))
-  : String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
-const displayMass = isAtomic && atomicPart.weight_kg ? atomicPart.weight_kg : sku.mass_kg;
-const atomicMetallurgy = isEs ? (atomicPart?.metallurgy_es || atomicPart?.metallurgy) : (atomicPart?.metallurgy_en || atomicPart?.metallurgy);
-const atomicHardness = atomicPart ? (isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) : '';
-const skuHardnessSpec = isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec);
-const displayHardness = isAtomic && atomicHardness ? `${atomicMetallurgy} (${atomicHardness})` : skuHardnessSpec;
-const displayCode = isAtomic ? String(atomicPart.part_number || atomicPart.code).toUpperCase() : (sku.atomic_codes?.[0] || sku.id);
-const displayKicker = isAtomic ? `${displayCode} · SERIE ${atomicPart.frame || 'AH'}` : sku.id;
-const resolvedPhotoOverride = primaryPhotoOverride || (isAtomic ? (atomicPart.photo_webp || `/images/partes/${String(atomicPart.code).toLowerCase()}.webp`) : '');
+const title = String(isEs ? sku.title_es : sku.title_en || sku.title_es);
+const summary = String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
+const displayMass = Number(sku.mass_kg || 0);
+const displayHardness = String(isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec) || '');
+const compatShort = String((isEs ? sku.compat_short_es : sku.compat_short_en) || displayHardness);
+const familyKicker = String(sku.id || '');
+const resolvedPhotoOverride = primaryPhotoOverride || '';
 
-function deriveAtomicConfig(part: any, es: boolean) {
-  const code = String(part?.part_number || part?.code || '').toUpperCase();
-  const metalText = `${part?.metallurgy || ''} ${part?.metallurgy_es || ''} ${part?.type_en || ''}`.toLowerCase();
-  if (code.includes('R55') || ['D4018', 'E4018', 'E4036', 'E4132'].includes(code) || metalText.includes('r55') || metalText.includes('natural rubber') || metalText.includes('hule')) {
-    return {
-      defaultMat: 'R55',
-      options: [{ value: 'R55', label: es ? 'R55 Hule Natural' : 'R55 Natural Rubber' }],
-    };
-  }
-  if (code.includes('028') || code.includes('4029') || metalText.includes('expeller')) {
-    return {
-      defaultMat: 'A05',
-      options: [
-        { value: 'A05', label: es ? 'A05 Alto Cromo' : 'A05 High Chrome' },
-        { value: 'A49', label: es ? 'A49 Anti-Ácido' : 'A49 Acid-Resist' },
-      ],
-    };
-  }
-  if (code === 'DAM005') {
-    return {
-      defaultMat: 'SAE4140',
-      options: [{ value: 'SAE4140', label: 'SAE 4140 / F-AH' }],
-    };
-  }
-  if (code.includes('C21') || metalText.includes('420')) {
-    return {
-      defaultMat: 'C21',
-      options: [{ value: 'C21', label: es ? 'C21 Acero 420' : 'C21 420 SS' }],
-    };
-  }
-  return {
-    defaultMat: 'A05',
-    options: [
-      { value: 'A05', label: es ? 'A05 Alto Cromo' : 'A05 High Chrome' },
-      { value: 'A49', label: es ? 'A49 Anti-Ácido' : 'A49 Acid-Resist' },
-    ],
-  };
-}
-
-function clipChipLabel(rawLabel: string) {
-  const clean = String(rawLabel || '').trim();
-  if (clean.length <= 24) return clean;
-  const noParen = clean.replace(/\s*\([^)]*\)/g, '').trim();
-  return noParen.length <= 24 ? noParen : noParen.slice(0, 23).trim();
-}
-
-const atomicConfig = isAtomic ? deriveAtomicConfig(atomicPart, isEs) : null;
-const atomicStockRegime = isAtomic
-  ? (atomicPart.availability_regime === 'fabricacion_programada' ? 'bajo_proyecto' : (atomicPart.availability_regime === 'stock_durango' ? 'hay' : sku.stock_regime))
-  : sku.stock_regime;
-const effectiveStockLabelEs = atomicStockRegime === 'hay' ? 'Almacén Durango' : 'Fabricación Programada';
-const effectiveStockLabelEn = atomicStockRegime === 'hay' ? 'Durango Warehouse' : 'Scheduled Build';
-const atomicCompatibilityLineEs = isAtomic
-  ? `Serie ${atomicPart.frame || 'AH'} · ${displayCode} (${effectiveStockLabelEs})`
-  : sku.oem_cross_ref;
-const atomicCompatibilityLineEn = isAtomic
-  ? `Frame ${atomicPart.frame || 'AH'} · ${displayCode} (${effectiveStockLabelEn})`
-  : (sku.oem_cross_ref_en || sku.oem_cross_ref);
-const skuOemCrossRef = isEs ? atomicCompatibilityLineEs : atomicCompatibilityLineEn;
-
-const triplet = isAtomic
-  ? {
-      a_id_mm: atomicPart.impeller_diameter_mm || sku.geometric_triplet_mm?.a_id_mm || 100,
-      b_od_mm: atomicPart.impeller_diameter_mm || sku.geometric_triplet_mm?.b_od_mm || 400,
-      c_thickness_mm: atomicPart.max_particle_mm || sku.geometric_triplet_mm?.c_thickness_mm || 28,
-      tolerance_std: 'ISO 2768-m',
-      label_es: `Serie ${atomicPart.frame || 'AH'}${atomicPart.impeller_diameter_mm ? ` · Ø ${atomicPart.impeller_diameter_mm} mm` : ''} · Masa ${displayMass} kg`,
-      label_en: `Frame ${atomicPart.frame || 'AH'}${atomicPart.impeller_diameter_mm ? ` · Ø ${atomicPart.impeller_diameter_mm} mm` : ''} · Mass ${displayMass} kg`,
-    }
-  : (sku.geometric_triplet_mm || {
-      a_id_mm: 100,
-      b_od_mm: 400,
-      c_thickness_mm: 80,
-      tolerance_std: 'ISO 2768-m',
-      label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
-      label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
-    });
-
-const buyBoxSku = isAtomic
-  ? {
-      ...sku,
-      stock_regime: atomicStockRegime,
-      default_material: atomicConfig?.defaultMat || 'A05',
-      geometric_triplet_mm: triplet,
-      oem_cross_ref: atomicCompatibilityLineEs,
-      oem_cross_ref_en: atomicCompatibilityLineEn,
-      niosh_mode: atomicPart.niosh_handling_mode || sku.niosh_mode,
-    }
-  : sku;
-
-const hasAtomicPumpCodes = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0;
-const castCodeLabel = hasAtomicPumpCodes ? sku.atomic_codes.join(', ') : sku.id;
-const coupledSku = getQuickProductBySlugOrAlias(sku.coupled_pair_sku);
+const triplet = sku.geometric_triplet_mm || {
+  a_id_mm: 100,
+  b_od_mm: 400,
+  c_thickness_mm: 80,
+  tolerance_std: 'ISO 2768-m',
+  label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
+  label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
+};
 
 const verticalAreaMap: Record<string, { es: string; en: string; hrefEs: string; hrefEn: string }> = {
-  bombeo: { es: 'Bombas y Refacciones', en: 'Pumping & Spares', hrefEs: '/bombeo/', hrefEn: '/en/pumping/' },
+  bombeo: { es: 'Bombas y Repuestos', en: 'Pumping & Spares', hrefEs: '/bombeo/', hrefEn: '/en/pumping/' },
   clasificacion: { es: 'Hidrociclones y Cribas', en: 'Cyclones & Screens', hrefEs: '/clasificacion/', hrefEn: '/en/classification/' },
   flotacion: { es: 'Flotación', en: 'Flotation', hrefEs: '/flotacion/', hrefEn: '/en/flotation/' },
   filtracion: { es: 'Filtración Prensa', en: 'Filter Press', hrefEs: '/filtracion/', hrefEn: '/en/filtration/' },
@@ -149,7 +50,7 @@ const telLabelsMap: Record<string, { sg: string; d50: string; life: string }> = 
     life: isEs ? 'Ciclo / Vida Útil' : 'Calibration / Service Life',
   },
   filtracion: {
-    sg: isEs ? 'Densidad Pulpa' : 'Feed Density',
+    sg: isEs ? 'Densidad de Pulpa' : 'Feed Density',
     d50: isEs ? 'Granulometría (d50)' : 'Particle Cut (d50)',
     life: isEs ? 'Vida Útil (Lona / Placa)' : 'Cloth / Plate Service Life',
   },
@@ -170,42 +71,46 @@ const telLabels = telLabelsMap[sku.vertical] || {
   life: isEs ? 'Vida Útil en Planta' : 'Typical Plant Wear Life',
 };
 
-const rawConfigOptions = atomicConfig
-  ? atomicConfig.options
-  : ((isEs ? sku.config_options_es : sku.config_options_en) ||
-    (Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05']).map((m: string) => ({
-      value: m,
-      label: m === sku.default_material ? `${m} (${isEs ? 'Estándar' : 'Standard'})` : m,
-    })));
-const configOptions = rawConfigOptions.map((opt: { value: string; label: string }) => ({
-  value: opt.value,
-  label: clipChipLabel(opt.label),
-}));
+const variantMatrix = sku.variant_matrix || {
+  default_size: 'estandar',
+  sizes: ['estandar'],
+  materials: Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05'],
+  mass_by_size_kg: { estandar: displayMass }
+};
+const sizeOptions: string[] = Array.isArray(variantMatrix.sizes) && variantMatrix.sizes.length > 0
+  ? variantMatrix.sizes
+  : ['estandar'];
+
+const rawMaterials: string[] = Array.isArray(variantMatrix.materials) && variantMatrix.materials.length > 0
+  ? variantMatrix.materials
+  : (Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05']);
+
+const configOptions = rawMaterials.map((matCode: string) => {
+  const desc = getMaterialDescriptor(matCode);
+  return {
+    value: desc.code,
+    label: isEs ? desc.chipEs : desc.chipEn,
+    fullLabel: isEs ? desc.labelEs : desc.labelEn,
+  };
+});
 
 const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
 const catalogBase = isEs ? '/catalogo/' : '/en/catalog/';
-const refRoute = isAtomic
-  ? (isEs ? `/catalogo/${String(atomicPart.code || '').toLowerCase()}/` : `/en/catalog/${String(atomicPart.code || '').toLowerCase()}/`)
-  : (isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`);
+const refRoute = isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`;
 const waInitialMsg = isEs
-  ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito confirmar disponibilidad y tiempo de entrega para ${displayCode} (${title}) en configuración ${sku.default_material} [Masa: ${displayMass} kg].`
-  : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please confirm availability and lead time for ${displayCode} (${title}) in ${sku.default_material} [Mass: ${displayMass} kg].`;
-const showTradeIn =
-  sku.id === 'SMAT-PUMP-BRG-005M' ||
-  (Array.isArray(sku.atomic_codes) && sku.atomic_codes.includes('DAM005')) ||
-  (isAtomic && String(atomicPart.code || '').toLowerCase() === 'dam005');
+  ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito cotización y tiempo de entrega para ${title} (Medida: ${variantMatrix.default_size}, Material: ${sku.default_material}, Masa: ${displayMass} kg).`
+  : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please share quote and lead time for ${title} (Size: ${variantMatrix.default_size}, Material: ${sku.default_material}, Mass: ${displayMass} kg).`;
+const showTradeIn = sku.id === 'SMAT-PUMP-BRG-005M';
+const coupledSku = getQuickProductBySlugOrAlias(sku.coupled_pair_sku);
 const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `/en/products/${coupledSku.slug_en}/`) : catalogBase;
-const parentSkuSlug = isEs ? `/productos/${sku.slug_es}/` : `/en/products/${sku.slug_en}/`;
-const companionSpares = getCompanionSparesForItem({
-  sku,
-  atomicPart,
-  allAtomicParts: atomicPartsCatalog,
-  lang,
-});
 ---
 
-<section class="smat-slug-main" data-pdp-root={sku.id} data-lang={lang} data-atomic-code={isAtomic ? displayCode : ''}>
-  <!-- Breadcrumb compacto Amazon-style -->
+<section
+  class="smat-slug-main"
+  data-pdp-root={sku.id}
+  data-lang={lang}
+  data-variant-matrix={JSON.stringify(variantMatrix)}
+>
   <nav class="smat-slug-breadcrumb" aria-label="Breadcrumb">
     <div class="smat-slug-breadcrumb-links">
       <a href={isEs ? '/' : '/en/'} class="smat-slug-nav-link">{isEs ? 'Inicio' : 'Home'}</a>
@@ -214,28 +119,25 @@ const companionSpares = getCompanionSparesForItem({
       <span>/</span>
       <a href={isEs ? areaMeta.hrefEs : areaMeta.hrefEn} class="smat-slug-nav-link">{isEs ? areaMeta.es : areaMeta.en}</a>
       <span>/</span>
-      <span class="smat-slug-breadcrumb-current">{isAtomic ? displayCode : sku.id}</span>
+      <span class="smat-slug-breadcrumb-current">{title}</span>
     </div>
   </nav>
 
-  <!-- Above-the-Fold 2 Columnas: Foto Grande (minmax 7fr) + Buy Box Directo (minmax 5fr) -->
   <div class="smat-slug-layout-grid">
     <div class="smat-slug-col-left">
       <ProductQuickCard sku={sku} lang={lang} mode="media-only" primaryPhotoOverride={resolvedPhotoOverride} />
     </div>
 
     <ProductBuyBox
-      sku={buyBoxSku}
+      sku={sku}
       lang={lang}
       title={title}
-      altLangSubtitle={altLangSubtitle}
-      baseTitle={baseTitle}
-      isAtomic={isAtomic}
-      displayCode={displayCode}
-      displayKicker={displayKicker}
+      compatShort={compatShort}
+      displayKicker={familyKicker}
       displayMass={displayMass}
       displayHardness={displayHardness}
-      parentSkuSlug={parentSkuSlug}
+      sizeOptions={sizeOptions}
+      defaultSize={String(variantMatrix.default_size || sizeOptions[0])}
       configOptions={configOptions}
       showTradeIn={showTradeIn}
       waInitialMsg={waInitialMsg}
@@ -243,7 +145,6 @@ const companionSpares = getCompanionSparesForItem({
     />
   </div>
 
-  <!-- Debajo del Pliegue: Resumen Comercial, Ingeniería, Ventana Operativa, JRP y Par Complementario -->
   <div class="smat-slug-below-fold">
     <div class="smat-slug-below-lead">
       <h2 class="smat-slug-section-kicker">{isEs ? 'Descripción Operativa y Aplicación en Planta' : 'Operational Summary & Mill Application'}</h2>
@@ -251,46 +152,41 @@ const companionSpares = getCompanionSparesForItem({
     </div>
     <div class="smat-slug-kpi-grid">
       <div class="smat-slug-kpi-box">
-        <div class="smat-slug-kpi-label">{isEs ? 'Referencia Cruzada 1:1' : 'Zero-OEM Drop-In Reference'}</div>
-        <div class="smat-slug-kpi-value smat-slug-kpi-value--amber">{skuOemCrossRef}</div>
+        <div class="smat-slug-kpi-label">{isEs ? 'Compatibilidad y Aplicación' : 'Application & Direct Fit'}</div>
+        <div class="smat-slug-kpi-value smat-slug-kpi-value--amber">{compatShort}</div>
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Metalurgia / Dureza Certificada' : 'Certified Metallurgy / Hardness'}</div>
-        <div class="smat-slug-kpi-value">{skuHardnessSpec}</div>
+        <div class="smat-slug-kpi-value">{displayHardness}</div>
       </div>
       <div class="smat-slug-kpi-box">
         <div class="smat-slug-kpi-label">{isEs ? 'Ventana Preventiva Sugerida' : 'Preventive Reorder Window'}</div>
         <div class="smat-slug-kpi-value smat-slug-kpi-value--sky">
-          {isEs ? `Cada ${sku.reorder_window_days} días · Par: ${sku.coupled_pair_sku}` : `Every ${sku.reorder_window_days} days · Pair: ${sku.coupled_pair_sku}`}
+          {isEs ? `Cada ${sku.reorder_window_days} días` : `Every ${sku.reorder_window_days} days`}
         </div>
       </div>
     </div>
 
     <section class="smat-slug-validation-card">
       <h2 class="smat-slug-section-kicker smat-slug-section-kicker--emerald">
-        {isEs ? 'Validación en planta en 3 pasos (Cero riesgo de paro)' : 'How to validate your part on site in 3 steps'}
+        {isEs ? 'Verificación dimensional antes de cotizar' : 'Dimensional check before requesting a quote'}
       </h2>
       <ol class="smat-slug-steps-grid">
         <li class="smat-slug-step-item">
-          <strong class="smat-slug-step-title">{isEs ? 'PASO 1 · CÓDIGO DE PIEZA' : 'STEP 1 · CAST / TAG CODE'}</strong>
+          <strong class="smat-slug-step-title">{isEs ? 'PASO 1 · MEDIDA Y SERIE' : 'STEP 1 · SIZE & SERIES'}</strong>
           {isEs
-            ? `Ubique el código fundido (${castCodeLabel}) o envíe foto por WhatsApp.`
-            : `Check the cast identifier (${castCodeLabel}) or send a yard photo on WhatsApp.`}
+            ? 'Confirme su medida o envíenos su número de parte en privado dentro del cotizador o por WhatsApp.'
+            : 'Confirm your size or send your private part number in our quote form or via WhatsApp.'}
         </li>
         <li class="smat-slug-step-item">
-          <strong class="smat-slug-step-title">{isEs ? 'PASO 2 · MEDIDAS (A, B, C)' : 'STEP 2 · TRIPLET (A, B, C)'}</strong>
+          <strong class="smat-slug-step-title">{isEs ? 'PASO 2 · MEDIDAS A·B·C' : 'STEP 2 · A·B·C DIMENSIONS'}</strong>
           <span class="smat-slug-mono-inline">{isEs ? triplet.label_es : triplet.label_en}</span> ({triplet.tolerance_std || 'ISO 2768-m'}).
         </li>
         <li class="smat-slug-step-item">
-          <strong class="smat-slug-step-title">{isEs ? 'PASO 3 · CALIBRACIÓN 0.76 MM' : 'STEP 3 · 0.76 MM SCALE'}</strong>
+          <strong class="smat-slug-step-title">{isEs ? 'PASO 3 · ESCALA FÍSICA' : 'STEP 3 · PHYSICAL SCALE'}</strong>
           {isEs ? sku.everyday_scale_es : sku.everyday_scale_en}
         </li>
       </ol>
-      <div class="smat-mt-sm no-print">
-        <button type="button" class="smat-slug-link-workbench" onclick="window.print()">
-          {isEs ? 'Imprimir ficha técnica A4' : 'Print A4 Spec Sheet'}
-        </button>
-      </div>
     </section>
 
     <section class="smat-slug-telemetry-card">
@@ -317,27 +213,10 @@ const companionSpares = getCompanionSparesForItem({
       </div>
     </section>
 
-    <section class="smat-emergency-manual-strip" aria-label={isEs ? 'Manual de paro y despacho Durango' : 'Shutdown kit and Durango dispatch'}>
+    <section class="smat-emergency-manual-strip" aria-label={isEs ? 'Despacho terrestre desde Durango' : 'Durango overland dispatch'}>
       <h2 class="smat-slug-section-kicker">
         {isEs ? 'Soporte de Paro Programado y Despacho Terrestre desde Durango' : 'Scheduled Shutdown Support & Durango Overland Dispatch'}
       </h2>
-      {companionSpares.length > 0 && (
-        <div>
-          <p class="smat-slug-subcopy">
-            {isEs
-              ? 'Refacciones compañeras recomendadas para revisar o cambiar en el mismo mantenimiento:'
-              : 'Companion wear parts recommended to inspect or replace in the same shutdown:'}
-          </p>
-          <div class="smat-companion-grid">
-            {companionSpares.map((comp) => (
-              <a href={comp.href} class="smat-companion-link">
-                <span class="smat-companion-code">{comp.partNumber} · {comp.frame}</span>
-                <span class="smat-companion-name">{comp.name}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      )}
       <div class="smat-freight-strip">
         {DURANGO_FREIGHT_CORRIDORS.slice(0, 4).map((corridor) => (
           <div class="smat-freight-pill">
@@ -346,35 +225,16 @@ const companionSpares = getCompanionSparesForItem({
           </div>
         ))}
       </div>
-      <div class="smat-print-approval-box">
-        <strong>
-          {isEs
-            ? 'SMAT Minerals · Ficha Técnica de Ingeniería para Requisición en Planta (CFDI 4.0 · Mariano Salas #114, Durango)'
-            : 'SMAT Minerals · Plant Engineering Specification Sheet for Requisition (Durango Central Warehouse)'}
-        </strong>
-        <p>
-          {isEs
-            ? `Código / SKU: ${displayCode} (${sku.id}) · Material: ${displayHardness} · Masa estimada: ${displayMass} kg.`
-            : `Part / SKU: ${displayCode} (${sku.id}) · Metallurgy: ${displayHardness} · Est. Mass: ${displayMass} kg.`}
-        </p>
-        <div class="smat-print-approval-grid">
-          <div class="smat-print-sign-line">
-            {isEs ? 'Aprobado técnicamente (Superintendente / Jefe de Mantenimiento)' : 'Technical Approval (Plant Superintendent / Maintenance Lead)'}
-          </div>
-          <div class="smat-print-sign-line">
-            {isEs ? 'Unidad Minera / Circuito' : 'Mine Site / Process Circuit'}
-          </div>
-          <div class="smat-print-sign-line">
-            {isEs ? 'Fecha y Folio Interno' : 'Date & Internal Requisition'}
-          </div>
-        </div>
-      </div>
     </section>
 
     <div id="stratum1-slug-card" data-stratum-1-instrument class="smat-jrp-slug-host">
       <details class="wb-progressive-drawer" id="slug-jrp-drawer">
         <summary class="wb-progressive-summary">
-          <span>{isEs ? 'Planeador preventivo 5-5-4 y frecuencia de reorden' : '5-5-4 Preventive Reorder Planner & Frequency'}</span>
+          <span>
+            {coupledSku
+              ? (isEs ? 'Planeador preventivo 5-5-4 y complemento recomendado' : '5-5-4 Reorder Planner & Recommended Companion')
+              : (isEs ? 'Planeador preventivo 5-5-4 y frecuencia de reorden' : '5-5-4 Preventive Reorder Planner & Frequency')}
+          </span>
           <span>▾</span>
         </summary>
         <div class="smat-mt-sm">
@@ -382,81 +242,71 @@ const companionSpares = getCompanionSparesForItem({
             lang={lang}
             mode="slug"
             skuId={sku.id}
-            partCode={sku.atomic_codes?.[0] || sku.id}
+            partCode={sku.id}
             title={title}
-            series={sku.series || '6x4'}
+            series={String(variantMatrix.default_size || '6x4')}
             material={sku.default_material || 'A05'}
             circuit={sku.vertical || 'bombeo'}
-            coupledSkuId={sku.coupled_pair_sku || 'SMAT-PUMP-TB-083'}
-            coupledTitle={coupledSku ? (isEs ? coupledSku.title_es : coupledSku.title_en) : (sku.coupled_pair_sku || 'SMAT-PUMP-TB-083')}
+            coupledSkuId={sku.coupled_pair_sku || 'SMAT-PUMP-LINERS-AH'}
+            coupledTitle={coupledSku ? (isEs ? coupledSku.title_es : coupledSku.title_en) : (sku.coupled_pair_sku || 'SMAT-PUMP-LINERS-AH')}
             reorderDays={Number(sku.reorder_window_days) || 90}
             traySource="product_slug_stratum1"
             showTradeIn={false}
             showPrimaryTrayBtn={false}
             showPairBtn={false}
           />
+          {coupledSku && (
+            <div class="smat-mt-sm smat-slug-coupled-panel" id="slug-coupled-and-codes-drawer">
+              <div class="smat-slug-coupled-card" data-coupled-sku={coupledSku.id} data-reorder-days={String(sku.reorder_window_days)}>
+                <img
+                  src={coupledSku.photo_webp || `/images/productos/${coupledSku.slug_es}.webp`}
+                  alt={isEs ? coupledSku.title_es : coupledSku.title_en}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  class="smat-slug-coupled-thumb"
+                />
+                <div class="smat-slug-coupled-info">
+                  <a href={coupledSlug} class="smat-slug-coupled-link">
+                    {isEs ? coupledSku.title_es : coupledSku.title_en} →
+                  </a>
+                  <p class="smat-slug-coupled-note">
+                    {isEs ? `Ciclo sugerido en planta: cada ${sku.reorder_window_days} días` : `Suggested plant cycle: every ${sku.reorder_window_days} days`}
+                  </p>
+                  <button
+                    type="button"
+                    data-quick-tray-add={coupledSku.id}
+                    data-add-coupled-pair-btn={coupledSku.id}
+                    data-sku-title={isEs ? coupledSku.title_es : coupledSku.title_en}
+                    data-sku-code={coupledSku.id}
+                    data-sku-material={coupledSku.default_material || 'A05'}
+                    data-sku-regime={coupledSku.stock_regime || 'cotizacion_directa'}
+                    data-sku-mass={String(coupledSku.mass_kg || 15)}
+                    class="smat-sf-btn-add"
+                  >
+                    {isEs ? '+ Agregar complemento' : '+ Add companion'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </details>
     </div>
 
-    <details class="wb-progressive-drawer" id="slug-coupled-and-codes-drawer">
-      <summary class="wb-progressive-summary">
-        <span>{isEs ? `Producto complementario recomendado (${sku.coupled_pair_sku}) y códigos vinculados` : `Recommended Complementary Part (${sku.coupled_pair_sku}) & Linked Codes`}</span>
-        <span>▾</span>
-      </summary>
-      <div class="smat-mt-sm smat-slug-coupled-panel">
-        {hasAtomicPumpCodes && (
-          <div class="smat-slug-atomic-wrap">
-            <h3 class="smat-slug-aside-h3">{isEs ? 'Códigos de pieza compatibles:' : 'Compatible part numbers:'}</h3>
-            <div class="smat-slug-chip-row">
-              {sku.atomic_codes.map((code: string) => (
-                <a href={`${catalogBase}${code.toLowerCase()}/`} class="smat-slug-atomic-link">{code}</a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {coupledSku && (
-          <div class="smat-slug-coupled-card" data-coupled-sku={sku.coupled_pair_sku} data-reorder-days={String(sku.reorder_window_days)}>
-            <img
-              src={coupledSku.photo_webp || `/images/productos/${coupledSku.slug_es}.webp`}
-              alt={isEs ? coupledSku.title_es : coupledSku.title_en}
-              width="640"
-              height="480"
-              loading="lazy"
-              class="smat-slug-coupled-thumb"
-            />
-            <div class="smat-slug-coupled-info">
-              <div class="smat-sf-sku-code">{coupledSku.id}</div>
-              <a href={coupledSlug} class="smat-slug-coupled-link">
-                {isEs ? coupledSku.title_es : coupledSku.title_en} →
-              </a>
-              <p class="smat-slug-coupled-note">
-                {isEs ? `Ciclo sugerido: cada ${sku.reorder_window_days} días (Lote #${sku.kit_id || 1})` : `Suggested cycle: every ${sku.reorder_window_days} days (Lot #${sku.kit_id || 1})`}
-              </p>
-              <button
-                type="button"
-                data-quick-tray-add={coupledSku.id}
-                data-add-coupled-pair-btn={coupledSku.id}
-                data-sku-title={isEs ? coupledSku.title_es : coupledSku.title_en}
-                data-sku-code={coupledSku.atomic_codes?.[0] || coupledSku.id}
-                data-sku-material={coupledSku.default_material || 'A05'}
-                data-sku-regime={coupledSku.stock_regime || 'hay'}
-                data-sku-mass={String(coupledSku.mass_kg || 15)}
-                class="smat-sf-btn-add"
-              >
-                {isEs ? `+ Agregar par (${coupledSku.id})` : `+ Add pair (${coupledSku.id})`}
-              </button>
-            </div>
-          </div>
-        )}
+    <div class="smat-print-approval-box">
+      <strong>{isEs ? 'Aprobación Técnica · Ficha de Compra SMAT (Durango)' : 'Engineering Approval · SMAT Purchase Sheet (Durango)'}</strong>
+      <div class="smat-print-approval-grid">
+        <div class="smat-print-sign-line">{isEs ? 'Superintendente / Mantenimiento' : 'Plant Superintendent / Maintenance'}</div>
+        <div class="smat-print-sign-line">{isEs ? 'Compras / Requisición ERP' : 'Procurement / ERP Requisition'}</div>
+        <div class="smat-print-sign-line">{isEs ? 'Fecha y Folio' : 'Date & Reference'}</div>
       </div>
-    </details>
+    </div>
   </div>
 
   <dialog id="smat-pdp-lightbox" class="smat-lightbox-dialog" aria-label={title}>
     <div class="smat-lightbox-header">
-      <p class="smat-lightbox-title">{title} ({isAtomic ? displayCode : sku.id})</p>
+      <p class="smat-lightbox-title">{title}</p>
       <button type="button" class="smat-lightbox-close" data-lightbox-close aria-label={isEs ? 'Cerrar vista ampliada' : 'Close enlarged view'}>×</button>
     </div>
     <div class="smat-lightbox-body">

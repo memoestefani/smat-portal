@@ -42,8 +42,8 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
           </span>
           <span class="brand-address">
             {isEs
-              ? 'Domicilio Fiscal: Mariano Salas #114, Durango, Dgo. CP 34166 • Almacén Central Durango'
-              : 'Fiscal HQ: Mariano Salas #114, Durango, Mexico ZIP 34166 • Durango Central Warehouse'}
+              ? 'Domicilio Fiscal: Mariano Salas #114, Durango, Dgo. CP 34166 • Cotización Directa Durango'
+              : 'Fiscal HQ: Mariano Salas #114, Durango, Mexico ZIP 34166 • Durango Direct Quote'}
           </span>
           <span class="brand-contact">
             {isEs ? 'Tel: (618) 810-4408 / 4428' : 'Phone: +52 (618) 810-4408 / 4428'} • ventas@smatminerals.com • smatminerals.com
@@ -103,7 +103,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
             <tr>
               <th>{isEs ? 'Destino de Entrega:' : 'Delivery Destination:'}</th>
               <td colspan="3" id="field-destination" data-label={isEs ? 'Destino de Entrega' : 'Delivery Destination'}>
-                {isEs ? 'Almacén Central Durango / Retiro Coordinado con Folio' : 'Durango Central Warehouse / Folio Scheduled Pickup'}
+                {isEs ? 'Durango, Dgo. / Envío Coordinado con Folio' : 'Durango, Mexico / Folio Scheduled Dispatch'}
               </td>
             </tr>
           </tbody>
@@ -124,7 +124,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
               <th>{isEs ? 'Referencia Interna / Tag:' : 'Internal Reference / Tag:'}</th>
               <td id="field-client-ref">{isEs ? 'Sin referencia de placa declarada' : 'No nameplate reference declared'}</td>
               <th>{isEs ? 'Medidas de Campo (Flexómetro):' : 'Field Dimensions (Tape Measure):'}</th>
-              <td id="field-dimensions">{isEs ? 'Verificación con patrón 1:1 en almacén' : '1:1 pattern check at Durango warehouse'}</td>
+              <td id="field-dimensions">{isEs ? 'Verificación con patrón 1:1 en Durango' : '1:1 pattern check in Durango'}</td>
             </tr>
             <tr>
               <th>{isEs ? 'Condiciones y Notas:' : 'Process Slurry Notes:'}</th>
@@ -159,14 +159,14 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
             <tr>
               <th>{isEs ? 'Continuidad y Perfil Mineral:' : 'Continuity & Slurry Profile:'}</th>
               <td colspan="3" id="field-tco">
-                {isEs ? 'Evaluación de continuidad operativa en Almacén Central Durango.' : 'Operational continuity assessment at Durango Central Warehouse.'}
+                {isEs ? 'Evaluación de continuidad operativa en Durango.' : 'Operational continuity assessment in Durango.'}
               </td>
             </tr>
             <tr>
               <th>{isEs ? 'Tipo de Solicitud:' : 'Requisition Type:'}</th>
               <td id="field-type">{isEs ? 'Refacción de Desgaste / Continuidad Operativa' : 'Wear Spare Part / Operational Continuity'}</td>
-              <th>{isEs ? 'Inspección en Almacén:' : 'Warehouse Inspection:'}</th>
-              <td>{isEs ? 'Almacén Central Durango (Cotejo Dimensional A, B, C · ISO 2768-m)' : 'Durango Central Warehouse (ISO 2768-m Geometric Triplet A, B, C Fit Check)'}</td>
+              <th>{isEs ? 'Cotejo Metrológico:' : 'Dimensional Check:'}</th>
+              <td>{isEs ? 'Verificación 1:1 en Durango (ISO 2768-m)' : 'Durango 1:1 Verification (ISO 2768-m)'}</td>
             </tr>
           </tbody>
         </table>
@@ -197,18 +197,18 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
 
       <div class="sheet-section terms-section">
         <h2 class="section-title">
-          {isEs ? '3. PROTOCOLO TÉCNICO Y CONTROL DE CALIDAD EN ALMACÉN CENTRAL' : '3. TECHNICAL PROTOCOL & QUALITY CONTROL AT CENTRAL WAREHOUSE'}
+          {isEs ? '3. PROTOCOLO TÉCNICO Y CONTROL DE CALIDAD DURANGO' : '3. TECHNICAL PROTOCOL & QUALITY CONTROL'}
         </h2>
         <p class="terms-text">
           {isEs
-            ? 'Este acuse certifica el registro formal de su requerimiento en los sistemas de SMAT Minerals. Todo conjunto rotativo, impulsor y carcasa suministrada cuenta con certificado de colada High Chrome 27% (A05) con dureza garantizada >650 HB (ASTM A532 HRC ≥ 58), cotejo dimensional de tripleta geométrica (A, B, C) bajo ISO 2768-m y atención prioritaria de despacho en instalaciones de SMAT Durango (Domicilio fiscal para facturación: Mariano Salas #114).'
-            : 'This document certifies formal intake of your procurement requisition under the unique institutional folio. All rotating assemblies, impellers, and pump casings supplied by SMAT Minerals include certified High Chrome 27% (A05) melt metallurgy with guaranteed hardness >650 HB (ASTM A532 HRC ≥ 58), ISO 2768-m geometric triplet (A, B, C) dimensional fit verification, and priority dispatch routing at SMAT Durango facilities (Fiscal HQ: Mariano Salas #114).'}
+            ? 'Este acuse confirma su solicitud con folio único. Cada impulsor, voluta o conjunto incluye colada certificada Alto Cromo 27% (>650 HB) y cotejo dimensional 1:1 ISO 2768-m en SMAT Durango (Mariano Salas #114).'
+            : 'This document confirms formal intake under an institutional folio. Pump impellers, volutes, and assemblies include certified 27% High Chrome metallurgy (>650 HB) and ISO 2768-m 1:1 dimensional verification at SMAT Durango (Mariano Salas #114).'}
         </p>
         <div class="coyote-seal-notice facility-guarantee-notice" id="vendor-passport-section">
-          <strong>{isEs ? 'Cláusula de Validez de Almacén Central y Pasaporte de Proveedor B2B:' : 'Central Warehouse Validity & B2B Vendor Passport Clause:'}</strong>{' '}
+          <strong>{isEs ? 'Validez Técnica y Pasaporte de Proveedor B2B:' : 'Technical Validity & B2B Vendor Passport:'}</strong>{' '}
           {isEs
-            ? 'Esta propuesta técnica y su respaldo operativo son válidos para componentes inspeccionados y despachados en Almacén Central SMAT Durango (Incoterms EXW / DAP Durango • UNSPSC 40151500 / 20121500 / 40161500 / 41111500 • Certificación de Colada ASTM A532 Cr27 HRC ≥ 58). Equipos y paquetes acoplados completos se configuran bajo pedido según variables de pulpa del cliente; refacciones de desgaste comunes en rotación continua de inventario.'
-            : 'This technical proposal and operational backing are valid for components inspected and dispatched from Durango Central Warehouse (Incoterms EXW / DAP Durango • UNSPSC 40151500 / 20121500 / 40161500 / 41111500 • ASTM A532 Cr27 Melt Cert HRC ≥ 58). Complete equipment and coupled packages are built-to-order based on customer slurry variables; common wear parts maintain continuous inventory rotation.'}
+            ? 'Válido para suministro directo en Durango (Incoterms EXW / DAP • Certificación ASTM A532 Cr27 HRC ≥ 58). Las partidas privadas o bajo plano se cotizan según sus variables de pulpa.'
+            : 'Valid for direct supply from Durango (Incoterms EXW / DAP • ASTM A532 Cr27 Melt Cert HRC ≥ 58). Private part lists and engineered packages are quoted to your slurry operating specs.'}
         </div>
         <pre id="sap-plaintext-block" data-hash-algo="fnv1a" class="acuse-sap-pre">{ssrEmptyVm.sapPreviewText}</pre>
         <details class="acuse-payload-details" id="acuse-full-payload-details">
@@ -296,6 +296,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
 </section>
 
 <style>
+@layer components {
   .ack-main { padding: 3rem 1.5rem 5rem; background-color: var(--smat-bg-page); }
   .ack-container { max-width: 880px; margin: 0 auto; }
   .acuse-empty-state-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
@@ -378,4 +379,5 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
     .requisition-sheet { box-shadow: none !important; padding: 0 !important; border: none !important; border-radius: 0 !important; }
     @page { margin: 1.5cm; size: letter portrait; }
   }
+}
 </style>

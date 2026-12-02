@@ -32,10 +32,10 @@ function resolveSchemaAvailability(sku, atomicPart = null) {
     sku?.stock_regime ||
     ''
   ).toLowerCase();
-  if (regime === 'hay' || regime === 'stock_durango') {
-    return 'https://schema.org/InStock';
+  if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto' || regime === 'fabricacion_programada') {
+    return 'https://schema.org/PreOrder';
   }
-  return 'https://schema.org/PreOrder';
+  return 'https://schema.org/OnlineOnly';
 }
 
 /**
@@ -131,10 +131,10 @@ export function buildProductSeoTitle({ title, code = '', lang = 'es' }) {
   const cleanCode = String(code || '').trim().toUpperCase();
   if (lang === 'en') {
     const prefix = cleanCode && !cleanTitle.toUpperCase().includes(cleanCode) ? `${cleanCode} — ${cleanTitle}` : cleanTitle;
-    return `${prefix} | Durango Stock & Mexico Supply — SMAT Minerals`;
+    return `${prefix} | Durango Engineering & Mexico Supply — SMAT Minerals`;
   }
   const prefix = cleanCode && !cleanTitle.toUpperCase().includes(cleanCode) ? `${cleanCode} — ${cleanTitle}` : cleanTitle;
-  return `${prefix} en México — Stock Durango | SMAT Minerals`;
+  return `${prefix} en México — Ingeniería SMAT Durango | SMAT Minerals`;
 }
 
 /**

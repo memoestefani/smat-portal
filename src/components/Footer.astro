@@ -25,19 +25,19 @@ const catalogCount = getQuickProductsCatalog().length;
           <span class="brand-sub">{isEs ? 'Equipos de Proceso y Refaccionamiento' : 'Process Equipment & Critical Spares'}</span>
         </div>
         <p class="brand-desc">
-          {isEs 
-            ? `${companyData.heritage_years} años de ingeniería mecánica en ${companyData.founding_location}, especializados en bombas de pulpa abrasiva, celdas de flotación y filtros prensa para la minería de Norteamérica.`
-            : `${companyData.heritage_years} years of mechanical engineering in ${companyData.founding_location}, specialized in abrasive slurry pumps, flotation cells, and filter presses for North American mining.`}
+          {isEs
+            ? `${companyData.heritage_years} años de apoyo técnico en ${companyData.founding_location}. Surtimos bombas, celdas y filtros para mina.`
+            : `${companyData.heritage_years} years of engineering in ${companyData.founding_location}. We supply slurry pumps, flotation cells, and filter presses for mining.`}
         </p>
         <div class="nap-box">
           <p class="nap-item">
-            <strong>{isEs ? 'Domicilio Fiscal (Facturación / Alta):' : 'Fiscal HQ (Invoicing / Vendor Reg):'}</strong><br />
+            <strong>{isEs ? 'Domicilio Fiscal:' : 'Fiscal HQ:'}</strong><br />
             {companyData.address.street || 'Mariano Salas #114'}, {companyData.address.colonia}<br />
             {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}, {companyData.address.country}
           </p>
           <p class="nap-item">
-            <strong>{isEs ? 'Almacén Central y Despacho:' : 'Central Warehouse & Dispatch:'}</strong><br />
-            {isEs ? `${companyData.logistics.local_pickup_badge} (Durango, Dgo.)` : 'Durango, Mexico (Direct pickup at Central Warehouse scheduled with folio)'}
+            <strong>{isEs ? 'Planta y Despacho:' : 'Engineering & Dispatch:'}</strong><br />
+            {isEs ? 'Durango, Dgo. • Cotización directa y acople 1:1' : 'Durango, Mexico • Direct quote & 1:1 dimensional fit'}
           </p>
           <p class="nap-item">
             <strong>{isEs ? 'Horario de Atención:' : 'Operating Hours:'}</strong><br />
@@ -64,9 +64,8 @@ const catalogCount = getQuickProductsCatalog().length;
           <li><a href={isEs ? '/bombeo/' : '/en/pumping/'}>{isEs ? 'Bombas Completas para Lodos' : 'Complete Slurry Pumps'}</a></li>
           <li><a href={isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/'}>{isEs ? 'Impulsores para Bomba de Lodos' : 'Slurry Pump Impellers'}</a></li>
           <li><a href={isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/'}>{isEs ? 'Revestimientos, Volutas y Cuellos' : 'Volutes & Throatbushes'}</a></li>
-          <li><a href={isEs ? '/productos/kit-sellado-seco-expeller-ah/' : '/en/products/expeller-centrifugal-dry-seal-kit/'}>{isEs ? 'Expulsor Centrífugo y Prensaestopa' : 'Centrifugal Expeller & Stuffing Box'}</a></li>
-          <li><a href={isEs ? '/catalogo/d075c21/' : '/en/catalog/d075c21/'}>{isEs ? 'Camisa de Flecha D075C21 (420 SS / SiC)' : 'Shaft Sleeve D075C21 (420 SS / SiC)'}</a></li>
-          <li><a href={isEs ? '/productos/cartucho-rodamientos-005m/' : '/en/products/bearing-assembly-cartridge-005m/'}>{isEs ? 'Cartucho de Rodamientos (005M)' : 'Bearing Assembly / Housing'}</a></li>
+          <li><a href={isEs ? '/productos/kit-sellado-seco-expeller-ah/' : '/en/products/expeller-centrifugal-dry-seal-kit/'}>{isEs ? 'Sellado Centrífugo y Prensaestopa' : 'Centrifugal Expeller & Packing Seal'}</a></li>
+          <li><a href={isEs ? '/productos/cartucho-rodamientos-005m/' : '/en/products/bearing-assembly-cartridge-005m/'}>{isEs ? 'Cartucho de Rodamientos AH' : 'AH Bearing Assembly / Housing'}</a></li>
         </ul>
       </div>
 
@@ -88,12 +87,12 @@ const catalogCount = getQuickProductsCatalog().length;
 
       <!-- Columna 4: Instalaciones Durango, Despacho y Protocolos -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Almacén & Protocolo' : 'Warehouse & Protocol'}</h4>
+        <h4 class="col-heading">{isEs ? 'Ingeniería y Protocolo' : 'Facility & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
-          <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo Completo (${catalogCount} Productos)` : `Full Catalog (${catalogCount} SKUs)`}</strong></a></li>
+          <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo Completo (${catalogCount} Familias)` : `Full Catalog (${catalogCount} Families)`}</strong></a></li>
           <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor y CFDI 4.0' : 'Vendor Onboarding & CFDI 4.0'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
-          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Almacén Central y Patio Durango' : 'Durango Central Warehouse'}</a></li>
+          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta e Ingeniería Durango' : 'Durango Engineering Facility'}</a></li>
           <li><a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura Minera MX (22 Estados)' : 'Mexico Mining Coverage (22 States)'}</a></li>
           <li><a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Atención Técnica y Despacho' : 'Technical Hotline & Dispatch'}</a></li>
           <li><a href={isEs ? '/acuse/' : '/en/thank-you/'}>{isEs ? 'Acuse Formal Imprimible ERP' : 'Printable ERP Requisition Form'}</a></li>
@@ -149,9 +148,10 @@ const catalogCount = getQuickProductsCatalog().length;
 </footer>
 
 <style>
+@layer components {
   .site-footer {
     background-color: var(--smat-navy-deep);
-    color: #e2e8f0;
+    color: #f8fafc;
     border-top: 1px solid var(--smat-navy-border);
     padding-top: 4rem;
     padding-bottom: 2rem;
@@ -219,7 +219,7 @@ const catalogCount = getQuickProductsCatalog().length;
     align-items: center;
     min-height: 48px;
     min-width: 48px;
-    color: #cbd5e1;
+    color: #f1f5f9;
     font-size: 0.875rem;
     transition: color 0.2s;
   }
@@ -324,4 +324,5 @@ const catalogCount = getQuickProductsCatalog().length;
     font-weight: 700;
     cursor: pointer;
   }
+}
 </style>

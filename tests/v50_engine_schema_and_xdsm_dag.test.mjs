@@ -98,7 +98,7 @@ test('D6-V50 Pre/Post-RS Traceability: 100% de los conceptos de CONCEPT-REGISTRY
     'role_id', 'intent', 'urgency', 'metallurgy', 'decision_criteria',
     'circuits', 'trust_charter', 'field_cases', 'faqs', 'print_receipt',
     'NAP', '301 Mappings', 'locale_pref', 'quick_checkout_skus',
-    'atomic_parts_13', 'workbench_lens_v2', 'hybrid_a05_r55'
+    'workbench_lens_v2', 'hybrid_a05_r55'
   ];
   const covered = new Set(listAllEngineSchemas().flatMap((s) => s.conceptRefs || []));
   const missingConcepts = concepts.filter((c) => !covered.has(c));

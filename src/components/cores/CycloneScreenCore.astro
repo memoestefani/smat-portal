@@ -137,9 +137,9 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
           <label class="smat-field-label" for="wb-scr-vibration-g">{isEs ? 'Aceleración Criba (G):' : 'Screen Acceleration (G):'}</label>
           <select id="wb-scr-vibration-g" data-schema-input="cycloneScreen.vibrationG" class="smat-input-control wb-select font-mono-tech" data-wb-circuit-calc-input>
             <option value="3.5">{isEs ? '3.5 G (Suave)' : '3.5 G (Soft)'}</option>
-            <option value="4.5" selected>{isEs ? '4.5 G (Estándar TH48 / Nominal)' : '4.5 G (TH48 Standard / Nominal)'}</option>
-            <option value="5.5">{isEs ? '5.5 G (Alta Energía / High-G)' : '5.5 G (High-G Energy)'}</option>
-            <option value="6.5">{isEs ? '6.5 G (Ultra Anti-Cegamiento)' : '6.5 G (Ultra Anti-Blinding)'}</option>
+            <option value="4.5" selected>{isEs ? '4.5 G (TH48 Est.)' : '4.5 G (TH48 Std)'}</option>
+            <option value="5.5">{isEs ? '5.5 G (Alta G)' : '5.5 G (High-G)'}</option>
+            <option value="6.5">{isEs ? '6.5 G (Anti-Cego)' : '6.5 G (Anti-Blind)'}</option>
           </select>
         </div>
         <div class="form-group">
@@ -306,3 +306,40 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
   bindRopingPresetButtons();
   document.addEventListener('astro:page-load', bindRopingPresetButtons);
 </script>
+
+<style>
+  @layer components {
+    [data-domain-root="cycloneScreen"] .smat-inputs-2col,
+    [data-domain-root="cycloneScreen"] .smat-grid-3,
+    [data-domain-root="cycloneScreen"] .form-group,
+    [data-domain-root="cycloneScreen"] .cyc-cta-row,
+    [data-domain-root="cycloneScreen"] .smat-cyc-action-select-wrap,
+    [data-domain-root="cycloneScreen"] .embedded-cyc-res {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    [data-domain-root="cycloneScreen"] select,
+    [data-domain-root="cycloneScreen"] .wb-select,
+    [data-domain-root="cycloneScreen"] .wb-input,
+    [data-domain-root="cycloneScreen"] .smat-input-control {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      box-sizing: border-box;
+      text-overflow: ellipsis;
+    }
+    [data-domain-root="cycloneScreen"] #wb-scr-vibration-g,
+    [data-domain-root="cycloneScreen"] #wb-scr-res-vibration-g {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 640px) {
+      [data-domain-root="cycloneScreen"] .smat-inputs-2col,
+      [data-domain-root="cycloneScreen"] .smat-grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>
