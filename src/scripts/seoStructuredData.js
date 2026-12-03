@@ -1,9 +1,10 @@
 // @ts-check
 /**
  * seoStructuredData.js — Modulo puro LCOM4=1 para Schema.org Product/TechArticle/WebSite/FAQPage
- * y titulos/FAQs B2B con intencion MX/Durango.
- * Sin I/O de disco, sin precios numericos ficticios y sin node Offer incompleto (V19 SEO/GEO).
+ * y titulos/descripciones/FAQs B2B con presupuesto SERP estricto (V20.0).
+ * Sin I/O de disco, sin precios numericos ficticios y sin node Offer incompleto.
  */
+import { buildSeoDescription, buildSeoTitle } from './seoSerpBudget.js';
 
 const SITE_URL = 'https://smatminerals.com';
 
@@ -187,19 +188,34 @@ export function buildWebsiteSchemaNode({ lang = 'es' } = {}) {
 }
 
 /**
- * Construye <title> optimizado para busquedas mineras en Mexico/Durango (sin duplicar marca ni "Compra Rapida").
- * @param {{ title?: string, code?: string, lang?: string }} params
+ * Construye `<title>` SERP conciso (`<= 60` chars / `<= 580 px`) priorizando `short_title` con marca `| SMAT`.
+ * @param {{ title?: string, shortTitle?: string, code?: string, lang?: string }} params
  * @returns {string}
  */
-export function buildProductSeoTitle({ title, code = '', lang = 'es' }) {
-  const cleanTitle = String(title || '').trim();
+export function buildProductSeoTitle({ title, shortTitle = '', code = '', lang = 'es' }) {
+  const cleanTitle = String(shortTitle || title || '').trim();
   const cleanCode = String(code || '').trim().toUpperCase();
-  if (lang === 'en') {
-    const prefix = cleanCode && !cleanTitle.toUpperCase().includes(cleanCode) ? `${cleanCode} — ${cleanTitle}` : cleanTitle;
-    return `${prefix} | Durango Engineering & Mexico Supply — SMAT Minerals`;
-  }
-  const prefix = cleanCode && !cleanTitle.toUpperCase().includes(cleanCode) ? `${cleanCode} — ${cleanTitle}` : cleanTitle;
-  return `${prefix} en México — Ingeniería SMAT Durango | SMAT Minerals`;
+  const primary = cleanCode && !cleanTitle.toUpperCase().includes(cleanCode) ? `${cleanCode} ${cleanTitle}` : cleanTitle;
+  return buildSeoTitle({ primary, brand: 'SMAT', maxChars: 60, maxPx: 580 });
+}
+
+/**
+ * Construye `<meta name="description">` SERP (`<= 155` chars, sin BOM/Almacen) para cada ficha PDP ES/EN.
+ * @param {{ sku?: any, lang?: string }} params
+ * @returns {string}
+ */
+export function buildProductSeoDescription({ sku, lang = 'es' }) {
+  const isEs = lang === 'es';
+  const summary = String((isEs ? sku?.summary_es : (sku?.summary_en || sku?.summary_es)) || '').trim();
+  const hardness = String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '').trim();
+  const sizes = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes.filter(Boolean) : [];
+  const sizeHint = sizes.length > 1 ? `${sizes[0]}–${sizes[sizes.length - 1]}` : sizes[0] || '';
+  const suffix = isEs
+    ? `${sizeHint ? `Medidas ${sizeHint}. ` : ''}${hardness ? `${hardness}. ` : ''}Envío desde Durango con CFDI 4.0.`
+    : `${sizeHint ? `Sizes ${sizeHint}. ` : ''}${hardness ? `${hardness}. ` : ''}Dispatched from Durango, Mexico.`;
+  const firstSentence = summary.split(/\.(\s|$)/)[0]?.trim() || summary;
+  const combined = `${firstSentence}. ${suffix}`.trim();
+  return buildSeoDescription({ text: combined, fallback: summary, maxChars: 155 });
 }
 
 /**

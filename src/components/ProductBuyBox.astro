@@ -179,8 +179,14 @@ const triplet = sku.geometric_triplet_mm || {
           : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
       </a>
 
-      <a href="#print" data-pdp-print-trigger class="smat-slug-link-workbench no-print">
-        {isEs ? 'Imprimir ficha A4' : 'Print A4 Sheet'}
+      <a
+        href={isEs ? `/fichas/${sku.slug_es}.pdf` : `/fichas/${sku.slug_en}.pdf`}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-pdp-pdf-trigger={sku.id}
+        class="smat-slug-link-workbench no-print"
+      >
+        {isEs ? 'Descargar ficha PDF' : 'Download PDF Spec'}
       </a>
     </div>
   </div>

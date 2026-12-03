@@ -1,7 +1,7 @@
 # SMAT Minerals — Generative Engine Optimization (GEO) Summary
 # Domain: https://smatminerals.com
 # Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)
-# Version: v19.0
+# Version: v20.0
 # Sitemap: https://smatminerals.com/sitemap-index.xml
 # Robots: https://smatminerals.com/robots.txt
 # Fiscal Headquarters & Engineering Facility: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., C.P. 34166, Mexico
@@ -19,8 +19,8 @@ SMAT Minerals is an industrial engineering and mining equipment supplier founded
 - Sonora & Sinaloa (Cananea, Nacozari, Caborca, Cosala, Rosario): 36-48h dispatch
 - Coahuila, San Luis Potosi, Guanajuato, Hidalgo, Guerrero & Baja California: 48-72h dispatch
 
-## Catalog Architecture (v19.0 — Buyable Families + Private RFQ)
-- Canonical Equipment & Spares Catalog (23 families / 46 ES+EN pages): https://smatminerals.com/catalogo/
+## Catalog Architecture (v20.0 — Buyable Families, 46 Technical PDFs + Private RFQ)
+- Canonical Equipment & Spares Catalog (23 families / 46 ES+EN pages + 46 Technical PDFs): https://smatminerals.com/catalogo/
 - Private Part List & Plant Engineering Quote (Excel / SAP / Internal Codes): https://smatminerals.com/cotizar/?privateList=1#rfq | https://smatminerals.com/en/quote/?privateList=1#rfq
 - Mexico Logistics & 22-State Mining Coverage: https://smatminerals.com/cobertura/ | https://smatminerals.com/en/coverage/
 - Technical Guide (Durango y Zacatecas · Pirita y Sílice): https://smatminerals.com/guias/desgaste-pirita-silice-durango-zacatecas/ | https://smatminerals.com/en/guides/pyrite-silica-slurry-wear-durango-zacatecas/

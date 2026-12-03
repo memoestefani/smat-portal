@@ -5,7 +5,7 @@ import { loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
 import { WET_END_MATERIAL_MATRIX } from './tribologyAndCompatibilityEngine.js';
 const ATOMIC_PARTS_SSOT_COUNT = 0;
 export * from './districtProfilesAndSkuCatalog.js';
-export { formatDualCheckoutPayload, formatSatTigieInvoiceLine, SAT_TIGIE_BY_VERTICAL } from './workbenchExportFormatters.js';
+export { formatDualCheckoutPayload, formatSatTigieInvoiceLine } from './workbenchExportFormatters.js';
 export {
   loadWorkbenchSession as loadWorkbenchState, saveWorkbenchSession as saveWorkbenchState
 };

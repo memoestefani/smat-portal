@@ -2,7 +2,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProductDetailIsland from '../../../components/islands/ProductDetailIsland.astro';
 import { getAllStaticProductRouteEntries } from '../../../scripts/quickProductsCatalog.js';
-import { buildProductFaqPairs, buildProductSchemaNode, buildProductSeoTitle } from '../../../scripts/seoStructuredData.js';
+import { buildProductFaqPairs, buildProductSchemaNode, buildProductSeoDescription, buildProductSeoTitle } from '../../../scripts/seoStructuredData.js';
 import '../../../styles/productSlugSolar.css';
 
 export function getStaticPaths() {
@@ -19,8 +19,8 @@ export function getStaticPaths() {
 const { sku, canonicalSlug } = Astro.props;
 const canonicalPath = `/en/products/${canonicalSlug || sku.slug_en}/`;
 const primaryProductImage = sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
-const pageTitle = buildProductSeoTitle({ title: sku.title_en, code: '', lang: 'en' });
-const pageDescription = `${sku.summary_en} 1:1 Dimensional Fit: ${sku.compat_short_en || sku.hardness_spec_en || sku.hardness_spec}. Hardness: ${sku.hardness_spec_en || sku.hardness_spec}. Dispatched from Durango across Mexico.`;
+const pageTitle = buildProductSeoTitle({ title: sku.title_en, shortTitle: sku.short_title_en || sku.title_en, code: '', lang: 'en' });
+const pageDescription = buildProductSeoDescription({ sku, lang: 'en' });
 const productSchema = buildProductSchemaNode({ sku, lang: 'en', canonicalPath, imagePath: primaryProductImage });
 const productFaqItems = buildProductFaqPairs({ sku, lang: 'en' });
 ---

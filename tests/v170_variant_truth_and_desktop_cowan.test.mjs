@@ -72,7 +72,7 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     const buybox = readSiteFile('src/components/ProductBuyBox.astro');
     const qcard = readSiteFile('src/components/ProductQuickCard.astro');
     assert.equal(buybox.includes('data-alloy-chip'), false, 'Buy Box no debe duplicar chips <button> que exceden Cowan desktop');
-    assert.ok(buybox.includes('data-slug-mat-select') && buybox.includes('data-pdp-print-trigger'));
+    assert.ok(buybox.includes('data-slug-mat-select') && buybox.includes('data-pdp-pdf-trigger'));
     assert.equal(qcard.includes('data-lightbox-open'), false, 'ProductQuickCard no debe duplicar botón flotante Ampliar HD');
     assert.ok(qcard.includes('data-lightbox-trigger'));
 

@@ -13,8 +13,8 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const canonicalPath = `/guias/${guide.slug_es}/`;
-const title = `${guide.title_es} | SMAT Minerals`;
-const description = guide.summary_es;
+const title = guide.seo_title_es || `${guide.title_es} | SMAT Minerals`;
+const description = guide.seo_desc_es || guide.summary_es;
 const techSchema = buildTechArticleSchemaNode({ guide, lang: 'es', canonicalPath });
 const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
 const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT, solicito asesoría, cotización y tiempo de entrega para aplicación: ${guide.district_label_es}.`);

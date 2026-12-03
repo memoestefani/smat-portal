@@ -30,7 +30,7 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '# SMAT Minerals — Generative Engine Optimization (GEO) Summary',
     `# Domain: ${SITE_ORIGIN}`,
     '# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)',
-    '# Version: v19.0',
+    '# Version: v20.0',
     `# Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
     `# Robots: ${SITE_ORIGIN}/robots.txt`,
     `# Fiscal Headquarters & Engineering Facility: ${street}, ${colonia}, Durango, Dgo., C.P. ${cp}, Mexico`,
@@ -48,8 +48,8 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '- Sonora & Sinaloa (Cananea, Nacozari, Caborca, Cosala, Rosario): 36-48h dispatch',
     '- Coahuila, San Luis Potosi, Guanajuato, Hidalgo, Guerrero & Baja California: 48-72h dispatch',
     '',
-    '## Catalog Architecture (v19.0 — Buyable Families + Private RFQ)',
-    `- Canonical Equipment & Spares Catalog (${skuCount} families / ${skuCount * 2} ES+EN pages): ${SITE_ORIGIN}/catalogo/`,
+    '## Catalog Architecture (v20.0 — Buyable Families, 46 Technical PDFs + Private RFQ)',
+    `- Canonical Equipment & Spares Catalog (${skuCount} families / ${skuCount * 2} ES+EN pages + ${skuCount * 2} Technical PDFs): ${SITE_ORIGIN}/catalogo/`,
     `- Private Part List & Plant Engineering Quote (Excel / SAP / Internal Codes): ${SITE_ORIGIN}/cotizar/?privateList=1#rfq | ${SITE_ORIGIN}/en/quote/?privateList=1#rfq`,
     `- Mexico Logistics & 22-State Mining Coverage: ${SITE_ORIGIN}/cobertura/ | ${SITE_ORIGIN}/en/coverage/`,
     ...guides.map(
@@ -69,8 +69,8 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '# Entity: SMAT Minerals',
     `# URL: ${SITE_ORIGIN}`,
     `# Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
-    '# Version: v19.0 (Zero-BOM Public Surface, Variant Configurator, Private RFQ & SEO/GEO Telemetry)',
-    `# Catalog Topology: ${skuCount} Canonical Families (${skuCount * 2} ES/EN PDPs) + Private Part List Quote + ${guides.length} Mineralogical District Guides`,
+    '# Version: v20.0 (Zero-BOM Public Surface, 46 Vector PDFs, SERP Budget & Zero-Cookie Telemetry)',
+    `# Catalog Topology: ${skuCount} Canonical Families (${skuCount * 2} ES/EN PDPs + ${skuCount * 2} PDFs) + Private Part List Quote + ${guides.length} Mineralogical District Guides`,
     `# Fiscal HQ & Plant: ${street}, ${colonia}, Durango, Dgo., CP ${cp}, Mexico`,
     `# Phones: ${phones} | WhatsApp: ${waDisplay}`,
     `# Emails: ${emailSales} | ${emailGeneral}`,
@@ -90,8 +90,8 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
       const mats = Array.isArray(s.variant_matrix?.materials) ? s.variant_matrix.materials.join(', ') : (s.available_materials || []).join(', ');
       return [
         `### ${s.id} — ${s.title_es} / ${s.title_en}`,
-        `- ES URL: ${SITE_ORIGIN}/productos/${s.slug_es}/`,
-        `- EN URL: ${SITE_ORIGIN}/en/products/${s.slug_en}/`,
+        `- ES URL: ${SITE_ORIGIN}/productos/${s.slug_es}/ | PDF: ${SITE_ORIGIN}/fichas/${s.slug_es}.pdf`,
+        `- EN URL: ${SITE_ORIGIN}/en/products/${s.slug_en}/ | PDF: ${SITE_ORIGIN}/fichas/${s.slug_en}.pdf`,
         `- Summary ES: ${s.summary_es}`,
         `- Configurations: Sizes [${sizes || 'Standard'}] | Materials [${mats || s.default_material}] | Reference Mass: ${s.mass_kg} kg`,
         '',
@@ -129,5 +129,5 @@ const isEntrypoint =
 if (isEntrypoint) {
   const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const stats = syncLlmsFiles(siteRoot);
-  console.log(`[OK sync_llms_txt] v19.0 generado (${stats.skuCount} familias, ${stats.guidesCount} guias)`);
+  console.log(`[OK sync_llms_txt] v20.0 generado (${stats.skuCount} familias, ${stats.guidesCount} guias)`);
 }

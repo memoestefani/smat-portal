@@ -36,7 +36,7 @@ import {
  * @param {Record<string, any>} [prevWb={}]
  * @returns {Record<string, any>}
  */
-export function projectVerticalPayloadToWorkbenchPatch(vertical = 'bombeo', payload = {}, prevWb = {}) {
+function projectVerticalPayloadToWorkbenchPatch(vertical = 'bombeo', payload = {}, prevWb = {}) {
   const slug = String(vertical || 'bombeo').trim().toLowerCase();
   const p = payload && typeof payload === 'object' ? payload : {};
   /** @type {Record<string, any>} */
@@ -161,7 +161,7 @@ export function projectVerticalPayloadToWorkbenchPatch(vertical = 'bombeo', payl
  * @param {Record<string, any>} [queryPatch={}]
  * @returns {number} Cantidad de enlaces CTA sincronizados
  */
-export function syncVerticalCtaLinks(root, vertical = 'bombeo', queryPatch = {}) {
+function syncVerticalCtaLinks(root, vertical = 'bombeo', queryPatch = {}) {
   if (!root || typeof root.querySelectorAll !== 'function') return 0;
   const links = Array.from(root.querySelectorAll('a[href*="/cotizar/"], a[href*="/en/quote/"]'));
   let updatedCount = 0;

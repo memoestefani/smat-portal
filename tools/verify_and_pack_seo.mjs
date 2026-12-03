@@ -74,9 +74,23 @@ export function verifyAndPackSeo(siteRoot) {
 
   const pdpUrlsCount = entries.filter((e) => /\/(productos|en\/products)\//.test(e.loc)).length;
   const guideUrlsCount = entries.filter((e) => /\/(guias|en\/guides)\//.test(e.loc)).length;
+  const pdfDir = path.join(siteRoot, 'public/fichas');
+  const pdfFiles = fs.existsSync(pdfDir) ? fs.readdirSync(pdfDir).filter((f) => f.endsWith('.pdf')) : [];
+  const companyDoc = JSON.parse(fs.readFileSync(path.join(siteRoot, 'data/company.json'), 'utf8'));
+  const sameAsUrls = Array.isArray(companyDoc?.same_as)
+    ? companyDoc.same_as.filter((u) => typeof u === 'string' && /^https:\/\//i.test(u))
+    : [];
+
+  for (const pdfFile of pdfFiles) {
+    const p = path.join(pdfDir, pdfFile);
+    const buf = fs.readFileSync(p);
+    if (buf.length > 16384 || !buf.subarray(0, 8).toString('ascii').startsWith('%PDF-1.4')) {
+      throw new Error(`[E_PDF_INVALID] Ficha PDF invalida o > 16 KB: ${pdfFile} (${buf.length} B)`);
+    }
+  }
 
   const submissionPack = {
-    schema: 'smat.seo_submission_pack.v1',
+    schema: 'smat.seo_submission_pack.v2',
     canonical_origin: SITE_ORIGIN,
     sitemap_index_url: `${SITE_ORIGIN}/sitemap-index.xml`,
     sitemap_url: `${SITE_ORIGIN}/sitemap-0.xml`,
@@ -88,6 +102,9 @@ export function verifyAndPackSeo(siteRoot) {
     zero_404_sitemap_urls: entries.length,
     verified_pdps_es_en: pdpUrlsCount,
     verified_guides_es_en: guideUrlsCount,
+    verified_pdfs_es_en: pdfFiles.length,
+    same_as_count: sameAsUrls.length,
+    offsite_runbook_path: 'data/seo/offsite_authority_runbook.json',
     consoles: [
       {
         name: 'Google Search Console',

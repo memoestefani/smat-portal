@@ -7,6 +7,7 @@ import SchemaOrg from '../components/SchemaOrg.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import QuickOrderTray from '../components/QuickOrderTray.astro';
 import i18nRoutes from '../../data/i18n_routes.json';
+import { resolveRouteSeoMeta } from '../scripts/seoSerpBudget.js';
 
 interface Props {
   title: string;
@@ -65,13 +66,21 @@ const fullEnUrl = `${siteUrl}${alternateEnPath}`;
 const normalizedOgPath = ogImage ? (ogImage.startsWith('/') ? ogImage : `/${ogImage}`) : '/images/og-card.jpg';
 const fullOgImageUrl = ogImage && /^https?:\/\//i.test(ogImage) ? ogImage : `${siteUrl}${normalizedOgPath}`;
 const resolvedStructuredData = structuredData ?? productSchema ?? null;
-const gaId = import.meta.env.PUBLIC_GA_ID;
+const cfAnalyticsToken = String(import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN || '').trim();
 const gscVerification = String(import.meta.env.PUBLIC_GSC_VERIFICATION || '').trim();
 const bingVerification = String(import.meta.env.PUBLIC_BING_VERIFICATION || '').trim();
 const isTransactionTerminal = /^\/(cotizar|en\/quote|acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const isNoIndexRoute = /^\/(acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const resolvedRobots = robotsContent ?? (isNoIndexRoute ? 'noindex, follow' : 'index, follow');
-const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minerals`;
+const _legacyHasBrandTitle = /SMAT Minerals/i.test(title);
+const seoMeta = resolveRouteSeoMeta({
+  canonicalPath,
+  lang,
+  title: _legacyHasBrandTitle ? title : title,
+  description,
+});
+const fullTitle = seoMeta.title;
+const resolvedDescription = seoMeta.description;
 
 // Domicilio Fiscal Oficial: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166 (Inyectado vía SchemaOrg.astro)
 ---
@@ -82,7 +91,7 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     <meta name="robots" content={resolvedRobots} />
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
@@ -103,7 +112,7 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <meta property="og:locale:alternate" content={isEs ? 'en_US' : 'es_MX'} />
     <meta property="og:url" content={fullCanonicalUrl} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     <meta property="og:image" content={fullOgImageUrl} />
     <meta property="og:image:secure_url" content={fullOgImageUrl} />
     <meta property="og:image:width" content="1200" />
@@ -111,23 +120,19 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={fullOgImageUrl} />
 
     <!-- Schema.org JSON-LD Unificado -->
     <SchemaOrg canonicalPath={canonicalPath} lang={lang} structuredData={resolvedStructuredData} faqItems={faqItems} />
 
-    <!-- Telemetría Condicional: Solo se inyecta si PUBLIC_GA_ID existe (Decisión 5-B / Zero-Third-Party Debris) -->
-    {gaId && (
-      <>
-        <script type="text/partytown" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-        <script type="text/partytown" define:vars={{ gaId }}>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', gaId, { send_page_view: true, anonymize_ip: true });
-        </script>
-      </>
+    <!-- Analítica Zero-Cookie Condicional: Solo si PUBLIC_CF_WEB_ANALYTICS_TOKEN está definido en producción -->
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      ></script>
     )}
   </head>
   <body>
@@ -147,18 +152,11 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     {!isTransactionTerminal && !/^\/(aviso|contacto|nosotros|en\/legal|en\/contact|en\/about|en\/privacy)(\/|$)/.test(canonicalPath) && <QuickOrderTray lang={lang} />}
     <WhatsAppButton lang={lang} />
 
-    <!-- Script de Registro de Eventos Analíticos de SMAT -->
-    <script is:inline>
-      window.smatTrack = function(eventName, params) {
-        try {
-          if (typeof window.gtag === 'function') {
-            window.gtag('event', eventName, params || {});
-          }
-          if (window.dataLayer) {
-            window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
-          }
-        } catch(e) {}
-      };
+    <!-- Atribución Zero-Cookie en Memoria RAM hacia Enlaces WhatsApp (V20.0) -->
+    <script>
+      import { initZeroCookieWhatsappAttribution } from '../scripts/zeroCookieAttribution.js';
+      initZeroCookieWhatsappAttribution(document);
+      document.addEventListener('astro:page-load', () => initZeroCookieWhatsappAttribution(document));
     </script>
 
     <!-- Registro Soberano de Service Worker Offline-First y Badge Reactivo -->

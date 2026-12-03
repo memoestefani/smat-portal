@@ -8,7 +8,7 @@
 
 import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
 
-export const SAT_TIGIE_BY_VERTICAL = Object.freeze({
+const SAT_TIGIE_BY_VERTICAL = Object.freeze({
   bombeo: {
     claveProdServ: '40142000',
     claveUnidad: 'H87',

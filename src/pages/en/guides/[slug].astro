@@ -13,8 +13,8 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const canonicalPath = `/en/guides/${guide.slug_en}/`;
-const title = `${guide.title_en} | SMAT Minerals`;
-const description = guide.summary_en;
+const title = guide.seo_title_en || `${guide.title_en} | SMAT Minerals`;
+const description = guide.seo_desc_en || guide.summary_en;
 const techSchema = buildTechArticleSchemaNode({ guide, lang: 'en', canonicalPath });
 const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
 const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT, please advise on quote and lead time for: ${guide.district_label_en}.`);

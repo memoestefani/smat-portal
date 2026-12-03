@@ -17,8 +17,6 @@ export {
 export {
   commitVerticalSimulation,
   loadUnifiedEngineeringAndWorkbenchState,
-  projectVerticalPayloadToWorkbenchPatch,
-  syncVerticalCtaLinks,
 } from './verticalStateAndCtaSyncBridge.js';
 export {
   bindCanonicalFiltrationCalculator,

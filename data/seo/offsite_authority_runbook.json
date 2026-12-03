@@ -1,0 +1,49 @@
+{
+  "schema": "smat.offsite_authority_runbook.v1",
+  "owner_note": "Acciones manuales externas para romper Binding Constraint #1 (HRV Autoridad=0). Mantener company.json.same_as unicamente con URLs reales verificadas.",
+  "nap_canonical": {
+    "name": "SMAT Minerals",
+    "street": "Mariano Salas #114, Col. Primer Presidente",
+    "city": "Durango",
+    "state": "Durango",
+    "postal_code": "34166",
+    "country": "MX",
+    "phones": ["+52-618-810-4408", "+52-618-810-4428"],
+    "whatsapp": "+52-618-367-0664",
+    "url": "https://smatminerals.com"
+  },
+  "search_consoles": [
+    {
+      "id": "gsc-dns",
+      "platform": "Google Search Console",
+      "method": "Registro DNS TXT en Cloudflare para propiedad de dominio sc-domain:smatminerals.com (o PUBLIC_GSC_VERIFICATION)",
+      "sitemap_to_submit": "https://smatminerals.com/sitemap-index.xml",
+      "dashboard_url": "https://search.google.com/search-console"
+    },
+    {
+      "id": "bing-webmaster",
+      "platform": "Bing Webmaster Tools (alimenta ChatGPT Search / OAI-SearchBot)",
+      "method": "Importar desde GSC o verificar DNS CNAME / PUBLIC_BING_VERIFICATION",
+      "sitemap_to_submit": "https://smatminerals.com/sitemap-index.xml",
+      "dashboard_url": "https://www.bing.com/webmasters"
+    },
+    {
+      "id": "gbp-durango",
+      "platform": "Google Business Profile",
+      "method": "Alta y verificacion fisica en Mariano Salas #114 con 5+ fotos reales de planta/piezas (sin logos OEM)",
+      "categories": ["Industrial Equipment Supplier", "Mining Equipment"]
+    }
+  ],
+  "target_citations_mx": [
+    { "name": "LinkedIn Company Page (SMAT Minerals)", "priority": 1, "type": "entity_same_as" },
+    { "name": "Clúster Minero de Durango (CLUMIND)", "priority": 1, "type": "cluster_directory" },
+    { "name": "Clúster Minero de Zacatecas (CLUSMIN)", "priority": 1, "type": "cluster_directory" },
+    { "name": "Clúster Minero de Sonora", "priority": 1, "type": "cluster_directory" },
+    { "name": "CAMIMEX Directorio de Proveedores", "priority": 2, "type": "chamber" },
+    { "name": "Cosmos Online México", "priority": 2, "type": "b2b_directory" },
+    { "name": "QuimiNet Industrial", "priority": 2, "type": "b2b_directory" },
+    { "name": "OutletMinero Proveedores", "priority": 2, "type": "trade_media" },
+    { "name": "Directorio Minero de México", "priority": 3, "type": "b2b_directory" },
+    { "name": "YouTube Canal Técnico SMAT (videos 45s en patio Durango)", "priority": 2, "type": "entity_same_as" }
+  ]
+}

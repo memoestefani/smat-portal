@@ -187,6 +187,7 @@ async function postBatchWithRetry(endpoint, payload, retryAttempts = 3) {
 export async function runIndexNowCli(argv = process.argv.slice(2)) {
   const isPush = argv.includes('--push');
   const isForce = argv.includes('--force');
+  const useLiveSitemap = argv.includes('--live-sitemap');
   const scriptDir = path.dirname(fileURLToPath(import.meta.url));
   const siteRoot = path.resolve(scriptDir, '..');
   const keyPath = path.join(siteRoot, 'public', KEY_FILENAME);
@@ -195,17 +196,46 @@ export async function runIndexNowCli(argv = process.argv.slice(2)) {
   const statePath = path.join(siteRoot, STATE_REL_PATH);
 
   const keyText = fs.readFileSync(keyPath, 'utf8');
-  if (!fs.existsSync(sitemapPath)) {
-    throw new Error(`[E_SITEMAP_MISSING] Ejecute 'npm run build' antes de IndexNow (${sitemapPath})`);
-  }
-  const xmlText = fs.readFileSync(sitemapPath, 'utf8');
   const prevState = fs.existsSync(statePath)
     ? JSON.parse(fs.readFileSync(statePath, 'utf8'))
     : { schema_version: 1, host: SITE_HOST, last_pushed_at: null, entries: {} };
 
-  const delta = computeIndexNowDelta({ sitemapXml: xmlText, distDir, prevState, force: isForce });
-  if (delta.missingDistUrls.length > 0) {
-    throw new Error(`[E_INDEXNOW_0404] URLs en sitemap sin HTML en dist/: ${delta.missingDistUrls.join(', ')}`);
+  let xmlText = '';
+  let delta;
+  if (useLiveSitemap) {
+    const res = await fetch(`${SITE_ORIGIN}/sitemap-0.xml`, { signal: AbortSignal.timeout(15000) });
+    if (!res.ok) {
+      throw new Error(`[E_LIVE_SITEMAP_HTTP_${res.status}] No se pudo leer ${SITE_ORIGIN}/sitemap-0.xml`);
+    }
+    xmlText = await res.text();
+    const candidates = extractUrlsFromSitemapXml(xmlText);
+    const prevEntries = prevState?.entries && typeof prevState.entries === 'object' ? prevState.entries : {};
+    const nextEntries = { ...prevEntries };
+    const urlBlocks = [...xmlText.matchAll(/<url>([\s\S]*?)<\/url>/gi)];
+    const lastmodByUrl = new Map();
+    for (const m of urlBlocks) {
+      const loc = decodeXmlEntities((m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/i)?.[1] || '').trim());
+      const lastmod = (m[1].match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i)?.[1] || '').trim();
+      if (loc) lastmodByUrl.set(loc, lastmod);
+    }
+    const deltaUrls = [];
+    for (const pageUrl of candidates) {
+      const liveSig = crypto.createHash('sha256').update(`${pageUrl}|${lastmodByUrl.get(pageUrl) || ''}`).digest('hex');
+      if (isForce || prevEntries[pageUrl] !== liveSig) {
+        deltaUrls.push(pageUrl);
+        nextEntries[pageUrl] = prevEntries[pageUrl] || liveSig;
+      }
+    }
+    delta = { candidates, deltaUrls, nextEntries, missingDistUrls: [], skippedNoIndex: 0 };
+  } else {
+    if (!fs.existsSync(sitemapPath)) {
+      throw new Error(`[E_SITEMAP_MISSING] Ejecute 'npm run build' antes de IndexNow (${sitemapPath})`);
+    }
+    xmlText = fs.readFileSync(sitemapPath, 'utf8');
+    delta = computeIndexNowDelta({ sitemapXml: xmlText, distDir, prevState, force: isForce });
+    if (delta.missingDistUrls.length > 0) {
+      throw new Error(`[E_INDEXNOW_0404] URLs en sitemap sin HTML en dist/: ${delta.missingDistUrls.join(', ')}`);
+    }
   }
 
   const payload = buildIndexNowPayloadFromXml({

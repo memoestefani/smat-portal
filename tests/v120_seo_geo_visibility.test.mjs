@@ -20,6 +20,15 @@ import {
 } from '../tools/sitemapHreflang.mjs';
 import { buildLlmsManifests } from '../tools/sync_llms_txt.mjs';
 import { verifyAndPackSeo } from '../tools/verify_and_pack_seo.mjs';
+import { buildDeterministicPdf14 } from '../tools/lib/minimalPdf14Writer.mjs';
+import { buildAllProductPdfs } from '../tools/build_product_pdfs.mjs';
+import { evaluateLocalSeoHealth } from '../tools/seo_health_audit.mjs';
+import {
+  buildSeoDescription,
+  buildSeoTitle,
+  resolveRouteSeoMeta,
+} from '../src/scripts/seoSerpBudget.js';
+import { initZeroCookieWhatsappAttribution } from '../src/scripts/zeroCookieAttribution.js';
 import { DURANGO_FREIGHT_CORRIDORS } from '../src/scripts/emergencySpareHelper.js';
 import { verifyCatalogReferentialIntegrity } from '../src/scripts/quickProductsCatalog.js';
 
@@ -125,9 +134,10 @@ describe('v19.0 Fase 2 — Schema Product Valido sin Offer Roto, FAQPage Visible
     assert.equal(webEs.potentialAction?.['@type'], 'SearchAction');
   });
 
-  test('SLICE-VIS-06A/06B/07: Titulos MX, PDPs usan og-card.jpg + structuredData y sitemapHreflang sin atomicParts', () => {
+  test('SLICE-VIS-06A/06B/07: Titulos SERP <=60 sin BOM, PDPs usan og-card.jpg + structuredData y sitemapHreflang sin atomicParts', () => {
     const titleEs = buildProductSeoTitle({ title: 'Impulsor Cerrado', code: 'E4147', lang: 'es' });
-    assert.ok(titleEs.includes('México') && titleEs.includes('Durango'));
+    assert.ok(titleEs.length <= 60 && titleEs.includes('SMAT'));
+    assert.equal(titleEs.includes('E4147'), false, 'buildProductSeoTitle debe purgar codigos BOM como E4147');
     assert.equal(titleEs.includes('Stock Durango'), false);
 
     const pdpSlugSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/productos/[slug].astro'), 'utf8');
@@ -145,13 +155,14 @@ describe('v19.0 Fase 2 — Schema Product Valido sin Offer Roto, FAQPage Visible
     assert.equal(astroCfg.includes('atomic_parts.json'), false, 'astro.config.mjs no debe leer atomic_parts.json muerto');
   });
 
-  test('SLICE-VIS-08: sync_llms_txt emite v19.0, Sitemap, Robots y 0 marcas externas', () => {
+  test('SLICE-VIS-08: sync_llms_txt emite v20.0, 46 PDFs, Sitemap, Robots y 0 marcas externas', () => {
     const company = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/company.json'), 'utf8'));
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
     const { llmsTxt, llmsFullTxt } = buildLlmsManifests({ company, quickSkus, guidesDoc: { guides: [] } });
-    assert.ok(llmsTxt.includes('v19.0'));
+    assert.ok(llmsTxt.includes('v20.0'));
     assert.ok(llmsTxt.includes('sitemap-index.xml') && llmsTxt.includes('robots.txt'));
     assert.ok(llmsTxt.includes(`${quickSkus.length} families`));
+    assert.ok(llmsFullTxt.includes('/fichas/impulsor-bomba-lodos-serie-ah.pdf'));
     assert.equal(/\b(WEG|Siemens|Baldor|Timken|SKF|Warman|Metso|Weir|Tyler)\b/i.test(llmsFullTxt), false);
   });
 });
@@ -184,13 +195,14 @@ describe('v19.0 Fase 4 — Auditoria Estática y Compilado dist/ (0-404, Hreflan
     assert.ok(ogStat.size > 1000 && ogStat.size <= 307200, `og-card.jpg (${ogStat.size} B) debe pesar <= 300 KB`);
 
     const llmsTxt = fs.readFileSync(path.join(SITE_ROOT, 'public/llms.txt'), 'utf8');
-    assert.ok(llmsTxt.includes('v19.0') || fs.statSync(path.join(SITE_ROOT, 'tools/sync_llms_txt.mjs')).mtimeMs >= fs.statSync(path.join(SITE_ROOT, 'public/llms.txt')).mtimeMs);
+    assert.ok(llmsTxt.includes('v20.0') || fs.statSync(path.join(SITE_ROOT, 'tools/sync_llms_txt.mjs')).mtimeMs >= fs.statSync(path.join(SITE_ROOT, 'public/llms.txt')).mtimeMs);
 
     const distIndexPath = path.join(SITE_ROOT, 'dist/index.html');
     const baseLayoutPath = path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro');
     if (fs.existsSync(distIndexPath) && fs.statSync(distIndexPath).mtimeMs >= fs.statSync(baseLayoutPath).mtimeMs) {
       const homeHtml = fs.readFileSync(distIndexPath, 'utf8');
       assert.equal(homeHtml.includes('window.location.replace'), false);
+      assert.equal(homeHtml.includes('window.smatTrack'), false, 'Home no debe emitir window.smatTrack zombi');
       assert.ok(homeHtml.includes('hreflang="es-MX"') && homeHtml.includes('hreflang="en-US"'));
       assert.ok(homeHtml.includes('property="og:image:secure_url"'));
       assert.ok(homeHtml.includes('"@type":"WebSite"') && homeHtml.includes('SearchAction'));
@@ -204,9 +216,11 @@ describe('v19.0 Fase 4 — Auditoria Estática y Compilado dist/ (0-404, Hreflan
       assert.ok(pdpHtml.includes('"@type":"FAQPage"') && pdpHtml.includes('pdp-seo-knowledge-heading'));
       assert.equal(pdpHtml.includes('"@type":"Offer"'), false, 'PDP no debe emitir Offer sin precio');
       assert.ok(pdpHtml.includes('https://smatminerals.com/images/og-card.jpg'));
+      assert.ok(pdpHtml.includes('/fichas/impulsor-bomba-lodos-serie-ah.pdf'));
 
       const pack = verifyAndPackSeo(SITE_ROOT);
       assert.ok(pack.zero_404_sitemap_urls >= 75, 'Sitemap debe cubrir todas las rutas publicas 0-404');
+      assert.equal(pack.verified_pdfs_es_en, 46);
 
       const delta = computeIndexNowDelta({
         sitemapXml: fs.readFileSync(path.join(SITE_ROOT, 'dist/sitemap-0.xml'), 'utf8'),
@@ -216,5 +230,77 @@ describe('v19.0 Fase 4 — Auditoria Estática y Compilado dist/ (0-404, Hreflan
       assert.equal(delta.missingDistUrls.length, 0);
       assert.equal(delta.deltaUrls.length, delta.candidates.length);
     }
+  });
+});
+
+describe('v20.0 — Presupuesto SERP <=60/<=155, 46 PDFs Deterministas, Atribucion Zero-Cookie y CI', () => {
+  test('SLICE-V20-01/03: seoSerpBudget acota <=60 chars / <=580 px, <=155 desc y purga E4147/Almacen Central', () => {
+    const customTitle = buildSeoTitle({ primary: 'Impulsor Cerrado Alto Cromo 27% para Bomba Lodos Serie AH', maxChars: 60 });
+    const customMeta = resolveRouteSeoMeta({ canonicalPath: '/productos/test/', title: customTitle, description: 'ok' });
+    assert.ok(customMeta.title.length <= 60 && customMeta.titlePx <= 580);
+    const cleanedDesc = buildSeoDescription({
+      text: 'Suministro desde Almacén Central Durango de lotes E4147, D3147 y camisa D075C21 en 24 a 72 horas para mineria mexicana.',
+      maxChars: 155,
+    });
+    assert.ok(cleanedDesc.length <= 155);
+    assert.equal(/E4147|D3147|D075C21|Almac[eé]n Central|24 a 72 horas/i.test(cleanedDesc), false);
+
+    const i18nRoutes = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
+    for (const pair of i18nRoutes.static_pairs) {
+      for (const [lang, route] of [['es', pair.es], ['en', pair.en]]) {
+        const resolved = resolveRouteSeoMeta({ canonicalPath: route, lang, title: 'Fallback', description: 'Fallback desc.' });
+        assert.ok(resolved.title.length <= 60 && resolved.titlePx <= 580, `Ruta ${route} excede 60 chars`);
+        assert.ok(resolved.description.length <= 155, `Ruta ${route} excede 155 chars`);
+      }
+    }
+  });
+
+  test('SLICE-V20-05/06/08/10: minimalPdf14Writer es determinista bit-a-bit, 46 PDFs <=16 KB, runbook y CI existen', () => {
+    const spec = {
+      badge: 'FICHA PRUEBA',
+      title: 'Impulsor Cr27 A05 — Año 2026',
+      subtitle: 'Prueba determinismo WinAnsi',
+      sections: [{ heading: '1. Datos', lines: ['Dureza >= 650 HB · Medidas 6x4'] }],
+      footerLine: 'SMAT Minerals Durango',
+    };
+    const b1 = buildDeterministicPdf14(spec);
+    const b2 = buildDeterministicPdf14(spec);
+    assert.equal(Buffer.compare(b1, b2), 0, 'PDF 1.4 debe ser determinista bit-a-bit');
+    assert.ok(b1.toString('ascii').startsWith('%PDF-1.4') && b1.toString('ascii').includes('%%EOF'));
+
+    const pdfStats = buildAllProductPdfs(SITE_ROOT);
+    assert.equal(pdfStats.totalPdfs, 46);
+    assert.ok(pdfStats.maxBytes <= 16384);
+
+    const runbook = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/seo/offsite_authority_runbook.json'), 'utf8'));
+    assert.ok(Array.isArray(runbook.target_citations_mx) && runbook.target_citations_mx.length >= 10);
+    assert.ok(fs.existsSync(path.join(SITE_ROOT, '.github/workflows/post-deploy-indexnow.yml')));
+
+    const health = evaluateLocalSeoHealth(SITE_ROOT);
+    assert.equal(health.pdfCount, 46);
+  });
+
+  test('SLICE-V20-09: zeroCookieAttribution enriquece WhatsApp sin cookies ni smatTrack zombi', () => {
+    let href = 'https://wa.me/526183670664?text=Hola%20SMAT';
+    const mockLink = {
+      getAttribute: () => href,
+      setAttribute: (_k, v) => { href = v; },
+    };
+    const mockDoc = {
+      referrer: 'https://chatgpt.com/',
+      querySelectorAll: () => [mockLink],
+    };
+    const count = initZeroCookieWhatsappAttribution(mockDoc, {
+      pathname: '/productos/impulsor-bomba-lodos-serie-ah/',
+      referrer: 'https://chatgpt.com/',
+    });
+    assert.equal(count, 1);
+    const decodedText = String(new URL(href).searchParams.get('text') || '');
+    assert.ok(decodedText.includes('[SMAT-DGO | REF: /productos/impulsor-bomba-lodos-serie-ah/ | SRC: chatgpt.com]'));
+    assert.equal(initZeroCookieWhatsappAttribution(null), 0);
+
+    const layoutSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+    assert.equal(layoutSrc.includes('window.smatTrack'), false);
+    assert.equal(layoutSrc.includes('text/partytown'), false);
   });
 });

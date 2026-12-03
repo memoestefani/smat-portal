@@ -190,3 +190,12 @@ El sitio web de **SMAT Minerals (`smatminerals.com`)** está concebido como una 
 - **Pipeline SEO/IndexNow Delta y Cero-404 (`tools/ping_indexnow.mjs` + `tools/verify_and_pack_seo.mjs` + `smat-gate`):**
   - `verify_and_pack_seo.mjs` verifica `0-404` y `<lastmod>` en `dist/sitemap-0.xml` y emite `data/seo/seo_submission_pack.json` preservando `data/seo/indexing_health_snapshot.json` sin métricas fabricadas.
   - `ping_indexnow.mjs` (`--push` post-despliegue) usa `<key>.txt` estándar (`a7d9e4c2b8f1406395a2c6e1d4b8f037.txt`) y huella semántica `SHA-256` por `<main>` en `data/seo/indexnow_last_submitted.json`. Enlaces bidireccionales `PDP ↔ Guías ↔ /cobertura/` sin `"existencia"`/`"Confirm Stock"`.
+
+## 19. Actualización Arquitectónica `V20.0` — Presupuesto SERP, `46` Fichas PDF `0-Deps`, Atribución Zero-Cookie y Cero Debris (`[ARB-SMAT-85]`)
+
+- **Presupuesto SERP Centralizado y Clausura `<head>` (`src/scripts/seoSerpBudget.js` + `BaseLayout.astro` + `crates/smat-gate/src/v20_seo_serp_and_pdf_gates.rs`):**
+  - `seoSerpBudget.js` enforces `<= 60` chars / `<= 580 px` en `<title>` y `<= 155` chars en `<meta description>` sobre las `82/82` rutas indexables, purgando códigos BOM (`E4147`, `D3147`, `D075C21`) y frases `"Almacén Central"` / `"24 a 72 horas"` tanto en origen como vía Compuerta **#14**.
+- **Proyección PDF Determinista `0-Deps` y Buy Box (`tools/lib/minimalPdf14Writer.mjs` + `tools/build_product_pdfs.mjs` + `ProductBuyBox.astro`):**
+  - Generador binario PDF 1.4 bit-a-bit determinista (sin `/CreationDate` mutable, `<= 16 KB` por ficha) compilando `46` PDFs indexables en `public/fichas/*.pdf` (`llms-full.txt v20.0`), enlazados directamente en el Buy Box en lugar de `#print` (`Δ Cowan = 0.00`) con respaldo A4 en `#slug-jrp-drawer`.
+- **Atribución *Zero-Cookie*, Automatización y Poda (`zeroCookieAttribution.js` + `.github/workflows/post-deploy-indexnow.yml` + `tools/seo_health_audit.mjs`):**
+  - Purga `window.smatTrack`, `gtag` y `partytown`, sustituidos por `[SMAT-DGO | REF | SRC]` en memoria (`opt-in PUBLIC_CF_WEB_ANALYTICS_TOKEN`), disparo CI post-deploy `--live-sitemap` para IndexNow, `npm run seo:audit` 14/30d, `offsite_authority_runbook.json` y `ortho debris --strict = 0/0/0`.

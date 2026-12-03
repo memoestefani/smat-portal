@@ -6,6 +6,7 @@ pub mod seo_and_i18n;
 pub mod storefront_reachability_and_a11y;
 pub mod ux_and_css_layers;
 pub mod v17_commerce_truth_gates;
+pub mod v20_seo_serp_and_pdf_gates;
 
 pub struct GateReport {
     pub name: String,
@@ -112,6 +113,11 @@ pub fn run_all_checks(site_root: &Path) -> Vec<GateReport> {
             v17_commerce_truth_gates::verify_v17_commerce_truth_gates(site_root),
             "OK: Pesos SI lb->kg monotonos, image_origin honesto, sum(areas)==publicos y 0 fugas rfq_list_only.",
         ),
+        make_gate_report(
+            "14. V20 SERP <title>/<meta>, Zero-BOM/Almacen en <head> y 46 Fichas PDF",
+            v20_seo_serp_and_pdf_gates::verify_v20_seo_serp_and_pdf_gates(site_root),
+            "OK: <title><=65, <meta><=160, 0 fugas BOM/Almacen en <head>, 0 smatTrack y 46 PDFs <=16 KB.",
+        ),
     ]
 }
 
@@ -151,5 +157,6 @@ mod tests {
         assert!(ux_and_css_layers::verify_print_pwa_and_core_hygiene(&root).is_ok());
         assert!(ux_and_css_layers::verify_task_first_checkout_hygiene(&root).is_ok());
         assert!(storefront_reachability_and_a11y::verify_storefront_reachability_and_a11y(&root).is_ok());
+        assert!(v20_seo_serp_and_pdf_gates::verify_v20_seo_serp_and_pdf_gates(&root).is_ok());
     }
 }

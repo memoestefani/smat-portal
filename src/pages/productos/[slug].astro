@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductDetailIsland from '../../components/islands/ProductDetailIsland.astro';
 import { getAllStaticProductRouteEntries } from '../../scripts/quickProductsCatalog.js';
-import { buildProductFaqPairs, buildProductSchemaNode, buildProductSeoTitle } from '../../scripts/seoStructuredData.js';
+import { buildProductFaqPairs, buildProductSchemaNode, buildProductSeoDescription, buildProductSeoTitle } from '../../scripts/seoStructuredData.js';
 import '../../styles/productSlugSolar.css';
 
 export function getStaticPaths() {
@@ -19,8 +19,8 @@ export function getStaticPaths() {
 const { sku, canonicalSlug } = Astro.props;
 const canonicalPath = `/productos/${canonicalSlug || sku.slug_es}/`;
 const primaryProductImage = sku.photo_webp || `/images/productos/${sku.slug_es}.webp`;
-const pageTitle = buildProductSeoTitle({ title: sku.title_es, code: '', lang: 'es' });
-const pageDescription = `${sku.summary_es} Aplicación 1:1: ${sku.compat_short_es || sku.hardness_spec}. Dureza: ${sku.hardness_spec}. Envío directo desde Durango a zonas mineras de México.`;
+const pageTitle = buildProductSeoTitle({ title: sku.title_es, shortTitle: sku.short_title_es || sku.title_es, code: '', lang: 'es' });
+const pageDescription = buildProductSeoDescription({ sku, lang: 'es' });
 const productSchema = buildProductSchemaNode({ sku, lang: 'es', canonicalPath, imagePath: primaryProductImage });
 const productFaqItems = buildProductFaqPairs({ sku, lang: 'es' });
 ---

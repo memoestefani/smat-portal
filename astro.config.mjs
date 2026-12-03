@@ -16,6 +16,7 @@ function readJsonSafe(relPath, fallback) {
   return JSON.parse(fs.readFileSync(url, 'utf8'));
 }
 
+/** @param {string} relPath */
 function readFileIsoMtime(relPath) {
   const url = new URL(relPath, import.meta.url);
   if (!fs.existsSync(url)) return '2026-12-01T00:00:00.000Z';
@@ -33,6 +34,7 @@ const LASTMOD_PRODUCTS = readFileIsoMtime('./data/quick_checkout_Catalog.json');
 const LASTMOD_GUIDES = readFileIsoMtime('./data/mining_districts_guides.json');
 const LASTMOD_CORE = readFileIsoMtime('./data/company.json');
 
+/** @param {string} pageUrl */
 function resolveDeterministicLastmod(pageUrl) {
   if (/\/(productos|en\/products)\//.test(pageUrl)) return LASTMOD_PRODUCTS;
   if (/\/(guias|en\/guides|cobertura|en\/coverage)\//.test(pageUrl)) return LASTMOD_GUIDES;
