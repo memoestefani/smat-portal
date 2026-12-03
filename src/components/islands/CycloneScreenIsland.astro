@@ -38,37 +38,6 @@ const cycloneRfqSkus: any[] = [];
         : 'Jaw plates, mill liners, D6–D20 hydrocyclones, and SiC apex spigots dispatched directly from Durango.'}
     />
     <div class="container">
-      <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
-        <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
-          <div id="cyc-sim-heading" class="wb-progressive-summary">
-            <span>
-              {isEs
-                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
-                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
-            </span>
-          </div>
-          <div class="smat-mt-sm">
-            <div class="cyc-cta-row smat-mb-sm">
-              <a
-                href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
-                class="smat-inline-link"
-                data-pdp-variant-bridge="clasificacion"
-              >
-                {isEs ? 'Aplicar a ficha técnica o cotizar →' : 'Apply to spec sheet & quote →'}
-              </a>
-            </div>
-            <div class="cyc-sim-header">
-              <h3>
-                {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
-              </h3>
-              <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
-            </div>
-
-            <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
-          </div>
-        </div>
-      </section>
-
       <section class="smat-mb-md" aria-label={isEs ? 'Equipos de trituración, molienda y clasificación' : 'Crushing, grinding and classification products'}>
         <div class="smat-flex-between smat-mb-sm">
           <h2 class="smat-section-title">
@@ -100,6 +69,41 @@ const cycloneRfqSkus: any[] = [];
             </ul>
           </details>
         )}
+      </section>
+
+      <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
+        <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
+          <div id="cyc-sim-heading" class="wb-progressive-summary">
+            <span>
+              {isEs
+                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
+                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
+            </span>
+          </div>
+          <div class="smat-mt-sm">
+            <div class="cyc-sim-header">
+              <h3>
+                {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
+              </h3>
+              <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
+            </div>
+
+            <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
+
+            <div class="cyc-cta-row smat-mt-sm">
+              <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">
+                {isEs ? '+ Agregar kit Clasificación D15 (SiC) a Tu Requisición' : '+ Add D15 SiC Classification Kit to Requisition'}
+              </button>
+              <a
+                href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
+                class="smat-inline-link"
+                data-pdp-variant-bridge="clasificacion"
+              >
+                {isEs ? 'Aplicar a ficha técnica o configurar →' : 'Apply to spec sheet & configure →'}
+              </a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">

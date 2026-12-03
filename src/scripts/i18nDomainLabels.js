@@ -139,18 +139,22 @@ const DOMAIN_LABELS_I18N = Object.freeze({
  */
 export const SMAT_CART_LABELS = Object.freeze({
   es: Object.freeze({
-    noun: 'Cotización',
-    headerLabel: 'Cotización',
-    addCta: '+ Agregar a cotización',
-    addShort: '+ Cotizar',
-    emptyTitle: 'Partidas en tu Cotización',
+    noun: 'Requisición',
+    headerLabel: 'Tu Requisición',
+    drawerTitle: 'Tu Requisición',
+    addCta: '+ Agregar a Requisición',
+    addShort: '+ Requisición',
+    emptyTitle: 'Partidas en Tu Requisición',
+    emptyPrompt: 'Tu Requisición está vacía. Agrega refacciones desde el catálogo.',
   }),
   en: Object.freeze({
-    noun: 'Quote',
-    headerLabel: 'Quote',
-    addCta: '+ Add to quote',
-    addShort: '+ Quote',
-    emptyTitle: 'Items in Your Quote',
+    noun: 'Requisition',
+    headerLabel: 'Your Requisition',
+    drawerTitle: 'Your Requisition',
+    addCta: '+ Add to Requisition',
+    addShort: '+ Requisition',
+    emptyTitle: 'Items in Your Requisition',
+    emptyPrompt: 'Your Requisition is empty. Add spares from the catalog.',
   }),
 });
 
@@ -265,7 +269,9 @@ export function formatCycloneRegimeHuman(rawRegime = '', lang = 'es') {
 
 const HUMAN_CHECKOUT_LANE_LABELS = Object.freeze({
   CAJA_CHICA_CFDI40: { es: 'Compra Directa (CFDI 4.0)', en: 'Direct Purchase (CFDI 4.0)' },
+  OC_SAP: { es: 'Orden de Compra ERP/SAP', en: 'ERP/SAP Purchase Order' },
   ORDEN_COMPRA_SAP: { es: 'Orden de Compra ERP/SAP', en: 'ERP/SAP Purchase Order' },
+  EXPORT_USD: { es: 'Exportación EXW Durango (USD)', en: 'EXW Durango Export (USD Wire)' },
 });
 
 /**
@@ -473,30 +479,23 @@ export function formatScientificUnit(value, unit = '', decimals = undefined) {
 export function formatAvailabilityBadgeHuman(stockRegime = 'cotizacion_directa', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
   const key = String(stockRegime || 'cotizacion_directa').trim().toLowerCase();
-  if (key === 'ingenieria_proyecto' || key === 'bajo_proyecto' || key === 'proyecto') {
+  if (
+    key === 'made_to_order' ||
+    key === 'ingenieria_proyecto' ||
+    key === 'bajo_proyecto' ||
+    key === 'proyecto' ||
+    key === 'se_fabrica' ||
+    key === 'se_pide'
+  ) {
     return {
-      label: isEn ? 'Engineering & Fabrication' : 'Ingeniería y fabricación',
+      label: isEn ? 'Made-to-Order · 21–60 days' : 'Fabricación bajo plano · 21–60 días',
       tone: 'proyecto',
-      leadTime: isEn ? 'Engineered quote via Durango' : 'Ingeniería y suministro directo',
-    };
-  }
-  if (key === 'se_pide') {
-    return {
-      label: isEn ? 'Fast Assembly · 5–10 Days' : 'Ensamble rápido · 5–10 días',
-      tone: 'pide',
-      leadTime: isEn ? '5–10 business days' : '5–10 días hábiles',
-    };
-  }
-  if (key === 'se_fabrica') {
-    return {
-      label: isEn ? 'Made to Order' : 'Fabricación bajo plano',
-      tone: 'fabrica',
-      leadTime: isEn ? 'Scheduled under drawing' : 'Programación bajo plano',
+      leadTime: isEn ? '21–60 days engineered fabrication' : '21–60 días bajo plano y colada',
     };
   }
   return {
-    label: isEn ? 'Direct quote · Durango' : 'Cotización directa · Durango',
+    label: isEn ? 'Direct Supply · 3–14 days' : 'Suministro directo · 3–14 días',
     tone: 'hay',
-    leadTime: isEn ? 'Direct quote & shipping from Durango' : 'Cotización y envío desde Durango',
+    leadTime: isEn ? '3–14 business days from Durango' : '3–14 días hábiles desde Durango',
   };
 }

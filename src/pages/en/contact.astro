@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import companyData from '../../../data/company.json';
+import { SMAT_CART_LABELS } from '../../scripts/i18nDomainLabels.js';
 ---
 
 <BaseLayout 
@@ -18,7 +19,7 @@ import companyData from '../../../data/company.json';
       <p class="subtitle">Direct dispatch coordination, yard pickup scheduling, and engineering support from Durango, Mexico.</p>
       <div class="smat-cta-row smat-mt-sm">
         <a href="https://wa.me/526183670664" target="_blank" rel="noopener noreferrer" class="btn smat-buy-cta">Direct Engineering WhatsApp: +52 (618) 367-0664</a>
-        <a href="/en/quote/#rfq" class="btn smat-nav-cta">Open Quick Quote Console →</a>
+        <a href="/en/quote/#rfq" class="btn smat-nav-cta">Open {SMAT_CART_LABELS.en.headerLabel} →</a>
       </div>
     </div>
   </section>
@@ -28,14 +29,14 @@ import companyData from '../../../data/company.json';
       <div class="smat-trust-split-grid">
         <figure class="contact-warehouse-banner">
           <img
-            src="/images/almacen/almacen-bomba-zvz-patio.webp"
-            alt="Mounted slurry pump package staged for dispatch at SMAT Durango Yard"
+            src="/images/almacen/almacen-patio-cotizador.webp"
+            alt="Loading bay and overland dispatch yard at SMAT Central Warehouse in Durango"
             width="640"
             height="480"
             loading="eager"
             decoding="async"
           />
-          <figcaption>SMAT Central Warehouse in Durango · 27% Cr volutes, impellers &amp; bearing cartridges staged for dispatch</figcaption>
+          <figcaption>SMAT Central Loading Yard in Durango · Direct truckload dispatch to mine sites</figcaption>
         </figure>
         <div class="smat-trust-split-summary">
           <h3>Direct Domestic Mine-Site Dispatch</h3>
@@ -106,12 +107,12 @@ import companyData from '../../../data/company.json';
         <div class="card nap-detail-card">
           <h2>Engineering Desk & Official Folio Requisition</h2>
           <div class="contact-block">
-            <span class="block-label">Fast Quote Console & A4 Procurement Folio:</span>
+            <span class="block-label">{SMAT_CART_LABELS.en.noun} Console & A4 Procurement Folio:</span>
             <p class="block-val">
               To generate your <strong>Official A4 Engineering Folio</strong>, SAP TSV requisition line, or quote slurry pumping, flotation, filtration, or metallurgical lab spares, open our dedicated console:
             </p>
             <div class="smat-contact-cta-row">
-              <a href="/en/quote/#rfq" class="btn smat-nav-cta">Open Fast Quote Console →</a>
+              <a href="/en/quote/#rfq" class="btn smat-nav-cta">Go to {SMAT_CART_LABELS.en.headerLabel} →</a>
               <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline">
                 Download Corporate Contact (.VCF)
               </button>

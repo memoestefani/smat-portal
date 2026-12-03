@@ -10,6 +10,92 @@
 const EXPRESS_FREIGHT_LIMIT_KG = 450;
 
 /**
+ * Carriles comerciales canónicos de cotización / requisición B2B (SSOT V22).
+ * Mantiene `CAJA_CHICA_CFDI40` y `OC_SAP` como llaves canónicas compatibles con `v140`
+ * y normaliza aliases históricos (`ORDEN_COMPRA_SAP`, `DIRECT_CFDI`).
+ */
+export const CHECKOUT_LANES = Object.freeze({
+  DIRECT_CFDI: 'CAJA_CHICA_CFDI40',
+  OC_SAP: 'OC_SAP',
+  EXPORT_USD: 'EXPORT_USD',
+});
+
+/**
+ * Normaliza cualquier carril o alias histórico hacia su llave canónica de `CHECKOUT_LANES`.
+ * @param {unknown} rawLane
+ * @param {'es'|'en'} [lang='es']
+ * @returns {'CAJA_CHICA_CFDI40' | 'OC_SAP' | 'EXPORT_USD'}
+ */
+export function normalizeCheckoutLane(rawLane = '', lang = 'es') {
+  const key = String(rawLane || '').trim().toUpperCase();
+  if (key === 'OC_SAP' || key === 'ORDEN_COMPRA_SAP' || key === 'SAP_PO') {
+    return CHECKOUT_LANES.OC_SAP;
+  }
+  if (key === 'EXPORT_USD' || key === 'EXW_USD' || key === 'USD_WIRE') {
+    return CHECKOUT_LANES.EXPORT_USD;
+  }
+  if (key === 'CAJA_CHICA_CFDI40' || key === 'DIRECT_CFDI' || key === 'CFDI_40') {
+    return CHECKOUT_LANES.DIRECT_CFDI;
+  }
+  return String(lang || '').toLowerCase() === 'en'
+    ? CHECKOUT_LANES.EXPORT_USD
+    : CHECKOUT_LANES.DIRECT_CFDI;
+}
+
+/**
+ * Regímenes honestos de suministro bajo ley IRI (`direct_quote` vs `made_to_order`).
+ */
+export const SUPPLY_REGIMES = Object.freeze({
+  DIRECT_QUOTE: 'direct_quote',
+  MADE_TO_ORDER: 'made_to_order',
+});
+
+/**
+ * Normaliza aliases de inventario/fabricación a `'direct_quote'` o `'made_to_order'`.
+ * @param {unknown} rawRegime
+ * @returns {'direct_quote' | 'made_to_order'}
+ */
+export function normalizeSupplyRegime(rawRegime = '') {
+  const key = String(rawRegime || '').trim().toLowerCase();
+  if (
+    key === 'made_to_order' ||
+    key === 'se_fabrica' ||
+    key === 'se_pide' ||
+    key === 'ingenieria_proyecto' ||
+    key === 'bajo_proyecto' ||
+    key === 'proyecto'
+  ) {
+    return SUPPLY_REGIMES.MADE_TO_ORDER;
+  }
+  return SUPPLY_REGIMES.DIRECT_QUOTE;
+}
+
+/**
+ * Determina si una partida (o régimen crudo) requiere términos 50% anticipo / 50% embarque.
+ * Cierra Bug #3 (`ingenieria_proyecto` y familias `FILT`/`FLOT` no activaban el régimen 50/50).
+ * @param {Record<string, any> | string | null | undefined} itemOrRegime
+ * @returns {boolean}
+ */
+export function isMadeToOrderRegime(itemOrRegime) {
+  if (typeof itemOrRegime === 'string') {
+    return normalizeSupplyRegime(itemOrRegime) === SUPPLY_REGIMES.MADE_TO_ORDER;
+  }
+  if (!itemOrRegime || typeof itemOrRegime !== 'object') {
+    return false;
+  }
+  const rawRegime =
+    itemOrRegime.supplyRegime ??
+    itemOrRegime.stockRegime ??
+    itemOrRegime.stock_regime ??
+    '';
+  if (normalizeSupplyRegime(rawRegime) === SUPPLY_REGIMES.MADE_TO_ORDER) {
+    return true;
+  }
+  const skuUpper = String(itemOrRegime.skuId || itemOrRegime.id || itemOrRegime.code || '').toUpperCase();
+  return skuUpper.includes('FILT') || skuUpper.includes('FLOT');
+}
+
+/**
  * Construye clave única determinista por SKU + Talla/Serie + Material.
  * Ejemplo: SMAT-PUMP-IMP-AH::3X2::A05 vs SMAT-PUMP-IMP-AH::4X3::R55.
  * @param {{ skuId?: string, id?: string, code?: string, variantId?: string, size?: string, material?: string }} [item={}]
@@ -102,6 +188,7 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
   const qty = Number.isFinite(qtyRaw) ? Math.max(1, Math.min(999, Math.round(qtyRaw))) : 1;
   const unitWeightKg = normalizeUnitWeightKg(raw.unitWeightKg ?? raw.weight_kg ?? raw.mass_kg);
   const stockRegime = String(raw.stockRegime || raw.stock_regime || 'cotizacion_directa').trim();
+  const supplyRegime = normalizeSupplyRegime(raw.supplyRegime || stockRegime);
   const criticalityMode = String(raw.criticalityMode || '').toUpperCase() === 'STOCK_SS'
     ? 'STOCK_SS'
     : 'PARO_DE_LINEA';
@@ -120,6 +207,7 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
     unitWeightKg,
     qty,
     stockRegime,
+    supplyRegime,
     criticalityMode,
   };
 }

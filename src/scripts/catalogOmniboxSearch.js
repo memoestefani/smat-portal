@@ -10,6 +10,7 @@
 
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import { addTrayItem } from './requisitionTrayBus.js';
+import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
 
 /**
  * Normaliza un texto para comparación insensible a acentos, mayúsculas y signos.
@@ -42,11 +43,20 @@ const OC_SYNONYM_GROUPS = [
   ['frameplate', ['frame plate', 'plato armazon', 'plato posterior', '032']],
   ['volute', ['volute', 'voluta', 'volute liner', 'carcasa interior', '110']],
   ['impeller', ['impeller', 'impulsor', 'impeller 5 vane', '5 alabes', '147']],
-  ['expellerring', ['expeller ring', 'expeller', 'anillo expulsor', 'expulsor', '028', '029']],
+  ['expellerring', ['expeller ring', 'expeller', 'anillo expulsor', 'expulsor', '028', '029', 'e4147', 'd4147', '4147', 'sello seco']],
   ['shaftsleeve', ['shaft sleeve', 'camisa de flecha', 'camisa flecha', 'casquillo', '075']],
-  ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '009']],
+  ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '005m', '009', 'dam005', 'cartucho']],
+  ['wetkit', ['5 5 4', '554', 'lote humedo', 'cr27', 'a05', 'r55']],
   ['slurrypump', ['slurry pump', 'bomba de lodos', 'bombas para lodos', 'refacciones bombas para lodos', 'ah']],
 ];
+
+/**
+ * Hook perezoso para escalar a índices > 50 SKUs sin bloquear el hilo principal en SSR/hidratación inicial.
+ * @returns {Promise<Array<Record<string, any>>>}
+ */
+async function loadDeferredCatalogIndex() {
+  return getQuickProductsCatalog();
+}
 
 /**
  * Expande tokens de búsqueda usando alias bilingües de órdenes de compra (OC).
@@ -111,6 +121,7 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
       const bilingTitle = isEn
         ? `${sku.title_en} · (${sku.short_title_es || sku.title_es})`
         : `${sku.title_es} · (${sku.short_title_en || sku.title_en})`;
+      const isFixedUnit = sku.purchase_mode === 'fixed_unit';
       ranked.push({
         kind: 'sku',
         code: sku.id,
@@ -121,9 +132,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
         thumbSrc,
         subtitle: (isEn ? sku.compat_short_en : sku.compat_short_es) || sku.default_material || 'A05',
         materialCode: sku.default_material || 'A05',
-        defaultSize: Array.isArray(sku.variant_matrix?.sizes) && sku.variant_matrix.sizes[0] ? String(sku.variant_matrix.sizes[0]) : '',
+        defaultSize: '',
         stockRegime: sku.stock_regime || 'cotizacion_directa',
-        buyMode: sku.stock_regime !== 'ingenieria_proyecto' ? 'fixed_unit' : 'engineering_rfq',
+        buyMode: isFixedUnit ? 'fixed_unit' : 'configure_on_pdp',
         weightKg: sku.mass_kg || null,
         circuit: sku.vertical || 'bombeo',
         score: normalizeSearchText(sku.id) === normQuery ? 95 : matchTokens ? 65 : 42,
@@ -246,14 +257,14 @@ function bindOmniboxInstance(opts = {}) {
           quoteBtn.type = 'button';
           quoteBtn.className = 'btn btn-primary btn-sm home-omnibox-quote-btn';
           quoteBtn.setAttribute('data-omnibox-add-sku', item.code);
-          quoteBtn.textContent = isEn ? '+ Quote' : '+ Cotizar';
+          quoteBtn.textContent = isEn ? SMAT_CART_LABELS.en.addShort : SMAT_CART_LABELS.es.addShort;
           quoteBtn.addEventListener('click', (ev) => {
             ev.preventDefault();
             ev.stopPropagation();
             addTrayItem({
               id: item.code,
               skuId: item.code,
-              size: item.defaultSize || '',
+              size: '',
               atomicCode: item.code,
               nameEs: item.titleEs || item.title,
               nameEn: item.titleEn || item.title,
@@ -271,6 +282,12 @@ function bindOmniboxInstance(opts = {}) {
             }
           });
           row.appendChild(quoteBtn);
+        } else {
+          const configLink = doc.createElement('a');
+          configLink.className = 'btn btn-outline btn-sm home-omnibox-quote-btn';
+          configLink.href = item.href;
+          configLink.textContent = isEn ? 'Select →' : 'Elegir →';
+          row.appendChild(configLink);
         }
 
         nodes.push(row);
@@ -280,6 +297,10 @@ function bindOmniboxInstance(opts = {}) {
     resultsBox.replaceChildren(...nodes);
     resultsBox.hidden = false;
   };
+
+  input.addEventListener('focus', () => {
+    void loadDeferredCatalogIndex();
+  }, { once: true });
 
   input.addEventListener('input', () => {
     if (debounceTimer) clearTimeout(debounceTimer);

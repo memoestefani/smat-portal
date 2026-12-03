@@ -1,7 +1,6 @@
 ---
 import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
-import JrpReorderCore from '../cores/JrpReorderCore.astro';
 import ProductSeoKnowledgeBlock from '../ProductSeoKnowledgeBlock.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
 import { getMaterialDescriptor } from '../../scripts/variantConstraintEngine.js';
@@ -130,7 +129,6 @@ const localizedVariantMatrix = {
 const pdpSpecPayload = {
   id: sku.id,
   image_origin: sku.image_origin || 'referencia_tecnica',
-  human_verified_by: sku.human_verified_by || 'pendiente_don_guillermo',
   mass_kg: sku.mass_kg,
   ...(isEs
     ? { hardness_spec: sku.hardness_spec }
@@ -184,6 +182,50 @@ const pdpSpecPayload = {
       quoteBase={quoteBase}
     />
   </div>
+
+  {coupledSku && (
+    <section class="smat-slug-coupled-panel" id="slug-coupled-and-codes-drawer" aria-label={isEs ? 'Complemento sugerido para esta pieza' : 'Recommended companion spare'}>
+      <div class="smat-slug-coupled-card" data-coupled-sku={coupledSku.id} data-reorder-days={String(sku.reorder_window_days)}>
+        <img
+          src={coupledSku.photo_webp || `/images/productos/${coupledSku.slug_es}.webp`}
+          alt={isEs ? coupledSku.title_es : coupledSku.title_en}
+          width="640"
+          height="480"
+          loading="lazy"
+          class="smat-slug-coupled-thumb"
+        />
+        <div class="smat-slug-coupled-info">
+          <span class="smat-slug-section-kicker">{isEs ? 'COMPLEMENTO RECOMENDADO EN MISMO DESPACHO' : 'RECOMMENDED COMPANION PART'}</span>
+          <a href={coupledSlug} class="smat-slug-coupled-link">
+            {isEs ? coupledSku.title_es : coupledSku.title_en} →
+          </a>
+          <p class="smat-slug-coupled-note">
+            {isEs ? 'Medida / material sincronizados:' : 'Synced size / material:'}{' '}
+            <strong data-coupled-inherited-variant class="font-mono-tech">
+              {String(variantMatrix.default_size || 'estandar')} · {sku.default_material || coupledSku.default_material || 'A05'}
+            </strong>
+            {' · '}
+            {isEs ? `Reorden sugerido: cada ${sku.reorder_window_days} días` : `Suggested cycle: every ${sku.reorder_window_days} days`}
+          </p>
+        </div>
+        <button
+          type="button"
+          data-quick-tray-add={coupledSku.id}
+          data-add-coupled-pair-btn={coupledSku.id}
+          data-sku-title={isEs ? coupledSku.title_es : coupledSku.title_en}
+          data-sku-code={coupledSku.id}
+          data-sku-size={String(variantMatrix.default_size || 'estandar')}
+          data-sku-series={String(variantMatrix.default_size || 'estandar')}
+          data-sku-material={sku.default_material || coupledSku.default_material || 'A05'}
+          data-sku-regime={coupledSku.stock_regime || 'cotizacion_directa'}
+          data-sku-mass={coupledSku.mass_kg ? String(coupledSku.mass_kg) : ''}
+          class="smat-sf-btn-add smat-buy-cta"
+        >
+          {isEs ? '+ Agregar complemento' : '+ Add companion'}
+        </button>
+      </div>
+    </section>
+  )}
 
   <div class="smat-slug-below-fold">
     <div class="smat-slug-below-lead">
@@ -251,76 +293,9 @@ const pdpSpecPayload = {
       </div>
     </section>
 
-    <div id="stratum1-slug-card" data-stratum-1-instrument class="smat-jrp-slug-host">
-      <details class="wb-progressive-drawer" id="slug-jrp-drawer">
-        <summary class="wb-progressive-summary">
-          <span>
-            {coupledSku
-              ? (isEs ? 'Planeador preventivo 5-5-4, complemento y guía técnica' : '5-5-4 Reorder Planner, Companion & Field Guide')
-              : (isEs ? 'Planeador preventivo 5-5-4, reorden y guía técnica' : '5-5-4 Preventive Reorder Planner & Field Guide')}
-          </span>
-          <span>▾</span>
-        </summary>
-        <div class="smat-mt-sm">
-          <JrpReorderCore
-            lang={lang}
-            mode="slug"
-            skuId={sku.id}
-            partCode={sku.id}
-            title={title}
-            series={String(variantMatrix.default_size || '6x4')}
-            material={sku.default_material || 'A05'}
-            circuit={sku.vertical || 'bombeo'}
-            coupledSkuId={sku.coupled_pair_sku || 'SMAT-PUMP-LINERS-AH'}
-            coupledTitle={coupledSku ? (isEs ? coupledSku.title_es : coupledSku.title_en) : (sku.coupled_pair_sku || 'SMAT-PUMP-LINERS-AH')}
-            reorderDays={Number(sku.reorder_window_days) || 90}
-            traySource="product_slug_stratum1"
-            showTradeIn={false}
-            showPrimaryTrayBtn={false}
-            showPairBtn={false}
-          />
-          {coupledSku && (
-            <div class="smat-mt-sm smat-slug-coupled-panel" id="slug-coupled-and-codes-drawer">
-              <div class="smat-slug-coupled-card" data-coupled-sku={coupledSku.id} data-reorder-days={String(sku.reorder_window_days)}>
-                <img
-                  src={coupledSku.photo_webp || `/images/productos/${coupledSku.slug_es}.webp`}
-                  alt={isEs ? coupledSku.title_es : coupledSku.title_en}
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  class="smat-slug-coupled-thumb"
-                />
-                <div class="smat-slug-coupled-info">
-                  <a href={coupledSlug} class="smat-slug-coupled-link">
-                    {isEs ? coupledSku.title_es : coupledSku.title_en} →
-                  </a>
-                  <p class="smat-slug-coupled-note">
-                    {isEs ? `Ciclo sugerido en planta: cada ${sku.reorder_window_days} días` : `Suggested plant cycle: every ${sku.reorder_window_days} days`}
-                  </p>
-                  <button
-                    type="button"
-                    data-quick-tray-add={coupledSku.id}
-                    data-add-coupled-pair-btn={coupledSku.id}
-                    data-sku-title={isEs ? coupledSku.title_es : coupledSku.title_en}
-                    data-sku-code={coupledSku.id}
-                    data-sku-material={coupledSku.default_material || 'A05'}
-                    data-sku-regime={coupledSku.stock_regime || 'cotizacion_directa'}
-                    data-sku-mass={coupledSku.mass_kg ? String(coupledSku.mass_kg) : ''}
-                    class="smat-sf-btn-add"
-                  >
-                    {isEs ? '+ Agregar complemento' : '+ Add companion'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-          <ProductSeoKnowledgeBlock sku={sku} lang={lang} mode="links" />
-          <a href="#print" data-pdp-print-trigger class="smat-pdp-guide-link no-print">
-            {isEs ? 'Imprimir vista A4 desde navegador →' : 'Print browser A4 sheet →'}
-          </a>
-        </div>
-      </details>
-    </div>
+    <section class="smat-slug-validation-card" aria-label={isEs ? 'Documentación técnica relacionada' : 'Related engineering documentation'}>
+      <ProductSeoKnowledgeBlock sku={sku} lang={lang} mode="links" />
+    </section>
 
     <ProductSeoKnowledgeBlock sku={sku} lang={lang} faqItems={resolvedFaqItems} mode="knowledge" />
 

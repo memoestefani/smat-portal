@@ -1,6 +1,7 @@
 ---
 import { buildAcuseViewModel } from '../../scripts/acuseSheetController.js';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
+import { SMAT_CART_LABELS } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -9,6 +10,7 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], locale: lang });
+const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 ---
 
 <section class="ack-main" data-island-standalone="acuseSheet" data-lang={lang}>
@@ -28,7 +30,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
           {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
         </a>
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-outline smat-nav-cta smat-tap-btn">
-          {isEs ? 'Abrir cotizador B2B →' : 'Open B2B Quote Wizard →'}
+          {isEs ? `Abrir ${cartLabels.headerLabel} →` : `Open ${cartLabels.headerLabel} →`}
         </a>
       </div>
     </div>
@@ -80,7 +82,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
             : 'Need to assemble your spare parts list first? '}
         </span>
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="smat-acuse-empty-cta">
-          {isEs ? 'Crear nueva requisición en el cotizador →' : 'Start a new requisition in Quote Wizard →'}
+          {isEs ? `Crear ${cartLabels.headerLabel} en el cotizador →` : `Build ${cartLabels.headerLabel} in Quote Wizard →`}
         </a>
       </div>
 

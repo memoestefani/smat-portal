@@ -70,7 +70,6 @@ const massText = sku.mass_kg
         <button
           type="button"
           class="smat-sf-btn-add smat-buy-cta"
-          data-add-tray-sku={sku.id}
           data-quick-tray-add={sku.id}
           data-sku-title={title}
           data-sku-code={sku.id}
@@ -80,27 +79,6 @@ const massText = sku.mass_kg
         >
           {storefrontAction.label}
         </button>
-      ) : storefrontAction.kind === 'pair' ? (
-        <div class="smat-sf-actions-pair">
-          <button
-            type="button"
-            class="smat-sf-btn-add smat-buy-cta"
-            data-add-tray-sku={sku.id}
-            data-quick-tray-add={sku.id}
-            data-sku-title={title}
-            data-sku-code={sku.id}
-            data-sku-size={storefrontAction.defaultSize}
-            data-sku-series={storefrontAction.defaultSize}
-            data-sku-material={sku.default_material || 'A05'}
-            data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-            data-sku-mass={sku.mass_kg ? String(sku.mass_kg) : ''}
-          >
-            {storefrontAction.addLabel}
-          </button>
-          <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
-            {storefrontAction.configLabel}
-          </a>
-        </div>
       ) : (
         <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
           {storefrontAction.label}

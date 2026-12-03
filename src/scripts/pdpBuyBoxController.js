@@ -235,6 +235,16 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       trayBtn.setAttribute('data-sku-mass', numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
+    const coupledBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-add-coupled-pair-btn]'));
+    if (coupledBtn) {
+      coupledBtn.setAttribute('data-sku-size', proj.size);
+      coupledBtn.setAttribute('data-sku-series', proj.size);
+      if (mat) coupledBtn.setAttribute('data-sku-material', mat);
+      const variantLabel = root.querySelector('[data-coupled-inherited-variant]');
+      if (variantLabel) {
+        variantLabel.textContent = mat ? `${proj.size} · ${mat}` : proj.size;
+      }
+    }
     if (waBtn && mat) {
       const skuId = waBtn.getAttribute('data-sku-id') || '';
       const skuTitle = waBtn.getAttribute('data-sku-title') || '';

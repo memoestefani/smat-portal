@@ -1,4 +1,6 @@
 ---
+import { SMAT_CART_LABELS } from '../scripts/i18nDomainLabels.js';
+
 interface Props {
   lang?: 'es' | 'en';
 }
@@ -6,6 +8,7 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
+const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 ---
 
 <aside
@@ -13,7 +16,7 @@ const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
   data-quick-order-tray
   data-lang={lang}
   class="smat-qtray-root"
-  aria-label={isEs ? 'Bandeja de Cotización SMAT' : 'SMAT Quote Tray'}
+  aria-label={cartLabels.drawerTitle}
 >
   <dialog
     id="smat-qtray-drawer"
@@ -25,30 +28,31 @@ const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
     <div class="smat-qtray-drawer-head">
       <div>
         <div id="smat-qtray-modal-title" class="smat-qtray-title">
-          {isEs ? 'Bandeja de Cotización' : 'Quote Tray'}
+          {cartLabels.drawerTitle}
           <span id="smat-qtray-count" class="smat-qtray-count-pill">0</span>
         </div>
         <div id="smat-qtray-priority-badge" class="smat-qtray-priority">
-          {isEs ? 'Compra directa CFDI 4.0 o OC SAP' : 'CFDI 4.0 Direct or SAP PO'}
+          {isEs ? 'Compra directa CFDI 4.0 u OC SAP' : 'EXW USD Wire, SAP PO or CFDI 4.0'}
         </div>
       </div>
       <button type="button" id="smat-qtray-close" class="smat-qtray-close-btn" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
     </div>
 
     <div class="smat-qtray-lane-grid">
-      <button type="button" data-qtray-lane="CAJA_CHICA_CFDI40" class="qtray-lane-btn is-active">
+      <button type="button" data-qtray-lane="CAJA_CHICA_CFDI40" class={`qtray-lane-btn${isEs ? ' is-active' : ''}`}>
         {isEs ? 'Compra Directa CFDI 4.0' : 'Direct CFDI 4.0'}
       </button>
-      <button type="button" data-qtray-lane="ORDEN_COMPRA_SAP" class="qtray-lane-btn">
+      <button type="button" data-qtray-lane="OC_SAP" class="qtray-lane-btn">
         {isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}
+      </button>
+      <button type="button" data-qtray-lane="EXPORT_USD" class={`qtray-lane-btn${!isEs ? ' is-active' : ''}`}>
+        {isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}
       </button>
     </div>
 
     <ul id="smat-qtray-items" class="smat-qtray-items-list">
       <li class="smat-qtray-empty-item">
-        {isEs
-          ? 'Tu bandeja está vacía. Agrega refacciones desde el catálogo.'
-          : 'Your quote tray is empty. Add spares from the catalog.'}
+        {cartLabels.emptyPrompt}
       </li>
     </ul>
 
@@ -111,34 +115,67 @@ const quoteHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
 </script>
 
 <style>
-  .smat-qtray-root { display: contents; }
-  .smat-qtray-count-pill { display: inline-flex; height: 20px; min-width: 20px; align-items: center; justify-content: center; padding: 0 0.375rem; margin-left: 0.4rem; border-radius: 9999px; background: #7c2d12; color: #ffffff; font-size: 0.7rem; font-weight: 800; }
-  .smat-qtray-dialog { width: min(420px, calc(100vw - 1.5rem)); margin: auto; padding: 1.15rem; border-radius: 16px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.24); }
-  .smat-qtray-dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
   .smat-qtray-drawer.hidden, .smat-qtray-drawer[hidden] { display: none !important; }
-  .smat-qtray-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.625rem; margin-bottom: 0.75rem; border-bottom: 1px solid #cbd5e1; }
-  .smat-qtray-title { font-size: 0.9rem; font-weight: 800; color: #7c2d12; }
-  .smat-qtray-priority { font-size: 0.72rem; font-weight: 600; color: #064e3b; }
-  .smat-qtray-close-btn { min-height: 48px; min-width: 48px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 1.1rem; cursor: pointer; }
-  .smat-qtray-lane-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.74rem; }
-  .qtray-lane-btn { min-height: 48px; padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 700; cursor: pointer; }
-  .qtray-lane-btn.is-active { border-color: #059669; background: #ecfdf5; color: #064e3b; }
-  .smat-qtray-items-list { list-style: none; margin: 0 0 0.75rem 0; padding: 0; max-height: 13rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem; }
-  :global(.smat-qtray-empty-item) { padding: 0.75rem 0; text-align: center; color: #475569; }
-  :global(.smat-qtray-item-row) { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; }
-  :global(.smat-qtray-item-code) { font-family: var(--smat-font-mono, monospace); font-weight: 700; color: #7c2d12; }
-  :global(.smat-qtray-item-name) { font-size: 0.74rem; color: #0f172a; max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  :global(.smat-qtray-item-variant) { font-size: 0.7rem; font-weight: 600; color: #334155; }
-  :global(.smat-qtray-remove-btn) { padding: 0.25rem 0.5rem; border: none; background: transparent; font-size: 0.9rem; color: #9f1239; cursor: pointer; }
-  .smat-qtray-tradein-box { padding: 0.55rem 0.7rem; margin-bottom: 0.65rem; border-radius: 10px; background: #ecfdf5; border: 1px solid #059669; font-size: 0.74rem; }
-  .smat-qtray-tradein-label { display: flex; align-items: center; min-height: 48px; gap: 0.55rem; cursor: pointer; }
-  .smat-qtray-tradein-note { display: block; font-size: 0.68rem; color: #064e3b; }
-  .smat-qtray-actions { display: flex; flex-direction: column; gap: 0.45rem; }
-  .smat-qtray-subactions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.2rem; }
-  .smat-qtray-text-link, .smat-qtray-text-btn { font-size: 0.76rem; font-weight: 700; color: #334155; background: transparent; border: none; text-decoration: underline; cursor: pointer; min-height: 48px; padding: 0.25rem 0.45rem; display: inline-flex; align-items: center; }
-  .smat-qtray-wa-btn, .smat-qtray-pdf-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 0.55rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-  .smat-qtray-wa-btn { background: #7c2d12; color: #ffffff; border: 1px solid #431407; }
-  .smat-qtray-pdf-btn { background: #065f46; color: #ffffff; border: 1px solid #064e3b; }
-  .smat-qtray-item-controls { display: inline-flex; align-items: center; gap: 0.25rem; }
-  :global(.smat-qtray-qty-btn) { min-width: 48px; min-height: 48px; padding: 0.25rem 0.55rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  @layer components {
+    .smat-qtray-root { display: contents; }
+    .smat-qtray-count-pill { display: inline-flex; height: 20px; min-width: 20px; align-items: center; justify-content: center; padding: 0 0.375rem; margin-left: 0.4rem; border-radius: 9999px; background: #7c2d12; color: #ffffff; font-size: 0.7rem; font-weight: 800; }
+    .smat-qtray-dialog {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(440px, 100vw);
+      max-width: 100vw;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0 0 0 auto;
+      padding: 1.15rem;
+      border-radius: 16px 0 0 16px;
+      border: 1px solid #cbd5e1;
+      border-right: none;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: -16px 0 40px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .smat-qtray-dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(2px); }
+    .smat-qtray-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.625rem; margin-bottom: 0.75rem; border-bottom: 1px solid #cbd5e1; flex-shrink: 0; }
+    .smat-qtray-title { font-size: 0.92rem; font-weight: 800; color: #7c2d12; }
+    .smat-qtray-priority { font-size: 0.72rem; font-weight: 600; color: #064e3b; }
+    .smat-qtray-close-btn { min-height: 48px; min-width: 48px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 1.1rem; cursor: pointer; }
+    .smat-qtray-lane-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; font-size: 0.72rem; flex-shrink: 0; }
+    .qtray-lane-btn { min-height: 48px; padding: 0.4rem 0.55rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 700; cursor: pointer; }
+    .qtray-lane-btn.is-active { border-color: #059669; background: #ecfdf5; color: #064e3b; }
+    .smat-qtray-items-list { list-style: none; margin: 0 0 0.75rem 0; padding: 0; flex: 1 1 auto; min-height: 6rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem; }
+    :global(.smat-qtray-empty-item) { padding: 0.75rem 0; text-align: center; color: #475569; }
+    :global(.smat-qtray-item-row) { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; }
+    :global(.smat-qtray-item-code) { font-family: var(--smat-font-mono, monospace); font-weight: 700; color: #7c2d12; }
+    :global(.smat-qtray-item-name) { font-size: 0.74rem; color: #0f172a; max-width: 210px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :global(.smat-qtray-item-variant) { font-size: 0.7rem; font-weight: 600; color: #334155; }
+    :global(.smat-qtray-remove-btn) { padding: 0.25rem 0.5rem; border: none; background: transparent; font-size: 0.9rem; color: #9f1239; cursor: pointer; }
+    .smat-qtray-tradein-box { padding: 0.55rem 0.7rem; margin-bottom: 0.65rem; border-radius: 10px; background: #ecfdf5; border: 1px solid #059669; font-size: 0.74rem; flex-shrink: 0; }
+    .smat-qtray-tradein-label { display: flex; align-items: center; min-height: 48px; gap: 0.55rem; cursor: pointer; }
+    .smat-qtray-tradein-note { display: block; font-size: 0.68rem; color: #064e3b; }
+    .smat-qtray-actions { display: flex; flex-direction: column; gap: 0.45rem; flex-shrink: 0; }
+    .smat-qtray-subactions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.2rem; }
+    .smat-qtray-text-link, .smat-qtray-text-btn { font-size: 0.76rem; font-weight: 700; color: #334155; background: transparent; border: none; text-decoration: underline; cursor: pointer; min-height: 48px; padding: 0.25rem 0.45rem; display: inline-flex; align-items: center; }
+    .smat-qtray-wa-btn, .smat-qtray-pdf-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 0.55rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .smat-qtray-wa-btn { background: #7c2d12; color: #ffffff; border: 1px solid #431407; }
+    .smat-qtray-pdf-btn { background: #065f46; color: #ffffff; border: 1px solid #064e3b; }
+    .smat-qtray-item-controls { display: inline-flex; align-items: center; gap: 0.25rem; }
+    :global(.smat-qtray-qty-btn) { min-width: 48px; min-height: 48px; padding: 0.25rem 0.55rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    @media (max-width: 768px) {
+      .smat-qtray-dialog {
+        inset: auto 0 0 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: auto;
+        max-height: 88dvh;
+        margin: auto 0 0 0;
+        border-radius: 16px 16px 0 0;
+        border-right: 1px solid #cbd5e1;
+        border-bottom: none;
+      }
+    }
+  }
 </style>

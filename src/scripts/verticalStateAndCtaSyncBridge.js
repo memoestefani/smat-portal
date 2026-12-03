@@ -18,6 +18,12 @@ import {
 import { addTrayItem } from './requisitionTrayBus.js';
 import { buildVariantUrl, normalizeUnitWeightKg } from './cartLineResolver.js';
 import {
+  getAddedKitConfirmationLabel,
+  readVerticalTelemetryFromDom,
+  resolveCalculatedKitFromState,
+  syncVerticalKitButtonLabels,
+} from './verticalCalculatedKitResolver.js';
+import {
   RFQ_SESSION_STORAGE_KEY,
   SMAT_ENGINEERING_CONTEXT_KEY,
   commitEphemeralTelemetryToRfq,
@@ -519,30 +525,11 @@ export function bindAtomicPartTrayButtons(root = typeof document !== 'undefined'
   return boundCount;
 }
 
-const DEFAULT_CALCULATED_KIT_BY_VERTICAL = {
-  bombeo: [
-    { id: 'SMAT-PUMP-WETKIT-554', code: 'LOTE-554', titleEs: 'Lote Húmedo 5-5-4 Bomba Lodos AH', titleEn: '5-5-4 Slurry Pump Wet-End Lot', defaultMaterial: 'A05' },
-    { id: 'SMAT-PUMP-BRG-005M', code: 'DAM005', titleEs: 'Cartucho de Rodamientos Bearing Assembly', titleEn: 'Bearing Assembly Cartridge 005M', defaultMaterial: 'SAE4140' },
-  ],
-  filtracion: [
-    { id: 'SMAT-FILT-CLOTH-PLATE', code: 'PLACA-PP-16B', titleEs: 'Lonas y Placas de Polipropileno 16 bar', titleEn: '16-Bar Polypropylene Filter Plates & Cloths', defaultMaterial: 'PP' },
-  ],
-  flotacion: [
-    { id: 'SMAT-FLOT-MECH-18SP', code: 'MECH-18SP', titleEs: 'Mecanismo Suspendido de Flotación #18 SP / #24 / #30', titleEn: 'Suspended Flotation Mechanism #18 SP / #24 / #30', defaultMaterial: 'U01' },
-  ],
-  clasificacion: [
-    { id: 'SMAT-CYC-D6-D20', code: 'APEX-SIC', titleEs: 'Hidrociclón Completo y Boquillas Ápex SiC', titleEn: 'Hydrocyclone Assembly & SiC Apex Spigots', defaultMaterial: 'SiC' },
-    { id: 'SMAT-SCR-TH48-30', code: 'TH48-30', titleEs: 'Mallas Finas de Uretano TH48-30', titleEn: 'TH48-30 Fine Urethane Screens', defaultMaterial: 'U01' },
-  ],
-  control: [
-    { id: 'SMAT-LAB-MARCY-1000', code: 'MARCY-1000', titleEs: 'Balanza Marcy de Densidad de Pulpa', titleEn: 'Marcy Pulp Density Scale', defaultMaterial: 'SS304' },
-    { id: 'SMAT-LAB-TAMIZ-E11', code: 'TAMIZ-E11', titleEs: 'Tamices Certificados ASTM E11', titleEn: 'ASTM E11 Certified Test Sieves', defaultMaterial: 'SS304' },
-  ],
-};
+export { resolveCalculatedKitFromState, syncVerticalKitButtonLabels };
 
 /**
  * Conecta botones `[data-add-calculated-kit]` en las 4 verticales y laboratorio para
- * agregar el kit o paquete dimensionado directamente a la Bandeja (`requisitionTrayBus`).
+ * agregar el kit o paquete dimensionado dinámicamente a `requisitionTrayBus`.
  *
  * @param {any} [root]
  * @param {'es'|'en'} [lang='es']
@@ -559,35 +546,37 @@ export function bindCalculatedKitToTrayButtons(
   for (const btn of buttons) {
     if (btn.dataset && btn.dataset.kitTrayBound === '1') continue;
     if (btn.dataset) btn.dataset.kitTrayBound = '1';
-    const originalText = (btn.textContent || '').trim();
+    const isEnLang =
+      lang === 'en' ||
+      (typeof window !== 'undefined' && window.location && String(window.location.pathname || '').startsWith('/en/'));
+    const initialVertical = String(btn.getAttribute?.('data-add-calculated-kit') || 'bombeo').toLowerCase();
+    syncVerticalKitButtonLabels(root, initialVertical, undefined, isEnLang ? 'en' : 'es');
 
     if (typeof btn.addEventListener === 'function') {
       btn.addEventListener('click', (/** @type {any} */ ev) => {
         if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
         const verticalRaw = String(btn.getAttribute?.('data-add-calculated-kit') || 'bombeo').toLowerCase();
-        const kitKey = verticalRaw === 'control_procesos' ? 'control' : verticalRaw;
         const isEn =
           lang === 'en' ||
           (typeof window !== 'undefined' && window.location && String(window.location.pathname || '').startsWith('/en/'));
+        const resolvedLang = isEn ? 'en' : 'es';
+        const domTelemetry = readVerticalTelemetryFromDom(root, verticalRaw);
+        const kit = resolveCalculatedKitFromState(verticalRaw, domTelemetry, resolvedLang);
+        const kitKey = kit.vertical;
 
-        const matEl = root.querySelector?.('#trib-mat-select, #wb-material, [data-kit-material-select]');
-        const activeMaterial = String(matEl?.value || '').trim();
-        const seriesEl = root.querySelector?.('#wb-pipe-size, #pump-series-select, #filt-plate-width, [data-kit-series-select]');
-        const activeSeries = String(seriesEl?.value || '').trim();
-
-        let entries = DEFAULT_CALCULATED_KIT_BY_VERTICAL[kitKey] || DEFAULT_CALCULATED_KIT_BY_VERTICAL.bombeo;
+        let kitItems = kit.items;
         const customAttr = btn.getAttribute?.('data-kit-skus');
         if (customAttr) {
           try {
             const parsed = JSON.parse(customAttr);
-            if (Array.isArray(parsed) && parsed.length > 0) entries = parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) kitItems = parsed;
           } catch {
-            // fallback deterministic default kit
+            // mantener kit dinámico resuelto
           }
         }
 
-        for (const item of entries) {
-          const title = isEn ? (item.titleEn || item.titleEs || item.id) : (item.titleEs || item.titleEn || item.id);
+        for (const item of kitItems) {
+          const title = resolvedLang === 'en' ? (item.titleEn || item.titleEs || item.id) : (item.titleEs || item.titleEn || item.id);
           addTrayItem({
             id: item.id,
             skuId: item.id,
@@ -596,15 +585,16 @@ export function bindCalculatedKitToTrayButtons(
             nameEs: item.titleEs || title,
             nameEn: item.titleEn || title,
             title,
-            subtitle: activeSeries ? `${item.code || item.id} · ${activeSeries}` : (item.code || item.id),
+            subtitle: item.size ? `${item.code || item.id} · ${item.size}` : (item.code || item.id),
             circuit: verticalRaw,
             category: 'CALCULATED_KIT',
             partCode: item.code || item.id,
-            material: activeMaterial || item.defaultMaterial || 'A05',
-            size: activeSeries,
-            series: activeSeries,
+            material: item.defaultMaterial || kit.materialCode || 'A05',
+            size: item.size || kit.seriesLabel || '',
+            series: item.size || kit.seriesLabel || '',
             unitWeightKg: normalizeUnitWeightKg(item.unitWeightKg),
-            qty: 1,
+            qty: item.qty || 1,
+            stockRegime: item.stockRegime || 'cotizacion_directa',
             source: `vertical_calc_${kitKey}`,
           });
         }
@@ -618,20 +608,22 @@ export function bindCalculatedKitToTrayButtons(
         const buyBoxLink = root.querySelector?.(`[data-pdp-variant-bridge="${kitKey}"]`);
         if (buyBoxLink && 'href' in buyBoxLink) {
           buyBoxLink.href = buildVariantUrl(pdpSlugMap[kitKey] || '/catalogo/', {
-            serie: activeSeries,
-            mat: activeMaterial || entries[0]?.defaultMaterial || '',
+            serie: kitItems[0]?.size || kit.seriesLabel,
+            mat: kitItems[0]?.defaultMaterial || kit.materialCode || '',
             qty: 1,
           });
         }
 
         if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
-          window.dispatchEvent(new CustomEvent('smat:calculated-kit-added', { detail: { vertical: kitKey, items: entries.map((e) => e.id) } }));
+          window.dispatchEvent(new CustomEvent('smat:calculated-kit-added', { detail: { vertical: kitKey, items: kitItems.map((e) => e.id) } }));
         }
 
-        btn.textContent = isEn ? 'Calculated Kit Added' : 'Kit Calculado Agregado';
+        if (btn.dataset) btn.dataset.kitAdding = '1';
+        btn.textContent = getAddedKitConfirmationLabel(resolvedLang);
         if (typeof setTimeout === 'function') {
           setTimeout(() => {
-            btn.textContent = originalText;
+            if (btn.dataset) btn.dataset.kitAdding = '0';
+            syncVerticalKitButtonLabels(root, verticalRaw, undefined, resolvedLang);
           }, 1800);
         }
       });

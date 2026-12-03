@@ -46,16 +46,21 @@ const categoryFilters = [
             {isEs ? cat.es : cat.en}
           </button>
         ))}
-        {projectOrderCount > 0 && (
-          <button
-            type="button"
-            class="smat-cat-filter-btn smat-cat-regime-btn"
-            data-regime-filter="ingenieria_proyecto"
-            aria-pressed="false"
-          >
-            {isEs ? `Bajo plano (${projectOrderCount})` : `Engineered (${projectOrderCount})`}
-          </button>
-        )}
+      </div>
+      <div class="avenues-orthogonal-controls">
+        <label for="catalog-availability-select" class="sr-only">{isEs ? 'Disponibilidad' : 'Availability'}</label>
+        <select id="catalog-availability-select" class="wb-select smat-cat-ortho-select" aria-label={isEs ? 'Disponibilidad' : 'Availability'}>
+          <option value="all">{isEs ? 'Disponibilidad: Todas' : 'Availability: All'}</option>
+          <option value="direct_quote">{isEs ? 'Suministro directo (3–14 días)' : 'Direct Supply (3–14 days)'}</option>
+          <option value="made_to_order">{isEs ? `Fabricación bajo plano (${projectOrderCount})` : `Made-to-Order (${projectOrderCount})`}</option>
+        </select>
+
+        <label for="catalog-sort-select" class="sr-only">{isEs ? 'Ordenar por' : 'Sort by'}</label>
+        <select id="catalog-sort-select" class="wb-select smat-cat-ortho-select" aria-label={isEs ? 'Ordenar catálogo' : 'Sort catalog'}>
+          <option value="relevance">{isEs ? 'Orden: Relevancia' : 'Sort: Relevance'}</option>
+          <option value="mass_asc">{isEs ? 'Menor masa primero' : 'Lightest mass first'}</option>
+          <option value="alpha_asc">{isEs ? 'Alfabético A–Z' : 'Alphabetical A–Z'}</option>
+        </select>
       </div>
     </div>
     <span class="avenues-count-readout" id="catalog-visible-readout">
@@ -94,6 +99,8 @@ const categoryFilters = [
           data-primary-avenue={sku.avenue || ''}
           data-facet-avenues={[sku.avenue, ...(sku.secondary_avenues || [])].filter(Boolean).join(',')}
           data-search-blob={searchBlob}
+          data-mass-kg={sku.mass_kg !== null && sku.mass_kg !== undefined ? String(sku.mass_kg) : '99999'}
+          data-title-sort={String(isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)).toLowerCase()}
           data-initial-index={String(idx)}
           data-ergos-homogeneous-card="1"
         >
@@ -101,6 +108,12 @@ const categoryFilters = [
         </div>
       );
     })}
+  </div>
+
+  <div class="catalog-expand-row smat-mt-sm">
+    <button type="button" id="catalog-load-more-btn" class="btn btn-outline smat-tap-btn hidden" hidden>
+      {isEs ? 'Mostrar más refacciones →' : 'Show more spares →'}
+    </button>
   </div>
 
   {rfqOnlySkus.length > 0 && (
@@ -131,47 +144,73 @@ const categoryFilters = [
 </section>
 
 <script>
+  import { normalizeSupplyRegime } from '../scripts/cartLineResolver.js';
+
+  const CATALOG_PAGE_SIZE = 36;
+
   function bindOpenCatalogMatrixFilters() {
     const grid = document.getElementById('catalog-open-sku-grid');
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
     const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]'));
-    const regimeBtn = document.querySelector<HTMLButtonElement>('[data-regime-filter]');
-    const localInput = document.getElementById('catalog-local-filter-input') as HTMLInputElement | null;
+    const availSelect = document.getElementById('catalog-availability-select') as HTMLSelectElement | null;
+    const sortSelect = document.getElementById('catalog-sort-select') as HTMLSelectElement | null;
+    const loadMoreBtn = document.getElementById('catalog-load-more-btn') as HTMLButtonElement | null;
     const headerInput = document.getElementById('header-omnibox-input') as HTMLInputElement | null;
-    const filterInput = localInput || headerInput;
     const readout = document.getElementById('catalog-visible-readout');
     const countBadge = document.getElementById('catalog-visible-sku-count');
     const isEn = document.documentElement.lang === 'en';
     const initialQ = typeof window !== 'undefined' ? String(new URLSearchParams(window.location.search).get('q') || '').trim() : '';
-    if (initialQ && filterInput && !filterInput.value) {
-      filterInput.value = initialQ;
+    if (initialQ && headerInput && !headerInput.value) {
+      headerInput.value = initialQ;
     }
     let activeCat = 'all';
-    let onlyProjectRegime = false;
+    let pageLimit = CATALOG_PAGE_SIZE;
 
-    const applyFilter = () => {
-      const rawQuery = filterInput?.value || '';
+    const applyFilterAndSort = () => {
+      const sortMode = sortSelect?.value || 'relevance';
+      const sorted = [...slots].sort((a, b) => {
+        if (sortMode === 'mass_asc') {
+          return Number(a.getAttribute('data-mass-kg') || '99999') - Number(b.getAttribute('data-mass-kg') || '99999');
+        }
+        if (sortMode === 'alpha_asc') {
+          return String(a.getAttribute('data-title-sort') || '').localeCompare(String(b.getAttribute('data-title-sort') || ''));
+        }
+        return Number(a.getAttribute('data-initial-index') || '0') - Number(b.getAttribute('data-initial-index') || '0');
+      });
+      sorted.forEach((slot) => grid.appendChild(slot));
+
+      const rawQuery = headerInput?.value || '';
       const tokens = String(rawQuery).trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let visible = 0;
-      slots.forEach((slot) => {
+      const selectedAvail = availSelect?.value || 'all';
+      let matchedTotal = 0;
+      let shownCount = 0;
+      sorted.forEach((slot) => {
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
-        const regime = slot.getAttribute('data-stock-regime') || 'cotizacion_directa';
+        const rawRegime = slot.getAttribute('data-stock-regime') || 'cotizacion_directa';
+        const normRegime = normalizeSupplyRegime(rawRegime);
         const blob = slot.getAttribute('data-search-blob') || '';
         const matchCat = activeCat === 'all' || bucket === activeCat;
-        const matchRegime = !onlyProjectRegime || regime === 'ingenieria_proyecto';
+        const matchRegime = selectedAvail === 'all' || normRegime === selectedAvail;
         const matchQuery = tokens.length === 0 || tokens.every((t) => blob.includes(t));
-        const show = matchCat && matchRegime && matchQuery;
+        const isMatch = matchCat && matchRegime && matchQuery;
+        if (isMatch) matchedTotal += 1;
+        const show = isMatch && matchedTotal <= pageLimit;
         slot.hidden = !show;
         slot.style.display = show ? '' : 'none';
-        if (show) visible += 1;
+        if (show) shownCount += 1;
       });
+      if (loadMoreBtn) {
+        const hasMore = matchedTotal > pageLimit;
+        loadMoreBtn.classList.toggle('hidden', !hasMore);
+        loadMoreBtn.hidden = !hasMore;
+      }
       if (countBadge) {
-        countBadge.textContent = String(visible);
+        countBadge.textContent = String(shownCount);
       } else if (readout) {
         readout.textContent = isEn
-          ? `Showing ${visible} of ${slots.length} products`
-          : `Mostrando ${visible} de ${slots.length} productos`;
+          ? `Showing ${shownCount} of ${matchedTotal} products`
+          : `Mostrando ${shownCount} de ${matchedTotal} productos`;
       }
     };
 
@@ -180,31 +219,46 @@ const categoryFilters = [
       btn.dataset.catBound = '1';
       btn.addEventListener('click', () => {
         activeCat = btn.getAttribute('data-cat-filter') || 'all';
+        pageLimit = CATALOG_PAGE_SIZE;
         catBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        applyFilter();
+        applyFilterAndSort();
       });
     });
 
-    if (regimeBtn && regimeBtn.dataset.regimeBound !== '1') {
-      regimeBtn.dataset.regimeBound = '1';
-      regimeBtn.addEventListener('click', () => {
-        onlyProjectRegime = !onlyProjectRegime;
-        regimeBtn.classList.toggle('is-active', onlyProjectRegime);
-        regimeBtn.setAttribute('aria-pressed', onlyProjectRegime ? 'true' : 'false');
-        applyFilter();
+    if (availSelect && availSelect.dataset.availBound !== '1') {
+      availSelect.dataset.availBound = '1';
+      availSelect.addEventListener('change', () => {
+        pageLimit = CATALOG_PAGE_SIZE;
+        applyFilterAndSort();
       });
     }
 
-    if (filterInput && filterInput.dataset.openGridFilterBound !== '1') {
-      filterInput.dataset.openGridFilterBound = '1';
-      filterInput.addEventListener('input', applyFilter);
+    if (sortSelect && sortSelect.dataset.sortBound !== '1') {
+      sortSelect.dataset.sortBound = '1';
+      sortSelect.addEventListener('change', applyFilterAndSort);
+    }
+
+    if (loadMoreBtn && loadMoreBtn.dataset.moreBound !== '1') {
+      loadMoreBtn.dataset.moreBound = '1';
+      loadMoreBtn.addEventListener('click', () => {
+        pageLimit += CATALOG_PAGE_SIZE;
+        applyFilterAndSort();
+      });
+    }
+
+    if (headerInput && headerInput.dataset.openGridFilterBound !== '1') {
+      headerInput.dataset.openGridFilterBound = '1';
+      headerInput.addEventListener('input', () => {
+        pageLimit = CATALOG_PAGE_SIZE;
+        applyFilterAndSort();
+      });
     }
     if (initialQ) {
-      applyFilter();
+      applyFilterAndSort();
     }
   }
 
@@ -213,30 +267,33 @@ const categoryFilters = [
 </script>
 
 <style>
-  .catalog-avenues-ssot-section { margin: 0 0 1.75rem; }
-  .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; }
-  .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; max-width: 100%; }
-  .avenues-filter-row { display: flex; flex-wrap: wrap; max-width: 100%; padding: 0; gap: 0.45rem; }
-  .smat-cat-regime-btn { border-style: dashed; border-color: #7c2d12; color: #7c2d12; }
-  @media (max-width: 767px) {
-    .avenues-toolbar { gap: 0.4rem; margin-bottom: 0.55rem; }
-    .avenues-filter-cluster { width: 100%; gap: 0.35rem; }
-    .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 1.25rem 0.1rem 0; mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
-    .avenues-filter-row::-webkit-scrollbar { display: none; }
+  @layer components {
+    .catalog-avenues-ssot-section { margin: 0 0 1.75rem; }
+    .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; }
+    .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; max-width: 100%; }
+    .avenues-filter-row { display: flex; flex-wrap: wrap; max-width: 100%; padding: 0; gap: 0.45rem; }
+    .avenues-orthogonal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .smat-cat-ortho-select { min-height: 48px; width: auto; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
+    @media (max-width: 767px) {
+      .avenues-toolbar { gap: 0.4rem; margin-bottom: 0.55rem; }
+      .avenues-filter-cluster { width: 100%; gap: 0.35rem; }
+      .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 1.25rem 0.1rem 0; mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
+      .avenues-filter-row::-webkit-scrollbar { display: none; }
+    }
+    @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
+    .smat-cat-filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
+    .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .catalog-sku-slot { display: flex; }
+    .catalog-sku-slot[hidden] { display: none; }
+    .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
+    .catalog-expand-row { display: flex; justify-content: center; }
+    .smat-rfq-list-section { margin-top: 1.5rem; padding: 1rem 1.1rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; }
+    .smat-rfq-list-title { margin: 0 0 0.75rem; font-size: 1rem; color: #0f172a; }
+    .smat-rfq-list-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+    .smat-rfq-list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .smat-rfq-list-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+    .smat-rfq-list-compat { font-size: 0.78rem; color: #475569; }
   }
-  @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
-  .smat-cat-filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-  .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
-  .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
-  .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }
-  .catalog-sku-slot { display: flex; }
-  .catalog-sku-slot[hidden] { display: none; }
-  .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
-  .catalog-expand-row { display: flex; justify-content: center; }
-  .smat-rfq-list-section { margin-top: 1.5rem; padding: 1rem 1.1rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; }
-  .smat-rfq-list-title { margin: 0 0 0.75rem; font-size: 1rem; color: #0f172a; }
-  .smat-rfq-list-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
-  .smat-rfq-list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
-  .smat-rfq-list-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-  .smat-rfq-list-compat { font-size: 0.78rem; color: #475569; }
 </style>

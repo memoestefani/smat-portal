@@ -2,6 +2,7 @@
 // src/pages/en/about.astro
 // Decisión 6-B: Symmetrical Executive B2B Briefing on In-Country Supply Resilience & AISC Reduction
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CircuitNavigator from '../../components/CircuitNavigator.astro';
 ---
 
 <BaseLayout 
@@ -104,6 +105,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <a href="/en/warranty/" class="btn btn-secondary">1:1 Warranty &amp; Lead-Time Matrix →</a>
         </div>
       </div>
+
+      <section class="smat-mb-md" aria-label="Complete Plant P&ID Circuit Map">
+        <details class="wb-progressive-drawer" id="catalog-circuit-navigator-drawer">
+          <summary class="wb-progressive-summary">
+            <span>Complete Plant P&amp;ID Explorer (9 Metallurgical Nodes) ▾</span>
+          </summary>
+          <div class="smat-mt-sm">
+            <CircuitNavigator lang="en" />
+          </div>
+        </details>
+      </section>
 
       <details class="wb-progressive-drawer smat-mt-sm">
         <summary class="wb-progressive-summary">

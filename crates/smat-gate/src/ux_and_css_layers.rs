@@ -29,6 +29,10 @@ pub fn verify_single_main_and_zero_raw_tokens(site_root: &Path) -> Result<(), St
         "Puerta 3",
         "Pinza Térmica IEC",
         "EN_COLA_OFFLINE",
+        "human_verified_by",
+        "Familias Comprables",
+        "Buyable Product Families",
+        "InStock",
     ];
     let script_re = Regex::new(r"(?is)<script\b[^>]*>[\s\S]*?</script>").unwrap();
     let style_re = Regex::new(r"(?is)<style\b[^>]*>[\s\S]*?</style>").unwrap();
@@ -351,6 +355,18 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
         return Err("V15.0: CatalogFacetedIsland.astro no debe exponer #fichas-atomicas ni drawers heredados".to_string());
     }
 
+    let sf_card_src = fs::read_to_string(site_root.join("src/components/ProductStorefrontCard.astro"))
+        .map_err(|e| format!("Error leyendo ProductStorefrontCard.astro: {}", e))?;
+    verify_v22_storefront_card_markup(&sf_card_src)?;
+
+    Ok(())
+}
+
+/// Invariante V22: ProductStorefrontCard no debe emitir data-add-tray-sku duplicado sobre data-quick-tray-add.
+pub fn verify_v22_storefront_card_markup(card_src: &str) -> Result<(), String> {
+    if card_src.contains("data-add-tray-sku") {
+        return Err("V22: ProductStorefrontCard.astro no debe exponer data-add-tray-sku duplicado".to_string());
+    }
     Ok(())
 }
 
@@ -709,6 +725,7 @@ mod tests {
         verify_v59_mobile_cols_css,
         verify_v60_qcard_photo_default,
         verify_v80_dossier_markup,
+        verify_v22_storefront_card_markup,
     };
 
     #[test]
@@ -803,5 +820,11 @@ mod tests {
         let re = regex::Regex::new(r"(?s)\.smat-slug-specs-compact\s*\{[^}]*display\s*:\s*none").unwrap();
         assert!(re.is_match(".smat-slug-specs-compact { display: none; }"));
         assert!(!re.is_match(".smat-slug-specs-compact { display: flex; }"));
+    }
+
+    #[test]
+    fn enforces_v22_storefront_card_single_cart_contract() {
+        assert!(verify_v22_storefront_card_markup("<button data-quick-tray-add=\"X\">+ Agregar</button>").is_ok());
+        assert!(verify_v22_storefront_card_markup("<button data-add-tray-sku=\"X\" data-quick-tray-add=\"X\">+ Agregar</button>").is_err());
     }
 }

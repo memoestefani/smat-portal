@@ -2,6 +2,7 @@
 // src/pages/nosotros.astro
 // Decisión 6-B: Briefing Ejecutivo B2B de Resiliencia de Suministro y Reducción del AISC en México
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CircuitNavigator from '../components/CircuitNavigator.astro';
 ---
 
 <BaseLayout 
@@ -103,6 +104,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a href="/garantia/" class="btn btn-secondary">Matriz de Garantía 1:1 y Regímenes →</a>
         </div>
       </div>
+
+      <section class="smat-mb-md" aria-label="Mapa de circuito metalúrgico P&ID">
+        <details class="wb-progressive-drawer" id="catalog-circuit-navigator-drawer">
+          <summary class="wb-progressive-summary">
+            <span>Mapa de Circuito P&amp;ID Completo (9 Nodos Metalúrgicos) ▾</span>
+          </summary>
+          <div class="smat-mt-sm">
+            <CircuitNavigator lang="es" />
+          </div>
+        </details>
+      </section>
 
       <details class="wb-progressive-drawer smat-mt-sm">
         <summary class="wb-progressive-summary">

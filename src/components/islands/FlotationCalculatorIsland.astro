@@ -8,7 +8,6 @@
  */
 import FlotationCore from '../cores/FlotationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
-import CircuitNavigator from '../CircuitNavigator.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
@@ -75,6 +74,27 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
+        <div class="smat-mb-md" aria-label={isEs ? 'Mecanismos de flotación y tanques acondicionadores' : 'Flotation mechanisms and conditioning tanks'}>
+          <div class="smat-flex-between smat-mb-sm">
+            <h2 class="smat-section-title">
+              {isEs ? 'Selección directa: mecanismos y repuestos de flotación' : 'Direct selection: flotation mechanisms and spares'}
+            </h2>
+            <a href={isEs ? '/catalogo/?avenida=flotacion' : '/en/catalog/?avenida=flotacion'} class="smat-inline-link">
+              {isEs ? 'Ver flotación en Catálogo →' : 'View flotation in Catalog →'}
+            </a>
+          </div>
+          <div class={flotationSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
+            {flotationSkus.map((sku) => (
+              <ProductStorefrontCard
+                sku={sku}
+                lang={lang}
+                eager={true}
+                layout={flotationSkus.length <= 2 ? 'horizontal' : 'vertical'}
+              />
+            ))}
+          </div>
+        </div>
+
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997" data-stratum-1-instrument>
             <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>
@@ -82,18 +102,6 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 <span>{isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople 1:1)' : 'Technical Flotation Calculator (Air Dispersion Jg & 1:1 Drop-In Fit)'}</span>
               </div>
               <div class="smat-mt-sm">
-                <div class="smat-cta-row smat-mb-sm">
-                  <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="flotacion">
-                    {isEs ? '+ Agregar kit calculado a cotización' : '+ Add calculated kit to quote'}
-                  </button>
-                  <a
-                    href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}?serie=100ft&mat=U01&qty=1`}
-                    class="smat-inline-link"
-                    data-pdp-variant-bridge="flotacion"
-                  >
-                    {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
-                  </a>
-                </div>
             {variant === 'hub' ? (
               <FlotationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="flot-core-standalone" />
             ) : (
@@ -125,28 +133,19 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 </div>
               </div>
             )}
+                <div class="smat-cta-row smat-mt-sm">
+                  <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="flotacion">
+                    {isEs ? '+ Agregar Mecanismo #24 (U01) a Tu Requisición' : '+ Add #24 U01 Flotation Mechanism to Requisition'}
+                  </button>
+                  <a
+                    href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}?serie=100ft&mat=U01&qty=1`}
+                    class="smat-inline-link"
+                    data-pdp-variant-bridge="flotacion"
+                  >
+                    {isEs ? 'Aplicar a ficha / configurar →' : 'Apply to spec & configure →'}
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
-
-          <div class="smat-mb-md smat-mt-sm" aria-label={isEs ? 'Mecanismos de flotación y tanques acondicionadores' : 'Flotation mechanisms and conditioning tanks'}>
-            <div class="smat-flex-between smat-mb-sm">
-              <h2 class="smat-section-title">
-                {isEs ? 'Selección directa: mecanismos y repuestos de flotación' : 'Direct selection: flotation mechanisms and spares'}
-              </h2>
-              <a href={isEs ? '/catalogo/?avenida=flotacion' : '/en/catalog/?avenida=flotacion'} class="smat-inline-link">
-                {isEs ? 'Ver flotación en Catálogo →' : 'View flotation in Catalog →'}
-              </a>
-            </div>
-            <div class={flotationSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
-              {flotationSkus.map((sku) => (
-                <ProductStorefrontCard
-                  sku={sku}
-                  lang={lang}
-                  eager={true}
-                  layout={flotationSkus.length <= 2 ? 'horizontal' : 'vertical'}
-                />
-              ))}
             </div>
           </div>
 
@@ -311,7 +310,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
     {variant === 'hub' && (
       <section class="section circuit-nav-band">
         <div class="container">
-          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+          <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
             {isEs ? 'Diagrama P&ID de Circuito y Reglas Metalúrgicas →' : 'Flotation Circuit P&ID Map & Rules →'}
           </a>
         </div>

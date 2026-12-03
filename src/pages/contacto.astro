@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import companyData from '../../data/company.json';
+import { SMAT_CART_LABELS } from '../scripts/i18nDomainLabels.js';
 ---
 
 <BaseLayout 
@@ -18,7 +19,7 @@ import companyData from '../../data/company.json';
       <p class="subtitle">Conexión directa con nuestro equipo técnico y almacén central en Durango, México.</p>
       <div class="smat-cta-row smat-mt-sm">
         <a href="https://wa.me/526183670664" target="_blank" rel="noopener noreferrer" class="btn smat-buy-cta">WhatsApp Técnico Directo: (618) 367-0664</a>
-        <a href="/cotizar/#rfq" class="btn smat-nav-cta">Abrir Cotizador Rápido →</a>
+        <a href="/cotizar/#rfq" class="btn smat-nav-cta">Abrir {SMAT_CART_LABELS.es.headerLabel} →</a>
       </div>
     </div>
   </section>
@@ -28,14 +29,14 @@ import companyData from '../../data/company.json';
       <div class="smat-trust-split-grid">
         <figure class="contact-warehouse-banner">
           <img
-            src="/images/almacen/almacen-bomba-zvz-patio.webp"
-            alt="Bomba centrífuga ensamblada con motor superior lista para despacho en Patio SMAT Durango"
+            src="/images/almacen/almacen-patio-cotizador.webp"
+            alt="Patio de maniobras y zona de embarque en Almacén Central SMAT Durango"
             width="640"
             height="480"
             loading="eager"
             decoding="async"
           />
-          <figcaption>Almacén Central SMAT en Durango · Volutas Cr27%, impulsores y cartuchos con despacho verificado</figcaption>
+          <figcaption>Patio de carga y despacho SMAT en Durango · Embarques directos a unidad minera</figcaption>
         </figure>
         <div class="smat-trust-split-summary">
           <h3>Despacho Terrestre Directo a Mina</h3>
@@ -108,12 +109,12 @@ import companyData from '../../data/company.json';
         <div class="card nap-detail-card">
           <h2>Mesa de Ingeniería y Solicitud de Folio</h2>
           <div class="contact-block">
-            <span class="block-label">Consola de Cotización Rápida y Folio A4 para Compras:</span>
+            <span class="block-label">Consola de {SMAT_CART_LABELS.es.noun} y Folio A4 para Compras:</span>
             <p class="block-val">
               Para generar su <strong>Folio Institucional en A4</strong>, tabla TSV para SAP o cotizar refacciones de bombeo, flotación, filtración o laboratorio metalúrgico, utilice nuestra consola dedicada:
             </p>
             <div class="smat-contact-cta-row">
-              <a href="/cotizar/#rfq" class="btn smat-nav-cta">Abrir Consola de Cotización →</a>
+              <a href="/cotizar/#rfq" class="btn smat-nav-cta">Ir a {SMAT_CART_LABELS.es.headerLabel} →</a>
               <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline">
                 Descargar Tarjeta Corporativa (.VCF)
               </button>

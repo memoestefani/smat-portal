@@ -6,7 +6,7 @@
  */
 
 import { resolveCanonicalSkuId } from './quickProductsCatalog.js';
-import { normalizeCartLineItem } from './cartLineResolver.js';
+import { SUPPLY_REGIMES, normalizeCartLineItem } from './cartLineResolver.js';
 import {
   calculateCoupledReorderWindowDays,
   computeCmuPriorityDescriptor,
@@ -54,6 +54,7 @@ function normalizeTrayItem(rawItem = {}) {
       unitWeightKg: null,
       qty: 1,
       stockRegime: 'cotizacion_directa',
+      supplyRegime: SUPPLY_REGIMES.DIRECT_QUOTE,
       criticalityMode: 'PARO_DE_LINEA'
     }
   );

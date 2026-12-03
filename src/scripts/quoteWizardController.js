@@ -8,6 +8,8 @@
 
 import { getTrayState } from './requisitionTrayBus.js';
 import { resolveEmptyRequisitionViewState } from './emptyRequisitionGate.js';
+import { isMadeToOrderRegime, normalizeCheckoutLane } from './cartLineResolver.js';
+import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   RFQ_SESSION_UPDATE_EVENT,
@@ -33,13 +35,14 @@ import {
 
 const CHECKOUT_LANE_STORAGE_KEY = 'smat_checkout_lane_v1';
 
-/** Proyección pura de estado adaptativo de checkout (`denful/bend`) sin mutar storage. @param {{ items?: any[], privatePartList?: any[], lane?: string }} [rfqState={}] */
 export function deriveCheckoutViewState(rfqState = {}) {
   const items = Array.isArray(rfqState?.items) ? rfqState.items : [];
   const privateList = Array.isArray(rfqState?.privatePartList) ? rfqState.privatePartList : [];
+  const allowDirectPrivate = Boolean(rfqState?.allowDirectPrivate);
   const mode = items.length > 0 ? 'active_items' : (privateList.length > 0 ? 'private_list' : 'empty');
-  const lane = rfqState?.lane === 'OC_SAP' ? 'OC_SAP' : 'CAJA_CHICA_CFDI40';
-  return { mode, hasItems: items.length > 0, hasPrivateLines: privateList.length > 0, hasAny: mode !== 'empty', selectedLane: lane, showEmptyRecovery: mode === 'empty', showCheckoutPanels: mode !== 'empty' };
+  const lane = normalizeCheckoutLane(rfqState?.lane || '', rfqState?.lang || 'es');
+  const hasAny = mode !== 'empty' || allowDirectPrivate;
+  return { mode, hasItems: items.length > 0, hasPrivateLines: privateList.length > 0, hasAny, selectedLane: lane, showEmptyRecovery: mode === 'empty' && !allowDirectPrivate, showCheckoutPanels: hasAny };
 }
 
 /**
@@ -138,47 +141,43 @@ export function initQuoteWizardController() {
     if (visible) el.removeAttribute('hidden');
     else el.setAttribute('hidden', '');
   };
+  const laneSelectEl = /** @type {HTMLSelectElement | null} */ (document.getElementById('qw-lane-select'));
   const syncFabricacionTerms = () => {
     const { items = [] } = getTrayState();
     const sess = loadRfqSession();
     const params = win?.location?.search ? new URLSearchParams(win.location.search) : null;
+    const isPrivateQuery = params?.get('privateList') === '1' || Boolean(params?.get('private_code')) || document.getElementById('stage-diagnostic')?.getAttribute('data-private-mode') === '1';
     let rawLane = params?.get('lane') || '';
-    if (rawLane) { try { win?.sessionStorage?.setItem(CHECKOUT_LANE_STORAGE_KEY, rawLane); } catch (_e) { } }
+    if (rawLane) { try { win?.sessionStorage?.setItem(CHECKOUT_LANE_STORAGE_KEY, normalizeCheckoutLane(rawLane, isEs ? 'es' : 'en')); } catch (_e) { } }
     else { try { rawLane = win?.sessionStorage?.getItem(CHECKOUT_LANE_STORAGE_KEY) || ''; } catch (_e) { rawLane = ''; } }
-    const view = deriveCheckoutViewState({ items, privatePartList: sess.privatePartList || [], lane: rawLane || 'CAJA_CHICA_CFDI40' });
-    const emptyState = resolveEmptyRequisitionViewState(view.hasPrivateLines ? { items: [...items, { id: 'PRIVATE_LIST' }] } : { items }, isEs ? 'es' : 'en', false);
+    const view = deriveCheckoutViewState({ items, privatePartList: sess.privatePartList || [], lane: rawLane, lang: isEs ? 'es' : 'en', allowDirectPrivate: isPrivateQuery });
+    const emptyState = resolveEmptyRequisitionViewState((view.hasPrivateLines || isPrivateQuery) ? { items: [...items, { id: 'PRIVATE_LIST' }] } : { items }, isEs ? 'es' : 'en', false);
     const hasAny = view.hasAny && emptyState.allowNextStep;
     const splitEl = document.querySelector('.workbench-split');
     splitEl?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
     splitEl?.setAttribute('data-checkout-mode', view.mode);
     splitEl?.setAttribute('data-checkout-lane', view.selectedLane);
     toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery);
+    if (laneSelectEl) laneSelectEl.value = view.selectedLane;
     const activeLaneBadge = document.getElementById('qw-active-lane-badge');
-    if (activeLaneBadge) {
-      activeLaneBadge.textContent = view.selectedLane === 'OC_SAP'
-        ? (isEs ? 'Carril activo: OC SAP / Crédito Corporativo' : 'Active lane: SAP PO / Corporate')
-        : (isEs ? 'Carril activo: Compra Directa CFDI 4.0' : 'Active lane: CFDI 4.0 Direct');
-    }
+    if (activeLaneBadge) activeLaneBadge.textContent = formatCheckoutLaneHuman(view.selectedLane, isEs ? 'es' : 'en');
     toggleEl(document.getElementById('stage-specs-contact'), hasAny);
     toggleEl(document.getElementById('stage-3'), hasAny);
     toggleEl(document.getElementById('qw-dossier-disclosure'), emptyState.showDossierBody);
     toggleEl(document.querySelector('.workbench-header-photo'), emptyState.showHeaderThumb);
     toggleEl(document.querySelector('#cmu-summary-strip, [data-cmu-strip]'), emptyState.showCmuStrip);
-    toggleEl(document.getElementById('wb-fab-advance-wrap'), hasFabricacionItem(items));
+    toggleEl(document.getElementById('wb-fab-advance-wrap'), Array.isArray(items) && items.some((it) => isMadeToOrderRegime(it)));
     toggleEl(document.getElementById('wb-step2-tradein-wrap'), items.some((it) => String(it?.id || '').includes('005M') || String(it?.atomicCode || '').includes('DAM005')));
   };
+  if (laneSelectEl && laneSelectEl.dataset.laneBound !== '1') {
+    laneSelectEl.dataset.laneBound = '1';
+    laneSelectEl.addEventListener('change', () => {
+      try { win?.sessionStorage?.setItem(CHECKOUT_LANE_STORAGE_KEY, normalizeCheckoutLane(laneSelectEl.value, isEs ? 'es' : 'en')); } catch (_e) { }
+      syncFabricacionTerms();
+    });
+  }
   syncFabricacionTerms();
   win?.addEventListener('smat:tray-updated', syncFabricacionTerms);
   win?.addEventListener(RFQ_SESSION_UPDATE_EVENT, syncFabricacionTerms);
-
   return actions.updateDossier();
-}
-
-/**
- * Predicado puro: indica si alguna partida del carrito requiere fabricación bajo plano (`se_fabrica`).
- * @param {any[]} [items=[]]
- * @returns {boolean}
- */
-function hasFabricacionItem(items = []) {
-  return Array.isArray(items) && items.some((it) => it?.stockRegime === 'se_fabrica');
 }

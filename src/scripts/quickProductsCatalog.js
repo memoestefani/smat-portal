@@ -8,6 +8,7 @@
 
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
 import { evaluateVariantConstraints, getMaterialDescriptor } from './variantConstraintEngine.js';
+import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
 
 const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
@@ -136,44 +137,35 @@ export function formatSkuMassLabel(sku, lang = 'es') {
  */
 export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
   const regime = String(sku?.stock_regime || 'cotizacion_directa');
+  const isEn = String(lang).toLowerCase() === 'en';
   if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto') {
-    return lang === 'en' ? '+ Add equipment to engineering quote' : '+ Agregar equipo a cotización técnica';
+    return isEn ? '+ Add equipment to engineering requisition' : '+ Agregar equipo a requisición técnica';
   }
-  return lang === 'en' ? '+ Add to quote' : '+ Agregar a cotización';
+  return isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta;
 }
 
 /**
- * Determina la acción de vitrina según purchase_mode (D08 / D11-B+):
- * tarjetas Gestalt <=2 acciones sin <select> ni compra a ciegas.
+ * Determina la acción de vitrina según purchase_mode (D08 / V22 Anti-Blind-Add):
+ * exactamente 2 modos: compra directa para `fixed_unit`, o configurar variante/especificación en PDP.
  */
 export function getSkuStorefrontAction(sku, lang = 'es') {
-  const isEn = lang === 'en';
+  const isEn = String(lang).toLowerCase() === 'en';
   const mode = String(sku?.purchase_mode || (sku?.stock_regime === 'ingenieria_proyecto' ? 'engineering_rfq' : 'configurable'));
   if (mode === 'fixed_unit') {
     return {
       kind: 'add',
-      label: isEn ? '+ Add to quote' : '+ Agregar a cotización',
+      label: isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta,
     };
   }
   if (mode === 'engineering_rfq') {
     return {
       kind: 'link',
-      label: isEn ? 'View engineering spec →' : 'Ver especificación técnica →',
-    };
-  }
-  const defSize = String(sku?.variant_matrix?.default_size || '').trim();
-  const hasKnownMass = sku?.mass_kg !== null && Number.isFinite(Number(sku?.mass_kg)) && Number(sku?.mass_kg) > 0;
-  if (defSize && hasKnownMass) {
-    return {
-      kind: 'pair',
-      defaultSize: defSize,
-      addLabel: isEn ? `+ Add ${defSize}` : `+ Agregar ${defSize}`,
-      configLabel: isEn ? 'Sizes →' : 'Medidas →',
+      label: isEn ? 'Configure & Quote →' : 'Especificar y cotizar →',
     };
   }
   return {
     kind: 'link',
-    label: isEn ? 'Choose size →' : 'Elegir medida →',
+    label: isEn ? 'Select size & material →' : 'Elegir medida y material →',
   };
 }
 

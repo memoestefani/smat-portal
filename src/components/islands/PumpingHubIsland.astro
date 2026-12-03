@@ -35,8 +35,6 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
     />
   )}
 
-  <PumpingAssistantStratum2 locale={locale} mode={mode} />
-
   <section class="section smat-bombeo-main" id="bombeo-main-section">
     <div class="container">
       {showVerticalShell && (
@@ -77,6 +75,8 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
       )}
     </div>
   </section>
+
+  <PumpingAssistantStratum2 locale={locale} mode={mode} />
 </div>
 
 <script>

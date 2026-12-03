@@ -21,9 +21,15 @@ import {
   syncTrayToWorkbenchStateLens,
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
-import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
+import { formatAvailabilityBadgeHuman, formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
 import { hydrateRfqSessionFromUrl } from './rfqSessionStore.js';
-import { normalizeUnitWeightKg, summarizeCartMassAndFreight } from './cartLineResolver.js';
+import {
+  CHECKOUT_LANES,
+  isMadeToOrderRegime,
+  normalizeCheckoutLane,
+  normalizeUnitWeightKg,
+  summarizeCartMassAndFreight,
+} from './cartLineResolver.js';
 
 export function initQuickOrderTray() {
   if (typeof document === 'undefined') return;
@@ -51,13 +57,15 @@ export function initQuickOrderTray() {
   const coreToggle = /** @type {HTMLInputElement | null} */ (document.getElementById('smat-qtray-core-tradein'));
   const g5Wrap = document.getElementById('smat-qtray-g5-wrap');
   const g5Toggle = /** @type {HTMLInputElement | null} */ (document.getElementById('smat-qtray-g5-advance'));
-  let selectedLane = 'CAJA_CHICA_CFDI40';
+  const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
+  let selectedLane = normalizeCheckoutLane(isEs ? CHECKOUT_LANES.DIRECT_CFDI : CHECKOUT_LANES.EXPORT_USD, lang);
   try {
     const savedLane = window.sessionStorage?.getItem('smat_checkout_lane_v1');
-    if (savedLane === 'OC_SAP' || savedLane === 'CAJA_CHICA_CFDI40') selectedLane = savedLane;
+    if (savedLane) selectedLane = normalizeCheckoutLane(savedLane, lang);
   } catch (_e) { }
   root.querySelectorAll('[data-qtray-lane]').forEach((b) => {
-    b.classList.toggle('is-active', b.getAttribute('data-qtray-lane') === selectedLane);
+    const laneAttr = normalizeCheckoutLane(b.getAttribute('data-qtray-lane') || '', lang);
+    b.classList.toggle('is-active', laneAttr === selectedLane);
   });
 
   /** @param {boolean} isHidden */
@@ -115,13 +123,7 @@ export function initQuickOrderTray() {
       coreWrap.classList.toggle('hidden', !hasCoreSku);
       coreWrap.hidden = !hasCoreSku;
     }
-    const hasMtoSku = state.items.some(
-      (/** @type {any} */ i) =>
-        i.stockRegime === 'se_fabrica' ||
-        i.stockRegime === 'se_pide' ||
-        String(i.id || '').includes('FILT') ||
-        String(i.id || '').includes('FLOT')
-    );
+    const hasMtoSku = state.items.some((/** @type {any} */ i) => isMadeToOrderRegime(i));
     if (g5Wrap) {
       g5Wrap.classList.toggle('hidden', !hasMtoSku);
       g5Wrap.hidden = !hasMtoSku;
@@ -132,9 +134,7 @@ export function initQuickOrderTray() {
 
     if (itemsEl) {
       if (!state.items.length) {
-        itemsEl.innerHTML = `<li class="smat-qtray-empty-item">${
-          isEs ? 'Tu bandeja está vacía. Agrega refacciones desde el catálogo.' : 'Your quote tray is empty. Add spares from the catalog.'
-        }</li>`;
+        itemsEl.innerHTML = `<li class="smat-qtray-empty-item">${cartLabels.emptyPrompt}</li>`;
       } else {
         itemsEl.innerHTML = state.items
           .map((/** @type {any} */ item) => {
@@ -148,14 +148,7 @@ export function initQuickOrderTray() {
                 : isEs
                   ? 'Peso a confirmar'
                   : 'Weight TBD';
-            const regimeTag =
-              item.stockRegime === 'ingenieria_proyecto' || item.stockRegime === 'se_fabrica' || item.stockRegime === 'se_pide'
-                ? isEs
-                  ? 'Ingeniería y fabricación'
-                  : 'Engineering & fabrication'
-                : isEs
-                  ? 'Cotización directa'
-                  : 'Direct quote';
+            const regimeTag = formatAvailabilityBadgeHuman(item.supplyRegime || item.stockRegime, lang).label;
             return `
             <li class="smat-qtray-item-row" data-qtray-line-key="${lineKey}">
               <div>
@@ -230,7 +223,7 @@ export function initQuickOrderTray() {
   closeBtn?.addEventListener('click', () => setDrawerHidden(true));
   root.querySelectorAll('[data-qtray-lane]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      selectedLane = btn.getAttribute('data-qtray-lane') === 'OC_SAP' ? 'OC_SAP' : 'CAJA_CHICA_CFDI40';
+      selectedLane = normalizeCheckoutLane(btn.getAttribute('data-qtray-lane') || '', lang);
       try {
         window.sessionStorage?.setItem('smat_checkout_lane_v1', selectedLane);
       } catch (_e) { }
