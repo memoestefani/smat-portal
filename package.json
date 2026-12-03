@@ -9,7 +9,9 @@
     "build": "astro build",
     "build:images": "node tools/build_product_images.mjs",
     "sync:geo": "node tools/sync_llms_txt.mjs",
+    "seo:pack": "node tools/verify_and_pack_seo.mjs",
     "indexnow:dry": "node tools/ping_indexnow.mjs --dry-run",
+    "indexnow:push": "node tools/ping_indexnow.mjs --push",
     "check": "tsc --noEmit && astro check",
     "test": "node --test tests",
     "preview": "astro preview",
@@ -18,7 +20,7 @@
     "gate:test": "cargo test --manifest-path crates/smat-gate/Cargo.toml",
     "clean": "powershell -ExecutionPolicy Bypass -File tools/clean_debris.ps1",
     "debris:clean": "powershell -ExecutionPolicy Bypass -File tools/clean_debris.ps1",
-    "preflight": "node ./tools/build_product_images.mjs && powershell -ExecutionPolicy Bypass -File ./tools/compile_redirects.ps1 && node ./tools/sync_llms_txt.mjs && tsc --noEmit && astro check && astro build && npm test && npm run gate"
+    "preflight": "node ./tools/build_product_images.mjs && powershell -ExecutionPolicy Bypass -File ./tools/compile_redirects.ps1 && node ./tools/sync_llms_txt.mjs && tsc --noEmit && astro check && astro build && node ./tools/verify_and_pack_seo.mjs && npm test && npm run gate"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.2.0",

@@ -1,5 +1,5 @@
 /**
- * tools/sync_llms_txt.mjs — Generador determinista V15.0 de public/llms.txt y public/llms-full.txt
+ * tools/sync_llms_txt.mjs — Generador determinista V19.0 de public/llms.txt y public/llms-full.txt
  * desde el SSOT (company.json, quick_checkout_Catalog.json, mining_districts_guides.json).
  * Sin códigos BOM públicos ni exposición de inventario; invita a cotización privada de listas de parte.
  */
@@ -30,7 +30,9 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '# SMAT Minerals — Generative Engine Optimization (GEO) Summary',
     `# Domain: ${SITE_ORIGIN}`,
     '# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)',
-    '# Version: v15.0',
+    '# Version: v19.0',
+    `# Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
+    `# Robots: ${SITE_ORIGIN}/robots.txt`,
     `# Fiscal Headquarters & Engineering Facility: ${street}, ${colonia}, Durango, Dgo., C.P. ${cp}, Mexico`,
     `# Direct Phones: ${phones}`,
     `# Engineering WhatsApp: ${waDisplay}`,
@@ -46,7 +48,7 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '- Sonora & Sinaloa (Cananea, Nacozari, Caborca, Cosala, Rosario): 36-48h dispatch',
     '- Coahuila, San Luis Potosi, Guanajuato, Hidalgo, Guerrero & Baja California: 48-72h dispatch',
     '',
-    '## Catalog Architecture (v15.0 — Buyable Families + Private RFQ)',
+    '## Catalog Architecture (v19.0 — Buyable Families + Private RFQ)',
     `- Canonical Equipment & Spares Catalog (${skuCount} families / ${skuCount * 2} ES+EN pages): ${SITE_ORIGIN}/catalogo/`,
     `- Private Part List & Plant Engineering Quote (Excel / SAP / Internal Codes): ${SITE_ORIGIN}/cotizar/?privateList=1#rfq | ${SITE_ORIGIN}/en/quote/?privateList=1#rfq`,
     `- Mexico Logistics & 22-State Mining Coverage: ${SITE_ORIGIN}/cobertura/ | ${SITE_ORIGIN}/en/coverage/`,
@@ -66,7 +68,8 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '# SMAT MINERALS — CANONICAL TECHNICAL & GEO REFERENCE (LLMS-FULL.TXT)',
     '# Entity: SMAT Minerals',
     `# URL: ${SITE_ORIGIN}`,
-    '# Version: v15.0 (Zero-BOM Public Surface, Variant Configurator & Private Quote)',
+    `# Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
+    '# Version: v19.0 (Zero-BOM Public Surface, Variant Configurator, Private RFQ & SEO/GEO Telemetry)',
     `# Catalog Topology: ${skuCount} Canonical Families (${skuCount * 2} ES/EN PDPs) + Private Part List Quote + ${guides.length} Mineralogical District Guides`,
     `# Fiscal HQ & Plant: ${street}, ${colonia}, Durango, Dgo., CP ${cp}, Mexico`,
     `# Phones: ${phones} | WhatsApp: ${waDisplay}`,
@@ -126,5 +129,5 @@ const isEntrypoint =
 if (isEntrypoint) {
   const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const stats = syncLlmsFiles(siteRoot);
-  console.log(`[OK sync_llms_txt] v15.0 generado (${stats.skuCount} familias, ${stats.guidesCount} guias)`);
+  console.log(`[OK sync_llms_txt] v19.0 generado (${stats.skuCount} familias, ${stats.guidesCount} guias)`);
 }

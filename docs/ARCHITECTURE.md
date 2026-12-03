@@ -180,3 +180,13 @@ El sitio web de **SMAT Minerals (`smatminerals.com`)** está concebido como una 
 - **Curaduría 3 Cubos, Bandas Neutras de Peso y Consolidación `21→15` Suites:**
   - `quickProductsCatalog.js`, `CatalogAvenuesMatrix.astro` y `FlotationCalculatorIsland.astro` exponen **`23/23` familias** comprables sin ocultar `/flotacion/` ni separar tarjetas `rfq_list_only`; `variantConstraintEngine.js` + `v17_commerce_truth_gates.rs` exigen `approved_don_guillermo_*` para mostrar `"Fotografía · Almacén Durango"`.
   - `ProductQuickCard.astro` y `productSlugSolar.css` eliminan `max-height: 150px` en móvil (`>= 220px` `4:3`) y el modo `card` legado; `districtProfilesAndSkuCatalog.js` y `ProductBuyBox.astro` usan 4 bandas neutras de manejo sin badge rojo ni `LI_eje`; `catalogOmniboxSearch.js` renderiza miniaturas `48×48px` e indexa `search_aliases_es`. Purga de `homeAndEquipmentCatalogFilter.js` y `7` suites legadas hacia **`15` suites JS vigentes** (`tests/v180_amazon_ma_transactional_and_truth.test.mjs`).
+
+## 18. Actualización Arquitectónica `V19.0` — Motor de Indexación SEO/GEO, Rich Results Válidos e IndexNow Delta (`[ARB-SMAT-84]`)
+
+- **Desbloqueo Técnico y Semántica B2B (`robots.txt` + `BaseLayout.astro` + `SchemaOrg.astro` + `seoStructuredData.js`):**
+  - `public/robots.txt` habilita `/_astro/` y declara `Googlebot`, `Bingbot`, `YandexBot`, `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `Applebot` y `CCBot` apuntando a `/sitemap-index.xml`.
+  - Simetría exacta `es-MX` / `en-US` / `x-default` entre `BaseLayout.astro` y `sitemapHreflang.mjs` (`astro.config.mjs` con `<lastmod>` determinista por archivo fuente SSOT y sin `atomic_parts.json`).
+  - `seoStructuredData.js` emite `Product` B2B sin `Offer` incompleto (usa `QuoteAction`), `buildWebsiteSchemaNode` (`SearchAction`), y `buildProductFaqPairs` sincronizado con `ProductSeoKnowledgeBlock.astro` debajo del Buy Box (`SchemaOrg.astro` solo emite `FAQPage` cuando hay ítems visibles y proyecta `company.json.same_as` válido).
+- **Pipeline SEO/IndexNow Delta y Cero-404 (`tools/ping_indexnow.mjs` + `tools/verify_and_pack_seo.mjs` + `smat-gate`):**
+  - `verify_and_pack_seo.mjs` verifica `0-404` y `<lastmod>` en `dist/sitemap-0.xml` y emite `data/seo/seo_submission_pack.json` preservando `data/seo/indexing_health_snapshot.json` sin métricas fabricadas.
+  - `ping_indexnow.mjs` (`--push` post-despliegue) usa `<key>.txt` estándar (`a7d9e4c2b8f1406395a2c6e1d4b8f037.txt`) y huella semántica `SHA-256` por `<main>` en `data/seo/indexnow_last_submitted.json`. Enlaces bidireccionales `PDP ↔ Guías ↔ /cobertura/` sin `"existencia"`/`"Confirm Stock"`.

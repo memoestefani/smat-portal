@@ -17,7 +17,9 @@ interface Props {
   alternateEsPath?: string;
   alternateEnPath?: string;
   ogImage?: string;
+  structuredData?: Record<string, unknown> | null;
   productSchema?: Record<string, unknown> | null;
+  faqItems?: Array<{ question: string; answer: string }>;
   robotsContent?: string;
 }
 
@@ -51,7 +53,9 @@ const {
   alternateEsPath = defaultEsPath,
   alternateEnPath = defaultEnPath,
   ogImage = '/images/og-card.jpg',
+  structuredData = null,
   productSchema = null,
+  faqItems = [],
   robotsContent,
 } = Astro.props;
 const siteUrl = 'https://smatminerals.com';
@@ -60,7 +64,10 @@ const fullEsUrl = `${siteUrl}${alternateEsPath}`;
 const fullEnUrl = `${siteUrl}${alternateEnPath}`;
 const normalizedOgPath = ogImage ? (ogImage.startsWith('/') ? ogImage : `/${ogImage}`) : '/images/og-card.jpg';
 const fullOgImageUrl = ogImage && /^https?:\/\//i.test(ogImage) ? ogImage : `${siteUrl}${normalizedOgPath}`;
+const resolvedStructuredData = structuredData ?? productSchema ?? null;
 const gaId = import.meta.env.PUBLIC_GA_ID;
+const gscVerification = String(import.meta.env.PUBLIC_GSC_VERIFICATION || '').trim();
+const bingVerification = String(import.meta.env.PUBLIC_BING_VERIFICATION || '').trim();
 const isTransactionTerminal = /^\/(cotizar|en\/quote|acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const isNoIndexRoute = /^\/(acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const resolvedRobots = robotsContent ?? (isNoIndexRoute ? 'noindex, follow' : 'index, follow');
@@ -77,30 +84,38 @@ const fullTitle = /SMAT Minerals/i.test(title) ? title : `${title} | SMAT Minera
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={resolvedRobots} />
+    {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="canonical" href={fullCanonicalUrl} />
 
-    <!-- Hreflang Tags para SEO Bilingüe Simétrico -->
-    <link rel="alternate" hreflang="es" href={fullEsUrl} />
-    <link rel="alternate" hreflang="en" href={fullEnUrl} />
+    <!-- Hreflang Tags para SEO Bilingüe Simétrico (alineado 1:1 con sitemap-0.xml) -->
+    <link rel="alternate" hreflang="es-MX" href={fullEsUrl} />
+    <link rel="alternate" hreflang="en-US" href={fullEnUrl} />
     <link rel="alternate" hreflang="x-default" href={fullEsUrl} />
 
     <!-- Favicon Vectorial Dinámico + Fallback ICO (Decisión 1-B) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
 
-    <!-- Open Graph / Redes Sociales (Decisión 2-B / D-VIS-04) -->
+    <!-- Open Graph / Redes Sociales (Decisión 2-B / V19 < 300 KB) -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={isEs ? 'es_MX' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isEs ? 'en_US' : 'es_MX'} />
     <meta property="og:url" content={fullCanonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOgImageUrl} />
+    <meta property="og:image:secure_url" content={fullOgImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImageUrl} />
 
     <!-- Schema.org JSON-LD Unificado -->
-    <SchemaOrg canonicalPath={canonicalPath} lang={lang} productSchema={productSchema} />
+    <SchemaOrg canonicalPath={canonicalPath} lang={lang} structuredData={resolvedStructuredData} faqItems={faqItems} />
 
     <!-- Telemetría Condicional: Solo se inyecta si PUBLIC_GA_ID existe (Decisión 5-B / Zero-Third-Party Debris) -->
     {gaId && (

@@ -194,11 +194,98 @@ pub fn verify_en_quote_zero_es_leak(site_root: &Path) -> Result<(), String> {
     Ok(())
 }
 
+pub fn verify_v19_seo_crawl_and_schema_integrity(site_root: &Path) -> Result<(), String> {
+    let robots_path = site_root.join("public/robots.txt");
+    if !robots_path.exists() {
+        return Err("V19 SEO: falta public/robots.txt".to_string());
+    }
+    let robots_txt = fs::read_to_string(&robots_path).map_err(|e| e.to_string())?;
+    if robots_txt.contains("Disallow: /_astro/") {
+        return Err("V19 SEO: public/robots.txt no debe bloquear Disallow: /_astro/".to_string());
+    }
+    if !robots_txt.contains("Sitemap: https://smatminerals.com/sitemap-index.xml") {
+        return Err("V19 SEO: public/robots.txt debe declarar Sitemap: https://smatminerals.com/sitemap-index.xml".to_string());
+    }
+
+    let og_card_path = site_root.join("public/images/og-card.jpg");
+    if !og_card_path.exists() {
+        return Err("V19 SEO: falta public/images/og-card.jpg".to_string());
+    }
+    let og_len = fs::metadata(&og_card_path).map_err(|e| e.to_string())?.len();
+    if og_len == 0 || og_len > 307_200 {
+        return Err(format!("V19 SEO: public/images/og-card.jpg excede 300 KB ({} bytes)", og_len));
+    }
+
+    let dist_dir = site_root.join("dist");
+    if !dist_dir.is_dir() {
+        return Ok(());
+    }
+
+    let home_path = dist_dir.join("index.html");
+    if home_path.exists() {
+        let home_html = fs::read_to_string(&home_path).map_err(|e| e.to_string())?;
+        for req in ["hreflang=\"es-MX\"", "hreflang=\"en-US\"", "property=\"og:image:secure_url\""] {
+            if !home_html.contains(req) {
+                return Err(format!("V19 SEO: dist/index.html omite {}", req));
+            }
+        }
+    }
+
+    let sitemap_path = dist_dir.join("sitemap-0.xml");
+    if sitemap_path.exists() {
+        let xml = fs::read_to_string(&sitemap_path).map_err(|e| e.to_string())?;
+        if !xml.contains("<lastmod>") {
+            return Err("V19 SEO: dist/sitemap-0.xml omite <lastmod>".to_string());
+        }
+        let loc_re = Regex::new(r"<loc>\s*https://smatminerals\.com(/[^<\s]*)\s*</loc>")
+            .map_err(|e| e.to_string())?;
+        for cap in loc_re.captures_iter(&xml) {
+            let rel = cap[1].trim_start_matches('/').trim_end_matches('/');
+            let html_target = if rel.is_empty() {
+                dist_dir.join("index.html")
+            } else {
+                dist_dir.join(rel).join("index.html")
+            };
+            if !html_target.is_file() {
+                return Err(format!(
+                    "V19 SEO 0-404: <loc> '/{}' no existe en {}",
+                    rel,
+                    html_target.display()
+                ));
+            }
+        }
+    }
+
+    for no_faq_rel in ["aviso/index.html", "cotizar/index.html"] {
+        let p = dist_dir.join(no_faq_rel);
+        if p.exists() {
+            let html = fs::read_to_string(&p).unwrap_or_default();
+            if html.contains("\"@type\":\"FAQPage\"") {
+                return Err(format!("V19 SEO: {} no debe emitir FAQPage sin DOM visible", no_faq_rel));
+            }
+        }
+    }
+
+    let pdp_sample = dist_dir.join("productos/impulsor-bomba-lodos-serie-ah/index.html");
+    if pdp_sample.exists() {
+        let pdp_html = fs::read_to_string(&pdp_sample).unwrap_or_default();
+        if pdp_html.contains("\"@type\":\"Offer\"") && !pdp_html.contains("\"price\"") {
+            return Err("V19 SEO: PDP emite Offer sin price (error Rich Results)".to_string());
+        }
+        if !pdp_html.contains("\"@type\":\"QuoteAction\"") || !pdp_html.contains("\"@type\":\"FAQPage\"") {
+            return Err("V19 SEO: PDP debe emitir QuoteAction y FAQPage sincronizado con DOM visible".to_string());
+        }
+    }
+
+    Ok(())
+}
+
 pub fn verify_storefront_reachability_and_a11y(site_root: &Path) -> Result<(), String> {
     verify_no_duplicate_brand_titles(site_root)?;
     verify_all_catalog_skus_reachable_from_hubs(site_root)?;
     verify_footer_contrast_and_dynamic_count(site_root)?;
     verify_en_quote_zero_es_leak(site_root)?;
+    verify_v19_seo_crawl_and_schema_integrity(site_root)?;
     Ok(())
 }
 
@@ -259,6 +346,42 @@ mod tests {
             "<div>Sleeve inspection 90 d</div>",
         );
         assert!(verify_en_quote_zero_es_leak(&root).is_ok());
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn test_v19_seo_crawl_and_schema_gate_blocks_astro_disallow_and_404_sitemap() {
+        let root = make_temp_root("v19_seo_gate");
+        let _ = fs::create_dir_all(root.join("public/images"));
+        let _ = fs::create_dir_all(root.join("dist"));
+        let _ = fs::write(root.join("public/images/og-card.jpg"), vec![0u8; 4096]);
+        let _ = fs::write(
+            root.join("public/robots.txt"),
+            "User-agent: *\nDisallow: /_astro/\nSitemap: https://smatminerals.com/sitemap-index.xml\n",
+        );
+        let err_robots = verify_v19_seo_crawl_and_schema_integrity(&root).unwrap_err();
+        assert!(err_robots.contains("/_astro/"));
+
+        let _ = fs::write(
+            root.join("public/robots.txt"),
+            "User-agent: *\nAllow: /\nSitemap: https://smatminerals.com/sitemap-index.xml\n",
+        );
+        let _ = fs::write(
+            root.join("dist/index.html"),
+            "<link rel=\"alternate\" hreflang=\"es-MX\" href=\"https://smatminerals.com/\"><link rel=\"alternate\" hreflang=\"en-US\" href=\"https://smatminerals.com/en/\"><meta property=\"og:image:secure_url\" content=\"https://smatminerals.com/images/og-card.jpg\">",
+        );
+        let _ = fs::write(
+            root.join("dist/sitemap-0.xml"),
+            "<urlset><url><loc>https://smatminerals.com/fantasma/</loc><lastmod>2026-12-02</lastmod></url></urlset>",
+        );
+        let err_404 = verify_v19_seo_crawl_and_schema_integrity(&root).unwrap_err();
+        assert!(err_404.contains("0-404"));
+
+        let _ = fs::write(
+            root.join("dist/sitemap-0.xml"),
+            "<urlset><url><loc>https://smatminerals.com/</loc><lastmod>2026-12-02</lastmod></url></urlset>",
+        );
+        assert!(verify_v19_seo_crawl_and_schema_integrity(&root).is_ok());
         let _ = fs::remove_dir_all(&root);
     }
 }

@@ -56,5 +56,6 @@
     "maneuvers_access_en": "Heavy freight yard access: rigid trucks, tandem haulers, and articulated flatbeds",
     "client_inspection_protocol": "Disponibilidad de presenciar cotejo dimensional 1:1 con plantilla maestra y certificación de dureza en presencia del cliente previo a la sujeción de carga",
     "client_inspection_protocol_en": "On-site 1:1 dimensional verification with master template and hardness check prior to cargo tie-down"
-  }
+  },
+  "same_as": []
 }

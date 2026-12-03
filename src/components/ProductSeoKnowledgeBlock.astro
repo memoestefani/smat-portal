@@ -1,0 +1,105 @@
+---
+import guidesData from '../../data/mining_districts_guides.json';
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  sku: any;
+  lang?: 'es' | 'en';
+  faqItems?: FaqItem[];
+  mode?: 'full' | 'knowledge' | 'links';
+}
+
+const { sku, lang = 'es', faqItems = [], mode = 'full' } = Astro.props;
+const isEs = lang === 'es';
+const productPathEs = `/productos/${sku.slug_es}/`;
+const rawAliases = isEs
+  ? [...(Array.isArray(sku.search_aliases_es) ? sku.search_aliases_es : []), ...(Array.isArray(sku.aliases_es) ? sku.aliases_es : [])]
+  : [...(Array.isArray(sku.aliases_en) ? sku.aliases_en : [])];
+const aliasChips = [...new Set(rawAliases.map((s) => String(s || '').trim()).filter(Boolean))].slice(0, 6);
+const sizes = Array.isArray(sku.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [];
+const materials = Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05'];
+
+const matchedGuide =
+  guidesData.guides.find((g) =>
+    Array.isArray(g.linked_products) && g.linked_products.some((lp) => lp.href_es === productPathEs)
+  ) || guidesData.guides[0];
+
+const guideHref = matchedGuide
+  ? (isEs ? `/guias/${matchedGuide.slug_es}/` : `/en/guides/${matchedGuide.slug_en}/`)
+  : (isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading');
+const guideLabel = matchedGuide
+  ? (isEs ? matchedGuide.district_label_es : matchedGuide.district_label_en)
+  : (isEs ? 'Cobertura Minera MX' : 'Mexico Mining Coverage');
+const coverageHref = isEs ? '/cobertura/' : '/en/coverage/';
+---
+
+{mode === 'links' ? (
+  <div class="smat-pdp-guide-links smat-mt-sm">
+    <a href={guideHref} class="smat-pdp-guide-link">
+      {isEs ? `Ver guía técnica: ${guideLabel} →` : `Read field guide: ${guideLabel} →`}
+    </a>
+    <a href={coverageHref} class="smat-pdp-guide-link">
+      {isEs ? 'Corredores logísticos desde Durango →' : 'Durango dispatch corridors →'}
+    </a>
+  </div>
+) : (
+  <section class="card smat-mt-md smat-pdp-seo-knowledge" aria-labelledby="pdp-seo-knowledge-heading">
+    <h2 id="pdp-seo-knowledge-heading" class="smat-pdp-knowledge-title">
+      {isEs ? 'Referencia de Planta, Preguntas Frecuentes y Guía Técnica' : 'Plant Terminology, Technical FAQs & Field Guide'}
+    </h2>
+
+    <div class="smat-pdp-knowledge-meta">
+      {aliasChips.length > 0 && (
+        <p class="smat-pdp-knowledge-line">
+          <strong>{isEs ? 'Nombres en planta / almacén:' : 'Common mill & warehouse terms:'}</strong>{' '}
+          {aliasChips.join(' · ')}
+        </p>
+      )}
+      <p class="smat-pdp-knowledge-line">
+        <strong>{isEs ? 'Medidas y materiales configurables:' : 'Available frames & materials:'}</strong>{' '}
+        {sizes.length > 0 ? sizes.join(', ') : (isEs ? 'Estándar SMAT 1:1' : 'SMAT 1:1 Standard')} ({materials.join(', ')})
+      </p>
+    </div>
+
+    {faqItems.length > 0 && (
+      <dl class="smat-pdp-faq-list">
+        {faqItems.map((item) => (
+          <div class="smat-pdp-faq-item">
+            <dt class="smat-pdp-faq-summary">{item.question}</dt>
+            <dd class="smat-pdp-faq-answer">{item.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {mode === 'full' && (
+      <div class="smat-pdp-guide-links">
+        <a href={guideHref} class="smat-pdp-guide-link">
+          {isEs ? `Ver guía técnica: ${guideLabel} →` : `Read field guide: ${guideLabel} →`}
+        </a>
+        <a href={coverageHref} class="smat-pdp-guide-link">
+          {isEs ? 'Corredores logísticos desde Durango →' : 'Durango dispatch corridors →'}
+        </a>
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  @layer components {
+    .smat-pdp-seo-knowledge { padding: 1rem 1.1rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; }
+    .smat-pdp-knowledge-title { margin: 0 0 0.65rem; font-size: 1rem; color: #0f172a; }
+    .smat-pdp-knowledge-meta { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; font-size: 0.85rem; color: #334155; }
+    .smat-pdp-knowledge-line { margin: 0; line-height: 1.45; }
+    .smat-pdp-faq-list { display: grid; gap: 0.45rem; margin: 0 0 0.75rem; }
+    .smat-pdp-faq-item { border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; padding: 0.55rem 0.75rem; }
+    .smat-pdp-faq-summary { font-size: 0.86rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+    .smat-pdp-faq-answer { margin: 0; font-size: 0.84rem; line-height: 1.5; color: #334155; }
+    .smat-pdp-guide-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .smat-pdp-guide-link { min-height: 48px; display: inline-flex; align-items: center; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; text-decoration: underline; }
+  }
+</style>

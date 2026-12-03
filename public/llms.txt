@@ -1,7 +1,9 @@
 # SMAT Minerals — Generative Engine Optimization (GEO) Summary
 # Domain: https://smatminerals.com
 # Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)
-# Version: v15.0
+# Version: v19.0
+# Sitemap: https://smatminerals.com/sitemap-index.xml
+# Robots: https://smatminerals.com/robots.txt
 # Fiscal Headquarters & Engineering Facility: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., C.P. 34166, Mexico
 # Direct Phones: (618) 810-4408 / (618) 810-4428
 # Engineering WhatsApp: +52 (618) 367-0664
@@ -17,7 +19,7 @@ SMAT Minerals is an industrial engineering and mining equipment supplier founded
 - Sonora & Sinaloa (Cananea, Nacozari, Caborca, Cosala, Rosario): 36-48h dispatch
 - Coahuila, San Luis Potosi, Guanajuato, Hidalgo, Guerrero & Baja California: 48-72h dispatch
 
-## Catalog Architecture (v15.0 — Buyable Families + Private RFQ)
+## Catalog Architecture (v19.0 — Buyable Families + Private RFQ)
 - Canonical Equipment & Spares Catalog (23 families / 46 ES+EN pages): https://smatminerals.com/catalogo/
 - Private Part List & Plant Engineering Quote (Excel / SAP / Internal Codes): https://smatminerals.com/cotizar/?privateList=1#rfq | https://smatminerals.com/en/quote/?privateList=1#rfq
 - Mexico Logistics & 22-State Mining Coverage: https://smatminerals.com/cobertura/ | https://smatminerals.com/en/coverage/

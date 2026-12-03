@@ -2,9 +2,11 @@
 import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
+import ProductSeoKnowledgeBlock from '../ProductSeoKnowledgeBlock.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
 import { getMaterialDescriptor } from '../../scripts/variantConstraintEngine.js';
 import { DURANGO_FREIGHT_CORRIDORS } from '../../scripts/emergencySpareHelper.js';
+import { buildProductFaqPairs } from '../../scripts/seoStructuredData.js';
 import '../../styles/pdp-gallery-lightbox.css';
 import '../../styles/specSheetPrint.css';
 
@@ -13,9 +15,11 @@ interface Props {
   lang: 'es' | 'en';
   canonicalSlug?: string;
   primaryPhotoOverride?: string;
+  faqItems?: Array<{ question: string; answer: string }>;
 }
 
-const { sku, lang = 'es', primaryPhotoOverride = '' } = Astro.props;
+const { sku, lang = 'es', primaryPhotoOverride = '', faqItems = [] } = Astro.props;
+const resolvedFaqItems = Array.isArray(faqItems) && faqItems.length > 0 ? faqItems : buildProductFaqPairs({ sku, lang });
 const isEs = lang === 'es';
 const title = String(isEs ? sku.title_es : sku.title_en || sku.title_es);
 const summary = String(isEs ? sku.summary_es : sku.summary_en || sku.summary_es);
@@ -252,8 +256,8 @@ const pdpSpecPayload = {
         <summary class="wb-progressive-summary">
           <span>
             {coupledSku
-              ? (isEs ? 'Planeador preventivo 5-5-4 y complemento recomendado' : '5-5-4 Reorder Planner & Recommended Companion')
-              : (isEs ? 'Planeador preventivo 5-5-4 y frecuencia de reorden' : '5-5-4 Preventive Reorder Planner & Frequency')}
+              ? (isEs ? 'Planeador preventivo 5-5-4, complemento y guía técnica' : '5-5-4 Reorder Planner, Companion & Field Guide')
+              : (isEs ? 'Planeador preventivo 5-5-4, reorden y guía técnica' : '5-5-4 Preventive Reorder Planner & Field Guide')}
           </span>
           <span>▾</span>
         </summary>
@@ -310,9 +314,12 @@ const pdpSpecPayload = {
               </div>
             </div>
           )}
+          <ProductSeoKnowledgeBlock sku={sku} lang={lang} mode="links" />
         </div>
       </details>
     </div>
+
+    <ProductSeoKnowledgeBlock sku={sku} lang={lang} faqItems={resolvedFaqItems} mode="knowledge" />
 
     <div class="smat-print-approval-box">
       <strong>{isEs ? 'Aprobación Técnica · Ficha de Compra SMAT (Durango)' : 'Engineering Approval · SMAT Purchase Sheet (Durango)'}</strong>

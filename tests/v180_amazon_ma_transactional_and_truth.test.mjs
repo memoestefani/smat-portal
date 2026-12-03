@@ -135,6 +135,8 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.equal(readSiteFile('src/pages/cumplimiento.astro').includes('almacen-filtro-prensa-planta.webp'), false);
     assert.equal(readSiteFile('src/pages/en/compliance.astro').includes('almacen-filtro-prensa-planta.webp'), false);
     assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/homeAndEquipmentCatalogFilter.js')), false);
+    assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/components/ProductSeoKnowledgeBlock.astro')));
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'public/smat-indexnow-key.txt')), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
     assert.equal(testFiles.length, 15, `Consolidación exacta esperada: 15 suites, actual: ${testFiles.length}`);

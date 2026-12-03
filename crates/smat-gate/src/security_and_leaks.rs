@@ -565,6 +565,15 @@ pub fn verify_v100_es_purity_and_empty_acuse(site_root: &Path) -> Result<(), Str
             ));
         }
     }
+    for guide_rel in ["src/pages/guias/[slug].astro", "src/pages/en/guides/[slug].astro"] {
+        let gp = site_root.join(guide_rel);
+        if gp.exists() {
+            let g_src = fs::read_to_string(&gp).unwrap_or_default();
+            if g_src.contains("Confirmar existencia") || g_src.contains("Confirm Stock") {
+                return Err(format!("Fuga Zero-Inventory ('existencia'/'Confirm Stock') en {}", guide_rel));
+            }
+        }
+    }
     Ok(())
 }
 

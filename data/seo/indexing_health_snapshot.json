@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "policy": "zero_cookie_search_console_real_telemetry",
+  "total_sitemap_urls": 82,
+  "gsc_indexed_of_total": null,
+  "bing_indexed_of_total": null,
+  "verified_consoles": {
+    "google_search_console_dns": false,
+    "bing_webmaster": false,
+    "google_business_profile": false
+  },
+  "top_queries_14d": [],
+  "last_operator_audit_at": null,
+  "note": "Actualizar manualmente con cifras reales de GSC y Bing Webmaster tras 14 y 30 dias."
+}

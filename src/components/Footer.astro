@@ -2,7 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { SMAT_SUPPLY_DOORS } from '../scripts/i18nDomainLabels.js';
-import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
+import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -13,7 +13,6 @@ const { lang = 'es', alternatePath } = Astro.props;
 const isEs = lang === 'es';
 const resolvedAlternatePath = alternatePath || (isEs ? '/en/' : '/');
 const catalogCount = getQuickProductsCatalog().length;
-const visibilityCounts = getCatalogVisibilityCounts();
 ---
 
 <footer class="site-footer">
@@ -95,6 +94,7 @@ const visibilityCounts = getCatalogVisibilityCounts();
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta e Ingeniería Durango' : 'Durango Engineering Facility'}</a></li>
           <li><a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura Minera MX (22 Estados)' : 'Mexico Mining Coverage (22 States)'}</a></li>
+          <li><a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías Técnicas por Mineralogía' : 'Mineralogy Engineering Guides'}</a></li>
           <li><a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Atención Técnica y Despacho' : 'Technical Hotline & Dispatch'}</a></li>
           <li><a href={isEs ? '/acuse/' : '/en/thank-you/'}>{isEs ? 'Acuse Formal Imprimible ERP' : 'Printable ERP Requisition Form'}</a></li>
         </ul>

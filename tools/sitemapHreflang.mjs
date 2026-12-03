@@ -39,10 +39,10 @@ function normalizeUrlPath(rawUrl) {
 
 /**
  * Construye diccionario completo urlPath -> links[{lang, url}] para astro.config.mjs serialize().
- * @param {{ catalogSkus?: any[], atomicParts?: any[], guides?: any[] }} [params]
+ * @param {{ catalogSkus?: any[], guides?: any[] }} [params]
  * @returns {Map<string, Array<{ lang: string, url: string }>>}
  */
-export function buildSitemapHreflangMap({ catalogSkus = [], atomicParts = [], guides = [] } = {}) {
+export function buildSitemapHreflangMap({ catalogSkus = [], guides = [] } = {}) {
   const pairLookup = new Map();
 
   /**
@@ -67,12 +67,6 @@ export function buildSitemapHreflangMap({ catalogSkus = [], atomicParts = [], gu
   for (const sku of catalogSkus) {
     if (sku?.slug_es && sku?.slug_en) {
       registerPair(`/productos/${sku.slug_es}/`, `/en/products/${sku.slug_en}/`);
-    }
-  }
-  for (const part of atomicParts) {
-    const code = String(part?.code || part?.part_number || '').trim().toLowerCase();
-    if (code) {
-      registerPair(`/catalogo/${code}/`, `/en/catalog/${code}/`);
     }
   }
   for (const g of guides) {

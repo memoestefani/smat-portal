@@ -16,14 +16,28 @@ function readJsonSafe(relPath, fallback) {
   return JSON.parse(fs.readFileSync(url, 'utf8'));
 }
 
+function readFileIsoMtime(relPath) {
+  const url = new URL(relPath, import.meta.url);
+  if (!fs.existsSync(url)) return '2026-12-01T00:00:00.000Z';
+  return fs.statSync(url).mtime.toISOString();
+}
+
 const quickSkus = readJsonSafe('./data/quick_checkout_Catalog.json', []);
-const atomicParts = readJsonSafe('./data/atomic_parts.json', []);
 const guidesDoc = readJsonSafe('./data/mining_districts_guides.json', { guides: [] });
 const sitemapHreflangMap = buildSitemapHreflangMap({
   catalogSkus: quickSkus,
-  atomicParts,
   guides: guidesDoc?.guides || [],
 });
+
+const LASTMOD_PRODUCTS = readFileIsoMtime('./data/quick_checkout_Catalog.json');
+const LASTMOD_GUIDES = readFileIsoMtime('./data/mining_districts_guides.json');
+const LASTMOD_CORE = readFileIsoMtime('./data/company.json');
+
+function resolveDeterministicLastmod(pageUrl) {
+  if (/\/(productos|en\/products)\//.test(pageUrl)) return LASTMOD_PRODUCTS;
+  if (/\/(guias|en\/guides|cobertura|en\/coverage)\//.test(pageUrl)) return LASTMOD_GUIDES;
+  return LASTMOD_CORE;
+}
 
 /** @param {string} page */
 export function shouldIncludeInSitemap(page) {
@@ -67,7 +81,8 @@ export default defineConfig({
       },
       serialize(item) {
         const links = resolveSitemapHreflangLinks(item.url, sitemapHreflangMap);
-        return links ? { ...item, links } : item;
+        const lastmod = resolveDeterministicLastmod(item.url);
+        return links ? { ...item, lastmod, links } : { ...item, lastmod };
       },
     }),
   ],

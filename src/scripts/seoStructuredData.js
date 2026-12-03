@@ -1,7 +1,8 @@
+// @ts-check
 /**
- * seoStructuredData.js — Modulo puro LCOM4=1 para Schema.org Product/TechArticle
- * y titulos con intencion MX/Durango.
- * Sin I/O de disco ni precios numericos inventados (GOLD-141 / GOLD-127 / D-VIS-04+).
+ * seoStructuredData.js — Modulo puro LCOM4=1 para Schema.org Product/TechArticle/WebSite/FAQPage
+ * y titulos/FAQs B2B con intencion MX/Durango.
+ * Sin I/O de disco, sin precios numericos ficticios y sin node Offer incompleto (V19 SEO/GEO).
  */
 
 const SITE_URL = 'https://smatminerals.com';
@@ -20,53 +21,43 @@ function toAbsoluteAssetUrl(imagePath, fallbackPath = '/images/og-card.jpg') {
 }
 
 /**
- * Mapea stock_regime / availability_regime a vocabulario Schema.org sin inventar precios.
- * @param {any} sku
- * @param {any} [atomicPart]
- * @returns {string}
- */
-function resolveSchemaAvailability(sku, atomicPart = null) {
-  const regime = String(
-    atomicPart?.availability_regime ||
-    sku?.availability_regime ||
-    sku?.stock_regime ||
-    ''
-  ).toLowerCase();
-  if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto' || regime === 'fabricacion_programada') {
-    return 'https://schema.org/PreOrder';
-  }
-  return 'https://schema.org/OnlineOnly';
-}
-
-/**
- * Genera nodo JSON-LD @type: "Product" con mpn/sku/peso/aleacion y disponibilidad B2B honesta.
- * No expone Offer.price numerico para respetar la membrana RFQ B2B.
- * @param {{ sku?: any, atomicPart?: any, lang?: string, canonicalPath?: string, imagePath?: string }} params
+ * Genera nodo JSON-LD Schema.org Product B2B valido sin Offer sin precio (evita error critico GSC Rich Results).
+ * Expone especificaciones tecnicas reales (mpn/sku/material/weight/additionalProperty) y QuoteAction.
+ * @param {{ sku?: any, lang?: string, canonicalPath?: string, imagePath?: string }} params
  * @returns {Record<string, any>}
  */
-export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', canonicalPath = '/', imagePath = '' }) {
+export function buildProductSchemaNode({ sku, lang = 'es', canonicalPath = '/', imagePath = '' }) {
   const isEs = lang === 'es';
-  const isAtomic = Boolean(atomicPart && (atomicPart.part_number || atomicPart.code));
-  const code = isAtomic
-    ? String(atomicPart.part_number || atomicPart.code).toUpperCase()
-    : String(sku?.atomic_codes?.[0] || sku?.id || 'SMAT').toUpperCase();
-  const baseName = isAtomic
-    ? `${code} — ${isEs ? (atomicPart.name_es || atomicPart.es_label) : (atomicPart.name_en || atomicPart.en_label || atomicPart.name_es || atomicPart.es_label)}`
-    : String(isEs ? sku?.title_es : (sku?.title_en || sku?.title_es));
-  const description = isAtomic
-    ? String((isEs ? (atomicPart.summary_es || atomicPart.notes_es) : (atomicPart.summary_en || atomicPart.notes_es)) || (isEs ? sku?.summary_es : sku?.summary_en) || '')
-    : String((isEs ? sku?.summary_es : (sku?.summary_en || sku?.summary_es)) || '');
-  const material = isAtomic
-    ? String((isEs ? atomicPart.metallurgy_es : atomicPart.metallurgy_en) || atomicPart.metallurgy || atomicPart.material_code || '')
-    : String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || sku?.default_material || '');
-  const hardness = isAtomic
-    ?String((isEs ? atomicPart.hardness : (atomicPart.hardness_en || atomicPart.hardness)) || (isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '')
-    : String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '');
-  const massKg = Number(isAtomic && atomicPart.weight_kg ? atomicPart.weight_kg : sku?.mass_kg);
-  const absImage = toAbsoluteAssetUrl(
-    imagePath || (isAtomic ? atomicPart.photo_webp : sku?.photo_webp) || '/images/og-card.jpg'
-  );
+  const code = String(sku?.atomic_codes?.[0] || sku?.id || 'SMAT').toUpperCase();
+  const baseName = String(isEs ? sku?.title_es : (sku?.title_en || sku?.title_es) || 'SMAT Spares');
+  const description = String((isEs ? sku?.summary_es : (sku?.summary_en || sku?.summary_es)) || '');
+  const material = String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || sku?.default_material || '');
+  const hardness = String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '');
+  const sizes = Array.isArray(sku?.variant_matrix?.sizes)
+    ? sku.variant_matrix.sizes.filter(Boolean)
+    : Array.isArray(sku?.available_series)
+      ? sku.available_series.filter(Boolean)
+      : [];
+  const massKg = Number(sku?.mass_kg);
+  const absImage = toAbsoluteAssetUrl(imagePath || sku?.photo_webp || '/images/og-card.jpg');
   const absUrl = `${SITE_URL}${canonicalPath}`;
+
+  /** @type {Array<{ '@type': string, name: string, value: string }>} */
+  const additionalProperty = [];
+  if (hardness) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: isEs ? 'Dureza / Norma' : 'Hardness / Standard',
+      value: hardness,
+    });
+  }
+  if (sizes.length > 0) {
+    additionalProperty.push({
+      '@type': 'PropertyValue',
+      name: isEs ? 'Medidas / Series Compatibles' : 'Compatible Sizes / Frames',
+      value: sizes.join(', '),
+    });
+  }
 
   /** @type {Record<string, any>} */
   const node = {
@@ -74,7 +65,7 @@ export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', ca
     '@id': `${absUrl}#product`,
     name: baseName,
     description,
-    sku: isAtomic ? code : String(sku?.id || code),
+    sku: String(sku?.id || code),
     mpn: code,
     image: absImage,
     url: absUrl,
@@ -85,16 +76,11 @@ export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', ca
     manufacturer: {
       '@id': `${SITE_URL}/#organization`,
     },
-    offers: {
-      '@type': 'Offer',
-      url: absUrl,
-      availability: resolveSchemaAvailability(sku, atomicPart),
-      areaServed: {
-        '@type': 'Country',
-        name: 'Mexico',
-      },
-      seller: {
-        '@id': `${SITE_URL}/#organization`,
+    potentialAction: {
+      '@type': 'QuoteAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${SITE_URL}${isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'}`,
       },
     },
   };
@@ -109,16 +95,95 @@ export function buildProductSchemaNode({ sku, atomicPart = null, lang = 'es', ca
       unitCode: 'KGM',
     };
   }
-  if (hardness) {
-    node.additionalProperty = [
+  if (additionalProperty.length > 0) {
+    node.additionalProperty = additionalProperty;
+  }
+  return node;
+}
+
+/**
+ * Construye 3 preguntas frecuentes tecnicas visibles y legibles por buscadores para cada PDP (0 marcas OEM externas).
+ * @param {{ sku?: any, lang?: string }} params
+ * @returns {Array<{ question: string, answer: string }>}
+ */
+export function buildProductFaqPairs({ sku, lang = 'es' }) {
+  const isEs = lang === 'es';
+  const title = String(isEs ? sku?.title_es : (sku?.title_en || sku?.title_es) || 'SMAT Component').trim();
+  const sizes = Array.isArray(sku?.variant_matrix?.sizes) && sku.variant_matrix.sizes.length > 0
+    ? sku.variant_matrix.sizes.join(', ')
+    : (isEs ? 'Configuración estándar de planta' : 'Standard mill configuration');
+  const mats = Array.isArray(sku?.available_materials) && sku.available_materials.length > 0
+    ? sku.available_materials.join(', ')
+    : String(sku?.default_material || 'A05');
+  const hardness = String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || mats).trim();
+  const compat = String((isEs ? sku?.compat_short_es : (sku?.compat_short_en || sku?.compat_short_es)) || '').trim();
+  const mass = Number(sku?.mass_kg);
+  const massTextEs = Number.isFinite(mass) && mass > 0
+    ? `La masa de referencia estimada es de ${mass} kg (confirmada por medida en su cotización formal).`
+    : 'El peso exacto depende de la medida y aleación seleccionadas y se confirma en su cotización formal.';
+  const massTextEn = Number.isFinite(mass) && mass > 0
+    ? `Estimated reference mass is ${mass} kg (confirmed per selected size on your formal quote).`
+    : 'Exact unit mass depends on the selected frame and alloy and is confirmed on your formal quote.';
+
+  if (!isEs) {
+    return [
       {
-        '@type': 'PropertyValue',
-        name: isEs ? 'Dureza / Norma' : 'Hardness / Standard',
-        value: hardness,
+        question: `What sizes and materials are supplied for ${title}?`,
+        answer: `Available frames/sizes: ${sizes}. Supplied materials include ${mats} (${hardness}). ${compat ? `Application: ${compat}.` : ''}`.trim(),
+      },
+      {
+        question: `How does SMAT guarantee 1:1 dimensional fit before shipping ${title}?`,
+        answer: `Every lot undergoes master-template bolt and face dimensional inspection in Durango, Mexico plus Brinell or Shore hardness check prior to dispatch. ${massTextEn}`,
+      },
+      {
+        question: `How can mine procurement request pricing, lead time and CFDI 4.0 invoicing?`,
+        answer: `Select your frame and material on this sheet and click Add to Quote, or paste your internal plant part list at /en/quote/?privateList=1#rfq for coordinated dispatch across Mexico and North America.`,
       },
     ];
   }
-  return node;
+
+  return [
+    {
+      question: `¿Qué medidas y materiales están disponibles para ${title}?`,
+      answer: `Tallas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
+    },
+    {
+      question: `¿Cómo verifican el ajuste dimensional 1:1 antes de embarcar desde Durango?`,
+      answer: `Cada partida pasa por cotejo físico con plantilla maestra de barrenos/caras y medición de dureza Brinell o Shore en nuestra planta de Durango. ${massTextEs}`,
+    },
+    {
+      question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,
+      answer: `Elige medida y material en esta ficha para agregar a tu lista, o pega tus códigos internos en /cotizar/?privateList=1#rfq para atención directa por ingeniería o WhatsApp.`,
+    },
+  ];
+}
+
+/**
+ * Construye nodo JSON-LD Schema.org WebSite con SearchAction conectado al catalogo B2B.
+ * @param {{ lang?: string }} [params]
+ * @returns {Record<string, any>}
+ */
+export function buildWebsiteSchemaNode({ lang = 'es' } = {}) {
+  const isEs = lang === 'es';
+  const catalogTarget = `${SITE_URL}${isEs ? '/catalogo/?q={search_term_string}' : '/en/catalog/?q={search_term_string}'}`;
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: isEs ? `${SITE_URL}/` : `${SITE_URL}/en/`,
+    name: 'SMAT Minerals',
+    inLanguage: isEs ? 'es-MX' : 'en-US',
+    publisher: {
+      '@id': `${SITE_URL}/#organization`,
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: catalogTarget,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
 }
 
 /**
@@ -138,7 +203,7 @@ export function buildProductSeoTitle({ title, code = '', lang = 'es' }) {
 }
 
 /**
- * Genera nodo JSON-LD @type: "TechArticle" para las 4 guias tecnicas por distrito minero.
+ * Genera nodo JSON-LD Schema.org TechArticle para las 4 guias tecnicas por distrito minero.
  * @param {{ guide: any, lang?: string, canonicalPath?: string }} params
  * @returns {Record<string, any>}
  */

@@ -17,7 +17,7 @@ const title = `${guide.title_es} | SMAT Minerals`;
 const description = guide.summary_es;
 const techSchema = buildTechArticleSchemaNode({ guide, lang: 'es', canonicalPath });
 const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
-const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT, solicito asesoría y existencia para aplicación: ${guide.district_label_es}.`);
+const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT, solicito asesoría, cotización y tiempo de entrega para aplicación: ${guide.district_label_es}.`);
 ---
 
 <BaseLayout
@@ -27,7 +27,7 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT,
   canonicalPath={canonicalPath}
   alternateEsPath={canonicalPath}
   alternateEnPath={`/en/guides/${guide.slug_en}/`}
-  productSchema={techSchema}
+  structuredData={techSchema}
 >
   <article class="smat-guide-wrap">
     <nav class="smat-guide-crumb" aria-label="Breadcrumb">
@@ -97,7 +97,7 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT,
           rel="noopener noreferrer"
           class="smat-guide-cta smat-guide-cta--wa"
         >
-          Confirmar existencia por WhatsApp Ingeniería
+          Solicitar cotización por WhatsApp Ingeniería
         </a>
         <a href="/cotizar/" class="smat-guide-cta smat-guide-cta--rfq">Ir al Cotizador Formal</a>
       </div>

@@ -17,7 +17,7 @@ const title = `${guide.title_en} | SMAT Minerals`;
 const description = guide.summary_en;
 const techSchema = buildTechArticleSchemaNode({ guide, lang: 'en', canonicalPath });
 const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
-const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT, please advise on stock and lead time for: ${guide.district_label_en}.`);
+const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT, please advise on quote and lead time for: ${guide.district_label_en}.`);
 ---
 
 <BaseLayout
@@ -27,7 +27,7 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT
   canonicalPath={canonicalPath}
   alternateEsPath={`/guias/${guide.slug_es}/`}
   alternateEnPath={canonicalPath}
-  productSchema={techSchema}
+  structuredData={techSchema}
 >
   <article class="smat-guide-wrap">
     <nav class="smat-guide-crumb" aria-label="Breadcrumb">
@@ -97,7 +97,7 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT
           rel="noopener noreferrer"
           class="smat-guide-cta smat-guide-cta--wa"
         >
-          Confirm Stock via Engineering WhatsApp
+          Request Quote via Engineering WhatsApp
         </a>
         <a href="/en/quote/" class="smat-guide-cta smat-guide-cta--rfq">Go to Formal RFQ Builder</a>
       </div>
