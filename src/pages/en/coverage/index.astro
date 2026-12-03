@@ -37,6 +37,9 @@ const description = 'Direct 24 to 72-hour overland freight from Durango Central 
             <h3>{c.region_en}</h3>
             <p class="smat-cov-hubs"><strong>Key districts:</strong> {c.hubs_en}</p>
             <p>{c.freight_en}</p>
+            <a href={`/en/quote/?distrito=${encodeURIComponent(c.region_en)}#rfq`} class="smat-cov-link">
+              Quote dispatch to {c.region_en.split('—')[0].trim()} →
+            </a>
           </article>
         ))}
       </div>
@@ -134,8 +137,17 @@ const description = 'Direct 24 to 72-hour overland freight from Durango Central 
   .smat-cov-grid,
   .smat-cov-guides-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+  @media (min-width: 720px) {
+    .smat-cov-grid,
+    .smat-cov-guides-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .smat-cov-card:last-child {
+      grid-column: 1 / -1;
+    }
   }
   .smat-cov-card,
   .smat-cov-guide-card {

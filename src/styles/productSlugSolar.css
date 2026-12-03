@@ -442,7 +442,8 @@
 
     .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
       aspect-ratio: 4 / 3;
-      min-height: 220px;
+      min-height: 175px;
+      max-height: 205px;
     }
 
     :global(.smat-qcard-photo) {
@@ -494,7 +495,16 @@
     }
 
     .smat-slug-specs-compact {
-      display: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.14rem;
+      padding: 0.34rem 0.5rem;
+      margin: 0.15rem 0;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.72rem;
+      line-height: 1.28;
     }
 
     .smat-slug-pdp-title {

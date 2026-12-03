@@ -76,9 +76,9 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
             {isEs ? 'Equipo o Refacción de Clasificación:' : 'Classification Equipment or Spare:'}
           </label>
           <select id="wb-role-cyc" name="role_id_cyc" class="smat-input-control wb-select" data-wb-circuit-calc-input>
-            <option value="hidrociclon_apex_vortex" selected>{isEs ? 'Hidrociclones D6–D20, Ápex SiC y Vortex Finder' : 'D6–D20 Hydrocyclones, SiC Apex & Vortex Finder'}</option>
-            <option value="malla_criba_poliuretano">{isEs ? 'Mallas Uretano TH48-30 y Paneles 1\'x1\'' : 'TH48-30 Urethane Screens & 1\'x1\' Panels'}</option>
-            <option value="kit_wet_end">{isEs ? 'Paquete Casado Bomba + Hidrociclón' : 'Coupled Slurry Pump + Hydrocyclone Package'}</option>
+            <option value="hidrociclon_apex_vortex" selected>{isEs ? 'Hidrociclones D6–D20 y Ápex SiC' : 'D6–D20 Cyclones & SiC Apex'}</option>
+            <option value="malla_criba_poliuretano">{isEs ? 'Mallas TH48-30 y Paneles 1\'x1\'' : 'TH48-30 Screens & 1\'x1\' Panels'}</option>
+            <option value="kit_wet_end">{isEs ? 'Kit Bomba + Hidrociclón' : 'Pump + Cyclone Package'}</option>
           </select>
         </div>
         <div class="form-group">
@@ -182,13 +182,13 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
             {isEs ? 'Equipo a Cotizar / Agregar:' : 'Component to Quote / Add:'}
           </label>
           <select id="cyc-action-target" class="smat-input-control wb-select font-mono-tech">
-            <option value="cyclone" selected>{isEs ? 'Hidrociclón Ápex/Vortex (SMAT-CYC-D6-D20)' : 'Hydrocyclone Apex/Vortex (SMAT-CYC-D6-D20)'}</option>
-            <option value="screen">{isEs ? 'Malla Criba Uretano (SMAT-SCR-TH48-30)' : 'Urethane Screen Panel (SMAT-SCR-TH48-30)'}</option>
+            <option value="cyclone" selected>{isEs ? 'Hidrociclón (SMAT-CYC-D6-D20)' : 'Cyclone (SMAT-CYC-D6-D20)'}</option>
+            <option value="screen">{isEs ? 'Malla TH48-30 (SMAT-SCR)' : 'Screen (SMAT-SCR-TH48-30)'}</option>
           </select>
         </div>
         <a
           href={`${quoteBase}?circuito=clasificacion&equipo=hidrociclon_apex_vortex&sku=SMAT-CYC-D6-D20#rfq`}
-          class="btn btn-primary smat-tap-btn"
+          class="smat-inline-link"
           id="cyc-rfq-link"
         >
           {isEs ? 'Cotizar Seleccionado →' : 'Quote Selected →'}
@@ -334,6 +334,15 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
     [data-domain-root="cycloneScreen"] #wb-scr-res-vibration-g {
       white-space: normal;
       overflow-wrap: anywhere;
+    }
+    .smat-inline-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      min-width: 48px;
+      font-weight: 700;
+      color: #7c2d12;
+      text-decoration: underline;
     }
     @media (max-width: 640px) {
       [data-domain-root="cycloneScreen"] .smat-inputs-2col,

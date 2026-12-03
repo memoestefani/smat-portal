@@ -25,7 +25,7 @@ import FaqAccordion from '../components/FaqAccordion.astro';
       </div>
 
       <!-- Evidencia Fotográfica Real de Inspección XRF Cr27% y Metrología en Durango (sobre el pliegue) -->
-      <div class="trust-evidence-grid trust-evidence-grid--3">
+      <div class="trust-evidence-grid trust-evidence-grid--2">
         <figure class="trust-evidence-fig">
           <img
             src="/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp"
@@ -48,17 +48,6 @@ import FaqAccordion from '../components/FaqAccordion.astro';
           />
           <figcaption>Impulsores nuevos A05 (≥650 HB) con barrenado y concentricidad verificados en Durango</figcaption>
         </figure>
-        <figure class="trust-evidence-fig">
-          <img
-            src="/images/almacen/almacen-patio-cotizador.webp"
-            alt="Conjunto de bombeo verificado y listo para despacho en patio Durango"
-            width="640"
-            height="480"
-            loading="eager"
-            decoding="async"
-          />
-          <figcaption>Ensamble verificado en patio Durango listo para despacho terrestre</figcaption>
-        </figure>
       </div>
 
       <!-- Matriz de Garantía y Límites -->
@@ -66,14 +55,14 @@ import FaqAccordion from '../components/FaqAccordion.astro';
         <TrustMatrix lang="es" />
       </div>
 
-      <!-- Protocolos de Verificación Dimensional en Almacén Durango -->
+      <!-- Cobertura de Garantía Operativa por Régimen (3–14d vs 21–60d) -->
       <div class="protocol-request-card">
         <div class="protocol-card-header">
-          <span class="protocol-badge">VERIFICACIÓN PREVIA AL EMBARQUE</span>
-          <h3>Cotejo Dimensional 1:1 y Retiro Directo en Almacén Durango</h3>
+          <span class="protocol-badge">POLÍTICA DE REEMPLAZO Y PLAZOS</span>
+          <h3>Cobertura por Régimen: Cotización Directa (3–14 días) y Bajo Plano (21–60 días)</h3>
         </div>
         <p>
-          Cada componente despachado desde Durango (Mariano Salas #114) se coteja contra plantilla maestra y dureza Brinell ≥650 HB antes del embarque; su equipo técnico puede presenciar la inspección en patio.
+          Toda refacción despachada cuenta con reemplazo inmediato si difiere en barrenado ANSI, cuñero de flecha o dureza declarada (≥650 HB en Cr27 / Shore A en R55).
         </p>
         <div class="protocol-card-action">
           <a href="/cotizar/#rfq" class="btn btn-primary">Generar Requisición / RFQ Técnica →</a>
@@ -81,17 +70,17 @@ import FaqAccordion from '../components/FaqAccordion.astro';
         </div>
       </div>
 
-      <!-- Pasaporte de Cumplimiento y Alta Rápida de Proveedor B2B (D7 = 7-C++) -->
+      <!-- Enlace Conciso a Alta ERP -->
       <div class="protocol-request-card" id="warranty-vendor-passport-bridge" data-vendor-passport-bridge="es">
         <div class="protocol-card-header">
-          <span class="protocol-badge">CUMPLIMIENTO FISCAL SAT CFDI 4.0 · ERP</span>
-          <h3>Pasaporte de Alta Rápida de Proveedor (SAP Ariba / Coupa / Oracle)</h3>
+          <span class="protocol-badge">ALTA DE PROVEEDOR ERP · CFDI 4.0</span>
+          <h3>Documentación Fiscal y Pasaporte SAP / Coupa</h3>
         </div>
         <p>
-          Descargue en 1 clic nuestro expediente de alta de proveedor con Constancia Fiscal SAT CFDI 4.0 (Régimen 601, Col. Primer Presidente, C.P. 34166 Durango), códigos UNSPSC (<code>40151500</code>, <code>20121500</code>, <code>40161500</code>, <code>41111500</code>), Incoterms EXW/DAP y trazabilidad de colada ASTM A532.
+          ¿Requiere alta fiscal SAT CFDI 4.0, códigos UNSPSC y descarga `.vcf` / `.json` para compras? Consulte el expediente dedicado.
         </p>
         <div class="protocol-card-action">
-          <a href="/cumplimiento/" class="btn btn-primary">Abrir Pasaporte de Cumplimiento (.vcf + JSON) →</a>
+          <a href="/cumplimiento/" class="btn btn-primary">Ir a Cumplimiento y Alta ERP →</a>
         </div>
       </div>
 
@@ -102,6 +91,12 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 </BaseLayout>
 
 <style>
+  .trust-evidence-grid--2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
   .trust-page-main {
     padding-top: clamp(0.65rem, 1.8vw, 1.75rem);
     padding-bottom: 3rem;

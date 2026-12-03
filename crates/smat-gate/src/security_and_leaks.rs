@@ -292,6 +292,8 @@ pub fn find_v60_prohibited_commercial_copy(rel_norm: &str, text: &str) -> Option
         "DiagnosticsHub.astro",
         "nosotros.astro",
         "about.astro",
+        "Footer.astro",
+        "AcuseSheetIsland.astro",
     ];
     if target_files.iter().any(|f| rel_norm.ends_with(f)) {
         for forbidden in [
@@ -308,6 +310,10 @@ pub fn find_v60_prohibited_commercial_copy(rel_norm: &str, text: &str) -> Option
             "Raíz normalizada",
             "Operación JRP",
             "Rama D",
+            "Verificación en curso",
+            "Caché de campo lista",
+            "con fotos",
+            "photo catalog",
         ] {
             if text.contains(forbidden) {
                 return Some(forbidden);
@@ -518,6 +524,9 @@ pub fn verify_v100_es_purity_and_empty_acuse(site_root: &Path) -> Result<(), Str
             "stock_units_durango",
             "Disponible · Durango",
             "https://schema.org/InStock",
+            "Verificación en curso",
+            "Caché de campo lista",
+            "(Proyecto)",
         ] {
             if html.contains(forbidden_dist) {
                 return Err(format!(
@@ -699,6 +708,14 @@ mod tests {
         assert_eq!(
             find_v60_prohibited_commercial_copy("src/components/islands/CatalogFacetedIsland.astro", "incluye Rama D Híbrida"),
             Some("Rama D")
+        );
+        assert_eq!(
+            find_v60_prohibited_commercial_copy("src/components/Footer.astro", "Caché de campo lista"),
+            Some("Caché de campo lista")
+        );
+        assert_eq!(
+            find_v60_prohibited_commercial_copy("src/components/islands/AcuseSheetIsland.astro", "Ver catálogo con fotos"),
+            Some("con fotos")
         );
     }
 }

@@ -25,7 +25,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
       </div>
 
       <!-- Real XRF Cr27% Inspection & Warehouse Metrology Photography (above the fold) -->
-      <div class="trust-evidence-grid trust-evidence-grid--3">
+      <div class="trust-evidence-grid trust-evidence-grid--2">
         <figure class="trust-evidence-fig">
           <img
             src="/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp"
@@ -48,17 +48,6 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
           />
           <figcaption>New A05 impellers (≥650 HB) with bore &amp; concentricity checked at Durango Warehouse</figcaption>
         </figure>
-        <figure class="trust-evidence-fig">
-          <img
-            src="/images/almacen/almacen-patio-cotizador.webp"
-            alt="Verified pump assembly staged for overland dispatch at Durango yard"
-            width="640"
-            height="480"
-            loading="eager"
-            decoding="async"
-          />
-          <figcaption>Verified assembly staged in Durango yard for overland dispatch</figcaption>
-        </figure>
       </div>
 
       <!-- Trust Matrix & Boundaries -->
@@ -66,14 +55,14 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
         <TrustMatrix lang="en" />
       </div>
 
-      <!-- Shop Dimensional Verification Protocol in Durango -->
+      <!-- Lead-Time & Replacement Coverage Policy (3–14d vs 21–60d) -->
       <div class="protocol-request-card">
         <div class="protocol-card-header">
-          <span class="protocol-badge">PRE-DISPATCH VERIFICATION</span>
-          <h3>1:1 Dimensional Check & Direct Pickup at Durango Warehouse</h3>
+          <span class="protocol-badge">REPLACEMENT &amp; LEAD-TIME POLICY</span>
+          <h3>Coverage by Supply Regime: Direct Quote (3–14 days) &amp; Engineered-to-Order (21–60 days)</h3>
         </div>
         <p>
-          Every component dispatched from Durango (Mariano Salas #114) is physically matched against master housing templates and checked for ≥650 HB hardness before loading; your engineering crew may witness verification on site.
+          Every component is covered by direct replacement warranty if ANSI flange drillings, shaft keyways, or certified hardness (≥650 HB Cr27 / Shore A R55) deviate from master pattern limits.
         </p>
         <div class="protocol-card-action">
           <a href="/en/quote/#rfq" class="btn btn-primary">Generate Technical Requisition / RFQ →</a>
@@ -81,17 +70,17 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
         </div>
       </div>
 
-      <!-- B2B Supplier Registration & Compliance Passport Bridge (D7 = 7-C++) -->
+      <!-- Concise Bridge to Vendor Compliance -->
       <div class="protocol-request-card" id="warranty-vendor-passport-bridge" data-vendor-passport-bridge="en">
         <div class="protocol-card-header">
-          <span class="protocol-badge">SAT CFDI 4.0 FISCAL &amp; ERP COMPLIANCE</span>
-          <h3>Fast-Track Supplier Registration Passport (SAP Ariba / Coupa / Oracle)</h3>
+          <span class="protocol-badge">ERP SUPPLIER COMPLIANCE · CFDI 4.0</span>
+          <h3>SAP Ariba / Coupa Supplier Registration &amp; Fiscal File</h3>
         </div>
         <p>
-          Access our 1-click supplier registration dossier including SAT CFDI 4.0 tax regime metadata (Regime 601, Postal Code 34166 Durango), UNSPSC commodity codes (<code>40151500</code>, <code>20121500</code>, <code>40161500</code>, <code>41111500</code>), EXW/DAP Incoterms, and ASTM A532 heat certification.
+          Need SAT CFDI 4.0 tax registration details, UNSPSC commodity codes, and instant `.vcf` / `.json` exports for purchasing? Open our dedicated compliance dossier.
         </p>
         <div class="protocol-card-action">
-          <a href="/en/compliance/" class="btn btn-primary">Open Vendor Compliance Passport (.vcf + JSON) →</a>
+          <a href="/en/compliance/" class="btn btn-primary">Open Supplier Compliance &amp; ERP Dossier →</a>
         </div>
       </div>
 
@@ -102,6 +91,12 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 </BaseLayout>
 
 <style>
+  .trust-evidence-grid--2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
   .trust-page-main {
     padding-top: clamp(0.65rem, 1.8vw, 1.75rem);
     padding-bottom: 3rem;

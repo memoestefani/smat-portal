@@ -35,10 +35,20 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
     />
   )}
 
+  <PumpingAssistantStratum2 locale={locale} mode={mode} />
+
   <section class="section smat-bombeo-main" id="bombeo-main-section">
     <div class="container">
       {showVerticalShell && (
         <div class="smat-mb-md" aria-label={isEs ? 'Refacciones y paquetes de bombeo disponibles' : 'Available slurry pumping spares and packages'}>
+          <div class="smat-flex-between smat-mb-sm">
+            <h2 class="smat-section-title">
+              {isEs ? 'Selección directa: refacciones y lotes de bombeo' : 'Direct selection: pumping spares and wet-end lots'}
+            </h2>
+            <a href={isEs ? '/catalogo/?avenida=bombeo' : '/en/catalog/?avenida=bombeo'} class="smat-inline-link">
+              {isEs ? 'Ver todo bombeo en Catálogo →' : 'View all pumping in Catalog →'}
+            </a>
+          </div>
           <div class="smat-sf-grid">
             {pumpingSkus.map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={locale} eager={idx < 3} />
@@ -48,38 +58,45 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
       )}
 
       {showVerticalShell && (
-        <details class="wb-progressive-drawer smat-mt-md" id="bombeo-parametric-drawer">
+        <details class="wb-progressive-drawer smat-mt-md" id="bombeo-engineering-bundle">
           <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Tabla paramétrica de 9 series de bombas (1.5x1" a 14x12") y croquis ANSI 1:1' : 'Parametric matrix of 9 slurry pump frames (1.5x1" to 14x12") & ANSI 1:1 footprint'}</span>
+            <span>{isEs ? 'Tabla paramétrica (9 series), croquis ANSI 1:1 y guía de armado 5-5-4' : 'Parametric matrix (9 frames), ANSI 1:1 footprint & 5-5-4 assembly guide'}</span>
             <span class="wb-step1-more-arrow">▾</span>
           </summary>
           <div class="wb-progressive-body">
-            <PumpingParametricTable locale={locale} />
-          </div>
-        </details>
-      )}
-
-      {showVerticalShell && (
-        <details class="wb-progressive-drawer smat-mt-md" id="bombeo-assembly-drawer">
-          <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Guía técnica interactiva de armado 5-5-4 y clear frontal' : 'Interactive 5-5-4 wet-end assembly & front clearance guide'}</span>
-            <span class="wb-step1-more-arrow">▾</span>
-          </summary>
-          <div class="wb-progressive-body">
-            <PumpAssemblyReport lang={locale} />
+            <div id="bombeo-parametric-drawer" class="smat-mb-md">
+              <h3 class="smat-section-title">{isEs ? 'Tabla paramétrica de 9 series de bombas (1.5x1" a 14x12") y croquis ANSI 1:1' : 'Parametric matrix of 9 slurry pump frames (1.5x1" to 14x12") & ANSI 1:1 footprint'}</h3>
+              <PumpingParametricTable locale={locale} />
+            </div>
+            <div id="bombeo-assembly-drawer">
+              <h3 class="smat-section-title">{isEs ? 'Guía técnica interactiva de armado 5-5-4 y clear frontal' : 'Interactive 5-5-4 wet-end assembly & front clearance guide'}</h3>
+              <PumpAssemblyReport lang={locale} />
+            </div>
           </div>
         </details>
       )}
     </div>
   </section>
-
-  <PumpingAssistantStratum2 locale={locale} mode={mode} />
 </div>
 
 <script>
   const hash = typeof window !== 'undefined' ? window.location.hash : '';
   if (hash === '#como-se-arma-una-bomba' || hash === '#how-a-slurry-pump-is-assembled') {
-    const drawer = document.getElementById('bombeo-assembly-drawer') as HTMLDetailsElement | null;
-    if (drawer) drawer.open = true;
+    const bundle = document.getElementById('bombeo-engineering-bundle') as HTMLDetailsElement | null;
+    if (bundle) bundle.open = true;
   }
 </script>
+
+<style>
+  @layer components {
+    .smat-inline-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      min-width: 48px;
+      font-weight: 700;
+      color: #7c2d12;
+      text-decoration: underline;
+    }
+  }
+</style>

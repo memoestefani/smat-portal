@@ -310,9 +310,11 @@ test('D1-V43, D2-V43, D4-V43 & D11-V43: Zero phantom DOM IDs in checkout/vertica
   assert.equal(qwCtrl.includes('wb-clas-liner'), false);
   assert.ok(qwCtrl.includes('wb-cyc-liner'));
 
-  const shareAstro = fs.readFileSync(path.join(SITE_ROOT, 'src/components/SharePurchasing.astro'), 'utf8');
-  assert.equal(shareAstro.includes('smat-qtray-toggle-btn'), false);
-  assert.ok(shareAstro.includes("getElementById('smat-qtray-toggle')"));
+  assert.equal(
+    fs.existsSync(path.join(SITE_ROOT, 'src/components/SharePurchasing.astro')),
+    false,
+    'V21 D12: SharePurchasing duplicado retirado en favor de /cotizar/ y QuickOrderTray'
+  );
 
   const bombeoEs = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/bombeo/index.astro'), 'utf8');
   const bombeoEn = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/en/pumping/index.astro'), 'utf8');

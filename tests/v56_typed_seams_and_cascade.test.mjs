@@ -238,4 +238,5 @@ test('SLICE-V56-18: projectAttachedStationSnapshots never leaks raw JSON or alto
   assert.equal(rendered.includes('alto_cromo_cr27'), false, `Raw enum leaked in DOM text: ${rendered}`);
   assert.equal(rendered.includes('{'), false, `Raw JSON leaked in DOM text: ${rendered}`);
   assert.ok(rendered.includes('27% High Chrome'), `Expected translated human label in: ${rendered}`);
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/SharePurchasing.astro')), false, 'V21 D12: SharePurchasing debe permanecer retirado');
 });

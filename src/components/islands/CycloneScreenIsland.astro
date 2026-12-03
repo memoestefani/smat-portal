@@ -8,7 +8,6 @@
  */
 import CycloneScreenCore from '../cores/CycloneScreenCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
-import SharePurchasing from '../SharePurchasing.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
@@ -39,7 +38,46 @@ const cycloneRfqSkus: any[] = [];
         : 'Jaw plates, mill liners, D6–D20 hydrocyclones, and SiC apex spigots dispatched directly from Durango.'}
     />
     <div class="container">
+      <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
+        <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
+          <div id="cyc-sim-heading" class="wb-progressive-summary">
+            <span>
+              {isEs
+                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
+                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
+            </span>
+          </div>
+          <div class="smat-mt-sm">
+            <div class="cyc-cta-row smat-mb-sm">
+              <a
+                href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
+                class="smat-inline-link"
+                data-pdp-variant-bridge="clasificacion"
+              >
+                {isEs ? 'Aplicar a ficha técnica o cotizar →' : 'Apply to spec sheet & quote →'}
+              </a>
+            </div>
+            <div class="cyc-sim-header">
+              <h3>
+                {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
+              </h3>
+              <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
+            </div>
+
+            <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
+          </div>
+        </div>
+      </section>
+
       <section class="smat-mb-md" aria-label={isEs ? 'Equipos de trituración, molienda y clasificación' : 'Crushing, grinding and classification products'}>
+        <div class="smat-flex-between smat-mb-sm">
+          <h2 class="smat-section-title">
+            {isEs ? 'Selección directa: quijadas, corazas e hidrociclones' : 'Direct selection: crushers, mill liners and hydrocyclones'}
+          </h2>
+          <a href={isEs ? '/catalogo/?avenida=clasificacion' : '/en/catalog/?avenida=clasificacion'} class="smat-inline-link">
+            {isEs ? 'Ver todo clasificación en Catálogo →' : 'View all classification in Catalog →'}
+          </a>
+        </div>
         <div class="smat-sf-grid">
           {cyclonePublicSkus.map((sku, idx) => (
             <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
@@ -64,41 +102,6 @@ const cycloneRfqSkus: any[] = [];
         )}
       </section>
 
-      <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
-        <details class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion">
-          <summary id="cyc-sim-heading" class="wb-progressive-summary">
-            <span>
-              {isEs
-                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
-                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
-            </span>
-            <span>▾</span>
-          </summary>
-          <div class="smat-mt-sm">
-            <div class="cyc-cta-row smat-mb-sm">
-              <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">
-                {isEs ? '+ Agregar kit de clasificación a cotización' : '+ Add classification kit to quote'}
-              </button>
-              <a
-                href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
-                class="btn btn-outline smat-tap-btn"
-                data-pdp-variant-bridge="clasificacion"
-              >
-                {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
-              </a>
-            </div>
-            <div class="cyc-sim-header">
-              <h3>
-                {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
-              </h3>
-              <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
-            </div>
-
-            <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
-          </div>
-        </details>
-      </section>
-
       <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">
         <summary class="tier2-cyc-summary">
           {isEs ? 'Diagrama técnico, Repuestos Críticos (Ápex / Vortex / Malla TH48-30) y Reporte de Geometría ▾' : 'Technical Diagram, Critical Spares (Apex / Vortex / TH48-30 Screen) & Geometry Report ▾'}
@@ -108,14 +111,6 @@ const cycloneRfqSkus: any[] = [];
         </div>
         <CycloneAndScreenReport lang={lang} />
       </details>
-
-      <SharePurchasing
-        lang={lang}
-        circuit="clasificacion"
-        role="hidrociclon_apex_vortex"
-        partName={isEs ? 'Batería de Hidrociclones — Ápex, Vortex Finder y Conos' : 'Hydrocyclone Cluster — Apex, Vortex Finder & Cones'}
-        partCode="SMAT-CYC-D6-D20"
-      />
     </div>
   </div>
 )}
@@ -141,6 +136,7 @@ const cycloneRfqSkus: any[] = [];
 </script>
 
 <style>
+  .smat-inline-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; color: #7c2d12; text-decoration: underline; }
   .cyc-main { padding: clamp(0.4rem, 1.2vw, 0.9rem) 0 3.25rem; background: #f8fafc; }
   .cyc-hero { margin-bottom: 0.5rem; }
   .cyc-hero h1 { margin: 0; font-size: clamp(1.15rem, 3.6vw, 1.65rem); line-height: 1.2; color: #0f172a; }

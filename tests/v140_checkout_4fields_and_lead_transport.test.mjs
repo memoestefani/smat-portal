@@ -13,6 +13,7 @@ import {
   buildFullQuoteOutboxPayload,
   buildWhatsappOrderUrl,
 } from '../src/scripts/quoteOutboxDomBinder.js';
+import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -35,9 +36,13 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
     assert.match(wizard, new RegExp(`id="${fieldId}"[^>]*required`), `Campo ${fieldId} debe ser obligatorio en Paso 2`);
   }
   assert.equal(/id="wb-g5-advance-confirm"[^>]*checked/.test(wizard), false, '#wb-g5-advance-confirm no debe venir pre-marcado');
-  assert.ok(wizard.includes('.workbench-split[data-wb-has-items="0"] [data-qw-next-step="2"]'), 'QuoteWizard debe ocultar botón Continuar si el carrito está vacío');
+  assert.ok(wizard.includes('id="qw-empty-state-card"') && wizard.includes('data-empty-recovery-cta="1"'), 'QuoteWizard debe exponer tarjeta de recuperación vacía con CTA');
   assert.ok(wizard.includes('id="qw-private-parts-input"'), 'QuoteWizard debe exponer captura privada de códigos/Excel (#qw-private-parts-input)');
   assert.ok(wizard.includes('id="qw-private-parts-apply-btn"'), 'QuoteWizard debe priorizar #qw-private-parts-apply-btn en captura privada (D10-V17)');
+
+  assert.equal(deriveCheckoutViewState({ items: [], privatePartList: [] }).mode, 'empty');
+  assert.equal(deriveCheckoutViewState({ items: [], privatePartList: ['E4147'] }).mode, 'private_list');
+  assert.equal(deriveCheckoutViewState({ items: [{ id: 'X' }], privatePartList: [], lane: 'OC_SAP' }).selectedLane, 'OC_SAP');
 
   const tray = readSiteFile('src/components/QuickOrderTray.astro');
   assert.equal(/id="smat-qtray-g5-advance"[^>]*checked/.test(tray), false, '#smat-qtray-g5-advance no debe venir pre-marcado');

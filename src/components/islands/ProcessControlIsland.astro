@@ -9,7 +9,6 @@
  *     cuando `mode === 'standalone'`.
  */
 import MetrologyLabCore from '../cores/MetrologyLabCore.astro';
-import CircuitNavigator from '../CircuitNavigator.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
@@ -54,7 +53,53 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
 
     <section class="section smat-stage-compact" id="stage-diagnostic">
       <div class="container">
+        <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion" role="region" aria-label={isEs ? 'Calculadora metrológica de laboratorio' : 'Metrology lab calculator'}>
+          <div class="wb-progressive-summary">
+            <span>
+              {isEs
+                ? 'Calculadora Metrológica: Balanza Marcy, Filtro Batch y Tamices √2'
+                : 'Metrology Technical Calculator: Marcy Scale, Batch Filter & √2 Sieves'}
+            </span>
+          </div>
+          <div id="metrology-calculator" class="card metrology-calc-card smat-mt-sm" data-stratum-1-instrument>
+            <div class="metrology-calc-header">
+              <span class="badge badge-copper">
+                {isEs ? 'HERRAMIENTA DE CONTROL METALÚRGICO EN PLANTA' : 'PLANT METALLURGICAL CONTROL INSTRUMENT'}
+              </span>
+              <h2>
+                {isEs
+                  ? 'Simulador de Carátula Marcy, Filtro Prensa Lab y Serie √2 ASTM E11'
+                  : 'Marcy Dial Simulator, Lab Filter Press & ASTM E11 √2 Sieve Stack'}
+              </h2>
+            </div>
+
+            <MetrologyLabCore locale={locale} showRoleSelectors={false} panelClass="metrology-core-standalone" />
+
+            <div class="met-calc-footer">
+              <a
+                id="met-quote-cta"
+                href={`${marcySkuHref}?serie=1000ml&mat=SS304&qty=1`}
+                class="smat-inline-link"
+                data-pdp-variant-bridge="control"
+              >
+                {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
+              </a>
+              <button type="button" class="btn btn-primary smat-buy-cta smat-tap-btn" data-add-calculated-kit="control">
+                {isEs ? '+ Agregar kit de control a cotización' : '+ Add control kit to quote'}
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div class="smat-mb-md" aria-label={isEs ? 'Instrumentos y equipos de laboratorio' : 'Laboratory & process control instruments'}>
+          <div class="smat-flex-between smat-mb-sm">
+            <h2 class="smat-section-title">
+              {isEs ? 'Selección directa: equipo de laboratorio y control' : 'Direct selection: laboratory and process instruments'}
+            </h2>
+            <a href={isEs ? '/catalogo/?avenida=control' : '/en/catalog/?avenida=control'} class="smat-inline-link">
+              {isEs ? 'Ver todo laboratorio en Catálogo →' : 'View all lab in Catalog →'}
+            </a>
+          </div>
           <div class="smat-sf-grid">
             {controlPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
@@ -78,61 +123,16 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
             </details>
           )}
         </div>
-
-        <details class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion">
-          <summary class="wb-progressive-summary">
-            <span>
-              {isEs
-                ? 'Calculadora Metrológica: Balanza Marcy, Filtro Batch y Tamices √2'
-                : 'Metrology Technical Calculator: Marcy Scale, Batch Filter & √2 Sieves'}
-            </span>
-            <span>▾</span>
-          </summary>
-          <div id="metrology-calculator" class="card metrology-calc-card smat-mt-sm" data-stratum-1-instrument>
-            <div class="metrology-calc-header">
-              <span class="badge badge-copper">
-                {isEs ? 'HERRAMIENTA DE CONTROL METALÚRGICO EN PLANTA' : 'PLANT METALLURGICAL CONTROL INSTRUMENT'}
-              </span>
-              <h2>
-                {isEs
-                  ? 'Simulador de Carátula Marcy, Filtro Prensa Lab y Serie √2 ASTM E11'
-                  : 'Marcy Dial Simulator, Lab Filter Press & ASTM E11 √2 Sieve Stack'}
-              </h2>
-            </div>
-
-            <MetrologyLabCore locale={locale} showRoleSelectors={false} panelClass="metrology-core-standalone" />
-
-            <div class="met-calc-footer">
-              <a
-                id="met-quote-cta"
-                href={`${marcySkuHref}?serie=1000ml&mat=SS304&qty=1`}
-                class="btn btn-primary smat-buy-cta smat-tap-btn"
-                data-pdp-variant-bridge="control"
-              >
-                {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
-              </a>
-              <button type="button" class="btn btn-outline smat-tap-btn" data-add-calculated-kit="control">
-                {isEs ? '+ Agregar kit de control a cotización' : '+ Add control kit to quote'}
-              </button>
-            </div>
-          </div>
-        </details>
       </div>
     </section>
 
     <section class="section circuit-nav-band">
       <div class="container">
-        <details class="metrology-circuit-drawer" id="metrology-circuit-drawer">
-          <summary class="metrology-circuit-drawer-summary">
-            <span>
-              <strong>{isEs ? 'Explorador de Circuito P&ID Completo (9 Nodos Metalúrgicos)' : 'Complete Plant P&ID Explorer (9 Metallurgical Nodes)'}</strong>
-            </span>
-            <span class="badge badge-copper">{isEs ? 'EXPANDIR MAPA P&ID ▾' : 'EXPAND P&ID MAP ▾'}</span>
-          </summary>
-          <div class="smat-mt-sm">
-            <CircuitNavigator lang={lang} />
-          </div>
-        </details>
+        <div class="smat-cta-row">
+          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+            {isEs ? 'Explorar Mapa de Circuito P&ID Completo (9 Nodos) en Catálogo →' : 'Explore Complete Plant P&ID Map (9 Nodes) in Catalog →'}
+          </a>
+        </div>
       </div>
     </section>
   </div>
@@ -378,6 +378,7 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
   .control-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
   .metrology-calc-card { padding: clamp(0.75rem, 2vw, 1.5rem); background: #ffffff; border: 2px solid var(--smat-solar-accent, #7c2d12); }
   .metrology-calc-header h2 { margin: 0.5rem 0; color: var(--smat-text-primary); }
+  .smat-inline-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; color: #7c2d12; text-decoration: underline; }
   .metrology-circuit-drawer { border: 1px solid var(--smat-border-strong); border-radius: 10px; background: var(--smat-bg-canvas); padding: 0.9rem 1.25rem; }
   .metrology-circuit-drawer-summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0.35rem 0; gap: 0.75rem; cursor: pointer; font-size: 0.88rem; color: var(--smat-text-primary); list-style: none; }
   .stage2-compact { padding-top: 0; }

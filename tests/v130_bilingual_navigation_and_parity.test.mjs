@@ -54,6 +54,14 @@ test('SLICE-I18N-01/02/04: SSOT data/i18n_routes.json alimenta BaseLayout, sitem
 
   const footerSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Footer.astro'), 'utf8');
   assert.ok(footerSrc.includes('data-lang-switch="footer"'));
+  assert.equal(footerSrc.includes('Caché de campo lista'), false, 'Footer no debe exponer jerga PWA Caché de campo lista');
+  assert.equal(footerSrc.includes('Catálogo con fotos'), false, 'Footer debe usar Catálogo completo');
+
+  const catalogJson = fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8');
+  assert.equal(/\((Proyecto|Project)\)/.test(catalogJson), false, 'Catalogo JSON no debe contener etiqueta interna (Proyecto)/(Project)');
+
+  const omniboxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/catalogOmniboxSearch.js'), 'utf8');
+  assert.ok(omniboxSrc.includes('data-omnibox-add-sku'), 'Omnibox debe permitir + Cotizar inline en resultados');
 });
 
 test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePath}, scroll y preservacion ?q=/#hash sin localStorage', () => {

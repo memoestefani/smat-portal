@@ -7,7 +7,6 @@
 import PumpingHydraulicsCore from '../cores/PumpingHydraulicsCore.astro';
 import TribologyAlloyCore from '../cores/TribologyAlloyCore.astro';
 import SealDriveBearingCore from '../cores/SealDriveBearingCore.astro';
-import SharePurchasing from '../SharePurchasing.astro';
 import { getPumping554MaterialKits, PUMPING_TCO_ROWS } from '../../scripts/pumpingKitPresets.js';
 
 interface Props {
@@ -33,15 +32,14 @@ const tcoRows = PUMPING_TCO_ROWS;
         </h2>
       </div>
 
-      <details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" aria-labelledby="bombeo-calc-title">
-        <summary id="bombeo-calc-title" class="wb-progressive-summary">
+      <div class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" role="region" aria-labelledby="bombeo-calc-title">
+        <div id="bombeo-calc-title" class="wb-progressive-summary">
           <span>
             {isEs
-              ? 'Asistente opcional: ¿Alto Cromo A05 o Hule R55? Calcula aquí'
-              : 'Optional sizer: A05 High Chrome or R55 Rubber? Calculate here'}
+              ? 'Asistente hidráulico directo: ¿Alto Cromo A05 o Hule R55? Configura y agrega a cotización'
+              : 'Direct hydraulic sizer: A05 High Chrome or R55 Rubber? Configure and add to quote'}
           </span>
-          <span class="wb-step1-more-arrow">▾</span>
-        </summary>
+        </div>
         <div class="smat-mt-sm">
           <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
             <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
@@ -78,17 +76,17 @@ const tcoRows = PUMPING_TCO_ROWS;
             />
 
             <div class="smat-bombeo-sim-actions">
+              <button type="button" class="btn btn-primary smat-tap-btn" data-add-calculated-kit="bombeo">
+                {isEs ? '+ Agregar kit calculado' : '+ Add calculated kit'}
+              </button>
               <a
                 id="pumping-island-quote-cta"
                 href={isEs ? '/productos/impulsor-bomba-lodos-serie-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/ah-series-slurry-pump-impeller/?serie=6x4&mat=A05&qty=1'}
-                class="btn btn-primary"
+                class="smat-inline-link"
                 data-pdp-variant-bridge="bombeo"
               >
                 {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
               </a>
-              <button type="button" class="btn btn-outline smat-tap-btn" data-add-calculated-kit="bombeo">
-                {isEs ? '+ Agregar kit calculado a cotización' : '+ Add calculated kit to quote'}
-              </button>
             </div>
           </div>
 
@@ -137,7 +135,7 @@ const tcoRows = PUMPING_TCO_ROWS;
             </section>
           </div>
         </div>
-      </details>
+      </div>
 
       {showVerticalShell && (
         <details class="bombeo-circuit-drawer smat-mt-sm" id="bombeo-catalog-disclosure">
@@ -183,25 +181,11 @@ const tcoRows = PUMPING_TCO_ROWS;
                 ))}
               </div>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/catalogo/?vertical=bombeo' : '/en/catalog/?vertical=bombeo'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Ver familias de bombeo con fotografía →' : 'Browse slurry pump families →'}
+                <a href={isEs ? '/catalogo/?avenida=bombeo' : '/en/catalog/?avenida=bombeo'} class="smat-inline-link">
+                  {isEs ? 'Ver familias de bombeo en Catálogo →' : 'Browse slurry pump families in Catalog →'}
                 </a>
               </div>
             </div>
-
-            <SharePurchasing
-              roleTitle={isEs ? 'Bombas para Lodos y Lote de Refacciones Húmedas (5-5-4)' : 'Slurry Pumps & Wet-End Spare Parts Lot (5-5-4)'}
-              specs={isEs
-                ? 'Lote balanceado de 5 Impulsores + 5 Platos de Succión + 4 Volutas y Cartucho de Rodamientos'
-                : 'Balanced lot of 5 Impellers + 5 Throatbushes + 4 Volute Liners and Bearing Assembly / Housing'}
-              metallurgy={isEs
-                ? 'Alto Cromo 27% A05 (≥650 HB), Hule Natural Antiabrasivo y Poliuretano'
-                : 'High Chrome 27% A05 (≥650 HB), Abrasion-Resistant Natural Rubber, and Polyurethane'}
-              series={isEs ? '1.5x1 a 14x12' : '1.5x1 to 14x12'}
-              roleId="kit_wet_end"
-              circuit="bombeo"
-              lang={locale}
-            />
           </div>
         </details>
       )}
@@ -268,6 +252,15 @@ const tcoRows = PUMPING_TCO_ROWS;
       min-width: 0;
       box-sizing: border-box;
       text-overflow: ellipsis;
+    }
+    .smat-bombeo-stratum2 :global(.smat-inline-link) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      min-width: 48px;
+      font-weight: 700;
+      color: #7c2d12;
+      text-decoration: underline;
     }
     .smat-bombeo-stratum2 :global(.smat-station-panel),
     .smat-bombeo-stratum2 :global(.sliders-wrap),

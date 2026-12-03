@@ -28,7 +28,7 @@ import {
   calculateFilterPressCycleCapacity,
   evaluateFlotationCellHydrodynamics,
 } from './mechanicalAndSeparationEngine.js';
-import { saveStationSnapshot } from './rfqSessionStore.js';
+import { saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 import { formatScientificUnit } from './i18nDomainLabels.js';
 
 /**
@@ -97,12 +97,16 @@ export function bindCanonicalFiltrationCalculator(root, lang = 'es', _options = 
     };
 
     projectDomainOutputs(root, 'filtration', res, isEn ? 'en' : 'es');
-    saveStationSnapshot('filtration', {
-      feedPressureBar: res.feedPressureBar,
-      maxBendingStressMpa: res.maxBendingStressMpa,
-      cyclesPerDay: res.cyclesPerDay,
-      dryTonnesPerDay: res.dryTonnesPerDay,
-    });
+    saveEphemeralStationTelemetry(
+      'filtration',
+      {
+        feedPressureBar: res.feedPressureBar,
+        maxBendingStressMpa: res.maxBendingStressMpa,
+        cyclesPerDay: res.cyclesPerDay,
+        dryTonnesPerDay: res.dryTonnesPerDay,
+      },
+      { userInteracted: !isInitialMount, circuit: 'filtracion' }
+    );
     if (nomOutEl) {
       nomOutEl.textContent = res.nom141MoistureCompliant === false || res.nom141Compliant === false
         ? (isEn ? `NOM-141 Alert (${cakeMoistureTargetPct}%)` : `Alerta NOM-141 (${cakeMoistureTargetPct}%)`)
@@ -253,14 +257,18 @@ export function bindCanonicalFlotationCalculator(root, lang = 'es', _options = {
     };
 
     projectDomainOutputs(root, 'flotation', res, isEn ? 'en' : 'es');
-    saveStationSnapshot('flotation', {
-      sbInverseSeconds: res.sbInverseSeconds,
-      rateConstantMin: rateConstantPerMin,
-      rateConstantPerMin,
-      rateConstantPerSec,
-      zwieteringNjsRpm: res.zwieteringNjsRpm,
-      tipSpeedMS: res.tipSpeedMS,
-    });
+    saveEphemeralStationTelemetry(
+      'flotation',
+      {
+        sbInverseSeconds: res.sbInverseSeconds,
+        rateConstantMin: rateConstantPerMin,
+        rateConstantPerMin,
+        rateConstantPerSec,
+        zwieteringNjsRpm: res.zwieteringNjsRpm,
+        tipSpeedMS: res.tipSpeedMS,
+      },
+      { userInteracted: !isInitialMount, circuit: 'flotacion' }
+    );
     const sbVal = res.sbInverseSeconds;
     const kVal = rateConstantPerMin;
     const vtipVal = res.tipSpeedMS;

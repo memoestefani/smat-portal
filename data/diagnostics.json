@@ -29,7 +29,8 @@
       "target_role": "rotor_estator",
       "station_id": "CELDA-FLOT",
       "recommended_sku_id": "SMAT-FLOT-MECH-18SP",
-      "photo_webp": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
+      "photo_webp": "",
+      "media_kind": "technical_diagram",
       "recommended_skus": ["SMAT-FLOT-MECH-18SP"]
     },
     {

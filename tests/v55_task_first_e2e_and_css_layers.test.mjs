@@ -106,11 +106,22 @@ test('SLICE-V55-25B: Capas CSS @layer, 0 !important no-print, Superficie Única 
   assert.ok(baseReset.includes('clip-path: inset(50%)'));
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  assert.ok(qwSrc.includes('qw-stepper-bar'));
+  assert.equal(qwSrc.includes('qw-stepper-bar'), false, 'V21 D04: stepper muerto de 3 pestañas removido');
+  assert.ok(qwSrc.includes('qw-empty-state-card'));
+  assert.ok(qwSrc.includes('qw-active-lane-badge'));
   assert.ok(qwSrc.includes('wb-jrp-daily-hours'));
 
   const tribCore = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/TribologyAlloyCore.astro'), 'utf8');
   assert.equal(tribCore.includes('embeddedInWizard'), false);
+
+  for (const bridgeRel of [
+    'src/scripts/cycloneScreenBridge.js',
+    'src/scripts/flotationFiltrationBridge.js',
+    'src/scripts/pumpingSealAndTribologyCalculators.js',
+  ]) {
+    const bSrc = fs.readFileSync(path.join(SITE_ROOT, bridgeRel), 'utf8');
+    assert.equal(bSrc.includes('saveStationSnapshot('), false, `V21 D02: ${bridgeRel} debe aislar telemetria pasiva y no llamar saveStationSnapshot`);
+  }
 
   for (const islandRel of [
     'src/components/islands/FlotationCalculatorIsland.astro',

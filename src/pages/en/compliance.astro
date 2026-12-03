@@ -4,7 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { buildSmatVendorPassportPayload } from '../../scripts/requisitionTrayBus.js';
 
-const passport = buildSmatVendorPassportPayload();
+const passport = buildSmatVendorPassportPayload({ lang: 'en' });
 ---
 
 <BaseLayout
@@ -43,27 +43,9 @@ const passport = buildSmatVendorPassportPayload();
           </div>
         </div>
 
-        <div class="smat-trust-split-grid smat-mt-sm">
-          <figure class="compliance-yard-figure">
-            <img
-              src="/images/almacen/almacen-patio-cotizador.webp"
-              alt="SMAT Durango central warehouse dimensional inspection and freight staging yard"
-              width="640"
-              height="480"
-              loading="eager"
-              decoding="async"
-            />
-            <figcaption>SMAT Central Warehouse &amp; Freight Staging Yard · Mariano Salas #114, Durango ZIP 34166</figcaption>
-          </figure>
-          <div class="smat-trust-split-summary">
-            <h3>Direct ERP Supplier Registration Ready</h3>
-            <p>Active Mexican fiscal entity with dimensional and metallurgical inspection in Durango.</p>
-            <ul>
-              <li>SAT CFDI 4.0 invoicing in MXN or USD</li>
-              <li>Structured UNSPSC codes &amp; EXW / DAP Durango Incoterms</li>
-              <li>Witnessed ASTM A532 ≥ 650 HB hardness inspection prior to loading</li>
-            </ul>
-          </div>
+        <div class="compliance-erp-strip smat-mt-sm">
+          <h3>Direct ERP Supplier Registration Ready</h3>
+          <p>Active Mexican fiscal entity with SAT CFDI 4.0 invoicing (MXN/USD), structured UNSPSC codes, and EXW/DAP Durango Incoterms.</p>
         </div>
 
         <div class="compliance-grid">
@@ -135,7 +117,7 @@ const passport = buildSmatVendorPassportPayload();
 
   if (vcfBtn) {
     vcfBtn.addEventListener('click', () => {
-      const data = buildSmatVendorPassportPayload();
+      const data = buildSmatVendorPassportPayload({ lang: 'en' });
       const blob = new Blob([data.vcardText], { type: 'text/vcard;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -151,7 +133,7 @@ const passport = buildSmatVendorPassportPayload();
 
   if (jsonBtn) {
     jsonBtn.addEventListener('click', async () => {
-      const data = buildSmatVendorPassportPayload();
+      const data = buildSmatVendorPassportPayload({ lang: 'en' });
       const text = JSON.stringify(data.jsonMetadata, null, 2);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);

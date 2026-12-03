@@ -295,9 +295,15 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const emptyCardEl = document.getElementById('acuse-empty-state-card');
     const printSheetEl = document.getElementById('print-sheet');
     const actionsEl = document.getElementById('acuse-screen-actions');
+    const jrpAsideEl = document.getElementById('acuse-jrp-upsell-section');
     if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
+    if (jrpAsideEl) {
+      jrpAsideEl.classList.toggle('hidden', isEmptyRequisition);
+      if (isEmptyRequisition) jrpAsideEl.setAttribute('hidden', '');
+      else jrpAsideEl.removeAttribute('hidden');
+    }
     if (isEmptyRequisition) {
       return;
     }

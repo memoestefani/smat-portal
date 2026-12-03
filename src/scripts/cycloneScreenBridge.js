@@ -21,7 +21,7 @@ import {
   commitVerticalSimulation,
 } from './verticalStateAndCtaSyncBridge.js';
 import { evaluateHydrocycloneCutPoint } from './mechanicalAndSeparationEngine.js';
-import { saveStationSnapshot } from './rfqSessionStore.js';
+import { saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 
 /**
  * Conecta en una sola estación acoplada el Balance de 3 Vasos Marcy + Plitt (d50c)
@@ -188,14 +188,18 @@ export function bindCoupledClassificationStation(root, lang = 'es', _options = {
       elasticDilationPct: weibullRes.elasticDilationPct,
       sharpnessAlpha: weibullRes.sharpnessAlpha,
     }, isEn ? 'en' : 'es');
-    saveStationSnapshot('cycloneScreen', {
-      feedPulpSgKgL: res.feedSg,
-      circulatingLoadPct: res.circulatingLoadPct,
-      d50cMicrons: res.d50cMicrons,
-      cvUnderflow: res.cvUnderflow,
-      dischargeRegime: res.dischargeRegime,
-      recommendedSkuId: res.recommendedSkuId,
-    });
+    saveEphemeralStationTelemetry(
+      'cycloneScreen',
+      {
+        feedPulpSgKgL: res.feedSg,
+        circulatingLoadPct: res.circulatingLoadPct,
+        d50cMicrons: res.d50cMicrons,
+        cvUnderflow: res.cvUnderflow,
+        dischargeRegime: res.dischargeRegime,
+        recommendedSkuId: res.recommendedSkuId,
+      },
+      { userInteracted: !isInitialMount, circuit: 'clasificacion' }
+    );
 
     if (skuLink) {
       if (isEn) {

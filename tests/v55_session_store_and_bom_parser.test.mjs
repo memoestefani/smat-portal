@@ -191,4 +191,15 @@ test('SLICE-V18A-09/10: cartLineResolver separa variantes por talla/material, pr
   assert.equal(knownSummary.hasUnknownMass, false);
   assert.equal(knownSummary.totalKnownMassKg, 54);
   assert.equal(knownSummary.showExpressFreightBadge, true);
+
+  const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  for (const relBridge of [
+    'src/scripts/cycloneScreenBridge.js',
+    'src/scripts/flotationFiltrationBridge.js',
+    'src/scripts/pumpingSealAndTribologyCalculators.js',
+  ]) {
+    const src = fs.readFileSync(path.join(siteRoot, relBridge), 'utf8');
+    assert.equal(src.includes('saveStationSnapshot('), false, `${relBridge} no debe escribir saveStationSnapshot pasivamente`);
+    assert.ok(src.includes('saveEphemeralStationTelemetry('), `${relBridge} debe aislar telemetria pasiva en sessionStorage`);
+  }
 });

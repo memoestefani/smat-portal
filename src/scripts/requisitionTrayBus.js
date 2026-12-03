@@ -294,29 +294,38 @@ export function buildCmuPrioritySubjectLine(trayState = {}, telemetry = {}) {
  * @returns {any}
  */
 export function buildSmatVendorPassportPayload(companyMeta = {}) {
+  const isEn = String(companyMeta.lang || '').toLowerCase() === 'en';
   const companyName = String(companyMeta.legalName || 'SMAT Minerals S.A. de C.V.');
-  const industrialHub = 'Centro Logístico e Ingeniería de Aplicación: Mariano Salas #114, Col. Primer Presidente, Durango, DGO, C.P. 34166, México';
-  const rfcStatus = 'Persona Moral Régimen General de Ley • Opinión de Cumplimiento SAT 32-D Positiva Vigente • REPSE / Padrón Minero';
-  const incoterms = ['EXW Almacén Central Durango (Cotejo Dimensional 1:1 en Patio)', 'DAP Unidad Minera (Coordinación Directa con Folio Técnico)'];
+  const industrialHub = isEn
+    ? 'Logistics Center & Application Engineering: Mariano Salas #114, Col. Primer Presidente, Durango, DGO, ZIP 34166, Mexico'
+    : 'Centro Logístico e Ingeniería de Aplicación: Mariano Salas #114, Col. Primer Presidente, Durango, DGO, C.P. 34166, México';
+  const rfcStatus = isEn
+    ? 'Mexican Corporate Entity (General Regime 601) • Active Positive SAT 32-D Tax Opinion • REPSE & Mining Registry'
+    : 'Persona Moral Régimen General de Ley • Opinión de Cumplimiento SAT 32-D Positiva Vigente • REPSE / Padrón Minero';
+  const incoterms = isEn
+    ? ['EXW Durango Central Warehouse (1:1 Master Gauge Match in Yard)', 'DAP Mining Unit (Direct Overland Freight Under Technical Folio)']
+    : ['EXW Almacén Central Durango (Cotejo Dimensional 1:1 en Patio)', 'DAP Unidad Minera (Coordinación Directa con Folio Técnico)'];
   const unspscCodes = [
     { code: '40151500', descriptionEs: 'Bombas centrífugas para lodos abrasivos y repuestos de extremo húmedo', descriptionEn: 'Centrifugal slurry pumps and wet-end wear parts' },
     { code: '20121500', descriptionEs: 'Equipos de molienda, clasificación por hidrociclones y celdas de flotación', descriptionEn: 'Milling, hydrocyclone classification, and flotation cell equipment' },
     { code: '40161500', descriptionEs: 'Filtros prensa de placas empotradas, telas filtrantes y deshidratación de jales', descriptionEn: 'Recessed plate filter presses, filter cloths, and tailings dewatering' },
     { code: '41111500', descriptionEs: 'Instrumentación metalúrgica de planta: Balanzas Marcy, filtros LPLT y tamices ASTM E11', descriptionEn: 'Metallurgical plant instrumentation: Marcy scales, LPLT filters, and ASTM E11 sieves' }
   ];
-  const metallurgyCert = 'Certificación de Colada ASTM A532 Clase III Tipo A (27% Cr, >= 650 HB / >= 58 HRC), Elastómero Natural Anti-Abrasivo Shore A 40-70 y Carburo de Silicio Sinterizado (SiC)';
+  const metallurgyCert = isEn
+    ? 'Certified Heat Traceability ASTM A532 Class III Type A (27% Cr, >= 650 HB / >= 58 HRC), Abrasion-Resistant Elastomer Shore A 40-70 & Sintered Silicon Carbide (SiC)'
+    : 'Certificación de Colada ASTM A532 Clase III Tipo A (27% Cr, >= 650 HB / >= 58 HRC), Elastómero Natural Anti-Abrasivo Shore A 40-70 y Carburo de Silicio Sinterizado (SiC)';
 
   const vcardLines = [
     'BEGIN:VCARD',
     'VERSION:3.0',
     `FN:${companyName}`,
-    `ORG:${companyName};Ingeniería de Aplicación y Suministro Minero`,
-    'TITLE:Proveedor Industrial B2B • Bombas de Lodos, Hidrociclones, Flotación y Filtración',
+    isEn ? `ORG:${companyName};Application Engineering & Mining Supply` : `ORG:${companyName};Ingeniería de Aplicación y Suministro Minero`,
+    isEn ? 'TITLE:B2B Industrial Supplier • Slurry Pumps, Hydrocyclones, Flotation & Filtration' : 'TITLE:Proveedor Industrial B2B • Bombas de Lodos, Hidrociclones, Flotación y Filtración',
     'TEL;TYPE=WORK,VOICE:+52-618-810-4408',
     'TEL;TYPE=CELL,VOICE:+52-618-367-0664',
     'EMAIL;TYPE=PREF,INTERNET:ventas@smatminerals.com',
     'EMAIL;TYPE=INTERNET:contacto@smatminerals.com',
-    'ADR;TYPE=WORK:;;Mariano Salas #114, Col. Primer Presidente;Durango;DGO;34166;México',
+    isEn ? 'ADR;TYPE=WORK:;;Mariano Salas #114, Col. Primer Presidente;Durango;DGO;34166;Mexico' : 'ADR;TYPE=WORK:;;Mariano Salas #114, Col. Primer Presidente;Durango;DGO;34166;México',
     'URL:https://smatminerals.com',
     'NOTE:UNSPSC 40151500 / 20121500 / 40161500 / 41111500 | Incoterms EXW/DAP Durango | ASTM A532 Cr27 >= 650 HB',
     'END:VCARD'
@@ -327,8 +336,8 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     companyName,
     rfcStatus,
     cfdiVersion: '4.0',
-    satRegimeCode: '601 - General de Ley Personas Morales',
-    defaultCfdiUse: 'G01 (Adquisición de mercancías) / G03 (Gastos en general) / I08 (Otra maquinaria y equipo)',
+    satRegimeCode: isEn ? '601 - Mexican General Corporate Regime' : '601 - General de Ley Personas Morales',
+    defaultCfdiUse: isEn ? 'G01 (Merchandise Purchase) / G03 (General Expense) / I08 (Industrial Machinery)' : 'G01 (Adquisición de mercancías) / G03 (Gastos en general) / I08 (Otra maquinaria y equipo)',
     postalCode: '34166',
     currencySupport: ['MXN', 'USD'],
     industrialHub,

@@ -137,14 +137,14 @@ export function formatSkuMassLabel(sku, lang = 'es') {
 export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
   const regime = String(sku?.stock_regime || 'cotizacion_directa');
   if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto') {
-    return lang === 'en' ? 'Request engineering quote' : 'Solicitar cotización técnica';
+    return lang === 'en' ? '+ Add equipment to engineering quote' : '+ Agregar equipo a cotización técnica';
   }
   return lang === 'en' ? '+ Add to quote' : '+ Agregar a cotización';
 }
 
 /**
- * Determina la acción de vitrina según purchase_mode (D08-V16):
- * evita compra a ciegas en familias configurables y alinea proyectos.
+ * Determina la acción de vitrina según purchase_mode (D08 / D11-B+):
+ * tarjetas Gestalt <=2 acciones sin <select> ni compra a ciegas.
  */
 export function getSkuStorefrontAction(sku, lang = 'es') {
   const isEn = lang === 'en';
@@ -158,12 +158,22 @@ export function getSkuStorefrontAction(sku, lang = 'es') {
   if (mode === 'engineering_rfq') {
     return {
       kind: 'link',
-      label: isEn ? 'Request engineering quote →' : 'Solicitar cotización técnica →',
+      label: isEn ? 'View engineering spec →' : 'Ver especificación técnica →',
+    };
+  }
+  const defSize = String(sku?.variant_matrix?.default_size || '').trim();
+  const hasKnownMass = sku?.mass_kg !== null && Number.isFinite(Number(sku?.mass_kg)) && Number(sku?.mass_kg) > 0;
+  if (defSize && hasKnownMass) {
+    return {
+      kind: 'pair',
+      defaultSize: defSize,
+      addLabel: isEn ? `+ Add ${defSize}` : `+ Agregar ${defSize}`,
+      configLabel: isEn ? 'Sizes →' : 'Medidas →',
     };
   }
   return {
     kind: 'link',
-    label: isEn ? 'Choose size & quote →' : 'Elegir medida y cotizar →',
+    label: isEn ? 'Choose size →' : 'Elegir medida →',
   };
 }
 

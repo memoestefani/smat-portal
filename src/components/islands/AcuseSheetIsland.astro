@@ -20,12 +20,12 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
       </h1>
       <p class="acuse-empty-lead">
         {isEs
-          ? 'Agrega refacciones con fotografía real en el catálogo o arma tu solicitud en el cotizador para generar aquí tu acuse formal A4 y descarga para SAP/Excel.'
-          : 'Add spare parts from the photo catalog or build your request in the B2B quote wizard to generate your printable A4 requisition receipt and SAP/Excel export here.'}
+          ? 'Agrega refacciones en el catálogo o arma tu solicitud en el cotizador para generar aquí tu acuse formal A4 y descarga para SAP/Excel.'
+          : 'Add spare parts from the catalog or build your request in the B2B quote wizard to generate your printable A4 requisition receipt and SAP/Excel export here.'}
       </p>
       <div class="smat-cta-row">
         <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
-          {isEs ? 'Explorar catálogo con fotos →' : 'Browse catalog with photos →'}
+          {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
         </a>
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-outline smat-nav-cta smat-tap-btn">
           {isEs ? 'Abrir cotizador B2B →' : 'Open B2B Quote Wizard →'}
@@ -267,7 +267,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
       </a>
     </div>
 
-    <aside id="acuse-jrp-upsell-section" class="smat-mt-md no-print" aria-label={isEs ? 'Programa preventivo de reorden 90/180 días' : '90/180-day preventive reorder schedule'}>
+    <aside id="acuse-jrp-upsell-section" class="smat-mt-md no-print hidden" hidden aria-label={isEs ? 'Programa preventivo de reorden 90/180 días' : '90/180-day preventive reorder schedule'}>
       <details class="wb-progressive-drawer" id="acuse-jrp-upsell-drawer">
         <summary class="wb-progressive-summary">
           <span>

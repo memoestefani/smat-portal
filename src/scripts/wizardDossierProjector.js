@@ -36,6 +36,7 @@ import {
   isCommittedCartActive,
   loadEngineeringContextSnapshot,
   loadRfqSession,
+  saveRfqSession,
 } from './rfqSessionStore.js';
 import {
   INTERNAL_PRIVATE_OUTPUT_KEYS,
@@ -156,11 +157,29 @@ export function projectAttachedStationSnapshots(doc, session = {}, isEs = true) 
 
   const nodes = entries.map(([key, snap]) => {
     const li = doc.createElement('li');
+    li.className = 'checkout-snapshot-item';
     const regimeTag = key === 'cycloneScreen' && snap.dischargeRegime
       ? ` (${formatDischargeRegimeHuman(snap.dischargeRegime, isEs ? 'es' : 'en')})`
       : '';
     const summary = buildHumanSnapshotSummary(snap);
-    li.textContent = `${labelByKey[key] || key}: ${summary}${regimeTag}`;
+    const labelSpan = doc.createElement('span');
+    labelSpan.textContent = `${labelByKey[key] || key}: ${summary}${regimeTag}`;
+    const removeBtn = doc.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'checkout-snapshot-remove-btn';
+    if (typeof removeBtn.setAttribute === 'function') {
+      removeBtn.setAttribute('data-remove-station-snapshot', String(key));
+      removeBtn.setAttribute('aria-label', isEs ? `Quitar memoria ${labelByKey[key] || key}` : `Remove ${labelByKey[key] || key}`);
+    }
+    removeBtn.textContent = isEs ? '× Quitar' : '× Remove';
+    if (typeof removeBtn.addEventListener === 'function') {
+      removeBtn.addEventListener('click', () => {
+        const updated = saveRfqSession({ stationSnapshots: { [key]: null } });
+        projectAttachedStationSnapshots(doc, updated, isEs);
+      });
+    }
+    if (typeof li.append === 'function') li.append(labelSpan, removeBtn);
+    else li.textContent = labelSpan.textContent;
     return li;
   });
   listEl.replaceChildren(...nodes);

@@ -188,7 +188,7 @@ test('V58-G3: Runtime EMPTY Guard, bilingual roles/catalog, reactive ViewModels 
   assert.equal(buildAcuseViewModel({ items: [], locale: 'es' }).isEmptyRequisition, true);
 });
 
-test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT Surface', () => {
+test('V58-G4: Mobile Menu, 1-Screen Adaptive Checkout, Pumping Station 4 & SSOT Surface', () => {
   const headerSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Header.astro'), 'utf8');
   const globalCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
   assert.ok(headerSrc.includes('id="header-mobile-menu"'));
@@ -196,9 +196,11 @@ test('V58-G4: Mobile Menu, 3-Step QuoteWizard Stepper, Pumping Station 4 & SSOT 
   assert.ok(globalCss.includes('.header-mobile-trigger'));
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  assert.ok(qwSrc.includes('id="qw-stepper-bar"'));
-  assert.ok(qwSrc.includes('data-qw-step-tab="1"') && qwSrc.includes('data-qw-step-tab="2"') && qwSrc.includes('data-qw-step-tab="3"'));
+  assert.equal(qwSrc.includes('id="qw-stepper-bar"'), false, 'QuoteWizard no debe mostrar barra muerta de 3 tabs');
+  assert.ok(qwSrc.includes('id="qw-empty-state-card"') && qwSrc.includes('data-open-private-list="1"'));
   assert.ok(qwSrc.includes('wb-mining-unit-select') && qwSrc.includes('id="qw-private-parts-input"'));
+  const projSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js'), 'utf8');
+  assert.ok(projSrc.includes('data-remove-station-snapshot') && projSrc.includes('× Quitar'));
 
   const pumpingSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/PumpingAssistantStratum2.astro'), 'utf8');
   const pumpingCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pumpingStratum2Controller.js'), 'utf8');

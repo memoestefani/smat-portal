@@ -52,7 +52,7 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.notEqual(a05Small.metallurgyText, r55Large.metallurgyText);
     assert.notEqual(a05Small.imageSrc, r55Large.imageSrc);
     assert.match(r55Large.imageSrc || '', /-r55\.webp$/);
-    assert.equal(a05Small.imageOriginLabel, 'Fotografía física · Verificación en curso');
+    assert.equal(a05Small.imageOriginLabel, 'Fotografía física de equipo');
     assert.equal(formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_20261202'), 'Fotografía · Almacén Durango');
 
     const puLarge = resolveVariantProjection(imp, '6x4', 'PU', 'es');
@@ -99,7 +99,7 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.equal('domainCategory' in specRes, false, 'ERG-SMAT-002 podada');
 
     const qwCtrl = readSiteFile('src/scripts/quoteWizardController.js');
-    for (const field of ['showDossierTabs', 'showDossierBody', 'showHeaderThumb', 'showCmuStrip', 'allowNextStep']) {
+    for (const field of ['deriveCheckoutViewState', 'showDossierBody', 'showHeaderThumb', 'showCmuStrip', 'allowNextStep']) {
       assert.ok(qwCtrl.includes(field), `quoteWizardController debe consumir ${field} (cierre INV-ERG-26)`);
     }
 

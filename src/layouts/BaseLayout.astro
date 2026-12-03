@@ -70,6 +70,7 @@ const cfAnalyticsToken = String(import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN ||
 const gscVerification = String(import.meta.env.PUBLIC_GSC_VERIFICATION || '').trim();
 const bingVerification = String(import.meta.env.PUBLIC_BING_VERIFICATION || '').trim();
 const isTransactionTerminal = /^\/(cotizar|en\/quote|acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
+const isQuoteCheckout = /^\/(cotizar|en\/quote)(\/|$)/.test(canonicalPath);
 const isNoIndexRoute = /^\/(acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const resolvedRobots = robotsContent ?? (isNoIndexRoute ? 'noindex, follow' : 'index, follow');
 const _legacyHasBrandTitle = /SMAT Minerals/i.test(title);
@@ -149,7 +150,7 @@ const resolvedDescription = seoMeta.description;
     <slot name="footer">
       <Footer lang={lang} alternatePath={isEs ? alternateEnPath : alternateEsPath} />
     </slot>
-    {!isTransactionTerminal && !/^\/(aviso|contacto|nosotros|en\/legal|en\/contact|en\/about|en\/privacy)(\/|$)/.test(canonicalPath) && <QuickOrderTray lang={lang} />}
+    {!isQuoteCheckout && <QuickOrderTray lang={lang} />}
     <WhatsAppButton lang={lang} />
 
     <!-- Atribución Zero-Cookie en Memoria RAM hacia Enlaces WhatsApp (V20.0) -->

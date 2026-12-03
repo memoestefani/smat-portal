@@ -23,7 +23,9 @@ const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
       : formatSkuMassLabel(sku, lang))
-  : '';
+  : (sku.id === 'SMAT-LAB-PULV-DISC'
+      ? (isEs ? 'Según Ø 8" o 10"' : 'Per Ø 8" or 10"')
+      : '');
 ---
 
 <article
@@ -78,6 +80,27 @@ const massText = sku.mass_kg
         >
           {storefrontAction.label}
         </button>
+      ) : storefrontAction.kind === 'pair' ? (
+        <div class="smat-sf-actions-pair">
+          <button
+            type="button"
+            class="smat-sf-btn-add smat-buy-cta"
+            data-add-tray-sku={sku.id}
+            data-quick-tray-add={sku.id}
+            data-sku-title={title}
+            data-sku-code={sku.id}
+            data-sku-size={storefrontAction.defaultSize}
+            data-sku-series={storefrontAction.defaultSize}
+            data-sku-material={sku.default_material || 'A05'}
+            data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+            data-sku-mass={sku.mass_kg ? String(sku.mass_kg) : ''}
+          >
+            {storefrontAction.addLabel}
+          </button>
+          <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
+            {storefrontAction.configLabel}
+          </a>
+        </div>
       ) : (
         <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
           {storefrontAction.label}
@@ -89,6 +112,12 @@ const massText = sku.mass_kg
 
 <style>
   @layer components {
+    .smat-sf-actions-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem;
+      width: 100%;
+    }
     .smat-sf-btn-config {
       background: #ffffff;
       color: #7c2d12;

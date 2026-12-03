@@ -7,7 +7,7 @@ import { selectOptimalMaterial, evaluateHybridWetEndConfiguration, WET_END_MATER
 import { evaluatePumpAssemblySequence } from './pumpAssemblyAndDriveEngine.js';
 import { commitVerticalSimulation, bindAtomicPartTrayButtons } from './verticalStateAndCtaSyncBridge.js';
 import { hydrateVerticalInputsFromUnifiedState, syncReactiveTraySkuButton } from './verticalBidirectionalHydrationLens.js';
-import { saveStationSnapshot } from './rfqSessionStore.js';
+import { saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 import { buildTribologyAssemblyViewModel, projectViewModelToDom } from './instrumentViewModels.js';
 
 const PUMPING_CALCULATOR_STATE = {
@@ -186,7 +186,10 @@ export function bindCanonicalSealBalanceCalculator(root, lang = 'es') {
       expellerCounterPressureKpa: res.expellerCounterPressureKpa,
       requiredGlandWaterPressureKpa: res.requiredGlandWaterPressureKpa,
     };
-    saveStationSnapshot('sealDrive', sealPayload);
+    saveEphemeralStationTelemetry('sealDrive', sealPayload, {
+      userInteracted: !isInitialMount,
+      circuit: 'bombeo',
+    });
     commitVerticalSimulation('bombeo', sealPayload, {
       root,
       skipStorageWrite: Boolean(isInitialMount) && !hydration.hasPersistedState,

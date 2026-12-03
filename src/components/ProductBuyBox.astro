@@ -77,17 +77,9 @@ const triplet = sku.geometric_triplet_mm || {
 
   <div class="smat-slug-badge-row">
     <span class="smat-slug-badge smat-slug-badge--neutral" data-pdp-mass-badge>{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
-    <span
-      class={`smat-slug-badge${showNioshBadge ? '' : ' hidden'}`}
-      data-pdp-niosh-badge
-      data-niosh-tone={niosh.cssTone}
-      hidden={!showNioshBadge}
-    >
-      {niosh.badgeText}
-    </span>
   </div>
 
-  <dl class="smat-slug-specs-compact" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
+  <dl class="smat-slug-specs-compact" data-pdp-specs-parity="1" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
     <div><dt>{isEs ? 'Aplicación:' : 'Application:'}</dt> <dd>{compatShort}</dd></div>
     <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd data-pdp-abc>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
     <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd data-pdp-metallurgy>{displayHardness}</dd></div>
@@ -198,6 +190,14 @@ const triplet = sku.geometric_triplet_mm || {
     <p>• {isEs ? 'Compra directa CFDI 4.0 u Orden de Compra SAP/ERP' : 'Direct CFDI 4.0 invoice or SAP/ERP Purchase Order'}</p>
     <p>• SAT {sat.clave_prod_serv} · {sat.clave_unidad} · {sat.fraccion_arancelaria}</p>
     <p data-pdp-freight-line>• {avail.leadTime}</p>
+    <p
+      class={`smat-slug-ergo-note${showNioshBadge ? '' : ' hidden'}`}
+      data-pdp-niosh-badge
+      data-niosh-tone={niosh.cssTone}
+      hidden={!showNioshBadge}
+    >
+      • {niosh.badgeText}
+    </p>
   </div>
 
   {showTradeIn && (

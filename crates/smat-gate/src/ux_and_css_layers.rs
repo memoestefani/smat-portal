@@ -252,6 +252,10 @@ pub fn verify_v110_root_closure_invariants(site_root: &Path) -> Result<(), Strin
     if chip_clip_re.is_match(&slug_css) {
         return Err("productSlugSolar.css no debe fijar max-height: 48px en .smat-slug-mat-chip".to_string());
     }
+    let hidden_specs_re = Regex::new(r"(?s)\.smat-slug-specs-compact\s*\{[^}]*display\s*:\s*none").unwrap();
+    if hidden_specs_re.is_match(&slug_css) {
+        return Err("V21 D08: productSlugSolar.css no debe ocultar .smat-slug-specs-compact con display: none".to_string());
+    }
 
     verify_v110_zero_phantom_skus(site_root)?;
     Ok(())
@@ -792,5 +796,12 @@ mod tests {
         assert!(re.is_match("In-Country Stock Ready"));
         assert!(re.is_match("BOM: SMAT-PUMP-WETKIT-554"));
         assert!(!re.is_match("Compatibilidad dimensional 1:1 y despacho directo desde Durango."));
+    }
+
+    #[test]
+    fn enforces_v21_mobile_pdp_specs_parity() {
+        let re = regex::Regex::new(r"(?s)\.smat-slug-specs-compact\s*\{[^}]*display\s*:\s*none").unwrap();
+        assert!(re.is_match(".smat-slug-specs-compact { display: none; }"));
+        assert!(!re.is_match(".smat-slug-specs-compact { display: flex; }"));
     }
 }

@@ -9,7 +9,6 @@
 import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
-import SharePurchasing from '../SharePurchasing.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
@@ -76,38 +75,13 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class="smat-mb-md" aria-label={isEs ? 'Productos de espesamiento y filtración' : 'Thickening and filtration products'}>
-          <div class="smat-sf-grid">
-            {filtrationPublicSkus.map((sku, idx) => (
-              <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
-            ))}
-          </div>
-          {filtrationRfqSkus.length > 0 && (
-            <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Refacciones de prensa bajo cotización' : 'Press spares under direct quote'}>
-              <summary class="wb-progressive-summary">
-                <span>{isEs ? `Refacciones adicionales bajo código y plano (${filtrationRfqSkus.length})` : `Additional press spares (${filtrationRfqSkus.length})`}</span>
-                <span>▾</span>
-              </summary>
-              <ul>
-                {filtrationRfqSkus.map((sku) => (
-                  <li>
-                    <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
-                      <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </div>
-        <div class={variant !== 'hub' ? 'card detail-card' : ''}>
+        <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
             <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
-              <details class="wb-progressive-drawer smat-sim-accordion" id="filt-sim-accordion">
-                <summary class="wb-progressive-summary">
-                  <span>{isEs ? 'Validar tu selección con calculadora técnica (Ciclo 16 bar y Torta NOM-141)' : 'Validate your selection with technical calculator (16-bar Cycle & NOM-141 Cake)'}</span>
-                  <span>▾</span>
-                </summary>
+              <div class="wb-progressive-drawer smat-sim-accordion" id="filt-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de filtración' : 'Technical filtration calculator'}>
+                <div class="wb-progressive-summary">
+                  <span>{isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}</span>
+                </div>
                 <div class="smat-mt-sm">
                   <div class="smat-cta-row smat-mb-sm">
                     <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="filtracion">
@@ -115,7 +89,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
                     </button>
                     <a
                       href={isEs ? '/productos/lonas-y-placas-filtro-prensa-16bar/?serie=1200&mat=PP&qty=1' : '/en/products/filter-press-cloths-and-pp-plates-16bar/?serie=1200&mat=PP&qty=1'}
-                      class="btn btn-outline smat-tap-btn"
+                      class="smat-inline-link"
                       data-pdp-variant-bridge="filtracion"
                     >
                       {isEs ? 'Aplicar a ficha / cotizar →' : 'Apply to spec & quote →'}
@@ -153,8 +127,46 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
                 </div>
               )}
                 </div>
-              </details>
+              </div>
             </div>
+          </div>
+
+          <div class="smat-mb-md smat-mt-sm" aria-label={isEs ? 'Productos de espesamiento y filtración' : 'Thickening and filtration products'}>
+            <div class="smat-flex-between smat-mb-sm">
+              <h2 class="smat-section-title">
+                {isEs ? 'Selección directa: placas, lonas y espesadores' : 'Direct selection: filter plates, cloths and thickeners'}
+              </h2>
+              <a href={isEs ? '/catalogo/?avenida=filtracion' : '/en/catalog/?avenida=filtracion'} class="smat-inline-link">
+                {isEs ? 'Ver todo filtración en Catálogo →' : 'View all filtration in Catalog →'}
+              </a>
+            </div>
+            <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
+              {filtrationPublicSkus.map((sku, idx) => (
+                <ProductStorefrontCard
+                  sku={sku}
+                  lang={lang}
+                  eager={idx < 3}
+                  layout={filtrationPublicSkus.length <= 2 ? 'horizontal' : 'vertical'}
+                />
+              ))}
+            </div>
+            {filtrationRfqSkus.length > 0 && (
+              <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Refacciones de prensa bajo cotización' : 'Press spares under direct quote'}>
+                <summary class="wb-progressive-summary">
+                  <span>{isEs ? `Refacciones adicionales bajo código y plano (${filtrationRfqSkus.length})` : `Additional press spares (${filtrationRfqSkus.length})`}</span>
+                  <span>▾</span>
+                </summary>
+                <ul>
+                  {filtrationRfqSkus.map((sku) => (
+                    <li>
+                      <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
+                        <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
 
           <details class="wb-progressive-drawer smat-mb-md" id="filt-diagram-drawer">
@@ -249,19 +261,6 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               </details>
             </>
           )}
-
-          <SharePurchasing
-            roleTitle={variant === 'parts'
-              ? (isEs ? 'Placas Filtrantes, Telas y Repuestos Hidráulicos' : 'Filter Plates, Cloths & Hydraulic Spares')
-              : (isEs ? 'Filtro Prensa Electrohidráulico (800 a 1500 mm)' : 'Electro-Hydraulic Filter Press (800 to 1500 mm)')}
-            partCode={variant === 'parts' ? 'SMAT-FILT-CLOTH-PLATE' : 'SMAT-FILT-SHIFTER-CHAIN'}
-            specs={isEs ? 'Cámara empotrada 800–1500 mm · Hasta 16 bar · Cumplimiento NOM-141' : 'Recessed chamber 800–1500 mm · Up to 16 bar · NOM-141 Compliant'}
-            metallurgy={isEs ? 'Acero Estructural / Polipropileno Virgen / Fieltro Agujado' : 'Structural Steel / Virgin Polypropylene / Needlefelt'}
-            series="800 mm – 1500 mm"
-            roleId={variant === 'parts' ? 'placas_telas' : 'filtro_prensa'}
-            circuit="filtracion"
-            lang={lang}
-          />
         </div>
       </div>
     </section>
@@ -269,15 +268,9 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
     {variant === 'hub' && (
       <section class="section circuit-nav-band">
         <div class="container">
-          <details class="wb-progressive-drawer" id="filt-circuit-nav-drawer">
-            <summary class="wb-progressive-summary">
-              <span>{isEs ? 'Diagrama P&ID de Circuito y Reglas Metalúrgicas de Filtración' : 'Filtration Circuit P&ID Diagram & Metallurgical Rules'}</span>
-              <span>▾</span>
-            </summary>
-            <div class="smat-mt-sm">
-              <CircuitNavigator lang={lang} defaultCircuit="jales_filtracion" />
-            </div>
-          </details>
+          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+            {isEs ? 'Diagrama P&ID de Circuito y Reglas Metalúrgicas →' : 'Filtration Circuit P&ID Map & Rules →'}
+          </a>
         </div>
       </section>
     )}
@@ -325,6 +318,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
     font-weight: 700;
   }
   .smat-tap-btn { min-height: 48px; display: inline-flex; align-items: center; }
+  .smat-inline-link { display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; font-weight: 700; color: #7c2d12; text-decoration: underline; }
   .tech-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 1.25rem; }
   .tech-table th, .tech-table td { padding: 0.65rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
   .tech-table thead tr { background: #f8fafc; border-bottom: 2px solid #cbd5e1; }

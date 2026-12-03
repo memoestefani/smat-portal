@@ -57,7 +57,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
   it('D03/D07/D10: Etiqueta fotográfica honesta pendiente Don Guillermo, cero materiales fantasma y alias mexicanos', () => {
     const pendingLabelEs = formatImageOriginLabel('durango_real', 'es', 'pendiente_don_guillermo');
     assert.equal(pendingLabelEs.includes('Almacén Durango'), false, 'No puede afirmar Almacén Durango sin firma');
-    assert.equal(pendingLabelEs, 'Fotografía física · Verificación en curso');
+    assert.equal(pendingLabelEs, 'Fotografía física de equipo');
 
     const approvedLabelEs = formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_2026-12-03');
     assert.equal(approvedLabelEs, 'Fotografía · Almacén Durango');
@@ -137,6 +137,12 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/homeAndEquipmentCatalogFilter.js')), false);
     assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/components/ProductSeoKnowledgeBlock.astro')));
     assert.equal(fs.existsSync(path.join(SITE_ROOT, 'public/smat-indexnow-key.txt')), false);
+
+    assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('con fotos'), false);
+    assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('photo catalog'), false);
+    assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('Bajo plano'));
+    assert.ok(readSiteFile('src/components/islands/FlotationCalculatorIsland.astro').includes("layout={flotationSkus.length <= 2 ? 'horizontal' : 'vertical'}"));
+    assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
     assert.equal(testFiles.length, 15, `Consolidación exacta esperada: 15 suites, actual: ${testFiles.length}`);

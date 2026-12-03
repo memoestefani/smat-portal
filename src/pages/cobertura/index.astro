@@ -37,6 +37,9 @@ const description = 'Despacho terrestre en 24 a 72 horas desde Almacén Central 
             <h3>{c.region_es}</h3>
             <p class="smat-cov-hubs"><strong>Unidades y distritos:</strong> {c.hubs_es}</p>
             <p>{c.freight_es}</p>
+            <a href={`/cotizar/?distrito=${encodeURIComponent(c.region_es)}#rfq`} class="smat-cov-link">
+              Cotizar despacho a {c.region_es.split('—')[0].trim()} →
+            </a>
           </article>
         ))}
       </div>
@@ -134,8 +137,17 @@ const description = 'Despacho terrestre en 24 a 72 horas desde Almacén Central 
   .smat-cov-grid,
   .smat-cov-guides-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+  @media (min-width: 720px) {
+    .smat-cov-grid,
+    .smat-cov-guides-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .smat-cov-card:last-child {
+      grid-column: 1 / -1;
+    }
   }
   .smat-cov-card,
   .smat-cov-guide-card {

@@ -9,6 +9,7 @@
  */
 
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
+import { addTrayItem } from './requisitionTrayBus.js';
 
 /**
  * Normaliza un texto para comparación insensible a acentos, mayúsculas y signos.
@@ -69,7 +70,7 @@ function expandQueryAliases(rawQuery) {
  * Busca coincidencias bilingües ES/EN en SKUs de proceso y átomos BOM (`bom_catalog.json`).
  * @param {string} rawQuery
  * @param {'es'|'en'} [lang='es']
- * @returns {{ items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, thumbSrc?: string, subtitle: string, materialCode?: string, weightKg?: number|null, circuit?: string }> }}
+ * @returns {{ items: Array<{ kind: 'sku'|'atomic', code: string, title: string, titleEs?: string, titleEn?: string, href: string, thumbSrc?: string, subtitle: string, materialCode?: string, defaultSize?: string, stockRegime?: string, buyMode?: string, weightKg?: number|null, circuit?: string }> }}
  */
 export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
@@ -120,6 +121,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
         thumbSrc,
         subtitle: (isEn ? sku.compat_short_en : sku.compat_short_es) || sku.default_material || 'A05',
         materialCode: sku.default_material || 'A05',
+        defaultSize: Array.isArray(sku.variant_matrix?.sizes) && sku.variant_matrix.sizes[0] ? String(sku.variant_matrix.sizes[0]) : '',
+        stockRegime: sku.stock_regime || 'cotizacion_directa',
+        buyMode: sku.stock_regime !== 'ingenieria_proyecto' ? 'fixed_unit' : 'engineering_rfq',
         weightKg: sku.mass_kg || null,
         circuit: sku.vertical || 'bombeo',
         score: normalizeSearchText(sku.id) === normQuery ? 95 : matchTokens ? 65 : 42,
@@ -129,7 +133,7 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
 
   ranked.sort((a, b) => b.score - a.score);
   return {
-    items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, thumbSrc, subtitle, materialCode, weightKg, circuit }) => ({
+    items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, thumbSrc, subtitle, materialCode, defaultSize, stockRegime, buyMode, weightKg, circuit }) => ({
       kind,
       code,
       title,
@@ -139,6 +143,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
       thumbSrc,
       subtitle,
       materialCode,
+      defaultSize,
+      stockRegime,
+      buyMode,
       weightKg,
       circuit,
     })),
@@ -198,6 +205,9 @@ function bindOmniboxInstance(opts = {}) {
       nodes.push(emptyEl);
     } else {
       for (const item of items) {
+        const row = doc.createElement('div');
+        row.className = 'home-omnibox-row smat-flex-between';
+
         const link = doc.createElement('a');
         link.className = 'home-omnibox-item';
         link.href = item.href;
@@ -229,7 +239,41 @@ function bindOmniboxInstance(opts = {}) {
 
         link.appendChild(codeBadge);
         link.appendChild(textWrap);
-        nodes.push(link);
+        row.appendChild(link);
+
+        if (item.buyMode === 'fixed_unit') {
+          const quoteBtn = doc.createElement('button');
+          quoteBtn.type = 'button';
+          quoteBtn.className = 'btn btn-primary btn-sm home-omnibox-quote-btn';
+          quoteBtn.setAttribute('data-omnibox-add-sku', item.code);
+          quoteBtn.textContent = isEn ? '+ Quote' : '+ Cotizar';
+          quoteBtn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            addTrayItem({
+              id: item.code,
+              skuId: item.code,
+              size: item.defaultSize || '',
+              atomicCode: item.code,
+              nameEs: item.titleEs || item.title,
+              nameEn: item.titleEn || item.title,
+              material: item.materialCode || 'A05',
+              unitWeightKg: item.weightKg ?? null,
+              qty: 1,
+              stockRegime: item.stockRegime || 'cotizacion_directa',
+            });
+            hideResults();
+            const trayDlg = doc.getElementById('smat-qtray-drawer');
+            if (trayDlg && typeof /** @type {any} */ (trayDlg).showModal === 'function') {
+              trayDlg.classList.remove('hidden');
+              trayDlg.removeAttribute('hidden');
+              if (!/** @type {HTMLDialogElement} */ (trayDlg).open) /** @type {HTMLDialogElement} */ (trayDlg).showModal();
+            }
+          });
+          row.appendChild(quoteBtn);
+        }
+
+        nodes.push(row);
       }
     }
 

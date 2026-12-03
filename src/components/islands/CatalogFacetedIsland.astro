@@ -5,6 +5,7 @@
  * Isla Canónica Bilingüe para /catalogo/ y /en/catalog/ (v15.0: Cero BOM, Cero Stock).
  */
 import CatalogAvenuesMatrix from '../CatalogAvenuesMatrix.astro';
+import CircuitNavigator from '../CircuitNavigator.astro';
 import rolesData from '../../../data/roles.json';
 import { buildCatalogFacetedViewModel } from '../../scripts/catalogFacetedViewModel.js';
 
@@ -53,7 +54,32 @@ const {
     </div>
   </section>
 
+  <div class="catalog-local-filter-wrap smat-mb-sm">
+    <label for="catalog-local-filter-input" class="sr-only">
+      {isEs ? 'Filtrar catálogo por equipo, serie o código' : 'Filter catalog by equipment, series or code'}
+    </label>
+    <input
+      id="catalog-local-filter-input"
+      type="search"
+      autocomplete="off"
+      class="header-omnibox-input"
+      placeholder={isEs ? 'Filtrar por equipo o código…' : 'Filter by equipment or SKU…'}
+    />
+  </div>
+
   <CatalogAvenuesMatrix lang={lang} />
+
+  <section class="catalog-section smat-mb-sm" aria-label={isEs ? 'Mapa de circuito metalúrgico' : 'Metallurgical process circuit map'}>
+    <details class="wb-progressive-drawer" id="catalog-circuit-navigator-drawer">
+      <summary class="wb-progressive-summary">
+        <span>{isEs ? 'Mapa de Circuito P&ID Completo (9 Nodos Metalúrgicos)' : 'Complete Plant P&ID Explorer (9 Metallurgical Nodes)'}</span>
+        <span>▾</span>
+      </summary>
+      <div class="smat-mt-sm">
+        <CircuitNavigator lang={lang} />
+      </div>
+    </details>
+  </section>
 
   <section class="catalog-section" id={isEs ? 'logistica' : 'logistics'}>
     <details class="wb-progressive-drawer" id="catalog-logistics-drawer">
@@ -122,10 +148,10 @@ const {
 
 <style>
   @media (max-width: 768px) {
-    .smat-island-card { padding: 0.5rem 0.65rem; margin-bottom: 0.45rem; }
-    .verifier-title { font-size: 1.15rem; line-height: 1.2; margin: 0; }
-    .table-subtitle { font-size: 0.82rem; line-height: 1.3; margin: 0.2rem 0 0; }
-    .smat-chip-row { margin-top: 0.3rem; gap: 0.35rem; }
+    .smat-island-card { padding: 0.42rem 0.65rem; margin-bottom: 0.4rem; }
+    .verifier-title { font-size: 1.08rem; line-height: 1.18; margin: 0; }
+    .table-subtitle { font-size: 0.78rem; line-height: 1.25; margin: 0.15rem 0 0; }
+    .smat-chip-row { margin-top: 0.25rem; gap: 0.3rem; }
   }
   .wb-progressive-drawer { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 0.5rem 0.9rem; }
   .wb-progressive-summary { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 48px; font-weight: 700; color: #0f172a; cursor: pointer; list-style: none; }

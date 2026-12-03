@@ -96,7 +96,7 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - Summary ES: Filtro neumático batch de laboratorio hasta 100 psi. Desagua testigos de pulpa de forma rápida y limpia.
 - Configurations: Sizes [8in_100psi] | Materials [ACERO_PINTADO] | Reference Mass: 21.5 kg
 
-### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2 / Jaw Crusher & Mn18Cr2 Manganese Wear Liners (Project)
+### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2 / Jaw Crusher & Mn18Cr2 Manganese Wear Liners
 - ES URL: https://smatminerals.com/productos/trituradora-quijada-cono-mn18/ | PDF: https://smatminerals.com/fichas/trituradora-quijada-cono-mn18.pdf
 - EN URL: https://smatminerals.com/en/products/jaw-cone-crusher-mn18/ | PDF: https://smatminerals.com/fichas/jaw-cone-crusher-mn18.pdf
 - Summary ES: Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.

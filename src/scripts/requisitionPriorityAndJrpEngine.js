@@ -220,8 +220,8 @@ export function evaluateBearingCartridgeCoreTradeIn(trayState = {}, coreReturnOv
     rawCondition.includes('crack') ||
     rawCondition.includes('weld') ||
     rawCondition.includes('fractur') ||
-    state.hasStructuralWeld === true ||
-    state.boreIntact === false;
+    rawCondition.includes('bore_damaged') ||
+    rawCondition.includes('grieta');
   const isMinorRebore =
     !isCrackedOrWelded &&
     (rawCondition.includes('minor') ||

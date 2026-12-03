@@ -31,6 +31,17 @@ import {
   resolveInternalBudgetCategory,
 } from './workbenchBus.js';
 
+const CHECKOUT_LANE_STORAGE_KEY = 'smat_checkout_lane_v1';
+
+/** Proyección pura de estado adaptativo de checkout (`denful/bend`) sin mutar storage. @param {{ items?: any[], privatePartList?: any[], lane?: string }} [rfqState={}] */
+export function deriveCheckoutViewState(rfqState = {}) {
+  const items = Array.isArray(rfqState?.items) ? rfqState.items : [];
+  const privateList = Array.isArray(rfqState?.privatePartList) ? rfqState.privatePartList : [];
+  const mode = items.length > 0 ? 'active_items' : (privateList.length > 0 ? 'private_list' : 'empty');
+  const lane = rfqState?.lane === 'OC_SAP' ? 'OC_SAP' : 'CAJA_CHICA_CFDI40';
+  return { mode, hasItems: items.length > 0, hasPrivateLines: privateList.length > 0, hasAny: mode !== 'empty', selectedLane: lane, showEmptyRecovery: mode === 'empty', showCheckoutPanels: mode !== 'empty' };
+}
+
 /**
  * Resuelve vista canónica determinista de checkout sin efectos laterales DOM.
  * @param {Record<string, any>} [state={}]
@@ -121,62 +132,40 @@ export function initQuoteWizardController() {
   initCoreTradeInWidgets(document, isEs ? 'es' : 'en');
   initMiningPresetTelemetryBridge(document);
 
+  const toggleEl = (/** @type {Element|null} */ el, /** @type {boolean} */ visible) => {
+    if (!el) return;
+    el.classList.toggle('hidden', !visible);
+    if (visible) el.removeAttribute('hidden');
+    else el.setAttribute('hidden', '');
+  };
   const syncFabricacionTerms = () => {
-    const tray = getTrayState();
-    const items = tray.items || [];
+    const { items = [] } = getTrayState();
     const sess = loadRfqSession();
-    const hasPrivateLines = Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0;
-    const effectiveTray = hasPrivateLines ? { items: [...items, { id: 'PRIVATE_LIST' }] } : { items };
-    const emptyState = resolveEmptyRequisitionViewState(effectiveTray, isEs ? 'es' : 'en', false);
-    const hasAny = emptyState.allowNextStep;
-    document.querySelector('.workbench-split')?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
-    document.querySelectorAll('[data-qw-step-tab="2"], [data-qw-step-tab="3"], [data-qw-next-step="2"]').forEach((el) => {
-      const btn = /** @type {HTMLButtonElement} */ (el);
-      btn.disabled = !hasAny;
-      if (hasAny) btn.removeAttribute('aria-disabled');
-      else btn.setAttribute('aria-disabled', 'true');
-    });
-    const dossierWrap = document.getElementById('qw-dossier-disclosure');
-    if (dossierWrap) {
-      dossierWrap.classList.toggle('hidden', !emptyState.showDossierBody);
-      dossierWrap.hidden = !emptyState.showDossierBody;
+    const params = win?.location?.search ? new URLSearchParams(win.location.search) : null;
+    let rawLane = params?.get('lane') || '';
+    if (rawLane) { try { win?.sessionStorage?.setItem(CHECKOUT_LANE_STORAGE_KEY, rawLane); } catch (_e) { } }
+    else { try { rawLane = win?.sessionStorage?.getItem(CHECKOUT_LANE_STORAGE_KEY) || ''; } catch (_e) { rawLane = ''; } }
+    const view = deriveCheckoutViewState({ items, privatePartList: sess.privatePartList || [], lane: rawLane || 'CAJA_CHICA_CFDI40' });
+    const emptyState = resolveEmptyRequisitionViewState(view.hasPrivateLines ? { items: [...items, { id: 'PRIVATE_LIST' }] } : { items }, isEs ? 'es' : 'en', false);
+    const hasAny = view.hasAny && emptyState.allowNextStep;
+    const splitEl = document.querySelector('.workbench-split');
+    splitEl?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
+    splitEl?.setAttribute('data-checkout-mode', view.mode);
+    splitEl?.setAttribute('data-checkout-lane', view.selectedLane);
+    toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery);
+    const activeLaneBadge = document.getElementById('qw-active-lane-badge');
+    if (activeLaneBadge) {
+      activeLaneBadge.textContent = view.selectedLane === 'OC_SAP'
+        ? (isEs ? 'Carril activo: OC SAP / Crédito Corporativo' : 'Active lane: SAP PO / Corporate')
+        : (isEs ? 'Carril activo: Compra Directa CFDI 4.0' : 'Active lane: CFDI 4.0 Direct');
     }
-    const dossierTabs = document.querySelector('.dossier-tabs, [data-dossier-tabs]');
-    if (dossierTabs instanceof HTMLElement) {
-      dossierTabs.classList.toggle('hidden', !emptyState.showDossierTabs);
-      dossierTabs.hidden = !emptyState.showDossierTabs;
-    }
-    const headerThumb = document.querySelector('.workbench-header-photo');
-    if (headerThumb instanceof HTMLElement) {
-      headerThumb.classList.toggle('hidden', !emptyState.showHeaderThumb);
-      headerThumb.hidden = !emptyState.showHeaderThumb;
-    }
-    const cmuStrip = document.querySelector('#cmu-summary-strip, [data-cmu-strip]');
-    if (cmuStrip instanceof HTMLElement) {
-      cmuStrip.classList.toggle('hidden', !emptyState.showCmuStrip);
-      cmuStrip.hidden = !emptyState.showCmuStrip;
-    }
-    const fabWrap = document.getElementById('wb-fab-advance-wrap');
-    if (fabWrap) {
-      const needsFab = hasFabricacionItem(items);
-      fabWrap.classList.toggle('hidden', !needsFab);
-      fabWrap.hidden = !needsFab;
-    }
-    const isDesktop = Boolean(win?.matchMedia?.('(min-width: 960px)')?.matches);
-    if (isDesktop && hasAny) {
-      ['stage-specs-contact', 'stage-3'].forEach((id) => {
-        const panel = document.getElementById(id);
-        if (!panel) return;
-        panel.classList.remove('hidden');
-        panel.removeAttribute('hidden');
-      });
-    }
-    const step2TradeInWrap = document.getElementById('wb-step2-tradein-wrap');
-    if (step2TradeInWrap) {
-      const hasCoreSku = items.some((it) => String(it?.id || '').includes('005M') || String(it?.atomicCode || '').includes('DAM005'));
-      step2TradeInWrap.classList.toggle('hidden', !hasCoreSku);
-      step2TradeInWrap.hidden = !hasCoreSku;
-    }
+    toggleEl(document.getElementById('stage-specs-contact'), hasAny);
+    toggleEl(document.getElementById('stage-3'), hasAny);
+    toggleEl(document.getElementById('qw-dossier-disclosure'), emptyState.showDossierBody);
+    toggleEl(document.querySelector('.workbench-header-photo'), emptyState.showHeaderThumb);
+    toggleEl(document.querySelector('#cmu-summary-strip, [data-cmu-strip]'), emptyState.showCmuStrip);
+    toggleEl(document.getElementById('wb-fab-advance-wrap'), hasFabricacionItem(items));
+    toggleEl(document.getElementById('wb-step2-tradein-wrap'), items.some((it) => String(it?.id || '').includes('005M') || String(it?.atomicCode || '').includes('DAM005')));
   };
   syncFabricacionTerms();
   win?.addEventListener('smat:tray-updated', syncFabricacionTerms);

@@ -46,17 +46,17 @@ const categoryFilters = [
             {isEs ? cat.es : cat.en}
           </button>
         ))}
+        {projectOrderCount > 0 && (
+          <button
+            type="button"
+            class="smat-cat-filter-btn smat-cat-regime-btn"
+            data-regime-filter="ingenieria_proyecto"
+            aria-pressed="false"
+          >
+            {isEs ? `Bajo plano (${projectOrderCount})` : `Engineered (${projectOrderCount})`}
+          </button>
+        )}
       </div>
-      {projectOrderCount > 0 && (
-        <button
-          type="button"
-          class="smat-cat-filter-btn smat-cat-regime-btn"
-          data-regime-filter="ingenieria_proyecto"
-          aria-pressed="false"
-        >
-          {isEs ? `Solo Ingeniería y fabricación (${projectOrderCount})` : `Engineering & Fabrication only (${projectOrderCount})`}
-        </button>
-      )}
     </div>
     <span class="avenues-count-readout" id="catalog-visible-readout">
       {isEs ? 'Mostrando ' : 'Showing '}
@@ -137,19 +137,21 @@ const categoryFilters = [
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
     const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]'));
     const regimeBtn = document.querySelector<HTMLButtonElement>('[data-regime-filter]');
+    const localInput = document.getElementById('catalog-local-filter-input') as HTMLInputElement | null;
     const headerInput = document.getElementById('header-omnibox-input') as HTMLInputElement | null;
+    const filterInput = localInput || headerInput;
     const readout = document.getElementById('catalog-visible-readout');
     const countBadge = document.getElementById('catalog-visible-sku-count');
     const isEn = document.documentElement.lang === 'en';
     const initialQ = typeof window !== 'undefined' ? String(new URLSearchParams(window.location.search).get('q') || '').trim() : '';
-    if (initialQ && headerInput && !headerInput.value) {
-      headerInput.value = initialQ;
+    if (initialQ && filterInput && !filterInput.value) {
+      filterInput.value = initialQ;
     }
     let activeCat = 'all';
     let onlyProjectRegime = false;
 
     const applyFilter = () => {
-      const rawQuery = headerInput?.value || '';
+      const rawQuery = filterInput?.value || '';
       const tokens = String(rawQuery).trim().toLowerCase().split(/\s+/).filter(Boolean);
       let visible = 0;
       slots.forEach((slot) => {
@@ -197,9 +199,9 @@ const categoryFilters = [
       });
     }
 
-    if (headerInput && headerInput.dataset.openGridHeaderBound !== '1') {
-      headerInput.dataset.openGridHeaderBound = '1';
-      headerInput.addEventListener('input', applyFilter);
+    if (filterInput && filterInput.dataset.openGridFilterBound !== '1') {
+      filterInput.dataset.openGridFilterBound = '1';
+      filterInput.addEventListener('input', applyFilter);
     }
     if (initialQ) {
       applyFilter();
@@ -219,7 +221,7 @@ const categoryFilters = [
   @media (max-width: 767px) {
     .avenues-toolbar { gap: 0.4rem; margin-bottom: 0.55rem; }
     .avenues-filter-cluster { width: 100%; gap: 0.35rem; }
-    .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 0.1rem; }
+    .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 1.25rem 0.1rem 0; mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
     .avenues-filter-row::-webkit-scrollbar { display: none; }
   }
   @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }

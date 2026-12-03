@@ -20,9 +20,12 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     const astro = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
 
     assert.match(astro, /smat-slug-buybox-top-row/);
+    assert.match(astro, /data-pdp-specs-parity="1"/);
+    assert.equal((astro.match(/data-pdp-mass-badge/g) || []).length, 1);
     assert.match(css, /\.smat-slug-buybox-controls\s*\{[\s\S]*flex-direction:\s*column/);
     assert.match(css, /\.smat-slug-buybox-top-row\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*96px/);
     assert.match(css, /aspect-ratio:\s*4\s*\/\s*3/);
+    assert.equal(/\.smat-slug-specs-compact\s*\{\s*display:\s*none/i.test(css), false);
   });
 
   it('quick_checkout_Catalog.json y media_gallery_spec.json cumplen contrato V16 sin logos OEM ni flyers', () => {

@@ -52,6 +52,13 @@ export function initQuickOrderTray() {
   const g5Wrap = document.getElementById('smat-qtray-g5-wrap');
   const g5Toggle = /** @type {HTMLInputElement | null} */ (document.getElementById('smat-qtray-g5-advance'));
   let selectedLane = 'CAJA_CHICA_CFDI40';
+  try {
+    const savedLane = window.sessionStorage?.getItem('smat_checkout_lane_v1');
+    if (savedLane === 'OC_SAP' || savedLane === 'CAJA_CHICA_CFDI40') selectedLane = savedLane;
+  } catch (_e) { }
+  root.querySelectorAll('[data-qtray-lane]').forEach((b) => {
+    b.classList.toggle('is-active', b.getAttribute('data-qtray-lane') === selectedLane);
+  });
 
   /** @param {boolean} isHidden */
   function setDrawerHidden(isHidden) {
@@ -223,8 +230,12 @@ export function initQuickOrderTray() {
   closeBtn?.addEventListener('click', () => setDrawerHidden(true));
   root.querySelectorAll('[data-qtray-lane]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      selectedLane = btn.getAttribute('data-qtray-lane') || 'CAJA_CHICA_CFDI40';
+      selectedLane = btn.getAttribute('data-qtray-lane') === 'OC_SAP' ? 'OC_SAP' : 'CAJA_CHICA_CFDI40';
+      try {
+        window.sessionStorage?.setItem('smat_checkout_lane_v1', selectedLane);
+      } catch (_e) { }
       root.querySelectorAll('[data-qtray-lane]').forEach((b) => b.classList.toggle('is-active', b === btn));
+      window.dispatchEvent(new CustomEvent(SMAT_TRAY_UPDATE_EVENT));
       renderTray();
     });
   });

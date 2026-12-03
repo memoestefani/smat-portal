@@ -199,3 +199,14 @@ El sitio web de **SMAT Minerals (`smatminerals.com`)** está concebido como una 
   - Generador binario PDF 1.4 bit-a-bit determinista (sin `/CreationDate` mutable, `<= 16 KB` por ficha) compilando `46` PDFs indexables en `public/fichas/*.pdf` (`llms-full.txt v20.0`), enlazados directamente en el Buy Box en lugar de `#print` (`Δ Cowan = 0.00`) con respaldo A4 en `#slug-jrp-drawer`.
 - **Atribución *Zero-Cookie*, Automatización y Poda (`zeroCookieAttribution.js` + `.github/workflows/post-deploy-indexnow.yml` + `tools/seo_health_audit.mjs`):**
   - Purga `window.smatTrack`, `gtag` y `partytown`, sustituidos por `[SMAT-DGO | REF | SRC]` en memoria (`opt-in PUBLIC_CF_WEB_ANALYTICS_TOKEN`), disparo CI post-deploy `--live-sitemap` para IndexNow, `npm run seo:audit` 14/30d, `offsite_authority_runbook.json` y `ortho debris --strict = 0/0/0`.
+
+## 20. Actualización Arquitectónica `V21.0` — Storefront M&A *Working Backwards from Purchase* (`[ARB-SMAT-86]`)
+
+- **Aislamiento Efímero, Entrada Dual y Checkout 1-Pantalla (`SLICE-V21-A01..A16`):**
+  - Calculadoras verticales escriben en `ephemeralTelemetryStore.js` hasta confirmación explícita del usuario; `QuoteWizard.astro` elimina `#qw-stepper-bar` y encapsula recuperación vacía `#qw-empty-state-card`, carril activo `#qw-active-lane-badge` y vista adaptativa controlada por `deriveCheckoutViewState()` (`quoteWizardController.js`, `< 200 LOC`).
+  - Todas las verticales exponen primero su calculadora abierta (**Carril Needs-Based**) seguida de la tira directa hacia `/catalogo/` (**Carril Direct-Parameter**), eliminando el 75% vacío de `/flotacion/` vía `.smat-sf-card--horizontal`.
+  - Mobile PDP (`393px`) garantiza visibilidad de `.smat-slug-specs-compact` con `max-height: 205px` de galería, header sticky monopila `<= 56px` y tarjetas Gestalt sin `<select>`.
+- **Poda de Canales, Localización EN y Coherencia Institucional (`SLICE-V21-B01..B16`):**
+  - Retiro y eliminación de `SharePurchasing.astro` (`158/160` archivos dentro de `ortho.toml`), centralizando P&ID 9 Nodos en `CatalogFacetedIsland.astro`, `+ Cotizar` inline en `catalogOmniboxSearch.js` y filtrado local `#catalog-local-filter-input`.
+  - `/acuse/` oculta `#acuse-jrp-upsell-section` hasta existir folio confirmado; `Footer.astro` elimina SKU sueltos y `"Caché de campo lista"`; `requisitionTrayBus.js` localiza el Pasaporte B2B al inglés; `DiagnosticFailureCard.astro` prioriza diagrama técnico radial `Dr/Ds` para falla de flotación y flujo directo hacia compra; `/cobertura/` (`2×2` + corredor final ancho completo) y `/guias/[slug]/` (`2×2`) eliminan filas huérfanas.
+  - Compuertas `smat-gate` (`ux_and_css_layers.rs`, `security_and_leaks.rs`) y centinelas `ergos` (`SLICE-ERG-R73-01..03`, `[ARB-ERGOS-42]`) validan paridad móvil PDP, tarjeta Gestalt y fugas de copy en HTML compilado.
