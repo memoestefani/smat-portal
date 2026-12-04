@@ -472,3 +472,53 @@ export function generateSmatPartCode(data = {}) {
   if (roleLower.includes('revestimiento') || roleLower.includes('liner')) return `SMAT-PUMP-${pipeTag}-LINER`;
   return `SMAT-PUMP-${pipeTag}-WETKIT`;
 }
+
+/**
+ * Normalizador canonico SSOT (D-03 / SLICE-V24-A03) para unificar parametros URL heredados
+ * (?circuito=&equipo=, ?distrito=, ?sku=&serie=&mat=&qty=, ?privateList=1, ?tray=)
+ * antes de hidratar checkout o acuse sin dependencia de workbenchBus.
+ * @param {string} [searchStr='']
+ * @returns {{
+ *   circuit: string,
+ *   skuId: string | null,
+ *   atomicCode: string | null,
+ *   series: string | null,
+ *   material: string | null,
+ *   qty: number,
+ *   districtId: string | null,
+ *   privateMode: boolean,
+ *   privateCode: string | null,
+ *   trayToken: string | null,
+ *   laneHint: string | null,
+ *   hasContext: boolean,
+ * }}
+ */
+export function normalizeLegacyCheckoutQuery(searchStr = '') {
+  const raw = String(searchStr || (typeof window !== 'undefined' ? window.location?.search || '' : '')).trim();
+  const clean = raw.startsWith('?') ? raw.slice(1) : raw;
+  const params = new URLSearchParams(clean);
+  const parsed = parseUrlContextParams(clean);
+  const qtyRaw = Number(params.get('qty') || params.get('cantidad') || 1);
+  const qty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? Math.min(999, Math.round(qtyRaw)) : 1;
+  const privateCode = String(params.get('private_code') || '').trim() || null;
+  const privateMode = params.get('privateList') === '1' || params.get('modo') === 'privado' || Boolean(privateCode);
+  const trayToken = String(params.get('tray') || '').trim() || null;
+  const districtId = String(params.get('distrito') || params.get('mina') || '').trim() || null;
+  const laneHint = String(params.get('lane') || '').trim() || null;
+  const hasContext = Boolean(parsed.sku || parsed.codigo || parsed.circuito || privateMode || trayToken || districtId);
+
+  return {
+    circuit: parsed.circuito || 'bombeo',
+    skuId: parsed.sku || null,
+    atomicCode: parsed.codigo || null,
+    series: parsed.serie || null,
+    material: parsed.material || null,
+    qty,
+    districtId,
+    privateMode,
+    privateCode,
+    trayToken,
+    laneHint,
+    hasContext,
+  };
+}

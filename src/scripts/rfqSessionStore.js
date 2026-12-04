@@ -17,7 +17,7 @@ import {
   decodeRfqSharePayload,
   encodeRfqSharePayload,
 } from './rfqShareCodec.js';
-import { buildLineKey, normalizeCartLineItem } from './cartLineResolver.js';
+import { buildLineKey, normalizeCartLineItem, normalizeUnitWeightKg } from './cartLineResolver.js';
 export { EPHEMERAL_TELEMETRY_KEY };
 
 export const RFQ_SESSION_STORAGE_KEY = 'smat_rfq_session_v3';
@@ -370,6 +370,68 @@ export function loadEngineeringContextSnapshot() {
 }
 
 /**
+ * Determina si se deben suprimir folio y badges de despacho cuando no hay partidas ni URL.
+ * Consolidado desde emptyRequisitionGate.js en SLICE-V24-A02 (cero archivo redundante).
+ * @param {{ items?: any[] } | null | undefined} [trayState={}]
+ * @param {boolean} [hasUrlRequisition=false]
+ * @returns {boolean}
+ */
+export function shouldSuppressEmptyFolio(trayState = {}, hasUrlRequisition = false) {
+  if (hasUrlRequisition) return false;
+  const items = Array.isArray(trayState?.items) ? trayState.items : [];
+  return items.length === 0;
+}
+
+/**
+ * Resuelve de forma determinista el estado visual de arranque sin partidas.
+ * En V24 el Paso 01 del checkout permanece operable desde vacio (`D-05`).
+ * @param {{ items?: any[] } | null | undefined} [trayState={}]
+ * @param {'es'|'en'|string} [lang='es']
+ * @param {boolean} [hasUrlRequisition=false]
+ */
+export function resolveEmptyRequisitionViewState(trayState = {}, lang = 'es', hasUrlRequisition = false) {
+  const isEn = String(lang || 'es').toLowerCase() === 'en';
+  const isEmpty = shouldSuppressEmptyFolio(trayState, hasUrlRequisition);
+
+  return {
+    isEmpty,
+    showDossierTabs: !isEmpty,
+    showDossierBody: !isEmpty,
+    showHeaderThumb: !isEmpty,
+    showCmuStrip: false,
+    allowNextStep: !isEmpty,
+    emptyFolioLabel: '',
+    emptyStatusLabel: isEmpty
+      ? (isEn ? "You haven't generated a requisition yet" : 'Aún no has generado una requisición')
+      : '',
+  };
+}
+
+/**
+ * Fusiona dos partidas homologas de forma monotonica (join-semilattice null <= m):
+ * una masa null entrante jamas sobrescribe una masa conocida previa.
+ * @param {Record<string, any>} prev
+ * @param {Record<string, any>} incoming
+ * @returns {Record<string, any>}
+ */
+export function mergeCartLineItemsMonotonic(prev = {}, incoming = {}) {
+  const mergedWeight =
+    normalizeUnitWeightKg(incoming?.unitWeightKg ?? incoming?.weight_kg ?? incoming?.mass_kg) ??
+    normalizeUnitWeightKg(prev?.unitWeightKg ?? prev?.weight_kg ?? prev?.mass_kg);
+  const prevQty = Math.max(1, Math.min(999, Math.round(Number(prev?.qty) || 1)));
+  const incQty = Math.max(1, Math.min(999, Math.round(Number(incoming?.qty) || 1)));
+  return normalizeCartLineItem({
+    ...prev,
+    ...incoming,
+    size: String(incoming?.size || prev?.size || '').trim(),
+    material: String(incoming?.material || prev?.material || 'STD').trim() || 'STD',
+    variantId: String(incoming?.variantId || prev?.variantId || '').trim(),
+    unitWeightKg: mergedWeight,
+    qty: Math.min(999, prevQty + incQty),
+  }) || incoming;
+}
+
+/**
  * @param {Record<string, any>} [rawItem={}]
  */
 export function upsertSessionItem(rawItem = {}) {
@@ -377,7 +439,7 @@ export function upsertSessionItem(rawItem = {}) {
   if (!item) return loadRfqSession();
   const items = [...loadRfqSession().items];
   const idx = items.findIndex((i) => (i.lineKey || buildLineKey(i) || i.id) === item.lineKey);
-  if (idx >= 0) items[idx] = { ...items[idx], ...item, qty: Math.min(999, items[idx].qty + item.qty) };
+  if (idx >= 0) items[idx] = mergeCartLineItemsMonotonic(items[idx], item);
   else items.push(item);
   return saveRfqSession({ items });
 }

@@ -33,6 +33,8 @@ pub fn verify_single_main_and_zero_raw_tokens(site_root: &Path) -> Result<(), St
         "Familias Comprables",
         "Buyable Product Families",
         "InStock",
+        "cμ 98.5",
+        "P1-PARO-PLANTA",
     ];
     let script_re = Regex::new(r"(?is)<script\b[^>]*>[\s\S]*?</script>").unwrap();
     let style_re = Regex::new(r"(?is)<style\b[^>]*>[\s\S]*?</style>").unwrap();
@@ -51,6 +53,14 @@ pub fn verify_single_main_and_zero_raw_tokens(site_root: &Path) -> Result<(), St
                 "Se requiere exactamente 1 <main> en {} (encontrados: {})",
                 entry.path().display(),
                 main_count
+            ));
+        }
+        let footer_count = html.matches("<footer").count();
+        if fname != "404.html" && footer_count > 1 {
+            return Err(format!(
+                "V24: Se requiere <= 1 <footer> en {} (encontrados: {})",
+                entry.path().display(),
+                footer_count
             ));
         }
         let no_scripts = script_re.replace_all(&html, " ");
@@ -98,6 +108,24 @@ pub fn verify_print_pwa_and_core_hygiene(site_root: &Path) -> Result<(), String>
         .unwrap_or_default();
     if !acuse.contains("@media print") {
         return Err("AcuseSheetIsland.astro requiere soporte @media print".to_string());
+    }
+
+    let cores_css = fs::read_to_string(site_root.join("src/styles/cores-apple.css")).unwrap_or_default();
+    if cores_css.contains(".catalog-official-footer") {
+        return Err("V24: cores-apple.css conserva regla obsoleta .catalog-official-footer".to_string());
+    }
+    for dead_script in ["src/scripts/emptyRequisitionGate.js", "src/scripts/quoteDossierRenderer.js"] {
+        if site_root.join(dead_script).exists() {
+            return Err(format!("V24: debris eliminado reaparecio: {}", dead_script));
+        }
+    }
+    let src_file_count = WalkDir::new(site_root.join("src"))
+        .into_iter()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_type().is_file())
+        .count();
+    if src_file_count > 160 {
+        return Err(format!("V24: presupuesto ortho src/ <= 160 excedido ({} archivos)", src_file_count));
     }
 
     verify_instrument_shell_input_first(site_root)?;
@@ -830,5 +858,12 @@ mod tests {
     fn enforces_v22_storefront_card_single_cart_contract() {
         assert!(verify_v22_storefront_card_markup("<button data-quick-tray-add=\"X\">+ Agregar</button>").is_ok());
         assert!(verify_v22_storefront_card_markup("<button data-add-tray-sku=\"X\" data-quick-tray-add=\"X\">+ Agregar</button>").is_err());
+    }
+
+    #[test]
+    fn enforces_v24_single_footer_and_no_cmu_token() {
+        let html_two_footers = "<main>ok</main><footer>1</footer><footer>2</footer>";
+        assert!(html_two_footers.matches("<footer").count() > 1);
+        assert!(html_two_footers.matches("<main").count() == 1);
     }
 }

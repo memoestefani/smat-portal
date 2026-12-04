@@ -7,7 +7,32 @@
  * y resumen de masa/envío express para el carrito B2B de SMAT.
  */
 
-const EXPRESS_FREIGHT_LIMIT_KG = 450;
+/**
+ * Umbrales logisticos calibrados (INV-SMAT-SCI-40, Kranenburg 2007 / NIOSH 1993):
+ * <= 30 kg: Paqueteria Express; 30-150 kg: Tarima LTL; > 150 kg: Flete Dedicado con Grua.
+ */
+export const EXPRESS_FREIGHT_LIMIT_KG = 30;
+export const LTL_FREIGHT_LIMIT_KG = 150;
+
+/**
+ * Clasifica deterministicamente la banda de flete segun masa total conocida.
+ * @param {number} [totalKnownMassKg=0]
+ * @param {boolean} [hasUnknownMass=false]
+ * @returns {'EXPRESS-30KG' | 'LTL-TARIMA-POLIPASTO' | 'DEDICADO-GRUA' | 'POR_CONFIRMAR'}
+ */
+export function classifyFreightBand(totalKnownMassKg = 0, hasUnknownMass = false) {
+  const m = Number(totalKnownMassKg);
+  if (hasUnknownMass || !Number.isFinite(m) || m <= 0) {
+    return 'POR_CONFIRMAR';
+  }
+  if (m <= EXPRESS_FREIGHT_LIMIT_KG) {
+    return 'EXPRESS-30KG';
+  }
+  if (m <= LTL_FREIGHT_LIMIT_KG) {
+    return 'LTL-TARIMA-POLIPASTO';
+  }
+  return 'DEDICADO-GRUA';
+}
 
 /**
  * Carriles comerciales canónicos de cotización / requisición B2B (SSOT V22).
@@ -236,17 +261,50 @@ export function summarizeCartMassAndFreight(items = []) {
 
   const roundedMassKg = Math.round(totalKnownMassKg * 100) / 100;
   const hasUnknownMass = unknownCount > 0;
+  const freightBand = classifyFreightBand(roundedMassKg, hasUnknownMass);
   const showExpressFreightBadge =
     list.length > 0 &&
-    !hasUnknownMass &&
-    roundedMassKg > 0 &&
-    roundedMassKg <= EXPRESS_FREIGHT_LIMIT_KG;
+    freightBand === 'EXPRESS-30KG';
 
   return {
     totalKnownMassKg: roundedMassKg,
     knownCount,
     unknownCount,
     hasUnknownMass,
+    freightBand,
     showExpressFreightBadge,
   };
+}
+
+/**
+ * Formatea estado honesto de masa y flete para bandeja drawer o checkout sin duplicar lógica.
+ * @param {Array<Record<string, any>>} [items=[]]
+ * @param {{ isEs?: boolean, mode?: 'drawer' | 'checkout' }} [opts={}]
+ * @returns {string}
+ */
+export function formatMassFreightStatusText(items = [], opts = {}) {
+  const isEs = opts?.isEs !== false;
+  const mode = opts?.mode === 'drawer' ? 'drawer' : 'checkout';
+  if (!Array.isArray(items) || !items.length) {
+    if (mode === 'drawer') return isEs ? 'Compra directa CFDI 4.0 o OC SAP' : 'CFDI 4.0 Direct or SAP PO';
+    return isEs ? 'Sin partidas agregadas aún' : 'No line items added yet';
+  }
+  const m = summarizeCartMassAndFreight(items);
+  if (m.hasUnknownMass || m.freightBand === 'POR_CONFIRMAR') {
+    if (mode === 'drawer') return isEs ? 'Flete y peso total a confirmar en cotización' : 'Freight & total weight confirmed on quote';
+    return isEs ? 'Masa / flete por confirmar' : 'Mass / freight TBD';
+  }
+  if (m.freightBand === 'EXPRESS-30KG') {
+    return isEs
+      ? `Paquetería express (≤ 30 kg) · ${m.totalKnownMassKg} kg est.`
+      : `Express parcel (≤ 30 kg) · ${m.totalKnownMassKg} kg est.`;
+  }
+  if (m.freightBand === 'DEDICADO-GRUA') {
+    return isEs
+      ? `Flete dedicado con grúa (> 150 kg) · ${m.totalKnownMassKg} kg`
+      : `Dedicated crane freight (> 150 kg) · ${m.totalKnownMassKg} kg`;
+  }
+  return isEs
+    ? `Tarima LTL / polipasto (30–150 kg) · ${m.totalKnownMassKg} kg`
+    : `LTL pallet / hoist (30–150 kg) · ${m.totalKnownMassKg} kg`;
 }

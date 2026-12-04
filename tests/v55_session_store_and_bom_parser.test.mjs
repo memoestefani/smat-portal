@@ -12,8 +12,11 @@ import {
   isFieldUserDirty,
   loadRfqSession,
   markFieldUserDirty,
+  mergeCartLineItemsMonotonic,
+  resolveEmptyRequisitionViewState,
   savePrivatePartList,
   saveStationSnapshot,
+  shouldSuppressEmptyFolio,
   upsertSessionItem,
 } from '../src/scripts/rfqSessionStore.js';
 import {
@@ -32,15 +35,15 @@ import { ENGINE_SCHEMA_REGISTRY } from '../src/scripts/engineSchemaRegistry.js';
 import { getDomainRouteMode } from '../src/scripts/schemaRuntimeBinder.js';
 import { calculateThreeCupMarcyCycloneBalance } from '../src/scripts/slurryEngine.js';
 import {
-  resolveEmptyRequisitionViewState,
-  shouldSuppressEmptyFolio,
-} from '../src/scripts/emptyRequisitionGate.js';
-import {
+  EXPRESS_FREIGHT_LIMIT_KG,
+  LTL_FREIGHT_LIMIT_KG,
   buildLineKey,
   buildVariantUrl,
+  classifyFreightBand,
   normalizeUnitWeightKg,
   summarizeCartMassAndFreight,
 } from '../src/scripts/cartLineResolver.js';
+import { resolveCalculatedKitFromState } from '../src/scripts/verticalCalculatedKitResolver.js';
 import { addTrayItem, getTrayState, removeTrayItem, updateTrayItemQty } from '../src/scripts/requisitionTrayBus.js';
 
 function installStorageStub() {
@@ -190,7 +193,30 @@ test('SLICE-V18A-09/10: cartLineResolver separa variantes por talla/material, pr
   const knownSummary = summarizeCartMassAndFreight(remaining.items);
   assert.equal(knownSummary.hasUnknownMass, false);
   assert.equal(knownSummary.totalKnownMassKg, 54);
-  assert.equal(knownSummary.showExpressFreightBadge, true);
+  assert.equal(knownSummary.freightBand, 'LTL-TARIMA-POLIPASTO');
+  assert.equal(knownSummary.showExpressFreightBadge, false, '54 kg supera el limite fisico de 30 kg Express (INV-SMAT-SCI-40)');
+
+  // SLICE-V24-A01/A02: fronteras fisicas 30 kg / 150 kg, fusion monotonica y kits calculados con masa SSOT
+  assert.equal(EXPRESS_FREIGHT_LIMIT_KG, 30);
+  assert.equal(LTL_FREIGHT_LIMIT_KG, 150);
+  assert.equal(classifyFreightBand(29.9, false), 'EXPRESS-30KG');
+  assert.equal(classifyFreightBand(30.0, false), 'EXPRESS-30KG');
+  assert.equal(classifyFreightBand(30.1, false), 'LTL-TARIMA-POLIPASTO');
+  assert.equal(classifyFreightBand(150.0, false), 'LTL-TARIMA-POLIPASTO');
+  assert.equal(classifyFreightBand(150.1, false), 'DEDICADO-GRUA');
+  assert.equal(classifyFreightBand(245.0, false), 'DEDICADO-GRUA');
+  assert.equal(classifyFreightBand(12.0, true), 'POR_CONFIRMAR');
+
+  clearRfqSession();
+  addTrayItem({ skuId: 'SMAT-PUMP-WETKIT-554', size: '6x4', material: 'A05', unitWeightKg: 245, qty: 1 });
+  addTrayItem({ skuId: 'SMAT-PUMP-WETKIT-554', size: '6x4', material: 'A05', unitWeightKg: null, qty: 1 });
+  const wetkitMerged = getTrayState().items.find((i) => i.lineKey === 'SMAT-PUMP-WETKIT-554::6X4::A05');
+  assert.equal(wetkitMerged.qty, 2);
+  assert.equal(wetkitMerged.unitWeightKg, 245, 'Fusión monótona: null entrante jamás borra 245 kg conocidos');
+  assert.equal(mergeCartLineItemsMonotonic({ skuId: 'X', qty: 1, unitWeightKg: 245 }, { skuId: 'X', qty: 1, unitWeightKg: null }).unitWeightKg, 245);
+
+  const pumpKit6x4 = resolveCalculatedKitFromState('bombeo', { pipeSeries: '6x4', materialKey: 'A05' }, 'es');
+  assert.equal(pumpKit6x4.items[0].unitWeightKg, 245, 'Kit calculado 6x4 debe conservar masa SSOT real de 245 kg');
 
   const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   for (const relBridge of [

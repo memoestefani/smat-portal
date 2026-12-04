@@ -118,14 +118,12 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
     const matchCompact = compactQuery.length >= 3 && (blobCompact.includes(compactQuery) || expandedCompact.some((ex) => ex.length >= 4 && blobCompact.includes(ex)));
     if (matchTokens || matchCompact) {
       seenKey.add(sku.id);
-      const bilingTitle = isEn
-        ? `${sku.title_en} · (${sku.short_title_es || sku.title_es})`
-        : `${sku.title_es} · (${sku.short_title_en || sku.title_en})`;
+      const activeTitle = isEn ? sku.title_en : sku.title_es;
       const isFixedUnit = sku.purchase_mode === 'fixed_unit';
       ranked.push({
         kind: 'sku',
         code: sku.id,
-        title: bilingTitle,
+        title: activeTitle,
         titleEs: sku.title_es,
         titleEn: sku.title_en,
         href,
@@ -240,6 +238,9 @@ function bindOmniboxInstance(opts = {}) {
           link.appendChild(thumbEl);
         }
 
+        const metaWrap = doc.createElement('span');
+        metaWrap.className = 'home-omnibox-meta';
+
         const codeBadge = doc.createElement('span');
         codeBadge.className = 'home-omnibox-code';
         codeBadge.textContent = item.code;
@@ -253,8 +254,9 @@ function bindOmniboxInstance(opts = {}) {
         textWrap.appendChild(titleEl);
         textWrap.appendChild(subEl);
 
-        link.appendChild(codeBadge);
-        link.appendChild(textWrap);
+        metaWrap.appendChild(codeBadge);
+        metaWrap.appendChild(textWrap);
+        link.appendChild(metaWrap);
         row.appendChild(link);
 
         if (item.buyMode === 'fixed_unit') {
@@ -292,6 +294,15 @@ function bindOmniboxInstance(opts = {}) {
         nodes.push(row);
       }
     }
+
+    const stickyPrivate = doc.createElement('a');
+    stickyPrivate.className = 'home-omnibox-sticky-private';
+    stickyPrivate.setAttribute('data-omnibox-sticky-private', '1');
+    stickyPrivate.href = `${isEn ? '/en/quote/' : '/cotizar/'}?privateList=1#rfq`;
+    stickyPrivate.textContent = isEn
+      ? 'Have an Excel/SAP list? Paste codes here →'
+      : '¿Traes lista Excel/SAP? Pegar códigos aquí →';
+    nodes.push(stickyPrivate);
 
     resultsBox.replaceChildren(...nodes);
     resultsBox.hidden = false;

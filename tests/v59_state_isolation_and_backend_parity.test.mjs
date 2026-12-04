@@ -11,6 +11,7 @@ import {
 } from '../src/scripts/rfqSessionStore.js';
 import { EPHEMERAL_TELEMETRY_KEY } from '../src/scripts/ephemeralTelemetryStore.js';
 import { resolveDomainMaterialSpec } from '../src/scripts/domainMaterialSpecResolver.js';
+import { normalizeLegacyCheckoutQuery } from '../src/scripts/urlContextAndPartCodeParser.js';
 import { buildAcuseViewModel } from '../src/scripts/acuseSheetController.js';
 import { commitVerticalSimulation } from '../src/scripts/verticalStateAndCtaSyncBridge.js';
 import { calculateMarcyScaleReading } from '../src/scripts/tribologyAndCompatibilityEngine.js';
@@ -134,4 +135,12 @@ test('D5..D11-V59 (4 & 5): Paridad Backend->Schema, Rayos X Opt-In, Marcy 45.0% 
 
   const globalCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
   assert.match(globalCss, /\.smat-inputs-2col\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, 'Mobile-first 1 columna base en .smat-inputs-2col');
+
+  const normUrl = normalizeLegacyCheckoutQuery('?circuito=bombeo&sku=SMAT-PUMP-WETKIT-554&serie=6x4&mat=A05&qty=2&distrito=dgo');
+  assert.equal(normUrl.circuit, 'bombeo');
+  assert.equal(normUrl.skuId, 'SMAT-PUMP-WETKIT-554');
+  assert.equal(normUrl.series, '6x4');
+  assert.equal(normUrl.material, 'A05');
+  assert.equal(normUrl.qty, 2);
+  assert.equal(normUrl.districtId, 'dgo');
 });

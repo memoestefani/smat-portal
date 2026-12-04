@@ -1,0 +1,267 @@
+import { describe, it, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { searchBilingualCatalogMatches } from '../src/scripts/catalogOmniboxSearch.js';
+import {
+  CHECKOUT_LANES,
+  EXPRESS_FREIGHT_LIMIT_KG,
+  LTL_FREIGHT_LIMIT_KG,
+  classifyFreightBand,
+  formatMassFreightStatusText,
+  normalizeCheckoutLane,
+  summarizeCartMassAndFreight,
+} from '../src/scripts/cartLineResolver.js';
+import { resolveVariantProjection, validateCoupledSkuForVariant } from '../src/scripts/variantConstraintEngine.js';
+import { resolveCalculatedKitFromState } from '../src/scripts/verticalCalculatedKitResolver.js';
+import {
+  buildShareableRfqUrl,
+  clearRfqSession,
+  loadRfqSession,
+  mergeCartLineItemsMonotonic,
+  resolveEmptyRequisitionViewState,
+  saveRfqSession,
+} from '../src/scripts/rfqSessionStore.js';
+import { addTrayItem, clearTray, getTrayState } from '../src/scripts/requisitionTrayBus.js';
+import { normalizeLegacyCheckoutQuery } from '../src/scripts/urlContextAndPartCodeParser.js';
+import { buildAcuseViewModel, formatAcuseTrayRowHtml } from '../src/scripts/acuseProjectionHelpers.js';
+import { dispatchLeadWebhookAsync } from '../src/scripts/leadWebhookTransport.js';
+import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE_ROOT = path.resolve(__dirname, '..');
+
+function readSiteFile(rel) {
+  return fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
+}
+
+function installBrowserMocks() {
+  const ls = new Map();
+  const ss = new Map();
+  globalThis.window = globalThis.window || {};
+  globalThis.window.location = { pathname: '/cotizar/', search: '', href: 'https://smatminerals.com/cotizar/' };
+  globalThis.window.dispatchEvent = () => true;
+  globalThis.window.addEventListener = () => {};
+  globalThis.CustomEvent = class CustomEvent {
+    constructor(type, init = {}) {
+      this.type = type;
+      this.detail = init.detail;
+    }
+  };
+  globalThis.window.localStorage = {
+    getItem: (k) => (ls.has(k) ? ls.get(k) : null),
+    setItem: (k, v) => ls.set(k, String(v)),
+    removeItem: (k) => ls.delete(k),
+  };
+  globalThis.window.sessionStorage = {
+    getItem: (k) => (ss.has(k) ? ss.get(k) : null),
+    setItem: (k, v) => ss.set(k, String(v)),
+    removeItem: (k) => ss.delete(k),
+  };
+}
+
+describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)', () => {
+  beforeEach(() => {
+    installBrowserMocks();
+    clearRfqSession();
+    clearTray();
+  });
+
+  // Persona 1: Jefe de Mantenimiento Urgente (Búsqueda rápida -> Buy Box lazy -> Carrito)
+  it('P1-S1: Omnibox mono-idioma ES/EN + liga fija Excel/SAP sin títulos duplicados', () => {
+    const resEs = searchBilingualCatalogMatches('impulsor', 'es');
+    assert.ok(resEs.items.length >= 1);
+    assert.ok(resEs.items[0].title && !resEs.items[0].title.includes('Slurry Pump'));
+    const headerSrc = readSiteFile('src/components/Header.astro');
+    assert.ok(headerSrc.includes('mobile-nav-group-label'));
+    const omniboxSrc = readSiteFile('src/scripts/catalogOmniboxSearch.js');
+    assert.ok(omniboxSrc.includes('data-omnibox-sticky-private'));
+  });
+
+  it('P1-S2: PDP Buy Box carga slurryEngine lazy via dynamic import y bloquea SiC en 8x6', () => {
+    const ctrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
+    assert.match(ctrlSrc, /await import\(['"]\.\/slurryEngine\.js['"]\)/);
+    const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
+    const proj = resolveVariantProjection(imp, '8x6', 'SiC', 'es');
+    assert.equal(proj.blockedMaterials.includes('SIC'), true);
+    assert.notEqual(proj.material, 'SiC');
+  });
+
+  it('P1-S3: Validación estricta coupledSku en Buy Box sincroniza talla/material compatibles', () => {
+    const checkOk = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, { id: 'SMAT-PUMP-TB-083', variant_matrix: { sizes: ['3x2', '4x3', '6x4', '8x6'], materials: ['A05', 'R55'] }, default_material: 'A05' }, '6x4', 'A05', 'es');
+    assert.equal(checkOk.valid, true);
+    const checkBad = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, { id: 'SMAT-PUMP-TB-083', variant_matrix: { sizes: ['3x2', '4x3', '6x4', '8x6'], materials: ['A05', 'R55'] }, default_material: 'A05' }, '6x4', 'SiC', 'es');
+    assert.equal(checkBad.valid, false);
+    assert.equal(checkBad.compatibleMaterial, 'A05');
+  });
+
+  // Persona 2: Comprador Corporativo SAP / CFDI (/cotizar/ vacío -> Popover CFDI -> /acuse/)
+  it('P2-S4: /cotizar/ vacío permite captura directa de contacto y lista privada sin bloqueo', () => {
+    const empty = resolveEmptyRequisitionViewState({ items: [] }, 'es', false);
+    assert.equal(empty.isEmpty, true);
+    assert.equal(empty.emptyFolioLabel, '');
+    const qwCtrlSrc = readSiteFile('src/scripts/quoteWizardController.js');
+    assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-specs-contact'), true)"));
+    assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-3'), true)"));
+    const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
+    assert.ok(qwSrc.includes('id="qw-cfdi-popover-btn"'));
+    assert.ok(qwSrc.includes('id="qw-cfdi-popover"'));
+    assert.ok(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'));
+  });
+
+  it('P2-S5: Dossier derecho funciona como Resumen SSOT sin duplicar WhatsApp ni cμ 98.5', () => {
+    const dossierSrc = readSiteFile('src/components/LiveEngineeringDossier.astro');
+    assert.equal(dossierSrc.includes('wb-whatsapp-btn'), false);
+    assert.equal(dossierSrc.includes('cμ 98.5'), false);
+    assert.ok(dossierSrc.includes('id="btn-share-purchasing-link"'));
+  });
+
+  it('P2-S6: /acuse/ vacío suprime falso banner stock y cero undefined en filas SAP', () => {
+    const vmEmpty = buildAcuseViewModel({ items: [], searchStr: '', isEn: false });
+    assert.equal(vmEmpty.isEmptyRequisition, true);
+    assert.equal(vmEmpty.hideEmptyGuide, false);
+    const rowHtml = formatAcuseTrayRowHtml({ id: 'SMAT-PUMP-IMP-AH', size: '6x4', material: 'A05', qty: 1 }, { reorderWindowDays: 90 }, 'OC_SAP', false);
+    assert.equal(rowHtml.includes('undefined'), false);
+    assert.equal(vmEmpty.folio, '');
+  });
+
+  // Persona 3: Superintendente de Planta (Lote 5-5-4 + Retículo monótono + Ley Flete 30/150 kg)
+  it('P3-S7: Ley logística 30/150 kg clasifica exactamente fronteras EXPRESS / LTL / CRANE / TBD', () => {
+    assert.equal(EXPRESS_FREIGHT_LIMIT_KG, 30);
+    assert.equal(LTL_FREIGHT_LIMIT_KG, 150);
+    assert.equal(classifyFreightBand(30, false), 'EXPRESS-30KG');
+    assert.equal(classifyFreightBand(30.1, false), 'LTL-TARIMA-POLIPASTO');
+    assert.equal(classifyFreightBand(150, false), 'LTL-TARIMA-POLIPASTO');
+    assert.equal(classifyFreightBand(150.1, false), 'DEDICADO-GRUA');
+    assert.equal(classifyFreightBand(245, false), 'DEDICADO-GRUA');
+    assert.equal(classifyFreightBand(20, true), 'POR_CONFIRMAR');
+  });
+
+  it('P3-S8: Retículo monótono preserva masa 245 kg ante fusión nula desde calculadores', () => {
+    const kit = resolveCalculatedKitFromState('bombeo', { pipeSeries: '6x4', d80Microns: 450, materialKey: 'A05' }, 'es');
+    assert.equal(kit.items[0].unitWeightKg, 245);
+    const merged = mergeCartLineItemsMonotonic(
+      { skuId: 'SMAT-PUMP-WETKIT-554', size: '6x4', material: 'A05', unitWeightKg: 245, qty: 1 },
+      { skuId: 'SMAT-PUMP-WETKIT-554', size: '6x4', material: 'A05', unitWeightKg: null, qty: 1 }
+    );
+    assert.equal(merged.unitWeightKg, 245);
+    assert.equal(merged.qty, 2);
+  });
+
+  it('P3-S9: Buy Box AH permite conmutar inline Pieza suelta vs Lote 5-5-4 y masa nunca muestra Express >30 kg', () => {
+    const buyboxSrc = readSiteFile('src/components/ProductBuyBox.astro');
+    assert.ok(buyboxSrc.includes('data-pdp-bundle-select'));
+    assert.ok(buyboxSrc.includes('lot_554'));
+    const txt = formatMassFreightStatusText([{ skuId: 'SMAT-PUMP-WETKIT-554', unitWeightKg: 245, qty: 1 }], { isEs: true, mode: 'drawer' });
+    assert.equal(txt.includes('express'), false);
+    assert.ok(txt.includes('245 kg'));
+  });
+
+  // Persona 4: Ingeniero de Mantenimiento Circular (Core Trade-In 005M -22%)
+  it('P4-S10: Cartucho 005M ofrece selector inline Nuevo vs Casco -22% sin perder estado en Bandeja', () => {
+    const buyboxSrc = readSiteFile('src/components/ProductBuyBox.astro');
+    assert.ok(buyboxSrc.includes('data-pdp-condition-select'));
+    addTrayItem({ skuId: 'SMAT-PUMP-BRG-005M', size: 'E', material: 'SAE4140', unitWeightKg: 62, qty: 1 });
+    saveRfqSession({ items: getTrayState().items, coreReturnEnabled: true });
+    const sess = loadRfqSession();
+    assert.equal(sess.items.length, 1);
+    assert.equal(sess.coreReturnEnabled, true);
+  });
+
+  it('P4-S11: Resumen masa en bandeja 62 kg clasifica Tarima LTL y no borra partidas al toggle coreReturn', () => {
+    const sum = summarizeCartMassAndFreight([{ skuId: 'SMAT-PUMP-BRG-005M', unitWeightKg: 62, qty: 1 }]);
+    assert.equal(sum.freightBand, 'LTL-TARIMA-POLIPASTO');
+    assert.equal(sum.showExpressFreightBadge, false);
+  });
+
+  // Persona 5: Director de Planta USA (Paridad completa EN)
+  it('P5-S12: /en/quote/ y /en/thank-you/ mantienen carril EXPORT_USD y cero texto heredado roto', () => {
+    assert.equal(normalizeCheckoutLane('', 'en'), CHECKOUT_LANES.EXPORT_USD);
+    const enQuoteSrc = readSiteFile('src/pages/en/quote.astro');
+    assert.equal(enQuoteSrc.includes('quote-route-banner'), false);
+    const vmEn = buildAcuseViewModel({
+      items: [{ id: 'SMAT-PUMP-IMP-AH', size: '6x4', material: 'A05', qty: 1, unitWeightKg: 68 }],
+      folioParam: 'SMAT-EN-1',
+      locale: 'en',
+    });
+    assert.equal(vmEn.isEmptyRequisition, false);
+    assert.equal(vmEn.folio, 'SMAT-EN-1');
+  });
+
+  it('P5-S13: Shareable RFQ URL codifica sesion v3 y las 5 verticales A+ mantienen vitrina 4 SKUs antes del calculador', () => {
+    addTrayItem({ skuId: 'SMAT-FLOT-MECH-18SP', size: '100ft', material: 'PU', unitWeightKg: 195, qty: 1 });
+    const shareUrl = buildShareableRfqUrl({ lang: 'en' });
+    assert.ok(shareUrl.includes('/en/quote/'));
+    assert.ok(shareUrl.includes('rfq_v3='));
+    for (const rel of [
+      'src/components/islands/PumpingHubIsland.astro',
+      'src/components/islands/CycloneScreenIsland.astro',
+      'src/components/islands/FiltrationCalculatorIsland.astro',
+      'src/components/islands/ProcessControlIsland.astro',
+    ]) {
+      assert.ok(readSiteFile(rel).includes('.slice(0, 4)'), `${rel} debe limitar vitrina A+ a 4 SKUs`);
+    }
+  });
+
+  // Persona 6: Resiliencia de Red, Transporte Outbox, Diagnóstico y Home/Catálogo/Móvil
+  it('P6-S14: Outbox transport maneja mocks HTTP 200, 500, timeout y offline sin pérdida', async () => {
+    const origFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = async () => new Response(JSON.stringify({ ok: true, id: 'ok-200' }), { status: 200 });
+      const ok = await dispatchLeadWebhookAsync({ folio: 'SMAT-200', email: 'qa@mina.mx' }, 'k-200', 'https://hooks.smatminerals.com/lead');
+      assert.equal(ok.dispatched, true);
+      assert.equal(ok.httpStatus, 200);
+
+      globalThis.fetch = async () => new Response('Server error', { status: 500 });
+      const fail500 = await dispatchLeadWebhookAsync({ folio: 'SMAT-500', email: 'qa@mina.mx' }, 'k-500', 'https://hooks.smatminerals.com/lead');
+      assert.equal(fail500.dispatched, false);
+      assert.equal(fail500.httpStatus, 500);
+
+      globalThis.fetch = async () => { throw new Error('AbortError timeout'); };
+      const timeout = await dispatchLeadWebhookAsync({ folio: 'SMAT-TO', email: 'qa@mina.mx' }, 'k-to', 'https://hooks.smatminerals.com/lead');
+      assert.equal(timeout.dispatched, false);
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
+
+  it('P6-S15: URL legacy normalizer rescata ?circuito=&sku=&mat=&qty= sin romper checkout vacío', () => {
+    const norm = normalizeLegacyCheckoutQuery('?circuito=flotacion&sku=SMAT-FLOT-MECH-18SP&serie=100ft&mat=PU&qty=2');
+    assert.equal(norm.circuit, 'flotacion');
+    assert.equal(norm.skuId, 'SMAT-FLOT-MECH-18SP');
+    const view = deriveCheckoutViewState({ items: [], privatePartList: [], allowDirectPrivate: false });
+    assert.equal(view.showCheckoutPanels, true);
+  });
+
+  it('P6-S16: Bandeja móvil <= 520px fuerza fila única - / qty / + / × y comparte a Compras', () => {
+    const qtrayCss = readSiteFile('src/components/QuickOrderTray.astro');
+    assert.ok(qtrayCss.includes('smat-qtray-share-btn'));
+    const lineRendererCss = readSiteFile('src/styles/global.css');
+    assert.ok(lineRendererCss.includes('header-omnibox-results'));
+  });
+
+  it('P6-S17: Home 8 cards, tarjeta singular "1 talla", 1 footer en /catalogo/ y P&ID promovido', () => {
+    const home = readSiteFile('src/components/islands/HomeLandingIsland.astro');
+    assert.ok(home.includes("'SMAT-LAB-MARCY-1000'"));
+    const card = readSiteFile('src/components/ProductStorefrontCard.astro');
+    assert.equal(card.includes('tallas ·'), false);
+    assert.ok(card.includes('smat-sf-quick-pills'));
+    assert.equal(readSiteFile('src/components/islands/CatalogFacetedIsland.astro').includes('<footer'), false);
+    assert.ok(readSiteFile('src/pages/nosotros.astro').includes('<section class="smat-mb-md" id="catalog-circuit-navigator-drawer"'));
+  });
+
+  it('P6-S18: Diagnóstico usa foto real 18sp-v2.webp y ruta obligatoria a ficha en multi-talla sin + Agregar ciego', () => {
+    const diagJson = JSON.parse(readSiteFile('data/diagnostics.json'));
+    const flot = diagJson.diagnostics.find((d) => d.id === 'rotor_flotacion');
+    assert.equal(flot.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
+    assert.equal(flot.media_kind, undefined);
+    const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
+    assert.ok(diagCard.includes('data-diag-configure-required'));
+    assert.ok(diagCard.includes('#slug-size-select'));
+    assert.equal(diagCard.includes('data-diag-size-select'), false);
+    assert.ok(readSiteFile('src/components/DiagnosticsHub.astro').includes('data-diag-private-fallback'));
+  });
+});

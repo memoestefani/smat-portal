@@ -110,5 +110,17 @@ describe('V22 Wave A — Purchase-First Storefront, Cart Integrity & Checkout', 
     assert.equal(directPrivView.hasAny, true);
     assert.equal(directPrivView.showEmptyRecovery, false);
     assert.equal(directPrivView.showCheckoutPanels, true);
+
+    const homeSrc = readSiteFile('src/components/islands/HomeLandingIsland.astro');
+    const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
+    assert.match(homeSrc, /const featuredIds = \[[\s\S]*?'SMAT-LAB-MARCY-1000'/);
+    assert.equal((homeSrc.match(/Envío directo desde Durango/g) || []).length, 1);
+    assert.equal(cardSrc.includes('tallas ·'), false, 'ProductStorefrontCard no debe mostrar "1 tallas"');
+    assert.ok(cardSrc.includes('smat-arrow-nowrap'));
+    assert.equal(catIsland.includes('catalog-official-footer'), false, 'CatalogFacetedIsland no debe duplicar <footer>');
+    assert.ok(catIsland.includes('data-pid-discovery-link'));
+    const footerSrc = readSiteFile('src/components/Footer.astro');
+    assert.equal((footerSrc.match(/href=\{isEs \? '\/garantia\/'/g) || []).length, 1);
+    assert.equal((footerSrc.match(/href=\{isEs \? '\/contacto\/'/g) || []).length, 1);
   });
 });

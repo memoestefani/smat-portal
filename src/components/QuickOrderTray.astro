@@ -72,23 +72,29 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 
     <div class="smat-qtray-actions">
       <a id="smat-qtray-pdf-link" data-qtray-pdf-btn href={quoteHref} class="smat-qtray-wa-btn smat-buy-cta">
-        {isEs ? 'Ir al cotizador y confirmar →' : 'Proceed to quote checkout →'}
+        {isEs ? 'Ir a confirmar solicitud →' : 'Proceed to confirm request →'}
       </a>
-      <a
-        id="smat-qtray-wa-link"
-        href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20desde%20mi%20bandeja%20web."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="smat-qtray-pdf-btn"
-      >
-        {isEs ? 'Enviar lista por WhatsApp' : 'Send List via WhatsApp'}
-      </a>
+      <button type="button" id="smat-qtray-share-btn" class="smat-qtray-share-btn">
+        {isEs ? 'Compartir enlace a Compras' : 'Share link to Purchasing'}
+      </button>
       <div class="smat-qtray-subactions">
+        <button type="button" id="smat-qtray-continue-btn" class="smat-qtray-text-btn">
+          {isEs ? 'Seguir agregando' : 'Continue adding'}
+        </button>
+        <a
+          id="smat-qtray-wa-link"
+          href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20desde%20mi%20bandeja%20web."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="smat-qtray-text-link"
+        >
+          {isEs ? 'WhatsApp' : 'WhatsApp'}
+        </a>
         <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="smat-qtray-text-link">
-          {isEs ? 'Lista privada (Excel / SAP)' : 'Private list (Excel / SAP)'}
+          {isEs ? 'Lista Excel / SAP' : 'Excel / SAP list'}
         </a>
         <button type="button" id="smat-qtray-clear-btn" class="smat-qtray-text-btn hidden" hidden>
-          {isEs ? 'Vaciar bandeja' : 'Clear tray'}
+          {isEs ? 'Vaciar' : 'Clear'}
         </button>
       </div>
     </div>
@@ -145,13 +151,20 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
     .smat-qtray-tradein-label { display: flex; align-items: center; min-height: 48px; gap: 0.55rem; cursor: pointer; }
     .smat-qtray-tradein-note { display: block; font-size: 0.68rem; color: #064e3b; }
     .smat-qtray-actions { display: flex; flex-direction: column; gap: 0.45rem; flex-shrink: 0; }
-    .smat-qtray-subactions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.2rem; }
-    .smat-qtray-text-link, .smat-qtray-text-btn { font-size: 0.76rem; font-weight: 700; color: #334155; background: transparent; border: none; text-decoration: underline; cursor: pointer; min-height: 48px; padding: 0.25rem 0.45rem; display: inline-flex; align-items: center; }
-    .smat-qtray-wa-btn, .smat-qtray-pdf-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 0.55rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .smat-qtray-subactions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; padding-top: 0.2rem; }
+    .smat-qtray-text-link, .smat-qtray-text-btn { font-size: 0.76rem; font-weight: 700; color: #334155; background: transparent; border: none; text-decoration: underline; cursor: pointer; min-height: 48px; min-width: 48px; padding: 0.25rem 0.45rem; display: inline-flex; align-items: center; }
+    .smat-qtray-wa-btn, .smat-qtray-pdf-btn, .smat-qtray-share-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; padding: 0.55rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .smat-qtray-wa-btn { background: #7c2d12; color: #ffffff; border: 1px solid #431407; }
+    .smat-qtray-share-btn { background: #f8fafc; color: #0f172a; border: 1px solid #475569; }
     .smat-qtray-pdf-btn { background: #065f46; color: #ffffff; border: 1px solid #064e3b; }
-    .smat-qtray-item-controls { display: inline-flex; align-items: center; gap: 0.25rem; }
-    :global(.smat-qtray-qty-btn) { min-width: 48px; min-height: 48px; padding: 0.25rem 0.55rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    :global(.smat-qtray-item-controls) { display: inline-flex; flex-direction: row; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+    :global(.smat-qtray-qty-btn) { min-width: 48px; min-height: 48px; padding: 0.25rem 0.5rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    @media (max-width: 520px) {
+      :global(.smat-qtray-item-row) { flex-direction: column; align-items: stretch; gap: 0.45rem; }
+      :global(.smat-qtray-item-name) { max-width: 100%; white-space: normal; }
+      :global(.smat-qtray-item-controls) { display: grid; grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px; align-items: center; justify-items: center; width: 100%; gap: 0.35rem; }
+      :global(.smat-qtray-item-controls .smat-qtray-qty-btn) { width: 100%; min-width: 48px; min-height: 48px; }
+    }
     @media (max-width: 768px) {
       .smat-qtray-dialog {
         inset: auto 0 0 0;

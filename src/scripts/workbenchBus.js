@@ -193,7 +193,7 @@ function normalizeWorkbenchStateV2(partial = {}) {
   normalized.cycloneCircuit = { feedSg: Number(rawCyc.feedSg ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.feedSg) || 1.35, underflowSg: Number(rawCyc.underflowSg ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.underflowSg) || 1.82, overflowSg: Number(rawCyc.overflowSg ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.overflowSg) || 1.15, apexMm: Number(rawCyc.apexMm ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.apexMm) || 50, vortexMm: Number(rawCyc.vortexMm ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.vortexMm) || 100, d50cMicrons: Number(rawCyc.d50cMicrons ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.d50cMicrons) || 74, solidsRecoveryPct: Number(rawCyc.solidsRecoveryPct ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.solidsRecoveryPct) || 84.2, ropingRisk: Boolean(rawCyc.ropingRisk ?? DEFAULT_WORKBENCH_STATE_V2.cycloneCircuit.ropingRisk) };
   return normalized;
 }
-export const workbenchStateLens = Object.freeze({
+const workbenchStateLens = Object.freeze({
   get(state) {
     return normalizeWorkbenchStateV2(state);
   },
@@ -294,7 +294,7 @@ export const workbenchStateLens = Object.freeze({
     });
   }
 });
-export function saveWorkbenchSession(state = {}) {
+function saveWorkbenchSession(state = {}) {
   if (typeof window === 'undefined') return null;
   try {
     const existing = loadWorkbenchSession() || {};
@@ -320,7 +320,7 @@ export function saveWorkbenchSession(state = {}) {
     return null;
   }
 }
-export function loadWorkbenchSession() {
+function loadWorkbenchSession() {
   if (typeof window === 'undefined') return null;
   try {
     const sess = loadRfqSession();

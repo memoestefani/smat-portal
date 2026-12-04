@@ -62,6 +62,11 @@ test('SLICE-I18N-01/02/04: SSOT data/i18n_routes.json alimenta BaseLayout, sitem
 
   const omniboxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/catalogOmniboxSearch.js'), 'utf8');
   assert.ok(omniboxSrc.includes('data-omnibox-add-sku'), 'Omnibox debe permitir + Cotizar inline en resultados');
+  assert.equal(omniboxSrc.includes('bilingTitle'), false, 'SLICE-V24-A10: Omnibox no debe concatenar titulos ES+EN en una misma fila');
+  assert.ok(omniboxSrc.includes('data-omnibox-sticky-private'), 'SLICE-V24-A10: Omnibox debe fijar acceso rapido a lista Excel/SAP');
+
+  const hdrGroupSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Header.astro'), 'utf8');
+  assert.ok(hdrGroupSrc.includes('1. Comprar') && hdrGroupSrc.includes('2. Asistentes por Circuito') && hdrGroupSrc.includes('3. Planta y Alta SAT'));
 });
 
 test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePath}, scroll y preservacion ?q=/#hash sin localStorage', () => {

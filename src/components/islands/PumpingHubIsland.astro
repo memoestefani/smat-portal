@@ -48,10 +48,23 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
             </a>
           </div>
           <div class="smat-sf-grid smat-vertical-shelf-1row">
-            {pumpingSkus.map((sku, idx) => (
+            {pumpingSkus.slice(0, 4).map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={locale} eager={idx < 3} compact={true} />
             ))}
           </div>
+          {pumpingSkus.length > 4 && (
+            <p class="smat-vertical-overflow-links smat-mt-sm">
+              <span>{isEs ? 'Más familias de bombeo en planta:' : 'More slurry pumping lines:'}</span>{' '}
+              {pumpingSkus.slice(4).map((sku, i) => (
+                <span class="smat-vertical-overflow-item">
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={`${isEs ? '/productos/' : '/en/products/'}${isEs ? sku.slug_es : sku.slug_en}/`} class="smat-inline-link">
+                    {isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)} →
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
         </div>
       )}
 

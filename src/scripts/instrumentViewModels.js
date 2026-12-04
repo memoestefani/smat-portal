@@ -130,33 +130,6 @@ export function buildMetrologyViewModel(params = {}, lang = 'es') {
 }
 
 /**
- * Proyecta prioridad c·μ, estado de compuerta física y velocidad crítica del Dossier.
- * @param {Record<string, any>} [cmuDescriptor={}]
- * @param {Record<string, any>} [slurryMetrics={}]
- * @param {Record<string, any>} [gateOut={}]
- * @param {'es'|'en'} [lang='es']
- */
-export function buildDossierPriorityViewModel(cmuDescriptor = {}, slurryMetrics = {}, gateOut = {}, lang = 'es') {
-  const isEn = String(lang).toLowerCase() === 'en';
-  const priorityCode = String(cmuDescriptor.priorityCode || 'P1');
-  const cmuScore = Number(cmuDescriptor.cmuScore ?? 0);
-  const criticalVelocityMS = Number(slurryMetrics.criticalVelocityMS ?? slurryMetrics.criticalVelocityMs ?? 0);
-  const plausible = gateOut.plausible !== false;
-
-  return {
-    headline: `${priorityCode} · cµ=${cmuScore.toFixed(1)} · v_c=${formatScientificUnit(criticalVelocityMS, 'm/s', 2)}`,
-    primaryKpis: [
-      { key: 'priorityCode', label: isEn ? 'Queue Code' : 'Código Cola', value: priorityCode },
-      { key: 'cmuScore', label: isEn ? 'cµ Priority Index' : 'Índice Prioridad cµ', value: cmuScore.toFixed(1) },
-      { key: 'criticalVelocityMS', label: isEn ? 'Settling v_c' : 'Vel. Crítica v_c', value: `${criticalVelocityMS.toFixed(2)} m/s` },
-      { key: 'plausible', label: isEn ? 'Physics Gate' : 'Compuerta Física', value: plausible ? (isEn ? 'Plausible' : 'Plausible') : (isEn ? 'Out of Range' : 'Fuera de Rango') },
-    ],
-    priorityBadge: `${priorityCode} · cµ ${cmuScore.toFixed(1)}`,
-    cmuSummary: isEn ? `Queue ${priorityCode} (cµ index ${cmuScore.toFixed(1)})` : `Cola ${priorityCode} (índice cµ ${cmuScore.toFixed(1)})`,
-  };
-}
-
-/**
  * Proyecta un ViewModel tipado (`buildTribologyAssemblyViewModel` / `buildMetrologyViewModel` /
  * `buildBomPasteViewModel`) hacia los slots declarativos `[data-vm-slot]` dentro de `root`.
  * Garantiza paridad reactiva SSR + cliente sin selectores fantasma (`D1-V58`, `ARB-SMAT-67`).

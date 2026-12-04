@@ -61,14 +61,24 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
             <option value="OC_SAP">{isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}</option>
             <option value="EXPORT_USD" selected={!isEs}>{isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}</option>
           </select>
-          <details class="qw-cfdi-inline-details">
-            <summary>{isEs ? 'Datos CFDI / REPSE' : 'Tax & Compliance'}</summary>
-            <p class="qw-cfdi-inline-copy">
-              {isEs
-                ? 'CFDI 4.0 inmediato · Carta de Intercambiabilidad 1:1 y trazabilidad XRF incluidos en Durango.'
-                : 'EXW / FOB Durango export docs · 1:1 fit letter & XRF alloy certificate included.'}
-            </p>
-          </details>
+          <button type="button" id="qw-cfdi-popover-btn" class="qw-cfdi-popover-btn" aria-expanded="false" aria-controls="qw-cfdi-popover">
+            {isEs ? 'Datos CFDI / REPSE ▾' : 'Tax / CFDI Data ▾'}
+          </button>
+        </div>
+      </div>
+      <div id="qw-cfdi-popover" class="qw-cfdi-popover hidden" hidden>
+        <p class="qw-cfdi-inline-copy">
+          {isEs
+            ? 'SMAT Minerals S.A. de C.V. · Régimen 601 · CFDI 4.0 inmediato · Carta 1:1 y trazabilidad XRF desde Durango.'
+            : 'SMAT Minerals S.A. de C.V. · EXW / FOB Durango · 1:1 fit letter & XRF alloy certificate included.'}
+        </p>
+        <div class="qw-cfdi-popover-actions">
+          <button type="button" class="btn-pill-action" data-download-vendor-vcard="1">
+            {isEs ? 'Descargar vCard (.vcf)' : 'Download vCard (.vcf)'}
+          </button>
+          <button type="button" class="btn-pill-action" data-download-vendor-json="1">
+            {isEs ? 'Ficha Proveedor (.json)' : 'Vendor Sheet (.json)'}
+          </button>
         </div>
       </div>
 
@@ -87,15 +97,34 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
         <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
           <p class="qw-empty-state-lead">
             {isEs
-              ? 'Pega tu lista privada (Excel / SAP) o explora el catálogo para agregar refacciones al instante:'
-              : 'Paste your private Excel / SAP part list or browse the catalog to add spares immediately:'}
+              ? 'Agrega una refacción frecuente en 1 clic, busca por código o pega tu lista Excel / SAP:'
+              : 'Quick-add a top spare part, search by code, or paste your private Excel / SAP list:'}
           </p>
-          <div class="smat-cta-row">
+          <details class="qw-quick-add-details">
+            <summary class="qw-quick-add-summary">
+              {isEs ? '+ Agregar refacción frecuente (4)' : '+ Quick-add top spare (4)'}
+            </summary>
+            <div class="qw-quick-add-grid">
+              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-PUMP-IMP-AH" data-sku-size="6x4" data-sku-material="A05" data-sku-mass="68">
+                + {isEs ? 'Impulsor 6x4 (A05)' : 'Impeller 6x4 (A05)'}
+              </button>
+              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-PUMP-EXPELLER-KIT" data-sku-size="6x4" data-sku-material="A05" data-sku-mass="24">
+                + {isEs ? 'Kit Sellado Seco 6x4' : 'Dry Expeller Seal 6x4'}
+              </button>
+              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-SCR-TH48-30" data-sku-size="1044x700mm" data-sku-material="U01" data-sku-mass="9.4">
+                + {isEs ? 'Malla Uretano TH48-30' : 'TH48-30 Urethane Screen'}
+              </button>
+              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-LAB-MARCY-1000" data-sku-size="1000ml" data-sku-material="SS304" data-sku-mass="6.5">
+                + {isEs ? 'Balanza Marcy 1000 cm³' : 'Marcy Scale 1000 ml'}
+              </button>
+            </div>
+          </details>
+          <div class="smat-cta-row smat-mt-sm">
             <button type="button" id="qw-empty-open-private-btn" class="btn btn-outline smat-tap-btn" data-open-private-list="1">
-              {isEs ? 'Pegar lista privada / RFQ libre' : 'Paste private list / free RFQ'}
+              {isEs ? 'Pegar lista Excel / SAP' : 'Paste Excel / SAP list'}
             </button>
             <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
+              {isEs ? 'Explorar catálogo completo →' : 'Browse full catalog →'}
             </a>
           </div>
         </div>
@@ -150,14 +179,14 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
       </section>
 
       <div class="qw-col-checkout">
-      <section class="control-card hidden" id="stage-specs-contact" data-stage="stage-specs-contact" data-wb-step-panel="2" hidden>
+      <section class="control-card" id="stage-specs-contact" data-stage="stage-specs-contact" data-wb-step-panel="2">
         <div class="control-card-header">
           <span class="step-num">02</span>
           <h2>{isEs ? 'Unidad Minera y Solicitante' : 'Mining Site & Requester'}</h2>
         </div>
 
         <div class="form-row smat-mt-sm" id="qw-required-contact-fields">
-          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante:' : 'Requester Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required autocomplete="name" placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. Lead Process Engineer'} /></div>
+          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante:' : 'Requester Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required autocomplete="name" placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. J. Smith'} /></div>
           <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
         </div>
         <div class="form-row smat-mt-sm">
@@ -175,7 +204,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
                 <strong>{isEs ? `Grupo Minero (${MINING_GROUPS_CATALOG.length}):` : `Mining Group (${MINING_GROUPS_CATALOG.length}):`}</strong>
               </label>
               <select id="wb-mining-group-select" class="wb-select">
-                <option value="">{isEs ? `— Seleccionar grupo (${MINING_GROUPS_CATALOG.length}) —` : `— Select group (${MINING_GROUPS_CATALOG.length}) —`}</option>
+                <option value="">{isEs ? '— Grupo minero —' : '— Mining group —'}</option>
                 {MINING_GROUPS_CATALOG.map((grp) => (
                   <option value={grp.id}>{grp.name}</option>
                 ))}
@@ -241,7 +270,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 
       </section>
 
-      <section class="control-card contact-card-priority hidden" id="stage-3" data-stage="stage-3" data-wb-step-panel="3" data-domain-root="erpExport" hidden>
+      <section class="control-card contact-card-priority" id="stage-3" data-stage="stage-3" data-wb-step-panel="3" data-domain-root="erpExport">
         <div class="control-card-header">
           <span class="step-num">03</span>
           <h2>{isEs ? 'Despacho Directo a Ingeniería Durango y Exportación SAP' : 'Durango Engineering Dispatch & SAP Export'}</h2>
@@ -250,7 +279,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
         <input type="text" name="website" id="wb-website" tabindex="-1" autocomplete="off" class="wb-honeypot-field" aria-hidden="true" />
         <div class="qw-step3-submit-wrap">
           <button type="button" id="wb-submit-outbox-btn" class="btn btn-primary qw-submit-outbox-btn">
-            {isEs ? 'Enviar Solicitud a Ingeniería Durango' : 'Submit Request to Durango Engineering'}
+            {isEs ? 'Enviar solicitud a Durango' : 'Submit request to Durango'}
           </button>
           <a
             id="qw-wa-fallback-link"
@@ -268,7 +297,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
       </div>
     </div>
 
-    <section class="smat-mt-md hidden" id="qw-dossier-disclosure" hidden>
+    <section class="smat-mt-md" id="qw-dossier-disclosure">
       <LiveEngineeringDossier lang={lang} defaultKinematics={defaultKinematics} defaultPartSpecs={defaultPartSpecs} />
     </section>
   </div>
@@ -371,18 +400,35 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
   }
 
   initPrivatePartListCapture();
+
+  const cfdiBtn = document.getElementById('qw-cfdi-popover-btn');
+  const cfdiPopover = document.getElementById('qw-cfdi-popover');
+  cfdiBtn?.addEventListener('click', () => {
+    if (!cfdiPopover) return;
+    const isHiddenNow = cfdiPopover.hasAttribute('hidden') || cfdiPopover.classList.contains('hidden');
+    cfdiPopover.classList.toggle('hidden', !isHiddenNow);
+    if (isHiddenNow) cfdiPopover.removeAttribute('hidden');
+    else cfdiPopover.setAttribute('hidden', '');
+    cfdiBtn.setAttribute('aria-expanded', isHiddenNow ? 'true' : 'false');
+  });
 </script>
 
 <style>
   @layer components {
-    .workbench-split[data-wb-has-items="0"] { grid-template-columns: minmax(0, 760px); justify-content: center; }
+    .workbench-header { padding-inline: clamp(0.75rem, 2vw, 1.5rem); }
+    .workbench-split[data-wb-has-items="0"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1rem; align-items: start; }
     .workbench-header-copy { flex: 1 1 auto; min-width: 0; }
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
     .qw-banner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
-    .qw-cfdi-inline-details { font-size: 0.76rem; color: #334155; }
-    .qw-cfdi-inline-details summary { cursor: pointer; font-weight: 700; color: #7c2d12; min-height: 48px; display: inline-flex; align-items: center; }
-    .qw-cfdi-inline-copy { margin: 0.25rem 0 0; font-size: 0.75rem; color: #334155; max-width: 34rem; }
+    .qw-cfdi-popover-btn { min-height: 48px; border: 1px solid #cbd5e1; background: #ffffff; color: #7c2d12; font-size: 0.76rem; font-weight: 700; border-radius: 8px; padding: 0.35rem 0.75rem; cursor: pointer; }
+    .qw-cfdi-popover { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.75rem; }
+    .qw-cfdi-popover.hidden { display: none; }
+    .qw-cfdi-inline-copy { margin: 0 0 0.45rem; font-size: 0.76rem; color: #334155; }
+    .qw-cfdi-popover-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .qw-quick-add-summary { min-height: 48px; display: flex; align-items: center; padding: 0.45rem 0.75rem; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; }
+    .qw-quick-add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.45rem; }
+    .qw-quick-add-btn { min-height: 48px; font-size: 0.76rem; font-weight: 700; justify-content: flex-start; text-align: left; }
     .req-tray-card { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 0.75rem; margin-bottom: 0.9rem; }
     .req-tray-card.hidden { display: none; }
     .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }

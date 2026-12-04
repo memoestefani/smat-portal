@@ -10,6 +10,9 @@ import {
   normalizeUnitWeightKg,
   SUPPLY_REGIMES,
 } from './cartLineResolver.js';
+import { resolveDomainMaterialSpec } from './domainMaterialSpecResolver.js';
+import { formatUrgencyBandHuman } from './i18nDomainLabels.js';
+import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from './rfqSessionStore.js';
 
 const PUMP_TOKENS = ['PUMP', 'WETKIT', 'AH', 'IMP', 'THROAT', 'LINER', 'DAM005', 'SEAL', 'BOMBEO'];
 const NON_PUMP_DOMAIN_TOKENS = ['FLOT', 'FILT', 'CYC', 'SCREEN', 'GY', 'MARCY', 'VALV', 'MALLA', 'HIDROCICLON', 'FLOTACION', 'FILTRACION', 'METROLOG'];
@@ -84,8 +87,15 @@ export function enrichTrayItemsPreservingMetadata(rawItems = [], existingItems =
       circuit: raw?.circuit || prev?.circuit || cat?.vertical || cat?.circuit || 'bombeo',
       material: raw?.material || prev?.material || cat?.default_material || cat?.material || '',
       variantId: raw?.variantId || raw?.serie || prev?.variantId || cat?.serie || '',
-      supplyRegime: raw?.supplyRegime || raw?.regime || prev?.supplyRegime || cat?.stock_regime || cat?.supplyRegime || SUPPLY_REGIMES.IN_STOCK,
+      supplyRegime: raw?.supplyRegime || raw?.regime || prev?.supplyRegime || cat?.stock_regime || cat?.supplyRegime || SUPPLY_REGIMES.DIRECT_QUOTE,
       unitWeightKg,
+      satLine: String(
+        raw?.satLine ||
+        prev?.satLine ||
+        cat?.sat_line ||
+        cat?.unspsc ||
+        (skuUpper ? `CFDI 4.0 · ${skuUpper}` : 'CFDI 4.0')
+      ).trim(),
       coupledPairSku: String(
         raw?.coupledPairSku ||
         prev?.coupledPairSku ||
@@ -95,6 +105,84 @@ export function enrichTrayItemsPreservingMetadata(rawItems = [], existingItems =
       ).trim(),
     };
   });
+}
+
+/**
+ * ViewModel puro para /acuse/ y /en/thank-you/: cero undefined y titulo ejecutivo limpio.
+ * Consolidado desde acuseSheetController.js en SLICE-V24-A08.
+ * @param {Record<string, any>} [input={}]
+ */
+export function buildAcuseViewModel(input = {}) {
+  const isEn = String(input.locale || 'es').toLowerCase() === 'en';
+  const items = Array.isArray(input.items) ? input.items : [];
+  const hasUrlRequisition = Boolean(input.hasUrlRequisition);
+  const isEmptyRequisition = shouldSuppressEmptyFolio({ items }, hasUrlRequisition);
+  const emptyView = resolveEmptyRequisitionViewState({ items }, isEn ? 'en' : 'es', hasUrlRequisition);
+  const leadItem = items[0] || null;
+
+  const folio = isEmptyRequisition
+    ? emptyView.emptyFolioLabel
+    : String(input.folioParam || (`SMAT-${new Date().getFullYear()}-REQ`));
+
+  const urgencia = isEmptyRequisition
+    ? 'borrador'
+    : String(input.urgencyParam || 'proyecto');
+
+  const matSpec = resolveDomainMaterialSpec({
+    circuit: input.circuit || leadItem?.circuit || 'bombeo',
+    skuId: input.skuId || leadItem?.id || '',
+    materialCode: input.material || leadItem?.material || '',
+    isEmpty: isEmptyRequisition,
+    locale: isEn ? 'en' : 'es',
+  });
+
+  const urgencyHeading = isEmptyRequisition
+    ? ''
+    : formatUrgencyBandHuman(urgencia === 'paro' ? 'PARO_DE_LINEA' : 'STOCK_SS', isEn ? 'en' : 'es');
+
+  const itemCount = items.length;
+  const dossierTitle = isEmptyRequisition || itemCount === 0
+    ? (isEn ? 'FORMAL ENGINEERING REQUISITION & QUOTATION RECEIPT' : 'ACUSE FORMAL DE SOLICITUD DE COTIZACIÓN TÉCNICA')
+    : (isEn
+        ? `FORMAL QUOTATION RECEIPT — ${itemCount} ${itemCount === 1 ? 'ITEM' : 'ITEMS'}`
+        : `ACUSE FORMAL DE SOLICITUD — ${itemCount} ${itemCount === 1 ? 'PARTIDA' : 'PARTIDAS'}`);
+
+  return {
+    isEmptyRequisition,
+    hideEmptyGuide: !isEmptyRequisition,
+    folio,
+    urgencia,
+    urgencyHeading,
+    matSpec,
+    dossierTitle,
+    orderCodeLabel: '',
+    sapPreviewText: '',
+  };
+}
+
+/**
+ * Formatea una fila de partida para #acuse-multi-item-tray-tbody garantizando cero 'undefined'.
+ * @param {Record<string, any>} it
+ * @param {Record<string, any>} itemJrp
+ * @param {string} laneLabel
+ * @param {boolean} isEn
+ */
+export function formatAcuseTrayRowHtml(it = {}, itemJrp = {}, laneLabel = '', isEn = false) {
+  const safeId = String(it?.id || it?.skuId || 'SMAT-SKU').trim();
+  const safeMat = String(it?.material || 'STD').trim() || 'STD';
+  const safeName = String((isEn ? (it?.nameEn || it?.nameEs) : (it?.nameEs || it?.nameEn)) || safeId).trim();
+  const safeSat = String(it?.satLine || `CFDI 4.0 · ${safeId}`).trim();
+  const safeQty = Math.max(1, Number(it?.qty || 1) || 1);
+  const coupled = String(it?.coupledPairSku || '').trim();
+  const coupledPrefix = coupled ? `${coupled} · ` : '';
+  const cycleText = `${coupledPrefix}${isEn ? 'Cycle' : 'Ciclo'}: T10=${itemJrp.t10InspectionDays ?? 30}d / T50=${itemJrp.t50ReorderTriggerDays ?? 90}d / T80=${itemJrp.t80CriticalChangeoutDays ?? 120}d · ${isEn ? (itemJrp.dispatchModeLabelEn || 'Direct') : (itemJrp.dispatchModeLabelEs || 'Directo')} · ${laneLabel || 'Direct'}`;
+  return `
+    <tr>
+      <td class="acuse-cell-sku" data-label="SKU">${safeId}<br/><small>${safeMat}</small></td>
+      <td data-label="${isEn ? 'Description' : 'Descripción'}"><strong>${safeName}</strong><br/><small class="acuse-cell-sat">${safeSat}</small></td>
+      <td class="acuse-cell-qty" data-label="${isEn ? 'Qty' : 'Cantidad'}">${safeQty}</td>
+      <td class="acuse-cell-jrp" data-label="${isEn ? 'Availability' : 'Disponibilidad'}">${cycleText}</td>
+    </tr>`;
 }
 
 /**

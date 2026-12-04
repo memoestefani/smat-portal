@@ -17,18 +17,17 @@ import {
   hydrateTrayFromReorderQuery,
   buildCmuPrioritySubjectLine,
   evaluateBearingCartridgeCoreTradeIn,
-  syncTrayToWorkbenchStateLens,
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
 import { formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
-import { hydrateRfqSessionFromUrl } from './rfqSessionStore.js';
+import { buildShareableRfqUrl, hydrateRfqSessionFromUrl } from './rfqSessionStore.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
 import {
   CHECKOUT_LANES,
+  formatMassFreightStatusText,
   isMadeToOrderRegime,
   normalizeCheckoutLane,
-  summarizeCartMassAndFreight,
 } from './cartLineResolver.js';
 
 export function initQuickOrderTray() {
@@ -46,6 +45,8 @@ export function initQuickOrderTray() {
   const lang = root.getAttribute('data-lang') === 'en' ? 'en' : 'es';
   const isEs = lang === 'es';
   const closeBtn = document.getElementById('smat-qtray-close');
+  const continueBtn = document.getElementById('smat-qtray-continue-btn');
+  const shareBtn = document.getElementById('smat-qtray-share-btn');
   const drawer = /** @type {HTMLDialogElement | null} */ (document.getElementById('smat-qtray-drawer'));
   const countEl = document.getElementById('smat-qtray-count');
   const priorityBadgeEl = document.getElementById('smat-qtray-priority-badge');
@@ -97,23 +98,8 @@ export function initQuickOrderTray() {
     const headerCountEl = document.getElementById('header-qtray-count');
     if (headerCountEl) headerCountEl.textContent = String(totalQty);
 
-    const massSummary = summarizeCartMassAndFreight(state.items);
     if (priorityBadgeEl) {
-      if (!state.items.length) {
-        priorityBadgeEl.textContent = isEs ? 'Compra directa CFDI 4.0 o OC SAP' : 'CFDI 4.0 Direct or SAP PO';
-      } else if (massSummary.showExpressFreightBadge) {
-        priorityBadgeEl.textContent = isEs
-          ? `Paquetería express elegible · ${massSummary.totalKnownMassKg} kg est.`
-          : `Express parcel eligible · ${massSummary.totalKnownMassKg} kg est.`;
-      } else if (massSummary.hasUnknownMass) {
-        priorityBadgeEl.textContent = isEs
-          ? 'Flete y peso total a confirmar en cotización'
-          : 'Freight & total weight confirmed on quote';
-      } else {
-        priorityBadgeEl.textContent = isEs
-          ? `Tarima / carga consolidada · ${massSummary.totalKnownMassKg} kg`
-          : `Pallet / consolidated freight · ${massSummary.totalKnownMassKg} kg`;
-      }
+      priorityBadgeEl.textContent = formatMassFreightStatusText(state.items, { isEs, mode: 'drawer' });
     }
 
     const hasCoreSku = state.items.some(
@@ -178,12 +164,21 @@ export function initQuickOrderTray() {
   });
 
   coreToggle?.addEventListener('change', () => {
-    const updated = saveTrayState({ ...getTrayState(), coreReturnEnabled: Boolean(coreToggle.checked) });
-    syncTrayToWorkbenchStateLens(updated);
+    saveTrayState({ ...getTrayState(), coreReturnEnabled: Boolean(coreToggle.checked) });
     renderTray();
   });
   g5Toggle?.addEventListener('change', renderTray);
   closeBtn?.addEventListener('click', () => setDrawerHidden(true));
+  continueBtn?.addEventListener('click', () => setDrawerHidden(true));
+  shareBtn?.addEventListener('click', async () => {
+    const shareUrl = buildShareableRfqUrl({ lang });
+    try {
+      await navigator.clipboard?.writeText(shareUrl);
+      shareBtn.textContent = isEs ? 'Enlace copiado para Compras' : 'Link copied for Purchasing';
+    } catch (_e) {
+      window.location.assign(shareUrl);
+    }
+  });
   root.querySelectorAll('[data-qtray-lane]').forEach((btn) => {
     btn.addEventListener('click', () => {
       selectedLane = normalizeCheckoutLane(btn.getAttribute('data-qtray-lane') || '', lang);

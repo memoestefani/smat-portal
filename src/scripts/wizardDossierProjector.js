@@ -9,7 +9,7 @@
 
 import rolesDataJson from '../../data/roles.json' with { type: 'json' };
 import { resolveDomainMaterialSpec } from './domainMaterialSpecResolver.js';
-import { resolveEmptyRequisitionViewState } from './emptyRequisitionGate.js';
+import { resolveEmptyRequisitionViewState } from './rfqSessionStore.js';
 import {
   buildRolesCriteriaMap,
   formatCatalogPartCodeHuman,
@@ -17,14 +17,7 @@ import {
   formatLogisticsDestinationHuman,
   formatMaterialKeyHuman,
 } from './i18nDomainLabels.js';
-import { buildDossierPriorityViewModel } from './instrumentViewModels.js';
-import {
-  DEFAULT_CLASSIFICATION_CRITERIA_MAP,
-  DOSSIER_FORMATTERS_BY_FIELD,
-  formatDossierCircuitPhysicsRow,
-  formatDossierMetrologyBadge,
-  formatDossierSimulationBanner,
-} from './quoteDossierRenderer.js';
+import { classifyFreightBand, summarizeCartMassAndFreight } from './cartLineResolver.js';
 import { computeWizardViewState } from './quoteWizardController.js';
 import {
   calculateCoupledReorderWindowDays,
@@ -51,6 +44,17 @@ import { FORMATTERS_BY_FIELD, buildSmatCode, projectWorkbenchToDOM } from './wiz
 import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
 import { computeSobolFirstOrderIndices } from './wizardXdsmDagSolver.js';
 import { buildCanonicalEngineeringSnapshot } from './workbenchBus.js';
+
+const DEFAULT_CLASSIFICATION_CRITERIA_MAP = Object.freeze({
+  kit_wet_end: {
+    rule_es: 'Intercambiabilidad dimensional 1:1 • Dureza >= 650 HB • Almacen Central Durango',
+    rule_en: '1:1 dimensional fit • Hardness >= 650 HB • Durango Central Warehouse',
+  },
+  solo_impulsor: {
+    rule_es: 'Impulsor 5 alabes ISO 1940 G2.5 • Acople directo en eje',
+    rule_en: '5-vane impeller ISO 1940 G2.5 • Direct shaft coupling',
+  },
+});
 
 /**
  * Emite un destello visual no intrusivo al mutar un valor técnico proyectado.
@@ -260,9 +264,8 @@ export function projectLiveDossierSummary(ctx = {}) {
     workbenchSplit.setAttribute('data-wb-has-items', hasCommittedCart ? '1' : '0');
   }
   if (dossierDisclosure) {
-    const hideEmptyDossier = !hasCommittedCart && isEmptySession;
-    dossierDisclosure.classList.toggle('hidden', hideEmptyDossier);
-    dossierDisclosure.hidden = hideEmptyDossier;
+    dossierDisclosure.classList.remove('hidden');
+    dossierDisclosure.hidden = false;
   }
   if (dossierRoot) {
     dossierRoot.setAttribute('data-dossier-mode', isEmptySession ? 'empty' : 'active');
@@ -280,8 +283,19 @@ export function projectLiveDossierSummary(ctx = {}) {
   }
   const miniFolioEl = doc.getElementById('mini-folio-text');
   if (miniFolioEl && isEmptySession) {
-    miniFolioEl.textContent = isEs ? 'BORRADOR' : 'DRAFT';
+    miniFolioEl.textContent = isEs ? 'RESUMEN SSOT' : 'SSOT SUMMARY';
   }
+
+  const massSummary = summarizeCartMassAndFreight(trayStateNow.items || []);
+  const freightBand = classifyFreightBand(massSummary.totalKnownMassKg, massSummary.hasUnknownMass);
+  setText(
+    'qw-order-freight-summary',
+    !(trayStateNow.items || []).length
+      ? (isEs ? 'Sin partidas cargadas' : 'No items added')
+      : (massSummary.hasUnknownMass
+          ? (isEs ? 'Peso / flete a confirmar en cotización' : 'Weight / freight confirmed on quote')
+          : `${massSummary.totalKnownMassKg} kg · ${freightBand}`)
+  );
 
   if (isEmptySession && (!trayStateNow.items || trayStateNow.items.length === 0)) {
     const emptyCode = '';
@@ -363,15 +377,15 @@ export function projectLiveDossierSummary(ctx = {}) {
 
   if (dom.livePriorityTag) {
     dom.livePriorityTag.textContent = isEmptySession
-      ? (isEs ? 'Borrador Técnico • Sin partidas activas' : 'Technical Draft • No active items')
+      ? (isEs ? 'Resumen SSOT sin partidas' : 'Empty Order Summary')
       : (isEs
-        ? (cmuNow.priorityLabelEs || 'Prioridad Operativa • Paro de Planta')
-        : (cmuNow.priorityLabelEn || 'Operational Priority • Plant Shutdown'));
+        ? (cmuNow.priorityLabelEs || 'Requisición Directa Durango')
+        : (cmuNow.priorityLabelEn || 'Direct Durango Requisition'));
     dom.livePriorityTag.classList?.toggle('is-priority-opex', !isEmptySession && isOpex);
     dom.livePriorityTag.classList?.toggle('is-priority-capex', !isEmptySession && !isOpex);
   }
   const laneLabel = isEmptySession
-    ? (isEs ? 'Por asignar (Bandeja vacía)' : 'Unassigned (Empty Tray)')
+    ? (isEs ? 'Por asignar' : 'Unassigned')
     : (isEs ? (cmuNow.checkoutLaneLabelEs || 'Despacho Programado') : (cmuNow.checkoutLaneLabelEn || 'Scheduled Dispatch'));
   setText('live-budget-category-pill', `${isEs ? 'Carril' : 'Lane'}: ${laneLabel}`);
 
@@ -416,23 +430,20 @@ export function projectLiveDossierSummary(ctx = {}) {
     tempC: 25,
     lang: isEs ? 'es' : 'en',
   });
-  const priorityVm = buildDossierPriorityViewModel(cmuNow, hm, gateOut, isEs ? 'es' : 'en');
   setText(
     'gate-lead-status',
     isEmptySession
-      ? (isEs ? 'BORRADOR EN CAPTURA • SIN PARTIDAS ACTIVAS' : 'DRAFT IN PROGRESS • NO ACTIVE ITEMS')
-      : `${isEs ? gateOut.badgeLabelEs : gateOut.badgeLabelEn} • ${priorityVm.priorityBadge}`
+      ? (isEs ? 'Resumen SSOT listo' : 'SSOT Summary ready')
+      : (isEs ? gateOut.badgeLabelEs : gateOut.badgeLabelEn)
   );
 
-  const banner = formatDossierSimulationBanner(state.currentCircuit || 'bombeo', isEs, urlDesc.canonicalRole);
-  const physRow = formatDossierCircuitPhysicsRow(state.currentCircuit || 'bombeo', engCtx, { clientReorderWindowDays: jrpEval.reorderWindowDays }, isEs);
-  setText('live-table-circuit-physics-label', physRow.label);
-  setText('live-table-circuit-physics-val', `${banner.contextPill} • ${physRow.value} • ${priorityVm.cmuSummary}`);
+  setText('live-table-circuit-physics-label', isEs ? 'Ventana de Reorden:' : 'Reorder Window:');
+  setText('live-table-circuit-physics-val', `${jrpEval.reorderWindowDays} d · ${(trayStateNow.items || []).length} ${isEs ? 'partida(s)' : 'line(s)'}`);
 
   if (metSnap && Object.keys(metSnap).length > 0) {
     const elRow = doc.getElementById('live-row-metrology');
     if (elRow) elRow.classList.remove('hidden');
-    setText('live-table-metrology', formatDossierMetrologyBadge(metSnap, isEs));
+    setText('live-table-metrology', `ρ_p=${Number(metSnap.pulpDensityKgL || 1.4).toFixed(2)} kg/L · Ss=${Number(metSnap.oreSolidsSg || 2.7).toFixed(2)}`);
   }
 
   const sobolRes = computeSobolFirstOrderIndices(
@@ -459,7 +470,7 @@ export function projectLiveDossierSummary(ctx = {}) {
   const sobolDominantSiText = `${domDriver.name} (${(Number(domDriver.si || 0) * 100).toFixed(1)}% · σ²=${Number(sobolRes.totalVariance || 0).toFixed(0)} · Int ${(Number(sobolRes.interactionResidual || 0) * 100).toFixed(1)}%)`;
   setText(
     'live-table-sobol-drivers',
-    `${sobolSummary} • Cv ${FORMATTERS_BY_FIELD.solidsVolumetricPercent(hm.solidsVolumetricPercent)} • ${DOSSIER_FORMATTERS_BY_FIELD.actualPipeVelocityMs(hm.actualPipeVelocityMs)}`
+    `${sobolSummary} • Cv ${FORMATTERS_BY_FIELD.solidsVolumetricPercent(hm.solidsVolumetricPercent)} • ${Number(hm.actualPipeVelocityMs || 0).toFixed(2)} m/s`
   );
   setText('dossier-metric-sobol-driver', `${isEs ? 'Factor Principal' : 'Primary Driver'}: ${sobolDominantSiText}`);
 
@@ -491,12 +502,12 @@ export function projectLiveDossierSummary(ctx = {}) {
     logistics_mode: dom.inputDest?.value || 'retiro_durango',
   });
   const erpDictamen = isEmptySession
-    ? (isEs ? 'En espera de partidas (Borrador)' : 'Awaiting line items (Draft)')
+    ? (isEs ? 'Sin partidas seleccionadas' : 'No line items selected')
     : (erpSnapshot.dictamen_estructural || (isEs ? gateOut.badgeLabelEs : gateOut.badgeLabelEn));
-  const erpGate = erpSnapshot.clasificacion_compuerta || priorityVm.priorityCode || (isEs ? 'BORRADOR' : 'DRAFT');
+  const erpGate = erpSnapshot.clasificacion_compuerta || (isEs ? 'ESTANDAR' : 'STANDARD');
   const erpSla = isEmptySession
-    ? (isEs ? 'Sin SLA activo hasta capturar partidas' : 'No active SLA until items are added')
-    : (isEs ? (hm.slaCommitmentEs || 'Atención ingeniería Durango') : 'Durango Engineering SLA');
+    ? (isEs ? 'Cotización sujeta a partidas' : 'Pending line items')
+    : (isEs ? (hm.slaCommitmentEs || 'Atención ingeniería Durango') : 'Durango Engineering Desk');
   setText('dossier-sla-commitment', erpSla);
   setText('dossier-dual-checkout', laneLabel);
   setText('dossier-structural-verdict', `${erpDictamen} [${erpGate}]`);

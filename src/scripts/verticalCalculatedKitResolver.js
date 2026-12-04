@@ -8,7 +8,62 @@
  * etiqueta legible para humanos (sin exponer códigos internos SMAT-FILT-*).
  */
 
+import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
+
+/**
+ * Resuelve la masa unitaria real (kg) de un SKU desde el catalogo SSOT segun talla/serie.
+ * Devuelve null si el SKU no declara masa medica (p. ej. equipo especial sin peso publicado).
+ * @param {string} skuId
+ * @param {string} [size='']
+ * @returns {number | null}
+ */
+function resolveCatalogUnitWeightKg(skuId, size = '') {
+  const idUpper = String(skuId || '').trim().toUpperCase();
+  if (!idUpper) return null;
+  const catalog = getQuickProductsCatalog();
+  const sku = catalog.find((entry) => String(entry?.id || '').trim().toUpperCase() === idUpper);
+  if (!sku) return null;
+
+  const map = sku.variant_matrix?.mass_by_size_kg;
+  const rawSize = String(size || '').trim();
+  if (map && typeof map === 'object') {
+    if (rawSize && Object.prototype.hasOwnProperty.call(map, rawSize)) {
+      const val = Number(map[rawSize]);
+      return Number.isFinite(val) && val > 0 ? val : null;
+    }
+    const norm = rawSize.toLowerCase().replace(/\s+/g, '');
+    const inchMapped = norm.replace(/"/g, 'in').replace(/cm³/g, 'ml');
+    for (const [k, rawV] of Object.entries(map)) {
+      const kNorm = String(k).toLowerCase().replace(/\s+/g, '');
+      if (
+        norm &&
+        (kNorm === norm ||
+          kNorm === inchMapped ||
+          norm.startsWith(kNorm) ||
+          (kNorm.endsWith('mm') && norm.includes(kNorm.slice(0, -2))))
+      ) {
+        const val = Number(rawV);
+        return Number.isFinite(val) && val > 0 ? val : null;
+      }
+    }
+  }
+  const baseMass = Number(sku.mass_kg);
+  return Number.isFinite(baseMass) && baseMass > 0 ? baseMass : null;
+}
+
+/**
+ * Hidrata pesos reales del catalogo SSOT sobre todas las partidas generadas por una vertical.
+ * @template {{ id: string, size?: string, unitWeightKg?: number | null }} T
+ * @param {T[]} items
+ * @returns {Array<T & { unitWeightKg: number | null }>}
+ */
+function attachCatalogWeights(items = []) {
+  return items.map((item) => ({
+    ...item,
+    unitWeightKg: item.unitWeightKg ?? resolveCatalogUnitWeightKg(item.id, item.size),
+  }));
+}
 
 /**
  * Normaliza la clave de vertical.
@@ -101,7 +156,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     const sealBranch = String(s.sealBranch || '').toLowerCase();
     const qty = Number.isFinite(flow) && flow >= 850 ? 2 : 1;
 
-    const items = [
+    const items = attachCatalogWeights([
       {
         id: 'SMAT-PUMP-WETKIT-554',
         code: 'LOTE-554',
@@ -136,7 +191,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
             unitWeightKg: null,
             stockRegime: 'cotizacion_directa',
           },
-    ];
+    ]);
 
     const ctaLabel = isEn
       ? `+ Add ${series} ${mat} Pumping Kit (${items.length} lines) to Requisition`
@@ -184,7 +239,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
       unitWeightKg: null,
       stockRegime: 'cotizacion_directa',
     };
-    const items = preferScreenFirst ? [screenSku, cycSku] : [cycSku, screenSku];
+    const items = attachCatalogWeights(preferScreenFirst ? [screenSku, cycSku] : [cycSku, screenSku]);
     const ctaLabel = isEn
       ? `+ Add ${dcLabel} ${mat} Classification Kit to Requisition`
       : `+ Agregar kit Clasificación ${dcLabel} (${mat}) a Tu Requisición`;
@@ -200,7 +255,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     const solidsCw = Number(s.solidsWeightPercent ?? 35);
     const mat = normalizeKitMaterialCode(s.materialKey || s.material, solidsCw >= 42 ? 'R55' : 'U01');
 
-    const items = [
+    const items = attachCatalogWeights([
       {
         id: 'SMAT-FLOT-MECH-18SP',
         code: 'FLOT-MECH',
@@ -212,7 +267,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
         unitWeightKg: null,
         stockRegime: 'ingenieria_proyecto',
       },
-    ];
+    ]);
     const ctaLabel = isEn
       ? `+ Add ${cellSize} ${mat} Flotation Mechanism to Requisition`
       : `+ Agregar Mecanismo ${cellSize} (${mat}) a Tu Requisición`;
@@ -254,7 +309,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     const ctaLabel = isEn
       ? `+ Add ${sizeLabel} Filter Pack (${items.length} line${items.length > 1 ? 's' : ''}) to Requisition`
       : `+ Agregar paquete Filtración ${sizeLabel} a Tu Requisición`;
-    return { vertical: vKey, seriesLabel: sizeLabel, materialCode: 'PP', ctaLabel, items };
+    return { vertical: vKey, seriesLabel: sizeLabel, materialCode: 'PP', ctaLabel, items: attachCatalogWeights(items) };
   }
 
   // Control de procesos / laboratorio metalúrgico
@@ -303,7 +358,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
   const ctaLabel = isEn
     ? `+ Add Lab & Sieve Kit (${frameIn}, P80 ${targetP80} µm) to Requisition`
     : `+ Agregar kit Lab y Tamices ${frameIn} (P80 ${targetP80} µm) a Tu Requisición`;
-  return { vertical: vKey, seriesLabel: frameIn, materialCode: 'SS304', ctaLabel, items };
+  return { vertical: vKey, seriesLabel: frameIn, materialCode: 'SS304', ctaLabel, items: attachCatalogWeights(items) };
 }
 
 /**

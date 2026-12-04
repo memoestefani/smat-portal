@@ -147,6 +147,13 @@ const diagnostics = diagData.diagnostics.map((item) => {
         <div class="diag-actions-direct">
           <div class="diag-footer">
             <a
+              href={isEs ? '/cotizar/?privateList=1&origen=diagnostico#rfq' : '/en/quote/?privateList=1&source=diagnostics#rfq'}
+              class="btn btn-primary smat-buy-cta btn-sm diag-action-btn"
+              data-diag-private-fallback
+            >
+              {isEs ? 'Falla No Listada → Enviar lista o síntoma' : 'Unlisted Failure → Send list or symptom'}
+            </a>
+            <a
               href={`https://wa.me/526183670664?text=${encodeURIComponent(
                 isEs
                   ? '[CONSULTA MECÁNICA] Hola SMAT Minerals, tengo una condición no listada en planta. Envío foto del componente para revisión.'
@@ -154,17 +161,9 @@ const diagnostics = diagData.diagnostics.map((item) => {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-emergency btn-sm diag-action-btn"
-            >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-svg-inline--mr4"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              {isEs ? 'WhatsApp SMAT Durango' : 'SMAT Durango WhatsApp'}
-            </a>
-            <a
-              href={isEs ? '/cotizar/?privateList=1&origen=diagnostico#rfq' : '/en/quote/?privateList=1&source=diagnostics#rfq'}
               class="btn btn-secondary btn-sm diag-action-btn"
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-svg-inline--mr4"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              {isEs ? 'Falla No Listada → Enviar lista o síntoma' : 'Unlisted Failure → Send list or symptom'}
+              {isEs ? 'WhatsApp Técnico (secundario)' : 'Technical WhatsApp (secondary)'}
             </a>
           </div>
         </div>
@@ -222,6 +221,23 @@ const diagnostics = diagData.diagnostics.map((item) => {
         pill.classList.add('active');
         pill.setAttribute('aria-pressed', 'true');
         applyDiagFilter(pill.getAttribute('data-filter') || 'all');
+      });
+    });
+
+    diagRoot.querySelectorAll<HTMLSelectElement>('[data-diag-size-select]').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        const card = sel.closest('.diag-card');
+        const btn = card?.querySelector('[data-quick-tray-add]');
+        if (!btn) return;
+        const sz = sel.value;
+        btn.setAttribute('data-sku-series', sz);
+        btn.setAttribute('data-sku-size', sz);
+        try {
+          const massMap = JSON.parse(sel.getAttribute('data-diag-mass-map') || '{}');
+          if (massMap && sz in massMap && massMap[sz] !== null) {
+            btn.setAttribute('data-sku-mass', String(massMap[sz]));
+          }
+        } catch { /* keep mass */ }
       });
     });
 

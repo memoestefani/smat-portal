@@ -178,6 +178,11 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         return Err("V18: ProductStorefrontCard.astro no debe inyectar masa sintetica '|| 15'".to_string());
     }
 
+    let resolver_js = fs::read_to_string(site_root.join("src/scripts/cartLineResolver.js")).unwrap_or_default();
+    if !resolver_js.contains("EXPRESS_FREIGHT_LIMIT_KG = 30") {
+        return Err("V24: cartLineResolver.js debe fijar EXPRESS_FREIGHT_LIMIT_KG = 30 (INV-SMAT-SCI-40)".to_string());
+    }
+
     let _ = (public_count, &rfq_only_ids);
 
     Ok(())
@@ -196,5 +201,14 @@ mod tests {
 
         m.insert("4x3".to_string(), Some(30.0));
         assert!(check_monotonic_sizes("TEST-SKU", &m, &["3x2", "4x3"]).is_ok());
+    }
+
+    #[test]
+    fn enforces_v24_freight_limit_constant_present() {
+        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let site_root = manifest_dir.parent().unwrap().parent().unwrap();
+        let resolver_js = fs::read_to_string(site_root.join("src/scripts/cartLineResolver.js")).unwrap();
+        assert!(resolver_js.contains("EXPRESS_FREIGHT_LIMIT_KG = 30"));
+        assert!(resolver_js.contains("LTL_FREIGHT_LIMIT_KG = 150"));
     }
 }

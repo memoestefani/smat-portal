@@ -358,14 +358,75 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0.25rem 0.65rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 8px;
-    border: 1px solid #059669;
+    border: 1px solid #cbd5e1;
     color: #064e3b;
-    background: #f0fdf4;
+    background: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .smat-slug-calc-trigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    border: 1px dashed #0284c7;
+    background: #f0f9ff;
+    color: #0c4a6e;
     font-size: 0.78rem;
     font-weight: 700;
-    text-decoration: none;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .smat-slug-btn-print {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .smat-pdp-calc-dialog {
+    width: min(92vw, 480px);
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    border: 2px solid #0c4a6e;
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+  }
+
+  .smat-pdp-calc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .smat-pdp-calc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .smat-pdp-calc-field {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .smat-pdp-calc-result {
+    padding: 0.65rem 0.75rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 700;
   }
 
   .smat-slug-link-workbench {
@@ -553,13 +614,21 @@
     .no-print,
     .smat-slug-breadcrumb,
     .smat-slug-cta-stack,
-    .smat-lightbox-dialog {
+    .smat-lightbox-dialog,
+    .smat-pdp-calc-dialog {
       display: none !important;
     }
 
     .smat-slug-checkout-aside {
       box-shadow: none;
       border-width: 1px;
+      break-inside: avoid;
+    }
+
+    .smat-slug-specs-compact {
+      border: 1px solid #0f172a;
+      padding: 0.5rem;
+      font-size: 10pt;
     }
   }
 }

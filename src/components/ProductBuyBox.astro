@@ -49,6 +49,7 @@ const massLabel = hasNumericMass
   : (isEs ? 'Confirmado en cotización según diámetro' : 'Confirmed on quote by diameter');
 const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : null, lang);
 const showNioshBadge = hasNumericMass && Number(displayMass) <= 150;
+const isAhWearSku = sku.vertical === 'bombeo' && ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-LINERS-AH', 'SMAT-PUMP-TB-083'].includes(sku.id);
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
 const primaryCtaLabel = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido →' : 'Request quote →')
@@ -140,6 +141,42 @@ const triplet = sku.geometric_triplet_mm || {
       {primaryCtaLabel}
     </button>
 
+    {showTradeIn && (
+      <div class="smat-slug-buybox-mat-wrap" data-pdp-condition-wrap>
+        <label for="slug-condition-select" class="smat-slug-aside-h2">
+          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Nuevo vs Casco):' : 'Supply Condition:'}
+        </label>
+        <select id="slug-condition-select" data-pdp-condition-select class="wb-select smat-slug-mat-select">
+          <option value="exchange" selected>
+            {isEs ? 'Casco (-22% · 0.78x)' : 'Core (-22% · 0.78x)'}
+          </option>
+          <option value="new">
+            {isEs ? 'Nueva (1.00x)' : 'New (1.00x)'}
+          </option>
+        </select>
+      </div>
+    )}
+
+    {isAhWearSku && (
+      <div class="smat-slug-buybox-mat-wrap" data-pdp-bundle-wrap>
+        <label for="slug-bundle-select" class="smat-slug-aside-h2">
+          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad de surtido:' : 'Pack Format:'}
+        </label>
+        <select id="slug-bundle-select" data-pdp-bundle-select class="wb-select smat-slug-mat-select">
+          <option value="single" selected>
+            {isEs ? 'Pieza suelta (1 pz)' : 'Single part (1 pc)'}
+          </option>
+          <option value="lot_554">
+            {isEs ? 'Lote 5-5-4 (14 pzs)' : '5-5-4 Lot (14 pcs)'}
+          </option>
+        </select>
+      </div>
+    )}
+
+    <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
+      {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta →' : 'Unsure on alloy or series? Run quick plant sizing →'}
+    </button>
+
     <div class="smat-slug-secondary-links no-print">
       <a
         href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
@@ -151,7 +188,7 @@ const triplet = sku.geometric_triplet_mm || {
         data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
         data-sku-mass={hasNumericMass ? String(displayMass) : ''}
         data-sku-lang={lang}
-        class="smat-slug-link-wa"
+        class="smat-slug-link-wa smat-slug-link-wa--subordinate"
       >
         {isProjectSku
           ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
@@ -167,6 +204,14 @@ const triplet = sku.geometric_triplet_mm || {
       >
         {isEs ? 'Descargar ficha PDF' : 'Download PDF Spec'}
       </a>
+
+      <button
+        type="button"
+        data-pdp-print-trigger={sku.id}
+        class="smat-slug-link-workbench smat-slug-btn-print no-print"
+      >
+        {isEs ? 'Imprimir hoja variante' : 'Print variant sheet'}
+      </button>
     </div>
   </div>
 
@@ -188,8 +233,53 @@ const triplet = sku.geometric_triplet_mm || {
   </div>
 
   {showTradeIn && (
-    <JrpReorderCore lang={lang} mode="tradein" skuId={sku.id} showJrpCard={false} showTradeIn={true} />
+    <details class="smat-pdp-tradein-details no-print">
+      <summary class="smat-pdp-tradein-summary">
+        {isEs ? 'Evaluar estado de casco H7 (-22% / -12%)' : 'Evaluate used H7 core (-22% / -12%)'}
+      </summary>
+      <JrpReorderCore lang={lang} mode="tradein" skuId={sku.id} showJrpCard={false} showTradeIn={true} />
+    </details>
   )}
+
+  <dialog
+    id="smat-pdp-calc-dialog"
+    data-pdp-calc-dialog
+    data-pdp-vertical={sku.vertical || 'bombeo'}
+    class="smat-pdp-calc-dialog no-print"
+    aria-label={isEs ? 'Calculador rápido de aleación y serie' : 'Quick alloy and series sizing calculator'}
+    hidden
+  >
+    <div class="smat-pdp-calc-head">
+      <strong>{isEs ? 'Calculador Contextual de Planta' : 'Contextual Plant Sizing Helper'}</strong>
+      <button type="button" data-pdp-calc-close class="smat-lightbox-close" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
+    </div>
+    <div class="smat-pdp-calc-grid">
+      <label class="smat-pdp-calc-field">
+        <span>{isEs ? 'Caudal Q (m³/h)' : 'Flow Q (m³/h)'}</span>
+        <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
+      </label>
+      <label class="smat-pdp-calc-field">
+        <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
+        <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
+      </label>
+      <label class="smat-pdp-calc-field">
+        <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
+        <input id="pdp-calc-d80" type="number" min="20" max="5000" value="250" class="wb-input font-mono-tech" />
+      </label>
+      <label class="smat-pdp-calc-field">
+        <span>{isEs ? 'pH de pulpa' : 'Slurry pH'}</span>
+        <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
+      </label>
+    </div>
+    <div data-pdp-calc-result class="smat-pdp-calc-result">
+      {isEs ? 'Ajuste sus parámetros para calcular recomendación…' : 'Adjust parameters to compute recommendation…'}
+    </div>
+    <div class="smat-pdp-calc-actions">
+      <button type="button" data-pdp-calc-apply class="smat-slug-btn-primary">
+        {isEs ? 'Aplicar variante recomendada al Buy Box →' : 'Apply recommended variant to Buy Box →'}
+      </button>
+    </div>
+  </dialog>
 </aside>
 
 <style>
@@ -218,6 +308,19 @@ const triplet = sku.geometric_triplet_mm || {
       display: inline;
       margin: 0;
       font-variant-numeric: tabular-nums;
+    }
+    .smat-pdp-tradein-summary {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #064e3b;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid #059669;
+      border-radius: 8px;
+      background: #ecfdf5;
     }
   }
 </style>

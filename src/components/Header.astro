@@ -202,15 +202,6 @@ const productCategories = isEs ? [
           <span>{isEs ? 'Menú' : 'Menu'}</span>
         </summary>
         <nav class="header-mobile-panel" aria-label={isEs ? 'Menú Móvil' : 'Mobile Menu'}>
-          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="mobile-nav-link">{isEs ? `Catálogo (${catalogCount} productos)` : `Catalog (${catalogCount} SKUs)`}</a>
-          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? 'Bombas y Refacciones' : 'Pumping & Spares'}</a>
-          <a href={isEs ? '/clasificacion/' : '/en/classification/'} class="mobile-nav-link">{isEs ? 'Hidrociclones y Cribas' : 'Cyclones & Screens'}</a>
-          <a href={isEs ? '/flotacion/' : '/en/flotation/'} class="mobile-nav-link">{isEs ? 'Flotación' : 'Flotation'}</a>
-          <a href={isEs ? '/filtracion/' : '/en/filtration/'} class="mobile-nav-link">{isEs ? 'Filtración Prensa' : 'Filter Press'}</a>
-          <a href={isEs ? '/control-de-procesos/' : '/en/process-control/'} class="mobile-nav-link">{isEs ? 'Laboratorio y Control' : 'Lab & Control'}</a>
-          <a href={isEs ? '/diagnostico/' : '/en/diagnostics/'} class="mobile-nav-link">{isEs ? 'Diagnóstico de Fallas' : 'Failure Diagnostics'}</a>
-          <a href={isEs ? '/nosotros/' : '/en/about/'} class="mobile-nav-link">{isEs ? 'Planta Durango' : 'Durango Facility'}</a>
-          <a href={isEs ? '/contacto/' : '/en/contact/'} class="mobile-nav-link">{isEs ? 'Contacto' : 'Contact'}</a>
           <div class="mobile-nav-footer">
             <a
               href={alternatePath}
@@ -222,10 +213,24 @@ const productCategories = isEs ? [
             >
               {isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
             </a>
-            <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
-              {isEs ? 'Ir al Cotizador →' : 'Open Quote Console →'}
+            <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
+              {isEs ? 'Lista privada →' : 'Private list →'}
             </a>
           </div>
+          <span class="mobile-nav-group-label">{isEs ? '1. Comprar' : '1. Shop'}</span>
+          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="mobile-nav-link">{isEs ? `Catálogo (${catalogCount} productos)` : `Catalog (${catalogCount} SKUs)`}</a>
+          <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="mobile-nav-link">{isEs ? 'Ir al Cotizador' : 'Open Quote Console'}</a>
+          <span class="mobile-nav-group-label">{isEs ? '2. Asistentes por Circuito' : '2. Circuit Assistants'}</span>
+          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? 'Bombas y Refacciones' : 'Pumping & Spares'}</a>
+          <a href={isEs ? '/clasificacion/' : '/en/classification/'} class="mobile-nav-link">{isEs ? 'Hidrociclones y Cribas' : 'Cyclones & Screens'}</a>
+          <a href={isEs ? '/flotacion/' : '/en/flotation/'} class="mobile-nav-link">{isEs ? 'Flotación' : 'Flotation'}</a>
+          <a href={isEs ? '/filtracion/' : '/en/filtration/'} class="mobile-nav-link">{isEs ? 'Filtración Prensa' : 'Filter Press'}</a>
+          <a href={isEs ? '/control-de-procesos/' : '/en/process-control/'} class="mobile-nav-link">{isEs ? 'Laboratorio y Control' : 'Lab & Control'}</a>
+          <a href={isEs ? '/diagnostico/' : '/en/diagnostics/'} class="mobile-nav-link">{isEs ? 'Diagnóstico de Fallas' : 'Failure Diagnostics'}</a>
+          <span class="mobile-nav-group-label">{isEs ? '3. Planta y Alta SAT' : '3. Durango & Compliance'}</span>
+          <a href={isEs ? '/nosotros/' : '/en/about/'} class="mobile-nav-link">{isEs ? 'Planta Durango' : 'Durango Facility'}</a>
+          <a href={isEs ? '/cumplimiento/' : '/en/compliance/'} class="mobile-nav-link">{isEs ? 'Alta Proveedor SAT / CFDI' : 'Vendor SAT Compliance'}</a>
+          <a href={isEs ? '/contacto/' : '/en/contact/'} class="mobile-nav-link">{isEs ? 'Contacto' : 'Contact'}</a>
         </nav>
       </details>
     </div>
@@ -346,7 +351,7 @@ const productCategories = isEs ? [
     .utility-contact { display: flex; align-items: center; gap: 0.4rem; }
     .utility-phone { color: #fb923c; font-weight: 700; text-decoration: none; }
     .main-nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 1380px; padding-top: 0.42rem; padding-bottom: 0.42rem; gap: 0.75rem; }
-    .brand-logo { display: flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+    .brand-logo { display: flex; align-items: center; min-height: 48px; min-width: 48px; flex-shrink: 0; text-decoration: none; }
     .desktop-nav { display: flex; flex-shrink: 0; }
     .nav-list { display: flex; align-items: center; gap: 0.85rem; list-style: none; margin: 0; padding: 0; }
     .header-omnibox-inline { position: relative; flex: 1 1 220px; max-width: 340px; min-width: 160px; }
@@ -382,8 +387,8 @@ const productCategories = isEs ? [
     @media (max-width: 768px) {
       .header-utility-strip { display: none; }
       .site-header { overflow: visible; }
-      .main-nav-container { padding-top: 0.2rem; padding-bottom: 0.25rem; gap: 0.3rem; flex-wrap: wrap; min-height: 48px; }
-      .brand-logo :global(svg) { max-height: 28px; width: auto; }
+      .main-nav-container { padding-top: 0.18rem; padding-bottom: 0.18rem; gap: 0.25rem; flex-wrap: wrap; min-height: 48px; }
+      .brand-logo :global(svg) { max-height: 26px; width: auto; }
       .header-omnibox-inline { order: 3; flex: 1 0 100%; max-width: 100%; margin-top: 0.1rem; }
       .header-actions { gap: 0.25rem; margin-left: auto; flex-wrap: nowrap; }
       .lang-switch-single { padding: 0 0.45rem; }

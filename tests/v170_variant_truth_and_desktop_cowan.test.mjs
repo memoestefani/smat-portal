@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { LB_TO_KG, lbToKg, verifyGroundTruthCatalog } from '../tools/verify_ground_truth_2smat.mjs';
-import { formatImageOriginLabel, resolveVariantProjection } from '../src/scripts/variantConstraintEngine.js';
+import { formatImageOriginLabel, resolveVariantProjection, validateCoupledSkuForVariant } from '../src/scripts/variantConstraintEngine.js';
 import { getCatalogVisibilityCounts, getVerticalCatalogSubset } from '../src/scripts/quickProductsCatalog.js';
 import { resolveDomainMaterialSpec } from '../src/scripts/domainMaterialSpecResolver.js';
 
@@ -99,9 +99,18 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.equal('domainCategory' in specRes, false, 'ERG-SMAT-002 podada');
 
     const qwCtrl = readSiteFile('src/scripts/quoteWizardController.js');
-    for (const field of ['deriveCheckoutViewState', 'showDossierBody', 'showHeaderThumb', 'showCmuStrip', 'allowNextStep']) {
-      assert.ok(qwCtrl.includes(field), `quoteWizardController debe consumir ${field} (cierre INV-ERG-26)`);
+    for (const field of ['deriveCheckoutViewState', 'resolveEmptyRequisitionViewState']) {
+      assert.ok(qwCtrl.includes(field), `quoteWizardController debe consumir ${field} (checkout V24 desbloqueado)`);
     }
+    const bridgeSrc = readSiteFile('src/scripts/verticalStateAndCtaSyncBridge.js');
+    assert.ok(bridgeSrc.includes('syncPdpVariantBridge'), 'Puente bidireccional PDP debe existir');
+    assert.ok(bridgeSrc.split('\n').length < 400, `verticalStateAndCtaSyncBridge debe mantenerse compacto (<400 LOC), actual ${bridgeSrc.split('\n').length}`);
+
+    const cCheck = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, 'SMAT-PUMP-TB-083', '8x6', 'A05', 'es');
+    assert.equal(cCheck.valid, true);
+    const cSiCBlock = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, { id: 'SMAT-PUMP-TB-083', variant_matrix: { sizes: ['3x2', '4x3', '6x4', '8x6'], materials: ['A05', 'R55'] }, default_material: 'A05' }, '6x4', 'SiC', 'es');
+    assert.equal(cSiCBlock.valid, false);
+    assert.equal(cSiCBlock.compatibleMaterial, 'A05');
 
     const tableSrc = readSiteFile('src/components/PumpingParametricTable.astro');
     const assemblySrc = readSiteFile('src/components/PumpAssemblyReport.astro');

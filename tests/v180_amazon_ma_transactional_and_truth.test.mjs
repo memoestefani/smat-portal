@@ -106,7 +106,8 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
 
     const traySrc = readSiteFile('src/components/QuickOrderTray.astro');
     assert.ok(traySrc.includes('?privateList=1#rfq'));
-    assert.equal(traySrc.includes('smat-qtray-share-btn'), false);
+    assert.ok(traySrc.includes('smat-qtray-share-btn'), 'Bandeja rápida debe exponer Compartir enlace a Compras');
+    assert.ok(traySrc.includes('smat-qtray-continue-btn'), 'Bandeja rápida debe permitir Seguir agregando');
 
     const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
     assert.equal(cardSrc.includes('|| 15'), false, 'ProductStorefrontCard no debe inyectar fallback 15 kg');

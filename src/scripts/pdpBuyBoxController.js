@@ -8,7 +8,8 @@
 import { initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
 import { initHarmonicJrpWindowAndPairCard } from './catalogDropInAndJrpProjector.js';
 import { formatNioshErgonomicStatus } from './districtProfilesAndSkuCatalog.js';
-import { resolveVariantProjection } from './variantConstraintEngine.js';
+import { resolveVariantProjection, validateCoupledSkuForVariant } from './variantConstraintEngine.js';
+import { syncPdpVariantBridge } from './verticalStateAndCtaSyncBridge.js';
 
 /**
  * Inicializa todos los controles interactivos del Buy Box PDP.
@@ -102,10 +103,14 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     winEl.insertAdjacentText('afterend', ' · ');
   }
 
-  const sizeSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-size-select]'));
+    const sizeSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-size-select]'));
   const matSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-mat-select]'));
   const qtyInput = /** @type {HTMLInputElement | null} */ (root.querySelector('#slug-qty-input'));
+  const bundleSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-pdp-bundle-select]'));
+  const conditionSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-pdp-condition-select]'));
   const trayBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-slug-add-to-tray]'));
+  const originalSkuId = trayBtn?.getAttribute('data-quick-tray-add') || familyId;
+  const originalSkuTitle = trayBtn?.getAttribute('data-sku-title') || '';
   const waBtn = /** @type {HTMLAnchorElement | null} */ (root.querySelector('[data-slug-wa-btn]'));
   const wbBtn = /** @type {HTMLAnchorElement | null} */ (root.querySelector('[data-slug-workbench-btn]'));
   const massBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-mass-badge]'));
@@ -227,22 +232,35 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     }
 
     const numericMass = proj.massKg === null ? '' : String(proj.massKg);
+    const isLot554 = bundleSelect?.value === 'lot_554';
     if (trayBtn) {
+      const targetId = isLot554 ? 'SMAT-PUMP-WETKIT-554' : originalSkuId;
+      const targetTitle = isLot554
+        ? (lang === 'en' ? `5-5-4 Wet-End Wear Lot (${proj.size} · ${mat})` : `Lote Húmedo 5-5-4 Completo (${proj.size} · ${mat})`)
+        : originalSkuTitle;
+      trayBtn.setAttribute('data-quick-tray-add', targetId);
+      trayBtn.setAttribute('data-sku-code', targetId);
+      if (targetTitle) trayBtn.setAttribute('data-sku-title', targetTitle);
+      trayBtn.setAttribute('data-sku-bundle', isLot554 ? 'lot_554' : 'single');
       if (mat) trayBtn.setAttribute('data-sku-material', mat);
       trayBtn.setAttribute('data-sku-series', proj.size);
       trayBtn.setAttribute('data-sku-size', proj.size);
-      trayBtn.setAttribute('data-variant-id', `${familyId}::${proj.size}::${mat}`.toUpperCase());
-      trayBtn.setAttribute('data-sku-mass', numericMass);
+      trayBtn.setAttribute('data-variant-id', `${targetId}::${proj.size}::${mat}`.toUpperCase());
+      trayBtn.setAttribute('data-sku-mass', isLot554 ? '' : numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
+    const coupledCard = /** @type {HTMLElement | null} */ (root.querySelector('.smat-slug-coupled-card[data-coupled-sku]'));
+    const coupledId = coupledCard?.getAttribute('data-coupled-sku') || '';
     const coupledBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-quick-tray-add].smat-sf-btn-add, [data-add-coupled-pair-btn]'));
     if (coupledBtn) {
-      coupledBtn.setAttribute('data-sku-size', proj.size);
-      coupledBtn.setAttribute('data-sku-series', proj.size);
-      if (mat) coupledBtn.setAttribute('data-sku-material', mat);
+      const cVal = validateCoupledSkuForVariant(skuPayload, coupledId, proj.size, mat, lang);
+      coupledBtn.setAttribute('data-sku-size', cVal.compatibleSize || proj.size);
+      coupledBtn.setAttribute('data-sku-series', cVal.compatibleSize || proj.size);
+      if (cVal.compatibleMaterial || mat) coupledBtn.setAttribute('data-sku-material', cVal.compatibleMaterial || mat);
       const variantLabel = root.querySelector('[data-coupled-inherited-variant]');
       if (variantLabel) {
-        variantLabel.textContent = mat ? `${proj.size} · ${mat}` : proj.size;
+        const displayMat = cVal.compatibleMaterial || mat;
+        variantLabel.textContent = displayMat ? `${cVal.compatibleSize || proj.size} · ${displayMat}` : (cVal.compatibleSize || proj.size);
       }
     }
     if (waBtn && mat) {
@@ -260,6 +278,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       const base = lang === 'en' ? '/en/quote/' : '/cotizar/';
       wbBtn.href = `${base}?sku=${encodeURIComponent(skuId)}&serie=${encodeURIComponent(proj.size)}&mat=${encodeURIComponent(mat)}&qty=${qty}#rfq`;
     }
+    syncPdpVariantBridge(root, skuPayload.vertical || 'bombeo', { size: proj.size, material: mat, qty, fromPdp: true });
   };
 
   if (sizeSelect && sizeSelect.dataset.slugSizeBound !== '1') {
@@ -279,11 +298,77 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     qtyInput.addEventListener('change', syncControls);
   }
 
+  if (bundleSelect && bundleSelect.dataset.bundleBound !== '1') {
+    bundleSelect.dataset.bundleBound = '1';
+    bundleSelect.addEventListener('change', syncControls);
+  }
   const coreToggle = /** @type {HTMLInputElement | null} */ (root.querySelector('#wb-core-tradein-toggle'));
+  if (conditionSelect && conditionSelect.dataset.condBound !== '1') {
+    conditionSelect.dataset.condBound = '1';
+    conditionSelect.addEventListener('change', () => {
+      const isEx = conditionSelect.value === 'exchange';
+      if (trayBtn) trayBtn.setAttribute('data-sku-tradein', isEx ? 'exchange' : 'none');
+      if (coreToggle && coreToggle.checked !== isEx) {
+        coreToggle.checked = isEx;
+        coreToggle.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
   if (coreToggle && coreToggle.dataset.tradeinToggleBound !== '1') {
     coreToggle.dataset.tradeinToggleBound = '1';
     coreToggle.addEventListener('change', () => {
       if (trayBtn) trayBtn.setAttribute('data-sku-tradein', coreToggle.checked ? 'exchange' : 'none');
+      if (conditionSelect) conditionSelect.value = coreToggle.checked ? 'exchange' : 'new';
+    });
+  }
+
+  // Calculador contextual cargado por demanda (dynamic import() <= 75 KB Gzip bundle inicial)
+  const calcTrigger = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-calc-trigger]'));
+  const calcDialog = /** @type {HTMLDialogElement | null} */ (root.querySelector('[data-pdp-calc-dialog]'));
+  const calcClose = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-close]') || null);
+  const calcApply = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-apply]') || null);
+  const calcResult = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-result]') || null);
+  let lastCalcSuggestion = { series: sizeSelect?.value || '6x4', material: matSelect?.value || 'A05' };
+  const evaluateLazyPlantCalc = async () => {
+    if (!calcDialog || !calcResult) return;
+    const { calculateSlurryMetrics } = await import('./slurryEngine.js');
+    const flowM3H = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-flow'))?.value) || 180;
+    const solidsWeightPercent = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-cw'))?.value) || 45;
+    const particleSizeD80Microns = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-d80'))?.value) || 250;
+    const pH = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-ph'))?.value) || 7.5;
+    const series = flowM3H > 320 ? '8x6' : (flowM3H > 140 ? '6x4' : (flowM3H > 70 ? '4x3' : '3x2'));
+    const m = calculateSlurryMetrics({ flowM3H, solidsWeightPercent, particleSizeD80Microns, pipeSeries: series, pH });
+    const recMat = pH < 4.5 ? 'A49' : (particleSizeD80Microns < 150 ? 'R55' : 'A05');
+    lastCalcSuggestion = { series, material: recMat };
+    calcResult.textContent = lang === 'en'
+      ? `Recommended: Series ${series} · Alloy ${recMat} (SG ${m.slurrySpecificGravity.toFixed(2)}, velocity ${m.velocityMs.toFixed(2)} m/s)`
+      : `Sugerencia: Serie ${series} · Aleación ${recMat} (SG ${m.slurrySpecificGravity.toFixed(2)}, velocidad ${m.velocityMs.toFixed(2)} m/s)`;
+  };
+  if (calcTrigger && calcDialog && calcTrigger.dataset.calcBound !== '1') {
+    calcTrigger.dataset.calcBound = '1';
+    calcTrigger.addEventListener('click', () => {
+      calcDialog.classList.remove('hidden');
+      calcDialog.removeAttribute('hidden');
+      if (typeof calcDialog.showModal === 'function' && !calcDialog.open) calcDialog.showModal();
+      void evaluateLazyPlantCalc();
+    });
+    calcDialog.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => void evaluateLazyPlantCalc()));
+    const closeCalc = () => {
+      if (typeof calcDialog.close === 'function' && calcDialog.open) calcDialog.close();
+      calcDialog.classList.add('hidden');
+      calcDialog.setAttribute('hidden', '');
+    };
+    calcClose?.addEventListener('click', closeCalc);
+    calcDialog.addEventListener('click', (ev) => { if (ev.target === calcDialog) closeCalc(); });
+    calcApply?.addEventListener('click', () => {
+      if (sizeSelect && Array.from(sizeSelect.options).some((o) => o.value === lastCalcSuggestion.series)) {
+        sizeSelect.value = lastCalcSuggestion.series;
+      }
+      if (matSelect && Array.from(matSelect.options).some((o) => o.value === lastCalcSuggestion.material)) {
+        matSelect.value = lastCalcSuggestion.material;
+      }
+      syncControls();
+      closeCalc();
     });
   }
 }

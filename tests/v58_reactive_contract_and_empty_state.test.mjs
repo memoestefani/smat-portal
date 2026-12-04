@@ -174,8 +174,9 @@ test('V58-G3: Runtime EMPTY Guard, bilingual roles/catalog, reactive ViewModels 
   const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
   assert.equal(dossierSrc.includes("defaultPartSpecs.hardness || '≥ 650 HB"), false);
   const acuseCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseSheetController.js'), 'utf8');
-  assert.ok(acuseCtrl.includes('isEmptyRequisition'));
-  assert.ok(acuseCtrl.includes('data-label='));
+  assert.equal(acuseCtrl.includes('isEmptyRequisition'), true);
+  assert.ok(acuseCtrl.includes('hideEmptyGuide'));
+  assert.equal(acuseCtrl.includes('formatAcuseTrayRowHtml'), true);
 
   assert.equal(
     isCommittedCartActive({ items: [], stationSnapshots: { pumping: { passive: true, flowM3H: 200 } } }, ''),
@@ -230,6 +231,9 @@ test('V58-G4: Mobile Menu, 1-Screen Adaptive Checkout, Pumping Station 4 & SSOT 
   const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
   assert.equal(dossierSrc.includes('SMAT-PUMP-6X4-WETKIT'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar SKU sintético');
   assert.equal(dossierSrc.includes('Kit Extremo Húmedo Completo'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar ficha sintética');
+  assert.equal(dossierSrc.includes('wb-whatsapp-btn'), false, 'D06: LiveEngineeringDossier no debe duplicar WhatsApp sobre #stage-3');
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/quoteDossierRenderer.js')), false, 'DEBRIS-V24-A06: quoteDossierRenderer.js debe haberse eliminado');
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/emptyRequisitionGate.js')), false, 'DEBRIS-V24-A02: emptyRequisitionGate.js debe estar absorbido en rfqSessionStore.js');
 
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/pages/catalogo/[code].astro')), false);
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'data/atomic_parts.json')), false);

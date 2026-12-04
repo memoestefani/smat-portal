@@ -21,9 +21,11 @@ const featuredIds = [
   'SMAT-PUMP-IMP-AH',
   'SMAT-PUMP-WETKIT-554',
   'SMAT-PUMP-BRG-005M',
+  'SMAT-PUMP-EXPELLER-KIT',
   'SMAT-CYC-D6-D20',
+  'SMAT-FLOT-MECH-18SP',
   'SMAT-FILT-CLOTH-PLATE',
-  'SMAT-LAB-PULV-DISC',
+  'SMAT-LAB-MARCY-1000',
 ];
 const featuredSkus = featuredIds
   .map((id) => quickCatalog.find((s) => s.id === id))
@@ -136,13 +138,13 @@ const plantAreas = [
   </div>
 </section>
 
-<!-- Sección 2: Top 6 Productos de Cotización Directa -->
+<!-- Sección 2: Top 8 Productos de Cotización Directa -->
 <section class="equipment-showcase-section" id="home-quick-checkout-catalog" aria-label={isEs ? 'Más solicitados' : 'Most requested spares'}>
   <div class="container">
     <div class="showcase-header smat-flex-between">
       <div>
         <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
-        <h2>{isEs ? 'Más pedidos · Envío directo desde Durango' : 'Most requested · Direct quote from Durango'}</h2>
+        <h2>{isEs ? 'Más pedidos en planta' : 'Most requested plant spares'}</h2>
       </div>
     </div>
 

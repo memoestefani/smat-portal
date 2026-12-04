@@ -16,26 +16,28 @@ const inspectionProtocolText = isEs
   : (companyData.logistics?.client_inspection_protocol_en || 'On-site 1:1 dimensional verification prior to dispatch.');
 ---
 
-<!-- PANEL DERECHO: Live Engineering Dossier A4 (`SLICE-V90-A13`, bajo demanda cuando hay partidas) -->
+<!-- PANEL DERECHO: Resumen de Orden SSOT (`SLICE-V24-A06`: sin badge sintético cμ ni doble WhatsApp) -->
 <div class="workbench-preview-panel" id="live-engineering-dossier" data-dossier-mode="empty">
-  <div class="dossier-role-banner">{isEs ? '2. RESUMEN DE REQUISICIÓN Y FOLIO SMAT (A4)' : '2. REQUISITION SUMMARY & SMAT FOLIO (A4)'}</div>
+  <div class="dossier-role-banner">
+    <span>{isEs ? 'RESUMEN DE ORDEN SSOT · DURANGO' : 'SSOT ORDER SUMMARY · DURANGO'}</span>
+    <strong id="qw-order-freight-summary" class="font-mono-tech">{isEs ? 'Sin partidas cargadas' : 'No items added'}</strong>
+  </div>
   <div class="dossier-card" id="main-dossier-card">
     <div class="dossier-tab-switcher hidden" data-dossier-tabs-bar="1" role="tablist">
       <button type="button" class="dossier-tab-btn active" id="tab-btn-maint" role="tab" aria-selected="true">
-        <span>{isEs ? 'Vista Mantenimiento' : 'Maintenance View'}</span>
+        <span>{isEs ? 'Resumen de Orden' : 'Order Summary'}</span>
       </button>
       <button type="button" class="dossier-tab-btn" id="tab-btn-sap" role="tab" aria-selected="false">
         <span>{isEs ? 'Vista Compras / SAP' : 'Purchasing / SAP View'}</span>
       </button>
     </div>
 
-    <!-- Guía limpia sin botones redundantes cuando la cotización está vacía -->
     <div class="dossier-section" data-dossier-empty-guide>
-      <span class="dossier-section-title">{isEs ? 'GUÍA RÁPIDA EN 3 PASOS' : '3-STEP QUICK START GUIDE'}</span>
+      <span class="dossier-section-title">{isEs ? 'RESUMEN EN 3 PASOS' : '3-STEP ORDER FLOW'}</span>
       <p class="part-details-text">
         {isEs
-          ? '1) Agregue partidas o importe Excel/SAP · 2) Capture solicitante y mina · 3) Envíe a Durango y exporte folio A4 / TSV.'
-          : '1) Add items or import Excel/SAP · 2) Enter requester & mine site · 3) Dispatch to Durango and export A4 / TSV.'}
+          ? '1) Agrega refacciones o lista Excel/SAP en Paso 01 · 2) Completa tus datos · 3) Envia o comparte a Compras.'
+          : '1) Add parts or Excel/SAP list in Step 01 · 2) Enter requester details · 3) Submit or share with Purchasing.'}
       </p>
     </div>
 
@@ -95,13 +97,13 @@ const inspectionProtocolText = isEs
           <div id="live-custom-box" class="live-client-ref-box hidden dossier-tight-top"><span class="ref-label">{isEs ? 'Equipo Especial:' : 'Custom Item:'}</span> <strong id="live-custom-text"></strong></div>
           <div id="live-pipe-meta-box" class="live-pipe-meta-box">
             <span class="spec-label" id="live-pipe-header">{isEs ? 'Alcance Técnico:' : 'Technical Scope:'}</span>
-            <strong id="live-pipe-text" class="font-mono-tech">{isEs ? 'En espera de partidas o archivo SAP/Excel' : 'Awaiting line items or SAP/Excel list'}</strong>
+            <strong id="live-pipe-text" class="font-mono-tech">{isEs ? 'Cotización directa por partidas seleccionadas' : 'Direct quote per selected line items'}</strong>
             <span class="spec-label dossier-meta-gap" id="live-stress-header">{isEs ? 'Condición de Operación:' : 'Plant Condition:'}</span>
-            <strong id="live-stress-text" class="font-mono-tech">{isEs ? 'Pendiente de captura de partidas' : 'Pending line item capture'}</strong>
+            <strong id="live-stress-text" class="font-mono-tech">{isEs ? 'Definida según SKU / variante' : 'Set per SKU / variant'}</strong>
             <span class="spec-label dossier-meta-gap" id="live-criteria-header">{isEs ? 'Criterios Operativos:' : 'Acceptance Criteria:'}</span>
             <strong id="live-role-criteria" data-testid="live-role-criteria" class="font-mono-tech">{isEs ? 'Compatibilidad 1:1 • Almacén Central Durango' : '1:1 drop-in fit • Durango Central Warehouse'}</strong>
             <div class="font-mono-tech dossier-inline-spec-strip">
-              <span data-wb-field="actualPipeVelocityMs">—</span> • <span data-wb-field="slurrySpecificGravity">—</span> • <span data-wb-field="sealBranch">—</span> • <span data-wb-field="impellerExitWidthMm">—</span> • <span data-wb-field="dynamicCapacityCkN">—</span> • <span id="dossier-metric-sobol-driver">{isEs ? 'En espera de selección' : 'Awaiting selection'}</span>
+              <span data-wb-field="actualPipeVelocityMs">—</span> • <span data-wb-field="slurrySpecificGravity">—</span> • <span data-wb-field="sealBranch">—</span> • <span data-wb-field="impellerExitWidthMm">—</span> • <span data-wb-field="dynamicCapacityCkN">—</span> • <span id="dossier-metric-sobol-driver">{isEs ? 'Sincronizado con carrito' : 'Synced with tray'}</span>
             </div>
           </div>
           <div id="live-recirc-warning-dossier" class="live-recirc-warning-dossier hidden">
@@ -206,9 +208,12 @@ const inspectionProtocolText = isEs
             <strong id="sap-live-anexo22-tuple" data-testid="sap-live-anexo22-tuple" class="font-mono-tech dossier-anexo22-tuple">{isEs ? 'En espera de partida para asignar fracción SAT' : 'Awaiting line item for SAT tax tuple'}</strong>
           </div>
           <div class="dossier-passport-actions">
-            <a href={isEs ? '/cumplimiento/' : '/en/compliance/'} class="btn-pill-action dossier-btn-json">
-              {isEs ? 'Expediente Fiscal SAT (.JSON / .VCF) →' : 'SAT Tax Dossier (.JSON / .VCF) →'}
-            </a>
+            <button type="button" class="btn-pill-action dossier-btn-vcf" data-download-vendor-vcard="1">
+              {isEs ? 'Descargar vCard (.vcf)' : 'Download vCard (.vcf)'}
+            </button>
+            <button type="button" class="btn-pill-action dossier-btn-json" data-download-vendor-json="1">
+              {isEs ? 'Ficha SAT (.json)' : 'SAT Tax Sheet (.json)'}
+            </button>
           </div>
         </div>
       </div>
@@ -227,33 +232,29 @@ const inspectionProtocolText = isEs
     </div>
 
     <div class="dossier-export-section" data-domain-root="erpExport">
-      <span class="export-heading">{isEs ? 'ACCIONES DE EXPORTACIÓN Y DESPACHO:' : 'SPEC EXPORT & DISPATCH ACTIONS:'}</span>
-      <button type="button" class="export-btn-king export-btn-whatsapp" id="wb-whatsapp-btn" data-schema-output="erpExport.whatsappUrl">
-        <div class="king-text">
-          <strong>{isEs ? 'Enviar por WhatsApp' : 'Send via WhatsApp'}</strong>
-          <small>{isEs ? 'Durango · L-V 08:00–18:00 CST' : 'Durango · Mon-Fri 08:00-18:00 CST'}</small>
-        </div>
-      </button>
+      <span class="export-heading">{isEs ? 'ACCIONES DE ORDEN Y DESPACHO:' : 'ORDER & PURCHASING ACTIONS:'}</span>
+      <div class="secondary-export-row" id="dossier-primary-actions-row">
+        <button type="button" class="btn-pill-action dossier-btn-vcf" id="btn-share-purchasing-link"><span>{isEs ? 'Compartir a Compras' : 'Share to Purchasing'}</span></button>
+        <button type="button" class="btn-pill-action" id="wb-pdf-btn" data-schema-output="erpExport.acuseUrlParams"><span>{isEs ? 'Ver Acuse A4 / PDF' : 'View A4 Receipt / PDF'}</span></button>
+        <button type="button" class="btn-pill-action btn-pill-tsv" id="wb-copy-tsv-btn" data-schema-output="erpExport.sapTsv"><span>{isEs ? 'Tabla TSV (SAP)' : 'TSV Table (SAP)'}</span></button>
+      </div>
 
       <details class="wb-progressive-drawer smat-mt-sm" id="dossier-secondary-exports-drawer">
         <summary class="wb-progressive-summary">
-          <span>{isEs ? 'Exportar SAP TSV, PDF A4, Cotejo 1:1 y Enlace Compras' : 'Export SAP TSV, A4 PDF, 1:1 Fit & Purchasing Link'}</span>
+          <span>{isEs ? 'Más opciones ERP (Texto SAP, Cotejo 1:1 y Correo)' : 'More ERP options (SAP Text, 1:1 Fit & Email)'}</span>
           <span class="wb-step1-more-arrow">▾</span>
         </summary>
         <div class="wb-progressive-body">
           <div class="secondary-export-row" id="dossier-actions-row">
             <button type="button" class="btn-pill-action" id="wb-copy-btn"><span>{isEs ? 'Copiar para ERP / SAP' : 'Copy for ERP / SAP'}</span></button>
-            <button type="button" class="btn-pill-action" id="wb-pdf-btn" data-schema-output="erpExport.acuseUrlParams"><span>{isEs ? 'Requisición PDF' : 'PDF Requisition'}</span></button>
-            <button type="button" class="btn-pill-action btn-pill-tsv" id="wb-copy-tsv-btn" data-schema-output="erpExport.sapTsv"><span>{isEs ? 'Tabla TSV (SAP)' : 'TSV Table (SAP)'}</span></button>
             <button type="button" class="btn-pill-action btn-pill-cotejo" id="wb-cotejo-btn"><span>{isEs ? 'Cotejo ANSI 1:1' : 'ANSI 1:1 Fit'}</span></button>
             <button type="button" class="btn-pill-action" id="wb-email-btn" data-testid="btn-quote-mailto"><span>{isEs ? 'Enviar Correo' : 'Send Email'}</span></button>
-            <button type="button" class="btn-pill-action" id="btn-share-purchasing-link"><span>{isEs ? 'Copiar enlace Compras' : 'Copy Link for Purchasing'}</span></button>
           </div>
           <div class="dossier-erp-summary-strip font-mono-tech smat-mt-sm">
-            <span>{isEs ? 'Compromiso SLA:' : 'SLA:'} <strong id="dossier-sla-commitment" data-schema-output="erpExport.slaCommitmentEs">{isEs ? 'Sin SLA activo hasta capturar partidas' : 'No active SLA until items added'}</strong></span>
-            <span>{isEs ? 'Carril:' : 'Lane:'} <strong id="dossier-dual-checkout" data-schema-output="erpExport.dualCheckout">{isEs ? 'Borrador vacío' : 'Empty Draft'}</strong></span>
-            <span>{isEs ? 'Dictamen:' : 'Verdict:'} <strong id="dossier-structural-verdict" data-schema-output="erpExport.dictamen_estructural">{isEs ? 'En espera de partidas' : 'Awaiting items'}</strong></span>
-            <span>{isEs ? 'Prioridad:' : 'Priority:'} <strong id="dossier-gate-classification" data-schema-output="erpExport.clasificacion_compuerta">P0</strong></span>
+            <span>{isEs ? 'Atención:' : 'Desk:'} <strong id="dossier-sla-commitment" data-schema-output="erpExport.slaCommitmentEs">{isEs ? 'Cotización directa Durango' : 'Durango Direct Quote'}</strong></span>
+            <span>{isEs ? 'Carril:' : 'Lane:'} <strong id="dossier-dual-checkout" data-schema-output="erpExport.dualCheckout">{isEs ? 'Por asignar' : 'Pending'}</strong></span>
+            <span>{isEs ? 'Dictamen:' : 'Verdict:'} <strong id="dossier-structural-verdict" data-schema-output="erpExport.dictamen_estructural">{isEs ? 'Resumen SSOT' : 'SSOT Summary'}</strong></span>
+            <span>{isEs ? 'Prioridad:' : 'Priority:'} <strong id="dossier-gate-classification" data-schema-output="erpExport.clasificacion_compuerta">{isEs ? 'ESTANDAR' : 'STANDARD'}</strong></span>
           </div>
         </div>
       </details>

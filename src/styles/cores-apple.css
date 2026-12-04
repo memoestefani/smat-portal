@@ -374,10 +374,6 @@ label:has(> input[type="radio"]),
 .trust-box { background: #ffffff; border: 1px solid var(--smat-border-light); border-radius: var(--smat-radius-sm); padding: 1rem; }
 .trust-box h4 { font-size: 0.9rem; font-weight: 700; margin: 0.35rem 0 0.25rem; color: var(--smat-text-primary); }
 .trust-box p { font-size: 0.78rem; color: var(--smat-text-secondary); line-height: 1.4; margin: 0; }
-.catalog-official-footer { border-top: 2px solid #0f172a; padding-top: 1.25rem; margin-top: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.footer-contacts strong { display: block; font-size: 0.85rem; color: var(--smat-text-primary); }
-.footer-contacts p { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--smat-text-secondary); }
-.btn-footer-rfq { display: inline-flex; align-items: center; padding: 0.6rem 1.1rem; background: var(--smat-solar-accent, #7c2d12); color: #ffffff; text-decoration: none; font-size: 0.85rem; font-weight: 700; border-radius: var(--smat-radius-sm); }
 .pump-svg-scheme .is-dim-active { fill: #1d4ed8; }
 @media (max-width: 768px) { .catalog-grid-2, .diagram-flex { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {

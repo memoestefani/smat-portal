@@ -17,6 +17,12 @@ const primaryHref = primarySku
     ? `/productos/${primarySku.slug_es}/`
     : `/en/products/${primarySku.slug_en}/`
   : '';
+const skuSizes: string[] = Array.isArray(primarySku?.variant_matrix?.sizes) ? primarySku.variant_matrix.sizes : [];
+const isMultiSize = skuSizes.length > 1;
+const defaultDiagSize = String(primarySku?.variant_matrix?.default_size || skuSizes[0] || '');
+const defaultDiagMass = defaultDiagSize && primarySku?.variant_matrix?.mass_by_size_kg?.[defaultDiagSize]
+  ? String(primarySku.variant_matrix.mass_by_size_kg[defaultDiagSize])
+  : (primarySku?.mass_kg ? String(primarySku.mass_kg) : '');
 
 const circuitLabelEs: Record<string, string> = {
   'EST-01': 'Cartucho y Flecha',
@@ -110,23 +116,38 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
           <strong>{primarySku.id}</strong>
           <span>{isEs ? (primarySku.short_title_es || primarySku.title_es) : (primarySku.short_title_en || primarySku.title_en)}</span>
         </div>
-        <div class="smat-cta-row">
-          <button
-            type="button"
-            class="btn smat-buy-cta btn-sm"
-            data-quick-tray-add={primarySku.id}
-            data-tray-part-code={item.stationIdLabel}
-            data-tray-title={isEs ? primarySku.title_es : primarySku.title_en}
-            data-tray-material={primarySku.default_material || item.recommendedMaterial}
-            data-tray-circuit="diagnostico"
-            data-tray-source="diagnostics_hub"
-          >
-            {isEs ? '+ Agregar' : '+ Add'}
-          </button>
-          <a href={primaryHref} class="btn smat-nav-cta btn-sm">
-            {isEs ? 'Ver ficha →' : 'View spec →'}
-          </a>
-        </div>
+        {isMultiSize ? (
+          <div class="smat-cta-row">
+            <a
+              href={`${primaryHref}#slug-size-select`}
+              class="btn smat-buy-cta btn-sm"
+              data-diag-configure-required={primarySku.id}
+            >
+              {isEs ? 'Elegir medida en ficha →' : 'Select size & buy →'}
+            </a>
+          </div>
+        ) : (
+          <div class="smat-cta-row">
+            <button
+              type="button"
+              class="btn smat-buy-cta btn-sm"
+              data-quick-tray-add={primarySku.id}
+              data-tray-part-code={item.stationIdLabel}
+              data-tray-title={isEs ? primarySku.title_es : primarySku.title_en}
+              data-sku-series={defaultDiagSize}
+              data-sku-size={defaultDiagSize}
+              data-tray-material={primarySku.default_material || item.recommendedMaterial}
+              data-sku-mass={defaultDiagMass}
+              data-tray-circuit="diagnostico"
+              data-tray-source="diagnostics_hub"
+            >
+              {isEs ? '+ Agregar directo' : '+ Quick add'}
+            </button>
+            <a href={primaryHref} class="btn smat-nav-cta btn-sm">
+              {isEs ? 'Ver ficha →' : 'View spec →'}
+            </a>
+          </div>
+        )}
       </div>
     ) : (
       <div class="diag-footer">
@@ -149,6 +170,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
 </article>
 
 <style>
+@layer components {
   .diag-card {
     background: #ffffff;
     border: 1px solid var(--smat-border-light);
@@ -193,5 +215,8 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
   .btn-emergency:hover { background: var(--smat-copper-accent, #c25e00); border-color: var(--smat-copper-accent, #c25e00); color: #ffffff; }
   .btn-secondary { background: #ffffff; border: 1px solid var(--smat-border-light, #e2e8f0); color: var(--smat-text-primary, #0f172a); }
   .btn-secondary:hover { background: #f8fafc; border-color: var(--smat-text-secondary, #64748b); }
+  .smat-diag-size-field { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.74rem; font-weight: 700; color: #0f172a; }
+  .smat-diag-size-sel { width: 100%; min-height: 48px; font-size: 0.82rem; }
   @media (max-width: 640px) { .smat-diag-buy-strip .smat-cta-row > * { flex: 1 1 auto; } }
+}
 </style>

@@ -95,6 +95,16 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
     const errRes = await dispatchLeadWebhookAsync({ contact_name: 'Ing. Pérez' }, 'web_quote_outbox', 'https://script.google.com/macros/s/LIVE_REAL_DEPLOY_ID/exec');
     assert.equal(errRes.httpStatus, 503);
     assert.equal(errRes.dispatched, false);
+
+    // SLICE-V24-A14: HTTP 500 server failure fallback cleanly preserves non-dispatched state
+    globalThis.fetch = async () => ({
+      status: 500,
+      ok: false,
+      text: async () => 'Internal Server Error',
+    });
+    const http500Res = await dispatchLeadWebhookAsync({ contact_name: 'Ing. Pérez' }, 'web_quote_outbox', 'https://script.google.com/macros/s/LIVE_REAL_DEPLOY_ID/exec');
+    assert.equal(http500Res.dispatched, false);
+    assert.equal(http500Res.httpStatus >= 500, true);
   } finally {
     globalThis.fetch = origFetch;
   }

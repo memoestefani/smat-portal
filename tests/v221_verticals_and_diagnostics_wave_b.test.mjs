@@ -62,6 +62,10 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     assert.equal(catSrc.includes('CircuitNavigator'), false);
     assert.ok(esAbout.includes('<CircuitNavigator lang="es" />'));
     assert.ok(enAbout.includes('<CircuitNavigator lang="en" />'));
+    assert.equal(esAbout.includes('<details class="wb-progressive-drawer" id="catalog-circuit-navigator-drawer">'), false, 'P&ID debe estar promovido fuera de <details>');
+
+    const circNav = readSiteFile('src/components/CircuitNavigator.astro');
+    assert.equal(circNav.includes('equipo='), false, 'CircuitNavigator debe usar SKUs SSOT, no query equipo= huerfano');
   });
 
   it('B05: DiagnosticsHub uses 5 one-tap pills, routes Unlisted to ?privateList=1, drops duplicate bindAtomicPartTrayButtons & < 400 LOC', () => {
@@ -73,6 +77,18 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     assert.equal(pillMatches.length, 5, 'DiagnosticsHub must render exactly 5 one-tap filter pills');
     assert.equal(diagSrc.includes('bindAtomicPartTrayButtons'), false, 'Bug #1 fix on DiagnosticsHub');
     assert.ok(diagSrc.includes('?privateList=1&origen=diagnostico#rfq'));
+    assert.ok(diagSrc.includes('data-diag-private-fallback'));
     assert.ok(readSiteFile('src/styles/storefront-layout.css').includes('.diag-pill'));
+
+    const diagJson = JSON.parse(readSiteFile('data/diagnostics.json'));
+    const flotDiag = diagJson.diagnostics.find((d) => d.id === 'rotor_flotacion');
+    assert.equal(flotDiag.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
+    const diagCardSrc = readSiteFile('src/components/DiagnosticFailureCard.astro');
+    assert.ok(diagCardSrc.includes('data-diag-configure-required'), 'DiagnosticFailureCard debe exigir configuración en ficha en SKUs multi-talla');
+    assert.equal(diagCardSrc.includes('data-diag-size-select'), false, 'DiagnosticFailureCard no inyecta <select> extra en /diagnostico/');
+    const pumpIsland = readSiteFile('src/components/islands/PumpingHubIsland.astro');
+    assert.ok(pumpIsland.includes('pumpingSkus.slice(0, 4)'), '/bombeo/ usa tira compacta de 4 SKUs Opcion A+');
+    const storefrontCss = readSiteFile('src/styles/storefront-layout.css');
+    assert.ok(storefrontCss.includes('max-width: 780px'), '.smat-featured-row-list evita tarjeta estirada en /flotacion/');
   });
 });

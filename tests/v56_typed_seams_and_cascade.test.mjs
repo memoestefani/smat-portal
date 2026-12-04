@@ -239,4 +239,8 @@ test('SLICE-V56-18: projectAttachedStationSnapshots never leaks raw JSON or alto
   assert.equal(rendered.includes('{'), false, `Raw JSON leaked in DOM text: ${rendered}`);
   assert.ok(rendered.includes('27% High Chrome'), `Expected translated human label in: ${rendered}`);
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/SharePurchasing.astro')), false, 'V21 D12: SharePurchasing debe permanecer retirado');
+  const coresCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/cores-apple.css'), 'utf8');
+  assert.equal(coresCss.includes('.catalog-official-footer'), false, 'V24: CSS legado .catalog-official-footer retirado');
+  const catSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/CatalogFacetedIsland.astro'), 'utf8');
+  assert.equal(catSrc.includes('<footer'), false, 'V24: CatalogFacetedIsland no duplica <footer>');
 });

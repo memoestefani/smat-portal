@@ -5,6 +5,7 @@
  * restricciones físicas (K_Ic SiC INV-SMAT-SCI-26) y logística real NIOSH (INV-SMAT-SCI-27/40).
  * Cohesión LCOM4 = 1, Zero-DOM, Zero-Network, tipado JSDoc estricto.
  */
+import { EXPRESS_FREIGHT_LIMIT_KG, LTL_FREIGHT_LIMIT_KG } from './cartLineResolver.js';
 
 /** @typedef {'es' | 'en'} LocaleCode */
 
@@ -252,10 +253,10 @@ function computeVariantLogistics(massKg, locale = 'es') {
 
   let freightTier = /** @type {'EXPRESS-30KG'|'LTL-TARIMA-POLIPASTO'|'DEDICADO-GRUA'} */ ('EXPRESS-30KG');
   let freightLabel = isEn ? 'Parcel / Express courier (<= 30 kg)' : 'Paquetería / Express (≤ 30 kg)';
-  if (safeMass > 150) {
+  if (safeMass > LTL_FREIGHT_LIMIT_KG) {
     freightTier = 'DEDICADO-GRUA';
     freightLabel = isEn ? 'Dedicated flatbed + crane (> 150 kg)' : 'Plataforma dedicada y grúa (> 150 kg)';
-  } else if (safeMass > 30 || liShaft > 1) {
+  } else if (safeMass > EXPRESS_FREIGHT_LIMIT_KG || liShaft > 1) {
     freightTier = 'LTL-TARIMA-POLIPASTO';
     freightLabel = isEn ? 'Palletized LTL + hoist' : 'Tarima LTL + polipasto';
   }
@@ -420,4 +421,44 @@ export function resolveVariantProjection(sku, size = '', material = '', lang = '
     blockedMaterials: resolved.constraintCheck.blockedMaterials,
     reason: resolved.constraintCheck.reason,
   };
+}
+
+/**
+ * Valida estrictamente que el SKU complemento (`coupled_pair_sku`) sea compatible con
+ * la talla/serie y material elegidos en el Buy Box contra su `variant_matrix` y reglas K_Ic.
+ * @param {any} primarySku
+ * @param {any} coupledSkuOrId
+ * @param {string} [sizeId='']
+ * @param {string} [materialId='']
+ * @param {LocaleCode} [lang='es']
+ */
+export function validateCoupledSkuForVariant(primarySku, coupledSkuOrId, sizeId = '', materialId = '', lang = 'es') {
+  const coupledId = typeof coupledSkuOrId === 'string'
+    ? coupledSkuOrId
+    : String(coupledSkuOrId?.id || coupledSkuOrId?.sku_id || primarySku?.coupled_pair_sku || '');
+  if (!coupledId) {
+    return { valid: true, coupledId: '', compatibleSize: sizeId, compatibleMaterial: materialId, blockedMaterials: [], reason: '' };
+  }
+  const cMatrix = typeof coupledSkuOrId === 'object' && coupledSkuOrId?.variant_matrix ? coupledSkuOrId.variant_matrix : null;
+  const check = evaluateVariantConstraints(coupledId, sizeId, materialId, lang);
+  let compatibleSize = sizeId;
+  let compatibleMaterial = materialId;
+  let reason = check.reason;
+  let valid = check.valid;
+
+  if (cMatrix) {
+    const allowedSizes = Array.isArray(cMatrix.sizes) ? cMatrix.sizes : [];
+    const allowedMats = Array.isArray(cMatrix.materials) ? cMatrix.materials : [];
+    if (allowedSizes.length > 0 && sizeId && !allowedSizes.includes(sizeId)) {
+      compatibleSize = cMatrix.default_size || allowedSizes[0];
+    }
+    if (allowedMats.length > 0 && materialId && !allowedMats.includes(materialId)) {
+      valid = false;
+      compatibleMaterial = coupledSkuOrId?.default_material || allowedMats.find((m) => !check.blockedMaterials.includes(String(m).toUpperCase())) || allowedMats[0];
+      reason = reason || (lang === 'en'
+        ? `${coupledId} does not offer ${materialId}; switched to ${compatibleMaterial}.`
+        : `${coupledId} no se fabrica en ${materialId}; ajustado a ${compatibleMaterial}.`);
+    }
+  }
+  return { valid, coupledId, compatibleSize, compatibleMaterial, blockedMaterials: check.blockedMaterials, reason };
 }

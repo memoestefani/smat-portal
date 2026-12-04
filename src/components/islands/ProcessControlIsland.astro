@@ -62,11 +62,24 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
               {isEs ? 'Ver todo laboratorio en Catálogo →' : 'View all lab in Catalog →'}
             </a>
           </div>
-          <div class="smat-sf-grid">
-            {controlPublicSkus.map((sku, idx) => (
-              <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
+          <div class="smat-sf-grid smat-vertical-shelf-1row">
+            {controlPublicSkus.slice(0, 4).map((sku, idx) => (
+              <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
             ))}
           </div>
+          {controlPublicSkus.length > 4 && (
+            <p class="smat-vertical-overflow-links smat-mt-sm">
+              <span>{isEs ? 'Otros equipos de control en este circuito:' : 'More control instruments in this circuit:'}</span>{' '}
+              {controlPublicSkus.slice(4).map((sku, i) => (
+                <span class="smat-vertical-overflow-item">
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`} class="smat-inline-link">
+                    {isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)} →
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
           {controlRfqSkus.length > 0 && (
             <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos de laboratorio bajo cotización' : 'Laboratory equipment under direct quote'}>
               <summary class="wb-progressive-summary">

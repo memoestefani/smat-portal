@@ -38,21 +38,21 @@ for (const vert of rolesData.verticals || []) {
 
 function mapNodeRfqHref(circuitId: string, roleId: string, en: boolean) {
   const basePath = en ? '/en/quote/' : '/cotizar/';
-  if (roleId === 'skid_bomba') return `${basePath}?circuito=bombeo&equipo=skid_bomba#rfq`;
-  const roleAliasMap: Record<string, { circuit: string; equipo: string }> = {
-    impulsor: { circuit: 'bombeo', equipo: 'solo_impulsor' },
-    revestimientos: { circuit: 'bombeo', equipo: 'kit_wet_end' },
-    sello: { circuit: 'bombeo', equipo: 'kit_sellado' },
-    celda_completa: { circuit: 'flotacion', equipo: 'celda_flotacion' },
-    mecanismos_flotacion: { circuit: 'flotacion', equipo: 'rotor_estator' },
-    prensa_completa: { circuit: 'filtracion', equipo: 'filtro_prensa' },
-    repuestos_prensa: { circuit: 'filtracion', equipo: 'placas_telas' }
+  const roleSkuMap: Record<string, { circuit: string; sku: string }> = {
+    skid_bomba: { circuit: 'bombeo', sku: 'SMAT-PUMP-WETKIT-554' },
+    impulsor: { circuit: 'bombeo', sku: 'SMAT-PUMP-IMP-AH' },
+    revestimientos: { circuit: 'bombeo', sku: 'SMAT-PUMP-LINERS-AH' },
+    sello: { circuit: 'bombeo', sku: 'SMAT-PUMP-EXPELLER-KIT' },
+    celda_completa: { circuit: 'flotacion', sku: 'SMAT-FLOT-MECH-18SP' },
+    mecanismos_flotacion: { circuit: 'flotacion', sku: 'SMAT-FLOT-MECH-18SP' },
+    prensa_completa: { circuit: 'filtracion', sku: 'SMAT-FILT-CLOTH-PLATE' },
+    repuestos_prensa: { circuit: 'filtracion', sku: 'SMAT-FILT-CLOTH-PLATE' },
   };
-  const mapped = roleAliasMap[roleId] || {
+  const mapped = roleSkuMap[roleId] || {
     circuit: circuitId.includes('flotacion') ? 'flotacion' : (circuitId.includes('filtracion') ? 'filtracion' : 'bombeo'),
-    equipo: roleId
+    sku: 'SMAT-PUMP-IMP-AH',
   };
-  return `${basePath}?circuito=${mapped.circuit}&equipo=${mapped.equipo}#rfq`;
+  return `${basePath}?circuito=${mapped.circuit}&sku=${mapped.sku}#rfq`;
 }
 ---
 

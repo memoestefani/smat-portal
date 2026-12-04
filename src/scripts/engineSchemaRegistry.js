@@ -430,7 +430,7 @@ export const ENGINE_SCHEMA_REGISTRY = Object.freeze({
     ],
     outputsSchema: [
       { field: 'sapTsv', unit: 'tsv', isoPure: false, domBinding: '#wb-copy-tsv-btn', schemaKey: 'erpExport.sapTsv', aliasBindings: ['[data-schema-output="erpExport.sapTsv"]'] },
-      { field: 'whatsappUrl', unit: 'url', isoPure: false, domBinding: '#wb-whatsapp-btn', schemaKey: 'erpExport.whatsappUrl', aliasBindings: ['[data-schema-output="erpExport.whatsappUrl"]'] },
+      { field: 'whatsappUrl', unit: 'url', isoPure: false, domBinding: '#qw-wa-fallback-link', schemaKey: 'erpExport.whatsappUrl', aliasBindings: ['[data-schema-output="erpExport.whatsappUrl"]'] },
       { field: 'acuseUrlParams', unit: 'url', isoPure: false, domBinding: '#wb-pdf-btn', schemaKey: 'erpExport.acuseUrlParams', aliasBindings: ['[data-schema-output="erpExport.acuseUrlParams"]'] },
       { field: 'slaCommitmentEs', unit: 'text', isoPure: false, visibility: 'primary', domBinding: '#dossier-sla-commitment', schemaKey: 'erpExport.slaCommitmentEs', aliasBindings: ['[data-schema-output="erpExport.slaCommitmentEs"]'] },
       { field: 'dualCheckout', unit: 'text', isoPure: false, visibility: 'primary', domBinding: '#dossier-dual-checkout', schemaKey: 'erpExport.dualCheckout', aliasBindings: ['[data-schema-output="erpExport.dualCheckout"]'] },

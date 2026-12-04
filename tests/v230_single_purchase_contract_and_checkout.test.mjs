@@ -8,13 +8,15 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { CHECKOUT_LANES, buildLineKey, normalizeCheckoutLane, normalizeUnitWeightKg } from '../src/scripts/cartLineResolver.js';
+import { CHECKOUT_LANES, EXPRESS_FREIGHT_LIMIT_KG, buildLineKey, normalizeCheckoutLane, normalizeUnitWeightKg } from '../src/scripts/cartLineResolver.js';
 import { renderCartLineItems } from '../src/scripts/cartLineItemsRenderer.js';
 import {
   buildAcuseSapAndTsvLines,
   enrichTrayItemsPreservingMetadata,
+  formatAcuseTrayRowHtml,
   resolvePrimaryJrpSkuForFolio,
 } from '../src/scripts/acuseProjectionHelpers.js';
+import { buildAcuseViewModel } from '../src/scripts/acuseSheetController.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -82,6 +84,18 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   );
   assert.equal(enriched[0].unitWeightKg, null, 'Nunca inventar peso 12.0 kg para metrologia');
   assert.equal(enriched[0].coupledPairSku, '', 'Nunca inyectar SMAT-PUMP-WETKIT-554 como par por defecto');
+
+  // SLICE-V24-A08: cero 'undefined' en fila HTML ni titulo crudo en /acuse/
+  const rowHtml = formatAcuseTrayRowHtml(enriched[0], {}, 'Compra Directa', false);
+  assert.equal(rowHtml.includes('undefined'), false, 'La fila de acuse nunca debe imprimir undefined');
+  const populatedVm = buildAcuseViewModel({ items: enriched, locale: 'es' });
+  assert.equal(populatedVm.hideEmptyGuide, true);
+  assert.ok(populatedVm.dossierTitle.includes('1 PARTIDA') && !populatedVm.dossierTitle.includes('Bandeja:'));
+  assert.equal(EXPRESS_FREIGHT_LIMIT_KG, 30);
+
+  const qtAstroV24 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuickOrderTray.astro'), 'utf8');
+  assert.ok(qtAstroV24.includes('id="smat-qtray-share-btn"') && qtAstroV24.includes('id="smat-qtray-continue-btn"'));
+  assert.ok(qtAstroV24.includes('grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px'));
 
   const tsv = buildAcuseSapAndTsvLines(enriched, { lane: 'DIRECT_CFDI' }, 'es');
   assert.ok(tsv.includes('\tS/D\t'), 'TSV debe imprimir S/D cuando unitWeightKg es null');

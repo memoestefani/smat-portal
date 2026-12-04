@@ -696,4 +696,11 @@ test('V54 Ola A (SLICE-V54-01..09): Transporte Outbox desacoplado, PWA precache,
   }
   const footerSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Footer.astro'), 'utf8');
   assert.ok(footerSrc.includes('data-pwa-ready="1"'), 'Footer debe exponer indicador discreto data-pwa-ready');
+
+  // SLICE-V24-B12: Cero debris retirado (emptyRequisitionGate / quoteDossierRenderer) y presupuesto src <= 160
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/emptyRequisitionGate.js')), false);
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/quoteDossierRenderer.js')), false);
+  const wizardMarkup = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  assert.equal(wizardMarkup.includes('cμ 98.5'), false);
+  assert.equal(wizardMarkup.includes('P1-PARO-PLANTA'), false);
 });

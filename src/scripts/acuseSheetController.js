@@ -9,19 +9,23 @@
  * filas exclusivas de bombas cuando la requisición es de otro circuito.
  */
 
-import { resolveDomainMaterialSpec } from './domainMaterialSpecResolver.js';
 import {
   buildAcuseSapAndTsvLines,
+  buildAcuseViewModel as buildAcuseVmPure,
   enrichTrayItemsPreservingMetadata as enrichTrayItemsHelper,
+  formatAcuseTrayRowHtml,
   isNonPumpDomain as isNonPumpDomainHelper,
   resolvePrimaryJrpSkuForFolio,
 } from './acuseProjectionHelpers.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
-import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from './emptyRequisitionGate.js';
-import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman, formatUrgencyBandHuman } from './i18nDomainLabels.js';
+import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
 import { resolveHonestWebhookStatus } from './leadOutboxStateMachine.js';
 import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
-import { deriveSessionLifecycleState, loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
+import {
+  deriveSessionLifecycleState,
+  loadRfqSession,
+  saveRfqSession,
+} from './rfqSessionStore.js';
 import {
   bindVendorPassportDownloadButtons,
   buildSapAnexo22ComplianceSummary,
@@ -30,61 +34,7 @@ import {
 import { loadUnifiedEngineeringAndWorkbenchState } from './verticalStateAndCtaSyncBridge.js';
 import { formatDualCheckoutPayload } from './workbenchExportFormatters.js';
 
-/**
- * Construye ViewModel puro y verificable sin navegador para la hoja formal B2B (/acuse/ y /en/thank-you/).
- * Garantiza estado EMPTY honesto cuando `items = []` y sin parámetros explícitos de URL.
- *
- * @param {{
- *   lifecycleState?: 'EMPTY'|'DRAFT'|'VERIFIED',
- *   hasUrlRequisition?: boolean,
- *   items?: any[],
- *   circuit?: string,
- *   material?: string,
- *   skuId?: string,
- *   locale?: 'es'|'en',
- *   folioParam?: string,
- *   urgencyParam?: string,
- * }} [input={}]
- */
-export function buildAcuseViewModel(input = {}) {
-  const isEn = String(input.locale || 'es').toLowerCase() === 'en';
-  const items = Array.isArray(input.items) ? input.items : [];
-  const hasUrlRequisition = Boolean(input.hasUrlRequisition);
-  const lifecycleState = input.lifecycleState || (items.length > 0 ? 'DRAFT' : 'EMPTY');
-  const isEmptyRequisition = shouldSuppressEmptyFolio({ items }, hasUrlRequisition);
-  const emptyView = resolveEmptyRequisitionViewState({ items }, isEn ? 'en' : 'es', hasUrlRequisition);
-  const leadItem = items[0] || null;
-
-  const folio = isEmptyRequisition
-    ? emptyView.emptyFolioLabel
-    : (input.folioParam || ('SMAT-' + new Date().getFullYear() + '-REQ'));
-
-  const urgencia = isEmptyRequisition
-    ? 'borrador'
-    : (input.urgencyParam || 'proyecto');
-
-  const matSpec = resolveDomainMaterialSpec({
-    circuit: input.circuit || leadItem?.circuit || 'bombeo',
-    skuId: input.skuId || leadItem?.id || '',
-    materialCode: input.material || leadItem?.material || '',
-    isEmpty: isEmptyRequisition,
-    locale: isEn ? 'en' : 'es',
-  });
-
-  const urgencyHeading = isEmptyRequisition
-    ? ''
-    : formatUrgencyBandHuman(urgencia === 'paro' ? 'PARO_DE_LINEA' : 'STOCK_SS', isEn ? 'en' : 'es');
-
-  return {
-    isEmptyRequisition,
-    folio,
-    urgencia,
-    urgencyHeading,
-    matSpec,
-    orderCodeLabel: '',
-    sapPreviewText: '',
-  };
-}
+export const buildAcuseViewModel = buildAcuseVmPure;
 
 function computeFnv1aOrderHash(seedStr = '') {
   let h = 0x811c9dc5;
@@ -189,23 +139,15 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     if (trayTbody) {
       if (Array.isArray(trayState.items) && trayState.items.length > 0) {
         trayTbody.innerHTML = trayState.items
-          .map(
-            (it) => {
-              const itemJrp = calculateCoupledReorderWindowDays({
-                sg: resolvedSg,
-                d50Um: resolvedD50Um,
-                criticalityMode: it.criticalityMode,
-                stockRegime: it.stockRegime,
-              });
-              return `
-            <tr>
-              <td class="acuse-cell-sku" data-label="SKU">${it.id}<br/><small>${it.material || 'STD'}</small></td>
-              <td data-label="${isEn ? 'Description' : 'Descripción'}"><strong>${isEn ? it.nameEn : it.nameEs}</strong><br/><small class="acuse-cell-sat">${it.satLine}</small></td>
-              <td class="acuse-cell-qty" data-label="${isEn ? 'Qty' : 'Cantidad'}">${it.qty}</td>
-              <td class="acuse-cell-jrp" data-label="${isEn ? 'Availability' : 'Disponibilidad'}">${it.coupledPairSku} (${isEn ? 'Cycle' : 'Ciclo'}: T10=${itemJrp.t10InspectionDays}d / T50=${itemJrp.t50ReorderTriggerDays}d / T80=${itemJrp.t80CriticalChangeoutDays}d · Buffer ${itemJrp.leadTimeBufferDays}d · Sev ${itemJrp.wearSeverityFactor}× · ${itemJrp.wearAcceleratedLifeHours}h · ${isEn ? itemJrp.dispatchModeLabelEn : itemJrp.dispatchModeLabelEs} · ${formatCheckoutLaneHuman(checkoutMeta.lane, uiLang)})</td>
-            </tr>`;
-            }
-          )
+          .map((it) => {
+            const itemJrp = calculateCoupledReorderWindowDays({
+              sg: resolvedSg,
+              d50Um: resolvedD50Um,
+              criticalityMode: it.criticalityMode,
+              stockRegime: it.stockRegime,
+            });
+            return formatAcuseTrayRowHtml(it, itemJrp, formatCheckoutLaneHuman(checkoutMeta.lane, uiLang), isEn);
+          })
           .join('');
       } else {
         const catalogHref = isEn ? '/en/catalog/' : '/catalogo/';
@@ -254,6 +196,11 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const actionsEl = document.getElementById('acuse-screen-actions');
     const jrpAsideEl = document.getElementById('acuse-jrp-upsell-section');
     if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
+    document.querySelectorAll('[data-acuse-empty-guide]').forEach((el) => {
+      el.classList.toggle('hidden', acuseVm.hideEmptyGuide);
+      if (acuseVm.hideEmptyGuide) el.setAttribute('hidden', '');
+      else el.removeAttribute('hidden');
+    });
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
     if (jrpAsideEl) {
@@ -484,11 +431,9 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       'dossier-order-code',
       isEmptyRequisition
         ? acuseVm.orderCodeLabel
-        : (isEn ? `${orderHashCode} • PRIORITY DISPATCH DURANGO HUB` : `${orderHashCode} • DESPACHO PRIORITARIO ALMACÉN DURANGO`)
+        : (isEn ? `${orderHashCode} • DURANGO HUB` : `${orderHashCode} • ALMACÉN DURANGO`)
     );
-    if (traySummary) {
-      setText('dossier-title', isEn ? `FORMAL ENGINEERING REQUISITION & QUOTATION RECEIPT (${traySummary})` : `ACUSE FORMAL DE SOLICITUD DE COTIZACIÓN TÉCNICA (${traySummary})`);
-    }
+    setText('dossier-title', acuseVm.dossierTitle);
 
     setText('field-name', nombre);
     setText('field-company', empresa);
@@ -550,7 +495,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     );
 
     const sapTrayLines = Array.isArray(trayState.items) && trayState.items.length > 0
-      ? trayState.items.map((it) => `LINE_ITEM: ${it.satLine} | QTY=${it.qty} | COUPLED=${it.coupledPairSku} (${it.reorderWindowDays}d)`)
+      ? trayState.items.map((it) => `LINE_ITEM: ${String(it.satLine || it.id || 'SMAT-SKU')} | QTY=${Number(it.qty) || 1}${it.coupledPairSku ? ` | COUPLED=${it.coupledPairSku}` : ''}`)
       : [];
     const sapBlockText = isEmptyRequisition
       ? (isEn

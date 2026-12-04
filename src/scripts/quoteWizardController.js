@@ -9,30 +9,23 @@
 import { clearTray, getTrayState, removeTrayItem, updateTrayItemQty } from './requisitionTrayBus.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
-import { resolveEmptyRequisitionViewState } from './emptyRequisitionGate.js';
-import { isMadeToOrderRegime, normalizeCheckoutLane } from './cartLineResolver.js';
+import { formatMassFreightStatusText, isMadeToOrderRegime, normalizeCheckoutLane } from './cartLineResolver.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   RFQ_SESSION_UPDATE_EVENT,
   hydrateRfqSessionFromUrl,
   loadRfqSession,
+  resolveEmptyRequisitionViewState,
 } from './rfqSessionStore.js';
 import { getDomainRouteMode } from './schemaRuntimeBinder.js';
 import { PIPE_SERIES_DIAMETER_MM } from './slurryEngine.js';
-import {
-  bindVendorPassportDownloadButtons,
-  initCoreTradeInWidgets,
-} from './vendorPassportAndTradeInController.js';
+import { bindVendorPassportDownloadButtons, initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
 import { projectLiveDossierSummary, switchDossierTabView } from './wizardDossierProjector.js';
 import { bindAllWizardEventListeners, collectWizardDomRefs } from './wizardEventBindings.js';
 import { initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
+import { normalizeLegacyCheckoutQuery } from './urlContextAndPartCodeParser.js';
 import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
-import {
-  generateSmatPartCode,
-  getAtomicPartSpecs,
-  parseUrlContextParams,
-  resolveInternalBudgetCategory,
-} from './workbenchBus.js';
+import { generateSmatPartCode, getAtomicPartSpecs, parseUrlContextParams, resolveInternalBudgetCategory } from './workbenchBus.js';
 
 const CHECKOUT_LANE_STORAGE_KEY = 'smat_checkout_lane_v1';
 
@@ -43,7 +36,7 @@ export function deriveCheckoutViewState(rfqState = {}) {
   const mode = items.length > 0 ? 'active_items' : (privateList.length > 0 ? 'private_list' : 'empty');
   const lane = normalizeCheckoutLane(rfqState?.lane || '', rfqState?.lang || 'es');
   const hasAny = mode !== 'empty' || allowDirectPrivate;
-  return { mode, hasItems: items.length > 0, hasPrivateLines: privateList.length > 0, hasAny, selectedLane: lane, showEmptyRecovery: mode === 'empty' && !allowDirectPrivate, showCheckoutPanels: hasAny };
+  return { mode, hasItems: items.length > 0, hasPrivateLines: privateList.length > 0, hasAny, selectedLane: lane, showEmptyRecovery: mode === 'empty' && !allowDirectPrivate, showCheckoutPanels: true };
 }
 
 /**
@@ -109,6 +102,7 @@ export function initQuoteWizardController() {
   const erpMode = getDomainRouteMode('erpExport', pathname);
   if (jrpMode !== 'interactive' && erpMode !== 'interactive') return null;
 
+  const legacyQuery = win?.location?.search ? normalizeLegacyCheckoutQuery(win.location.search) : null;
   if (win?.location?.search) hydrateRfqSessionFromUrl(win.location.search);
   const nowDateIso = new Date().toISOString().slice(0, 10);
   const liveDateEl = document.getElementById('live-date');
@@ -119,7 +113,7 @@ export function initQuoteWizardController() {
   const state = {
     isEs,
     isOpex: true,
-    currentCircuit: sessionSnapshot.plantContext?.activeCircuit || 'bombeo',
+    currentCircuit: sessionSnapshot.plantContext?.activeCircuit || legacyQuery?.circuit || 'bombeo',
     urlCtx: win?.location?.search ? parseUrlContextParams(win.location.search) : {},
     hasTrayItems: Array.isArray(sessionSnapshot.items) && sessionSnapshot.items.length > 0,
     sessionKey: RFQ_SESSION_STORAGE_KEY,
@@ -140,8 +134,7 @@ export function initQuoteWizardController() {
   const toggleEl = (/** @type {Element|null} */ el, /** @type {boolean} */ visible) => {
     if (!el) return;
     el.classList.toggle('hidden', !visible);
-    if (visible) el.removeAttribute('hidden');
-    else el.setAttribute('hidden', '');
+    visible ? el.removeAttribute('hidden') : el.setAttribute('hidden', '');
   };
   const laneSelectEl = /** @type {HTMLSelectElement | null} */ (document.getElementById('qw-lane-select'));
   const cartHostEl = document.getElementById('qw-cart-items-host');
@@ -177,12 +170,14 @@ export function initQuoteWizardController() {
     toggleEl(cartHostEl, Array.isArray(items) && items.length > 0 && !isPrivateQuery);
     toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery && !isPrivateQuery);
     if (laneSelectEl) laneSelectEl.value = view.selectedLane;
-    toggleEl(document.getElementById('stage-specs-contact'), hasAny);
-    toggleEl(document.getElementById('stage-3'), hasAny);
-    toggleEl(document.getElementById('qw-dossier-disclosure'), emptyState.showDossierBody);
+    toggleEl(document.getElementById('stage-specs-contact'), true);
+    toggleEl(document.getElementById('stage-3'), true);
+    toggleEl(document.getElementById('qw-dossier-disclosure'), true);
     toggleEl(document.querySelector('.workbench-header-photo'), emptyState.showHeaderThumb);
-    toggleEl(document.querySelector('#cmu-summary-strip, [data-cmu-strip]'), emptyState.showCmuStrip);
+    toggleEl(document.querySelector('#cmu-summary-strip, [data-cmu-strip]'), false);
     toggleEl(document.getElementById('wb-fab-advance-wrap'), Array.isArray(items) && items.some((it) => isMadeToOrderRegime(it)));
+    const massBadgeEl = document.getElementById('qw-summary-mass-freight');
+    if (massBadgeEl) massBadgeEl.textContent = formatMassFreightStatusText(items, { isEs, mode: 'checkout' });
   };
   if (laneSelectEl && laneSelectEl.dataset.laneBound !== '1') {
     laneSelectEl.dataset.laneBound = '1';

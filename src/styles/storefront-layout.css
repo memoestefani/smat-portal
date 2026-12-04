@@ -10,6 +10,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    max-width: 780px;
+    margin-inline: auto;
   }
 
   /* Zero-specificity base card so horizontal/variant modifiers always win cleanly */

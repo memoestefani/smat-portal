@@ -42,6 +42,9 @@ const {
         </p>
       </div>
       <div class="smat-chip-row">
+        <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="btn btn-outline btn-sm smat-tap-btn" data-pid-discovery-link>
+          {isEs ? 'Mapa P&ID por Circuito →' : 'Plant P&ID Map →'}
+        </a>
         <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline btn-sm smat-tap-btn">
           {isEs ? 'Cotizar lista o códigos en privado →' : 'Quote private part list / Excel →'}
         </a>
@@ -81,19 +84,6 @@ const {
       </div>
     </details>
   </section>
-
-  <footer class="catalog-official-footer">
-    <div class="footer-contacts">
-      <strong>{isEs ? 'SMAT MINERALS — Suministro Minero e Ingeniería' : 'SMAT MINERALS — Mining Supply & Engineering'}</strong>
-      <p>{isEs ? 'Domicilio Fiscal: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166 | Tel: (618) 810-4408 | ventas@smatminerals.com' : 'Fiscal HQ: Mariano Salas #114, Durango, Mexico CP 34166 | Phone: +52 (618) 810-4408 | ventas@smatminerals.com'}</p>
-    </div>
-    <div class="footer-cta no-print">
-      <a href={quoteBaseHref} class="btn-footer-rfq">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-inline-svg-icon"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        <span>{isEs ? 'Solicitar cotización formal' : 'Request official quote'}</span>
-      </a>
-    </div>
-  </footer>
 </div>
 
 <script>

@@ -84,7 +84,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
             </a>
           </div>
           <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list smat-vertical-shelf-1row' : 'smat-sf-grid smat-vertical-shelf-1row'}>
-            {filtrationPublicSkus.map((sku, idx) => (
+            {filtrationPublicSkus.slice(0, 4).map((sku, idx) => (
               <ProductStorefrontCard
                 sku={sku}
                 lang={lang}
@@ -94,6 +94,19 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               />
             ))}
           </div>
+          {filtrationPublicSkus.length > 4 && (
+            <p class="smat-vertical-overflow-links smat-mt-sm">
+              <span>{isEs ? 'Más refacciones de filtración:' : 'More filtration spares:'}</span>{' '}
+              {filtrationPublicSkus.slice(4).map((sku, i) => (
+                <span class="smat-vertical-overflow-item">
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`} class="smat-inline-link">
+                    {isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)} →
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
           {filtrationRfqSkus.length > 0 && (
             <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Refacciones de prensa bajo cotización' : 'Press spares under direct quote'}>
               <summary class="wb-progressive-summary">
