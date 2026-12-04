@@ -2,6 +2,10 @@
 /* Migrado desde BaseLayout.astro <style is:inline> para cascada CSS pura (SLICE-V11-A08) */
 
 @layer base {
+  html, body { min-height: 100dvh; }
+  body { display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; display: flex; flex-direction: column; }
+
   a,
   button,
   select,

@@ -125,11 +125,12 @@
   --smat-emergency-border: #fca5a5;
   --smat-emergency-text: #991b1b;
 
-  /* Geometría y Ergonomía */
+  /* Geometría y Ergonomía (D15-V26: Píldoras unificadas + Guarda Solar INV-SMAT-SCI-22) */
   --smat-radius-sm: 4px;
   --smat-radius-md: 8px;
   --smat-radius-lg: 12px;
   --smat-radius-pill: 9999px;
+  --smat-diag-pill-radius: var(--smat-radius-pill);
 
   /* Sombras Editoriales Sutiles */
   --smat-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);

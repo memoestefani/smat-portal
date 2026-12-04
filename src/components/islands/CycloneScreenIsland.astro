@@ -22,10 +22,7 @@ const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const productsBase = isEs ? '/productos/' : '/en/products/';
-const cycloneAllSkus = getVerticalCatalogSubset('clasificacion');
-const cyclonePublicSkus = cycloneAllSkus;
-const cycloneRfqSkus: any[] = [];
+const cyclonePublicSkus = getVerticalCatalogSubset('clasificacion');
 ---
 
 {showVerticalShell && (
@@ -36,6 +33,7 @@ const cycloneRfqSkus: any[] = [];
       subtitle={isEs
         ? 'Quijadas, corazas de molino, hidrociclones D6–D20 y boquillas SiC con despacho directo desde Durango.'
         : 'Jaw plates, mill liners, D6–D20 hydrocyclones, and SiC apex spigots dispatched directly from Durango.'}
+      compact={true}
     />
     <div class="container">
       <section class="smat-mb-md" aria-label={isEs ? 'Equipos de trituración, molienda y clasificación' : 'Crushing, grinding and classification products'}>
@@ -43,32 +41,12 @@ const cycloneRfqSkus: any[] = [];
           <h2 class="smat-section-title">
             {isEs ? 'Selección directa: quijadas, corazas e hidrociclones' : 'Direct selection: crushers, mill liners and hydrocyclones'}
           </h2>
-          <a href={isEs ? '/catalogo/?avenida=clasificacion' : '/en/catalog/?avenida=clasificacion'} class="smat-inline-link">
-            {isEs ? 'Ver todo clasificación en Catálogo →' : 'View all classification in Catalog →'}
-          </a>
         </div>
         <div class="smat-sf-grid">
           {cyclonePublicSkus.map((sku, idx) => (
             <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
           ))}
         </div>
-        {cycloneRfqSkus.length > 0 && (
-          <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos adicionales bajo cotización' : 'Additional lines under direct quote'}>
-            <summary class="wb-progressive-summary">
-              <span>{isEs ? `Líneas adicionales bajo especificación (${cycloneRfqSkus.length})` : `Additional engineered lines (${cycloneRfqSkus.length})`}</span>
-              <span>▾</span>
-            </summary>
-            <ul>
-              {cycloneRfqSkus.map((sku) => (
-                <li>
-                  <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
-                    <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
       </section>
 
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">

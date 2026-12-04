@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductStorefrontCard from '../../../components/ProductStorefrontCard.astro';
 import coverageData from '../../../../data/mining_districts_guides.json';
+import { getQuickProductsCatalog } from '../../../scripts/quickProductsCatalog.js';
 
 const title = 'Mexico Mining Coverage & Dispatch from Durango | SMAT Minerals';
 const description = '24–72 h overland dispatch from Durango · Direct supply 3–14 days with CFDI 4.0 & export docs across 22 Mexican mining states.';
+const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D20']
+  .map((id) => getQuickProductsCatalog().find((s) => s.id === id))
+  .filter(Boolean);
 ---
 
 <BaseLayout
@@ -40,6 +45,15 @@ const description = '24–72 h overland dispatch from Durango · Direct supply 3
               Quote dispatch to {c.region_en.split('—')[0].trim()} →
             </a>
           </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="smat-cov-section" aria-labelledby="cov-skus-heading">
+      <h2 id="cov-skus-heading">High-Turnover Spares Ready for Nationwide Dispatch</h2>
+      <div class="smat-sf-grid">
+        {coverageSkus.map((sku) => (
+          <ProductStorefrontCard sku={sku} lang="en" compact={true} />
         ))}
       </div>
     </section>

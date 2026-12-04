@@ -111,38 +111,31 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
           <span>{isEs ? (primarySku.short_title_es || primarySku.title_es) : (primarySku.short_title_en || primarySku.title_en)}</span>
         </div>
         {isMultiSize ? (
-          <div class="smat-cta-row">
-            <details class="diag-quick-add-drawer">
-              <summary class="btn smat-buy-cta btn-sm diag-quick-add-summary">
-                {isEs ? '+ Elegir medida y agregar' : '+ Pick size & add'}
-              </summary>
-              <div class="diag-quick-add-body">
-                <select
-                  aria-label={isEs ? `Medida ${primarySku.id}` : `${primarySku.id} size`}
-                  class="wb-select font-mono-tech diag-inline-size-select"
-                  data-diag-size-select
-                  data-diag-mass-map={JSON.stringify(primarySku?.variant_matrix?.mass_by_size_kg || {})}
-                >
-                  {skuSizes.map((sz) => (
-                    <option value={sz} selected={sz === defaultDiagSize}>{sz}</option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  class="btn smat-buy-cta btn-sm"
-                  data-quick-tray-add={primarySku.id}
-                  data-sku-title={isEs ? primarySku.title_es : primarySku.title_en}
-                  data-sku-code={primarySku.id}
-                  data-sku-series={defaultDiagSize}
-                  data-sku-size={defaultDiagSize}
-                  data-sku-material={primarySku.default_material || item.recommendedMaterial}
-                  data-sku-regime={primarySku.stock_regime || 'cotizacion_directa'}
-                  data-sku-mass={defaultDiagMass}
-                >
-                  {isEs ? '+ Agregar directo' : '+ Quick add'}
-                </button>
-              </div>
-            </details>
+          <div class="smat-cta-row diag-direct-add-row">
+            <select
+              aria-label={isEs ? `Medida ${primarySku.id}` : `${primarySku.id} size`}
+              class="wb-select font-mono-tech diag-inline-size-select"
+              data-diag-size-select
+              data-diag-mass-map={JSON.stringify(primarySku?.variant_matrix?.mass_by_size_kg || {})}
+            >
+              {skuSizes.map((sz) => (
+                <option value={sz} selected={sz === defaultDiagSize}>{sz}</option>
+              ))}
+            </select>
+            <button
+              type="button"
+              class="btn smat-buy-cta btn-sm"
+              data-quick-tray-add={primarySku.id}
+              data-sku-title={isEs ? primarySku.title_es : primarySku.title_en}
+              data-sku-code={primarySku.id}
+              data-sku-series={defaultDiagSize}
+              data-sku-size={defaultDiagSize}
+              data-sku-material={primarySku.default_material || item.recommendedMaterial}
+              data-sku-regime={primarySku.stock_regime || 'cotizacion_directa'}
+              data-sku-mass={defaultDiagMass}
+            >
+              {isEs ? '+ Agregar directo' : '+ Quick add'}
+            </button>
             <a href={`${primaryHref}#slug-size-select`} class="btn smat-nav-cta btn-sm">
               {isEs ? 'Ver ficha →' : 'View spec →'}
             </a>
@@ -222,10 +215,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
   .smat-diag-buy-strip { display: flex; flex-direction: column; align-items: stretch; gap: 0.55rem; padding: 0.7rem 0.85rem; margin-bottom: 0.75rem; border-radius: 10px; background: #f8fafc; border: 1px solid #cbd5e1; }
   .smat-diag-buy-strip--compact .smat-diag-buy-meta { width: 100%; }
   .smat-diag-buy-strip--compact .smat-cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  .diag-quick-add-drawer { flex: 1 1 auto; }
-  .diag-quick-add-summary { list-style: none; cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; width: 100%; }
-  .diag-quick-add-summary::-webkit-details-marker { display: none; }
-  .diag-quick-add-body { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-top: 0.45rem; }
+  .diag-direct-add-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
   .diag-inline-size-select { min-height: 48px; min-width: 92px; padding: 0.35rem 0.55rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.8rem; font-weight: 700; }
   .smat-diag-thumb { width: 100%; height: 185px; object-fit: cover; border-radius: 0; border: 0; display: block; }
   .smat-diag-buy-meta { display: flex; flex-direction: column; gap: 0.12rem; font-size: 0.8rem; line-height: 1.3; }

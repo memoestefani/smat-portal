@@ -43,9 +43,6 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
             <h2 class="smat-section-title">
               {isEs ? 'Selección directa: refacciones y lotes de bombeo' : 'Direct selection: pumping spares and wet-end lots'}
             </h2>
-            <a href={isEs ? '/catalogo/?avenida=bombeo' : '/en/catalog/?avenida=bombeo'} class="smat-inline-link">
-              {isEs ? 'Ver todo bombeo en Catálogo →' : 'View all pumping in Catalog →'}
-            </a>
           </div>
           <div class="smat-sf-grid">
             {pumpingSkus.map((sku, idx) => (

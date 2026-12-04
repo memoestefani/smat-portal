@@ -125,16 +125,32 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
     phone: '6181234567',
     email: 'compras@mina.mx',
     details: 'Bomba #2',
+    lane: 'OC_SAP',
+    mining_group: 'GRUPO_MEXICO',
+    mining_unit: 'Buenavista del Cobre',
+    intent: 'opex_paro',
+    destination: 'Flete directo a unidad',
+    g5_advance_confirmed: true,
     items: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '3x2', material: 'A05', qty: 2, unitWeightKg: 18 }],
     privatePartList: ['D4147A05 x 1'],
     lang: 'es',
   });
   assert.equal(outboxPayload.items.length, 1);
   assert.equal(outboxPayload.items[0].size, '3x2');
+  assert.equal(outboxPayload.lane, 'OC_SAP');
+  assert.equal(outboxPayload.mining_unit, 'Buenavista del Cobre');
+  assert.equal(outboxPayload.g5_advance_confirmed, true);
   assert.equal(outboxPayload.lista_partidas_privada, 'D4147A05 x 1');
   const waUrl = buildWhatsappOrderUrl(outboxPayload);
   assert.ok(waUrl.startsWith('https://wa.me/526183670664?text='));
   assert.ok(decodeURIComponent(waUrl).includes('SMAT-PUMP-IMP-AH (3x2 A05) x2'));
+  assert.ok(decodeURIComponent(waUrl).includes('Buenavista del Cobre'));
+  const binderSrc = readSiteFile('src/scripts/quoteOutboxDomBinder.js');
+  assert.ok(binderSrc.includes('queuedIdempotencyKey'), 'Outbox debe liquidar HTTP 200 con la misma llave SHA-256 encolada');
+  assert.equal(binderSrc.includes('idempotencyKey: `${folio}:'), false, 'Prohibido liquidar con folio:email distinto al SHA-256 encolado');
+  const transportSrc = readSiteFile('src/scripts/leadWebhookTransport.js');
+  assert.ok(transportSrc.includes('PUBLIC_LEAD_INTAKE_URL'), 'Transporte debe resolver PUBLIC_LEAD_INTAKE_URL con prioridad');
+  assert.ok(gsSrc.includes('modalidad_compra') && csvHeader.includes('modalidad_compra') && csvHeader.includes('confirmacion_anticipo_g5'));
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-wa-fallback-link"'));
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-checkout-form"') && readSiteFile('src/components/QuoteWizard.astro').includes('novalidate'));
   assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="live-folio"'));

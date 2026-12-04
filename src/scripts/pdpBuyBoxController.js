@@ -113,7 +113,8 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
   const originalSkuId = trayBtn?.getAttribute('data-quick-tray-add') || familyId;
   const originalSkuTitle = trayBtn?.getAttribute('data-sku-title') || '';
   const waBtn = /** @type {HTMLAnchorElement | null} */ (root.querySelector('[data-slug-wa-btn]'));
-  const wbBtn = /** @type {HTMLAnchorElement | null} */ (root.querySelector('[data-slug-workbench-btn]'));
+  const econAnchorEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-econ-anchor]'));
+  const baseEconAnchorText = econAnchorEl?.textContent || '';
   const massBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-mass-badge]'));
   const nioshBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-niosh-badge]'));
   const originBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-image-origin]'));
@@ -169,7 +170,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     const proj = resolveVariantProjection(skuPayload, selectedSize, requestedMat, lang);
     const mat = proj.material;
 
-    if (matSelect) {
+    if (matSelect instanceof HTMLSelectElement) {
       Array.from(matSelect.options).forEach((opt) => {
         const isBlocked = proj.blockedMaterials.includes(opt.value.toUpperCase());
         opt.disabled = isBlocked;
@@ -235,14 +236,19 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     const isLot554 = bundleSelect?.value === 'lot_554';
     const effectiveMassKg = isLot554 ? Math.max(245, Number(proj.massKg || 0)) : proj.massKg;
     const numericMass = effectiveMassKg === null ? '' : String(effectiveMassKg);
-    const econAnchor = root.querySelector('[data-pdp-econ-anchor]');
-    if (econAnchor && isLot554) {
-      econAnchor.textContent = lang === 'en'
-        ? `5-5-4 Lot active (~${numericMass} kg pallet · LTL/Crane freight)`
-        : `Lote 5-5-4 activo (~${numericMass} kg · tarima/grúa)`;
+    if (econAnchorEl) {
+      if (isLot554) {
+        econAnchorEl.textContent = lang === 'en'
+          ? `5-5-4 Lot active (~${numericMass} kg pallet · LTL/Crane freight)`
+          : `Lote 5-5-4 activo (~${numericMass} kg · tarima/grúa)`;
+      } else if (baseEconAnchorText) {
+        econAnchorEl.textContent = baseEconAnchorText;
+      }
     }
-    if (massBadge && isLot554) {
-      massBadge.textContent = `${lang === 'en' ? 'Weight' : 'Peso'}: ~${numericMass} kg`;
+    if (massBadge) {
+      massBadge.textContent = isLot554
+        ? `${lang === 'en' ? 'Weight' : 'Peso'}: ~${numericMass} kg`
+        : `${lang === 'en' ? 'Weight' : 'Peso'}: ${proj.massDisplay}`;
     }
     if (trayBtn) {
       const targetId = isLot554 ? 'SMAT-PUMP-WETKIT-554' : originalSkuId;
@@ -283,11 +289,6 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
         : `[SMAT-DGO] Hola SMAT, solicito cotizar ${qty}x ${skuTitle} (${skuId} | Medida: ${proj.size} | Material: ${mat} | Masa: ${proj.massDisplay}).`;
       waBtn.href = `https://wa.me/526183670664?text=${encodeURIComponent(msg)}`;
       waBtn.setAttribute('data-sku-mass', numericMass);
-    }
-    if (wbBtn && mat) {
-      const skuId = wbBtn.getAttribute('data-sku-id') || '';
-      const base = lang === 'en' ? '/en/quote/' : '/cotizar/';
-      wbBtn.href = `${base}?sku=${encodeURIComponent(skuId)}&serie=${encodeURIComponent(proj.size)}&mat=${encodeURIComponent(mat)}&qty=${qty}#rfq`;
     }
     syncPdpVariantBridge(root, skuPayload.vertical || 'bombeo', { size: proj.size, material: mat, qty, fromPdp: true });
   };
@@ -341,5 +342,6 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     lang,
     vertical: skuPayload.vertical || root.dataset.pdpVertical || 'bombeo',
     skuId: originalSkuId,
+    purchaseMode: String(skuPayload.purchase_mode || ''),
   });
 }

@@ -69,7 +69,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
         : (isEs
             ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para celdas y acondicionadores sin obra civil.'
             : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
-      compact={variant !== 'hub'}
+      compact={true}
     />
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
@@ -79,9 +79,6 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             <h2 class="smat-section-title">
               {isEs ? 'Selección directa: mecanismos y repuestos de flotación' : 'Direct selection: flotation mechanisms and spares'}
             </h2>
-            <a href={isEs ? '/catalogo/?avenida=flotacion' : '/en/catalog/?avenida=flotacion'} class="smat-inline-link">
-              {isEs ? 'Ver flotación en Catálogo →' : 'View flotation in Catalog →'}
-            </a>
           </div>
           <div class={flotationSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
             {flotationSkus.map((sku) => (

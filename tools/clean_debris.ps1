@@ -40,13 +40,25 @@ foreach ($CacheDir in $OrthoCaches) {
     Remove-Item -Path $CacheDir.FullName -Recurse -Force -ErrorAction SilentlyContinue
     $DeletedCount++
 }
-foreach ($LegacyBom in @("data/atomic_parts.json", "data/bom_catalog.json", "data/physical_bom_curation.json", "tools/build_bom_catalog.mjs")) {
+foreach ($LegacyBom in @(
+    "data/atomic_parts.json",
+    "data/bom_catalog.json",
+    "data/physical_bom_curation.json",
+    "tools/build_bom_catalog.mjs",
+    "tools/build_don_manuel_photo_signoff.mjs"
+)) {
     $LegacyPath = Join-Path $SiteRoot $LegacyBom
     if (Test-Path -LiteralPath $LegacyPath) {
-        Write-Host "   [BORRADO BOM V15] $LegacyPath" -ForegroundColor Yellow
+        Write-Host "   [BORRADO BOM/DEBRIS] $LegacyPath" -ForegroundColor Yellow
         Remove-Item -LiteralPath $LegacyPath -Force
         $DeletedCount++
     }
+}
+$CacheSignoffs = Get-ChildItem -Path (Join-Path $SiteRoot ".cache") -Filter "don_*_photo_signoff*.html" -File -ErrorAction SilentlyContinue
+foreach ($SignoffHtml in $CacheSignoffs) {
+    Write-Host "   [BORRADO CACHE SIGNOFF] $($SignoffHtml.FullName)" -ForegroundColor Yellow
+    Remove-Item -LiteralPath $SignoffHtml.FullName -Force
+    $DeletedCount++
 }
 
 # 2. Verificar que no existan archivos .env con secretos en el arbol publico

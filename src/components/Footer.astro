@@ -63,8 +63,7 @@ const catalogCount = getQuickProductsCatalog().length;
       <div class="footer-col">
         <h4 class="col-heading">{isEs ? 'Bombas para Lodos' : 'Slurry Pumps'}</h4>
         <ul class="footer-links">
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door2.hrefEs : SMAT_SUPPLY_DOORS.door2.hrefEn}><strong>{isEs ? SMAT_SUPPLY_DOORS.door2.labelEs : SMAT_SUPPLY_DOORS.door2.labelEn}</strong></a></li>
-          <li><a href={isEs ? '/bombeo/' : '/en/pumping/'}>{isEs ? 'Selección Hidráulica y Lotes 5-5-4' : 'Hydraulic Sizer & 5-5-4 Lots'}</a></li>
+          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door2.hrefEs : SMAT_SUPPLY_DOORS.door2.hrefEn}><strong>{isEs ? `${SMAT_SUPPLY_DOORS.door2.labelEs} y Lotes 5-5-4` : `${SMAT_SUPPLY_DOORS.door2.labelEn} & 5-5-4 Lots`}</strong></a></li>
         </ul>
       </div>
 

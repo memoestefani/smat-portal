@@ -38,15 +38,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           : 'Confirm your line items, enter your 4 contact details, and submit your direct quote to Durango.'}
       </p>
     </div>
-    <img
-      src="/images/almacen/almacen-patio-cotizador.webp"
-      alt={isEs ? 'Patio de despacho e ingeniería SMAT Minerals Durango' : 'SMAT Minerals Durango engineering and dispatch yard'}
-      width="144"
-      height="96"
-      loading="eager"
-      decoding="async"
-      class="qw-header-plant-thumb no-print"
-    />
   </section>
 
   <div class="workbench-split" data-wb-has-items={ssrCheckoutView.hasAny ? '1' : '0'} data-checkout-mode={ssrCheckoutView.mode} data-checkout-lane={ssrCheckoutView.selectedLane}>
@@ -172,10 +163,10 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 
         <details class="wb-progressive-drawer smat-mt-sm" id="qw-optional-logistics-drawer">
           <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Opcional: Modalidad (CFDI/SAP/EXW), grupo minero, entrega y ERP ▾' : 'Optional: Procurement lane (CFDI/SAP/EXW), mining group, delivery & ERP ▾'}</span>
+            <span>{isEs ? 'Opcional: Modalidad (CFDI/SAP/EXW), grupo minero, entrega y ERP ▾' : 'Optional: Procurement Method (CFDI/SAP/EXW), mining group, delivery & ERP ▾'}</span>
           </summary>
           <div class="form-group smat-mt-sm">
-            <label for="qw-lane-select"><strong>{isEs ? 'Modalidad de compra:' : 'Procurement lane:'}</strong></label>
+            <label for="qw-lane-select"><strong>{isEs ? 'Modalidad de compra:' : 'Procurement Method:'}</strong></label>
             <select id="qw-lane-select" class="wb-select qw-lane-select" aria-label={isEs ? 'Modalidad de compra' : 'Procurement lane'}>
               <option value="CAJA_CHICA_CFDI40" selected={isEs}>{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Purchase (CFDI 4.0)'}</option>
               <option value="OC_SAP">{isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}</option>
@@ -311,10 +302,28 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
   import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl, initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
-  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList } from '../scripts/rfqSessionStore.js';
+  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList, saveRfqSession } from '../scripts/rfqSessionStore.js';
 
   initQuoteWizardController();
   initQuoteOutboxController();
+
+  function bindG5TermsPersistence() {
+    const g5El = document.getElementById('wb-g5-advance-confirm') as HTMLInputElement | null;
+    if (!g5El) return;
+    const syncChecked = () => {
+      const s = loadRfqSession();
+      g5El.checked = Boolean(s.g5AdvanceConfirmed);
+    };
+    syncChecked();
+    if (g5El.getAttribute('data-g5-bound') !== '1') {
+      g5El.setAttribute('data-g5-bound', '1');
+      g5El.addEventListener('change', () => {
+        saveRfqSession({ g5AdvanceConfirmed: Boolean(g5El.checked) });
+      });
+    }
+    window.addEventListener('smat:rfq-session-updated', syncChecked);
+  }
+  bindG5TermsPersistence();
 
   function initPrivatePartListCapture() {
     const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
@@ -327,14 +336,10 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 
     const isEn = document.documentElement?.lang === 'en';
     const openPrivateBox = (focusInput = true) => {
-      if (privateWrap) {
-        privateWrap.classList.remove('hidden');
-        privateWrap.removeAttribute('hidden');
-      }
-      if (privateToggleBar) {
-        privateToggleBar.classList.add('hidden');
-        privateToggleBar.setAttribute('hidden', '');
-      }
+      privateWrap?.classList.remove('hidden');
+      privateWrap?.removeAttribute('hidden');
+      privateToggleBar?.classList.add('hidden');
+      privateToggleBar?.setAttribute('hidden', '');
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
       window.dispatchEvent(new CustomEvent('smat:tray-updated'));
       if (focusInput) inputEl.focus();
@@ -375,12 +380,8 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           lang: isEn ? 'en' : 'es',
         }));
       }
-      if (count > 0) {
-        splitEl?.setAttribute('data-wb-has-items', '1');
-        window.dispatchEvent(new CustomEvent('smat:tray-updated'));
-      } else {
-        window.dispatchEvent(new CustomEvent('smat:tray-updated'));
-      }
+      if (count > 0) splitEl?.setAttribute('data-wb-has-items', '1');
+      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
       if (statusEl) {
         statusEl.textContent = count > 0
           ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
@@ -397,10 +398,8 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
       openPrivateBox(true);
       const bannerEl = document.getElementById('qw-private-mode-banner');
-      if (bannerEl) {
-        bannerEl.classList.remove('hidden');
-        bannerEl.removeAttribute('hidden');
-      }
+      bannerEl?.classList.remove('hidden');
+      bannerEl?.removeAttribute('hidden');
     }
   }
 
@@ -463,7 +462,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
     .workbench-split[data-wb-has-items="1"] .qw-col-checkout > .control-card { display: block; }
     @media (min-width: 960px) {
-      .workbench-split[data-wb-has-items="1"] .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+      .workbench-split[data-wb-has-items="1"] .qw-one-screen-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
     }
     @media (max-width: 959px) {
       #stage-diagnostic[data-mobile-compact="1"] #qw-cart-items-host { display: none; }

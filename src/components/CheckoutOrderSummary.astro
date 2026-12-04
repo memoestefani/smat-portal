@@ -31,7 +31,7 @@ const isEs = lang === 'es';
       <strong id="qw-summary-mass-freight" class="font-mono-tech">{isEs ? 'Sin partidas agregadas aún' : 'No line items added yet'}</strong>
     </div>
     <div class="cos-metric-row">
-      <span>{isEs ? 'Carril de compra:' : 'Procurement lane:'}</span>
+      <span>{isEs ? 'Modalidad de compra:' : 'Procurement Method:'}</span>
       <strong id="checkout-summary-lane">{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Purchase (CFDI 4.0)'}</strong>
     </div>
     <div class="cos-metric-row">
@@ -49,13 +49,30 @@ const isEs = lang === 'es';
   </p>
 
   <div class="cos-actions">
-    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn">
+    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn" disabled aria-disabled="true">
       {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
     </button>
     <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
     <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>
   </div>
 </aside>
+
+<script>
+  import { loadRfqSession, RFQ_SESSION_UPDATE_EVENT } from '../scripts/rfqSessionStore.js';
+
+  function syncCheckoutShareButtonState() {
+    const shareBtn = document.getElementById('btn-share-purchasing-link') as HTMLButtonElement | null;
+    if (!shareBtn) return;
+    const sess = loadRfqSession();
+    const hasAny = (Array.isArray(sess.items) && sess.items.length > 0) || (Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0);
+    shareBtn.disabled = !hasAny;
+    shareBtn.setAttribute('aria-disabled', hasAny ? 'false' : 'true');
+  }
+  syncCheckoutShareButtonState();
+  window.addEventListener(RFQ_SESSION_UPDATE_EVENT, syncCheckoutShareButtonState);
+  window.addEventListener('smat:tray-updated', syncCheckoutShareButtonState);
+  document.addEventListener('astro:page-load', syncCheckoutShareButtonState);
+</script>
 
 <style>
   @layer components {
@@ -147,6 +164,10 @@ const isEs = lang === 'es';
       border-left: 3px solid #0c4a6e;
       padding: 0.55rem 0.75rem;
       border-radius: 4px;
+    }
+    .cos-share-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
     .cos-actions {
       display: grid;

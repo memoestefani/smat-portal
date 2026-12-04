@@ -25,7 +25,10 @@ const matsCount = Array.isArray(sku?.variant_matrix?.materials)
   : (Array.isArray(sku?.available_materials) ? sku.available_materials.length : 1);
 const ctaTextNoArrow = storefrontAction.label.replace(/\s*→\s*$/, '');
 const hasTrailingArrow = /→\s*$/.test(storefrontAction.label);
-const hasVariantSpread = sizesCount > 1 || matsCount > 1;
+const variantMicroLabel = [
+  sizesCount > 1 ? `${sizesCount} ${isEs ? 'tallas' : 'sizes'}` : '',
+  matsCount > 1 ? `${matsCount} mat.` : '',
+].filter(Boolean).join(' · ');
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
@@ -63,10 +66,8 @@ const massText = sku.mass_kg
       </div>
       <div class="smat-sf-meta-sub">
         {massText && <span class="smat-sf-mass">{massText}</span>}
-        {hasVariantSpread && (
-          <span class="smat-sf-variant-micro">
-            {sizesCount} {isEs ? (sizesCount === 1 ? 'talla' : 'tallas') : (sizesCount === 1 ? 'size' : 'sizes')} · {matsCount} mat.
-          </span>
+        {variantMicroLabel && (
+          <span class="smat-sf-variant-micro">{variantMicroLabel}</span>
         )}
       </div>
     </div>

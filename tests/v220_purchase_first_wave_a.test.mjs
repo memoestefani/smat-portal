@@ -18,7 +18,8 @@ import {
 } from '../src/scripts/i18nDomainLabels.js';
 import { getQuickProductsCatalog, getSkuStorefrontAction } from '../src/scripts/quickProductsCatalog.js';
 import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
-import { searchBilingualCatalogMatches } from '../src/scripts/catalogOmniboxSearch.js';
+import { searchBilingualCatalogMatches, normalizeAndValidateSynonymGroups } from '../src/scripts/catalogOmniboxSearch.js';
+import { renderCartLineItems } from '../src/scripts/cartLineItemsRenderer.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -116,7 +117,17 @@ describe('V22 Wave A — Purchase-First Storefront, Cart Integrity & Checkout', 
     assert.match(homeSrc, /const featuredIds = \[[\s\S]*?'SMAT-LAB-MARCY-1000'/);
     assert.equal((homeSrc.match(/Envío directo desde Durango/g) || []).length, 1);
     assert.equal(cardSrc.includes('tallas ·'), false, 'ProductStorefrontCard no debe mostrar "1 tallas"');
+    assert.equal(cardSrc.includes('· {matsCount} mat.'), false, 'ProductStorefrontCard no debe emitir "· 1 mat." unitario');
     assert.ok(cardSrc.includes('smat-arrow-nowrap'));
+    assert.throws(() => normalizeAndValidateSynonymGroups([['oem', ['warman clone']]]), /E_SYNONYM_OEM_LEAK/);
+
+    const matrixSrc = readSiteFile('src/components/CatalogAvenuesMatrix.astro');
+    assert.ok(matrixSrc.includes('id="catalog-total-sku-count"') && matrixSrc.includes('id="catalog-zero-results-rescue"'));
+    assert.ok(matrixSrc.includes('searchBilingualCatalogMatches'), 'CatalogAvenuesMatrix debe compartir alias OC con Omnibox');
+
+    const fakeUl = { innerHTML: '', querySelectorAll: () => [] };
+    renderCartLineItems(fakeUl, [{ id: 'SMAT-PUMP-IMP-AH', skuId: 'SMAT-PUMP-IMP-AH', qty: 1 }], { lang: 'es', mode: 'checkout' });
+    assert.ok(fakeUl.innerHTML.includes('class="smat-cart-line-thumb"') && fakeUl.innerHTML.includes('width="48"'));
     assert.equal(catIsland.includes('catalog-official-footer'), false, 'CatalogFacetedIsland no debe duplicar <footer>');
     assert.equal(catIsland.includes('data-pid-discovery-link'), false, 'V25 B07: Mapa P&ID movido fuera de /catalogo/ para priorizar card #1 above-the-fold');
     assert.ok(readSiteFile('src/pages/nosotros.astro').includes('catalog-circuit-navigator-drawer'));

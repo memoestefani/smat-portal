@@ -29,9 +29,7 @@ const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
-const filtrationAllSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'filtracion');
-const filtrationPublicSkus = filtrationAllSkus;
-const filtrationRfqSkus: any[] = [];
+const filtrationPublicSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'filtracion');
 
 const filtVertical = rolesData.verticals.find((v) => v.id === 'filtracion');
 const roleIdTarget = variant === 'parts' ? 'repuestos_prensa' : 'prensa_completa';
@@ -69,7 +67,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
         : (isEs
             ? 'Mecanismos centrales de espesador, filtros prensa 16 bar, placas de polipropileno y lonas NOM-141.'
             : 'Thickener center drives, 16-bar filter presses, polypropylene plates, and NOM-141 cloths.')}
-      compact={variant !== 'hub'}
+      compact={true}
     />
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
@@ -79,11 +77,8 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
             <h2 class="smat-section-title">
               {isEs ? 'Selección directa: placas, lonas y espesadores' : 'Direct selection: filter plates, cloths and thickeners'}
             </h2>
-            <a href={isEs ? '/catalogo/?avenida=filtracion' : '/en/catalog/?avenida=filtracion'} class="smat-inline-link">
-              {isEs ? 'Ver todo filtración en Catálogo →' : 'View all filtration in Catalog →'}
-            </a>
           </div>
-          <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
+          <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid smat-sf-grid--3cols'}>
             {filtrationPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard
                 sku={sku}
@@ -94,23 +89,6 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               />
             ))}
           </div>
-          {filtrationRfqSkus.length > 0 && (
-            <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Refacciones de prensa bajo cotización' : 'Press spares under direct quote'}>
-              <summary class="wb-progressive-summary">
-                <span>{isEs ? `Refacciones adicionales bajo código y plano (${filtrationRfqSkus.length})` : `Additional press spares (${filtrationRfqSkus.length})`}</span>
-                <span>▾</span>
-              </summary>
-              <ul>
-                {filtrationRfqSkus.map((sku) => (
-                  <li>
-                    <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
-                      <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
         </div>
 
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
@@ -294,6 +272,13 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
 </script>
 
 <style>
+  @layer components {
+    @media (min-width: 900px) {
+      .smat-sf-grid--3cols {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  }
   .page-hero { background-color: #ffffff; color: var(--smat-text-primary); padding: 1rem 0; border-bottom: 2px solid var(--smat-solar-accent, #7c2d12); }
   .page-hero h1 { color: var(--smat-text-primary); margin: 0; font-size: 1.65rem; }
   .hero-lead { font-size: 0.94rem; max-width: 760px; color: var(--smat-text-secondary); margin: 0.35rem 0 0; }

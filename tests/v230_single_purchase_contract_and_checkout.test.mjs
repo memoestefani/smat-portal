@@ -72,6 +72,7 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   const cosSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
   assert.equal(cosSrc.includes('SSOT'), false, 'CheckoutOrderSummary no debe exponer jerga SSOT');
   assert.ok(cosSrc.includes('id="btn-share-purchasing-link"'));
+  assert.match(cosSrc, /id="btn-share-purchasing-link"[^>]*disabled/, 'Boton Compartir debe iniciar disabled con 0 partidas');
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
   assert.equal(qwSrc.includes('LiveEngineeringDossier'), false, 'QuoteWizard debe usar CheckoutOrderSummary en lugar de LiveEngineeringDossier');
@@ -80,6 +81,8 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   assert.equal(qwSrc.includes('/cumplimiento/'), false, 'Link de fuga /cumplimiento/ no debe aparecer en checkout');
   assert.equal(qwSrc.includes('qw-active-lane-badge'), false, 'Badge redundante de carril debe permanecer eliminado');
   assert.equal(qwSrc.includes('wb-step2-tradein-wrap'), false, 'Trade-In Step 2 fuera de contexto debe permanecer eliminado');
+  assert.equal(qwSrc.includes('almacen-patio-cotizador.webp'), false, 'V26: retirar miniatura decorativa fija Goodhart en QuoteWizard');
+  assert.equal(qwSrc.includes('minmax(0, 1.05fr) minmax(0, 1fr)'), false, 'V26: QuoteWizard no debe dividir .qw-one-screen-grid en 3 columnas');
   assert.ok(qwSrc.includes('id="qw-cart-items-list"'), 'Checkout debe usar lista unica #qw-cart-items-list');
 
   assert.equal(normalizeUnitWeightKg(undefined), null);
@@ -102,7 +105,17 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 
   const qtAstroV24 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuickOrderTray.astro'), 'utf8');
   assert.ok(qtAstroV24.includes('id="smat-qtray-share-btn"') && qtAstroV24.includes('id="smat-qtray-continue-btn"'));
+  assert.match(qtAstroV24, /id="smat-qtray-share-btn"[^>]*disabled/, 'Share button del drawer debe iniciar disabled');
+  assert.equal(qtAstroV24.includes('DAM005'), false, 'QuickOrderTray no debe exponer codigo DAM005 (usar GGG40)');
   assert.ok(qtAstroV24.includes('grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px'));
+
+  const acuseAstroV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8');
+  assert.equal(acuseAstroV26.includes('almacen-patio-cotizador.webp'), false, 'Acuse no debe incluir miniatura decorativa Goodhart');
+  assert.ok(acuseAstroV26.includes('data-acuse-state="EMPTY_STATE"') && acuseAstroV26.includes('id="acuse-retry-outbox-btn"'));
+  const baseLayoutV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+  const globalCssV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
+  const baseResetV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/base-reset.css'), 'utf8');
+  assert.ok(baseLayoutV26.includes('global.css') && globalCssV26.includes('base-reset.css') && baseResetV26.includes('min-height: 100dvh'), 'BaseLayout -> global.css -> base-reset.css debe fijar altura minima 100dvh para eliminar banda blanca bajo footer');
 
   const tsv = buildAcuseSapAndTsvLines(enriched, { lane: 'DIRECT_CFDI' }, 'es');
   assert.ok(tsv.includes('\tS/D\t'), 'TSV debe imprimir S/D cuando unitWeightKg es null');

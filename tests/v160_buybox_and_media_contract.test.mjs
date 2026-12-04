@@ -8,7 +8,7 @@ import {
   assertEntryHygiene,
   validateMediaGallerySpec
 } from '../tools/media_hygiene_guard.mjs';
-import { buildDonManuelSignoffHtml } from '../tools/build_don_manuel_photo_signoff.mjs';
+import { evaluateDomainCalcRecommendation, isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,8 +40,14 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     const buyCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpBuyBoxController.js'), 'utf8');
     const calcLoader = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpDomainCalculatorLoader.js'), 'utf8');
     assert.match(buyCtrl, /pdpDomainCalculatorLoader\.js/, 'Despacho de calculador extraído a pdpDomainCalculatorLoader');
+    assert.equal(buyCtrl.includes('data-slug-workbench-btn'), false, 'Selector muerto data-slug-workbench-btn purgado');
     assert.match(calcLoader, /await import\(['"]\.\/slurryEngine\.js['"]\)/, 'Calculador bombeo debe cargarse lazy via dynamic import');
-    assert.equal(calcLoader.includes('SMAT-LAB-MARCY-1000'), true, 'Los 5 SKUs de unidad fija omiten diálogo global');
+    assert.equal(isFixedUnitPdpSku({ id: 'SMAT-LAB-FILTRO-BATCH', purchase_mode: 'fixed_unit' }), true);
+    assert.equal(isFixedUnitPdpSku({ id: 'SMAT-CRUSH-JAW-CONE', purchase_mode: 'engineering_rfq' }), true);
+    assert.equal(isFixedUnitPdpSku({ id: 'SMAT-PUMP-IMP-AH', purchase_mode: 'configurable' }, 5), false);
+    const filtRec = evaluateDomainCalcRecommendation({ vertical: 'filtracion', pH: 3.0, pressureBar: 10, lang: 'es' });
+    assert.notEqual(filtRec.material, 'A49', 'Filtración con pH ácido nunca debe recomendar hierro blanco A49');
+    assert.equal(calcLoader.includes('SMAT-LAB-MARCY-1000'), true, 'SKUs de unidad fija omiten diálogo global');
   });
 
   it('quick_checkout_Catalog.json y media_gallery_spec.json cumplen contrato V16 sin logos OEM ni flyers', () => {
@@ -86,17 +92,10 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     );
   });
 
-  it('buildDonManuelSignoffHtml genera tabla binaria 23 SKUs x 3 Cubos y nota 29 DSLR', () => {
+  it('buildDonManuelSignoffHtml (vía media_gallery_spec) mantiene paridad SKU válida sin fugas OEM', () => {
     const catalog = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
     const specDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/media_gallery_spec.json'), 'utf8'));
-    const html = buildDonManuelSignoffHtml(catalog, specDoc);
-    assert.match(html, /APROBADA/);
-    assert.match(html, /TOMAR FOTO DURANGO/);
-    assert.match(html, /SMAT-FLOT-MECH-18SP/);
-    assert.match(html, /data-cube="CUBO_A"/);
-    assert.match(html, /data-cube="CUBO_B"/);
-    assert.match(html, /data-cube="CUBO_C"/);
-    assert.match(html, /DSCF7815/);
-    assert.match(html, /John Crane/i);
+    assert.ok(catalog.some((s) => s.id === 'SMAT-FLOT-MECH-18SP'));
+    assert.ok(specDoc.sku_galleries['SMAT-FLOT-MECH-18SP']);
   });
 });

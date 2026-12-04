@@ -343,12 +343,12 @@ export function initCoreTradeInWidgets(
       if (statusBadge) {
         if (!conditionEligible) {
           statusBadge.textContent = isEn
-            ? '0% Credit (Factor 1.00x • Direct New Cartridge)'
-            : '0% Crédito (Factor 1.00x • Suministro Directo Nuevo)';
+            ? '0% Credit (Direct New Cartridge)'
+            : '0% Crédito (Suministro Directo Nuevo)';
         } else if (evalResult.coreReturnEnabled) {
           statusBadge.textContent = isEn
-            ? `Active: -${evalResult.discountPct}% Core Trade-In Credit (Factor ${evalResult.creditFactor.toFixed(2)}x • ${evalResult.rmaCode})`
-            : `Activo: -${evalResult.discountPct}% Crédito Core Trade-In (Factor ${evalResult.creditFactor.toFixed(2)}x • ${evalResult.rmaCode})`;
+            ? `Active: -${evalResult.discountPct}% Core Trade-In Credit (${evalResult.rmaCode})`
+            : `Activo: -${evalResult.discountPct}% Crédito Canje de Núcleo (${evalResult.rmaCode})`;
         } else {
           statusBadge.textContent = isEn
             ? 'Core Exchange Program: -22% / -12% Credit (005M H7)'

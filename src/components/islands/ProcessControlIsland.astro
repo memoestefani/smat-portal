@@ -23,7 +23,6 @@ const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const productsBase = isEs ? '/productos/' : '/en/products/';
 const controlAllSkus = getVerticalCatalogSubset('control', { includeRfqOnly: true });
 const processPriorityOrder: Record<string, number> = {
   'SMAT-LAB-FILTRO-BATCH': 1,
@@ -35,7 +34,6 @@ const processPriorityOrder: Record<string, number> = {
 const controlPublicSkus = controlAllSkus.sort(
   (a, b) => (processPriorityOrder[a.id] ?? 99) - (processPriorityOrder[b.id] ?? 99)
 );
-const controlRfqSkus: any[] = [];
 
 const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pulp-density-scale/';
 ---
@@ -58,32 +56,12 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
             <h2 class="smat-section-title">
               {isEs ? 'Selección directa: equipo de laboratorio y control' : 'Direct selection: laboratory and process instruments'}
             </h2>
-            <a href={isEs ? '/catalogo/?avenida=control' : '/en/catalog/?avenida=control'} class="smat-inline-link">
-              {isEs ? 'Ver todo laboratorio en Catálogo →' : 'View all lab in Catalog →'}
-            </a>
           </div>
           <div class="smat-sf-grid">
             {controlPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
             ))}
           </div>
-          {controlRfqSkus.length > 0 && (
-            <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos de laboratorio bajo cotización' : 'Laboratory equipment under direct quote'}>
-              <summary class="wb-progressive-summary">
-                <span>{isEs ? `Equipos adicionales bajo cotización (${controlRfqSkus.length} líneas)` : `Additional lab lines (${controlRfqSkus.length} items)`}</span>
-                <span>▾</span>
-              </summary>
-              <ul>
-                {controlRfqSkus.map((sku) => (
-                  <li>
-                    <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`}>
-                      <code>{sku.id}</code> — {isEs ? sku.title_es : sku.title_en} →
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
         </div>
 
         <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion" role="region" aria-label={isEs ? 'Calculadora metrológica de laboratorio' : 'Metrology lab calculator'}>

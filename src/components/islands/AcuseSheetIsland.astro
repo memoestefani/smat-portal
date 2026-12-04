@@ -13,7 +13,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
 const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 ---
 
-<section class="ack-main" data-island-standalone="acuseSheet" data-lang={lang}>
+<section class="ack-main" data-island-standalone="acuseSheet" data-lang={lang} data-acuse-state="EMPTY_STATE">
   <div class="container ack-container">
     <div id="acuse-empty-state-card" data-acuse-empty-card="1" class="acuse-empty-state-card">
       <div class="acuse-empty-header-row">
@@ -23,15 +23,6 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
             {isEs ? 'Aún no has generado una requisición' : "You haven't generated a requisition yet"}
           </h1>
         </div>
-        <img
-          src="/images/almacen/almacen-patio-cotizador.webp"
-          alt={isEs ? 'Patio de despacho e ingeniería SMAT Minerals Durango' : 'SMAT Minerals Durango engineering and dispatch yard'}
-          width="144"
-          height="96"
-          loading="eager"
-          decoding="async"
-          class="acuse-empty-plant-thumb no-print"
-        />
       </div>
       <p class="acuse-empty-lead">
         {isEs
@@ -83,10 +74,15 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
         </span>
       </div>
 
-      <div id="acuse-webhook-status" data-webhook-state="draft_local" class="acuse-webhook-banner is-webhook-preview">
-        {isEs
-          ? 'Vista Previa de Requisición (A4) — Envíe por WhatsApp, Correo o descargue PDF.'
-          : 'Requisition Preview (A4) — Dispatch via WhatsApp, Email, or save PDF.'}
+      <div id="acuse-webhook-status" data-webhook-state="queued_offline" data-acuse-state="OFFLINE_QUEUED" class="acuse-webhook-banner is-webhook-preview">
+        <span id="acuse-webhook-status-text">
+          {isEs
+            ? 'Solicitud guardada localmente — Use Reintentar envío, WhatsApp o PDF oficial (A4).'
+            : 'Request saved locally — Retry delivery, send via WhatsApp, or save official PDF (A4).'}
+        </span>
+        <button type="button" id="acuse-retry-outbox-btn" class="btn btn-outline acuse-retry-btn hidden" hidden>
+          {isEs ? 'Reintentar envío' : 'Retry dispatch'}
+        </button>
       </div>
       <div class="acuse-webhook-banner is-webhook-draft" data-acuse-empty-guide>
         <span>
@@ -316,7 +312,9 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 
 <style>
 @layer components {
-  .ack-main { padding: 3rem 1.5rem 5rem; background-color: var(--smat-bg-page); }
+  .ack-main { padding: 3rem 1.5rem 5rem; background-color: var(--smat-bg-page); flex: 1 0 auto; }
+  .acuse-retry-btn { margin-left: 0.75rem; min-height: 40px; padding: 0.25rem 0.7rem; font-size: 0.76rem; font-weight: 700; }
+  .acuse-retry-btn.hidden { display: none; }
   .ack-container { max-width: 880px; margin: 0 auto; }
   .acuse-primary-action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 0.65rem; }
   .acuse-primary-action-row .btn-print { flex: 1 1 260px; min-height: 48px; }

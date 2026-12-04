@@ -117,9 +117,14 @@ export function projectCheckoutOrderSummary({ doc, isEs, lane }) {
 
   const countEl = doc.getElementById('checkout-summary-count');
   if (countEl) {
-    countEl.textContent = isEs
-      ? `${items.length} catálogo · ${priv.length} privada(s)`
-      : `${items.length} catalog · ${priv.length} private`;
+    const total = items.length + priv.length;
+    if (total === 0) {
+      countEl.textContent = isEs ? 'Sin partidas agregadas' : 'No items added yet';
+    } else {
+      countEl.textContent = isEs
+        ? `${total} partida(s) (${items.length} en catálogo, ${priv.length} en lista)`
+        : `${total} item(s) (${items.length} catalog, ${priv.length} list)`;
+    }
   }
 
   const laneEl = doc.getElementById('checkout-summary-lane');

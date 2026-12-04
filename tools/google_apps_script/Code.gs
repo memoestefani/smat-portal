@@ -101,6 +101,7 @@ function doPost(e) {
         'dictamen_estructural', 'vida_rodamiento_l10h', 'derating_eficiencia_er', 'vida_estimada_impulsor_h',
         'perdida_npsh_altitud_m', 'derating_motor_iec', 'multiplicador_motor_altitud', 'perdida_margen_vc_pct',
         'clasificacion_compuerta', 'memoria_metrologica', 'detalles_pulpa', 'destino_entrega',
+        'modalidad_compra', 'grupo_minero', 'unidad_minera', 'intencion_solicitud', 'modalidad_entrega', 'confirmacion_anticipo_g5', 'intercambio_casco',
         'canal_origen', 'estatus'
       ];
       sheet.appendRow(headers);
@@ -146,6 +147,13 @@ function doPost(e) {
     var cedulaMetrologia = data.memoria_metrologica || data.cedula_metrologia || data.metrologia || "";
     var detalles = data.detalles || data.especificacion_tecnica || data.spec_details || "";
     var destino = data.destino || data.destination || "Durango";
+    var modalidadCompra = data.lane || data.modalidad_compra || "";
+    var grupoMinero = data.mining_group || data.grupo_minero || "";
+    var unidadMinera = data.mining_unit || data.unidad_minera || "";
+    var intencionSolicitud = data.intent || data.intencion_solicitud || "";
+    var modalidadEntrega = data.destination || data.modalidad_entrega || destino;
+    var confirmacionAnticipoG5 = (data.g5_advance_confirmed === true || String(data.g5_advance_confirmed || "").toLowerCase() === "true") ? "SI" : "NO";
+    var intercambioCasco = (data.core_return_enabled === true || String(data.core_return_enabled || "").toLowerCase() === "true") ? "SI" : "NO";
     var canal = data.canal || "web_quote_wizard";
     var estatus = "NUEVO_SIN_CONTACTAR";
 
@@ -159,6 +167,7 @@ function doPost(e) {
       dictamenEstructural, vidaRodamientoL10h, deratingEficienciaEr, vidaEstimadaImpulsorH,
       perdidaNpshAltitudM, deratingMotorIec, multiplicadorMotorAlt, perdidaMargenVcPct,
       clasificacionCompuerta, cedulaMetrologia, detalles, destino,
+      modalidadCompra, grupoMinero, unidadMinera, intencionSolicitud, modalidadEntrega, confirmacionAnticipoG5, intercambioCasco,
       canal, estatus
     ]);
 

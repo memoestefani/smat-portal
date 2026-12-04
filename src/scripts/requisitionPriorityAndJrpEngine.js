@@ -268,13 +268,13 @@ export function evaluateBearingCartridgeCoreTradeIn(trayState = {}, coreReturnOv
       ? `Bonificación -22% (${rmaCode}) al entregar casco DAM005 H7 íntegro en Almacén Central (${returnAddress}) • ${co2SavedKg} kg CO₂e evitados.`
       : discountPct === 12
         ? `Bonificación -12% (${rmaCode} por re-encamisado H7) en Almacén Central (${returnAddress}) • ${co2SavedKg} kg CO₂e evitados.`
-        : `Suministro directo de cartucho nuevo DAM005 (Factor 1.00x). Recepción en ${returnAddress}.`;
+        : `Suministro directo de cartucho nuevo 005M (precio estándar). Recepción en ${returnAddress}.`;
   const policyNoteEn =
     discountPct === 22
-      ? `-22% Core Trade-In credit (${rmaCode}) upon returning intact DAM005 H7 housing at Central Warehouse (${returnAddress}) • ${co2SavedKg} kg CO₂e saved.`
+      ? `-22% Core Trade-In credit (${rmaCode}) upon returning intact GGG40 H7 housing at Central Warehouse (${returnAddress}) • ${co2SavedKg} kg CO₂e saved.`
       : discountPct === 12
         ? `-12% Core Trade-In credit (${rmaCode} H7 rebore tier) at Central Warehouse (${returnAddress}) • ${co2SavedKg} kg CO₂e saved.`
-        : `Direct new DAM005 cartridge supply (Factor 1.00x). Central Warehouse: ${returnAddress}.`;
+        : `Direct new 005M cartridge supply (standard rate). Central Warehouse: ${returnAddress}.`;
 
   return {
     version: state.version ?? 3,

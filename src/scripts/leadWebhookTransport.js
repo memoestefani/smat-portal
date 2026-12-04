@@ -64,11 +64,19 @@ export async function buildIdempotencyKey(payload = {}) {
 function resolveLeadWebhookEndpoint(webhookUrl = '') {
   /** @type {any} */
   const meta = import.meta;
-  const envUrl = meta && meta.env && typeof meta.env.PUBLIC_LEAD_WEBHOOK_URL === 'string'
-    ? meta.env.PUBLIC_LEAD_WEBHOOK_URL
+  const intakeUrl = meta && meta.env && typeof meta.env.PUBLIC_LEAD_INTAKE_URL === 'string'
+    ? meta.env.PUBLIC_LEAD_INTAKE_URL.trim()
     : '';
-  const winUrl = typeof window !== 'undefined' && window.SMAT_LEAD_WEBHOOK_URL ? window.SMAT_LEAD_WEBHOOK_URL : '';
-  return String(webhookUrl || envUrl || winUrl || DEFAULT_SMAT_LEAD_WEBHOOK_URL).trim();
+  const legacyEnvUrl = meta && meta.env && typeof meta.env.PUBLIC_LEAD_WEBHOOK_URL === 'string'
+    ? meta.env.PUBLIC_LEAD_WEBHOOK_URL.trim()
+    : '';
+  if (intakeUrl && legacyEnvUrl && intakeUrl !== legacyEnvUrl && meta?.env?.DEV) {
+    console.warn('[SMAT] PUBLIC_LEAD_INTAKE_URL y PUBLIC_LEAD_WEBHOOK_URL difieren; usando PUBLIC_LEAD_INTAKE_URL.');
+  }
+  const winUrl = typeof window !== 'undefined'
+    ? String(window.SMAT_LEAD_INTAKE_URL || window.SMAT_LEAD_WEBHOOK_URL || '').trim()
+    : '';
+  return String(webhookUrl || intakeUrl || legacyEnvUrl || winUrl || DEFAULT_SMAT_LEAD_WEBHOOK_URL).trim();
 }
 
 /**
@@ -87,11 +95,22 @@ export async function dispatchLeadWebhookAsync(d = {}, channelOrigin = 'web_quot
   if (isPlaceholderWebhookUrl(resolvedEndpoint) || typeof fetch !== 'function') {
     return { httpStatus: 0, dispatched: false };
   }
-  const sessionPrivateList = typeof window !== 'undefined' ? (loadRfqSession().privatePartList || []) : [];
+  const sessionSnapshot = typeof window !== 'undefined' ? loadRfqSession() : {};
+  const sessionPrivateList = sessionSnapshot.privatePartList || [];
   const rawPrivate = d.lista_partidas_privada ?? d.privatePartList ?? sessionPrivateList;
   const listaPrivada = Array.isArray(rawPrivate) ? rawPrivate.join(' | ') : String(rawPrivate || '').trim();
   const basePayload = buildLeadWebhookPayload(d, channelOrigin);
-  const enriched = { ...basePayload, lista_partidas_privada: listaPrivada };
+  const enriched = {
+    ...basePayload,
+    lista_partidas_privada: listaPrivada,
+    lane: String(d.lane ?? sessionSnapshot.procurementLane ?? ''),
+    mining_group: String(d.mining_group ?? sessionSnapshot.miningGroup ?? ''),
+    mining_unit: String(d.mining_unit ?? sessionSnapshot.miningUnit ?? ''),
+    intent: String(d.intent ?? sessionSnapshot.requestIntent ?? ''),
+    destination: String(d.destination ?? sessionSnapshot.deliveryMode ?? basePayload.destino ?? ''),
+    g5_advance_confirmed: Boolean(d.g5_advance_confirmed ?? d.g5AdvanceConfirmed ?? sessionSnapshot.g5AdvanceConfirmed ?? false),
+    core_return_enabled: Boolean(d.core_return_enabled ?? d.coreReturnEnabled ?? sessionSnapshot.coreReturnEnabled ?? false),
+  };
   const idempotencyKey = await buildIdempotencyKey(enriched);
   const payload = { ...enriched, idempotency_key: idempotencyKey };
 

@@ -364,13 +364,13 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
             class="no-print smat-bom-tradein-card"
           >
             <div class="smat-bom-tradein-title">
-              {isEs ? 'CANJE NÚCLEO DAM005 (-22% / -12% REMANUFACTURA H7)' : 'DAM005 CORE TRADE-IN (-22% / -12% H7 REMANUFACTURING)'}
+              {isEs ? 'CANJE NÚCLEO GGG40 (-22% / -12% REMANUFACTURA H7)' : 'GGG40 CORE TRADE-IN (-22% / -12% H7 REMANUFACTURING)'}
             </div>
             <div class="smat-bom-tradein-col">
               <select data-tradein-condition data-core-tradein-condition class="smat-bom-tradein-select">
-                <option value="h7_intact" selected>{isEs ? 'Intacta (-22% · 0.78x)' : 'Intact (-22% · 0.78x)'}</option>
-                <option value="minor_bearing_seizure">{isEs ? 'Recuperable (-12% · 0.88x)' : 'Recoverable (-12% · 0.88x)'}</option>
-                <option value="cracked_housing">{isEs ? 'Fisurada (0% · 1.00x)' : 'Cracked (0% · 1.00x)'}</option>
+                <option value="h7_intact" selected>{isEs ? 'Intacta (ajuste -22%)' : 'Intact (-22% adjustment)'}</option>
+                <option value="minor_bearing_seizure">{isEs ? 'Recuperable (ajuste -12%)' : 'Recoverable (-12% adjustment)'}</option>
+                <option value="cracked_housing">{isEs ? 'Fisurada (sin canje · 0%)' : 'Cracked (no trade-in · 0%)'}</option>
               </select>
               <label class="smat-bom-tradein-check">
                 <input type="checkbox" data-tradein-not-welded data-core-tradein-toggle checked />
@@ -378,7 +378,7 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
               </label>
             </div>
             <div data-tradein-result data-core-tradein-badge class="smat-bom-tradein-res">
-              {isEs ? 'Activo: -22% Crédito Núcleo Usado (Factor 0.78x)' : 'Active: -22% Core Trade-In Credit (Factor 0.78x)'}
+              {isEs ? 'Activo: -22% Crédito Núcleo Usado (Estándar H7)' : 'Active: -22% Core Trade-In Credit (H7 Standard)'}
             </div>
             <div data-tradein-co2 data-core-tradein-note class="smat-bom-tradein-co2">
               {isEs ? 'Retorno Durango, Dgo. CP 34166 (35 kg CO₂e ahorrados)' : 'Durango Warehouse Return CP 34166 (35 kg CO₂e saved)'}
@@ -521,7 +521,7 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
         data-pdp-bridge-cta="SMAT-PUMP-WETKIT-554"
         data-assembly-lot-bridge
       >
-        {isEs ? 'Aplicar configuración en Buy Box →' : 'Apply configuration in Buy Box →'}
+        {isEs ? 'Aplicar configuración en panel de selección →' : 'Apply configuration in Selection Panel →'}
       </a>
     </div>
 

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductStorefrontCard from '../../../components/ProductStorefrontCard.astro';
 import coverageData from '../../../../data/mining_districts_guides.json';
 import companyData from '../../../../data/company.json';
+import { getQuickProductsCatalog } from '../../../scripts/quickProductsCatalog.js';
 import { buildTechArticleSchemaNode } from '../../../scripts/seoStructuredData.js';
 
 export function getStaticPaths() {
@@ -18,6 +20,11 @@ const description = guide.seo_desc_en || guide.summary_en;
 const techSchema = buildTechArticleSchemaNode({ guide, lang: 'en', canonicalPath });
 const waPhone = companyData.contact?.whatsapp?.e164 || '526183670664';
 const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT, please advise on quote and lead time for: ${guide.district_label_en}.`);
+const catalog = getQuickProductsCatalog();
+const guideRecommendedSkus = (guide.linked_products || [])
+  .map((item) => catalog.find((s) => item.href_en && item.href_en.includes(`/en/products/${s.slug_en}/`)))
+  .filter(Boolean)
+  .slice(0, 3);
 ---
 
 <BaseLayout
@@ -85,6 +92,13 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hello SMAT
 
     <section class="smat-guide-links-box">
       <h2>Compatible Equipment & Spares for this Circuit</h2>
+      {guideRecommendedSkus.length > 0 && (
+        <div class="smat-sf-grid smat-mb-md">
+          {guideRecommendedSkus.map((sku) => (
+            <ProductStorefrontCard sku={sku} lang="en" compact={true} />
+          ))}
+        </div>
+      )}
       <div class="smat-guide-links-grid">
         {guide.linked_products.map((item) => (
           <a href={item.href_en} class="smat-guide-sku-btn">{item.label_en}</a>

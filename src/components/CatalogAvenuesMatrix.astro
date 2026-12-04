@@ -65,7 +65,9 @@ const categoryFilters = [
     <span class="avenues-count-readout" id="catalog-visible-readout">
       {isEs ? 'Mostrando ' : 'Showing '}
       <strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{publicSkus.length}</strong>
-      {isEs ? ` de ${publicSkus.length} productos` : ` of ${publicSkus.length} products`}
+      {isEs ? ' de ' : ' of '}
+      <span id="catalog-total-sku-count">{publicSkus.length}</span>
+      {isEs ? ' productos' : ' products'}
     </span>
   </div>
 
@@ -109,6 +111,22 @@ const categoryFilters = [
     })}
   </div>
 
+  <div id="catalog-zero-results-rescue" class="catalog-zero-rescue hidden" hidden>
+    <strong>
+      {isEs
+        ? '¿No aparece tu código de parte en el catálogo en línea?'
+        : "Don't see your part code in our online catalog?"}
+    </strong>
+    <p class="catalog-zero-rescue-copy">
+      {isEs
+        ? 'Envía tu código interno, número de serie o pega tu lista de Excel/SAP directo a ingeniería Durango.'
+        : 'Submit your internal part code or paste your Excel/SAP list straight to Durango engineering.'}
+    </p>
+    <a id="catalog-zero-rescue-link" href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-primary smat-tap-btn">
+      {isEs ? 'Cotizar código privado o pegar lista Excel/SAP →' : 'Quote private code or paste Excel/SAP list →'}
+    </a>
+  </div>
+
   <div class="catalog-expand-row smat-mt-sm">
     <button type="button" id="catalog-load-more-btn" class="btn btn-outline smat-tap-btn hidden" hidden>
       {isEs ? 'Mostrar más refacciones →' : 'Show more spares →'}
@@ -118,6 +136,7 @@ const categoryFilters = [
 
 <script>
   import { normalizeSupplyRegime } from '../scripts/cartLineResolver.js';
+  import { searchBilingualCatalogMatches } from '../scripts/catalogOmniboxSearch.js';
 
   const CATALOG_PAGE_SIZE = 36;
 
@@ -132,6 +151,9 @@ const categoryFilters = [
     const headerInput = document.getElementById('header-omnibox-input') as HTMLInputElement | null;
     const readout = document.getElementById('catalog-visible-readout');
     const countBadge = document.getElementById('catalog-visible-sku-count');
+    const totalBadge = document.getElementById('catalog-total-sku-count');
+    const zeroRescueBox = document.getElementById('catalog-zero-results-rescue');
+    const zeroRescueLink = document.getElementById('catalog-zero-rescue-link') as HTMLAnchorElement | null;
     const isEn = document.documentElement.lang === 'en';
     const initialQ = typeof window !== 'undefined' ? String(new URLSearchParams(window.location.search).get('q') || '').trim() : '';
     if (initialQ && headerInput && !headerInput.value) {
@@ -153,19 +175,25 @@ const categoryFilters = [
       });
       sorted.forEach((slot) => grid.appendChild(slot));
 
-      const rawQuery = headerInput?.value || '';
-      const tokens = String(rawQuery).trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rawQuery = String(headerInput?.value || '').trim();
+      const tokens = rawQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const omniboxIds = rawQuery
+        ? new Set(searchBilingualCatalogMatches(rawQuery, isEn ? 'en' : 'es').items.map((it) => String(it.code || '').toUpperCase()))
+        : null;
       const selectedAvail = availSelect?.value || 'all';
       let matchedTotal = 0;
       let shownCount = 0;
       sorted.forEach((slot) => {
+        const skuUpper = String(slot.getAttribute('data-sku-id') || '').toUpperCase();
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
         const rawRegime = slot.getAttribute('data-stock-regime') || 'cotizacion_directa';
         const normRegime = normalizeSupplyRegime(rawRegime);
         const blob = slot.getAttribute('data-search-blob') || '';
         const matchCat = activeCat === 'all' || bucket === activeCat;
         const matchRegime = selectedAvail === 'all' || normRegime === selectedAvail;
-        const matchQuery = tokens.length === 0 || tokens.every((t) => blob.includes(t));
+        const matchQuery = tokens.length === 0
+          || tokens.every((t) => blob.includes(t))
+          || Boolean(omniboxIds && omniboxIds.has(skuUpper));
         const isMatch = matchCat && matchRegime && matchQuery;
         if (isMatch) matchedTotal += 1;
         const show = isMatch && matchedTotal <= pageLimit;
@@ -178,12 +206,25 @@ const categoryFilters = [
         loadMoreBtn.classList.toggle('hidden', !hasMore);
         loadMoreBtn.hidden = !hasMore;
       }
-      if (countBadge) {
+      if (zeroRescueBox) {
+        const isZero = shownCount === 0;
+        zeroRescueBox.classList.toggle('hidden', !isZero);
+        zeroRescueBox.hidden = !isZero;
+        if (isZero && zeroRescueLink) {
+          const quoteBase = isEn ? '/en/quote/' : '/cotizar/';
+          zeroRescueLink.href = rawQuery
+            ? `${quoteBase}?privateList=1&private_code=${encodeURIComponent(rawQuery)}&q=${encodeURIComponent(rawQuery)}#rfq`
+            : `${quoteBase}?privateList=1#rfq`;
+        }
+      }
+      if (countBadge && totalBadge) {
         countBadge.textContent = String(shownCount);
+        totalBadge.textContent = String(rawQuery || activeCat !== 'all' || selectedAvail !== 'all' ? matchedTotal : slots.length);
       } else if (readout) {
+        const denom = rawQuery || activeCat !== 'all' || selectedAvail !== 'all' ? matchedTotal : slots.length;
         readout.textContent = isEn
-          ? `Showing ${shownCount} of ${matchedTotal} products`
-          : `Mostrando ${shownCount} de ${matchedTotal} productos`;
+          ? `Showing ${shownCount} of ${denom} products`
+          : `Mostrando ${shownCount} de ${denom} productos`;
       }
     };
 
@@ -264,5 +305,18 @@ const categoryFilters = [
     .catalog-sku-slot[hidden] { display: none; }
     .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
     .catalog-expand-row { display: flex; justify-content: center; }
+    .catalog-zero-rescue {
+      margin: 1rem 0;
+      padding: 1.15rem;
+      border-radius: 12px;
+      border: 1.5px dashed #7c2d12;
+      background: #fffbeb;
+      display: grid;
+      gap: 0.55rem;
+      justify-items: start;
+      color: #0f172a;
+    }
+    .catalog-zero-rescue.hidden { display: none; }
+    .catalog-zero-rescue-copy { margin: 0; font-size: 0.88rem; color: #334155; }
   }
 </style>

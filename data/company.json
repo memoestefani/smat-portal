@@ -23,18 +23,24 @@
       {
         "display": "(618) 810-4408",
         "e164": "+526188104408",
-        "type": "direct_line"
+        "type": "direct_line",
+        "label_es": "Conmutador Oficina Durango",
+        "label_en": "Durango Office Switchboard"
       },
       {
         "display": "(618) 810-4428",
         "e164": "+526188104428",
-        "type": "office_line"
+        "type": "office_line",
+        "label_es": "Conmutador Planta Durango",
+        "label_en": "Durango Plant Switchboard"
       }
     ],
     "whatsapp": {
       "display": "+52 (618) 367-0664",
       "e164": "526183670664",
-      "emergency_hotline": true
+      "emergency_hotline": true,
+      "label_es": "WhatsApp Ventas / Ingeniería",
+      "label_en": "Sales & Engineering WhatsApp"
     },
     "emails": [
       {

@@ -67,6 +67,12 @@ function createDefaultSession() {
     updatedAtIso: new Date().toISOString(),
     dirtyFields: /** @type {string[]} */ ([]),
     coreReturnEnabled: false,
+    g5AdvanceConfirmed: false,
+    procurementLane: 'CAJA_CHICA_CFDI40',
+    miningGroup: '',
+    miningUnit: '',
+    requestIntent: 'opex_paro',
+    deliveryMode: 'warehouse_durango_pickup',
     privatePartList: /** @type {string[]} */ ([]),
     plantContext: /** @type {Record<string, any>} */ ({
       miningGroupId: '', miningUnitName: '', company: '', name: '', email: '', phone: '',
@@ -122,10 +128,31 @@ function normalizeSession(raw = {}) {
   );
   const rawUrg = String(plant.urgency || '').toUpperCase();
   const urgency = rawUrg === 'STOCK_SS' || rawUrg === 'PARO_DE_LINEA' ? rawUrg : (items.length > 0 ? 'PARO_DE_LINEA' : 'UNSET');
+  const procurementLane = String(src.procurementLane || plant.procurementLane || base.procurementLane).trim();
+  const miningGroup = String(src.miningGroup ?? plant.miningGroupId ?? '').trim();
+  const miningUnit = String(src.miningUnit ?? plant.miningUnitName ?? '').trim();
+  const requestIntent = String(src.requestIntent || plant.requestIntent || base.requestIntent).trim();
+  const deliveryMode = String(src.deliveryMode || plant.deliveryMode || contact.destination || base.deliveryMode).trim();
+  const g5AdvanceConfirmed = Boolean(src.g5AdvanceConfirmed ?? plant.g5AdvanceConfirmed ?? false);
   return {
     version: 3, updatedAtIso: String(src.updatedAtIso || base.updatedAtIso), dirtyFields,
-    coreReturnEnabled: Boolean(src.coreReturnEnabled), privatePartList,
-    plantContext: /** @type {Record<string, any>} */ ({ ...base.plantContext, ...plant, ...contact, urgency }), contact, items, stationSnapshots,
+    coreReturnEnabled: Boolean(src.coreReturnEnabled),
+    g5AdvanceConfirmed,
+    procurementLane,
+    miningGroup,
+    miningUnit,
+    requestIntent,
+    deliveryMode,
+    privatePartList,
+    plantContext: /** @type {Record<string, any>} */ ({
+      ...base.plantContext,
+      ...plant,
+      ...contact,
+      miningGroupId: miningGroup || String(plant.miningGroupId || ''),
+      miningUnitName: miningUnit || String(plant.miningUnitName || ''),
+      urgency,
+    }),
+    contact, items, stationSnapshots,
     metrology: /** @type {Record<string, any>} */ (src.metrology && typeof src.metrology === 'object' ? { ...src.metrology } : {}),
     cyclone: /** @type {Record<string, any>} */ (src.cyclone && typeof src.cyclone === 'object' ? { ...src.cyclone } : {}),
     flotation: /** @type {Record<string, any>} */ (src.flotation && typeof src.flotation === 'object' ? { ...src.flotation } : {}),

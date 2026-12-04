@@ -86,8 +86,21 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     const diagCardSrc = readSiteFile('src/components/DiagnosticFailureCard.astro');
     assert.ok(diagCardSrc.includes('data-diag-size-select'), 'V25 B11: DiagnosticFailureCard habilita <select> inline de medida en tarjetas multi-talla');
     assert.ok(diagCardSrc.includes('data-quick-tray-add'), 'V25 B11: Diagnóstico permite + Agregar directo tras elegir medida');
+    assert.equal(diagCardSrc.includes('diag-quick-add-drawer'), false, 'V26: Diagnóstico elimina wrapper <details> para selección y agregado en 1 clic');
     const pumpIsland = readSiteFile('src/components/islands/PumpingHubIsland.astro');
     assert.equal(pumpIsland.includes('.slice(0, 4)'), false, 'V25 B09: /bombeo/ exhibe el 100% de sus SKUs sin recorte slice(0,4)');
+    const cycIsland = readSiteFile('src/components/islands/CycloneScreenIsland.astro');
+    const flotIsland = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
+    const filtIsland = readSiteFile('src/components/islands/FiltrationCalculatorIsland.astro');
+    const procIsland = readSiteFile('src/components/islands/ProcessControlIsland.astro');
+    for (const [name, src] of [['Cyclone', cycIsland], ['Flotation', flotIsland], ['Filtration', filtIsland], ['Process', procIsland], ['Pumping', pumpIsland]]) {
+      assert.ok(src.includes('compact={true}'), `${name} debe pasar compact={true} a VerticalPageHeader`);
+      assert.equal(src.includes('RfqSkus'), false, `${name} no debe conservar arrays muertos *RfqSkus`);
+      assert.equal(src.includes('?avenida='), false, `${name} no debe exponer enlaces circulares hacia Catálogo`);
+    }
+    assert.ok(filtIsland.includes('smat-sf-grid--3cols'), 'Filtración debe usar grid exacto de 3 columnas en desktop');
+    const homeSrcV26 = readSiteFile('src/components/islands/HomeLandingIsland.astro');
+    assert.equal(homeSrcV26.includes('smat-home-hero-thumbs'), false, 'Portada V26 elimina miniaturas aplastadas de 64px');
     const storefrontCss = readSiteFile('src/styles/storefront-layout.css');
     assert.ok(storefrontCss.includes('max-width: 780px'), '.smat-featured-row-list evita tarjeta estirada en /flotacion/');
   });

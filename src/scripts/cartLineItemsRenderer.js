@@ -8,6 +8,14 @@
  */
 
 import { formatAvailabilityBadgeHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { getQuickProductsCatalog } from './quickProductsCatalog.js';
+
+const CATALOG_THUMB_MAP = new Map(
+  getQuickProductsCatalog().map((sku) => [
+    String(sku.id || '').trim().toUpperCase(),
+    String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`),
+  ])
+);
 
 /**
  * Escapa texto para inserción segura en HTML.
@@ -20,6 +28,14 @@ function esc(raw) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function buildLineThumbHtml(sku, title) {
+  const thumbSrc = CATALOG_THUMB_MAP.get(String(sku || '').trim().toUpperCase()) || '';
+  if (thumbSrc) {
+    return `<img src="${esc(thumbSrc)}" alt="${esc(title)}" width="48" height="48" loading="lazy" decoding="async" class="smat-cart-line-thumb" />`;
+  }
+  return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-cart-line-thumb smat-cart-line-thumb--svg" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><path d="M15 20h18M15 28h12" stroke="#0c4a6e"/></svg>`;
 }
 
 /**
@@ -68,6 +84,7 @@ export function renderCartLineItems(container, items = [], options = {}) {
 
       return `
         <li class="smat-qtray-item-row" data-checkout-item-row="1" data-qtray-line-key="${esc(lineKey)}">
+          ${buildLineThumbHtml(sku, title)}
           <div class="smat-cart-line-info">
             <div class="smat-qtray-item-code">${esc(sku)} × ${qty}</div>
             <div class="smat-qtray-item-name">${esc(title)}</div>

@@ -20,7 +20,7 @@ import {
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
 import { formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
-import { buildShareableRfqUrl, hydrateRfqSessionFromUrl } from './rfqSessionStore.js';
+import { buildShareableRfqUrl, hydrateRfqSessionFromUrl, loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
 import {
@@ -91,8 +91,21 @@ export function initQuickOrderTray() {
     if (ev.key === 'Escape' && drawer && (drawer.open || !drawer.hasAttribute('hidden'))) setDrawerHidden(true);
   });
 
+  const defaultShareLabel = isEs ? 'Compartir enlace a Compras' : 'Share link to Purchasing';
+  /** @type {ReturnType<typeof setTimeout> | null} */
+  let shareResetTimer = null;
+
+  function resetShareButtonLabel() {
+    if (shareResetTimer) {
+      clearTimeout(shareResetTimer);
+      shareResetTimer = null;
+    }
+    if (shareBtn) shareBtn.textContent = defaultShareLabel;
+  }
+
   function renderTray() {
     const state = getTrayState();
+    const sess = loadRfqSession();
     const totalQty = state.items.reduce((/** @type {number} */ acc, /** @type {any} */ it) => acc + (Number(it.qty) || 1), 0);
     if (countEl) countEl.textContent = String(totalQty);
     const headerCountEl = document.getElementById('header-qtray-count');
@@ -114,9 +127,18 @@ export function initQuickOrderTray() {
       g5Wrap.classList.toggle('hidden', !hasMtoSku);
       g5Wrap.hidden = !hasMtoSku;
     }
+    if (g5Toggle) g5Toggle.checked = Boolean(sess.g5AdvanceConfirmed);
 
     const tradeIn = evaluateBearingCartridgeCoreTradeIn(state, coreToggle ? coreToggle.checked : state.coreReturnEnabled);
     if (coreToggle) coreToggle.checked = Boolean(tradeIn.coreReturnEnabled);
+
+    const shareBtnEl = /** @type {HTMLButtonElement | null} */ (shareBtn);
+    const hasShareable = state.items.length > 0 || (Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0);
+    if (shareBtnEl) {
+      shareBtnEl.disabled = !hasShareable;
+      shareBtnEl.setAttribute('aria-disabled', hasShareable ? 'false' : 'true');
+      resetShareButtonLabel();
+    }
 
     if (itemsEl) {
       renderCartLineItems(itemsEl, state.items, {
@@ -167,14 +189,23 @@ export function initQuickOrderTray() {
     saveTrayState({ ...getTrayState(), coreReturnEnabled: Boolean(coreToggle.checked) });
     renderTray();
   });
-  g5Toggle?.addEventListener('change', renderTray);
+  g5Toggle?.addEventListener('change', () => {
+    saveRfqSession({ g5AdvanceConfirmed: Boolean(g5Toggle.checked) });
+    renderTray();
+  });
   closeBtn?.addEventListener('click', () => setDrawerHidden(true));
   continueBtn?.addEventListener('click', () => setDrawerHidden(true));
   shareBtn?.addEventListener('click', async () => {
+    if (/** @type {HTMLButtonElement} */ (shareBtn).disabled) return;
     const shareUrl = buildShareableRfqUrl({ lang });
     try {
       await navigator.clipboard?.writeText(shareUrl);
       shareBtn.textContent = isEs ? 'Enlace copiado para Compras' : 'Link copied for Purchasing';
+      if (shareResetTimer) clearTimeout(shareResetTimer);
+      shareResetTimer = setTimeout(() => {
+        if (shareBtn) shareBtn.textContent = defaultShareLabel;
+        shareResetTimer = null;
+      }, 2500);
     } catch (_e) {
       window.location.assign(shareUrl);
     }

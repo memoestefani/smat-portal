@@ -269,4 +269,12 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(diagCard.includes('data-quick-tray-add'), 'V25 B11: Diagnóstico permite + Agregar directo al carrito');
     assert.ok(readSiteFile('src/components/DiagnosticsHub.astro').includes('data-diag-private-fallback'));
   });
+
+  it('P6-S19 (V26 A15): CheckoutOrderSummary y Header distinguen Modalidad y WhatsApp Ventas / Ingeniería', () => {
+    const cos = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    assert.equal(cos.includes('Carril de compra:'), false);
+    assert.ok(cos.includes('Modalidad de compra:'));
+    const hdr = readSiteFile('src/components/Header.astro');
+    assert.ok(hdr.includes('WhatsApp Ventas / Ingeniería:'));
+  });
 });

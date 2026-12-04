@@ -56,6 +56,12 @@ test('SLICE-I18N-01/02/04: SSOT data/i18n_routes.json alimenta BaseLayout, sitem
   assert.ok(footerSrc.includes('data-lang-switch="footer"'));
   assert.equal(footerSrc.includes('Caché de campo lista'), false, 'Footer no debe exponer jerga PWA Caché de campo lista');
   assert.equal(footerSrc.includes('Catálogo con fotos'), false, 'Footer debe usar Catálogo completo');
+  assert.equal((footerSrc.match(/door2\.hrefEs|\/bombeo\//g) || []).length, 1, 'Footer no debe duplicar enlaces hacia /bombeo/');
+
+  for (const rel of ['src/pages/cobertura/index.astro', 'src/pages/en/coverage/index.astro', 'src/pages/guias/[slug].astro', 'src/pages/en/guides/[slug].astro']) {
+    const pSrc = fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
+    assert.ok(pSrc.includes('<ProductStorefrontCard'), `${rel} debe incluir tarjetas comprables ProductStorefrontCard`);
+  }
 
   const catalogJson = fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8');
   assert.equal(/\((Proyecto|Project)\)/.test(catalogJson), false, 'Catalogo JSON no debe contener etiqueta interna (Proyecto)/(Project)');

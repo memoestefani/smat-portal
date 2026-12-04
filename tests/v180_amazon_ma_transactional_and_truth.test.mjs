@@ -148,4 +148,30 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
     assert.ok(testFiles.length >= 15, `Suite mínima >= 15 archivos, actual: ${testFiles.length}`);
   });
+
+  it('V26 A15/A17: Copy libre de jerga interna y cero debris photo_signoff en .cache o tools', () => {
+    for (const rel of [
+      'src/components/PumpAssemblyReport.astro',
+      'src/pages/contacto.astro',
+      'src/pages/cumplimiento.astro',
+      'src/pages/garantia.astro',
+      'src/pages/nosotros.astro',
+      'src/pages/en/contact.astro',
+      'src/pages/en/compliance.astro',
+      'src/pages/en/warranty.astro',
+      'src/pages/en/about.astro',
+    ]) {
+      const content = readSiteFile(rel);
+      assert.equal(content.includes('Buy Box'), false, `${rel} no debe exponer "Buy Box" en UI`);
+      assert.equal(content.includes('0.78x'), false, `${rel} no debe exponer "0.78x" en UI`);
+      assert.equal(content.includes('Catálogo Comprable'), false, `${rel} no debe exponer "Catálogo Comprable"`);
+      assert.equal(content.includes('Shoppable Catalog'), false, `${rel} no debe exponer "Shoppable Catalog"`);
+    }
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'tools/build_don_manuel_photo_signoff.mjs')), false);
+    const cacheDir = path.join(SITE_ROOT, '.cache');
+    if (fs.existsSync(cacheDir)) {
+      const signoffs = fs.readdirSync(cacheDir).filter((f) => f.includes('photo_signoff'));
+      assert.equal(signoffs.length, 0, 'No deben persistir archivos temporales photo_signoff en .cache/');
+    }
+  });
 });

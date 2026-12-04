@@ -98,8 +98,14 @@ const plantAreas = [
       </p>
 
       <div class="hero-actions">
-        <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
-          {isEs ? `Explorar catálogo (${visibilityCounts.publicCount} líneas) →` : `Browse catalog (${visibilityCounts.publicCount} lines) →`}
+        <a href="#home-quick-checkout-catalog" class="btn btn-primary btn-lg smat-buy-cta">
+          {isEs ? 'Ver líneas más pedidas ↓' : 'View most requested spares ↓'}
+        </a>
+        <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline btn-lg smat-tap-btn">
+          {isEs ? 'Pegar lista Excel o códigos →' : 'Paste Excel or part codes →'}
+        </a>
+        <a href={catalogPath} class="showcase-cta-primary">
+          {isEs ? `Catálogo (${visibilityCounts.publicCount}) →` : `Catalog (${visibilityCounts.publicCount}) →`}
         </a>
       </div>
     </div>
@@ -116,24 +122,6 @@ const plantAreas = [
           decoding="async"
         />
       </figure>
-      <div class="smat-home-hero-thumbs">
-        <img
-          src="/images/almacen/almacen-volutas-cromo-caja.webp"
-          alt={isEs ? 'Volutas de Alto Cromo 27% preparadas para inspección en Durango' : '27% High Chrome volutes staged in Durango'}
-          width="640"
-          height="480"
-          loading="eager"
-          decoding="async"
-        />
-        <img
-          src="/images/almacen/almacen-rodamientos-ah.webp"
-          alt={isEs ? 'Cartuchos de rodamientos armados con verificación dimensional en Durango' : 'Dimensionally verified Bearing Assembly cartridges'}
-          width="640"
-          height="480"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
     </div>
   </div>
 </section>
@@ -197,10 +185,8 @@ const plantAreas = [
     .hero-home h1 { color: var(--smat-text-primary); font-size: clamp(1.38rem, 2.15vw, 1.85rem); margin: 0; letter-spacing: -0.025em; line-height: 1.12; }
     .smat-home-lead { margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.35; }
     .smat-home-hero-media { display: grid; gap: 0.4rem; }
-    .smat-home-hero-main-fig { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; aspect-ratio: 16 / 10; max-height: 185px; width: 100%; }
+    .smat-home-hero-main-fig { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; aspect-ratio: 16 / 10; max-height: 220px; width: 100%; }
     .smat-home-hero-main-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .smat-home-hero-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
-    .smat-home-hero-thumbs img { width: 100%; max-height: 64px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
     .btn-lg { min-height: 48px; padding: 0.5rem 1rem; font-size: 0.86rem; }
     .equipment-showcase-section { padding: 0.85rem 0 1.65rem; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
@@ -224,7 +210,7 @@ const plantAreas = [
       .hero-home { padding: 0.2rem 0 0.25rem; }
       .smat-home-hero-grid { grid-template-columns: 1fr; gap: 0.25rem; }
       .smat-home-hero-copy { gap: 0.2rem; }
-      .hero-badge-pill, .smat-home-hero-thumbs, .showcase-header .section-eyebrow { display: none; }
+      .hero-badge-pill, .showcase-header .section-eyebrow { display: none; }
       .smat-home-lead { font-size: 0.8rem; line-height: 1.25; }
       .hero-home h1 { font-size: 1.06rem; line-height: 1.12; }
       .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: auto; max-height: 128px; aspect-ratio: 16 / 9; }

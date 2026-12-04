@@ -65,12 +65,18 @@ const triplet = sku.geometric_triplet_mm || {
   label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
   label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
 };
-const isFixedUnitSku = isFixedUnitPdpSku(sku.id, sizeOptions.length);
+const isFixedUnitSku = isFixedUnitPdpSku(sku, sizeOptions.length);
+const skuVertical = String(sku.vertical || 'bombeo');
 const econAnchor = showTradeIn
-  ? (isEs ? 'Ancla comercial: -22% por casco GGG40 o compra nueva directa' : 'Commercial anchor: -22% GGG40 core exchange or new purchase')
+  ? (isEs ? 'Ventaja por intercambio: -22% con casco GGG40 intacto o compra nueva' : 'Core exchange benefit: -22% with intact GGG40 core or new part')
   : (isAhWearSku
       ? (isEs ? 'Formato flexible: pieza individual o Lote 5-5-4 (14 pzs)' : 'Pack format: single wear part or 5-5-4 Lot (14 pcs)')
       : avail.leadTime);
+const defaultMatOption = configOptions.find((o) => o.value === sku.default_material) || configOptions[0] || {
+  value: sku.default_material || 'STD',
+  label: displayHardness,
+  fullLabel: displayHardness,
+};
 ---
 
 <aside class="smat-slug-checkout-aside" data-product-buybox="v17">
@@ -115,30 +121,44 @@ const econAnchor = showTradeIn
     </div>
 
     <div class="smat-slug-buybox-mat-wrap">
-      <label for="slug-mat-select" class="smat-slug-aside-h2">
-        {sizeOptions.length > 1
-          ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
-          : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
-      </label>
-      <select id="slug-mat-select" data-slug-mat-select data-alloy-selector class="wb-select font-mono-tech smat-slug-mat-select">
-        {configOptions.map((opt) => (
-          <option value={opt.value} selected={opt.value === sku.default_material}>{opt.fullLabel || opt.label}</option>
-        ))}
-      </select>
+      {configOptions.length > 1 ? (
+        <>
+          <label for="slug-mat-select" class="smat-slug-aside-h2">
+            {sizeOptions.length > 1
+              ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
+              : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
+          </label>
+          <select id="slug-mat-select" data-slug-mat-select data-alloy-selector class="wb-select font-mono-tech smat-slug-mat-select">
+            {configOptions.map((opt) => (
+              <option value={opt.value} selected={opt.value === sku.default_material}>{opt.fullLabel || opt.label}</option>
+            ))}
+          </select>
+        </>
+      ) : (
+        <>
+          <span class="smat-slug-aside-h2">
+            {sizeOptions.length > 1
+              ? (isEs ? '2. Material especificado:' : '2. Specified material:')
+              : (isEs ? '1. Material especificado:' : '1. Specified material:')}
+          </span>
+          <div class="smat-slug-static-spec font-mono-tech">{defaultMatOption.fullLabel || defaultMatOption.label}</div>
+          <input type="hidden" id="slug-mat-select" data-slug-mat-select value={defaultMatOption.value} />
+        </>
+      )}
       <p class="smat-variant-constraint-note hidden" data-variant-constraint-note aria-live="polite" hidden></p>
     </div>
 
     {showTradeIn && (
       <div class="smat-slug-buybox-mat-wrap" data-pdp-condition-wrap>
         <label for="slug-condition-select" class="smat-slug-aside-h2">
-          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Nuevo vs Casco -22%):' : 'Supply Condition:'}
+          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Pieza nueva vs Casco GGG40 -22%):' : 'Supply Condition:'}
         </label>
         <select id="slug-condition-select" data-pdp-condition-select class="wb-select smat-slug-mat-select">
           <option value="exchange" selected>
-            {isEs ? 'Casco (-22% · 0.78x)' : 'Core (-22% · 0.78x)'}
+            {isEs ? 'A cambio de casco GGG40 intacto (-22%)' : 'Intact GGG40 core exchange (-22%)'}
           </option>
           <option value="new">
-            {isEs ? 'Nueva (1.00x)' : 'New (1.00x)'}
+            {isEs ? 'Pieza nueva directa' : 'New direct part'}
           </option>
         </select>
       </div>
@@ -258,29 +278,81 @@ const econAnchor = showTradeIn
         <button type="button" data-pdp-calc-close class="smat-lightbox-close" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
       </div>
       <div class="smat-pdp-calc-grid">
-        <label class="smat-pdp-calc-field">
-          <span>{isEs ? 'Caudal Q (m³/h)' : 'Flow Q (m³/h)'}</span>
-          <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
-        </label>
-        <label class="smat-pdp-calc-field">
-          <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
-          <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
-        </label>
-        <label class="smat-pdp-calc-field">
-          <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
-          <input id="pdp-calc-d80" type="number" min="20" max="5000" value="250" class="wb-input font-mono-tech" />
-        </label>
-        <label class="smat-pdp-calc-field">
-          <span>{isEs ? 'pH de pulpa' : 'Slurry pH'}</span>
-          <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
-        </label>
+        {skuVertical === 'filtracion' ? (
+          <>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Presión filtración (bar)' : 'Filtration pressure (bar)'}</span>
+              <input id="pdp-calc-press" type="number" min="1" max="25" value="8" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'pH de pulpa / filtrado' : 'Slurry / filtrate pH'}</span>
+              <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
+            </label>
+          </>
+        ) : skuVertical === 'clasificacion' ? (
+          <>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
+              <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Corte d50c / abertura (µm)' : 'Cut size d50c / mesh (µm)'}</span>
+              <input id="pdp-calc-d80" type="number" min="20" max="10000" value="150" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'SG mineral' : 'Ore SG'}</span>
+              <input id="pdp-calc-sg" type="number" min="1.2" max="5.5" step="0.1" value="2.7" class="wb-input font-mono-tech" />
+            </label>
+          </>
+        ) : skuVertical === 'flotacion' ? (
+          <>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Flujo pulpa (m³/h)' : 'Pulp flow (m³/h)'}</span>
+              <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
+              <input id="pdp-calc-d80" type="number" min="20" max="1000" value="150" class="wb-input font-mono-tech" />
+            </label>
+          </>
+        ) : skuVertical === 'control' ? (
+          <>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Abertura / Ø disco (µm)' : 'Opening / disc (µm)'}</span>
+              <input id="pdp-calc-d80" type="number" min="20" max="5000" value="150" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
+              <input id="pdp-calc-cw" type="number" min="5" max="80" value="45" class="wb-input font-mono-tech" />
+            </label>
+          </>
+        ) : (
+          <>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Caudal Q (m³/h)' : 'Flow Q (m³/h)'}</span>
+              <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
+              <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
+              <input id="pdp-calc-d80" type="number" min="20" max="5000" value="250" class="wb-input font-mono-tech" />
+            </label>
+            <label class="smat-pdp-calc-field">
+              <span>{isEs ? 'pH de pulpa' : 'Slurry pH'}</span>
+              <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
+            </label>
+          </>
+        )}
       </div>
       <div data-pdp-calc-result class="smat-pdp-calc-result">
         {isEs ? 'Ajuste sus parámetros para calcular recomendación…' : 'Adjust parameters to compute recommendation…'}
       </div>
       <div class="smat-pdp-calc-actions">
         <button type="button" data-pdp-calc-apply class="smat-slug-btn-primary">
-          {isEs ? 'Aplicar variante recomendada al Buy Box →' : 'Apply recommended variant to Buy Box →'}
+          {isEs ? 'Aplicar selección recomendada →' : 'Apply recommended selection →'}
         </button>
       </div>
     </dialog>

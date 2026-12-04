@@ -35,8 +35,10 @@ function compactAlnumToken(raw) {
   return normalizeSearchText(raw).replace(/\s+/g, '');
 }
 
+const BANNED_OEM_TOKENS = Object.freeze(['warman', 'denver', 'metso', 'outotec']);
+
 /** @type {Array<[string, string[]]>} */
-const OC_SYNONYM_GROUPS = [
+const OC_SYNONYM_GROUPS = normalizeAndValidateSynonymGroups([
   ['throatbush', ['throat bush', 'throatbush', 'throat bushing', 'cuello de succion', '083', 'e4083']],
   ['coverplateliner', ['cover plate liner', 'cover liner', 'cpl', 'forro tapa succion', 'forro de tapa', '017', '018', 'enlainado']],
   ['frameplateliner', ['frame plate liner', 'frame liner', 'fpl', 'fpli', 'forro plato posterior', 'inserto plato', '036', '041', 'enlainado']],
@@ -45,10 +47,45 @@ const OC_SYNONYM_GROUPS = [
   ['impeller', ['impeller', 'impulsor', 'impeller 5 vane', '5 alabes', '147']],
   ['expellerring', ['expeller ring', 'expeller', 'anillo expulsor', 'expulsor', '028', '029', 'e4147', 'd4147', '4147', 'sello seco']],
   ['shaftsleeve', ['shaft sleeve', 'camisa de flecha', 'camisa flecha', 'casquillo', '075']],
-  ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '005m', '009', 'dam005', 'cartucho']],
+  ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '005m', '009', 'ggg40', 'cartucho']],
   ['wetkit', ['5 5 4', '554', 'lote humedo', 'cr27', 'a05', 'r55']],
   ['slurrypump', ['slurry pump', 'bomba de lodos', 'bombas para lodos', 'refacciones bombas para lodos', 'ah']],
-];
+]);
+
+/**
+ * Pipeline puro (ArkeyWave/product-synonyms): normaliza, deduplica alias y veta marcas OEM externas.
+ * @param {Array<[string, string[]]>} [groups=[]]
+ * @returns {Array<[string, string[]]>}
+ */
+export function normalizeAndValidateSynonymGroups(groups = []) {
+  if (!Array.isArray(groups)) throw new Error('E_SYNONYM_GROUPS_ARRAY');
+  /** @type {Array<[string, string[]]>} */
+  const cleanGroups = [];
+  const seenKeys = new Set();
+  for (const entry of groups) {
+    if (!Array.isArray(entry) || entry.length < 2) throw new Error('E_SYNONYM_GROUP_SHAPE');
+    const canonicalKey = compactAlnumToken(entry[0]);
+    if (!canonicalKey) throw new Error('E_SYNONYM_EMPTY_KEY');
+    if (seenKeys.has(canonicalKey)) throw new Error(`E_SYNONYM_DUP_KEY:${canonicalKey}`);
+    seenKeys.add(canonicalKey);
+    const dedupAliases = [];
+    const seenAliases = new Set();
+    for (const rawAlias of entry[1] || []) {
+      const norm = normalizeSearchText(rawAlias);
+      if (!norm) continue;
+      for (const oem of BANNED_OEM_TOKENS) {
+        if (norm.includes(oem)) throw new Error(`E_SYNONYM_OEM_LEAK:${oem}`);
+      }
+      if (!seenAliases.has(norm)) {
+        seenAliases.add(norm);
+        dedupAliases.push(norm);
+      }
+    }
+    if (dedupAliases.length === 0) throw new Error(`E_SYNONYM_EMPTY_ALIASES:${canonicalKey}`);
+    cleanGroups.push([canonicalKey, dedupAliases]);
+  }
+  return cleanGroups;
+}
 
 /**
  * Hook perezoso para escalar a índices > 50 SKUs sin bloquear el hilo principal en SSR/hidratación inicial.

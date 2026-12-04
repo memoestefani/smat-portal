@@ -19,7 +19,8 @@ import {
 } from './acuseProjectionHelpers.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
-import { resolveHonestWebhookStatus } from './leadOutboxStateMachine.js';
+import { resolveHonestWebhookStatus, OUTBOX_STATUS, isPlaceholderWebhookUrl } from './leadOutboxStateMachine.js';
+import { dispatchLeadWebhookAsync } from './leadWebhookTransport.js';
 import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
 import {
   deriveSessionLifecycleState,
@@ -194,10 +195,14 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       urgencyParam: urlParams.get('urgencia') || (cached.urgencia && cached.urgencia.includes('PARO') ? 'paro' : (wbV2.urgency === 'PARO_DE_LINEA' ? 'paro' : (wbV2.urgency === 'STOCK_SS' ? 'proyecto' : ''))),
     });
     const isEmptyRequisition = acuseVm.isEmptyRequisition;
+    const sectionRoot = document.querySelector('.ack-main');
     const emptyCardEl = document.getElementById('acuse-empty-state-card');
     const printSheetEl = document.getElementById('print-sheet');
     const actionsEl = document.getElementById('acuse-screen-actions');
     const jrpAsideEl = document.getElementById('acuse-jrp-upsell-section');
+    if (sectionRoot) {
+      sectionRoot.setAttribute('data-acuse-state', isEmptyRequisition ? 'EMPTY_STATE' : 'OFFLINE_QUEUED');
+    }
     if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
     document.querySelectorAll('[data-acuse-empty-guide]').forEach((el) => {
       el.classList.toggle('hidden', acuseVm.hideEmptyGuide);
@@ -371,20 +376,73 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       isOnline: isOnlineNow,
       isEn,
     });
+    const acuseState = resolvedWebhook.verifiedDelivery ? 'CONFIRMED_SENT' : 'OFFLINE_QUEUED';
+    if (sectionRoot) sectionRoot.setAttribute('data-acuse-state', acuseState);
     const webhookBanner = document.getElementById('acuse-webhook-status');
+    const webhookTextEl = document.getElementById('acuse-webhook-status-text');
+    const retryOutboxBtn = document.getElementById('acuse-retry-outbox-btn');
     if (webhookBanner) {
       webhookBanner.setAttribute('data-webhook-state', resolvedWebhook.dataAttr);
       webhookBanner.setAttribute('data-outbox-state', resolvedWebhook.state);
-      webhookBanner.classList.remove('is-webhook-blocked', 'is-webhook-sent');
-      webhookBanner.classList.add(resolvedWebhook.cssClass);
-      webhookBanner.textContent = resolvedWebhook.message;
+      webhookBanner.setAttribute('data-acuse-state', acuseState);
+      webhookBanner.classList.remove('is-webhook-blocked', 'is-webhook-sent', 'is-webhook-preview', 'is-webhook-draft');
+      webhookBanner.classList.add(resolvedWebhook.verifiedDelivery ? 'is-webhook-sent' : 'is-webhook-blocked');
+      const stateMsg = resolvedWebhook.verifiedDelivery
+        ? (isEn
+          ? 'Confirmed & Delivered (HTTP 200) — Request registered by Durango Engineering.'
+          : 'Confirmada y Enviada (HTTP 200) — Solicitud registrada por Ingeniería Durango.')
+        : (isEn
+          ? 'Offline / Local Queue — Saved on this device pending signal. Retry, WhatsApp or save PDF (A4).'
+          : 'En Cola Local / Sin Señal — Resguardada en este equipo. Reintente envío, use WhatsApp o guarde su PDF (A4).');
+      if (webhookTextEl) webhookTextEl.textContent = stateMsg;
+      else webhookBanner.textContent = stateMsg;
+    }
+    if (retryOutboxBtn) {
+      const showRetry = acuseState === 'OFFLINE_QUEUED' && Boolean(webhookStatus?.endpointUrl) && !isPlaceholderWebhookUrl(String(webhookStatus?.endpointUrl || ''));
+      retryOutboxBtn.classList.toggle('hidden', !showRetry);
+      if (showRetry) retryOutboxBtn.removeAttribute('hidden');
+      else retryOutboxBtn.setAttribute('hidden', '');
+      if (retryOutboxBtn.getAttribute('data-retry-bound') !== '1') {
+        retryOutboxBtn.setAttribute('data-retry-bound', '1');
+        retryOutboxBtn.addEventListener('click', async () => {
+          const ep = String(outboxSnapshot?.dispatchStatus?.endpointUrl || '');
+          const retryPayload = outboxSnapshot?.lastPayload || { folio };
+          if (isPlaceholderWebhookUrl(ep)) return;
+          const res = await dispatchLeadWebhookAsync(retryPayload, 'web_acuse_retry', ep);
+          if (res.httpStatus === 200) {
+            try {
+              const rawQ = window.localStorage?.getItem('smat_lead_outbox_v1');
+              const parsedQ = rawQ ? JSON.parse(rawQ) : [];
+              if (Array.isArray(parsedQ)) {
+                const updatedQ = parsedQ.map((it) => (it && (it.folio === folio || it.idempotencyKey === res.idempotencyKey))
+                  ? { ...it, status: OUTBOX_STATUS.DISPATCHED }
+                  : it);
+                window.localStorage?.setItem('smat_lead_outbox_v1', JSON.stringify(updatedQ));
+              }
+            } catch { /* ignore */ }
+            window.dispatchEvent(new CustomEvent('smat:outbox-updated'));
+            populateSheet();
+          }
+        });
+      }
+    }
+    if (acuseState === 'CONFIRMED_SENT') {
+      try {
+        const rawQ = window.localStorage?.getItem('smat_lead_outbox_v1');
+        const parsedQ = rawQ ? JSON.parse(rawQ) : [];
+        if (Array.isArray(parsedQ)) {
+          const settledQ = parsedQ.map((it) => (it && it.folio === folio) ? { ...it, status: OUTBOX_STATUS.DISPATCHED } : it);
+          window.localStorage?.setItem('smat_lead_outbox_v1', JSON.stringify(settledQ));
+        }
+      } catch { /* ignore */ }
+      window.dispatchEvent(new CustomEvent('smat:outbox-updated'));
     }
 
     const fullTcoAndProfile = [
       perfilPulpa ? `${isEn ? 'Mineral Profile' : 'Perfil Mineral'}: ${perfilPulpa}` : '',
       tco ? `${isEn ? 'Operational Impact' : 'Impacto Operativo'}: ${tco}` : '',
       trayState.coreReturnEnabled
-        ? (isEn ? 'Circular Economy Core Trade-In: -22% on DAM005 Cartridge (H7 Bore Verified)' : 'Economía Circular Core Trade-In: -22% en Cartucho DAM005 (Alojamiento H7 Verificado)')
+        ? (isEn ? 'Circular Economy Core Trade-In: -22% on GGG40 Cartridge (H7 Bore Verified)' : 'Economía Circular Casco al Cambio: -22% en Cartucho GGG40 (Alojamiento H7 Verificado)')
         : ''
     ].filter(Boolean).join(' • ') || (isEn ? 'Operational continuity assessment at Durango Central Warehouse.' : 'Evaluación de continuidad operativa en Almacén Central Durango.');
 

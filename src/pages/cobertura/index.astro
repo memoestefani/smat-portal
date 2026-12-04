@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductStorefrontCard from '../../components/ProductStorefrontCard.astro';
 import coverageData from '../../../data/mining_districts_guides.json';
+import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 const title = 'Cobertura Minera en México y Rutas desde Durango | SMAT Minerals';
 const description = 'Despacho terrestre 24–72 h desde Durango · Suministro directo 3–14 días con facturación CFDI 4.0 a 22 estados mineros de México.';
+const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D20']
+  .map((id) => getQuickProductsCatalog().find((s) => s.id === id))
+  .filter(Boolean);
 ---
 
 <BaseLayout
@@ -40,6 +45,15 @@ const description = 'Despacho terrestre 24–72 h desde Durango · Suministro di
               Cotizar despacho a {c.region_es.split('—')[0].trim()} →
             </a>
           </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="smat-cov-section" aria-labelledby="cov-skus-heading">
+      <h2 id="cov-skus-heading">Líneas de Alta Demanda con Despacho Nacional</h2>
+      <div class="smat-sf-grid">
+        {coverageSkus.map((sku) => (
+          <ProductStorefrontCard sku={sku} lang="es" compact={true} />
         ))}
       </div>
     </section>
