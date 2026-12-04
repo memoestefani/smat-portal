@@ -4,6 +4,7 @@
  * Reemplaza las antiguas tarjetas de texto plano + barra Master-Detail redundante.
  */
 import ProductStorefrontCard from './ProductStorefrontCard.astro';
+import { SMAT_PLANT_AREAS_CANONICAL, getCanonicalPlantAreaLabel } from '../scripts/i18nDomainLabels.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog, mapSkuToAreaBucket } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -17,13 +18,15 @@ const publicSkus = allSkus;
 const counts = getCatalogVisibilityCounts();
 const projectOrderCount = counts.projectOrderCount;
 
-const areaDefinitions = [
-  { id: 'bombeo', count: counts.byBucket.bombeo, es: `Bombeo (${counts.byBucket.bombeo})`, en: `Pumping (${counts.byBucket.bombeo})` },
-  { id: 'clasificacion', count: counts.byBucket.clasificacion, es: `Trituración, Molienda y Cribas (${counts.byBucket.clasificacion})`, en: `Comminution & Screens (${counts.byBucket.clasificacion})` },
-  { id: 'flotacion', count: counts.byBucket.flotacion, es: `Flotación (${counts.byBucket.flotacion})`, en: `Flotation (${counts.byBucket.flotacion})` },
-  { id: 'filtracion', count: counts.byBucket.filtracion, es: `Espesamiento y Filtración (${counts.byBucket.filtracion})`, en: `Thickening & Filtration (${counts.byBucket.filtracion})` },
-  { id: 'control', count: counts.byBucket.control, es: `Laboratorio (${counts.byBucket.control})`, en: `Laboratory (${counts.byBucket.control})` },
-].filter((area) => area.count > 0);
+const areaDefinitions = SMAT_PLANT_AREAS_CANONICAL.map((area) => {
+  const count = counts.byBucket[area.key] || 0;
+  return {
+    id: area.key,
+    count,
+    es: `${getCanonicalPlantAreaLabel(area.key, 'es')} (${count})`,
+    en: `${getCanonicalPlantAreaLabel(area.key, 'en')} (${count})`,
+  };
+}).filter((area) => area.count > 0);
 
 const categoryFilters = [
   { id: 'all', es: `Todos (${counts.publicCount})`, en: `All (${counts.publicCount})` },
@@ -36,14 +39,14 @@ const categoryFilters = [
     <div class="avenues-filter-cluster">
       <div class="avenues-filter-row" role="group" aria-label={isEs ? 'Filtrar catálogo por área' : 'Filter catalog by area'}>
         {categoryFilters.map((cat, idx) => (
-          <button
-            type="button"
+          <a
+            href={cat.id === 'all' ? (isEs ? '/catalogo/' : '/en/catalog/') : `${isEs ? '/catalogo/' : '/en/catalog/'}?area=${cat.id}`}
             class={`smat-cat-filter-btn${idx === 0 ? ' is-active' : ''}`}
             data-cat-filter={cat.id}
             aria-pressed={idx === 0 ? 'true' : 'false'}
           >
             {isEs ? cat.es : cat.en}
-          </button>
+          </a>
         ))}
       </div>
       <div class="avenues-orthogonal-controls">
@@ -62,7 +65,7 @@ const categoryFilters = [
         </select>
       </div>
     </div>
-    <span class="avenues-count-readout" id="catalog-visible-readout">
+    <span class="avenues-count-readout" id="catalog-visible-readout" aria-live="polite">
       {isEs ? 'Mostrando ' : 'Showing '}
       <strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{publicSkus.length}</strong>
       {isEs ? ' de ' : ' of '}
@@ -103,7 +106,6 @@ const categoryFilters = [
           data-mass-kg={sku.mass_kg !== null && sku.mass_kg !== undefined ? String(sku.mass_kg) : '99999'}
           data-title-sort={String(isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)).toLowerCase()}
           data-initial-index={String(idx)}
-          data-ergos-homogeneous-card="1"
         >
           <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 6} />
         </div>
@@ -136,15 +138,14 @@ const categoryFilters = [
 
 <script>
   import { normalizeSupplyRegime } from '../scripts/cartLineResolver.js';
+  import { buildCanonicalCatalogQuery, CATALOG_PAGE_SIZE, computeCatalogBimodalPagination } from '../scripts/catalogFacetedViewModel.js';
   import { searchBilingualCatalogMatches } from '../scripts/catalogOmniboxSearch.js';
-
-  const CATALOG_PAGE_SIZE = 36;
 
   function bindOpenCatalogMatrixFilters() {
     const grid = document.getElementById('catalog-open-sku-grid');
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
-    const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]'));
+    const catBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-filter]'));
     const availSelect = document.getElementById('catalog-availability-select') as HTMLSelectElement | null;
     const sortSelect = document.getElementById('catalog-sort-select') as HTMLSelectElement | null;
     const loadMoreBtn = document.getElementById('catalog-load-more-btn') as HTMLButtonElement | null;
@@ -155,14 +156,52 @@ const categoryFilters = [
     const zeroRescueBox = document.getElementById('catalog-zero-results-rescue');
     const zeroRescueLink = document.getElementById('catalog-zero-rescue-link') as HTMLAnchorElement | null;
     const isEn = document.documentElement.lang === 'en';
-    const initialQ = typeof window !== 'undefined' ? String(new URLSearchParams(window.location.search).get('q') || '').trim() : '';
-    if (initialQ && headerInput && !headerInput.value) {
-      headerInput.value = initialQ;
-    }
-    let activeCat = 'all';
-    let pageLimit = CATALOG_PAGE_SIZE;
 
-    const applyFilterAndSort = () => {
+    const readStateFromUrl = () => {
+      if (typeof window === 'undefined') return { area: 'all', q: '', avail: 'all', sort: 'relevance', page: 1 };
+      const sp = new URLSearchParams(window.location.search);
+      return {
+        area: (sp.get('area') || sp.get('avenida') || sp.get('vertical') || 'all').trim().toLowerCase() || 'all',
+        q: String(sp.get('q') || '').trim(),
+        avail: (sp.get('disponibilidad') || 'all').trim().toLowerCase() || 'all',
+        sort: (sp.get('orden') || 'relevance').trim().toLowerCase() || 'relevance',
+        page: Math.max(1, Number(sp.get('pagina') || sp.get('page') || '1') || 1),
+      };
+    };
+
+    const initial = readStateFromUrl();
+    if (initial.q && headerInput && !headerInput.value) headerInput.value = initial.q;
+    if (availSelect && initial.avail !== 'all') availSelect.value = initial.avail;
+    if (sortSelect && initial.sort !== 'relevance') sortSelect.value = initial.sort;
+    let activeCat = initial.area;
+    let currentPage = initial.page;
+    let extraVisible = 0;
+
+    const syncButtonsUi = () => {
+      catBtns.forEach((b) => {
+        const active = (b.getAttribute('data-cat-filter') || 'all') === activeCat;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    };
+
+    const syncUrlHistory = (historyMode: 'none' | 'replace' | 'push' = 'none') => {
+      if (historyMode === 'none' || typeof window === 'undefined') return;
+      const nextQs = buildCanonicalCatalogQuery({
+        area: activeCat,
+        q: String(headerInput?.value || '').trim(),
+        avail: availSelect?.value || 'all',
+        sort: sortSelect?.value || 'relevance',
+        page: currentPage,
+      });
+      const targetUrl = `${window.location.pathname}${nextQs}${window.location.hash || ''}`;
+      if (`${window.location.pathname}${window.location.search}${window.location.hash || ''}` === targetUrl) return;
+      if (historyMode === 'replace') window.history.replaceState({}, '', targetUrl);
+      else window.history.pushState({}, '', targetUrl);
+    };
+
+    const applyFilterAndSort = (historyMode: 'none' | 'replace' | 'push' = 'none') => {
+      syncButtonsUi();
       const sortMode = sortSelect?.value || 'relevance';
       const sorted = [...slots].sort((a, b) => {
         if (sortMode === 'mass_asc') {
@@ -181,8 +220,7 @@ const categoryFilters = [
         ? new Set(searchBilingualCatalogMatches(rawQuery, isEn ? 'en' : 'es').items.map((it) => String(it.code || '').toUpperCase()))
         : null;
       const selectedAvail = availSelect?.value || 'all';
-      let matchedTotal = 0;
-      let shownCount = 0;
+      const matchedSlots: HTMLElement[] = [];
       sorted.forEach((slot) => {
         const skuUpper = String(slot.getAttribute('data-sku-id') || '').toUpperCase();
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
@@ -194,17 +232,31 @@ const categoryFilters = [
         const matchQuery = tokens.length === 0
           || tokens.every((t) => blob.includes(t))
           || Boolean(omniboxIds && omniboxIds.has(skuUpper));
-        const isMatch = matchCat && matchRegime && matchQuery;
-        if (isMatch) matchedTotal += 1;
-        const show = isMatch && matchedTotal <= pageLimit;
+        if (matchCat && matchRegime && matchQuery) {
+          matchedSlots.push(slot);
+        } else {
+          slot.hidden = true;
+          slot.style.display = 'none';
+        }
+      });
+
+      const pageWin = computeCatalogBimodalPagination({
+        totalItems: matchedSlots.length,
+        page: currentPage,
+        pageSize: CATALOG_PAGE_SIZE + extraVisible,
+      });
+      currentPage = pageWin.currentPage;
+
+      let shownCount = 0;
+      matchedSlots.forEach((slot, idx) => {
+        const show = !pageWin.isPaginated || (idx >= pageWin.startIndex && idx < pageWin.endIndex);
         slot.hidden = !show;
         slot.style.display = show ? '' : 'none';
         if (show) shownCount += 1;
       });
       if (loadMoreBtn) {
-        const hasMore = matchedTotal > pageLimit;
-        loadMoreBtn.classList.toggle('hidden', !hasMore);
-        loadMoreBtn.hidden = !hasMore;
+        loadMoreBtn.classList.toggle('hidden', !pageWin.hasNext);
+        loadMoreBtn.hidden = !pageWin.hasNext;
       }
       if (zeroRescueBox) {
         const isZero = shownCount === 0;
@@ -213,66 +265,78 @@ const categoryFilters = [
         if (isZero && zeroRescueLink) {
           const quoteBase = isEn ? '/en/quote/' : '/cotizar/';
           zeroRescueLink.href = rawQuery
-            ? `${quoteBase}?privateList=1&private_code=${encodeURIComponent(rawQuery)}&q=${encodeURIComponent(rawQuery)}#rfq`
-            : `${quoteBase}?privateList=1#rfq`;
+            ? `${quoteBase}?mode=lista&private_code=${encodeURIComponent(rawQuery)}&q=${encodeURIComponent(rawQuery)}#rfq`
+            : `${quoteBase}?mode=lista#rfq`;
         }
       }
+      const denom = rawQuery || activeCat !== 'all' || selectedAvail !== 'all' ? matchedSlots.length : slots.length;
       if (countBadge && totalBadge) {
         countBadge.textContent = String(shownCount);
-        totalBadge.textContent = String(rawQuery || activeCat !== 'all' || selectedAvail !== 'all' ? matchedTotal : slots.length);
+        totalBadge.textContent = String(denom);
       } else if (readout) {
-        const denom = rawQuery || activeCat !== 'all' || selectedAvail !== 'all' ? matchedTotal : slots.length;
         readout.textContent = isEn
           ? `Showing ${shownCount} of ${denom} products`
           : `Mostrando ${shownCount} de ${denom} productos`;
       }
+      syncUrlHistory(historyMode);
     };
 
     catBtns.forEach((btn) => {
       if (btn.dataset.catBound === '1') return;
       btn.dataset.catBound = '1';
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (evt) => {
+        evt.preventDefault();
         activeCat = btn.getAttribute('data-cat-filter') || 'all';
-        pageLimit = CATALOG_PAGE_SIZE;
-        catBtns.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        applyFilterAndSort();
+        currentPage = 1;
+        extraVisible = 0;
+        applyFilterAndSort('push');
       });
     });
 
     if (availSelect && availSelect.dataset.availBound !== '1') {
       availSelect.dataset.availBound = '1';
       availSelect.addEventListener('change', () => {
-        pageLimit = CATALOG_PAGE_SIZE;
-        applyFilterAndSort();
+        currentPage = 1;
+        extraVisible = 0;
+        applyFilterAndSort('push');
       });
     }
 
     if (sortSelect && sortSelect.dataset.sortBound !== '1') {
       sortSelect.dataset.sortBound = '1';
-      sortSelect.addEventListener('change', applyFilterAndSort);
+      sortSelect.addEventListener('change', () => applyFilterAndSort('push'));
     }
 
     if (loadMoreBtn && loadMoreBtn.dataset.moreBound !== '1') {
       loadMoreBtn.dataset.moreBound = '1';
       loadMoreBtn.addEventListener('click', () => {
-        pageLimit += CATALOG_PAGE_SIZE;
-        applyFilterAndSort();
+        currentPage += 1;
+        applyFilterAndSort('push');
       });
     }
 
     if (headerInput && headerInput.dataset.openGridFilterBound !== '1') {
       headerInput.dataset.openGridFilterBound = '1';
       headerInput.addEventListener('input', () => {
-        pageLimit = CATALOG_PAGE_SIZE;
-        applyFilterAndSort();
+        currentPage = 1;
+        extraVisible = 0;
+        applyFilterAndSort('replace');
       });
     }
-    if (initialQ) {
-      applyFilterAndSort();
+    if (typeof window !== 'undefined' && grid.dataset.popBound !== '1') {
+      grid.dataset.popBound = '1';
+      window.addEventListener('popstate', () => {
+        const s = readStateFromUrl();
+        activeCat = s.area;
+        currentPage = s.page;
+        if (headerInput) headerInput.value = s.q;
+        if (availSelect) availSelect.value = s.avail;
+        if (sortSelect) sortSelect.value = s.sort;
+        applyFilterAndSort('none');
+      });
+    }
+    if (initial.q || initial.area !== 'all' || initial.avail !== 'all' || initial.sort !== 'relevance' || initial.page > 1) {
+      applyFilterAndSort('none');
     }
   }
 
@@ -282,10 +346,10 @@ const categoryFilters = [
 
 <style>
   @layer components {
-    .catalog-avenues-ssot-section { margin: 0 0 1.75rem; }
-    .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; }
-    .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; max-width: 100%; }
-    .avenues-filter-row { display: flex; flex-wrap: wrap; max-width: 100%; padding: 0; gap: 0.45rem; }
+    .catalog-avenues-ssot-section { margin: 0 0 1.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; min-width: 0; max-width: 100%; }
+    .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; min-width: 0; max-width: 100%; }
+    .avenues-filter-row { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; padding: 0; gap: 0.45rem; }
     .avenues-orthogonal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .smat-cat-ortho-select { min-height: 48px; width: auto; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
     @media (max-width: 767px) {
@@ -297,7 +361,7 @@ const categoryFilters = [
       .smat-cat-ortho-select { width: 100%; min-width: 0; font-size: 0.74rem; padding: 0.3rem 0.45rem; }
     }
     @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
-    .smat-cat-filter-btn { flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .smat-cat-filter-btn { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }

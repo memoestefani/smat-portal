@@ -3,8 +3,8 @@
  * HomeLandingIsland.astro — Escaparate Compra-First SMAT Minerals V8.0
  * Cowan <= 4 bloques focales: Hero foto real + Omnibox FNV-1a 1-línea + CTA.
  */
-import TrustMatrix from '../TrustMatrix.astro';
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
+import { SMAT_PLANT_AREAS_CANONICAL, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -33,48 +33,23 @@ const featuredSkus = featuredIds
 
 const catalogPath = isEs ? '/catalogo/' : '/en/catalog/';
 
-const plantAreas = [
-  {
-    href: isEs ? '/bombeo/' : '/en/pumping/',
-    img: '/images/productos/impulsor-bomba-lodos-serie-ah.webp',
-    titleEs: 'Bombas y Extremo Húmedo',
-    titleEn: 'Slurry Pumps & Wet-End',
-    subEs: 'Impulsores Cr27%, volutas, sellos secos y rodamientos listos para entrega.',
-    subEn: '27% Cr impellers, volutes, dry expellers & Bearing Assemblies.',
-  },
-  {
-    href: isEs ? '/clasificacion/' : '/en/classification/',
-    img: '/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp',
-    titleEs: 'Hidrociclones y Molienda',
-    titleEn: 'Hydrocyclones & Grinding',
-    subEs: 'Baterías D6–D20, boquillas SiC, mallas de uretano y piezas de molino.',
-    subEn: 'D6–D20 clusters, SiC spigots, urethane screens & mill liners.',
-  },
-  {
-    href: isEs ? '/flotacion/' : '/en/flotation/',
-    img: '/images/productos/mecanismo-suspendido-flotacion-18sp.webp',
-    titleEs: 'Celdas de Flotación',
-    titleEn: 'Flotation Cells',
-    subEs: 'Mecanismos #18 SP, #24 y #30 con rotores y estatores en poliuretano.',
-    subEn: '#18 SP / #24 / #30 mechanisms & drop-in urethane rotor-stators.',
-  },
-  {
-    href: isEs ? '/filtracion/' : '/en/filtration/',
-    img: '/images/productos/lonas-y-placas-filtro-prensa-16bar.webp',
-    titleEs: 'Filtros Prensa y Espesadores',
-    titleEn: 'Filter Presses & Thickeners',
-    subEs: 'Placas de polipropileno, lonas selladas y mecanismos de espesador.',
-    subEn: '800–1500 mm virgin PP plates, cloths & thickener mechanisms.',
-  },
-  {
-    href: isEs ? '/control-de-procesos/' : '/en/process-control/',
-    img: '/images/productos/pulverizador-discos-laboratorio.webp',
-    titleEs: 'Laboratorio y Control',
-    titleEn: 'Metallurgical Lab & Control',
-    subEs: 'Pulverizadores de discos, filtros de prensa y tamices ASTM E11.',
-    subEn: 'Disc pulverizers, batch filters & ASTM E11 sieves.',
-  },
-];
+const plantAreaChips = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
+  id: area.key,
+  label: getCanonicalPlantAreaLabel(area.key, locale),
+  href: `${catalogPath}?area=${area.key}`,
+}));
+
+const warrantyCards = isEs
+  ? [
+      { title: 'Ajuste Dimensional 1:1', desc: 'Cotejo físico de bridas y claros ISO 2768-m previo al embarque en Durango.' },
+      { title: 'Metalurgia 27% Cr ≥650 HB', desc: 'Espectrometría ASTM A532 y garantía contra poros ocultos por colada.' },
+      { title: 'Factura CFDI 4.0 y OC SAP', desc: 'Despacho directo a unidad minera o recolección programada en Durango.' },
+    ]
+  : [
+      { title: '1:1 Drop-In Fit Guarantee', desc: 'Physical bolt-pattern and ISO 2768-m tolerance check prior to dispatch.' },
+      { title: '27% Cr Metallurgy ≥650 HB', desc: 'ASTM A532 melt certification and zero-porosity casting coverage.' },
+      { title: 'Direct Quote & SAP Export', desc: 'Direct-to-mine shipping from Durango or CFDI 4.0 / EXW USD terms.' },
+    ];
 ---
 
 <!-- Pliegue Principal (Cowan N <= 4): Título + Omnibox 1-línea + CTA + Foto Real -->
@@ -97,17 +72,22 @@ const plantAreas = [
           : '1:1 dimensional interchangeability, domestic invoicing, and direct dispatch from Durango.'}
       </p>
 
-      <div class="hero-actions">
-        <a href="#home-quick-checkout-catalog" class="btn btn-primary btn-lg smat-buy-cta">
-          {isEs ? 'Ver líneas más pedidas ↓' : 'View most requested spares ↓'}
+      <div class="hero-actions" data-home-two-lane="1">
+        <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
+          {isEs ? `Explorar catálogo (${visibilityCounts.publicCount}) →` : `Browse catalog (${visibilityCounts.publicCount}) →`}
         </a>
-        <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline btn-lg smat-tap-btn">
-          {isEs ? 'Pegar lista Excel o códigos →' : 'Paste Excel or part codes →'}
-        </a>
-        <a href={catalogPath} class="showcase-cta-primary">
-          {isEs ? `Catálogo (${visibilityCounts.publicCount}) →` : `Catalog (${visibilityCounts.publicCount}) →`}
+        <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-outline btn-lg smat-tap-btn">
+          {isEs ? 'Pegar lista Excel / SAP →' : 'Paste Excel / SAP list →'}
         </a>
       </div>
+
+      <nav class="smat-home-area-chips" aria-label={isEs ? 'Explorar por área de planta' : 'Browse by plant area'}>
+        {plantAreaChips.map((chip) => (
+          <a href={chip.href} class="smat-home-area-chip" data-home-area-chip={chip.id}>
+            {chip.label}
+          </a>
+        ))}
+      </nav>
     </div>
 
     <div class="smat-home-hero-media">
@@ -144,32 +124,20 @@ const plantAreas = [
   </div>
 </section>
 
-<!-- Sección 3: Compra por Área de Planta (5 Verticales con Foto Real) -->
-<section class="quick-sku-home-section" aria-label={isEs ? 'Áreas de planta' : 'Plant areas'}>
+<!-- Sección 3: Tira Compacta de Garantía y Certidumbre Física -->
+<section class="smat-home-trust-section" aria-label={isEs ? 'Garantías operativas SMAT' : 'SMAT operational warranties'}>
   <div class="container">
-    <div class="showcase-header">
-      <span class="section-eyebrow">{isEs ? 'ÁREAS DE PLANTA' : 'SHOP BY PLANT CIRCUIT'}</span>
-      <h2>{isEs ? 'Busca por área de planta' : 'Shop by concentrator plant area'}</h2>
-    </div>
-
-    <div class="smat-home-areas-grid">
-      {plantAreas.map((area) => (
-        <a href={area.href} class="smat-home-area-card">
-          <img src={area.img} alt={isEs ? area.titleEs : area.titleEn} width="640" height="480" loading="eager" decoding="async" />
-          <div class="smat-home-area-body">
-            <h3>{isEs ? area.titleEs : area.titleEn}</h3>
-            <p>{isEs ? area.subEs : area.subEn}</p>
-            <span class="smat-home-area-cta">{isEs ? 'Ver piezas y cálculo →' : 'Browse spares & sizing →'}</span>
-          </div>
-        </a>
+    <div class="smat-home-warranty-strip">
+      {warrantyCards.map((w) => (
+        <div class="smat-home-warranty-item">
+          <strong>{w.title}</strong>
+          <span>{w.desc}</span>
+        </div>
       ))}
+      <a href={isEs ? '/garantia/' : '/en/warranty/'} class="btn btn-outline smat-tap-btn smat-home-warranty-link">
+        {isEs ? 'Ver garantía y protocolos →' : 'View warranty protocols →'}
+      </a>
     </div>
-  </div>
-</section>
-
-<section class="smat-home-trust-section">
-  <div class="container">
-    <TrustMatrix lang={lang} hideBoundaries={true} />
   </div>
 </section>
 
@@ -197,15 +165,15 @@ const plantAreas = [
     @media (min-width: 1180px) {
       .equipment-showcase-section .smat-sf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
     }
-    .quick-sku-home-section { padding: 2rem 0; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
-    .smat-home-areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
-    .smat-home-area-card { display: flex; flex-direction: column; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; text-decoration: none; color: #0f172a; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .smat-home-area-card:hover { border-color: #7c2d12; transform: translateY(-2px); }
-    .smat-home-area-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f8fafc; display: block; border-bottom: 1px solid #e2e8f0; }
-    .smat-home-area-body { padding: 0.85rem 0.95rem; display: flex; flex-direction: column; flex: 1 1 auto; gap: 0.35rem; }
-    .smat-home-area-body h3 { margin: 0; font-size: 1rem; color: #0f172a; }
-    .smat-home-area-body p { margin: 0; font-size: 0.8rem; line-height: 1.4; color: #334155; }
-    .smat-home-area-cta { margin-top: auto; padding-top: 0.4rem; font-size: 0.8rem; font-weight: 800; color: #7c2d12; }
+    .smat-home-area-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+    .smat-home-area-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0.35rem 0.85rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .smat-home-area-chip:hover { border-color: #7c2d12; color: #7c2d12; background: #fff7ed; }
+    .smat-home-trust-section { padding: 1.35rem 0 1.75rem; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    .smat-home-warranty-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; align-items: center; }
+    .smat-home-warranty-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; display: grid; gap: 0.25rem; }
+    .smat-home-warranty-item strong { font-size: 0.92rem; color: #0f172a; }
+    .smat-home-warranty-item span { font-size: 0.8rem; color: #334155; line-height: 1.4; }
+    .smat-home-warranty-link { justify-self: start; white-space: nowrap; }
     @media (max-width: 900px) {
       .hero-home { padding: 0.2rem 0 0.25rem; }
       .smat-home-hero-grid { grid-template-columns: 1fr; gap: 0.25rem; }

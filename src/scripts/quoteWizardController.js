@@ -251,7 +251,7 @@ export function initQuoteWizardController() {
     const { items = [] } = getTrayState();
     const sess = loadRfqSession();
     const params = win?.location?.search ? new URLSearchParams(win.location.search) : null;
-    const isPrivateQuery = params?.get('privateList') === '1' || Boolean(params?.get('private_code')) || document.getElementById('stage-diagnostic')?.getAttribute('data-private-mode') === '1';
+    const isPrivateQuery = params?.get('privateList') === '1' || ['lista', 'list'].includes((params?.get('mode') || '').toLowerCase()) || Boolean(params?.get('private_code')) || document.getElementById('stage-diagnostic')?.getAttribute('data-private-mode') === '1';
     let rawLane = params?.get('lane') || '';
     if (rawLane) { try { win?.sessionStorage?.setItem(CHECKOUT_LANE_STORAGE_KEY, normalizeCheckoutLane(rawLane, isEs ? 'es' : 'en')); } catch (_e) { } }
     else { try { rawLane = win?.sessionStorage?.getItem(CHECKOUT_LANE_STORAGE_KEY) || ''; } catch (_e) { rawLane = ''; } }

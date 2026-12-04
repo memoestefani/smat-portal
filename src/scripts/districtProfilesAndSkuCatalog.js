@@ -6,9 +6,9 @@ import { resolveBomPartSpecs } from './pumpAssemblyAndDriveEngine.js';
 import { sanitizePublicAtomicPartSpecs } from './vendorPassportAndTradeInController.js';
 
 /**
- * Endpoint oficial de respaldo para ingesta asíncrona hacia Google Apps Script (Code.gs)
+ * Endpoint oficial de respaldo en edge Cloudflare Pages para ingesta B2B con Idempotency-Key + HMAC
  */
-export const DEFAULT_SMAT_LEAD_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzSmatDurangoLeadIntakeWebhookV2/exec';
+export const DEFAULT_SMAT_LEAD_WEBHOOK_URL = '/api/rfq';
 
 /**
  * Enriquecimiento cinemático y de ruteo de estación por código atómico sobre SSOT data/atomic_parts.json

@@ -27,7 +27,7 @@ const ctaTextNoArrow = storefrontAction.label.replace(/\s*→\s*$/, '');
 const hasTrailingArrow = /→\s*$/.test(storefrontAction.label);
 const variantMicroLabel = [
   sizesCount > 1 ? `${sizesCount} ${isEs ? 'tallas' : 'sizes'}` : '',
-  matsCount > 1 ? `${matsCount} mat.` : '',
+  matsCount > 1 ? `${matsCount} ${isEs ? 'materiales' : 'materials'}` : '',
 ].filter(Boolean).join(' · ');
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
@@ -124,7 +124,7 @@ const massText = sku.mass_kg
       font-family: var(--smat-font-mono, monospace);
       font-size: 0.68rem;
       font-weight: 700;
-      color: #475569;
+      color: #1e293b;
       background: #f1f5f9;
       border-radius: 4px;
       padding: 0.1rem 0.38rem;

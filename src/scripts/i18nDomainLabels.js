@@ -135,6 +135,70 @@ const DOMAIN_LABELS_I18N = Object.freeze({
 });
 
 /**
+ * Taxonomía Comercial Canónica Única de 5 Áreas de Planta (`D03-V27`, cero códigos `AV-*` visibles).
+ * Usada de forma idéntica en Header, Home, Catálogo, PDP y Footer.
+ */
+export const SMAT_PLANT_AREAS_CANONICAL = Object.freeze([
+  Object.freeze({
+    key: 'bombeo',
+    slugEs: '/catalogo/?area=bombeo',
+    slugEn: '/en/catalog/?area=bombeo',
+    stationEs: '/bombeo/',
+    stationEn: '/en/pumping/',
+    labelEs: 'Bombas para Lodos',
+    labelEn: 'Slurry Pumps',
+  }),
+  Object.freeze({
+    key: 'clasificacion',
+    slugEs: '/catalogo/?area=clasificacion',
+    slugEn: '/en/catalog/?area=clasificacion',
+    stationEs: '/clasificacion/',
+    stationEn: '/en/classification/',
+    labelEs: 'Hidrociclones y Cribas',
+    labelEn: 'Hydrocyclones & Screens',
+  }),
+  Object.freeze({
+    key: 'flotacion',
+    slugEs: '/catalogo/?area=flotacion',
+    slugEn: '/en/catalog/?area=flotacion',
+    stationEs: '/flotacion/',
+    stationEn: '/en/flotation/',
+    labelEs: 'Flotación',
+    labelEn: 'Flotation',
+  }),
+  Object.freeze({
+    key: 'filtracion',
+    slugEs: '/catalogo/?area=filtracion',
+    slugEn: '/en/catalog/?area=filtracion',
+    stationEs: '/filtracion/',
+    stationEn: '/en/filtration/',
+    labelEs: 'Filtración',
+    labelEn: 'Filtration',
+  }),
+  Object.freeze({
+    key: 'control',
+    slugEs: '/catalogo/?area=control',
+    slugEn: '/en/catalog/?area=control',
+    stationEs: '/control-de-procesos/',
+    stationEn: '/en/process-control/',
+    labelEs: 'Control y Laboratorio',
+    labelEn: 'Process Control & Lab',
+  }),
+]);
+
+/**
+ * @param {string} [areaKey='bombeo']
+ * @param {'es'|'en'} [lang='es']
+ * @returns {string}
+ */
+export function getCanonicalPlantAreaLabel(areaKey = 'bombeo', lang = 'es') {
+  const k = String(areaKey || 'bombeo').trim().toLowerCase();
+  const isEn = String(lang).toLowerCase() === 'en';
+  const hit = SMAT_PLANT_AREAS_CANONICAL.find((a) => a.key === k) || SMAT_PLANT_AREAS_CANONICAL[0];
+  return isEn ? hit.labelEn : hit.labelEs;
+}
+
+/**
  * Etiquetas canónicas únicas del carrito / cotización en todo el embudo (Cero sinónimos mezclados).
  */
 export const SMAT_CART_LABELS = Object.freeze({

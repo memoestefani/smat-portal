@@ -84,6 +84,7 @@ pub fn verify_all_catalog_skus_reachable_from_hubs(site_root: &Path) -> Result<(
 
     let es_hubs = [
         "index.html",
+        "catalogo/index.html",
         "bombeo/index.html",
         "clasificacion/index.html",
         "flotacion/index.html",
@@ -100,6 +101,7 @@ pub fn verify_all_catalog_skus_reachable_from_hubs(site_root: &Path) -> Result<(
 
     let en_hubs = [
         "en/index.html",
+        "en/catalog/index.html",
         "en/pumping/index.html",
         "en/classification/index.html",
         "en/flotation/index.html",

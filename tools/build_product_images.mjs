@@ -30,6 +30,7 @@ const CURADA_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/fototeca_curada_
 
 const MAX_WEBP_BYTES = 45 * 1024; // 46080 bytes (estricto <= 45 KB)
 const MAX_HD_WEBP_BYTES = 120 * 1024; // 122880 bytes (estricto <= 120 KB para Lightbox HD lazy)
+const CONTAIN_STUDIO_SKUS = new Set(['SMAT-SCR-TH48-30', 'SMAT-LAB-TAMIZ-E11', 'SMAT-CRUSH-JAW-CONE']);
 
 function readGallerySpec() {
   return JSON.parse(fs.readFileSync(GALLERY_SPEC_PATH, 'utf8'));
@@ -105,9 +106,9 @@ async function processPhotoToWebp(sourceImgPath, spec, opts = {}) {
 
   const resizedBuf = await workPipe
     .resize(targetWidth, targetHeight, {
-      fit: spec.fit || 'cover',
+      fit: opts.forceContain ? 'contain' : (spec.fit || 'cover'),
       position: 'centre',
-      background: spec.background || { r: 241, g: 245, b: 249, alpha: 1 }
+      background: spec.background || { r: 248, g: 250, b: 252, alpha: 1 }
     })
     .toBuffer();
 
@@ -177,13 +178,15 @@ export async function generateAllProductWebpImages() {
         throw new Error(`[E_FORBIDDEN_OUTPUT_FILENAME] Salida contiene token prohibido: ${outFileName}`);
       }
 
+      const forceContain = CONTAIN_STUDIO_SKUS.has(skuKey);
       const sourceSha256 = sha256File(sourceImgPath);
-      const webpBuffer = await processPhotoToWebp(sourceImgPath, slide);
+      const webpBuffer = await processPhotoToWebp(sourceImgPath, slide, { forceContain });
       const hdBuffer = await processPhotoToWebp(sourceImgPath, slide, {
         width: 1200,
         height: 900,
         maxBytes: MAX_HD_WEBP_BYTES,
-        qualities: [82, 74, 66, 58, 50, 42, 34, 28]
+        qualities: [82, 74, 66, 58, 50, 42, 34, 28],
+        forceContain,
       });
       const outFullPath = path.join(OUTPUT_DIR, outFileName);
       const hdFullPath = path.join(OUTPUT_DIR, hdFileName);

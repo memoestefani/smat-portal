@@ -15,7 +15,6 @@ import {
   clearTray,
   encodeReorderUrlQuery,
   hydrateTrayFromReorderQuery,
-  buildCmuPrioritySubjectLine,
   evaluateBearingCartridgeCoreTradeIn,
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
@@ -137,6 +136,8 @@ export function initQuickOrderTray() {
     if (shareBtnEl) {
       shareBtnEl.disabled = !hasShareable;
       shareBtnEl.setAttribute('aria-disabled', hasShareable ? 'false' : 'true');
+      shareBtnEl.classList.toggle('hidden', !hasShareable);
+      shareBtnEl.hidden = !hasShareable;
       resetShareButtonLabel();
     }
 
@@ -156,14 +157,14 @@ export function initQuickOrderTray() {
     }
 
     if (waLink) {
-      const subject = buildCmuPrioritySubjectLine(state, { cvPct: 48 });
       const summary = state.items
         .map((/** @type {any} */ i) => {
           const sz = i.size ? ` ${i.size}` : '';
           return `${i.id}${sz} (x${i.qty} ${i.material})`;
         })
         .join(', ');
-      const msg = `[SMAT-DGO] ${subject} | ${formatCheckoutLaneHuman(selectedLane, lang)} | ${summary || 'Consulta directa'}`;
+      const header = isEs ? '[SMAT-DGO] Requisición B2B' : '[SMAT-DGO] B2B Requisition';
+      const msg = `${header} | ${formatCheckoutLaneHuman(selectedLane, lang)} | ${summary || (isEs ? 'Consulta directa' : 'Direct inquiry')}`;
       waLink.href = `https://wa.me/526183670664?text=${encodeURIComponent(msg)}`;
     }
 

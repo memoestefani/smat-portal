@@ -204,11 +204,6 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       sectionRoot.setAttribute('data-acuse-state', isEmptyRequisition ? 'EMPTY_STATE' : 'OFFLINE_QUEUED');
     }
     if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
-    document.querySelectorAll('[data-acuse-empty-guide]').forEach((el) => {
-      el.classList.toggle('hidden', acuseVm.hideEmptyGuide);
-      if (acuseVm.hideEmptyGuide) el.setAttribute('hidden', '');
-      else el.removeAttribute('hidden');
-    });
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
     if (jrpAsideEl) {

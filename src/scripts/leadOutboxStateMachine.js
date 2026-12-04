@@ -92,7 +92,9 @@ const PLACEHOLDER_URL_FRAGMENTS = Object.freeze([
  */
 export function isPlaceholderWebhookUrl(url = '') {
   const normalized = String(url || '').trim().toLowerCase();
-  if (!normalized || !normalized.startsWith('http')) return true;
+  if (!normalized) return true;
+  if (normalized.startsWith('/api/')) return false;
+  if (!normalized.startsWith('http')) return true;
   return PLACEHOLDER_URL_FRAGMENTS.some((frag) => normalized.includes(frag));
 }
 
@@ -144,10 +146,10 @@ export function resolveHonestWebhookStatus({
     };
   }
 
-  if ((statusCode === 200 || flag === 'confirmed_200') && !placeholder) {
+  if ((statusCode === 200 || flag === 'confirmed_200' || flag === 'confirmed_server') && !placeholder) {
     return {
       state: WEBHOOK_OUTBOX_STATES.CONFIRMED_HTTP_200,
-      dataAttr: 'confirmed_200',
+      dataAttr: 'confirmed_server',
       cssClass: 'is-webhook-sent',
       verifiedDelivery: true,
       message: isEn
@@ -156,10 +158,10 @@ export function resolveHonestWebhookStatus({
     };
   }
 
-  if (!isOnline || flag === 'queued' || flag === 'offline') {
+  if (!isOnline || flag === 'queued' || flag === 'offline' || flag === 'offline_queued' || (!placeholder && statusCode === 0)) {
     return {
       state: WEBHOOK_OUTBOX_STATES.QUEUED_OFFLINE,
-      dataAttr: 'queued_offline',
+      dataAttr: 'offline_queued',
       cssClass: 'is-webhook-blocked',
       verifiedDelivery: false,
       message: isEn

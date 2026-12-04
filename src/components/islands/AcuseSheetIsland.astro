@@ -84,16 +84,6 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
           {isEs ? 'Reintentar envío' : 'Retry dispatch'}
         </button>
       </div>
-      <div class="acuse-webhook-banner is-webhook-draft" data-acuse-empty-guide>
-        <span>
-          {isEs
-            ? '¿Aún no ha armado su lista de refacciones? '
-            : 'Need to assemble your spare parts list first? '}
-        </span>
-        <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="smat-acuse-empty-cta">
-          {isEs ? `Crear ${cartLabels.headerLabel} en el cotizador →` : `Build ${cartLabels.headerLabel} in Quote Wizard →`}
-        </a>
-      </div>
 
       <div class="sheet-section">
         <h2 class="section-title">{isEs ? '1. DATOS DEL SOLICITANTE Y UNIDAD MINERA' : '1. APPLICANT & MINING FACILITY DETAILS'}</h2>
@@ -196,13 +186,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
               <th class="acuse-th-24">{isEs ? 'Par Casado y Ciclo de Reorden' : 'Matched Pair & Reorder Cycle'}</th>
             </tr>
           </thead>
-          <tbody id="acuse-multi-item-tray-tbody">
-            <tr>
-              <td colspan="4" class="acuse-empty-row" data-label={isEs ? 'Estado' : 'Status'}>
-                {isEs ? 'Cargando partidas de requisición y tuplas SAT CFDI 4.0...' : 'Loading requisition line items and SAT CFDI 4.0 tuples...'}
-              </td>
-            </tr>
-          </tbody>
+          <tbody id="acuse-multi-item-tray-tbody"></tbody>
         </table>
       </div>
 

@@ -19,13 +19,13 @@ const isCheckoutShell = resolvedShellMode === 'checkout';
 const catalogCount = getQuickProductsCatalog().length;
 
 const productCategories = isEs ? [
-  { href: '/bombeo/', label: 'Bombas y Repuestos', sub: 'Impulsores Cr27, volutas 5-5-4, sellos secos y Cartuchos de Rodamientos' },
+  { href: '/bombeo/', label: 'Bombas para Lodos', sub: 'Impulsores Cr27, volutas 5-5-4, sellos secos y Cartuchos de Rodamientos' },
   { href: '/clasificacion/', label: 'Hidrociclones y Cribas', sub: 'Boquillas Ápex SiC, paquete casado y mallas TH48-30 / 1\'x1\'' },
   { href: '/flotacion/', label: 'Flotación', sub: 'Mecanismos #18 SP / #24 / #30 y kits rotor-estator en poliuretano' },
   { href: '/filtracion/', label: 'Filtración', sub: 'Placas de polipropileno 800–1500 mm, lonas y corre-placas' },
   { href: '/control-de-procesos/', label: 'Control de Procesos', sub: 'Balanzas Marcy, filtros batch, tamices ASTM E11 y pulverizadores' },
 ] : [
-  { href: '/en/pumping/', label: 'Pumping & Spares', sub: '27% Cr impellers, 5-5-4 wet-end lots, dry seals & Bearing Assemblies' },
+  { href: '/en/pumping/', label: 'Slurry Pumps', sub: '27% Cr impellers, 5-5-4 wet-end lots, dry seals & Bearing Assemblies' },
   { href: '/en/classification/', label: 'Hydrocyclones & Screens', sub: 'SiC Apex spigots, coupled package & TH48-30 / 1\'x1\' urethane mats' },
   { href: '/en/flotation/', label: 'Flotation', sub: '#18 SP / #24 / #30 mechanisms & drop-in polyurethane rotor-stators' },
   { href: '/en/filtration/', label: 'Filtration', sub: '800–1500 mm virgin PP plates, cloths & automatic plate shifters' },
@@ -98,11 +98,17 @@ const productCategories = isEs ? [
         </li>
 
         <li class="nav-dropdown-item">
-          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="nav-item has-dropdown">
+          <button
+            type="button"
+            id="header-areas-btn"
+            class="nav-item nav-dropdown-trigger has-dropdown"
+            aria-expanded="false"
+            aria-controls="header-areas-menu"
+          >
             {isEs ? 'Áreas de Planta' : 'Plant Areas'}
-            <span class="dropdown-arrow">▾</span>
-          </a>
-          <div class="dropdown-menu">
+            <span class="dropdown-arrow" aria-hidden="true">▾</span>
+          </button>
+          <div id="header-areas-menu" class="dropdown-menu">
             {productCategories.map(cat => (
               <a href={cat.href} class="dropdown-link">
                 <strong>{cat.label}</strong>
@@ -208,7 +214,7 @@ const productCategories = isEs ? [
           <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="mobile-nav-link">{isEs ? `Catálogo (${catalogCount} productos)` : `Catalog (${catalogCount} SKUs)`}</a>
           <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="mobile-nav-link">{isEs ? 'Ir al Cotizador' : 'Open Quote Console'}</a>
           <span class="mobile-nav-group-label">{isEs ? '2. Asistentes por Circuito' : '2. Circuit Assistants'}</span>
-          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? 'Bombas y Refacciones' : 'Pumping & Spares'}</a>
+          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? 'Bombas para Lodos' : 'Slurry Pumps'}</a>
           <a href={isEs ? '/clasificacion/' : '/en/classification/'} class="mobile-nav-link">{isEs ? 'Hidrociclones y Cribas' : 'Cyclones & Screens'}</a>
           <a href={isEs ? '/flotacion/' : '/en/flotation/'} class="mobile-nav-link">{isEs ? 'Flotación' : 'Flotation'}</a>
           <a href={isEs ? '/filtracion/' : '/en/filtration/'} class="mobile-nav-link">{isEs ? 'Filtración Prensa' : 'Filter Press'}</a>
@@ -235,7 +241,30 @@ const productCategories = isEs ? [
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     initHeaderOmniboxSearch(document, lang);
 
-    const ALLOWED_SWITCH_PARAMS = ['q', 'avenida', 'vertical', 'familia', 'pieza', 'circuito', 'privateList', 'serie', 'mat', 'distrito'];
+    const ALLOWED_SWITCH_PARAMS = ['q', 'area', 'avenida', 'vertical', 'familia', 'pieza', 'circuito', 'privateList', 'mode', 'disponibilidad', 'orden', 'pagina', 'serie', 'mat', 'distrito'];
+
+    const areasBtn = document.getElementById('header-areas-btn');
+    const areasMenu = document.getElementById('header-areas-menu');
+    if (areasBtn && areasMenu && areasBtn.getAttribute('data-areas-bound') !== '1') {
+      areasBtn.setAttribute('data-areas-bound', '1');
+      const setMenuOpen = (open: boolean) => {
+        areasMenu.classList.toggle('is-open', open);
+        areasBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      areasBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        setMenuOpen(!areasMenu.classList.contains('is-open'));
+      });
+      document.addEventListener('click', (ev) => {
+        if (!areasMenu.contains(ev.target as Node) && ev.target !== areasBtn) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && areasMenu.classList.contains('is-open')) {
+          setMenuOpen(false);
+          areasBtn.focus();
+        }
+      });
+    }
     document.querySelectorAll('a[data-lang-switch]').forEach((anchor) => {
       const link = anchor as HTMLAnchorElement;
       if (link.getAttribute('data-lang-switch-bound') === '1') return;
@@ -346,9 +375,12 @@ const productCategories = isEs ? [
     .nav-item { font-size: 0.86rem; font-weight: 600; color: var(--smat-text-secondary); text-decoration: none; padding: 0.35rem 0.25rem; display: inline-flex; align-items: center; gap: 0.25rem; white-space: nowrap; flex-shrink: 0; }
     .nav-item:hover, .nav-item.active { color: var(--smat-copper-accent); }
     .nav-dropdown-item { position: relative; }
+    .nav-dropdown-trigger { background: transparent; border: 0; cursor: pointer; font-family: inherit; min-height: 48px; }
     .dropdown-arrow { font-size: 0.72rem; color: #94a3b8; }
     .dropdown-menu { display: none; position: absolute; top: 100%; left: 0; width: 300px; background: #ffffff; border: 1px solid var(--smat-border-light); border-radius: var(--smat-radius-md); box-shadow: var(--smat-shadow-md); padding: 0.5rem; z-index: 200; }
-    .nav-dropdown-item:hover .dropdown-menu { display: flex; flex-direction: column; }
+    .nav-dropdown-item:hover .dropdown-menu,
+    .nav-dropdown-item:focus-within .dropdown-menu,
+    .dropdown-menu.is-open { display: flex; flex-direction: column; }
     .dropdown-link { padding: 0.55rem 0.75rem; border-radius: var(--smat-radius-sm); text-decoration: none; }
     .dropdown-link:hover { background: #f8fafc; }
     .dropdown-link strong { display: block; font-size: 0.82rem; color: var(--smat-text-primary); }

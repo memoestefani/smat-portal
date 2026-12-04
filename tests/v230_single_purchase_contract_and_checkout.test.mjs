@@ -105,9 +105,11 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 
   const qtAstroV24 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuickOrderTray.astro'), 'utf8');
   assert.ok(qtAstroV24.includes('id="smat-qtray-share-btn"') && qtAstroV24.includes('id="smat-qtray-continue-btn"'));
-  assert.match(qtAstroV24, /id="smat-qtray-share-btn"[^>]*disabled/, 'Share button del drawer debe iniciar disabled');
+  assert.match(qtAstroV24, /id="smat-qtray-share-btn"[^>]*hidden[^>]*disabled/, 'Share button del drawer debe iniciar oculto y disabled');
   assert.equal(qtAstroV24.includes('DAM005'), false, 'QuickOrderTray no debe exponer codigo DAM005 (usar GGG40)');
   assert.ok(qtAstroV24.includes('grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px'));
+  const cosSrcV27 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.ok(cosSrcV27.includes('id="cos-primary-submit-btn"') && cosSrcV27.includes('form="qw-checkout-form"'), 'CheckoutOrderSummary debe exponer CTA sticky conectado al formulario');
 
   const acuseAstroV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8');
   assert.equal(acuseAstroV26.includes('almacen-patio-cotizador.webp'), false, 'Acuse no debe incluir miniatura decorativa Goodhart');
@@ -133,9 +135,10 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 
 test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Zero Debris V23', () => {
   const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
+  const tradeInPanelSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/BuyBoxTradeInPanel.astro'), 'utf8');
   const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
   assert.equal(buyBoxSrc.includes('smat-tradein-radio-group'), false, 'PDP BuyBox no debe duplicar selector Trade-In radio');
-  assert.ok(buyBoxSrc.includes('<JrpReorderCore') && jrpCoreSrc.includes('id="wb-core-tradein-toggle"'), 'PDP BuyBox debe delegar Trade-In unico en JrpReorderCore (#wb-core-tradein-toggle)');
+  assert.ok(buyBoxSrc.includes('<BuyBoxTradeInPanel') && tradeInPanelSrc.includes('<JrpReorderCore') && jrpCoreSrc.includes('id="wb-core-tradein-toggle"'), 'PDP BuyBox debe delegar Trade-In en BuyBoxTradeInPanel -> JrpReorderCore (#wb-core-tradein-toggle)');
 
   const pdpIslandSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
   assert.equal(pdpIslandSrc.includes('data-add-coupled-pair-btn'), false, 'PDP no debe usar listener acoplado legacy data-add-coupled-pair-btn');

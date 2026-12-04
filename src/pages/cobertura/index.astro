@@ -24,7 +24,7 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
       <p class="smat-cov-kicker">Planta Durango · {coverageData.audited_states_count} Estados Mineros de México</p>
       <h1>Cobertura Logística Minera en México y Guías Técnicas por Distrito</h1>
       <p class="smat-cov-lead">
-        Suministro doméstico con facturación CFDI 4.0 desde <strong>{coverageData.origin}</strong>: despacho terrestre 24–72 h desde inventario Durango en partes de línea · suministro directo 3–14 días · fabricación bajo especificación 21–60 días.
+        Suministro doméstico con facturación CFDI 4.0 desde <strong>{coverageData.origin}</strong>: despacho terrestre 24–72 h en refacciones de línea en Durango · suministro directo 3–14 días · fabricación bajo plano 21–60 días.
       </p>
       <div class="smat-cov-cta-row">
         <a href="/catalogo/" class="smat-cov-btn smat-cov-btn--primary">Ver Catálogo de Equipos y Refacciones</a>
@@ -78,6 +78,7 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
 </BaseLayout>
 
 <style>
+@layer components {
   .smat-cov-wrap {
     max-width: 1120px;
     margin: 0 auto;
@@ -196,4 +197,5 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
     color: #0c4a6e;
     text-decoration: underline;
   }
+}
 </style>

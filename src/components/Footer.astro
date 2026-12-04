@@ -20,8 +20,8 @@ const catalogCount = getQuickProductsCatalog().length;
 <footer class={`site-footer${isCheckoutShell ? ' site-footer--checkout' : ''}`} data-pwa-ready="1" data-shell-mode={shellMode}>
   <div class="container footer-content">
     {!isCheckoutShell && (
-    <div class="footer-grid">
-      <!-- Columna 1: Identidad, Legado y Planta Central Durango (NAP) -->
+    <div class="footer-grid footer-grid--3cols">
+      <!-- Columna 1: Identidad y Planta Central Durango (NAP) -->
       <div class="footer-col brand-col">
         <div class="footer-brand">
           <LogoSmat variant="dark" height={36} />
@@ -29,81 +29,58 @@ const catalogCount = getQuickProductsCatalog().length;
         </div>
         <p class="brand-desc">
           {isEs
-            ? `${companyData.heritage_years} años de apoyo técnico en ${companyData.founding_location}. Surtimos bombas, celdas y filtros para mina.`
-            : `${companyData.heritage_years} years of engineering in ${companyData.founding_location}. We supply slurry pumps, flotation cells, and filter presses for mining.`}
+            ? `${companyData.heritage_years} años de apoyo técnico en ${companyData.founding_location}. Surtimos bombas para lodos, ciclones, celdas y filtros para mina.`
+            : `${companyData.heritage_years} years of engineering in ${companyData.founding_location}. We supply slurry pumps, hydrocyclones, flotation cells, and filter presses.`}
         </p>
         <div class="nap-box">
           <p class="nap-item">
-            <strong>{isEs ? 'Domicilio Fiscal:' : 'Fiscal HQ:'}</strong><br />
-            {companyData.address.street || 'Mariano Salas #114'}, {companyData.address.colonia}<br />
-            {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}, {companyData.address.country}.
+            <strong>{isEs ? 'Domicilio Fiscal y Planta:' : 'Fiscal HQ & Plant:'}</strong><br />
+            {companyData.address.street || 'Mariano Salas #114'}, {companyData.address.colonia}, {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}.
           </p>
           <p class="nap-item">
-            <strong>{isEs ? 'Planta y Despacho:' : 'Engineering & Dispatch:'}</strong><br />
-            {isEs ? 'Durango, Dgo. Cotización directa y ajuste 1:1.' : 'Durango, Mexico • Direct quote & 1:1 dimensional fit'}
+            <strong>{isEs ? 'Horario:' : 'Hours:'}</strong> {isEs ? `${companyData.logistics.warehouse_hours}.` : 'Mon - Fri: 08:00 to 18:00 (CST)'}
           </p>
           <p class="nap-item">
-            <strong>{isEs ? 'Horario de Atención:' : 'Operating Hours:'}</strong><br />
-            {isEs ? `${companyData.logistics.warehouse_hours}.` : 'Mon - Fri: 08:00 to 18:00 (CST / Durango)'}
-          </p>
-          <p class="nap-item">
-            <strong>{isEs ? 'Teléfonos de Atención:' : 'Office Lines:'}</strong><br />
-            <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a> / <a href={`tel:${companyData.contact.phones[1].e164}`}>{companyData.contact.phones[1].display}</a>
-          </p>
-          <p class="nap-item">
-            <strong>Email:</strong>{' '}
-            <a href={`mailto:${companyData.contact.emails[0].address}`}>{companyData.contact.emails[0].address}</a>{' '}
-            <span>•</span>{' '}
-            <a href={`mailto:${companyData.contact.emails[1].address}`}>{companyData.contact.emails[1].address}</a>
+            <strong>{isEs ? 'Teléfono principal:' : 'Main line:'}</strong>{' '}
+            <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a> • <a href={`mailto:${companyData.contact.emails[0].address}`}>{companyData.contact.emails[0].address}</a>
           </p>
         </div>
       </div>
 
-      <!-- Columna 2: Línea de Bombas para Lodos -->
+      <!-- Columna 2: Áreas de Planta y Cotización Directa -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Bombas para Lodos' : 'Slurry Pumps'}</h4>
+        <h4 class="col-heading">{isEs ? 'Áreas de Planta y Compra' : 'Plant Areas & Checkout'}</h4>
         <ul class="footer-links">
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door2.hrefEs : SMAT_SUPPLY_DOORS.door2.hrefEn}><strong>{isEs ? `${SMAT_SUPPLY_DOORS.door2.labelEs} y Lotes 5-5-4` : `${SMAT_SUPPLY_DOORS.door2.labelEn} & 5-5-4 Lots`}</strong></a></li>
-        </ul>
-      </div>
-
-      <!-- Columna 3: Equipos de Proceso y Cotización -->
-      <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Equipos de Proceso y Control' : 'Process Equipment & Control'}</h4>
-        <ul class="footer-links">
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door1.hrefEs : SMAT_SUPPLY_DOORS.door1.hrefEn}><strong>{isEs ? SMAT_SUPPLY_DOORS.door1.labelEs : SMAT_SUPPLY_DOORS.door1.labelEn}</strong></a></li>
+          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door2.hrefEs : SMAT_SUPPLY_DOORS.door2.hrefEn}><strong>{isEs ? 'Bombas para Lodos y Lotes 5-5-4' : 'Slurry Pumps & 5-5-4 Lots'}</strong></a></li>
           <li><a href={isEs ? '/clasificacion/' : '/en/classification/'}><strong>{isEs ? 'Clasificación, Trituración y Ciclones' : 'Classification & Hydrocyclones'}</strong></a></li>
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door3.hrefEs : SMAT_SUPPLY_DOORS.door3.hrefEn}><strong>{isEs ? SMAT_SUPPLY_DOORS.door3.labelEs : SMAT_SUPPLY_DOORS.door3.labelEn}</strong></a></li>
           <li><a href={isEs ? '/flotacion/' : '/en/flotation/'}><strong>{isEs ? 'Flotación y Acondicionamiento' : 'Flotation & Conditioners'}</strong></a></li>
           <li><a href={isEs ? '/filtracion/' : '/en/filtration/'}><strong>{isEs ? 'Espesamiento y Filtración 16 bar' : 'Thickening & 16-Bar Filtration'}</strong></a></li>
-          <li><a href={isEs ? '/diagnostico/' : '/en/diagnostics/'}>{isEs ? 'Diagnóstico de Fallas en Planta' : 'Plant Equipment Failure Diagnostics'}</a></li>
-          <li><a href={isEs ? '/cotizar/' : '/en/quote/'}>{isEs ? 'Lista y Requisición Institucional' : 'Institutional Cart & Checkout'}</a></li>
+          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door3.hrefEs : SMAT_SUPPLY_DOORS.door3.hrefEn}><strong>{isEs ? SMAT_SUPPLY_DOORS.door3.labelEs : SMAT_SUPPLY_DOORS.door3.labelEn}</strong></a></li>
+          <li><a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'}>{isEs ? 'Cotizador B2B y Lista Excel/SAP' : 'B2B Quote & Excel/SAP List'}</a></li>
         </ul>
       </div>
 
-      <!-- Columna 4: Instalaciones Durango, Despacho y Protocolos -->
+      <!-- Columna 3: Catálogo, Ingeniería y Protocolos -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Ingeniería y Protocolo' : 'Facility & Protocol'}</h4>
+        <h4 class="col-heading">{isEs ? 'Catálogo, Ingeniería y Protocolo' : 'Catalog, Facility & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
           <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo completo (${catalogCount} familias)` : `Full Catalog (${catalogCount} families)`}</strong></a></li>
-          <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor y CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
+          <li><a href={isEs ? '/diagnostico/' : '/en/diagnostics/'}>{isEs ? 'Diagnóstico de Fallas en Planta' : 'Plant Equipment Failure Diagnostics'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
-          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta e Ingeniería Durango' : 'Durango Engineering Facility'}</a></li>
-          <li><a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura Minera MX (22 Estados)' : 'Mexico Mining Coverage (22 States)'}</a></li>
-          <li><a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías Técnicas por Mineralogía' : 'Mineralogy Engineering Guides'}</a></li>
-          <li><a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Atención Técnica y Despacho' : 'Technical Hotline & Dispatch'}</a></li>
+          <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor SAT / CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
+          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta Durango' : 'Durango Facility'}</a> · <a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura' : 'Coverage'}</a> · <a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías' : 'Guides'}</a> · <a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Contacto' : 'Contact'}</a></li>
         </ul>
         <div class="logistics-card">
           <div class="logistics-badge-title">
             <span class="truck-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-svg-inline"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><circle cx="7" cy="18" r="2"/><path d="M15 18H9"/><circle cx="17" cy="18" r="2"/><path d="M19 18h2a1 1 0 0 0 1-1v-5l-3-4h-5v10z"/></svg>
             </span>
-            <strong>{isEs ? 'Acceso a Maniobras' : 'Heavy Truck Loading'}</strong>
+            <strong>{isEs ? 'Maniobras y Despacho Durango' : 'Durango Dispatch & Loading'}</strong>
           </div>
           <p class="logistics-text">
-            {isEs 
+            {isEs
               ? `${companyData.logistics.maneuvers_access}. ${companyData.logistics.client_inspection_protocol}.`
-              : 'Durango yard engineered for rigid trucks, tandem heavy haulers, and flatbeds. 1:1 dimensional verification and hardness inspection prior to loading.'}
+              : 'Durango yard engineered for rigid trucks, tandem heavy haulers, and flatbeds. 1:1 dimensional verification prior to loading.'}
           </p>
         </div>
       </div>
@@ -159,9 +136,15 @@ const catalogCount = getQuickProductsCatalog().length;
 
   .footer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 2.5rem;
-    margin-bottom: 3.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
   }
 
   .brand-title {

@@ -76,7 +76,9 @@ export function parseBomPasteInput(rawText = '') {
         source: 'SKU_CANONICAL',
         nameEs: directSku.name_es || directSku.title_es || directSku.id,
         nameEn: directSku.name_en || directSku.title_en || directSku.id,
-        unitWeightKg: directSku.weight_kg || 12,
+        unitWeightKg: Number.isFinite(Number(directSku.mass_kg ?? directSku.weight_kg)) && Number(directSku.mass_kg ?? directSku.weight_kg) > 0
+          ? Number(directSku.mass_kg ?? directSku.weight_kg)
+          : null,
         circuit: directSku.circuit || directSku.vertical || 'bombeo',
       });
       continue;
@@ -91,7 +93,9 @@ export function parseBomPasteInput(rawText = '') {
         source: 'DROP_IN_EQUIVALENCE',
         nameEs: linked?.name_es || linked?.title_es || dropIn.partNameEs || dropIn.recommendedSku,
         nameEn: linked?.name_en || linked?.title_en || dropIn.partNameEn || dropIn.recommendedSku,
-        unitWeightKg: linked?.weight_kg || 14,
+        unitWeightKg: Number.isFinite(Number(linked?.mass_kg ?? linked?.weight_kg)) && Number(linked?.mass_kg ?? linked?.weight_kg) > 0
+          ? Number(linked?.mass_kg ?? linked?.weight_kg)
+          : null,
         circuit: linked?.vertical || 'bombeo',
       });
       continue;
@@ -106,7 +110,7 @@ export function parseBomPasteInput(rawText = '') {
         source: 'SMAT_PART_CODE',
         nameEs: smatDecoded.decodedPart.roleEs || parsed.codeToken,
         nameEn: smatDecoded.decodedPart.roleEn || parsed.codeToken,
-        unitWeightKg: 14,
+        unitWeightKg: null,
         circuit: smatDecoded.circuit || 'bombeo',
       });
       continue;
@@ -126,7 +130,9 @@ export function parseBomPasteInput(rawText = '') {
         source: 'BOM_BILINGUAL_MATCH',
         nameEs: bomExact.titleEs || bomExact.title,
         nameEn: bomExact.titleEn || bomExact.title,
-        unitWeightKg: bomExact.weightKg || 12,
+        unitWeightKg: Number.isFinite(Number(bomExact.weightKg)) && Number(bomExact.weightKg) > 0
+          ? Number(bomExact.weightKg)
+          : null,
         circuit: bomExact.circuit || 'bombeo',
       });
       continue;

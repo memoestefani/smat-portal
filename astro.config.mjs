@@ -48,6 +48,7 @@ export function shouldIncludeInSitemap(page) {
     !page.includes('/thank-you') &&
     !page.includes('/cotizar') &&
     !page.includes('/en/quote') &&
+    !page.includes('/api/') &&
     !page.includes('/admin')
   );
 }

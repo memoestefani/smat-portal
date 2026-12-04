@@ -1,0 +1,44 @@
+---
+import JrpReorderCore from './cores/JrpReorderCore.astro';
+
+interface Props {
+  lang?: 'es' | 'en';
+  skuId?: string;
+  showTradeIn?: boolean;
+}
+
+const {
+  lang = 'es',
+  skuId = 'SMAT-PUMP-BRG-005M',
+  showTradeIn = false,
+} = Astro.props;
+
+const isEs = lang === 'es';
+---
+
+{showTradeIn && (
+  <details class="smat-pdp-tradein-details no-print" id="smat-pdp-tradein-panel">
+    <summary class="smat-pdp-tradein-summary">
+      {isEs ? 'Evaluar estado de casco H7 (-22% / -12%)' : 'Evaluate used H7 core (-22% / -12%)'}
+    </summary>
+    <JrpReorderCore lang={lang} mode="tradein" skuId={skuId} showJrpCard={false} showTradeIn={true} />
+  </details>
+)}
+
+<style>
+  @layer components {
+    .smat-pdp-tradein-summary {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #064e3b;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid #059669;
+      border-radius: 8px;
+      background: #ecfdf5;
+    }
+  }
+</style>

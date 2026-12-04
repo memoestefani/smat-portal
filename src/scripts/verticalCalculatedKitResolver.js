@@ -53,15 +53,30 @@ function resolveCatalogUnitWeightKg(skuId, size = '') {
 }
 
 /**
- * Hidrata pesos reales del catalogo SSOT sobre todas las partidas generadas por una vertical.
- * @template {{ id: string, size?: string, unitWeightKg?: number | null }} T
+ * Resuelve el régimen de suministro canónico del SKU desde `quick_checkout_Catalog.json` (cero hardcodeos).
+ * @param {string} skuId
+ * @returns {'cotizacion_directa' | 'ingenieria_proyecto'}
+ */
+function resolveCatalogStockRegime(skuId) {
+  const idUpper = String(skuId || '').trim().toUpperCase();
+  if (!idUpper) return 'cotizacion_directa';
+  const sku = getQuickProductsCatalog().find((entry) => String(entry?.id || '').trim().toUpperCase() === idUpper);
+  const raw = String(sku?.stock_regime || sku?.availability_regime || 'cotizacion_directa').toLowerCase();
+  return raw === 'ingenieria_proyecto' || raw === 'bajo_proyecto' ? 'ingenieria_proyecto' : 'cotizacion_directa';
+}
+
+/**
+ * Hidrata pesos reales y régimen SSOT desde el catálogo sobre todas las partidas generadas por una vertical.
+ * Aplica retículo monótono `incoming.unitWeightKg ?? catalogMass` (cero imputaciones artificiales).
+ * @template {{ id: string, size?: string, unitWeightKg?: number | null, stockRegime?: string }} T
  * @param {T[]} items
- * @returns {Array<T & { unitWeightKg: number | null }>}
+ * @returns {Array<T & { unitWeightKg: number | null, stockRegime: 'cotizacion_directa' | 'ingenieria_proyecto' }>}
  */
 function attachCatalogWeights(items = []) {
   return items.map((item) => ({
     ...item,
     unitWeightKg: item.unitWeightKg ?? resolveCatalogUnitWeightKg(item.id, item.size),
+    stockRegime: resolveCatalogStockRegime(item.id),
   }));
 }
 
@@ -265,7 +280,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
         size: cellSize,
         qty: 1,
         unitWeightKg: null,
-        stockRegime: 'ingenieria_proyecto',
+        stockRegime: resolveCatalogStockRegime('SMAT-FLOT-MECH-18SP'),
       },
     ]);
     const ctaLabel = isEn
@@ -290,7 +305,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
         size: sizeLabel,
         qty: plateWidth >= 1500 ? 2 : 1,
         unitWeightKg: null,
-        stockRegime: 'ingenieria_proyecto',
+        stockRegime: resolveCatalogStockRegime('SMAT-FILT-CLOTH-PLATE'),
       },
     ];
     if (needsShifter) {
@@ -303,7 +318,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
         size: sizeLabel,
         qty: 1,
         unitWeightKg: null,
-        stockRegime: 'ingenieria_proyecto',
+        stockRegime: resolveCatalogStockRegime('SMAT-FILT-SHIFTER-CHAIN'),
       });
     }
     const ctaLabel = isEn

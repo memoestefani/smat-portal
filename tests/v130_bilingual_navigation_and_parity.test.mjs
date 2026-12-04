@@ -82,7 +82,7 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(headerSrc.includes('data-lang-switch="mobile"'));
   assert.equal(headerSrc.includes('href={isEs ? alternatePath : currentPath}'), false, 'Bug invertido EN->ES movil debe permanecer eliminado');
   assert.ok(headerSrc.includes('ALLOWED_SWITCH_PARAMS'));
-  for (const param of ['privateList', 'serie', 'mat', 'distrito', 'vertical']) {
+  for (const param of ['area', 'privateList', 'mode', 'serie', 'mat', 'distrito', 'vertical']) {
     assert.ok(headerSrc.includes(`'${param}'`), `Header ALLOWED_SWITCH_PARAMS debe conservar ?${param}= al cambiar idioma`);
   }
   assert.equal(headerSrc.includes('isQuoteCheckout'), false, 'Rama muerta isQuoteCheckout eliminada de Header');
@@ -101,11 +101,12 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(globalCss.includes('@media (min-width: 961px) and (max-width: 1180px)'), 'Debe existir holgura responsive para laptops 961-1180px (1092px)');
 });
 
-test('SLICE-I18N-05/06/07: SW smat-pwa-v15.0 sincronizado, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
+test('SLICE-I18N-05/06/07: SW smat-pwa-v16.0 NetworkOnly /api, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
   const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
   assert.equal(routesDoc.bom_code_route_template, undefined, 'Zero BOM: i18n_routes.json no debe exponer bom_code_route_template');
   const swSrc = fs.readFileSync(path.join(SITE_ROOT, 'public/sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v15.0'"));
+  assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v16.0'"));
+  assert.ok(swSrc.includes("url.pathname.startsWith('/api/')"), 'SW debe eximir /api/* de caché (NetworkOnly)');
   for (const pair of routesDoc.static_pairs) {
     if (pair.precache !== false) {
       assert.ok(swSrc.includes(`'${pair.es}'`), `PRECACHE_SHELL omite ${pair.es}`);

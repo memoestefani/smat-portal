@@ -226,7 +226,7 @@ export function bindVendorPassportDownloadButtons(
   const isEn = lang === 'en' || (typeof document !== 'undefined' && document.documentElement?.lang === 'en');
   const statusEl = rootDoc.querySelector('#sap-vendor-passport-status, [data-passport-status]');
 
-  const jsonBtns = rootDoc.querySelectorAll('#btn-download-vendor-json, #catalog-download-passport-btn, [data-download-passport-json]');
+  const jsonBtns = rootDoc.querySelectorAll('#btn-download-vendor-json, #catalog-download-passport-btn, [data-download-passport-json], [data-download-vendor-json]');
   jsonBtns.forEach((btnJson) => {
     if (btnJson.getAttribute('data-passport-bound') === '1') return;
     btnJson.setAttribute('data-passport-bound', '1');
@@ -242,7 +242,7 @@ export function bindVendorPassportDownloadButtons(
     });
   });
 
-  const vcfBtns = rootDoc.querySelectorAll('#btn-download-vendor-vcf, [data-download-passport-vcf]');
+  const vcfBtns = rootDoc.querySelectorAll('#btn-download-vendor-vcf, [data-download-passport-vcf], [data-download-vendor-vcf]');
   vcfBtns.forEach((btnVcf) => {
     if (btnVcf.getAttribute('data-passport-bound') === '1') return;
     btnVcf.setAttribute('data-passport-bound', '1');

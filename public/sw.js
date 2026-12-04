@@ -2,7 +2,7 @@
 // Arquitectura PWA Soberana: Network-First para navegación HTML, Cache-First para estáticos versionados.
 // Purga determinista de versiones previas en evento 'activate'.
 
-const CACHE_NAME = 'smat-pwa-v15.0'; // Purges legacy BOM/pre-v15 caches
+const CACHE_NAME = 'smat-pwa-v16.0'; // Purges legacy BOM/pre-v16 caches & enforces /api NetworkOnly
 
 const PRECACHE_SHELL = [
   '/',
@@ -71,10 +71,10 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
+  if (event.request.method !== 'GET') return;
 
   const isHtmlNavigation = event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html');
 

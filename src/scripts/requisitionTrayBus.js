@@ -1,6 +1,6 @@
 /**
  * SMAT Minerals — B2B Multi-Item Requisition Tray & Vendor Passport Bus (MVP v3.0 · D3, D5)
- * Implementa la Bandeja Persistente de Requisición Industrial (localStorage + CustomEvent),
+ * Implementa la fachada en memoria de la Bandeja de Requisición Industrial (delegando persistencia en rfqSessionStore + CustomEvent),
  * la Regla de Prioridad Generalizada c*mu (Van Mieghem 1995) para bandeja de entrada en Durango,
  * el Pasaporte de Alta de Proveedor (vCard .vcf + JSON UNSPSC/ASTM) y el enlace de Reorden (s, S).
  */
@@ -13,7 +13,6 @@ import {
   evaluateBearingCartridgeCoreTradeIn as evaluateBearingCartridgeCoreTradeInPure,
 } from './requisitionPriorityAndJrpEngine.js';
 import { loadRfqSession, mergeCartLineItemsMonotonic, saveRfqSession } from './rfqSessionStore.js';
-import { computeSelectionOrderCodeHash } from './slurryEngine.js';
 
 export {
   calculateCoupledReorderWindowDays,
@@ -239,45 +238,6 @@ export function updateTrayItemQty(skuOrLineKey = '', qty = 1, criticalityMode = 
  */
 export function clearTray() {
   return saveTrayState({ ...DEFAULT_TRAY_STATE, items: [] });
-}
-
-/**
- * Construye la línea de asunto de enrutamiento prioritario bajo la regla generalizada c*mu
- * (Van Mieghem 1995) para clasificación instantánea en bandeja de ingeniería de aplicación.
- * Formato: [SMAT-DGO] [PARO DE LÍNEA | C_v=58% Cr27 | 3 SKUs | Ref: SMAT-XXXX-YYYY]
- *
- * @param {any} [trayState={}]
- * @param {any} [telemetry={}]
- * @returns {string}
- */
-export function buildCmuPrioritySubjectLine(trayState = {}, telemetry = {}) {
-  const state = getTrayState(trayState);
-  const isEn = String(telemetry?.lang || (typeof document !== 'undefined' ? document.documentElement?.lang : '') || '').toLowerCase() === 'en';
-  if (!state.items.length) {
-    return '';
-  }
-  const skuCount = state.items.length;
-  const isLineStop = state.criticalityMode === 'PARO_DE_LINEA' || state.items.some((i) => i.criticalityMode === 'PARO_DE_LINEA');
-  const modeTag = isLineStop
-    ? (isEn ? 'LINE-STOP' : 'PARO DE LÍNEA')
-    : (isEn ? 'STOCK REPLENISHMENT' : 'REPOSICIÓN DE STOCK');
-  const skuLabel = skuCount === 1 ? '1 SKU' : `${skuCount} SKUs`;
-
-  const cvPct = Math.round(Number(telemetry.cvPct ?? telemetry.solidsVolumetricPercent ?? telemetry.cwPct ?? 48));
-  const rawMat = String(telemetry.material || (state.items[0] && state.items[0].material) || 'Cr27').toUpperCase();
-  let alloyShort = 'Cr27';
-  if (rawMat.includes('SIC') || rawMat.includes('CERAM')) alloyShort = 'SiC';
-  else if (rawMat.includes('R55') || rawMat.includes('HULE') || rawMat.includes('RUBBER')) alloyShort = 'R55';
-  else if (rawMat.includes('PU') || rawMat.includes('U01') || rawMat.includes('POLI')) alloyShort = 'PU-U01';
-
-  const orderHash = telemetry.orderHash || computeSelectionOrderCodeHash({
-    mode: isLineStop ? 'PARO DE LÍNEA' : 'REPOSICIÓN DE STOCK',
-    skus: state.items.map((i) => `${i.id}x${i.qty}`).join(','),
-    alloy: alloyShort,
-    cv: cvPct
-  });
-
-  return `[SMAT-DGO] [${modeTag} | C_v=${cvPct}% ${alloyShort} | ${skuLabel} | Ref: ${orderHash}]`;
 }
 
 /**

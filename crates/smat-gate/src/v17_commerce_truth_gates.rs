@@ -158,12 +158,12 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         }
     }
 
-    // 3. Verificar que /flotacion/ renderiza >= 1 tarjeta visible (INV-ERG-40)
+    // 3. V27 B03-B04: Verificar que /flotacion/ enlaza a la tienda unica via barra de area (sin clonar grids data-sf-sku)
     let flot_html_path = dist_dir.join("flotacion/index.html");
     if flot_html_path.exists() {
         let flot_html = fs::read_to_string(&flot_html_path).unwrap_or_default();
-        if !flot_html.contains("data-sf-sku=") {
-            return Err("V18: dist/flotacion/index.html no renderiza ninguna tarjeta visible (data-sf-sku)".to_string());
+        if !flot_html.contains("smat-vertical-anchor-bar") || !flot_html.contains("/catalogo/?area=flotacion") {
+            return Err("V27: dist/flotacion/index.html debe enlazar al catalogo canonico (/catalogo/?area=flotacion) via smat-vertical-anchor-bar".to_string());
         }
     }
 

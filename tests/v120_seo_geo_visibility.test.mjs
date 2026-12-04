@@ -134,7 +134,7 @@ describe('v19.0 Fase 2 — Schema Product Valido sin Offer Roto, FAQPage Visible
     assert.equal(webEs.potentialAction?.['@type'], 'SearchAction');
   });
 
-  test('SLICE-VIS-06A/06B/07: Titulos SERP <=60 sin BOM, PDPs usan og-card.jpg + structuredData y sitemapHreflang sin atomicParts', () => {
+  test('SLICE-VIS-06A/06B/07: Titulos SERP <=60 sin BOM, PDPs usan ogImage dinámico + structuredData y sitemapHreflang sin atomicParts', () => {
     const titleEs = buildProductSeoTitle({ title: 'Impulsor Cerrado', code: 'E4147', lang: 'es' });
     assert.ok(titleEs.length <= 60 && titleEs.includes('SMAT'));
     assert.equal(titleEs.includes('E4147'), false, 'buildProductSeoTitle debe purgar codigos BOM como E4147');
@@ -143,7 +143,7 @@ describe('v19.0 Fase 2 — Schema Product Valido sin Offer Roto, FAQPage Visible
     const pdpSlugSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/productos/[slug].astro'), 'utf8');
     assert.ok(pdpSlugSrc.includes('structuredData={productSchema}'));
     assert.ok(pdpSlugSrc.includes('faqItems={productFaqItems}'));
-    assert.ok(pdpSlugSrc.includes('ogImage="/images/og-card.jpg"'));
+    assert.ok(pdpSlugSrc.includes('ogImage={primaryProductImage}'));
 
     const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
     const pairMap = buildSitemapHreflangMap({ catalogSkus: quickSkus, guides: [] });

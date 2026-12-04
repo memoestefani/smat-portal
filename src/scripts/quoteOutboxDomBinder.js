@@ -9,6 +9,7 @@ import {
   resolveHonestWebhookStatus,
   computeOutboxRetryJitterMs,
 } from './leadOutboxStateMachine.js';
+import { DEFAULT_SMAT_LEAD_WEBHOOK_URL } from './districtProfilesAndSkuCatalog.js';
 import {
   buildIdempotencyKey,
   canonicalizeValue,
@@ -141,7 +142,7 @@ export function initQuoteOutboxController(
   const resolveEndpointUrl = () => (
     doc.getElementById('rfq')?.getAttribute('data-lead-endpoint') ||
     /** @type {any} */ (win).SMAT_LEAD_WEBHOOK_URL ||
-    ''
+    DEFAULT_SMAT_LEAD_WEBHOOK_URL
   ).trim();
 
   const readInputValue = (id) => {
@@ -151,18 +152,19 @@ export function initQuoteOutboxController(
 
   /**
    * @param {Record<string, any>} [payload={}]
-   * @param {{ state?: string, dataAttr?: string } | null} [resolution=null]
+   * @param {{ state?: string, dataAttr?: string, verifiedDelivery?: boolean } | null} [resolution=null]
    * @param {string} [endpointUrl='']
    * @param {number} [httpStatus=0]
    */
   const syncOutboxSnapshot = (payload = {}, resolution = null, endpointUrl = '', httpStatus = 0) => {
+    const resolvedAttr = resolution?.dataAttr || 'offline_queued';
     saveStationSnapshot('outbox', {
       dispatchStatus: {
         status: resolution?.state || OUTBOX_STATUS.QUEUED,
-        dataAttr: resolution?.dataAttr || 'draft_local',
+        dataAttr: resolvedAttr,
         endpointUrl,
         httpStatus: Number(httpStatus || 0),
-        blocked: resolution?.dataAttr === 'draft_local' || resolution?.state === WEBHOOK_OUTBOX_STATES.DRAFT_LOCAL,
+        blocked: !resolution?.verifiedDelivery,
         updatedAtIso: new Date().toISOString(),
       },
       lastPayload: payload,
@@ -351,7 +353,7 @@ export function initQuoteOutboxController(
     syncOutboxSnapshot(payload, res, endpointUrl, httpStatus);
 
     const laneParam = encodeURIComponent(ctxFields.lane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40'));
-    const statusParam = encodeURIComponent(res?.dataAttr || 'draft_local');
+    const statusParam = encodeURIComponent(res?.verifiedDelivery ? 'confirmed_server' : 'offline_queued');
     const baseAcuse = isEn ? '/en/thank-you/' : '/acuse/';
     const targetUrl = `${baseAcuse}?folio=${encodeURIComponent(folio)}&lane=${laneParam}&status=${statusParam}`;
     if (win.location) {

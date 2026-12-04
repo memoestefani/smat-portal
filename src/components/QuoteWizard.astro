@@ -2,6 +2,7 @@
 import companyData from '../../data/company.json';
 import '../styles/workbench.css';
 import CheckoutOrderSummary from './CheckoutOrderSummary.astro';
+import QuotePrivateListPanel from './QuotePrivateListPanel.astro';
 import { MINING_GROUPS_CATALOG, MINING_UNITS_COUNT } from '../scripts/wizardCatalogData.js';
 import { SMAT_WORKBENCH_EVENT } from '../scripts/workbenchBus.js';
 import { deriveCheckoutViewState } from '../scripts/quoteWizardController.js';
@@ -11,7 +12,7 @@ interface Props { lang?: 'es' | 'en'; defaultRole?: string; defaultType?: 'capex
 
 const { lang = 'es', defaultRole = '', defaultType = 'opex' } = Astro.props;
 const isEs = lang === 'es';
-const leadEndpointUrl = import.meta.env.PUBLIC_LEAD_INTAKE_URL || '';
+const leadEndpointUrl = import.meta.env.PUBLIC_LEAD_INTAKE_URL || '/api/rfq';
 const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: [] });
 ---
 
@@ -58,6 +59,15 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <h2>{isEs ? SMAT_CART_LABELS.es.emptyTitle : SMAT_CART_LABELS.en.emptyTitle}</h2>
         </div>
 
+        <div class="qw-mode-tablist" role="tablist" aria-label={isEs ? 'Modo de captura de partidas' : 'Line item capture mode'}>
+          <button type="button" id="qw-tab-items" role="tab" aria-selected="true" aria-controls="qw-cart-items-host" class="qw-mode-tab is-active" data-qw-mode="items">
+            {isEs ? 'Partidas del Catálogo' : 'Catalog Line Items'}
+          </button>
+          <button type="button" id="qw-tab-lista" role="tab" aria-selected="false" aria-controls="qw-private-parts-wrap" class="qw-mode-tab" data-qw-mode="lista">
+            {isEs ? 'Pegar Lista Excel / SAP / Códigos' : 'Paste Excel / SAP / Part Codes'}
+          </button>
+        </div>
+
         <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
           <p class="qw-empty-state-lead">
             {isEs
@@ -84,22 +94,19 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
             </div>
           </details>
           <div class="smat-cta-row smat-mt-sm">
-            <button type="button" id="qw-empty-open-private-btn" class="btn btn-outline smat-tap-btn" data-open-private-list="1">
-              {isEs ? 'Pegar lista Excel / SAP' : 'Paste Excel / SAP list'}
-            </button>
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? 'Explorar catálogo completo →' : 'Browse full catalog →'}
+            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
+              {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}
             </a>
           </div>
         </div>
 
-        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" hidden>
+        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" data-private-hide="1" hidden>
           <button type="button" id="qw-mobile-summary-toggle" class="btn btn-outline qw-mobile-summary-btn" aria-expanded="false">
             {isEs ? 'Ver partidas (3+)' : 'Show items (3+)'}
           </button>
         </div>
 
-        <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray>
+        <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray data-private-hide="1">
           <div class="req-tray-header">
             <h3 class="req-tray-title">{isEs ? 'Partidas en tu Requisición' : 'Requisition Line Items'}</h3>
             <button type="button" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</button>
@@ -107,37 +114,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
         </div>
 
-        <div id="qw-private-toggle-bar" class="qw-private-toggle-bar hidden" hidden>
-          <button type="button" id="qw-private-open-toggle-btn" class="btn btn-outline smat-tap-btn" data-open-private-list="1">
-            {isEs ? '+ Pegar o editar lista privada Excel/SAP' : '+ Paste or edit private Excel/SAP list'}
-          </button>
-        </div>
-
-        <div id="qw-private-parts-wrap" class="wb-private-parts-card hidden" hidden>
-          <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
-            <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
-            <span>{isEs ? 'Sus códigos internos y medidas se envían directo a ingeniería Durango.' : 'Your internal codes and measurements go straight to Durango engineering.'}</span>
-          </div>
-          <label for="qw-private-parts-input" class="wb-private-parts-label">
-            <strong>{isEs ? 'Pegue su lista privada (1 código o partida por línea):' : 'Paste your private list (1 code or line per row):'}</strong>
-          </label>
-          <textarea
-            id="qw-private-parts-input"
-            name="lista_partidas_privada"
-            class="wb-input font-mono-tech wb-private-parts-textarea"
-            rows="3"
-            placeholder={isEs ? 'Ej. 4x3 Cuello Cr27 x 2 | Lista SAP interna o medidas de flexómetro' : 'e.g. 4x3 Throat Bush Cr27 x 2 | Internal SAP list or tape measurements'}
-          ></textarea>
-          <div class="smat-cta-row smat-mt-sm">
-            <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
-              {isEs ? 'Adjuntar lista a cotización →' : 'Attach list to quote →'}
-            </button>
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? 'O explorar catálogo →' : 'Or browse catalog →'}
-            </a>
-            <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" role="status" aria-live="polite"></span>
-          </div>
-        </div>
+        <QuotePrivateListPanel lang={lang} />
 
         <div id="attached-station-snapshots" class="checkout-snapshots-card hidden">
           <strong class="checkout-snapshots-title">{isEs ? 'Memorias Técnicas Sincronizadas:' : 'Synchronized Station Notes:'}</strong>
@@ -282,11 +259,11 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
             href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-outline qw-wa-fallback-btn"
+            class="qw-wa-fallback-link smat-tap-btn"
           >
             {isEs ? 'Enviar pedido directo por WhatsApp' : 'Send direct order via WhatsApp'}
           </a>
-          <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" role="status" aria-live="polite"></p>
+          <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
         </div>
       </section>
       </form>
@@ -301,8 +278,8 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
-  import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl, initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
-  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList, saveRfqSession } from '../scripts/rfqSessionStore.js';
+  import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
+  import { loadRfqSession, saveRfqSession } from '../scripts/rfqSessionStore.js';
 
   initQuoteWizardController();
   initQuoteOutboxController();
@@ -324,86 +301,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     window.addEventListener('smat:rfq-session-updated', syncChecked);
   }
   bindG5TermsPersistence();
-
-  function initPrivatePartListCapture() {
-    const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
-    const applyBtn = document.getElementById('qw-private-parts-apply-btn') as HTMLButtonElement | null;
-    const statusEl = document.getElementById('qw-private-parts-status');
-    const splitEl = document.querySelector('.workbench-split');
-    const privateWrap = document.getElementById('qw-private-parts-wrap');
-    const privateToggleBar = document.getElementById('qw-private-toggle-bar');
-    if (!inputEl) return;
-
-    const isEn = document.documentElement?.lang === 'en';
-    const openPrivateBox = (focusInput = true) => {
-      privateWrap?.classList.remove('hidden');
-      privateWrap?.removeAttribute('hidden');
-      privateToggleBar?.classList.add('hidden');
-      privateToggleBar?.setAttribute('hidden', '');
-      document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
-      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
-      if (focusInput) inputEl.focus();
-    };
-
-    document.querySelectorAll('[data-open-private-list]').forEach((btn) => {
-      btn.addEventListener('click', () => openPrivateBox(true));
-    });
-
-    hydrateRfqSessionFromUrl(window.location.search);
-    const current = loadRfqSession();
-    const hasPrivate = Array.isArray(current.privatePartList) && current.privatePartList.length > 0;
-    const hasItems = Array.isArray(current.items) && current.items.length > 0;
-    if (hasItems && !hasPrivate && privateToggleBar) {
-      privateToggleBar.classList.remove('hidden');
-      privateToggleBar.removeAttribute('hidden');
-    }
-    if (hasPrivate) {
-      inputEl.value = current.privatePartList.join('\n');
-      openPrivateBox(false);
-      splitEl?.setAttribute('data-wb-has-items', '1');
-      if (statusEl) {
-        statusEl.textContent = isEn
-          ? `${current.privatePartList.length} private line(s) attached`
-          : `${current.privatePartList.length} partida(s) privada(s) adjunta(s)`;
-      }
-    }
-
-    const syncPrivateList = (scrollToContact = false) => {
-      const updated = savePrivatePartList(inputEl.value);
-      const count = updated.privatePartList.length;
-      const waLink = document.getElementById('qw-wa-fallback-link') as HTMLAnchorElement | null;
-      if (waLink) {
-        waLink.href = buildWhatsappOrderUrl(buildFullQuoteOutboxPayload({
-          folio: document.getElementById('live-folio')?.textContent?.trim() || 'SMAT-2026-8810',
-          items: updated.items || [],
-          privatePartList: updated.privatePartList || [],
-          lang: isEn ? 'en' : 'es',
-        }));
-      }
-      if (count > 0) splitEl?.setAttribute('data-wb-has-items', '1');
-      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
-      if (statusEl) {
-        statusEl.textContent = count > 0
-          ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
-          : '';
-      }
-      if (scrollToContact && count > 0) {
-        document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    };
-
-    applyBtn?.addEventListener('click', () => syncPrivateList(true));
-    inputEl.addEventListener('blur', () => syncPrivateList(false));
-    if (window.location.search.includes('privateList=1') || window.location.search.includes('private_code=')) {
-      document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
-      openPrivateBox(true);
-      const bannerEl = document.getElementById('qw-private-mode-banner');
-      bannerEl?.classList.remove('hidden');
-      bannerEl?.removeAttribute('hidden');
-    }
-  }
-
-  initPrivatePartListCapture();
 
   const cfdiBtn = document.getElementById('qw-cfdi-popover-btn');
   const cfdiPopover = document.getElementById('qw-cfdi-popover');
@@ -450,15 +347,15 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .qw-private-toggle-bar { margin: 0.75rem 0 0.5rem; }
     .checkout-snapshot-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; }
     .checkout-snapshot-remove-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 700; min-height: 36px; cursor: pointer; }
-    .wb-private-parts-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 0.9rem; }
-    .qw-private-mode-banner { background: #7c2d12; color: #ffffff; padding: 0.6rem 0.8rem; border-radius: 8px; margin-bottom: 0.6rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; }
-    .qw-private-mode-banner.hidden, .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden, .wb-private-parts-card.hidden, .qw-private-toggle-bar.hidden { display: none; }
-    #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card { border: 2px solid #7c2d12; background: #fffbeb; }
+    .qw-mode-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.85rem; }
+    .qw-mode-tab { min-height: 48px; padding: 0.45rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .qw-mode-tab.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden { display: none; }
+    #stage-diagnostic[data-private-mode="1"] :global(.wb-private-parts-card) { border: 2px solid #7c2d12; background: #fffbeb; }
     #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
-    .wb-private-parts-label { display: block; margin-bottom: 0.45rem; font-size: 0.85rem; color: #0f172a; }
-    .wb-private-parts-textarea { width: 100%; min-height: 76px; resize: vertical; }
-    .wb-private-parts-status { font-size: 0.78rem; color: #065f46; font-weight: 700; }
-    .qw-wa-fallback-btn { width: 100%; margin-top: 0.5rem; justify-content: center; border-color: #065f46; color: #065f46; }
+    .qw-inline-link, .qw-wa-fallback-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.45rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; }
+    .qw-wa-fallback-link { width: 100%; margin-top: 0.5rem; border-color: #065f46; color: #065f46; }
+    @media (max-width: 900px) { #wb-submit-outbox-btn { display: none; } }
     .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
     .workbench-split[data-wb-has-items="1"] .qw-col-checkout > .control-card { display: block; }
     @media (min-width: 960px) {

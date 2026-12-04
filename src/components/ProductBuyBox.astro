@@ -1,5 +1,5 @@
 ---
-import JrpReorderCore from './cores/JrpReorderCore.astro';
+import BuyBoxTradeInPanel from './BuyBoxTradeInPanel.astro';
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
 import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
 import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
@@ -52,9 +52,9 @@ const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : 
 const showNioshBadge = hasNumericMass && Number(displayMass) <= 150;
 const isAhWearSku = sku.vertical === 'bombeo' && ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-LINERS-AH', 'SMAT-PUMP-TB-083'].includes(sku.id);
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
-const primaryCtaLabel = isQuoteOnlyMedia
-  ? (isEs ? 'Cotizar bajo pedido →' : 'Request quote →')
-  : `${getSkuPrimaryCtaLabel(sku, lang)} →`;
+const primaryCtaText = isQuoteOnlyMedia
+  ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
+  : getSkuPrimaryCtaLabel(sku, lang);
 const isProjectSku = String(sku.stock_regime || '') === 'ingenieria_proyecto' || String(sku.stock_regime || '') === 'bajo_proyecto';
 const sat = sku.sat_tuple || {
   clave_prod_serv: '40142000',
@@ -67,6 +67,10 @@ const triplet = sku.geometric_triplet_mm || {
 };
 const isFixedUnitSku = isFixedUnitPdpSku(sku, sizeOptions.length);
 const skuVertical = String(sku.vertical || 'bombeo');
+const hasSizePicker = sizeOptions.length > 1;
+const hasMatPicker = configOptions.length > 1;
+const optionStepCount = (hasSizePicker ? 1 : 0) + (hasMatPicker ? 1 : 0);
+const nextStepPrefix = optionStepCount > 0 ? `${optionStepCount + 1}. ` : '';
 const econAnchor = showTradeIn
   ? (isEs ? 'Ventaja por intercambio: -22% con casco GGG40 intacto o compra nueva' : 'Core exchange benefit: -22% with intact GGG40 core or new part')
   : (isAhWearSku
@@ -79,7 +83,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
 };
 ---
 
-<aside class="smat-slug-checkout-aside" data-product-buybox="v17">
+<aside class="smat-slug-checkout-aside" data-product-buybox="v27" data-pdp-vertical={skuVertical}>
   <div class="smat-slug-aside-head">
     <span class="smat-slug-aside-kicker">{displayKicker}</span>
     <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>{avail.label}</span>
@@ -121,10 +125,10 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     </div>
 
     <div class="smat-slug-buybox-mat-wrap">
-      {configOptions.length > 1 ? (
+      {hasMatPicker ? (
         <>
           <label for="slug-mat-select" class="smat-slug-aside-h2">
-            {sizeOptions.length > 1
+            {hasSizePicker
               ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
               : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
           </label>
@@ -137,9 +141,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       ) : (
         <>
           <span class="smat-slug-aside-h2">
-            {sizeOptions.length > 1
-              ? (isEs ? '2. Material especificado:' : '2. Specified material:')
-              : (isEs ? '1. Material especificado:' : '1. Specified material:')}
+            {isEs ? 'Material especificado:' : 'Specified material:'}
           </span>
           <div class="smat-slug-static-spec font-mono-tech">{defaultMatOption.fullLabel || defaultMatOption.label}</div>
           <input type="hidden" id="slug-mat-select" data-slug-mat-select value={defaultMatOption.value} />
@@ -151,7 +153,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     {showTradeIn && (
       <div class="smat-slug-buybox-mat-wrap" data-pdp-condition-wrap>
         <label for="slug-condition-select" class="smat-slug-aside-h2">
-          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Pieza nueva vs Casco GGG40 -22%):' : 'Supply Condition:'}
+          {nextStepPrefix}{isEs ? 'Modalidad (Pieza nueva vs Casco GGG40 -22%):' : 'Supply Condition:'}
         </label>
         <select id="slug-condition-select" data-pdp-condition-select class="wb-select smat-slug-mat-select">
           <option value="exchange" selected>
@@ -167,7 +169,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     {isAhWearSku && (
       <div class="smat-slug-buybox-mat-wrap" data-pdp-bundle-wrap>
         <label for="slug-bundle-select" class="smat-slug-aside-h2">
-          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad de surtido:' : 'Pack Format:'}
+          {nextStepPrefix}{isEs ? 'Modalidad de surtido:' : 'Pack Format:'}
         </label>
         <select id="slug-bundle-select" data-pdp-bundle-select class="wb-select smat-slug-mat-select">
           <option value="single" selected>
@@ -199,12 +201,12 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
       class="smat-slug-btn-primary smat-buy-cta"
     >
-      {primaryCtaLabel}
+      {primaryCtaText} <span class="smat-arrow-nowrap">→</span>
     </button>
 
     {!isFixedUnitSku && (
       <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
-        {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta →' : 'Unsure on alloy or series? Run quick plant sizing →'}
+        {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing'} <span class="smat-arrow-nowrap">→</span>
       </button>
     )}
 
@@ -255,14 +257,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     </p>
   </div>
 
-  {showTradeIn && (
-    <details class="smat-pdp-tradein-details no-print">
-      <summary class="smat-pdp-tradein-summary">
-        {isEs ? 'Evaluar estado de casco H7 (-22% / -12%)' : 'Evaluate used H7 core (-22% / -12%)'}
-      </summary>
-      <JrpReorderCore lang={lang} mode="tradein" skuId={sku.id} showJrpCard={false} showTradeIn={true} />
-    </details>
-  )}
+  <BuyBoxTradeInPanel lang={lang} skuId={sku.id} showTradeIn={showTradeIn} />
 
   {!isFixedUnitSku && (
     <dialog
@@ -385,19 +380,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       display: inline;
       margin: 0;
       font-variant-numeric: tabular-nums;
-    }
-    .smat-pdp-tradein-summary {
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #064e3b;
-      padding: 0.4rem 0.65rem;
-      border: 1px solid #059669;
-      border-radius: 8px;
-      background: #ecfdf5;
     }
   }
 </style>

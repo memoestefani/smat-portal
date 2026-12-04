@@ -1,0 +1,252 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+---
+
+<div id="qw-private-parts-wrap" class="wb-private-parts-card hidden" hidden>
+  <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
+    <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
+    <span>
+      {isEs
+        ? 'Sus códigos internos, listas Excel/SAP y medidas de flexómetro se envían directo a ingeniería Durango.'
+        : 'Your internal codes, Excel/SAP lists, and field measurements go straight to Durango engineering.'}
+    </span>
+  </div>
+
+  <label for="qw-private-parts-input" class="wb-private-parts-label">
+    <strong>
+      {isEs
+        ? 'Pegue su lista privada (1 código, fila Excel/SAP o partida por línea):'
+        : 'Paste your private list (1 code, Excel/SAP row, or line item per row):'}
+    </strong>
+  </label>
+
+  <textarea
+    id="qw-private-parts-input"
+    name="lista_partidas_privada"
+    class="wb-input font-mono-tech wb-private-parts-textarea"
+    rows="4"
+    placeholder={isEs
+      ? 'Ej. 4x E4147 A05 | 2x Cuello Succión 6x4 Cr27 | Lista interna de planta'
+      : 'e.g. 4x E4147 A05 | 2x 6x4 Cr27 Throat Bush | Internal plant BOM lines'}
+  ></textarea>
+
+  <div
+    id="qw-private-parts-preview"
+    class="qw-private-parts-preview font-mono-tech hidden"
+    aria-live="polite"
+    hidden
+  ></div>
+
+  <div class="smat-cta-row smat-mt-sm">
+    <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
+      {isEs ? 'Adjuntar lista a cotización →' : 'Attach list to quote →'}
+    </button>
+    <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
+      {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}
+    </a>
+    <span id="qw-private-parts-status" class="font-mono-tech wb-private-parts-status" aria-live="polite"></span>
+  </div>
+</div>
+
+<style>
+  @layer components {
+    .wb-private-parts-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+    .wb-private-parts-card.hidden,
+    .qw-private-mode-banner.hidden,
+    .qw-private-parts-preview.hidden {
+      display: none;
+    }
+    .qw-private-mode-banner {
+      background: #7c2d12;
+      color: #ffffff;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.82rem;
+    }
+    .wb-private-parts-label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.85rem;
+      color: #0f172a;
+    }
+    .wb-private-parts-textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+    }
+    .qw-private-parts-preview {
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .wb-private-parts-status {
+      font-size: 0.78rem;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .qw-inline-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+</style>
+
+<script>
+  import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl } from '../scripts/quoteOutboxDomBinder.js';
+  import { parseBomPasteInput } from '../scripts/bomPasteParser.js';
+  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList } from '../scripts/rfqSessionStore.js';
+
+  function initPrivatePartListCapture() {
+    const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
+    const applyBtn = document.getElementById('qw-private-parts-apply-btn') as HTMLButtonElement | null;
+    const statusEl = document.getElementById('qw-private-parts-status');
+    const previewEl = document.getElementById('qw-private-parts-preview');
+    const splitEl = document.querySelector('.workbench-split');
+    const privateWrap = document.getElementById('qw-private-parts-wrap');
+    const tabItemsBtn = document.getElementById('qw-tab-items');
+    const tabListaBtn = document.getElementById('qw-tab-lista');
+    if (!inputEl || inputEl.getAttribute('data-qw-private-bound') === '1') return;
+    inputEl.setAttribute('data-qw-private-bound', '1');
+
+    const isEn = document.documentElement?.lang === 'en';
+    const setModeTabs = (privateActive: boolean) => {
+      if (tabItemsBtn && tabListaBtn) {
+        tabItemsBtn.classList.toggle('is-active', !privateActive);
+        tabItemsBtn.setAttribute('aria-selected', !privateActive ? 'true' : 'false');
+        tabListaBtn.classList.toggle('is-active', privateActive);
+        tabListaBtn.setAttribute('aria-selected', privateActive ? 'true' : 'false');
+      }
+    };
+    const renderBomPreview = () => {
+      if (!previewEl) return;
+      const rawText = String(inputEl.value || '').trim();
+      if (!rawText) {
+        previewEl.textContent = '';
+        previewEl.classList.add('hidden');
+        previewEl.setAttribute('hidden', '');
+        return;
+      }
+      const parsed = parseBomPasteInput(rawText);
+      const totalMatched = parsed.matched.length;
+      const totalUnmatched = parsed.unmatched.length;
+      previewEl.textContent = isEn
+        ? `Detected ${totalMatched} SMAT catalog code(s) and ${totalUnmatched} custom plant line(s) for Durango engineering review.`
+        : `Detectadas ${totalMatched} clave(s) SMAT de catálogo y ${totalUnmatched} partida(s) personalizada(s) para ingeniería Durango.`;
+      previewEl.classList.remove('hidden');
+      previewEl.removeAttribute('hidden');
+    };
+    const openPrivateBox = (focusInput = true) => {
+      const emptyCard = document.getElementById('qw-empty-state-card');
+      emptyCard?.classList.add('hidden');
+      emptyCard?.setAttribute('hidden', '');
+      privateWrap?.classList.remove('hidden');
+      privateWrap?.removeAttribute('hidden');
+      document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
+      setModeTabs(true);
+      renderBomPreview();
+      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
+      if (focusInput) inputEl.focus();
+    };
+    const closePrivateBox = () => {
+      document.getElementById('stage-diagnostic')?.removeAttribute('data-private-mode');
+      privateWrap?.classList.add('hidden');
+      privateWrap?.setAttribute('hidden', '');
+      if (loadRfqSession().items.length === 0) {
+        const emptyCard = document.getElementById('qw-empty-state-card');
+        emptyCard?.classList.remove('hidden');
+        emptyCard?.removeAttribute('hidden');
+      }
+      setModeTabs(false);
+      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
+    };
+
+    tabItemsBtn?.addEventListener('click', () => closePrivateBox());
+    tabListaBtn?.addEventListener('click', () => openPrivateBox(true));
+    document.querySelectorAll('[data-open-private-list]').forEach((btn) => {
+      btn.addEventListener('click', () => openPrivateBox(true));
+    });
+
+    hydrateRfqSessionFromUrl(window.location.search);
+    const current = loadRfqSession();
+    const hasPrivate = Array.isArray(current.privatePartList) && current.privatePartList.length > 0;
+    if (hasPrivate) {
+      inputEl.value = current.privatePartList.join('\n');
+      openPrivateBox(false);
+      splitEl?.setAttribute('data-wb-has-items', '1');
+      if (statusEl) {
+        statusEl.textContent = isEn
+          ? `${current.privatePartList.length} private line(s) attached`
+          : `${current.privatePartList.length} partida(s) privada(s) adjunta(s)`;
+      }
+    }
+
+    const syncPrivateList = (scrollToContact = false) => {
+      const updated = savePrivatePartList(inputEl.value);
+      const count = updated.privatePartList.length;
+      const waLink = document.getElementById('qw-wa-fallback-link') as HTMLAnchorElement | null;
+      if (waLink) {
+        waLink.href = buildWhatsappOrderUrl(buildFullQuoteOutboxPayload({
+          folio: document.getElementById('live-folio')?.textContent?.trim() || 'SMAT-2026-8810',
+          items: updated.items || [],
+          privatePartList: updated.privatePartList || [],
+          lang: isEn ? 'en' : 'es',
+        }));
+      }
+      if (count > 0) splitEl?.setAttribute('data-wb-has-items', '1');
+      window.dispatchEvent(new CustomEvent('smat:tray-updated'));
+      if (statusEl) {
+        statusEl.textContent = count > 0
+          ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
+          : '';
+      }
+      if (scrollToContact && count > 0) {
+        document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    applyBtn?.addEventListener('click', () => syncPrivateList(true));
+    inputEl.addEventListener('input', renderBomPreview);
+    inputEl.addEventListener('blur', () => syncPrivateList(false));
+    const sp = new URLSearchParams(window.location.search);
+    const modeQuery = (sp.get('mode') || '').toLowerCase();
+    if (sp.get('privateList') === '1' || sp.get('private_code') || modeQuery === 'lista' || modeQuery === 'list') {
+      document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
+      openPrivateBox(true);
+      const bannerEl = document.getElementById('qw-private-mode-banner');
+      bannerEl?.classList.remove('hidden');
+      bannerEl?.removeAttribute('hidden');
+    }
+  }
+
+  initPrivatePartListCapture();
+  document.addEventListener('astro:page-load', initPrivatePartListCapture);
+</script>

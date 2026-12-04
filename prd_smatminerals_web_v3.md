@@ -439,3 +439,12 @@ En `data/redirects.csv` y `public/_redirects` se redirigen con y sin `/` final t
 # 8. Convergencia V25.0 Amazon M&A Purchase-First (`[ARB-SMAT-90]`)
 
 Se retiran `LiveEngineeringDossier.astro` y `wizardDossierProjector.js`; se consolidan `rfqOrderReducer.js`, `CheckoutOrderSummary.astro` y `pdpDomainCalculatorLoader.js`; Buy Box PDP causal `1->2->3->CTA`; Header móvil `<= 112 px`; vitrinas completas en las 5 verticales (`100%` SKUs); Flotación dinámico (`#18 SP`/`#24`/`#30`); Diagnóstico con talla inline `[data-diag-size-select]`; y paridad ES/EN en `/nosotros/` (`5 Áreas de Planta`) y `/cobertura/` (`24–72 h / 3–14 días`).
+
+
+---
+
+## Sincronización V27 — Arquitectura Comercial Compra-First
+
+- `/api/rfq` activo como Edge Relay soberano en `@astrojs/cloudflare` (`src/pages/api/rfq.ts` + `src/scripts/rfqEdgeRelayCore.js`, exento de SW `smat-pwa-v16.0` y con `Cache-Control: no-store`).
+- 5 verticales (`/bombeo/`, `/clasificacion/`, `/flotacion/`, `/filtracion/`, `/control-de-procesos/`) operan como estaciones puras con ancla visual directa a `/catalogo/?area=...`.
+- Buy Box PDP modular (`BuyBoxTradeInPanel.astro`, `pdpDomainCalculators.js` lazy, móvil `<= 820px` sin recorte de ficha A·B·C y `ogImage` por producto), `QuotePrivateListPanel.astro` con detector BOM en vivo, y `16` suites de prueba vigentes verificadas (`ARB-SMAT-92`).

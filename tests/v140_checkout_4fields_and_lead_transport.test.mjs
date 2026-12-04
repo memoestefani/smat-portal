@@ -14,6 +14,11 @@ import {
   buildWhatsappOrderUrl,
 } from '../src/scripts/quoteOutboxDomBinder.js';
 import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
+import {
+  processRfqEdgeRelay,
+  signLeadPayloadHmacSha256,
+  validateRfqSubmissionBody,
+} from '../src/scripts/rfqEdgeRelayCore.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +35,8 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
   assert.ok(header.includes('.header-utility-strip { display: none; }'), 'Header debe ocultar franja superior en móvil <= 768px');
 
   const wizard = readSiteFile('src/components/QuoteWizard.astro');
+  const privateListPanel = readSiteFile('src/components/QuotePrivateListPanel.astro');
+  const checkoutMarkup = `${wizard}\n${privateListPanel}`;
   assert.ok(wizard.includes('id="qw-required-contact-fields"'), 'QuoteWizard debe agrupar #qw-required-contact-fields');
   assert.ok(wizard.includes('id="qw-optional-logistics-drawer"'), 'QuoteWizard debe mover entrega y folio opcionales a drawer');
   for (const fieldId of ['wb-name', 'wb-email', 'wb-company', 'wb-phone']) {
@@ -37,8 +44,8 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
   }
   assert.equal(/id="wb-g5-advance-confirm"[^>]*checked/.test(wizard), false, '#wb-g5-advance-confirm no debe venir pre-marcado');
   assert.ok(wizard.includes('id="qw-empty-state-card"') && wizard.includes('data-empty-recovery-cta="1"'), 'QuoteWizard debe exponer tarjeta de recuperación vacía con CTA');
-  assert.ok(wizard.includes('id="qw-private-parts-input"'), 'QuoteWizard debe exponer captura privada de códigos/Excel (#qw-private-parts-input)');
-  assert.ok(wizard.includes('id="qw-private-parts-apply-btn"'), 'QuoteWizard debe priorizar #qw-private-parts-apply-btn en captura privada (D10-V17)');
+  assert.ok(checkoutMarkup.includes('id="qw-private-parts-input"'), 'QuoteWizard debe exponer captura privada de códigos/Excel (#qw-private-parts-input)');
+  assert.ok(checkoutMarkup.includes('id="qw-private-parts-apply-btn"'), 'QuoteWizard debe priorizar #qw-private-parts-apply-btn en captura privada (D10-V17)');
 
   assert.equal(deriveCheckoutViewState({ items: [], privatePartList: [] }).mode, 'empty');
   assert.equal(deriveCheckoutViewState({ items: [], privatePartList: ['E4147'] }).mode, 'private_list');
@@ -155,4 +162,71 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-checkout-form"') && readSiteFile('src/components/QuoteWizard.astro').includes('novalidate'));
   assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="live-folio"'));
   assert.ok(fs.existsSync(path.join(SITE_ROOT, '.env.example')));
+});
+
+test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-DGO], 4xx/5xx honest)', async () => {
+  const getRes = await processRfqEdgeRelay({ method: 'GET', body: null, env: {} });
+  assert.equal(getRes.status, 405);
+
+  const botRes = await processRfqEdgeRelay({ method: 'POST', body: { website: 'spam-bot' }, env: {} });
+  assert.equal(botRes.status, 403);
+
+  const missingContact = validateRfqSubmissionBody({ items: [{ skuId: 'X' }] });
+  assert.equal(missingContact.ok, false);
+  assert.equal(missingContact.status, 400);
+
+  const unconfiguredRes = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      folio: 'SMAT-2026-4040',
+      contact_name: 'Ing. Garza',
+      email_address: 'garza@mina.mx',
+      lista_partidas_privada: 'E4147 x 2',
+    },
+    env: {},
+  });
+  assert.equal(unconfiguredRes.status, 503);
+  assert.equal(unconfiguredRes.payload.status, 'offline_queued');
+
+  const sig = await signLeadPayloadHmacSha256('{"folio":"F1"}', 'top-secret');
+  assert.match(sig, /^[a-f0-9]{64}$/);
+
+  let forwardedHeaders = null;
+  let forwardedPayload = null;
+  const okRelay = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      folio: 'SMAT-2026-5050',
+      contact_name: 'Ing. Mendoza',
+      email_address: 'mendoza@mina.mx',
+      subject: '[SMAT-DGO] Requisición Bomba 6x4',
+      idempotency_key: 'smat-idem-test123',
+      items: [{ skuId: 'SMAT-PUMP-IMP-AH', qty: 1 }],
+    },
+    env: { GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/LIVE_OK/exec', RFQ_HMAC_SECRET: 'sec-key' },
+    fetchImpl: async (_url, opts) => {
+      forwardedHeaders = opts.headers;
+      forwardedPayload = JSON.parse(opts.body);
+      return { ok: true, status: 200, text: async () => JSON.stringify({ code: 200, folio: 'SMAT-2026-5050' }) };
+    },
+  });
+  assert.equal(okRelay.status, 200);
+  assert.equal(okRelay.payload.status, 'confirmed_server');
+  assert.equal(forwardedHeaders['X-SMAT-Idempotency-Key'], 'smat-idem-test123');
+  assert.ok(forwardedHeaders['X-SMAT-Signature'].startsWith('sha256='));
+  assert.ok(forwardedPayload.subject.startsWith('[SMAT-DGO]'));
+
+  const upstreamErr = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      folio: 'SMAT-2026-5051',
+      contact_name: 'Ing. Mendoza',
+      email_address: 'mendoza@mina.mx',
+      items: [{ skuId: 'SMAT-PUMP-IMP-AH', qty: 1 }],
+    },
+    env: { GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/LIVE_OK/exec' },
+    fetchImpl: async () => ({ ok: false, status: 422, text: async () => JSON.stringify({ error: 'invalid_folio' }) }),
+  });
+  assert.equal(upstreamErr.status, 422);
+  assert.equal(upstreamErr.payload.ok, false);
 });

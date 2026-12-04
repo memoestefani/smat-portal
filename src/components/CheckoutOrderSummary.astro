@@ -48,8 +48,31 @@ const isEs = lang === 'es';
       : 'Upon submission you will receive your printable A4 formal receipt with SAT/TIGIE breakdown, SAP/Excel TSV export, and direct Durango dispatch.'}
   </p>
 
+  <details class="cos-passport-details" id="cos-vendor-passport-details">
+    <summary class="cos-passport-summary">
+      {isEs ? 'Datos fiscales SAT CFDI 4.0 (.vcf / .json)' : 'SAT CFDI 4.0 Vendor Sheet (.vcf / .json)'}
+    </summary>
+    <div class="cos-passport-actions">
+      <button type="button" class="btn btn-outline btn-sm smat-tap-btn" data-download-passport-vcf="1">
+        {isEs ? 'Descargar vCard (.vcf)' : 'Download vCard (.vcf)'}
+      </button>
+      <button type="button" class="btn btn-outline btn-sm smat-tap-btn" data-download-passport-json="1">
+        {isEs ? 'Ficha Proveedor (.json)' : 'Vendor Sheet (.json)'}
+      </button>
+      <p class="cos-toast hidden" data-passport-status role="status" aria-live="polite" hidden></p>
+    </div>
+  </details>
+
   <div class="cos-actions">
-    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn" disabled aria-disabled="true">
+    <button
+      type="submit"
+      form="qw-checkout-form"
+      id="cos-primary-submit-btn"
+      class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
+    >
+      {isEs ? 'Enviar solicitud a Durango →' : 'Submit request to Durango →'}
+    </button>
+    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
       {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
     </button>
     <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
@@ -67,6 +90,8 @@ const isEs = lang === 'es';
     const hasAny = (Array.isArray(sess.items) && sess.items.length > 0) || (Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0);
     shareBtn.disabled = !hasAny;
     shareBtn.setAttribute('aria-disabled', hasAny ? 'false' : 'true');
+    shareBtn.classList.toggle('hidden', !hasAny);
+    shareBtn.hidden = !hasAny;
   }
   syncCheckoutShareButtonState();
   window.addEventListener(RFQ_SESSION_UPDATE_EVENT, syncCheckoutShareButtonState);
@@ -165,6 +190,9 @@ const isEs = lang === 'es';
       padding: 0.55rem 0.75rem;
       border-radius: 4px;
     }
+    .cos-share-btn.hidden {
+      display: none;
+    }
     .cos-share-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
@@ -173,11 +201,28 @@ const isEs = lang === 'es';
       display: grid;
       gap: 0.45rem;
     }
+    .cos-submit-btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      font-weight: 800;
+    }
     .cos-share-btn {
       width: 100%;
       min-height: 48px;
       justify-content: center;
       font-weight: 700;
+    }
+    @media (max-width: 959px) {
+      .cos-actions {
+        position: sticky;
+        bottom: 0;
+        background: #ffffff;
+        padding-top: 0.5rem;
+        padding-bottom: env(safe-area-inset-bottom, 0.25rem);
+        border-top: 1px solid #e2e8f0;
+        z-index: 5;
+      }
     }
     .cos-share-feedback,
     .cos-toast {
@@ -185,6 +230,27 @@ const isEs = lang === 'es';
       font-size: 0.76rem;
       font-weight: 700;
       color: #065f46;
+    }
+    .cos-passport-details {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 0.35rem 0.7rem;
+    }
+    .cos-passport-summary {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+    .cos-passport-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.35rem 0 0.45rem;
     }
   }
 </style>

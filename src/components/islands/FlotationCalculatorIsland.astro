@@ -8,10 +8,9 @@
  */
 import FlotationCore from '../cores/FlotationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
-import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
 import rolesData from '../../../data/roles.json';
-import { getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
+import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -28,7 +27,8 @@ const {
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const flotationSkus = getQuickProductsCatalog().filter((s) => s.vertical === 'flotacion');
+const areaLabel = getCanonicalPlantAreaLabel('flotacion', locale);
+const areaCatalogHref = isEs ? '/catalogo/?area=flotacion' : '/en/catalog/?area=flotacion';
 
 const flotVertical = rolesData.verticals.find((v) => v.id === 'flotacion');
 const roleIdTarget = variant === 'mechanisms' ? 'mecanismos_flotacion' : 'celda_completa';
@@ -74,22 +74,27 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class="smat-mb-md" aria-label={isEs ? 'Mecanismos de flotación y tanques acondicionadores' : 'Flotation mechanisms and conditioning tanks'}>
-          <div class="smat-flex-between smat-mb-sm">
-            <h2 class="smat-section-title">
-              {isEs ? 'Selección directa: mecanismos y repuestos de flotación' : 'Direct selection: flotation mechanisms and spares'}
-            </h2>
+        <div class="smat-vertical-anchor-bar smat-mb-md" data-vertical-catalog-anchor="flotacion">
+          <img
+            src="/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp"
+            alt={areaLabel}
+            width="640"
+            height="480"
+            loading="eager"
+            decoding="async"
+            class="smat-vertical-anchor-thumb"
+          />
+          <div class="smat-vertical-anchor-copy">
+            <strong>{areaLabel}</strong>
+            <p>
+              {isEs
+                ? 'Mecanismos suspendidos #18 SP, #24 y #30 con rotores/estatores en poliuretano 90A o hule R55 con acople 1:1.'
+                : 'Suspended #18 SP / #24 / #30 mechanisms with 90A urethane or R55 rubber rotors/stators in 1:1 drop-in fit.'}
+            </p>
           </div>
-          <div class={flotationSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
-            {flotationSkus.map((sku) => (
-              <ProductStorefrontCard
-                sku={sku}
-                lang={lang}
-                eager={true}
-                layout={flotationSkus.length <= 2 ? 'horizontal' : 'vertical'}
-              />
-            ))}
-          </div>
+          <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="flotacion">
+            {isEs ? 'Ver catálogo de Flotación →' : 'Browse Flotation catalog →'}
+          </a>
         </div>
 
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>

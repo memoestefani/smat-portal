@@ -151,21 +151,44 @@ export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
 export function getSkuStorefrontAction(sku, lang = 'es') {
   const isEn = String(lang).toLowerCase() === 'en';
   const mode = String(sku?.purchase_mode || (sku?.stock_regime === 'ingenieria_proyecto' ? 'engineering_rfq' : 'configurable'));
-  if (mode === 'fixed_unit') {
-    return {
-      kind: 'add',
-      label: isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta,
-    };
-  }
   if (mode === 'engineering_rfq') {
     return {
       kind: 'link',
       label: isEn ? 'Configure & Quote →' : 'Especificar y cotizar →',
     };
   }
+  const sizesCount = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes.length : 0;
+  const matsCount = Array.isArray(sku?.variant_matrix?.materials)
+    ? sku.variant_matrix.materials.length
+    : (Array.isArray(sku?.available_materials) ? sku.available_materials.length : 1);
+
+  if (mode === 'fixed_unit' && sizesCount <= 1 && matsCount <= 1) {
+    return {
+      kind: 'add',
+      label: isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta,
+    };
+  }
+  if (sizesCount > 1 && matsCount > 1) {
+    return {
+      kind: 'link',
+      label: isEn ? 'Select size & material →' : 'Elegir medida y material →',
+    };
+  }
+  if (sizesCount > 1 && matsCount <= 1) {
+    return {
+      kind: 'link',
+      label: isEn ? 'Select size →' : 'Elegir medida →',
+    };
+  }
+  if (sizesCount <= 1 && matsCount > 1) {
+    return {
+      kind: 'link',
+      label: isEn ? 'Select material →' : 'Elegir material →',
+    };
+  }
   return {
-    kind: 'link',
-    label: isEn ? 'Select size & material →' : 'Elegir medida y material →',
+    kind: 'add',
+    label: isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta,
   };
 }
 

@@ -57,7 +57,7 @@ const OC_SYNONYM_GROUPS = normalizeAndValidateSynonymGroups([
  * @param {Array<[string, string[]]>} [groups=[]]
  * @returns {Array<[string, string[]]>}
  */
-export function normalizeAndValidateSynonymGroups(groups = []) {
+function normalizeAndValidateSynonymGroups(groups = []) {
   if (!Array.isArray(groups)) throw new Error('E_SYNONYM_GROUPS_ARRAY');
   /** @type {Array<[string, string[]]>} */
   const cleanGroups = [];
@@ -373,8 +373,14 @@ function bindOmniboxInstance(opts = {}) {
   if (form) {
     form.addEventListener('submit', (ev) => {
       const docRef = input.ownerDocument || (typeof document !== 'undefined' ? document : null);
-      if (docRef && docRef.getElementById('catalog-open-sku-grid')) {
+      const openGrid = docRef ? docRef.getElementById('catalog-open-sku-grid') : null;
+      if (openGrid) {
         ev.preventDefault();
+        hideResults();
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        openGrid.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        const readout = docRef?.getElementById('catalog-visible-readout');
+        if (readout) readout.setAttribute('aria-live', 'polite');
         return;
       }
       const q = input.value.trim();

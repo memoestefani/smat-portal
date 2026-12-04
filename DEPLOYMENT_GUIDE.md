@@ -14,12 +14,12 @@
 |---|---|---|---|
 | GitHub | $0 | Repositorio y disparador de despliegue | `origin = github.com/memoestefani/smat-portal` |
 | Cloudflare Pages | $0 | Hosting estático, CDN, certificados, cabeceras y `579` redirecciones 301 | `@astrojs/cloudflare`, `public/_headers`, `data/redirects.csv` → `public/_redirects` |
-| Service Worker PWA | $0 | Modo desconectado en campamento minero | `public/sw.js` (`smat-pwa-v7.0`) |
+| Service Worker PWA | $0 | Modo desconectado en campamento minero (`/api/*` `NetworkOnly`) | `public/sw.js` (`smat-pwa-v16.0`) |
 | Telemetría | $0 | Google Analytics 4 solo si existe `PUBLIC_GA_ID` | `BaseLayout.astro` (sin ID fijo en código) |
-| Intake privado | $0 | Webhook Google Apps Script (`Code.gs`) solo si existe `PUBLIC_LEAD_INTAKE_URL` | `quoteOutboxDomBinder.js` / `QuoteWizard.astro` (`.env.example`) |
+| Intake privado Edge | $0 | Relay en edge `src/pages/api/rfq.ts` (`POST /api/rfq`) con `Idempotency-Key` + `HMAC-SHA256` hacia Google Apps Script (`GSHEET_WEBHOOK_URL`, `RFQ_HMAC_SECRET`) | `src/pages/api/rfq.ts`, `src/scripts/rfqEdgeRelayCore.js`, `quoteOutboxDomBinder.js` (`.env.example`) |
 | Verificación SEO / IndexNow | $0 | Verificación primaria por **DNS TXT en Cloudflare** (o tokens `PUBLIC_GSC_VERIFICATION` / `PUBLIC_BING_VERIFICATION`) + delta `npm run indexnow:push` | `BaseLayout.astro`, `tools/ping_indexnow.mjs`, `public/a7d9e4c2b8f1406395a2c6e1d4b8f037.txt` |
 
-No hay variables de entorno obligatorias para compilar; las opcionales son `PUBLIC_GA_ID`, `PUBLIC_LEAD_INTAKE_URL`, `PUBLIC_GSC_VERIFICATION` y `PUBLIC_BING_VERIFICATION` (documentadas en `.env.example`, verificado sin secretos en código).
+No hay variables de entorno obligatorias para compilar; por defecto el checkout despacha a `/api/rfq` (`@astrojs/cloudflare` `_worker.js`). En producción Cloudflare Pages se configuran las variables privadas `GSHEET_WEBHOOK_URL` y `RFQ_HMAC_SECRET`, más las opcionales públicas `PUBLIC_LEAD_INTAKE_URL`, `PUBLIC_GSC_VERIFICATION` y `PUBLIC_BING_VERIFICATION` (documentadas en `.env.example`, cero secretos en código).
 
 > **Post-Despliegue Buscadores:** Una vez en vivo el deploy en Cloudflare Pages, verifica en DNS Cloudflare (Google Search Console `sc-domain:smatminerals.com` + Bing Webmaster) y corre `npm run indexnow:push` para notificar el delta real (`data/seo/indexnow_last_submitted.json`) y registrar cobertura real en `data/seo/indexing_health_snapshot.json`.
 
@@ -64,7 +64,7 @@ Si deseas ejecutar cada etapa individualmente (en hosts de 8 GB RAM usar `-j 1` 
 tsc --noEmit                                  # esperado: 0 errors
 npx astro check                               # esperado: 0 errors
 npx astro build                               # genera dist/
-npm test                                      # esperado: 100% PASS
+npm test                                      # esperado: 100% PASS (16 suites)
 npm run gate                                  # esperado: 11/11 PASS
 cargo test --manifest-path crates/smat-gate/Cargo.toml -j 1 -- --test-threads=1
 npm run preview                               # revisión visual en http://localhost:4321
@@ -101,8 +101,9 @@ git push origin main
 | Dominio personalizado | `smatminerals.com` |
 
 Archivos que Cloudflare lee automáticamente desde `dist/`:
-- `_headers` → seguridad (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+- `_headers` → seguridad (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `/api/* Cache-Control: no-store`).
 - `_redirects` → `579` redirecciones 301 compiladas desde `data/redirects.csv` hacia URLs canónicas ES/EN (rescate 1-hop de las 20 rutas espejo retiradas en V7.0).
+- `_worker.js` + `_routes.json` → endpoint edge `/api/rfq` (`POST /api/rfq`) sin afectar el servicio CDN de los archivos estáticos.
 
 ---
 
@@ -119,6 +120,9 @@ foreach ($p in "/", "/cotizar/", "/bombeo/", "/catalogo/", "/productos/lote-hume
 foreach ($r in "/catalogo/d4147a05/", "/en/catalog/d4147a05/") {
   "301 {0} -> {1}" -f $r, (curl.exe -s -o NUL -w "%{http_code}" "https://smatminerals.com$r")
 }
+# 3. Verificación Edge API `/api/rfq` (GET debe devolver 405, honeypot POST -> 403, inválido -> 400)
+curl.exe -s -o NUL -w "GET /api/rfq -> %{http_code}\n" "https://smatminerals.com/api/rfq"
+curl.exe -s -X POST -H "Content-Type: application/json" -d '{"website":"spam"}' -o NUL -w "POST honeypot /api/rfq -> %{http_code}\n" "https://smatminerals.com/api/rfq"
 ```
 
 > **Compuerta v10.1 (`smat-gate` Gate 12 + `tests/v101_ssot_projection_buybox_and_a11y.test.mjs`):**  

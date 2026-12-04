@@ -2787,7 +2787,7 @@
         "INOX304": true
       }
     },
-    "purchase_mode": "fixed_unit",
+    "purchase_mode": "configurable",
     "image_origin": "durango_real",
     "human_verified_by": "pendiente_don_guillermo"
   },

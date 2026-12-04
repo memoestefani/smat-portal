@@ -117,9 +117,11 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.ok(tableSrc.includes('data-pdp-bridge-cta') && assemblySrc.includes('data-pdp-bridge-cta'));
 
     const solarCss = readSiteFile('src/styles/productSlugSolar.css');
-    assert.match(solarCss, /\.smat-slug-specs-compact\s*\{[\s\S]*order:\s*1/, 'V26: A·B·C y Metalurgia móvil deben ir antes del CTA (order: 1 <= 56px)');
+    assert.match(solarCss, /\.smat-slug-specs-compact\s*\{[\s\S]*order:\s*1/, 'V26: A·B·C y Metalurgia móvil deben ir antes del CTA (order: 1)');
+    assert.equal(solarCss.includes('max-height: 40px'), false, 'V27-A13: .smat-slug-specs-compact no debe recortarse a max-height: 40px');
     assert.equal(/\.smat-slug-specs-compact\s*\{[\s\S]*order:\s*5/.test(solarCss), false, 'Prohibido order: 5 debajo del CTA en móvil');
     assert.ok(solarCss.includes('.smat-pdp-calc-dialog[open]'), 'Calculador PDP debe ser visible en modal responsive móvil');
+    assert.ok(buybox.includes('data-pdp-vertical={skuVertical}'), 'V27-A13: ProductBuyBox debe exponer data-pdp-vertical');
 
     const buyCtrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
     assert.ok(buyCtrlSrc.includes('baseEconAnchorText'), 'Toggle Lote 5-5-4 -> Pieza suelta debe restaurar econAnchor');

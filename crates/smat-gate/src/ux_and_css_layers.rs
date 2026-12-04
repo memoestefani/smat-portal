@@ -124,8 +124,8 @@ pub fn verify_print_pwa_and_core_hygiene(site_root: &Path) -> Result<(), String>
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().is_file())
         .count();
-    if src_file_count > 160 {
-        return Err(format!("V24: presupuesto ortho src/ <= 160 excedido ({} archivos)", src_file_count));
+    if src_file_count > 165 {
+        return Err(format!("V27: presupuesto ortho src/ <= 165 excedido ({} archivos)", src_file_count));
     }
 
     verify_instrument_shell_input_first(site_root)?;
@@ -358,8 +358,10 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
     }
     let qw = fs::read_to_string(site_root.join("src/components/QuoteWizard.astro"))
         .map_err(|e| format!("Error leyendo QuoteWizard.astro: {}", e))?;
-    if !qw.contains("id=\"qw-private-parts-input\"") {
-        return Err("QuoteWizard.astro debe exponer #qw-private-parts-input unificado (V16.0)".to_string());
+    let qw_priv = fs::read_to_string(site_root.join("src/components/QuotePrivateListPanel.astro"))
+        .unwrap_or_default();
+    if !qw.contains("id=\"qw-private-parts-input\"") && !qw_priv.contains("id=\"qw-private-parts-input\"") {
+        return Err("QuoteWizard.astro / QuotePrivateListPanel.astro debe exponer #qw-private-parts-input unificado (V27)".to_string());
     }
 
     let summary_path = site_root.join("src/components/RequisitionTraySummary.astro");

@@ -29,6 +29,11 @@ import { normalizeLegacyCheckoutQuery } from '../src/scripts/urlContextAndPartCo
 import { buildAcuseViewModel, formatAcuseTrayRowHtml } from '../src/scripts/acuseProjectionHelpers.js';
 import { dispatchLeadWebhookAsync } from '../src/scripts/leadWebhookTransport.js';
 import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
+import {
+  CATALOG_PAGE_SIZE,
+  buildCanonicalCatalogQuery,
+  computeCatalogBimodalPagination,
+} from '../src/scripts/catalogFacetedViewModel.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_ROOT = path.resolve(__dirname, '..');
@@ -80,11 +85,13 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(omniboxSrc.includes('data-omnibox-sticky-private'));
   });
 
-  it('P1-S2: PDP Buy Box carga slurryEngine lazy via dynamic import y bloquea SiC en 8x6', () => {
+  it('P1-S2: PDP Buy Box carga pdpDomainCalculators + slurryEngine lazy via dynamic import y bloquea SiC en 8x6', () => {
     const ctrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
     const loaderSrc = readSiteFile('src/scripts/pdpDomainCalculatorLoader.js');
+    const calcEnginesSrc = readSiteFile('src/scripts/pdpDomainCalculators.js');
     assert.ok(ctrlSrc.includes('pdpDomainCalculatorLoader.js'));
-    assert.match(loaderSrc, /await import\(['"]\.\/slurryEngine\.js['"]\)/);
+    assert.match(loaderSrc, /await import\(['"]\.\/pdpDomainCalculators\.js['"]\)/);
+    assert.match(calcEnginesSrc, /import\(['"]\.\/slurryEngine\.js['"]\)/);
     const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
     const proj = resolveVariantProjection(imp, '8x6', 'SiC', 'es');
@@ -199,15 +206,15 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     const shareUrl = buildShareableRfqUrl({ lang: 'en' });
     assert.ok(shareUrl.includes('/en/quote/'));
     assert.ok(shareUrl.includes('rfq_v3='));
-    for (const rel of [
-      'src/components/islands/PumpingHubIsland.astro',
-      'src/components/islands/CycloneScreenIsland.astro',
-      'src/components/islands/FiltrationCalculatorIsland.astro',
-      'src/components/islands/ProcessControlIsland.astro',
+    for (const [rel, areaId] of [
+      ['src/components/islands/PumpingHubIsland.astro', 'bombeo'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'clasificacion'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'filtracion'],
+      ['src/components/islands/ProcessControlIsland.astro', 'control'],
     ]) {
       const isl = readSiteFile(rel);
-      assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% SKUs del vertical sin slice(0,4)`);
-      assert.ok(isl.includes('<ProductStorefrontCard'), `${rel} mantiene vitrina ProductStorefrontCard`);
+      assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% sin slice(0,4)`);
+      assert.ok(isl.includes(`data-vertical-catalog-anchor="${areaId}"`), `${rel} mantiene ancla física hacia catálogo ?area=${areaId}`);
     }
   });
 
@@ -276,5 +283,28 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(cos.includes('Modalidad de compra:'));
     const hdr = readSiteFile('src/components/Header.astro');
     assert.ok(hdr.includes('WhatsApp Ventas / Ingeniería:'));
+    assert.ok(hdr.includes('id="header-areas-btn"') && hdr.includes('<button'), 'Header Desktop debe usar <button> accesible para Áreas de Planta');
+  });
+
+  it('V27-B01: Paginación bimodal (umbral 36) y query canónica omite defaults sobre 23 SKUs y fixture escalado 250 SKUs', () => {
+    assert.equal(CATALOG_PAGE_SIZE, 36);
+    const smallCatalog = Array.from({ length: 23 }, (_, i) => ({ id: `SMAT-${i + 1}` }));
+    const openPage = computeCatalogBimodalPagination({ totalItems: smallCatalog.length, page: 1 });
+    assert.equal(openPage.isPaginated, false);
+    assert.equal(openPage.startIndex, 0);
+    assert.equal(openPage.endIndex, 23);
+
+    const largeCatalog250 = Array.from({ length: 250 }, (_, i) => ({ id: `SMAT-SCALE-${i + 1}` }));
+    const page1 = computeCatalogBimodalPagination({ totalItems: largeCatalog250.length, page: 1 });
+    assert.equal(page1.isPaginated, true);
+    assert.equal(page1.totalPages, 7);
+    assert.equal(page1.endIndex - page1.startIndex, 36);
+    const pageClamped = computeCatalogBimodalPagination({ totalItems: largeCatalog250.length, page: 99 });
+    assert.equal(pageClamped.currentPage, 7);
+    assert.equal(pageClamped.startIndex, 216);
+    assert.equal(pageClamped.endIndex, 250);
+
+    assert.equal(buildCanonicalCatalogQuery({ area: 'all', q: '', avail: 'all', sort: 'relevance', page: 1 }), '');
+    assert.equal(buildCanonicalCatalogQuery({ area: 'bombeo', q: 'cr27', avail: 'all', sort: 'relevance', page: 3 }), '?area=bombeo&q=cr27&pagina=3');
   });
 });

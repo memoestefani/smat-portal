@@ -9,6 +9,7 @@ import {
   validateMediaGallerySpec
 } from '../tools/media_hygiene_guard.mjs';
 import { evaluateDomainCalcRecommendation, isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
+import { evaluatePdpDomainCalculationAsync } from '../src/scripts/pdpDomainCalculators.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,15 +40,44 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
 
     const buyCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpBuyBoxController.js'), 'utf8');
     const calcLoader = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpDomainCalculatorLoader.js'), 'utf8');
+    const calcEngines = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpDomainCalculators.js'), 'utf8');
     assert.match(buyCtrl, /pdpDomainCalculatorLoader\.js/, 'Despacho de calculador extraído a pdpDomainCalculatorLoader');
     assert.equal(buyCtrl.includes('data-slug-workbench-btn'), false, 'Selector muerto data-slug-workbench-btn purgado');
-    assert.match(calcLoader, /await import\(['"]\.\/slurryEngine\.js['"]\)/, 'Calculador bombeo debe cargarse lazy via dynamic import');
+    assert.match(calcLoader, /await import\(['"]\.\/pdpDomainCalculators\.js['"]\)/, 'Calculador PDP carga módulos de cálculo de forma lazy');
+    assert.match(calcEngines, /import\(['"]\.\/slurryEngine\.js['"]\)/, 'pdpDomainCalculators debe cargar slurryEngine via dynamic import');
+    assert.equal(calcLoader.includes('VERTICAL_HUB_LINKS'), false, 'Calculador modal V27 no debe mostrar exit links fuera de compra');
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-LAB-FILTRO-BATCH', purchase_mode: 'fixed_unit' }), true);
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-CRUSH-JAW-CONE', purchase_mode: 'engineering_rfq' }), true);
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-PUMP-IMP-AH', purchase_mode: 'configurable' }, 5), false);
     const filtRec = evaluateDomainCalcRecommendation({ vertical: 'filtracion', pH: 3.0, pressureBar: 10, lang: 'es' });
     assert.notEqual(filtRec.material, 'A49', 'Filtración con pH ácido nunca debe recomendar hierro blanco A49');
     assert.equal(calcLoader.includes('SMAT-LAB-MARCY-1000'), true, 'SKUs de unidad fija omiten diálogo global');
+  });
+
+  it('V27-A12/A14: evaluatePdpDomainCalculationAsync evalúa 5 verticales reales y ogImage dinámico', async () => {
+    const pumpRec = await evaluatePdpDomainCalculationAsync({
+      vertical: 'bombeo',
+      flowM3H: 220,
+      cwPct: 45,
+      d80Um: 250,
+      pH: 7.5,
+      availableSizes: ['3x2', '4x3', '6x4', '8x6'],
+      availableMaterials: ['A05', 'R55', 'A49'],
+      lang: 'es',
+    });
+    assert.equal(pumpRec.series, '6x4');
+    assert.ok(['A05', 'R55', 'A49'].includes(pumpRec.material));
+    const filtAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'filtracion', pressureBar: 14, pH: 3.2, availableMaterials: ['PP', 'PVDF'] });
+    assert.equal(filtAsync.material, 'PP');
+    const flotAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'flotacion', flowM3H: 180, d80Um: 240, availableMaterials: ['U01', 'R55'] });
+    assert.equal(flotAsync.material, 'U01');
+    const classAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'clasificacion', d80Um: 106, cwPct: 50, sg: 2.7, availableMaterials: ['U01', 'A05'] });
+    assert.equal(classAsync.material, 'U01');
+
+    const pdpEs = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/productos/[slug].astro'), 'utf8');
+    const pdpEn = fs.readFileSync(path.join(SITE_ROOT, 'src/pages/en/products/[slug].astro'), 'utf8');
+    assert.ok(pdpEs.includes('ogImage={primaryProductImage}'));
+    assert.ok(pdpEn.includes('ogImage={primaryProductImage}'));
   });
 
   it('quick_checkout_Catalog.json y media_gallery_spec.json cumplen contrato V16 sin logos OEM ni flyers', () => {

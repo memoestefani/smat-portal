@@ -35,20 +35,21 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     assert.ok(bridgeSrc.includes('verticalCalculatedKitResolver.js'));
   });
 
-  it('B02/B03: All 5 vertical islands place ProductStorefrontCard shelf BEFORE engineering calculator', () => {
+  it('B02/B03: All 5 vertical islands place compact catalog visual anchor BEFORE engineering calculator without duplicate card grids', () => {
     const verticalChecks = [
-      ['src/components/islands/PumpingHubIsland.astro', '<ProductStorefrontCard', '<PumpingAssistantStratum2'],
-      ['src/components/islands/CycloneScreenIsland.astro', '<ProductStorefrontCard', 'marcy-3cup-cyclone-calculator'],
-      ['src/components/islands/FlotationCalculatorIsland.astro', '<ProductStorefrontCard', 'flot-sim-accordion'],
-      ['src/components/islands/FiltrationCalculatorIsland.astro', '<ProductStorefrontCard', 'filt-sim-accordion'],
-      ['src/components/islands/ProcessControlIsland.astro', '<ProductStorefrontCard', 'met-sim-accordion'],
+      ['src/components/islands/PumpingHubIsland.astro', 'data-vertical-catalog-anchor="bombeo"', '<PumpingAssistantStratum2'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'data-vertical-catalog-anchor="clasificacion"', 'marcy-3cup-cyclone-calculator'],
+      ['src/components/islands/FlotationCalculatorIsland.astro', 'data-vertical-catalog-anchor="flotacion"', 'flot-sim-accordion'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'data-vertical-catalog-anchor="filtracion"', 'filt-sim-accordion'],
+      ['src/components/islands/ProcessControlIsland.astro', 'data-vertical-catalog-anchor="control"', 'met-sim-accordion'],
     ];
-    for (const [rel, cardToken, calcToken] of verticalChecks) {
+    for (const [rel, anchorToken, calcToken] of verticalChecks) {
       const src = readSiteFile(rel);
-      const cardIdx = src.indexOf(cardToken);
+      const anchorIdx = src.indexOf(anchorToken);
       const calcIdx = src.indexOf(calcToken);
-      assert.ok(cardIdx > 0 && calcIdx > 0, `${rel} must contain both ${cardToken} and ${calcToken}`);
-      assert.ok(cardIdx < calcIdx, `${rel} must render ProductStorefrontCard BEFORE calculator (${cardIdx} < ${calcIdx})`);
+      assert.ok(anchorIdx > 0 && calcIdx > 0, `${rel} must contain both ${anchorToken} and ${calcToken}`);
+      assert.ok(anchorIdx < calcIdx, `${rel} must render catalog visual anchor BEFORE calculator (${anchorIdx} < ${calcIdx})`);
+      assert.equal(src.includes('<ProductStorefrontCard'), false, `${rel} must not duplicate ProductStorefrontCard grids outside Catalog`);
     }
 
     const filtCore = readSiteFile('src/components/cores/FiltrationCore.astro');
@@ -98,7 +99,7 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
       assert.equal(src.includes('RfqSkus'), false, `${name} no debe conservar arrays muertos *RfqSkus`);
       assert.equal(src.includes('?avenida='), false, `${name} no debe exponer enlaces circulares hacia Catálogo`);
     }
-    assert.ok(filtIsland.includes('smat-sf-grid--3cols'), 'Filtración debe usar grid exacto de 3 columnas en desktop');
+    assert.ok(filtIsland.includes('data-vertical-catalog-anchor="filtracion"'), 'Filtración usa enlace compacto a /catalogo/?area=filtracion');
     const homeSrcV26 = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.equal(homeSrcV26.includes('smat-home-hero-thumbs'), false, 'Portada V26 elimina miniaturas aplastadas de 64px');
     const storefrontCss = readSiteFile('src/styles/storefront-layout.css');

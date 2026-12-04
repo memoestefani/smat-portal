@@ -19,6 +19,10 @@ const primaryHref = primarySku
   : '';
 const skuSizes: string[] = Array.isArray(primarySku?.variant_matrix?.sizes) ? primarySku.variant_matrix.sizes : [];
 const isMultiSize = skuSizes.length > 1;
+const diagMat = String(primarySku?.default_material || item?.recommendedMaterial || 'A05');
+const diagDetailHref = primaryHref
+  ? `${primaryHref}?mat=${encodeURIComponent(diagMat)}&${isEs ? 'origen=diagnostico' : 'source=diagnostics'}#slug-size-select`
+  : '';
 const defaultDiagSize = String(primarySku?.variant_matrix?.default_size || skuSizes[0] || '');
 const defaultDiagMass = defaultDiagSize && primarySku?.variant_matrix?.mass_by_size_kg?.[defaultDiagSize]
   ? String(primarySku.variant_matrix.mass_by_size_kg[defaultDiagSize])
@@ -136,7 +140,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
             >
               {isEs ? '+ Agregar directo' : '+ Quick add'}
             </button>
-            <a href={`${primaryHref}#slug-size-select`} class="btn smat-nav-cta btn-sm">
+            <a href={diagDetailHref} class="btn smat-nav-cta btn-sm">
               {isEs ? 'Ver ficha →' : 'View spec →'}
             </a>
           </div>
@@ -150,14 +154,15 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
               data-tray-title={isEs ? primarySku.title_es : primarySku.title_en}
               data-sku-series={defaultDiagSize}
               data-sku-size={defaultDiagSize}
-              data-tray-material={primarySku.default_material || item.recommendedMaterial}
+              data-sku-material={diagMat}
+              data-tray-material={diagMat}
               data-sku-mass={defaultDiagMass}
               data-tray-circuit="diagnostico"
               data-tray-source="diagnostics_hub"
             >
               {isEs ? '+ Agregar directo' : '+ Quick add'}
             </button>
-            <a href={primaryHref} class="btn smat-nav-cta btn-sm">
+            <a href={diagDetailHref} class="btn smat-nav-cta btn-sm">
               {isEs ? 'Ver ficha →' : 'View spec →'}
             </a>
           </div>

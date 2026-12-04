@@ -142,7 +142,8 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('con fotos'), false);
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('photo catalog'), false);
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').toLowerCase().includes('bajo plano'));
-    assert.ok(readSiteFile('src/components/islands/FlotationCalculatorIsland.astro').includes("layout={flotationSkus.length <= 2 ? 'horizontal' : 'vertical'}"));
+    const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
+    assert.ok(flotSrc.includes('data-vertical-catalog-anchor="flotacion"') && flotSrc.includes('/catalogo/?area=flotacion'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
@@ -173,5 +174,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
       const signoffs = fs.readdirSync(cacheDir).filter((f) => f.includes('photo_signoff'));
       assert.equal(signoffs.length, 0, 'No deben persistir archivos temporales photo_signoff en .cache/');
     }
+    assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/components/BuyBoxTradeInPanel.astro')), 'V27-A13: panel Trade-In extraído');
+    assert.ok(readSiteFile('src/components/ProductBuyBox.astro').includes('data-pdp-vertical={skuVertical}'));
   });
 });

@@ -164,3 +164,53 @@ export function buildCatalogFacetedViewModel(_options = {}) {
     seriesRows,
   };
 }
+
+export const CATALOG_PAGE_SIZE = 36;
+
+/**
+ * Bimodal pagination: open Gestalt grid when `totalItems <= pageSize` (default 36),
+ * deterministic slice window when `totalItems > pageSize`.
+ * @param {{ totalItems?: number, page?: number, pageSize?: number }} [opts]
+ */
+export function computeCatalogBimodalPagination({ totalItems = 0, page = 1, pageSize = CATALOG_PAGE_SIZE } = {}) {
+  const safeTotal = Math.max(0, Math.floor(Number(totalItems) || 0));
+  const safeSize = Math.max(1, Math.floor(Number(pageSize) || CATALOG_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(safeTotal / safeSize));
+  const currentPage = Math.max(1, Math.min(totalPages, Math.floor(Number(page) || 1)));
+  const isPaginated = safeTotal > safeSize;
+  const startIndex = isPaginated ? (currentPage - 1) * safeSize : 0;
+  const endIndex = isPaginated ? Math.min(safeTotal, currentPage * safeSize) : safeTotal;
+  return {
+    totalItems: safeTotal,
+    pageSize: safeSize,
+    totalPages,
+    currentPage,
+    isPaginated,
+    startIndex,
+    endIndex,
+    hasNext: currentPage < totalPages,
+    hasPrev: currentPage > 1,
+  };
+}
+
+/**
+ * Builds canonical catalog URL search string omitting default values (`all`, `''`, `relevance`, `page <= 1`).
+ * @param {{ area?: string, q?: string, avail?: string, sort?: string, page?: number }} [params]
+ * @returns {string}
+ */
+export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', sort = 'relevance', page = 1 } = {}) {
+  const sp = new URLSearchParams();
+  const cleanArea = String(area || 'all').trim().toLowerCase();
+  const cleanQ = String(q || '').trim();
+  const cleanAvail = String(avail || 'all').trim().toLowerCase();
+  const cleanSort = String(sort || 'relevance').trim().toLowerCase();
+  const cleanPage = Math.max(1, Math.floor(Number(page) || 1));
+
+  if (cleanArea && cleanArea !== 'all') sp.set('area', cleanArea);
+  if (cleanQ) sp.set('q', cleanQ);
+  if (cleanAvail && cleanAvail !== 'all') sp.set('disponibilidad', cleanAvail);
+  if (cleanSort && cleanSort !== 'relevance') sp.set('orden', cleanSort);
+  if (cleanPage > 1) sp.set('pagina', String(cleanPage));
+  const qs = sp.toString();
+  return qs ? `?${qs}` : '';
+}

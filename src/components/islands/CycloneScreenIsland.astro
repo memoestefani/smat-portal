@@ -9,9 +9,8 @@
 import CycloneScreenCore from '../cores/CycloneScreenCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
-import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
-import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
+import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -22,7 +21,8 @@ const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const cyclonePublicSkus = getVerticalCatalogSubset('clasificacion');
+const areaLabel = getCanonicalPlantAreaLabel('clasificacion', locale);
+const areaCatalogHref = isEs ? '/catalogo/?area=clasificacion' : '/en/catalog/?area=clasificacion';
 ---
 
 {showVerticalShell && (
@@ -36,18 +36,28 @@ const cyclonePublicSkus = getVerticalCatalogSubset('clasificacion');
       compact={true}
     />
     <div class="container">
-      <section class="smat-mb-md" aria-label={isEs ? 'Equipos de trituración, molienda y clasificación' : 'Crushing, grinding and classification products'}>
-        <div class="smat-flex-between smat-mb-sm">
-          <h2 class="smat-section-title">
-            {isEs ? 'Selección directa: quijadas, corazas e hidrociclones' : 'Direct selection: crushers, mill liners and hydrocyclones'}
-          </h2>
+      <div class="smat-vertical-anchor-bar smat-mb-md" data-vertical-catalog-anchor="clasificacion">
+        <img
+          src="/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp"
+          alt={areaLabel}
+          width="640"
+          height="480"
+          loading="eager"
+          decoding="async"
+          class="smat-vertical-anchor-thumb"
+        />
+        <div class="smat-vertical-anchor-copy">
+          <strong>{areaLabel}</strong>
+          <p>
+            {isEs
+              ? 'Hidrociclones D6–D20, boquillas SiC, mallas de uretano TH48-30 y placas de trituración listos en el catálogo.'
+              : 'D6–D20 hydrocyclones, SiC spigots, TH48-30 urethane screens, and crusher jaw plates available in catalog.'}
+          </p>
         </div>
-        <div class="smat-sf-grid">
-          {cyclonePublicSkus.map((sku, idx) => (
-            <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
-          ))}
-        </div>
-      </section>
+        <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="clasificacion">
+          {isEs ? 'Ver catálogo de Clasificación →' : 'Browse Classification catalog →'}
+        </a>
+      </div>
 
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
         <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">

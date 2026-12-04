@@ -177,7 +177,8 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
   it('Recorrido 7 (V26 A15-A16): Roles telefónicos en company.json, .diag-pill unificado en @layer y count humano vacío', () => {
     const company = JSON.parse(readSiteFile('data/company.json'));
     assert.ok(company.contact.whatsapp.label_es.includes('WhatsApp'));
-    assert.ok(company.contact.phones[0].label_es.includes('Oficina Durango'));
+    assert.ok(company.contact.phones[0].label_es.includes('Oficina') && company.contact.phones[0].secondary === false);
+    assert.equal(company.contact.phones[1].secondary, true);
 
     const sfLayout = readSiteFile('src/styles/storefront-layout.css');
     assert.ok(sfLayout.includes('--smat-diag-pill-radius'));

@@ -175,28 +175,6 @@ function purgeLegacyKeys(ls, ss) {
 
 /**
  * @param {Partial<ReturnType<typeof createDefaultSession>> | null} [session=null]
- * @param {string} [urlSearch='']
- * @returns {boolean}
- */
-export function isCommittedCartActive(session = null, urlSearch = '') {
-  const s = /** @type {Record<string, any>} */ (session || loadRfqSession());
-  if (Array.isArray(s?.items) && s.items.length > 0) return true;
-  if (Array.isArray(s?.privatePartList) && s.privatePartList.length > 0) return true;
-
-  const raw = String(urlSearch || '');
-  if (raw) {
-    const params = new URLSearchParams(raw.startsWith('?') ? raw.slice(1) : raw);
-    if (['sku', 'tray', 'rfq_v3', 'private_code', 'privateList'].some((k) => Boolean(String(params.get(k) || '').trim()))) {
-      return true;
-    }
-  }
-
-  const snaps = s?.stationSnapshots && typeof s.stationSnapshots === 'object' ? s.stationSnapshots : {};
-  return Object.entries(snaps).some(([k, snap]) => k !== 'outbox' && snap && typeof snap === 'object' && snap.committedToQuote === true);
-}
-
-/**
- * @param {Partial<ReturnType<typeof createDefaultSession>> | null} [session=null]
  * @returns {'EMPTY' | 'DRAFT' | 'VERIFIED'}
  */
 export function deriveSessionLifecycleState(session = null) {

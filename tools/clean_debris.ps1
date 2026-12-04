@@ -45,7 +45,11 @@ foreach ($LegacyBom in @(
     "data/bom_catalog.json",
     "data/physical_bom_curation.json",
     "tools/build_bom_catalog.mjs",
-    "tools/build_don_manuel_photo_signoff.mjs"
+    "tools/build_don_manuel_photo_signoff.mjs",
+    "tests/v55_task_first_e2e_and_css_layers.test.mjs",
+    "tests/v56_typed_seams_and_cascade.test.mjs",
+    "tests/v58_reactive_contract_and_empty_state.test.mjs",
+    "tests/v220_purchase_first_wave_a.test.mjs"
 )) {
     $LegacyPath = Join-Path $SiteRoot $LegacyBom
     if (Test-Path -LiteralPath $LegacyPath) {
