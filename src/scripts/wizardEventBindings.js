@@ -2,7 +2,8 @@
 /**
  * wizardEventBindings.js
  * ---------------------------------------------------------------------------
- * Enlaces DOM de Checkout B2B, FastLane BOM Parser y Memos Trans-Ruta (`SLICE-V56-02`).
+ * Enlaces DOM de Checkout B2B, FastLane BOM Parser y Memos Trans-Ruta (V25).
+ * Podado de modales/exportaciones heredadas de LiveEngineeringDossier.
  */
 
 import { parseBomPasteInput } from './bomPasteParser.js';
@@ -19,7 +20,6 @@ import {
   renderMiningPresetTelemetry,
   resolveMiningUnitPulpPreset,
 } from './wizardMiningAndCodeDecoder.js';
-import { buildCmuPrioritySubjectLine, getTrayState } from './requisitionTrayBus.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
 import {
   buildShareableRfqUrl,
@@ -35,17 +35,7 @@ import {
 } from './rfqSessionStore.js';
 import { RFQ_SHARE_MAX_CHARS } from './rfqShareCodec.js';
 import { bindDomainSchemaRoot } from './schemaRuntimeBinder.js';
-import {
-  buildAcuseUrlParams,
-  buildCanonicalEngineeringSnapshot,
-  formatMailtoUrl,
-  formatSapPlaintext,
-  formatSapTsv,
-  formatWhatsappUrl,
-  normalizeCircuitSerie,
-  normalizeMaterialKey,
-} from './workbenchBus.js';
-import { flashInk, projectAttachedStationSnapshots, switchDossierTabView } from './wizardDossierProjector.js';
+import { normalizeCircuitSerie, normalizeMaterialKey } from './workbenchBus.js';
 
 /**
  * Recolecta referencias DOM exclusivas del Checkout /cotizar/.
@@ -56,7 +46,9 @@ export function collectWizardDomRefs(doc) {
   if (!doc) return {};
   const byId = (id) => doc.getElementById(id);
   return {
+    doc,
     container: byId('rfq'),
+    formEl: byId('qw-checkout-form'),
     btnOpex: byId('btn-intent-opex'),
     btnCapex: byId('btn-intent-capex'),
     inputDetails: byId('wb-details'),
@@ -76,22 +68,9 @@ export function collectWizardDomRefs(doc) {
     bomApplyBtn: byId('fastlane-bom-apply-btn'),
     bomFeedback: byId('fastlane-bom-feedback'),
     btnShareLink: byId('btn-share-purchasing-link'),
-    btnShareDossier: byId('btn-share-purchasing-link-dossier'),
     shareFeedback: byId('share-purchasing-feedback'),
-    tabBtnMaint: byId('tab-btn-maint'),
-    tabBtnSap: byId('tab-btn-sap'),
-    paneMaint: byId('pane-maint'),
-    paneSap: byId('pane-sap'),
-    sapJustificationText: byId('sap-justification-text'),
     liveFolio: byId('live-folio'),
-    liveSmatCode: byId('live-smat-code'),
-    livePriorityTag: byId('live-priority-tag'),
-    liveClientRefBox: byId('live-client-ref-box'),
-    liveClientRefText: byId('live-client-ref-text'),
     wbToast: byId('wb-toast'),
-    drawerOverlay: byId('drawer-overlay'),
-    drawerMount: byId('drawer-dossier-mount'),
-    qualityModal: byId('quality-report-modal'),
   };
 }
 
@@ -141,7 +120,7 @@ function hydrateCheckoutDomFromSession(doc, dom, session, isEs) {
       el.value = contact[key];
     }
   }
-  if (dom.erpDestination && contact.destination && !isFieldUserDirty('destination', session)) {
+  if (dom.erpDestination && contact.destination && contact.destination !== 'warehouse_durango_pickup' && !isFieldUserDirty('destination', session)) {
     dom.erpDestination.value = contact.destination;
   }
   const grpId = session.plantContext?.miningGroupId;
@@ -222,11 +201,13 @@ export function bindAllWizardEventListeners(ctx = {}) {
     ['clientRef', dom.inputClientRef],
     ['details', dom.inputDetails],
   ]).forEach(([key, el]) => {
-    el?.addEventListener('input', () => persistContact(key));
+    el?.addEventListener('input', () => {
+      el?.removeAttribute?.('aria-invalid');
+      persistContact(key);
+    });
   });
 
   dom.inputDest?.addEventListener('change', () => persistContact('logisticsMode'));
-  dom.erpQuantity?.addEventListener('input', () => actions.updateDossier?.());
 
   dom.inputEmail?.addEventListener('blur', () => {
     const email = dom.inputEmail?.value.trim() || '';
@@ -300,51 +281,15 @@ export function bindAllWizardEventListeners(ctx = {}) {
     actions.updateDossier?.();
   });
 
-  const updateFastLaneBomSummary = () => {
-    const sumBox = dom.doc?.getElementById?.('fastlane-bom-summary');
-    if (!sumBox) return;
-    const rawNow = String(dom.bomInput?.value || '').trim();
-    if (!rawNow) {
-      sumBox.textContent = '';
-      if (sumBox.dataset) {
-        sumBox.dataset.matchedCount = '0';
-        sumBox.dataset.unmatchedCount = '0';
-      }
-      sumBox.classList?.add('hidden');
-      return;
-    }
-    const vm = buildBomPasteViewModel(parseBomPasteInput(rawNow), isEs ? 'es' : 'en');
-    sumBox.textContent = vm.badgeText;
-    if (sumBox.dataset) {
-      sumBox.dataset.matchedCount = String(vm.matchedCount);
-      sumBox.dataset.unmatchedCount = String(vm.unmatchedCount);
-    }
-    sumBox.classList?.remove('hidden');
-  };
-
-  dom.bomInput?.addEventListener('input', updateFastLaneBomSummary);
-  updateFastLaneBomSummary();
-
   dom.bomApplyBtn?.addEventListener('click', () => {
     const raw = String(dom.bomInput?.value || '').trim();
     if (raw.toUpperCase() === 'CLEAR') {
       clearRfqSession();
       removeSessionItem('');
-      updateFastLaneBomSummary();
       actions.updateDossier?.();
       return;
     }
     const parsed = parseBomPasteInput(raw);
-    const bomVm = buildBomPasteViewModel(parsed, isEs ? 'es' : 'en');
-    const sumBox = dom.doc?.getElementById?.('fastlane-bom-summary');
-    if (sumBox) {
-      sumBox.textContent = bomVm.badgeText;
-      if (sumBox.dataset) {
-        sumBox.dataset.matchedCount = String(bomVm.matchedCount);
-        sumBox.dataset.unmatchedCount = String(bomVm.unmatchedCount);
-      }
-      sumBox.classList?.remove('hidden');
-    }
     let addedCount = 0;
     for (const row of parsed.matched || []) {
       const cat = /** @type {Record<string, any> | null} */ (
@@ -354,84 +299,19 @@ export function bindAllWizardEventListeners(ctx = {}) {
       const nameEs = row.nameEs || cat?.title_es || cat?.role || row.skuId;
       const nameEn = row.nameEn || cat?.title_en || cat?.role || row.skuId;
       const circuit = row.circuit || cat?.vertical || cat?.circuit || 'bombeo';
-      addToRequisition({
-        id: row.skuId,
-        qty: row.qty,
-        nameEs,
-        nameEn,
-        circuit,
-      }, { openDrawer: false, doc });
-      upsertSessionItem({
-        id: row.skuId,
-        skuId: row.skuId,
-        atomicCode: row.atomicCode || row.skuId,
-        qty: row.qty,
-        nameEs,
-        nameEn,
-        circuit,
-      });
+      addToRequisition({ id: row.skuId, qty: row.qty, nameEs, nameEn, circuit }, { openDrawer: false, doc });
+      upsertSessionItem({ id: row.skuId, skuId: row.skuId, atomicCode: row.atomicCode || row.skuId, qty: row.qty, nameEs, nameEn, circuit });
       addedCount += 1;
     }
-    if (addedCount === 0 && raw) {
-      const decodedSingle = decodeSmatCode(raw, isEs ? 'es' : 'en');
-      if (decodedSingle) {
-        const singleId = String(decodedSingle.code || raw).toUpperCase();
-        addToRequisition({
-          id: singleId,
-          qty: 1,
-          nameEs: decodedSingle.atomic_label || decodedSingle.role || singleId,
-          nameEn: decodedSingle.atomic_label || decodedSingle.role || singleId,
-          circuit: decodedSingle.circuit || 'bombeo',
-        }, { openDrawer: false, doc });
-        upsertSessionItem({
-          id: singleId,
-          skuId: singleId,
-          atomicCode: decodedSingle.atomic_code || singleId,
-          qty: 1,
-          circuit: decodedSingle.circuit || 'bombeo',
-        });
-        addedCount = 1;
-      }
-    }
     if (dom.bomFeedback) {
-      const missCount = parsed.unmatched?.length || 0;
-      dom.bomFeedback.textContent = isEs
-        ? `${addedCount} partida(s) agregadas${missCount ? ` · ${missCount} referencia(s) como nota` : ''}.`
-        : `${addedCount} line(s) added${missCount ? ` · ${missCount} note ref(s)` : ''}.`;
+      const vm = buildBomPasteViewModel(parsed, isEs ? 'es' : 'en');
+      dom.bomFeedback.textContent = `${addedCount} ${isEs ? 'partida(s)' : 'line(s)'} · ${vm.badgeText}`;
       dom.bomFeedback.classList.remove('hidden');
     }
-    flashInk(dom.liveSmatCode);
     actions.updateDossier?.();
   });
 
-  const setWizardStep = (stepNum) => {
-    const cleanStep = ['1', '2', '3'].includes(String(stepNum)) ? String(stepNum) : '1';
-    doc.querySelectorAll('[data-qw-step-tab]').forEach((tab) => {
-      const on = tab.getAttribute('data-qw-step-tab') === cleanStep;
-      tab.classList?.toggle('is-active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    doc.querySelectorAll('[data-qw-step-section]').forEach((panel) => {
-      const on = panel.getAttribute('data-qw-step-section') === cleanStep;
-      panel.classList?.toggle('hidden', !on);
-      if (on) {
-        panel.removeAttribute('hidden');
-      } else {
-        panel.setAttribute('hidden', '');
-      }
-    });
-  };
-  doc.querySelectorAll?.('[data-qw-step-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => setWizardStep(btn.getAttribute('data-qw-step-tab')));
-  });
-  doc.querySelectorAll?.('[data-qw-next-step], [data-qw-prev-step]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const next = btn.getAttribute('data-qw-next-step') || btn.getAttribute('data-qw-prev-step');
-      if (next) setWizardStep(next);
-    });
-  });
-
-  const handleShareClick = () => {
+  dom.btnShareLink?.addEventListener('click', () => {
     const url = buildShareableRfqUrl({
       origin: win?.location?.origin || 'https://www.smatminerals.com',
       lang: isEs ? 'es' : 'en',
@@ -444,78 +324,9 @@ export function bindAllWizardEventListeners(ctx = {}) {
       dom.shareFeedback.classList.remove('hidden');
     }
     showToastFeedback(dom, isEs ? 'Enlace para Compras copiado.' : 'Purchasing link copied.');
-  };
-  dom.btnShareLink?.addEventListener('click', handleShareClick);
-  dom.btnShareDossier?.addEventListener('click', handleShareClick);
-
-  dom.tabBtnMaint?.addEventListener('click', () => switchDossierTabView('maint', dom));
-  dom.tabBtnSap?.addEventListener('click', () => switchDossierTabView('sap', dom));
-
-  const buildCurrentSnap = () => {
-    const trayQty = (getTrayState().items || []).reduce((acc, it) => acc + Math.max(1, Number(it?.qty || 1)), 0);
-    return buildCanonicalEngineeringSnapshot({
-      folio: dom.liveFolio?.textContent?.trim() || 'SMAT-2026-8810',
-      smat_code: dom.liveSmatCode?.textContent?.trim() || 'SMAT-PUMP-6X4-WETKIT',
-      contact_name: dom.inputName?.value.trim() || '',
-      company_name: dom.inputCompany?.value.trim() || '',
-      phone_number: dom.inputPhone?.value.trim() || '',
-      email_address: dom.inputEmail?.value.trim() || '',
-      delivery_destination: dom.erpDestination?.value.trim() || 'Durango',
-      placa_ref: dom.inputClientRef?.value.trim() || '',
-      quantity: Math.max(1, trayQty || 1),
-      logistics_mode: dom.inputDest?.value || 'retiro_durango',
-    });
-  };
-
-  doc.getElementById('wb-copy-btn')?.addEventListener('click', () => {
-    copyTextSafe(win, formatSapPlaintext(buildCurrentSnap()));
-    showToastFeedback(dom, isEs ? 'Especificación ERP/SAP copiada.' : 'ERP/SAP spec copied.');
-  });
-  const handleCopyTsv = () => {
-    copyTextSafe(win, formatSapTsv(buildCurrentSnap()));
-    showToastFeedback(dom, isEs ? 'Tabla TSV para SAP/Excel copiada.' : 'SAP/Excel TSV table copied.');
-  };
-  doc.getElementById('wb-copy-tsv-btn')?.addEventListener('click', handleCopyTsv);
-  doc.getElementById('wb-whatsapp-btn')?.addEventListener('click', () => {
-    const subj = buildCmuPrioritySubjectLine(getTrayState(), { cvPct: 45 });
-    const url = formatWhatsappUrl({ ...buildCurrentSnap(), subject_prefix: subj });
-    win?.open?.(url, '_blank', 'noopener,noreferrer');
-  });
-  doc.getElementById('wb-email-btn')?.addEventListener('click', () => {
-    const url = formatMailtoUrl(buildCurrentSnap());
-    if (win?.location) win.location.href = url;
-  });
-  doc.getElementById('wb-pdf-btn')?.addEventListener('click', () => {
-    const params = buildAcuseUrlParams(buildCurrentSnap());
-    const target = isEs ? `/acuse/${params}` : `/en/thank-you/${params}`;
-    if (win?.location) win.location.href = target;
-  });
-  doc.getElementById('btn-copy-justification')?.addEventListener('click', () => {
-    copyTextSafe(win, dom.sapJustificationText?.textContent || '');
-    showToastFeedback(dom, isEs ? 'Justificación copiada.' : 'Justification copied.');
   });
 
-  doc.getElementById('wb-cotejo-btn')?.addEventListener('click', () => {
-    dom.qualityModal?.classList.remove('hidden');
-    dom.qualityModal?.removeAttribute('hidden');
-  });
-  [doc.getElementById('btn-close-cotejo'), doc.getElementById('btn-close-cotejo-2')].forEach((b) => {
-    b?.addEventListener('click', () => {
-      dom.qualityModal?.classList.add('hidden');
-      dom.qualityModal?.setAttribute('hidden', '');
-    });
-  });
-  doc.getElementById('btn-open-drawer')?.addEventListener('click', () => {
-    dom.drawerOverlay?.classList.remove('hidden');
-    dom.drawerOverlay?.removeAttribute('hidden');
-  });
-  doc.getElementById('btn-close-drawer')?.addEventListener('click', () => {
-    dom.drawerOverlay?.classList.add('hidden');
-    dom.drawerOverlay?.setAttribute('hidden', '');
-  });
-
-  subscribeRfqSession((sess) => {
-    projectAttachedStationSnapshots(doc, sess, isEs);
+  subscribeRfqSession(() => {
     actions.updateDossier?.();
   });
   if (state.urlCtx?.material) state.normalizedMat = normalizeMaterialKey(state.urlCtx.material);

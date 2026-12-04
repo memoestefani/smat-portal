@@ -62,24 +62,11 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
               {isEs ? 'Ver todo laboratorio en Catálogo →' : 'View all lab in Catalog →'}
             </a>
           </div>
-          <div class="smat-sf-grid smat-vertical-shelf-1row">
-            {controlPublicSkus.slice(0, 4).map((sku, idx) => (
+          <div class="smat-sf-grid">
+            {controlPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
             ))}
           </div>
-          {controlPublicSkus.length > 4 && (
-            <p class="smat-vertical-overflow-links smat-mt-sm">
-              <span>{isEs ? 'Otros equipos de control en este circuito:' : 'More control instruments in this circuit:'}</span>{' '}
-              {controlPublicSkus.slice(4).map((sku, i) => (
-                <span class="smat-vertical-overflow-item">
-                  {i > 0 && <span aria-hidden="true"> · </span>}
-                  <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`} class="smat-inline-link">
-                    {isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)} →
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
           {controlRfqSkus.length > 0 && (
             <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos de laboratorio bajo cotización' : 'Laboratory equipment under direct quote'}>
               <summary class="wb-progressive-summary">
@@ -259,10 +246,11 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
     projectProcessControlMetrologyInvariants(document, lang, { marcy, gy, sieveStack });
 
     const quotePrefix = isEn ? '/en/quote/' : '/cotizar/';
+    const marcyPdpPath = isEn ? '/en/products/marcy-pulp-density-scale/' : '/productos/balanza-marcy/';
     const quoteCta = root.querySelector('#met-quote-cta') as HTMLAnchorElement | null;
     const pumpPrecalCta = root.querySelector('#met-pump-precal-cta') as HTMLAnchorElement | null;
     if (quoteCta) {
-      quoteCta.href = `${quotePrefix}?circuito=control_procesos&equipo=balanza_marcy&sg=${marcy.solidsSpecificGravity}&cw=${marcy.solidsWeightPercent}&rhop=${marcy.pulpDensityKgL}&p80=${canonical.targetP80Microns}&d95=${canonical.topSizeMm}&gy_kg=${gy.minDrySampleKg}&metrologia=${encodeURIComponent(metrologiaStr)}#rfq`;
+      quoteCta.href = `${marcyPdpPath}?serie=1000ml&mat=SS304&cw=${marcy.solidsWeightPercent}&p80=${canonical.targetP80Microns}&qty=1`;
     }
     if (pumpPrecalCta) {
       pumpPrecalCta.href = `${quotePrefix}?circuito=bombeo&flow=220&solids=${marcy.solidsWeightPercent}&d80=${canonical.targetP80Microns}&sg=${marcy.solidsSpecificGravity}&rhop=${marcy.pulpDensityKgL}&metrologia=${encodeURIComponent(metrologiaStr)}#rfq`;

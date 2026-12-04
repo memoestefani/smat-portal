@@ -41,8 +41,19 @@ import {
   buildVariantUrl,
   classifyFreightBand,
   normalizeUnitWeightKg,
+  resolveCatalogMassKg,
   summarizeCartMassAndFreight,
 } from '../src/scripts/cartLineResolver.js';
+import {
+  OUTBOX_STATUS,
+  canTransition,
+  isPendingOutboxStatus,
+  normalizeOutboxStatus,
+} from '../src/scripts/leadOutboxStateMachine.js';
+import {
+  generateDeterministicFolio,
+  validateOrderForCheckout,
+} from '../src/scripts/rfqOrderReducer.js';
 import { resolveCalculatedKitFromState } from '../src/scripts/verticalCalculatedKitResolver.js';
 import { addTrayItem, getTrayState, removeTrayItem, updateTrayItemQty } from '../src/scripts/requisitionTrayBus.js';
 
@@ -228,4 +239,32 @@ test('SLICE-V18A-09/10: cartLineResolver separa variantes por talla/material, pr
     assert.equal(src.includes('saveStationSnapshot('), false, `${relBridge} no debe escribir saveStationSnapshot pasivamente`);
     assert.ok(src.includes('saveEphemeralStationTelemetry('), `${relBridge} debe aislar telemetria pasiva en sessionStorage`);
   }
+});
+
+test('SLICE-V25-A02..A05: resolveCatalogMassKg, tradeInMode, folio FNV-1a, validateOrderForCheckout y OUTBOX_TRANSITIONS', () => {
+  installStorageStub();
+  clearRfqSession();
+
+  assert.equal(resolveCatalogMassKg('', { mass_kg: 245, variant_matrix: { mass_by_size_kg: { '6x4': 245 } } }, '6x4'), 245);
+  assert.equal(resolveCatalogMassKg('', { mass_kg: 245, variant_matrix: { mass_by_size_kg: { '8x6': 410 } } }, '8x6'), 410);
+
+  upsertSessionItem({ skuId: 'SMAT-PUMP-BRG-005M', size: '6x4', material: 'GGG40', tradeInMode: 'exchange', unitWeightKg: 117, qty: 1 });
+  savePrivatePartList(['E4147A05 x 2']);
+  const s = loadRfqSession();
+  assert.equal(s.items[0].tradeInMode, 'exchange');
+  assert.deepEqual(s.privatePartList, ['E4147A05 x 2']);
+
+  const f1 = generateDeterministicFolio({ items: s.items, privatePartList: s.privatePartList, email: 'a@mina.mx', company: 'Mina X' }, '2026-12-03T12:00:00Z');
+  const f2 = generateDeterministicFolio({ items: s.items, privatePartList: s.privatePartList, email: 'a@mina.mx', company: 'Mina X' }, '2026-12-03T12:00:00Z');
+  assert.ok(/^SMAT-20261203-[A-Z0-9]{4}$/.test(f1) && f1 === f2);
+
+  assert.equal(validateOrderForCheckout({ items: [], privatePartList: [] }).valid, false);
+  assert.equal(validateOrderForCheckout({ items: s.items, privatePartList: s.privatePartList, contact: { name: 'Ing. Ruiz', email: 'r@mina.mx', company: 'Unidad Minera', phone: '6181234567' } }).valid, true);
+
+  assert.equal(normalizeOutboxStatus('pending'), OUTBOX_STATUS.QUEUED);
+  assert.equal(normalizeOutboxStatus('sent'), OUTBOX_STATUS.DISPATCHED);
+  assert.equal(isPendingOutboxStatus('pending'), true);
+  assert.equal(isPendingOutboxStatus('SENT'), false);
+  assert.equal(canTransition(OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.DISPATCHED), true);
+  assert.equal(canTransition(OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.QUEUED), false);
 });

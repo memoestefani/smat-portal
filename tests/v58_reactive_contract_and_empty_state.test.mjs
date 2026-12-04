@@ -171,8 +171,8 @@ test('V58-G3: Runtime EMPTY Guard, bilingual roles/catalog, reactive ViewModels 
   assert.equal(catVmEn.bombeoPowerRange, undefined, 'INV-ERG-26: bombeoPowerRange no proyectado eliminado');
   assert.ok(catVmEn.totalCatalogSkusCount >= 23 && catVmEn.catalogIntegrity.valid);
 
-  const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
-  assert.equal(dossierSrc.includes("defaultPartSpecs.hardness || '≥ 650 HB"), false);
+  const summarySrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.equal(summarySrc.includes('40,000 USD'), false);
   const acuseCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseSheetController.js'), 'utf8');
   assert.equal(acuseCtrl.includes('isEmptyRequisition'), true);
   assert.ok(acuseCtrl.includes('hideEmptyGuide'));
@@ -202,8 +202,7 @@ test('V58-G4: Mobile Menu, 1-Screen Adaptive Checkout, Pumping Station 4 & SSOT 
   assert.equal(qwSrc.includes('id="qw-stepper-bar"'), false, 'QuoteWizard no debe mostrar barra muerta de 3 tabs');
   assert.ok(qwSrc.includes('id="qw-empty-state-card"') && qwSrc.includes('data-open-private-list="1"'));
   assert.ok(qwSrc.includes('wb-mining-unit-select') && qwSrc.includes('id="qw-private-parts-input"'));
-  const projSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js'), 'utf8');
-  assert.ok(projSrc.includes('data-remove-station-snapshot') && projSrc.includes('× Quitar'));
+  assert.ok(qwSrc.includes('id="attached-station-snapshots-list"'));
 
   const pumpingSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/PumpingAssistantStratum2.astro'), 'utf8');
   const pumpingCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pumpingStratum2Controller.js'), 'utf8');
@@ -228,10 +227,12 @@ test('V58-G4: Mobile Menu, 1-Screen Adaptive Checkout, Pumping Station 4 & SSOT 
     assert.ok(tagMatch, `${rel} debe declarar calculadora #${accId}`);
   }
 
-  const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
-  assert.equal(dossierSrc.includes('SMAT-PUMP-6X4-WETKIT'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar SKU sintético');
-  assert.equal(dossierSrc.includes('Kit Extremo Húmedo Completo'), false, 'LiveEngineeringDossier SSR vacío no debe inyectar ficha sintética');
-  assert.equal(dossierSrc.includes('wb-whatsapp-btn'), false, 'D06: LiveEngineeringDossier no debe duplicar WhatsApp sobre #stage-3');
+  const summaryCheckSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.equal(summaryCheckSrc.includes('SMAT-PUMP-6X4-WETKIT'), false, 'CheckoutOrderSummary SSR vacío no debe inyectar SKU sintético');
+  assert.equal(summaryCheckSrc.includes('Kit Extremo Húmedo Completo'), false, 'CheckoutOrderSummary SSR vacío no debe inyectar ficha sintética');
+  assert.equal(summaryCheckSrc.includes('wb-whatsapp-btn'), false, 'D06: CheckoutOrderSummary no debe duplicar WhatsApp sobre #stage-3');
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro')), false, 'DEBRIS-V25: LiveEngineeringDossier.astro debe haberse eliminado');
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js')), false, 'DEBRIS-V25: wizardDossierProjector.js debe haberse eliminado');
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/quoteDossierRenderer.js')), false, 'DEBRIS-V24-A06: quoteDossierRenderer.js debe haberse eliminado');
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/emptyRequisitionGate.js')), false, 'DEBRIS-V24-A02: emptyRequisitionGate.js debe estar absorbido en rfqSessionStore.js');
 

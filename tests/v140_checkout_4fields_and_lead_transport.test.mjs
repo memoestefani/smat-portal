@@ -136,5 +136,7 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
   assert.ok(waUrl.startsWith('https://wa.me/526183670664?text='));
   assert.ok(decodeURIComponent(waUrl).includes('SMAT-PUMP-IMP-AH (3x2 A05) x2'));
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-wa-fallback-link"'));
+  assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-checkout-form"') && readSiteFile('src/components/QuoteWizard.astro').includes('novalidate'));
+  assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="live-folio"'));
   assert.ok(fs.existsSync(path.join(SITE_ROOT, '.env.example')));
 });

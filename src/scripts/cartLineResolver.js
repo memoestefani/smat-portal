@@ -217,6 +217,14 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
   const criticalityMode = String(raw.criticalityMode || '').toUpperCase() === 'STOCK_SS'
     ? 'STOCK_SS'
     : 'PARO_DE_LINEA';
+  const rawTradeIn = String(raw.tradeInMode ?? raw.tradeIn ?? raw.trade_in ?? 'none').trim().toLowerCase();
+  const tradeInMode = rawTradeIn === 'exchange' || rawTradeIn === 'casco' || rawTradeIn === 'true'
+    ? 'exchange'
+    : (rawTradeIn === 'new' || rawTradeIn === 'nueva' ? 'new' : 'none');
+  const rawBundle = String(raw.bundleMode ?? raw.bundle ?? 'single').trim().toLowerCase();
+  const bundleMode = rawBundle === 'lot_554' || rawBundle === '554' || skuId.includes('WETKIT-554')
+    ? 'lot_554'
+    : 'single';
 
   return {
     id: skuId,
@@ -234,7 +242,30 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
     stockRegime,
     supplyRegime,
     criticalityMode,
+    tradeInMode,
+    bundleMode,
   };
+}
+
+/**
+ * Resuelve la masa fisica en kg desde atributo HTML o matriz de variantes/catalogo sin defaults sinteticos.
+ * @param {unknown} rawAttrMass
+ * @param {Record<string, any> | null} [catalogMatch=null]
+ * @param {string} [size='']
+ * @returns {number | null}
+ */
+export function resolveCatalogMassKg(rawAttrMass, catalogMatch = null, size = '') {
+  const fromAttr = normalizeUnitWeightKg(rawAttrMass);
+  if (fromAttr !== null) return fromAttr;
+  if (!catalogMatch || typeof catalogMatch !== 'object') return null;
+  const cleanSize = String(size || '').trim();
+  const matrixMap = catalogMatch.variant_matrix?.mass_by_size_kg;
+  if (matrixMap && typeof matrixMap === 'object') {
+    const exact = matrixMap[cleanSize] ?? matrixMap[cleanSize.toLowerCase()] ?? matrixMap[cleanSize.toUpperCase()];
+    const fromMatrix = normalizeUnitWeightKg(exact);
+    if (fromMatrix !== null) return fromMatrix;
+  }
+  return normalizeUnitWeightKg(catalogMatch.mass_kg ?? catalogMatch.unit_weight_kg ?? catalogMatch.weight_kg);
 }
 
 /**

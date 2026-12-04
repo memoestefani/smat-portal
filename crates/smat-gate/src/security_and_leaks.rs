@@ -37,7 +37,7 @@ pub fn verify_catalog_and_ssot_parity(site_root: &Path) -> Result<(), String> {
 
     for rel in [
         "src/components/Footer.astro",
-        "src/components/LiveEngineeringDossier.astro",
+        "src/components/CheckoutOrderSummary.astro",
     ] {
         let p = site_root.join(rel);
         if p.exists() {

@@ -1191,10 +1191,10 @@
       @media (max-width: 768px) {
         .main-nav-container {
           min-height: 48px;
-          padding-top: 0.2rem;
-          padding-bottom: 0.2rem;
+          padding-top: 0.1rem;
+          padding-bottom: 0.1rem;
           flex-wrap: wrap;
-          row-gap: 0.2rem;
+          row-gap: 0.12rem;
         }
 
         .header-omnibox-form {
@@ -1206,6 +1206,7 @@
 
         .header-omnibox-input {
           min-height: 48px;
+          padding: 0.28rem 0.65rem;
         }
 
         .header-omnibox-results {

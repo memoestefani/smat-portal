@@ -1,0 +1,169 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+---
+
+<aside class="checkout-order-summary" id="checkout-order-summary" aria-label={isEs ? 'Resumen de orden B2B' : 'B2B Order Summary'}>
+  <div class="cos-header">
+    <div>
+      <span class="cos-eyebrow">{isEs ? 'RESUMEN DE ORDEN · DURANGO' : 'ORDER SUMMARY · DURANGO'}</span>
+      <h2 class="cos-title">{isEs ? 'Tu Solicitud de Cotización' : 'Your Quote Summary'}</h2>
+    </div>
+    <div class="cos-folio-box">
+      <span class="cos-folio-label">{isEs ? 'FOLIO' : 'FOLIO'}</span>
+      <strong class="cos-folio-value font-mono-tech" id="live-folio">
+        {isEs ? 'Por asignar al agregar partida' : 'Assigned upon adding items'}
+      </strong>
+    </div>
+  </div>
+
+  <div class="cos-metrics">
+    <div class="cos-metric-row">
+      <span>{isEs ? 'Partidas y códigos:' : 'Items & private codes:'}</span>
+      <strong id="checkout-summary-count">{isEs ? '0 partidas' : '0 items'}</strong>
+    </div>
+    <div class="cos-metric-row">
+      <span>{isEs ? 'Masa y banda logística:' : 'Mass & freight tier:'}</span>
+      <strong id="qw-summary-mass-freight" class="font-mono-tech">{isEs ? 'Sin partidas agregadas aún' : 'No line items added yet'}</strong>
+    </div>
+    <div class="cos-metric-row">
+      <span>{isEs ? 'Carril de compra:' : 'Procurement lane:'}</span>
+      <strong id="checkout-summary-lane">{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Purchase (CFDI 4.0)'}</strong>
+    </div>
+    <div class="cos-metric-row">
+      <span>{isEs ? 'Condiciones aplicables:' : 'Applicable terms:'}</span>
+      <strong id="checkout-summary-terms">{isEs ? 'Verificación dimensional 1:1 en Durango' : 'Durango 1:1 dimensional verification'}</strong>
+    </div>
+  </div>
+
+  <ul id="checkout-summary-lines" class="cos-lines-list hidden" hidden></ul>
+
+  <p class="cos-guarantee-note" id="qw-order-freight-summary">
+    {isEs
+      ? 'Al confirmar recibirás tu acuse formal A4 con desglose fiscal SAT CFDI 4.0, exportación TSV para SAP/Excel y envío directo a Durango.'
+      : 'Upon submission you will receive your printable A4 formal receipt with SAT/TIGIE breakdown, SAP/Excel TSV export, and direct Durango dispatch.'}
+  </p>
+
+  <div class="cos-actions">
+    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn">
+      {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
+    </button>
+    <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
+    <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>
+  </div>
+</aside>
+
+<style>
+  @layer components {
+    .checkout-order-summary {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      display: grid;
+      gap: 0.85rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .cos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.65rem;
+    }
+    .cos-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #7c2d12;
+    }
+    .cos-title {
+      margin: 0.15rem 0 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .cos-folio-box {
+      text-align: right;
+    }
+    .cos-folio-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .cos-folio-value {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0c4a6e;
+    }
+    .cos-metrics {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+    }
+    .cos-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .cos-metric-row span {
+      color: #475569;
+    }
+    .cos-metric-row strong {
+      color: #0f172a;
+      text-align: right;
+    }
+    .cos-lines-list {
+      margin: 0;
+      padding: 0 0 0 1.1rem;
+      font-size: 0.82rem;
+      color: #1e293b;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .cos-lines-list.hidden,
+    .cos-share-feedback.hidden,
+    .cos-toast.hidden {
+      display: none;
+    }
+    .cos-guarantee-note {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #0c4a6e;
+      padding: 0.55rem 0.75rem;
+      border-radius: 4px;
+    }
+    .cos-actions {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .cos-share-btn {
+      width: 100%;
+      min-height: 48px;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .cos-share-feedback,
+    .cos-toast {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+  }
+</style>

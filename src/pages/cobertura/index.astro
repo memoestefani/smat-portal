@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import coverageData from '../../../data/mining_districts_guides.json';
 
-const title = 'Cobertura Minera en México y Rutas desde Durango (22 Estados) | SMAT Minerals';
-const description = 'Despacho terrestre en 24 a 72 horas desde Almacén Central Durango a plantas mineras de Zacatecas, Chihuahua, Sonora, Durango, Coahuila, Sinaloa, SLP y todo México con facturación CFDI 4.0.';
+const title = 'Cobertura Minera en México y Rutas desde Durango | SMAT Minerals';
+const description = 'Despacho terrestre 24–72 h desde Durango · Suministro directo 3–14 días con facturación CFDI 4.0 a 22 estados mineros de México.';
 ---
 
 <BaseLayout
@@ -16,11 +16,10 @@ const description = 'Despacho terrestre en 24 a 72 horas desde Almacén Central 
 >
   <section class="smat-cov-wrap">
     <header class="smat-cov-hero">
-      <p class="smat-cov-kicker">Almacén Central Durango · {coverageData.audited_states_count} Estados Mineros de México</p>
+      <p class="smat-cov-kicker">Planta Durango · {coverageData.audited_states_count} Estados Mineros de México</p>
       <h1>Cobertura Logística Minera en México y Guías Técnicas por Distrito</h1>
       <p class="smat-cov-lead">
-        Suministro doméstico con facturación CFDI 4.0 desde <strong>{coverageData.origin}</strong> para reducir
-        tiempos transoceánicos de 16–24 semanas a entregas terrestres de 24 a 72 horas en planta.
+        Suministro doméstico con facturación CFDI 4.0 desde <strong>{coverageData.origin}</strong>: despacho terrestre 24–72 h desde inventario Durango en partes de línea · suministro directo 3–14 días · fabricación bajo especificación 21–60 días.
       </p>
       <div class="smat-cov-cta-row">
         <a href="/catalogo/" class="smat-cov-btn smat-cov-btn--primary">Ver Catálogo de Equipos y Refacciones</a>

@@ -16,10 +16,23 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 <section class="ack-main" data-island-standalone="acuseSheet" data-lang={lang}>
   <div class="container ack-container">
     <div id="acuse-empty-state-card" data-acuse-empty-card="1" class="acuse-empty-state-card">
-      <span class="acuse-empty-eyebrow">{isEs ? 'REQUISICIÓN B2B SMAT DURANGO' : 'SMAT DURANGO B2B REQUISITION'}</span>
-      <h1 id="acuse-empty-heading" class="acuse-empty-heading">
-        {isEs ? 'Aún no has generado una requisición' : "You haven't generated a requisition yet"}
-      </h1>
+      <div class="acuse-empty-header-row">
+        <div class="acuse-empty-copy">
+          <span class="acuse-empty-eyebrow">{isEs ? 'REQUISICIÓN B2B SMAT DURANGO' : 'SMAT DURANGO B2B REQUISITION'}</span>
+          <h1 id="acuse-empty-heading" class="acuse-empty-heading">
+            {isEs ? 'Aún no has generado una requisición' : "You haven't generated a requisition yet"}
+          </h1>
+        </div>
+        <img
+          src="/images/almacen/almacen-patio-cotizador.webp"
+          alt={isEs ? 'Patio de despacho e ingeniería SMAT Minerals Durango' : 'SMAT Minerals Durango engineering and dispatch yard'}
+          width="144"
+          height="96"
+          loading="eager"
+          decoding="async"
+          class="acuse-empty-plant-thumb no-print"
+        />
+      </div>
       <p class="acuse-empty-lead">
         {isEs
           ? 'Agrega refacciones en el catálogo o arma tu solicitud en el cotizador para generar aquí tu acuse formal A4 y descarga para SAP/Excel.'
@@ -134,25 +147,25 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
                 {isEs ? 'Revisión de parámetros de pulpa según protocolo de ingeniería.' : 'Technical review in accordance with engineering protocols.'}
               </td>
             </tr>
-            <tr id="row-field-hydraulics">
+            <tr id="row-field-hydraulics" class="hidden" hidden>
               <th>{isEs ? 'Memoria Hidráulica (Durand):' : 'Hydraulic Memory (Durand):'}</th>
               <td colspan="3" id="field-hydraulics">
                 {isEs ? 'Cálculo hidráulico sujeto a confirmación de flujo y % de sólidos en planta.' : 'Hydraulic calculation subject to plant flow rate and % solids confirmation.'}
               </td>
             </tr>
-            <tr id="row-field-material-drive">
+            <tr id="row-field-material-drive" class="hidden" hidden>
               <th>{isEs ? 'Metalurgia, Arreglo y Estación:' : 'Metallurgy, Drive & Station:'}</th>
               <td colspan="3" id="field-material-drive">
                 {isEs ? 'Alto Cromo ASTM A532 Cr27% (>600 HB) • Arreglo ZVZ • Estación S4 (Wet-End)' : 'High Chrome ASTM A532 Cr27% (>600 HB) • ZVZ Drive • Station S4 (Wet-End)'}
               </td>
             </tr>
-            <tr id="row-field-clearance-kinematics">
+            <tr id="row-field-clearance-kinematics" class="hidden" hidden>
               <th>{isEs ? 'Claro Axial (δ) y Cinemática:' : 'Axial Clearance (δ) & Kinematics:'}</th>
               <td colspan="3" id="field-clearance-kinematics">
                 {isEs ? 'δ = 0.75 mm (Óptimo, Δη_v = -0.3%) • u₂ ≤ 24.5 m/s • Vida ISO 281 L₁₀ₕ certificada' : 'δ = 0.75 mm (Optimal, Δη_v = -0.3%) • u₂ ≤ 24.5 m/s • Certified ISO 281 L₁₀ₕ life'}
               </td>
             </tr>
-            <tr id="row-field-metrology">
+            <tr id="row-field-metrology" class="hidden" hidden>
               <th>{isEs ? 'Memoria Metrológica (Lab):' : 'Metrological Memory (Lab):'}</th>
               <td colspan="3" id="field-metrology">
                 {isEs ? 'Sin pre-calibración de laboratorio adjunta (Balanza Marcy / Bond / Prensa).' : 'No laboratory pre-calibration attached (Marcy Scale / Bond / Filter Press).'}
@@ -310,6 +323,10 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
   .acuse-secondary-actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
   .acuse-secondary-actions-row .btn { min-height: 48px; }
   .acuse-empty-state-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
+  .acuse-empty-header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .acuse-empty-copy { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; flex: 1 1 auto; }
+  .acuse-empty-plant-thumb { width: 132px; height: 88px; border-radius: 8px; border: 1px solid #cbd5e1; object-fit: cover; flex-shrink: 0; background: #ffffff; }
+  @media (max-width: 640px) { .acuse-empty-plant-thumb { width: 96px; height: 64px; } }
   .acuse-empty-eyebrow { font-family: var(--smat-font-mono, monospace); font-size: 0.74rem; font-weight: 800; color: #7c2d12; letter-spacing: 0.04em; }
   .acuse-empty-heading { margin: 0; font-family: var(--smat-font-editorial); font-size: clamp(1.35rem, 2.8vw, 1.85rem); line-height: 1.2; color: #0f172a; }
   .acuse-empty-lead { margin: 0; font-size: 0.96rem; line-height: 1.5; color: #334155; max-width: 64ch; }
@@ -364,6 +381,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
   :global(.acuse-cell-jrp) { font-family: monospace; font-size: 0.75rem; }
   :global(.acuse-empty-row) { color: #475569; font-size: 0.82rem; }
   :global(.hidden),
+  tr.hidden,
   .acuse-empty-state-card.hidden,
   .requisition-sheet.hidden,
   .screen-actions.hidden { display: none; }

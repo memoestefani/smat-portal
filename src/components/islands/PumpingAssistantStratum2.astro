@@ -45,15 +45,22 @@ const tcoRows = PUMPING_TCO_ROWS;
             <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
               {isEs ? '1. Hidráulica y Altitud' : '1. Hydraulics & Head'}
             </button>
-            <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="tribology">
-              {isEs ? '2. Impulsor y Revestimientos' : '2. Impeller & Liners'}
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="seals">
-              {isEs ? '3. Sellado, Transmisión y Soporte' : '3. Seal, Drive & Bearings'}
-            </button>
-            <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="assembly">
-              {isEs ? '4. Armado Integral 5-5-4' : '4. Full 5-5-4 Assembly'}
-            </button>
+            <details class="bombeo-more-tabs-drawer" id="bombeo-more-tabs-drawer">
+              <summary class="smat-station-tab-btn bombeo-more-tabs-summary">
+                {isEs ? 'Más estaciones (Tribología, Sellos, 5-5-4) ▾' : 'More stations (Tribology, Seals, 5-5-4) ▾'}
+              </summary>
+              <div class="bombeo-more-tabs-list">
+                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="tribology">
+                  {isEs ? '2. Impulsor y Revestimientos' : '2. Impeller & Liners'}
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="seals">
+                  {isEs ? '3. Sellado, Transmisión y Soporte' : '3. Seal, Drive & Bearings'}
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="assembly">
+                  {isEs ? '4. Armado Integral 5-5-4' : '4. Full 5-5-4 Assembly'}
+                </button>
+              </div>
+            </details>
           </div>
 
           <div class="card smat-bombeo-sim-card smat-station-panel" id="pumping-hydraulics-stratum1" data-station-panel="hydraulics" data-stratum-1-instrument>
@@ -189,47 +196,38 @@ const tcoRows = PUMPING_TCO_ROWS;
           </div>
         </details>
       )}
+      {showVerticalShell && (
+        <details class="wb-progressive-drawer smat-mt-sm" id="bombeo-tco-drawer">
+          <summary class="wb-progressive-summary">
+            <span>{isEs ? 'Comparativa operativa: Lote Húmedo 5-5-4 vs. Compra Reactiva e Importación OEM' : 'Operations comparison: 5-5-4 Wet-End Lot vs. Reactive Buying & OEM Import'}</span>
+            <span>▾</span>
+          </summary>
+          <div class="tco-table-wrapper smat-mt-sm">
+            <table class="tco-comparison-matrix">
+              <thead>
+                <tr>
+                  <th>{isEs ? 'Métrica Operativa' : 'Operational Metric'}</th>
+                  <th>{isEs ? 'Importación OEM Extranjera' : 'Overseas OEM Import'}</th>
+                  <th>{isEs ? 'Compra Reactiva Pieza Suelta' : 'Reactive Single-Part Buying'}</th>
+                  <th class="col-smat-highlight">{isEs ? 'Suministro SMAT por Lote Húmedo' : 'SMAT Wet-End Lot Supply'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tcoRows.map((row) => (
+                  <tr>
+                    <td><strong>{isEs ? row.metricEs : row.metricEn}</strong></td>
+                    <td>{isEs ? row.oemEs : row.oemEn}</td>
+                    <td>{isEs ? row.reactiveEs : row.reactiveEn}</td>
+                    <td class="col-smat-val">{isEs ? row.smatEs : row.smatEn}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
     </div>
   </section>
-
-  {showVerticalShell && (
-    <section class="tco-matrix-section" aria-label={isEs ? 'Abastecimiento por Lote Húmedo' : 'Wet-End Lot Procurement'}>
-      <div class="container">
-        <div class="tco-matrix-header">
-          <span class="section-eyebrow">{isEs ? 'PLANEACIÓN DE MANTENIMIENTO EN PLANTA' : 'PLANT MAINTENANCE PLANNING'}</span>
-          <h2>{isEs ? 'Compra por Lote Húmedo vs. Pieza Suelta de Emergencia' : 'Wet-End Lot Procurement vs. Single-Piece Purchasing'}</h2>
-          <p>
-            {isEs
-              ? <>Para bombas centrífugas de lodos, las plantas concentradoras programan lotes balanceados acoplados a su tasa real de desgaste (por ejemplo: <strong>5 impulsores, 5 platos de succión y 4 volutas</strong>) junto con un <strong>Cartucho de Rodamientos</strong> de respaldo.</>
-              : <>For slurry pumps, concentrator plants order balanced wet-end lots matched to component wear rates (for example: <strong>5 impellers, 5 throatbushes, and 4 volute liners</strong>) alongside a complete spare <strong>Bearing Assembly / Housing</strong>.</>}
-          </p>
-        </div>
-
-        <div class="tco-table-wrapper">
-          <table class="tco-comparison-matrix">
-            <thead>
-              <tr>
-                <th>{isEs ? 'Métrica Operativa' : 'Operational Metric'}</th>
-                <th>{isEs ? 'Importación OEM Extranjera' : 'Overseas OEM Import'}</th>
-                <th>{isEs ? 'Compra Reactiva Pieza Suelta' : 'Reactive Single-Part Buying'}</th>
-                <th class="col-smat-highlight">{isEs ? 'Suministro SMAT por Lote Húmedo' : 'SMAT Wet-End Lot Supply'}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tcoRows.map((row) => (
-                <tr>
-                  <td><strong>{isEs ? row.metricEs : row.metricEn}</strong></td>
-                  <td>{isEs ? row.oemEs : row.oemEn}</td>
-                  <td>{isEs ? row.reactiveEs : row.reactiveEn}</td>
-                  <td class="col-smat-val">{isEs ? row.smatEs : row.smatEn}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  )}
 </div>
 
 <script>
@@ -261,6 +259,26 @@ const tcoRows = PUMPING_TCO_ROWS;
       font-weight: 700;
       color: #7c2d12;
       text-decoration: underline;
+    }
+    .bombeo-more-tabs-drawer {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .bombeo-more-tabs-summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      cursor: pointer;
+    }
+    .bombeo-more-tabs-summary::-webkit-details-marker {
+      display: none;
+    }
+    .bombeo-more-tabs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
     .smat-bombeo-stratum2 :global(.smat-station-panel),
     .smat-bombeo-stratum2 :global(.sliders-wrap),

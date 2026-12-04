@@ -57,7 +57,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
   it('D03/D07/D10: Etiqueta fotográfica honesta pendiente Don Guillermo, cero materiales fantasma y alias mexicanos', () => {
     const pendingLabelEs = formatImageOriginLabel('durango_real', 'es', 'pendiente_don_guillermo');
     assert.equal(pendingLabelEs.includes('Almacén Durango'), false, 'No puede afirmar Almacén Durango sin firma');
-    assert.equal(pendingLabelEs, 'Fotografía física de equipo');
+    assert.equal(pendingLabelEs, 'Vista verificada de refacción');
 
     const approvedLabelEs = formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_2026-12-03');
     assert.equal(approvedLabelEs, 'Fotografía · Almacén Durango');

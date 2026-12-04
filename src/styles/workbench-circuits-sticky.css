@@ -229,21 +229,6 @@
   gap: 0.35rem;
 }
 
-/* Summary Mini-Dossier Bar (sin posición fixed para evitar oclusión en <main>) */
-.mini-dossier-bar {
-  display: none;
-  position: static;
-  margin-top: 0.75rem;
-  background: #090d16;
-  color: #ffffff;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid #334155;
-  border-radius: var(--smat-radius-md);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
-  align-items: center;
-  justify-content: space-between;
-}
-
 .assist-pills-bar {
   display: flex;
   flex-wrap: wrap;
@@ -331,47 +316,6 @@
   font-size: 0.76rem;
   color: #1e293b;
   line-height: 1.4;
-}
-
-.mini-folio {
-  font-family: var(--smat-font-mono);
-  font-weight: 700;
-  color: #fb923c;
-  font-size: 0.85rem;
-  margin-right: 0.5rem;
-}
-
-.mini-alloy-badge {
-  font-size: 0.7rem;
-  background: #065f46;
-  color: #ecfdf5;
-  padding: 0.15rem 0.4rem;
-  border-radius: var(--smat-radius-sm);
-}
-
-.btn-open-drawer {
-  padding: 0.5rem 0.85rem;
-  background: #082f49;
-  color: #ffffff;
-  border: 1px solid #0c4a6e;
-  border-radius: var(--smat-radius-sm);
-  font-size: 0.8rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-/* Bottom Sheet Modal (Decisión 2-C) */
-.drawer-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
 }
 
 .drawer-sheet {

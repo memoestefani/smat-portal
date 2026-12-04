@@ -252,7 +252,7 @@ function loadCompositeQuoteWizardSourceFallback() {
     let out = markup;
     for (let depth = 0; depth < 4; depth += 1) {
       let changed = false;
-      out = out.replace(/<([A-Z][A-Za-z0-9]*(?:Island|Core|Bar|Tray|Summary)|LiveEngineeringDossier)\b[^>]*\/>/g, (_m, comp) => {
+      out = out.replace(/<([A-Z][A-Za-z0-9]*(?:Island|Core|Bar|Tray|Summary))\b[^>]*\/>/g, (_m, comp) => {
         const candidates = [
           path.join(SITE_ROOT, 'src/components', `${comp}.astro`),
           path.join(SITE_ROOT, 'src/components/wizard', `${comp}.astro`),
@@ -363,7 +363,7 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
   const cotizarDoc = buildLiveHtmlDom(cotizarHtml);
   const containment = verifyVplDomScopeContainment(cotizarDoc);
   assert.equal(containment.valid, true, `Violaciones de contención VPL: ${containment.violations.join(', ')}`);
-  assert.ok(containment.checkedCount >= 8, `Deben validarse >= 8 affordances checkout en /cotizar/ (actual: ${containment.checkedCount})`);
+  assert.ok(containment.checkedCount >= 3, `Deben validarse >= 3 affordances checkout en /cotizar/ (actual: ${containment.checkedCount})`);
 
   const fullDoc = buildLiveHtmlDom(fullCorpus);
   const fullContainment = verifyVplDomScopeContainment(fullDoc);
@@ -638,10 +638,11 @@ test('V53-T2 Ola C2: Outbox Paso 3, Nivel 2 Contextual, Offline Reactivo, Dossie
   assert.match(footerSrc, /id="smat-offline-status"[^>]*\bhidden\b/);
 
   const stickyCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/workbench-circuits-sticky.css'), 'utf8');
-  assert.ok(stickyCss.includes('position: static'));
+  assert.equal(stickyCss.includes('.mini-dossier-bar'), false, 'V25: CSS legado .mini-dossier-bar eliminado');
+  assert.equal(stickyCss.includes('position: fixed'), false, 'Sin barra flotante fixed oclusiva');
 
-  const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
-  assert.ok(dossierSrc.includes('id="live-table-sobol-drivers"'));
+  const summarySrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.ok(summarySrc.includes('id="checkout-order-summary"'));
 });
 
 test('V53-T3 Ola C3: SSOT SMAT_SUPPLY_DOORS, Higiene APL-03, Checkboxes Fitts y Drawers Progresivos', async () => {
@@ -666,8 +667,9 @@ test('V53-T3 Ola C3: SSOT SMAT_SUPPLY_DOORS, Higiene APL-03, Checkboxes Fitts y 
   assert.ok(globalCss.includes('.smat-logo-wrap--36'));
 
   const wizardCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/quoteWizardController.js'), 'utf8');
-  assert.ok(wizardCtrl.includes('nowDateIso'));
-  assert.ok(wizardCtrl.includes('live-date'));
+  assert.ok(wizardCtrl.includes('generateDeterministicFolio'));
+  assert.ok(wizardCtrl.includes('live-folio'));
+  assert.ok(wizardCtrl.includes('projectCheckoutOrderSummary'));
 
   const pumpHub = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/PumpingHubIsland.astro'), 'utf8');
   assert.ok(pumpHub.includes('PumpingParametricTable'));

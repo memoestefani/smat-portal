@@ -7,16 +7,19 @@ import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 interface Props {
   lang?: 'es' | 'en';
   alternatePath?: string;
+  shellMode?: 'browse' | 'checkout';
 }
 
-const { lang = 'es', alternatePath } = Astro.props;
+const { lang = 'es', alternatePath, shellMode = 'browse' } = Astro.props;
 const isEs = lang === 'es';
+const isCheckoutShell = shellMode === 'checkout';
 const resolvedAlternatePath = alternatePath || (isEs ? '/en/' : '/');
 const catalogCount = getQuickProductsCatalog().length;
 ---
 
-<footer class="site-footer" data-pwa-ready="1">
+<footer class={`site-footer${isCheckoutShell ? ' site-footer--checkout' : ''}`} data-pwa-ready="1" data-shell-mode={shellMode}>
   <div class="container footer-content">
+    {!isCheckoutShell && (
     <div class="footer-grid">
       <!-- Columna 1: Identidad, Legado y Planta Central Durango (NAP) -->
       <div class="footer-col brand-col">
@@ -106,10 +109,11 @@ const catalogCount = getQuickProductsCatalog().length;
         </div>
       </div>
     </div>
+    )}
 
     <div class="footer-bottom">
       <p class="copyright">
-        © {new Date().getFullYear()} SMAT Minerals. {isEs ? 'Todos los derechos reservados.' : 'All rights reserved.'}
+        © {new Date().getFullYear()} SMAT Minerals · {companyData.address.city}, Dgo. · <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a>
       </p>
       <div class="legal-links">
         <span id="smat-offline-status" data-pwa-offline-indicator class="smat-pwa-status" role="status" hidden>
@@ -144,6 +148,14 @@ const catalogCount = getQuickProductsCatalog().length;
     padding-top: 4rem;
     padding-bottom: 2rem;
     margin-top: auto;
+  }
+  .site-footer--checkout {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .site-footer--checkout .footer-bottom {
+    padding-top: 0;
+    border-top: 0;
   }
 
   .footer-grid {
@@ -273,7 +285,17 @@ const catalogCount = getQuickProductsCatalog().length;
     padding-top: 2rem;
     border-top: 1px solid var(--smat-navy-border);
     font-size: 0.8125rem;
-    color: var(--smat-border-medium);
+    color: #e2e8f0;
+  }
+
+  .footer-bottom .copyright,
+  .footer-bottom .copyright a,
+  .legal-links a {
+    color: #e2e8f0;
+  }
+
+  .footer-bottom .copyright a {
+    text-decoration: underline;
   }
 
   .legal-links {
@@ -291,7 +313,7 @@ const catalogCount = getQuickProductsCatalog().length;
   }
 
   .legal-links a:hover {
-    color: var(--smat-text-inverse);
+    color: #ffffff;
   }
 
   .smat-pwa-status[hidden],

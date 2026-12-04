@@ -166,12 +166,15 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const activeCircuit = urlParams.get('circuito') || cached.circuito || wbV2.circuit || engCtx.activeCircuit || '';
     const codigo = urlParams.get('codigo') || cached.codigo_smat || wbV2.equipCode || (leadItem ? leadItem.id : '');
     const isNonPumpRequisition = isNonPumpDomain(activeCircuit, urlParams.get('sku') || '', codigo) && !hasPumpItem;
-    if ((isReorderOnly && !hasPumpItem) || isNonPumpRequisition) {
-      ['row-field-hydraulics', 'row-field-material-drive', 'row-field-clearance-kinematics'].forEach((rowId) => {
-        const tr = document.getElementById(rowId);
-        if (tr) tr.classList.add('hidden');
-      });
-    }
+    const showPumpTechRows = hasPumpItem || Boolean(urlParams.get('hidraulica') || urlParams.get('metrologia') || wbV2.durandFactorFL);
+    ['row-field-hydraulics', 'row-field-material-drive', 'row-field-clearance-kinematics', 'row-field-metrology'].forEach((rowId) => {
+      const tr = document.getElementById(rowId);
+      if (!tr) return;
+      const shouldShow = showPumpTechRows && (!isNonPumpRequisition || rowId === 'row-field-metrology');
+      tr.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) tr.removeAttribute('hidden');
+      else tr.setAttribute('hidden', '');
+    });
 
     const sessionNow = loadRfqSession();
     const lifecycleState = deriveSessionLifecycleState({
@@ -359,7 +362,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     }
 
     const webhookStatus = outboxSnapshot.dispatchStatus || null;
-    const webhookQueryOverride = urlParams.get('webhook');
+    const webhookQueryOverride = urlParams.get('webhook') || urlParams.get('status');
     const isOnlineNow = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
     const resolvedWebhook = resolveHonestWebhookStatus({
       endpointUrl: String(webhookStatus?.endpointUrl || ''),

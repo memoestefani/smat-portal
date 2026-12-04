@@ -380,7 +380,7 @@ export function verifyVplDomScopeContainment(root) {
   };
 }
 
-export const OUTPUT_VISIBILITY_TAXONOMY = Object.freeze({
+const OUTPUT_VISIBILITY_TAXONOMY = Object.freeze({
   PRIMARY: 'primary',
   SECONDARY: 'secondary',
   DIAGNOSTIC: 'diagnostic',

@@ -163,7 +163,7 @@ const diagnostics = diagData.diagnostics.map((item) => {
               rel="noopener noreferrer"
               class="btn btn-secondary btn-sm diag-action-btn"
             >
-              {isEs ? 'WhatsApp Técnico (secundario)' : 'Technical WhatsApp (secondary)'}
+              {isEs ? 'WhatsApp Técnico' : 'Technical WhatsApp'}
             </a>
           </div>
         </div>
@@ -173,9 +173,6 @@ const diagnostics = diagData.diagnostics.map((item) => {
 </section>
 
 <script>
-  import { saveWorkbenchState, loadWorkbenchState } from '../scripts/workbenchBus.js';
-  import { saveEngineeringContextSnapshot } from '../scripts/rfqSessionStore.js';
-
   function initDiagFilters() {
     const diagRoot = document.getElementById('diagnostico');
     if (!diagRoot || diagRoot.dataset.diagBound === '1') return;
@@ -238,36 +235,6 @@ const diagnostics = diagData.diagnostics.map((item) => {
             btn.setAttribute('data-sku-mass', String(massMap[sz]));
           }
         } catch { /* keep mass */ }
-      });
-    });
-
-    const quoteBtns = document.querySelectorAll<HTMLAnchorElement>('.diag-quote-btn');
-    quoteBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const claroMm = Number(btn.getAttribute('data-claro-mm')) || 0.75;
-        const symptom = btn.getAttribute('data-symptom') || '';
-        const material = btn.getAttribute('data-material') || '';
-        const station = btn.getAttribute('data-station') || '';
-        const role = btn.getAttribute('data-role') || '';
-        const prev: Record<string, any> = loadWorkbenchState() || {};
-        saveWorkbenchState({
-          ...prev,
-          frontClearanceMm: claroMm,
-          claro_mm: claroMm,
-          stressSymptom: symptom,
-          sintoma: symptom,
-          material: material || prev.material,
-          estacion: station || prev.estacion,
-          equipo: role || prev.equipo
-        });
-        saveEngineeringContextSnapshot('bombeo', {
-          source: 'diagnostics_hub',
-          frontClearanceMm: claroMm,
-          stressSymptom: symptom,
-          material: material || prev.material,
-          station: station || prev.estacion,
-          role: role || prev.equipo
-        });
       });
     });
   }

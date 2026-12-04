@@ -300,7 +300,6 @@ test('D3-V43, D9-V43 & D10-V43: Pump assembly sequence aliases, Centrifugal Seal
 test('D1-V43, D2-V43, D4-V43 & D11-V43: Zero phantom DOM IDs in checkout/verticals and 5-branch material showcase in /bombeo/', () => {
   const qwCtrl = [
     fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/quoteWizardController.js'), 'utf8'),
-    fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js'), 'utf8'),
     fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/wizardEventBindings.js'), 'utf8'),
     fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/verticalCalculatorsAndLabelsBridge.js'), 'utf8'),
     fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/CycloneScreenCore.astro'), 'utf8'),

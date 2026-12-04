@@ -73,14 +73,16 @@ pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Resul
         }
     }
 
-    // Cero exports JS muertos en produccion (excluye tests/)
+    // Cero exports JS muertos sin llamadores externos en produccion o suites tests/
     let mut prod_corpus = String::new();
-    for entry in WalkDir::new(site_root.join("src")).into_iter().filter_map(|e| e.ok()) {
-        if entry.file_type().is_file() {
-            let ext = entry.path().extension().and_then(|s| s.to_str()).unwrap_or("");
-            if ["astro", "js", "ts"].contains(&ext) {
-                prod_corpus.push_str(&fs::read_to_string(entry.path()).unwrap_or_default());
-                prod_corpus.push('\n');
+    for dir in [site_root.join("src"), site_root.join("tests")] {
+        for entry in WalkDir::new(dir).into_iter().filter_map(|e| e.ok()) {
+            if entry.file_type().is_file() {
+                let ext = entry.path().extension().and_then(|s| s.to_str()).unwrap_or("");
+                if ["astro", "js", "mjs", "ts"].contains(&ext) {
+                    prod_corpus.push_str(&fs::read_to_string(entry.path()).unwrap_or_default());
+                    prod_corpus.push('\n');
+                }
             }
         }
     }

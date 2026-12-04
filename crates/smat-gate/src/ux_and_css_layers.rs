@@ -402,19 +402,25 @@ pub fn verify_v22_storefront_card_markup(card_src: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Invariante V8.0: Cero botones duplicados `[data-add-tray-sku]` ni defaults sintéticos en `LiveEngineeringDossier.astro`.
+/// Invariante V25: `LiveEngineeringDossier.astro` retirado y `CheckoutOrderSummary.astro` sin duplicados ni jerga SSOT.
 pub fn verify_v80_zero_dossier_duplicate_cta(site_root: &Path) -> Result<(), String> {
-    let dossier = fs::read_to_string(site_root.join("src/components/LiveEngineeringDossier.astro"))
-        .map_err(|e| format!("Error leyendo LiveEngineeringDossier.astro: {}", e))?;
-    verify_v80_dossier_markup(&dossier)
+    if site_root.join("src/components/LiveEngineeringDossier.astro").exists() {
+        return Err("V25: LiveEngineeringDossier.astro debe permanecer eliminado".to_string());
+    }
+    let summary = fs::read_to_string(site_root.join("src/components/CheckoutOrderSummary.astro"))
+        .map_err(|e| format!("Error leyendo CheckoutOrderSummary.astro: {}", e))?;
+    verify_v80_dossier_markup(&summary)
 }
 
 pub fn verify_v80_dossier_markup(dossier_src: &str) -> Result<(), String> {
     if dossier_src.contains("data-add-tray-sku") {
-        return Err("LiveEngineeringDossier.astro no debe exponer botones duplicados [data-add-tray-sku]".to_string());
+        return Err("CheckoutOrderSummary.astro no debe exponer botones duplicados [data-add-tray-sku]".to_string());
     }
     if dossier_src.contains("SMAT-PUMP-6X4-WETKIT") {
-        return Err("LiveEngineeringDossier.astro no debe inyectar SMAT-PUMP-6X4-WETKIT en SSR vacio".to_string());
+        return Err("CheckoutOrderSummary.astro no debe inyectar SMAT-PUMP-6X4-WETKIT en SSR vacio".to_string());
+    }
+    if dossier_src.contains("RESUMEN DE ORDEN SSOT") {
+        return Err("CheckoutOrderSummary.astro no debe exponer jerga tecnica SSOT al comprador".to_string());
     }
     Ok(())
 }
@@ -824,6 +830,7 @@ mod tests {
         assert!(verify_v80_dossier_markup("<a href=\"/catalogo/\">Ver catálogo</a>").is_ok());
         assert!(verify_v80_dossier_markup("<button data-add-tray-sku=\"X\">Agregar</button>").is_err());
         assert!(verify_v80_dossier_markup("<span>SMAT-PUMP-6X4-WETKIT</span>").is_err());
+        assert!(verify_v80_dossier_markup("<span>RESUMEN DE ORDEN SSOT</span>").is_err());
     }
 
     #[test]

@@ -1,9 +1,8 @@
 import miningGroupsJson from '../../data/mining_groups.json' with { type: 'json' };
-import { buildCanonicalEngineeringSnapshotImpl, formatMailtoUrlImpl, formatSapPlaintextImpl, formatWhatsappUrlImpl, parseUrlContextParams } from './districtProfilesAndSkuCatalog.js';
-import { loadEphemeralStationTelemetry, saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
-import { loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
+import { formatMailtoUrlImpl, formatSapPlaintextImpl, parseUrlContextParams } from './districtProfilesAndSkuCatalog.js';
+import { loadEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
+import { loadRfqSession } from './rfqSessionStore.js';
 import { WET_END_MATERIAL_MATRIX } from './tribologyAndCompatibilityEngine.js';
-const ATOMIC_PARTS_SSOT_COUNT = 0;
 export * from './districtProfilesAndSkuCatalog.js';
 export { formatDualCheckoutPayload, formatSatTigieInvoiceLine } from './workbenchExportFormatters.js';
 export {
@@ -67,8 +66,6 @@ export function subscribeWorkbenchUpdate(callback) {
 }
 export function formatSapPlaintext(data = {}) { return formatSapPlaintextImpl(data); }
 export function formatMailtoUrl(data = {}) { return formatMailtoUrlImpl(data); }
-export function formatWhatsappUrl(data = {}) { return formatWhatsappUrlImpl(data); }
-export function buildCanonicalEngineeringSnapshot(d = {}) { return buildCanonicalEngineeringSnapshotImpl(d); }
 const LEGACY_SESSION_KEYS = Object.freeze([
   'smat_workbench_session',
   'smat_workbench_state_v2',
@@ -279,14 +276,6 @@ const workbenchStateLens = Object.freeze({
   migrateLegacyStorage() {
     if (typeof window === 'undefined') return normalizeWorkbenchStateV2({});
     const sess = loadRfqSession();
-    try {
-      if (window.localStorage) {
-        for (const k of LEGACY_SESSION_KEYS) window.localStorage.removeItem(k);
-      }
-      if (window.sessionStorage) {
-        window.sessionStorage.removeItem('smat_catalog_selected');
-      }
-    } catch (_e) { }
     return normalizeWorkbenchStateV2({
       ...(sess.plantContext || {}),
       cycloneCircuit: sess.cyclone || {},
@@ -295,30 +284,10 @@ const workbenchStateLens = Object.freeze({
   }
 });
 function saveWorkbenchSession(state = {}) {
-  if (typeof window === 'undefined') return null;
-  try {
-    const existing = loadWorkbenchSession() || {};
-    const canonical = normalizeWorkbenchStateV2({ ...existing, ...state });
-    saveEphemeralStationTelemetry('pumping', canonical, { userInteracted: true, circuit: canonical.circuit });
-    if (canonical.name || canonical.company || canonical.email || canonical.phone) {
-      saveRfqSession({
-        plantContext: {
-          circuit: canonical.circuit,
-          activeCircuit: canonical.circuit,
-          company: canonical.company || '',
-          name: canonical.name || '',
-          email: canonical.email || '',
-          phone: canonical.phone || '',
-          destination: canonical.destination || 'warehouse_durango_pickup',
-          clientRef: canonical.clientRef || '',
-          details: canonical.details || '',
-        },
-      });
-    }
-    return canonical;
-  } catch (_e) {
-    return null;
-  }
+  const existing = loadWorkbenchSession() || {};
+  const canonical = normalizeWorkbenchStateV2({ ...existing, ...state });
+  publishWorkbenchUpdate(canonical);
+  return canonical;
 }
 function loadWorkbenchSession() {
   if (typeof window === 'undefined') return null;

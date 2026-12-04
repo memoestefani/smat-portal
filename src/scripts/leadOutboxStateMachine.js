@@ -16,6 +16,66 @@ export const WEBHOOK_OUTBOX_STATES = Object.freeze({
   FAILED_HTTP: 'ERROR_HTTP',
 });
 
+/**
+ * Estados canónicos del outbox transaccional (`D06-V25`, patrón `DisputeStateMachine`).
+ */
+export const OUTBOX_STATUS = Object.freeze({
+  QUEUED: 'QUEUED',
+  SENDING: 'SENDING',
+  DISPATCHED: 'DISPATCHED',
+  FAILED: 'FAILED',
+});
+
+/**
+ * Tabla inmutable de transiciones legales en la máquina de estados del outbox.
+ */
+export const OUTBOX_TRANSITIONS = Object.freeze({
+  [OUTBOX_STATUS.QUEUED]: Object.freeze([OUTBOX_STATUS.SENDING, OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.FAILED]),
+  [OUTBOX_STATUS.SENDING]: Object.freeze([OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.FAILED]),
+  [OUTBOX_STATUS.FAILED]: Object.freeze([OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.SENDING]),
+  [OUTBOX_STATUS.DISPATCHED]: Object.freeze([]),
+});
+
+/**
+ * Normaliza aliases históricos (`pending`, `draft`, `sending`, `sent`) hacia `OUTBOX_STATUS`.
+ * @param {unknown} rawStatus
+ * @returns {'QUEUED' | 'SENDING' | 'DISPATCHED' | 'FAILED'}
+ */
+export function normalizeOutboxStatus(rawStatus = '') {
+  const s = String(rawStatus || '').trim().toLowerCase();
+  if (s === 'sending') return OUTBOX_STATUS.SENDING;
+  if (s === 'sent' || s === 'dispatched' || s === 'confirmed_200' || s === 'confirmado_http_200') {
+    return OUTBOX_STATUS.DISPATCHED;
+  }
+  if (s === 'failed' || s === 'error' || s === 'error_http' || s === 'blocked') {
+    return OUTBOX_STATUS.FAILED;
+  }
+  return OUTBOX_STATUS.QUEUED;
+}
+
+/**
+ * Verifica si una transición entre dos estados del outbox es legal.
+ * @param {unknown} fromStatus
+ * @param {unknown} toStatus
+ * @returns {boolean}
+ */
+export function canTransition(fromStatus, toStatus) {
+  const from = normalizeOutboxStatus(fromStatus);
+  const to = normalizeOutboxStatus(toStatus);
+  const allowed = /** @type {Record<string, readonly string[]>} */ (OUTBOX_TRANSITIONS)[from] || [];
+  return allowed.includes(to);
+}
+
+/**
+ * Predicado único de entrada pendiente compartido por Header, BaseLayout y OutboxBinder.
+ * @param {unknown} rawStatus
+ * @returns {boolean}
+ */
+export function isPendingOutboxStatus(rawStatus = '') {
+  const norm = normalizeOutboxStatus(rawStatus);
+  return norm === OUTBOX_STATUS.QUEUED || norm === OUTBOX_STATUS.SENDING;
+}
+
 const PLACEHOLDER_URL_FRAGMENTS = Object.freeze([
   'akfycbzsmatdurangoleadintakewebhook',
   'example.com',

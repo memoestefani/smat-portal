@@ -134,6 +134,13 @@ export function initPumpingTabRouter(root, initialDeepLink = null) {
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
     });
 
+    if (normalized !== 'hydraulics') {
+      const moreTabsDrawer = root.querySelector('#bombeo-more-tabs-drawer');
+      if (moreTabsDrawer instanceof HTMLDetailsElement) {
+        moreTabsDrawer.open = true;
+      }
+    }
+
     stationPanels.forEach((panel) => {
       const on = panel.getAttribute('data-station-panel') === normalized;
       if (on) {

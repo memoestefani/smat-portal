@@ -52,7 +52,7 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.notEqual(a05Small.metallurgyText, r55Large.metallurgyText);
     assert.notEqual(a05Small.imageSrc, r55Large.imageSrc);
     assert.match(r55Large.imageSrc || '', /-r55\.webp$/);
-    assert.equal(a05Small.imageOriginLabel, 'Fotografía física de equipo');
+    assert.equal(a05Small.imageOriginLabel, 'Vista verificada de refacción');
     assert.equal(formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_20261202'), 'Fotografía · Almacén Durango');
 
     const puLarge = resolveVariantProjection(imp, '6x4', 'PU', 'es');

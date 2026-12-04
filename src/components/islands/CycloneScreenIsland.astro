@@ -47,24 +47,11 @@ const cycloneRfqSkus: any[] = [];
             {isEs ? 'Ver todo clasificación en Catálogo →' : 'View all classification in Catalog →'}
           </a>
         </div>
-        <div class="smat-sf-grid smat-vertical-shelf-1row">
-          {cyclonePublicSkus.slice(0, 4).map((sku, idx) => (
+        <div class="smat-sf-grid">
+          {cyclonePublicSkus.map((sku, idx) => (
             <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
           ))}
         </div>
-        {cyclonePublicSkus.length > 4 && (
-          <p class="smat-vertical-overflow-links smat-mt-sm">
-            <span>{isEs ? 'Más líneas de molienda y cribado:' : 'More grinding and screening lines:'}</span>{' '}
-            {cyclonePublicSkus.slice(4).map((sku, i) => (
-              <span class="smat-vertical-overflow-item">
-                {i > 0 && <span aria-hidden="true"> · </span>}
-                <a href={`${productsBase}${isEs ? sku.slug_es : sku.slug_en}/`} class="smat-inline-link">
-                  {isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)} →
-                </a>
-              </span>
-            ))}
-          </p>
-        )}
         {cycloneRfqSkus.length > 0 && (
           <details class="wb-progressive-drawer smat-vertical-rfq-list smat-mt-sm" aria-label={isEs ? 'Equipos adicionales bajo cotización' : 'Additional lines under direct quote'}>
             <summary class="wb-progressive-summary">

@@ -14,7 +14,7 @@ import {
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
-import { normalizeCartLineItem, normalizeUnitWeightKg } from './cartLineResolver.js';
+import { normalizeCartLineItem, normalizeUnitWeightKg, resolveCatalogMassKg } from './cartLineResolver.js';
 
 const CATALOG_INDEX = (() => {
   const map = new Map();
@@ -39,6 +39,12 @@ function buildNormalizedCartDispatchItem(rawItem = {}) {
   const rawSku = String(rawItem.skuId || rawItem.id || rawItem.code || '').trim().toUpperCase();
   if (!rawSku) return null;
   const catalogMatch = CATALOG_INDEX.get(rawSku) || null;
+  const targetSize = String(rawItem.size || rawItem.serie || catalogMatch?.variant_matrix?.default_size || '').trim();
+  const resolvedMass = resolveCatalogMassKg(
+    rawItem.unitWeightKg ?? rawItem.mass_kg ?? rawItem.weight_kg,
+    catalogMatch,
+    targetSize
+  );
   const merged = {
     ...(catalogMatch ? {
       nameEs: catalogMatch.title_es || catalogMatch.name_es,
@@ -46,11 +52,11 @@ function buildNormalizedCartDispatchItem(rawItem = {}) {
       circuit: catalogMatch.circuit,
       stockRegime: catalogMatch.stock_regime,
       supplyRegime: catalogMatch.supply_regime,
-      unitWeightKg: catalogMatch.unit_weight_kg ?? catalogMatch.weight_kg,
     } : {}),
     ...rawItem,
     id: rawSku,
     skuId: rawSku,
+    unitWeightKg: resolvedMass,
   };
   return normalizeCartLineItem(merged, null);
 }
@@ -111,19 +117,25 @@ function readButtonCartPayload(btn) {
   if (!skuId) return null;
   const titleAttr = btn.getAttribute('data-sku-title') || btn.getAttribute('data-tray-title') || '';
   const catalogMatch = CATALOG_INDEX.get(String(skuId).trim().toUpperCase()) || null;
+  const size = btn.getAttribute('data-sku-size') || btn.getAttribute('data-sku-series') || btn.getAttribute('data-tray-series') || '';
+  const unitWeightKg = resolveCatalogMassKg(btn.getAttribute('data-sku-mass'), catalogMatch, size);
+  const tradeInMode = btn.getAttribute('data-sku-tradein') || 'none';
+  const bundleMode = btn.getAttribute('data-sku-bundle') || 'single';
   return {
     id: skuId,
     skuId,
     atomicCode: btn.getAttribute('data-sku-code') || btn.getAttribute('data-tray-part-code') || skuId,
     variantId: btn.getAttribute('data-variant-id') || '',
-    size: btn.getAttribute('data-sku-size') || btn.getAttribute('data-tray-series') || '',
+    size,
     material: btn.getAttribute('data-sku-material') || btn.getAttribute('data-tray-material') || (catalogMatch?.default_material || 'STD'),
     nameEs: btn.getAttribute('data-sku-title-es') || titleAttr || catalogMatch?.title_es || skuId,
     nameEn: btn.getAttribute('data-sku-title-en') || titleAttr || catalogMatch?.title_en || skuId,
     stockRegime: btn.getAttribute('data-sku-regime') || catalogMatch?.stock_regime || 'cotizacion_directa',
-    unitWeightKg: normalizeUnitWeightKg(btn.getAttribute('data-sku-mass') ?? catalogMatch?.unit_weight_kg),
+    unitWeightKg,
     qty: Math.max(1, Number(btn.getAttribute('data-sku-qty') || 1)),
     circuit: btn.getAttribute('data-sku-circuit') || btn.getAttribute('data-tray-circuit') || catalogMatch?.circuit || 'bombeo',
+    tradeInMode,
+    bundleMode,
   };
 }
 

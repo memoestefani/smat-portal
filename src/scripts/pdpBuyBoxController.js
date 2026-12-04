@@ -10,6 +10,7 @@ import { initHarmonicJrpWindowAndPairCard } from './catalogDropInAndJrpProjector
 import { formatNioshErgonomicStatus } from './districtProfilesAndSkuCatalog.js';
 import { resolveVariantProjection, validateCoupledSkuForVariant } from './variantConstraintEngine.js';
 import { syncPdpVariantBridge } from './verticalStateAndCtaSyncBridge.js';
+import { bindPdpDomainCalculator } from './pdpDomainCalculatorLoader.js';
 
 /**
  * Inicializa todos los controles interactivos del Buy Box PDP.
@@ -231,8 +232,18 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       activateSlideForSrc(proj.imageSrc);
     }
 
-    const numericMass = proj.massKg === null ? '' : String(proj.massKg);
     const isLot554 = bundleSelect?.value === 'lot_554';
+    const effectiveMassKg = isLot554 ? Math.max(245, Number(proj.massKg || 0)) : proj.massKg;
+    const numericMass = effectiveMassKg === null ? '' : String(effectiveMassKg);
+    const econAnchor = root.querySelector('[data-pdp-econ-anchor]');
+    if (econAnchor && isLot554) {
+      econAnchor.textContent = lang === 'en'
+        ? `5-5-4 Lot active (~${numericMass} kg pallet · LTL/Crane freight)`
+        : `Lote 5-5-4 activo (~${numericMass} kg · tarima/grúa)`;
+    }
+    if (massBadge && isLot554) {
+      massBadge.textContent = `${lang === 'en' ? 'Weight' : 'Peso'}: ~${numericMass} kg`;
+    }
     if (trayBtn) {
       const targetId = isLot554 ? 'SMAT-PUMP-WETKIT-554' : originalSkuId;
       const targetTitle = isLot554
@@ -246,7 +257,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       trayBtn.setAttribute('data-sku-series', proj.size);
       trayBtn.setAttribute('data-sku-size', proj.size);
       trayBtn.setAttribute('data-variant-id', `${targetId}::${proj.size}::${mat}`.toUpperCase());
-      trayBtn.setAttribute('data-sku-mass', isLot554 ? '' : numericMass);
+      trayBtn.setAttribute('data-sku-mass', numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
     const coupledCard = /** @type {HTMLElement | null} */ (root.querySelector('.smat-slug-coupled-card[data-coupled-sku]'));
@@ -322,53 +333,13 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     });
   }
 
-  // Calculador contextual cargado por demanda (dynamic import() <= 75 KB Gzip bundle inicial)
-  const calcTrigger = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-calc-trigger]'));
-  const calcDialog = /** @type {HTMLDialogElement | null} */ (root.querySelector('[data-pdp-calc-dialog]'));
-  const calcClose = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-close]') || null);
-  const calcApply = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-apply]') || null);
-  const calcResult = /** @type {HTMLElement | null} */ (calcDialog?.querySelector('[data-pdp-calc-result]') || null);
-  let lastCalcSuggestion = { series: sizeSelect?.value || '6x4', material: matSelect?.value || 'A05' };
-  const evaluateLazyPlantCalc = async () => {
-    if (!calcDialog || !calcResult) return;
-    const { calculateSlurryMetrics } = await import('./slurryEngine.js');
-    const flowM3H = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-flow'))?.value) || 180;
-    const solidsWeightPercent = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-cw'))?.value) || 45;
-    const particleSizeD80Microns = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-d80'))?.value) || 250;
-    const pH = Number(/** @type {HTMLInputElement|null} */ (calcDialog.querySelector('#pdp-calc-ph'))?.value) || 7.5;
-    const series = flowM3H > 320 ? '8x6' : (flowM3H > 140 ? '6x4' : (flowM3H > 70 ? '4x3' : '3x2'));
-    const m = calculateSlurryMetrics({ flowM3H, solidsWeightPercent, particleSizeD80Microns, pipeSeries: series, pH });
-    const recMat = pH < 4.5 ? 'A49' : (particleSizeD80Microns < 150 ? 'R55' : 'A05');
-    lastCalcSuggestion = { series, material: recMat };
-    calcResult.textContent = lang === 'en'
-      ? `Recommended: Series ${series} · Alloy ${recMat} (SG ${m.slurrySpecificGravity.toFixed(2)}, velocity ${m.velocityMs.toFixed(2)} m/s)`
-      : `Sugerencia: Serie ${series} · Aleación ${recMat} (SG ${m.slurrySpecificGravity.toFixed(2)}, velocidad ${m.velocityMs.toFixed(2)} m/s)`;
-  };
-  if (calcTrigger && calcDialog && calcTrigger.dataset.calcBound !== '1') {
-    calcTrigger.dataset.calcBound = '1';
-    calcTrigger.addEventListener('click', () => {
-      calcDialog.classList.remove('hidden');
-      calcDialog.removeAttribute('hidden');
-      if (typeof calcDialog.showModal === 'function' && !calcDialog.open) calcDialog.showModal();
-      void evaluateLazyPlantCalc();
-    });
-    calcDialog.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => void evaluateLazyPlantCalc()));
-    const closeCalc = () => {
-      if (typeof calcDialog.close === 'function' && calcDialog.open) calcDialog.close();
-      calcDialog.classList.add('hidden');
-      calcDialog.setAttribute('hidden', '');
-    };
-    calcClose?.addEventListener('click', closeCalc);
-    calcDialog.addEventListener('click', (ev) => { if (ev.target === calcDialog) closeCalc(); });
-    calcApply?.addEventListener('click', () => {
-      if (sizeSelect && Array.from(sizeSelect.options).some((o) => o.value === lastCalcSuggestion.series)) {
-        sizeSelect.value = lastCalcSuggestion.series;
-      }
-      if (matSelect && Array.from(matSelect.options).some((o) => o.value === lastCalcSuggestion.material)) {
-        matSelect.value = lastCalcSuggestion.material;
-      }
-      syncControls();
-      closeCalc();
-    });
-  }
+  bindPdpDomainCalculator({
+    root,
+    sizeSelect,
+    matSelect,
+    syncControls,
+    lang,
+    vertical: skuPayload.vertical || root.dataset.pdpVertical || 'bombeo',
+    skuId: originalSkuId,
+  });
 }

@@ -67,7 +67,14 @@ test('V23-A01..A05: Dispatcher O(1), Renderer Compartido por lineKey, Shell Chec
 });
 
 test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-WETKIT-554 inventados', () => {
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro')), false, 'DEBRIS-V25: LiveEngineeringDossier.astro debe haberse eliminado');
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js')), false, 'DEBRIS-V25: wizardDossierProjector.js debe haberse eliminado');
+  const cosSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.equal(cosSrc.includes('SSOT'), false, 'CheckoutOrderSummary no debe exponer jerga SSOT');
+  assert.ok(cosSrc.includes('id="btn-share-purchasing-link"'));
+
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  assert.equal(qwSrc.includes('LiveEngineeringDossier'), false, 'QuoteWizard debe usar CheckoutOrderSummary en lugar de LiveEngineeringDossier');
   assert.equal(qwSrc.includes('RequisitionTraySummary'), false, 'QuoteWizard no debe importar RequisitionTraySummary');
   assert.equal(qwSrc.includes('SMAT-PUMP-BRG-005M'), false, 'Boton muerto + Cartucho 005M debe permanecer eliminado');
   assert.equal(qwSrc.includes('/cumplimiento/'), false, 'Link de fuga /cumplimiento/ no debe aparecer en checkout');

@@ -82,7 +82,9 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
 
   it('P1-S2: PDP Buy Box carga slurryEngine lazy via dynamic import y bloquea SiC en 8x6', () => {
     const ctrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
-    assert.match(ctrlSrc, /await import\(['"]\.\/slurryEngine\.js['"]\)/);
+    const loaderSrc = readSiteFile('src/scripts/pdpDomainCalculatorLoader.js');
+    assert.ok(ctrlSrc.includes('pdpDomainCalculatorLoader.js'));
+    assert.match(loaderSrc, /await import\(['"]\.\/slurryEngine\.js['"]\)/);
     const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
     const proj = resolveVariantProjection(imp, '8x6', 'SiC', 'es');
@@ -112,11 +114,12 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'));
   });
 
-  it('P2-S5: Dossier derecho funciona como Resumen SSOT sin duplicar WhatsApp ni cμ 98.5', () => {
-    const dossierSrc = readSiteFile('src/components/LiveEngineeringDossier.astro');
-    assert.equal(dossierSrc.includes('wb-whatsapp-btn'), false);
-    assert.equal(dossierSrc.includes('cμ 98.5'), false);
-    assert.ok(dossierSrc.includes('id="btn-share-purchasing-link"'));
+  it('P2-S5: CheckoutOrderSummary derecho funciona como resumen limpio sin duplicar WhatsApp ni jerga SSOT', () => {
+    const summarySrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    assert.equal(summarySrc.includes('wb-whatsapp-btn'), false);
+    assert.equal(summarySrc.includes('cμ 98.5'), false);
+    assert.equal(summarySrc.includes('SSOT'), false);
+    assert.ok(summarySrc.includes('id="btn-share-purchasing-link"'));
   });
 
   it('P2-S6: /acuse/ vacío suprime falso banner stock y cero undefined en filas SAP', () => {
@@ -202,7 +205,9 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
       'src/components/islands/FiltrationCalculatorIsland.astro',
       'src/components/islands/ProcessControlIsland.astro',
     ]) {
-      assert.ok(readSiteFile(rel).includes('.slice(0, 4)'), `${rel} debe limitar vitrina A+ a 4 SKUs`);
+      const isl = readSiteFile(rel);
+      assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% SKUs del vertical sin slice(0,4)`);
+      assert.ok(isl.includes('<ProductStorefrontCard'), `${rel} mantiene vitrina ProductStorefrontCard`);
     }
   });
 
@@ -248,7 +253,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(home.includes("'SMAT-LAB-MARCY-1000'"));
     const card = readSiteFile('src/components/ProductStorefrontCard.astro');
     assert.equal(card.includes('tallas ·'), false);
-    assert.ok(card.includes('smat-sf-quick-pills'));
+    assert.equal(card.includes('smat-sf-quick-pill'), false, 'V25 B06: retirar pills interactivas redundantes de tarjetas storefront');
+    assert.ok(card.includes('smat-sf-variant-micro'), 'Chip informativo pasivo se mantiene en tarjeta storefront');
     assert.equal(readSiteFile('src/components/islands/CatalogFacetedIsland.astro').includes('<footer'), false);
     assert.ok(readSiteFile('src/pages/nosotros.astro').includes('<section class="smat-mb-md" id="catalog-circuit-navigator-drawer"'));
   });
@@ -259,9 +265,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(flot.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
     assert.equal(flot.media_kind, undefined);
     const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
-    assert.ok(diagCard.includes('data-diag-configure-required'));
-    assert.ok(diagCard.includes('#slug-size-select'));
-    assert.equal(diagCard.includes('data-diag-size-select'), false);
+    assert.ok(diagCard.includes('data-diag-size-select'), 'V25 B11: Diagnóstico expone selector inline de medida');
+    assert.ok(diagCard.includes('data-quick-tray-add'), 'V25 B11: Diagnóstico permite + Agregar directo al carrito');
     assert.ok(readSiteFile('src/components/DiagnosticsHub.astro').includes('data-diag-private-fallback'));
   });
 });

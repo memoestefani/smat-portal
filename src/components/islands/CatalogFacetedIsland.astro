@@ -32,21 +32,18 @@ const {
   data-avenues-count={String(Object.keys(quickByAvenue).length)}
 >
   <section id="stratum1-dropin-verifier" class="card no-print smat-island-card smat-mb-sm" data-stratum-1-instrument>
-    <div class="smat-flex-between">
+    <div class="smat-flex-between catalog-compact-head">
       <div>
         <h1 class="verifier-title">{isEs ? 'Catálogo SMAT Minerals' : 'SMAT Minerals Catalog'}</h1>
         <p class="table-subtitle">
           {isEs
-            ? 'Encuentra equipos, conjuntos de desgaste y repuestos por línea de proceso o busca por medida y aplicación.'
-            : 'Browse process equipment, wear assemblies and spares by plant circuit, size or application.'}
+            ? 'Refacciones, conjuntos de desgaste y equipos por circuito minero.'
+            : 'Wear assemblies, spares and process equipment by mining circuit.'}
         </p>
       </div>
       <div class="smat-chip-row">
-        <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="btn btn-outline btn-sm smat-tap-btn" data-pid-discovery-link>
-          {isEs ? 'Mapa P&ID por Circuito →' : 'Plant P&ID Map →'}
-        </a>
         <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline btn-sm smat-tap-btn">
-          {isEs ? 'Cotizar lista o códigos en privado →' : 'Quote private part list / Excel →'}
+          {isEs ? 'Cotizar lista en privado →' : 'Quote private list →'}
         </a>
       </div>
     </div>

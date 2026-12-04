@@ -8,7 +8,7 @@
  *    de todo payload expuesto al navegador y calcula la Ventana Preventiva de Reabastecimiento
  *    del Cliente (`clientReorderWindowDays`, `90 / 150 / 180` días).
  * 2. Generador RFC 6350 vCard 4.0 (`buildSmatVendorVcardString`) + Pasaporte ERP (`.json` SAP/Coupa)
- *    y Línea Fiscal Anexo 22 / TIGIE (`buildSapAnexo22ComplianceSummary`) en `#pane-sap`.
+ *    y Línea Fiscal Anexo 22 / TIGIE (`buildSapAnexo22ComplianceSummary`) para Compras y Acuse (`/acuse/`).
  * 3. Widget Interactivo *SMAT Core Trade-In (-22%)* (`initCoreTradeInWidgets`) para las 4 superficies
  *    del Cartucho de Rodamientos `DAM005` (`SMAT-PUMP-BRG-005M`).
  */
@@ -137,7 +137,7 @@ export function buildSmatVendorVcardString(companyMeta = {}) {
 
 /**
  * Construye el dictamen fiscal dinámico SAT CFDI 4.0 / Anexo 22 + Doble Carril de Compra
- * para proyectar en vivo dentro de `#pane-sap` de `LiveEngineeringDossier.astro` (`D9-V39`).
+ * para proyectar en el Acuse formal A4 (`AcuseSheetIsland.astro`) y descargas ERP (`D9-V39`).
  *
  * @param {any} [params={}]
  * @returns {any}
@@ -212,7 +212,7 @@ function triggerVendorPassportDownload(kind = 'json', companyMeta = {}) {
 }
 
 /**
- * Enlaza los botones de descarga del Pasaporte ERP (`.json` y `.vcf`) en `LiveEngineeringDossier.astro`
+ * Enlaza los botones de descarga del Pasaporte ERP (`.json` y `.vcf`) en el Acuse formal
  * y en las fichas de producto/catálogo.
  *
  * @param {Document|HTMLElement} [rootDoc]

@@ -118,7 +118,8 @@ describe('V22 Wave A — Purchase-First Storefront, Cart Integrity & Checkout', 
     assert.equal(cardSrc.includes('tallas ·'), false, 'ProductStorefrontCard no debe mostrar "1 tallas"');
     assert.ok(cardSrc.includes('smat-arrow-nowrap'));
     assert.equal(catIsland.includes('catalog-official-footer'), false, 'CatalogFacetedIsland no debe duplicar <footer>');
-    assert.ok(catIsland.includes('data-pid-discovery-link'));
+    assert.equal(catIsland.includes('data-pid-discovery-link'), false, 'V25 B07: Mapa P&ID movido fuera de /catalogo/ para priorizar card #1 above-the-fold');
+    assert.ok(readSiteFile('src/pages/nosotros.astro').includes('catalog-circuit-navigator-drawer'));
     const footerSrc = readSiteFile('src/components/Footer.astro');
     assert.equal((footerSrc.match(/href=\{isEs \? '\/garantia\/'/g) || []).length, 1);
     assert.equal((footerSrc.match(/href=\{isEs \? '\/contacto\/'/g) || []).length, 1);

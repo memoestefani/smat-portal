@@ -149,10 +149,11 @@ test('SLICE-V56-16C: Cero @ts-nocheck, cero HTML roto, etiquetas humanas y CSS e
   assert.ok(qwSrc.includes('id="wb-fab-advance-wrap"'), 'Anticipo 50%/50% debe condicionarse en #wb-fab-advance-wrap');
   assert.ok(qwSrc.includes('id="wb-mining-unit-select"'), 'Grupo/Unidad Minera debe ubicarse en QuoteWizard');
 
-  const dossierSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro'), 'utf8');
-  const summaryBlocks = dossierSrc.match(/<summary\b[^>]*>[\s\S]*?<\/summary>/gi) || [];
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro')), false, 'V25: LiveEngineeringDossier debe permanecer retirado');
+  const cosSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  const summaryBlocks = cosSrc.match(/<summary\b[^>]*>[\s\S]*?<\/summary>/gi) || [];
   for (const blk of summaryBlocks) {
-    assert.equal(/<button\b/i.test(blk), false, 'LiveEngineeringDossier no debe anidar <button> dentro de <summary>');
+    assert.equal(/<button\b/i.test(blk), false, 'CheckoutOrderSummary no debe anidar <button> dentro de <summary>');
   }
 
   const pdpSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
@@ -197,47 +198,83 @@ test('SLICE-V56-16C: Cero @ts-nocheck, cero HTML roto, etiquetas humanas y CSS e
   }
 });
 
-test('SLICE-V56-18: projectAttachedStationSnapshots never leaks raw JSON or alto_cromo_cr27 enum keys', async () => {
-  const { projectAttachedStationSnapshots } = await import('../src/scripts/wizardDossierProjector.js');
-  const cardClasses = new Set(['hidden']);
-  const appended = [];
-  const makeEl = (tag = 'div') => ({
-    tagName: tag.toUpperCase(),
-    textContent: '',
-    classList: {
-      add: (...c) => c.forEach((x) => cardClasses.add(x)),
-      remove: (...c) => c.forEach((x) => cardClasses.delete(x)),
-      contains: (c) => cardClasses.has(c),
+test('SLICE-V56-18: CheckoutOrderSummary projector and i18n labels never leak raw JSON or alto_cromo_cr27 enum keys', async () => {
+  assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js')), false, 'V25: wizardDossierProjector debe permanecer retirado');
+  const { projectCheckoutOrderSummary } = await import('../src/scripts/quoteWizardController.js');
+  const { formatMaterialKeyHuman } = await import('../src/scripts/i18nDomainLabels.js');
+  const { saveRfqSession } = await import('../src/scripts/rfqSessionStore.js');
+
+  const prevWin = globalThis.window;
+  const memStore = new Map();
+  globalThis.window = /** @type {any} */ ({
+    localStorage: {
+      getItem: (k) => (memStore.has(k) ? memStore.get(k) : null),
+      setItem: (k, v) => memStore.set(k, String(v)),
+      removeItem: (k) => memStore.delete(k),
     },
-    replaceChildren: (...nodes) => {
-      appended.length = 0;
-      appended.push(...nodes);
-    },
+    dispatchEvent: () => true,
   });
-  const cardEl = makeEl('div');
-  const listEl = makeEl('ul');
-  const mockDoc = {
-    getElementById: (id) => (id === 'attached-station-snapshots' ? cardEl : (id === 'attached-station-snapshots-list' ? listEl : null)),
-    createElement: (tag) => makeEl(tag),
-  };
 
-  const count = projectAttachedStationSnapshots(mockDoc, {
-    stationSnapshots: {
-      pumping: {
-        materialKey: 'alto_cromo_cr27',
-        pipeSeries: '6x4',
-        tipSpeedMs: 22.4,
+  try {
+    saveRfqSession({
+      items: [{
+        skuId: '11-125',
+        nameEs: 'Impulsor 6x4 Alto Cromo',
+        nameEn: '6x4 High Chrome Impeller',
+        size: '6x4',
+        material: 'A05',
+        unitWeightKg: 48,
+        qty: 2,
+      }],
+      privatePartList: ['PN-8821'],
+      contact: { company: 'Minera Norte', email: 'compras@minera.mx', destination: 'Durango' },
+    });
+
+    const linesClasses = new Set(['hidden']);
+    const appended = [];
+    const makeEl = (tag = 'div') => ({
+      tagName: tag.toUpperCase(),
+      textContent: '',
+      classList: {
+        toggle: (c, force) => {
+          if (force) linesClasses.add(c);
+          else linesClasses.delete(c);
+        },
+        contains: (c) => linesClasses.has(c),
       },
-    },
-  }, false);
+      replaceChildren: (...nodes) => {
+        appended.length = 0;
+        appended.push(...nodes);
+      },
+      setAttribute: () => {},
+      removeAttribute: () => {},
+    });
+    const ids = {
+      'live-folio': makeEl('strong'),
+      'checkout-summary-count': makeEl('strong'),
+      'checkout-summary-lane': makeEl('strong'),
+      'checkout-summary-terms': makeEl('strong'),
+      'checkout-summary-lines': makeEl('ul'),
+    };
+    const mockDoc = /** @type {any} */ ({
+      getElementById: (id) => ids[id] || null,
+      createElement: (tag) => makeEl(tag),
+    });
 
-  assert.equal(count, 1);
-  assert.equal(cardClasses.has('hidden'), false);
-  assert.equal(appended.length, 1);
-  const rendered = appended[0].textContent;
-  assert.equal(rendered.includes('alto_cromo_cr27'), false, `Raw enum leaked in DOM text: ${rendered}`);
-  assert.equal(rendered.includes('{'), false, `Raw JSON leaked in DOM text: ${rendered}`);
-  assert.ok(rendered.includes('27% High Chrome'), `Expected translated human label in: ${rendered}`);
+    const summary = projectCheckoutOrderSummary({ doc: mockDoc, isEs: false, lane: 'direct_purchase' });
+    assert.ok(summary && summary.itemsCount === 1 && summary.privateCount === 1);
+    assert.equal(linesClasses.has('hidden'), false);
+    assert.equal(appended.length, 2);
+    const rendered = appended[0].textContent;
+    assert.equal(rendered.includes('alto_cromo_cr27'), false, `Raw enum leaked in DOM text: ${rendered}`);
+    assert.equal(rendered.includes('{'), false, `Raw JSON leaked in DOM text: ${rendered}`);
+    const humanMat = formatMaterialKeyHuman('alto_cromo_cr27', 'en');
+    assert.equal(humanMat.includes('alto_cromo_cr27'), false);
+    assert.ok(humanMat.includes('27%'), `Expected translated human label in: ${humanMat}`);
+  } finally {
+    if (prevWin === undefined) delete globalThis.window;
+    else globalThis.window = prevWin;
+  }
   assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/SharePurchasing.astro')), false, 'V21 D12: SharePurchasing debe permanecer retirado');
   const coresCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/cores-apple.css'), 'utf8');
   assert.equal(coresCss.includes('.catalog-official-footer'), false, 'V24: CSS legado .catalog-official-footer retirado');

@@ -3,6 +3,7 @@ import JrpReorderCore from './cores/JrpReorderCore.astro';
 import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
 import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
 import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
+import { isFixedUnitPdpSku } from '../scripts/pdpDomainCalculatorLoader.js';
 
 interface ConfigOption {
   value: string;
@@ -64,6 +65,12 @@ const triplet = sku.geometric_triplet_mm || {
   label_es: 'A: Ø Int. 100 mm | B: Ø Ext. 400 mm | C: Espesor 80 mm',
   label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
 };
+const isFixedUnitSku = isFixedUnitPdpSku(sku.id, sizeOptions.length);
+const econAnchor = showTradeIn
+  ? (isEs ? 'Ancla comercial: -22% por casco GGG40 o compra nueva directa' : 'Commercial anchor: -22% GGG40 core exchange or new purchase')
+  : (isAhWearSku
+      ? (isEs ? 'Formato flexible: pieza individual o Lote 5-5-4 (14 pzs)' : 'Pack format: single wear part or 5-5-4 Lot (14 pcs)')
+      : avail.leadTime);
 ---
 
 <aside class="smat-slug-checkout-aside" data-product-buybox="v17">
@@ -120,31 +127,11 @@ const triplet = sku.geometric_triplet_mm || {
       </select>
       <p class="smat-variant-constraint-note hidden" data-variant-constraint-note aria-live="polite" hidden></p>
     </div>
-  </div>
-
-  <div class="smat-slug-cta-stack">
-    <button
-      type="button"
-      data-quick-tray-add={sku.id}
-      data-slug-add-to-tray={sku.id}
-      data-pdp-add-cta={sku.id}
-      data-sku-title={title}
-      data-sku-code={sku.id}
-      data-sku-series={defaultSize}
-      data-sku-material={sku.default_material || 'A05'}
-      data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-      data-sku-mass={hasNumericMass ? String(displayMass) : ''}
-      data-sku-qty="1"
-      data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
-      class="smat-slug-btn-primary smat-buy-cta"
-    >
-      {primaryCtaLabel}
-    </button>
 
     {showTradeIn && (
       <div class="smat-slug-buybox-mat-wrap" data-pdp-condition-wrap>
         <label for="slug-condition-select" class="smat-slug-aside-h2">
-          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Nuevo vs Casco):' : 'Supply Condition:'}
+          {sizeOptions.length > 1 ? '3. ' : '2. '}{isEs ? 'Modalidad (Nuevo vs Casco -22%):' : 'Supply Condition:'}
         </label>
         <select id="slug-condition-select" data-pdp-condition-select class="wb-select smat-slug-mat-select">
           <option value="exchange" selected>
@@ -172,10 +159,34 @@ const triplet = sku.geometric_triplet_mm || {
         </select>
       </div>
     )}
+  </div>
 
-    <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
-      {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta →' : 'Unsure on alloy or series? Run quick plant sizing →'}
+  <p class="smat-slug-econ-anchor" data-pdp-econ-anchor>{econAnchor}</p>
+
+  <div class="smat-slug-cta-stack">
+    <button
+      type="button"
+      data-quick-tray-add={sku.id}
+      data-slug-add-to-tray={sku.id}
+      data-pdp-add-cta={sku.id}
+      data-sku-title={title}
+      data-sku-code={sku.id}
+      data-sku-series={defaultSize}
+      data-sku-material={sku.default_material || 'A05'}
+      data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+      data-sku-mass={hasNumericMass ? String(displayMass) : ''}
+      data-sku-qty="1"
+      data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
+      class="smat-slug-btn-primary smat-buy-cta"
+    >
+      {primaryCtaLabel}
     </button>
+
+    {!isFixedUnitSku && (
+      <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
+        {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta →' : 'Unsure on alloy or series? Run quick plant sizing →'}
+      </button>
+    )}
 
     <div class="smat-slug-secondary-links no-print">
       <a
@@ -202,16 +213,8 @@ const triplet = sku.geometric_triplet_mm || {
         data-pdp-pdf-trigger={sku.id}
         class="smat-slug-link-workbench no-print"
       >
-        {isEs ? 'Descargar ficha PDF' : 'Download PDF Spec'}
+        {isEs ? 'Ficha PDF / Imprimir' : 'PDF Spec / Print'}
       </a>
-
-      <button
-        type="button"
-        data-pdp-print-trigger={sku.id}
-        class="smat-slug-link-workbench smat-slug-btn-print no-print"
-      >
-        {isEs ? 'Imprimir hoja variante' : 'Print variant sheet'}
-      </button>
     </div>
   </div>
 
@@ -241,45 +244,47 @@ const triplet = sku.geometric_triplet_mm || {
     </details>
   )}
 
-  <dialog
-    id="smat-pdp-calc-dialog"
-    data-pdp-calc-dialog
-    data-pdp-vertical={sku.vertical || 'bombeo'}
-    class="smat-pdp-calc-dialog no-print"
-    aria-label={isEs ? 'Calculador rápido de aleación y serie' : 'Quick alloy and series sizing calculator'}
-    hidden
-  >
-    <div class="smat-pdp-calc-head">
-      <strong>{isEs ? 'Calculador Contextual de Planta' : 'Contextual Plant Sizing Helper'}</strong>
-      <button type="button" data-pdp-calc-close class="smat-lightbox-close" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
-    </div>
-    <div class="smat-pdp-calc-grid">
-      <label class="smat-pdp-calc-field">
-        <span>{isEs ? 'Caudal Q (m³/h)' : 'Flow Q (m³/h)'}</span>
-        <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
-      </label>
-      <label class="smat-pdp-calc-field">
-        <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
-        <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
-      </label>
-      <label class="smat-pdp-calc-field">
-        <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
-        <input id="pdp-calc-d80" type="number" min="20" max="5000" value="250" class="wb-input font-mono-tech" />
-      </label>
-      <label class="smat-pdp-calc-field">
-        <span>{isEs ? 'pH de pulpa' : 'Slurry pH'}</span>
-        <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
-      </label>
-    </div>
-    <div data-pdp-calc-result class="smat-pdp-calc-result">
-      {isEs ? 'Ajuste sus parámetros para calcular recomendación…' : 'Adjust parameters to compute recommendation…'}
-    </div>
-    <div class="smat-pdp-calc-actions">
-      <button type="button" data-pdp-calc-apply class="smat-slug-btn-primary">
-        {isEs ? 'Aplicar variante recomendada al Buy Box →' : 'Apply recommended variant to Buy Box →'}
-      </button>
-    </div>
-  </dialog>
+  {!isFixedUnitSku && (
+    <dialog
+      id="smat-pdp-calc-dialog"
+      data-pdp-calc-dialog
+      data-pdp-vertical={sku.vertical || 'bombeo'}
+      class="smat-pdp-calc-dialog no-print"
+      aria-label={isEs ? 'Calculador rápido de aleación y serie' : 'Quick alloy and series sizing calculator'}
+      hidden
+    >
+      <div class="smat-pdp-calc-head">
+        <strong>{isEs ? 'Calculador Contextual de Planta' : 'Contextual Plant Sizing Helper'}</strong>
+        <button type="button" data-pdp-calc-close class="smat-lightbox-close" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
+      </div>
+      <div class="smat-pdp-calc-grid">
+        <label class="smat-pdp-calc-field">
+          <span>{isEs ? 'Caudal Q (m³/h)' : 'Flow Q (m³/h)'}</span>
+          <input id="pdp-calc-flow" type="number" min="10" max="5000" value="180" class="wb-input font-mono-tech" />
+        </label>
+        <label class="smat-pdp-calc-field">
+          <span>{isEs ? 'Sólidos Cw (%)' : 'Solids Cw (%)'}</span>
+          <input id="pdp-calc-cw" type="number" min="5" max="75" value="45" class="wb-input font-mono-tech" />
+        </label>
+        <label class="smat-pdp-calc-field">
+          <span>{isEs ? 'Tamaño d80 (µm)' : 'Top size d80 (µm)'}</span>
+          <input id="pdp-calc-d80" type="number" min="20" max="5000" value="250" class="wb-input font-mono-tech" />
+        </label>
+        <label class="smat-pdp-calc-field">
+          <span>{isEs ? 'pH de pulpa' : 'Slurry pH'}</span>
+          <input id="pdp-calc-ph" type="number" min="1" max="14" step="0.5" value="7.5" class="wb-input font-mono-tech" />
+        </label>
+      </div>
+      <div data-pdp-calc-result class="smat-pdp-calc-result">
+        {isEs ? 'Ajuste sus parámetros para calcular recomendación…' : 'Adjust parameters to compute recommendation…'}
+      </div>
+      <div class="smat-pdp-calc-actions">
+        <button type="button" data-pdp-calc-apply class="smat-slug-btn-primary">
+          {isEs ? 'Aplicar variante recomendada al Buy Box →' : 'Apply recommended variant to Buy Box →'}
+        </button>
+      </div>
+    </dialog>
+  )}
 </aside>
 
 <style>

@@ -25,7 +25,10 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.match(astro, /data-pdp-calc-dialog/);
     assert.match(astro, /data-pdp-condition-select/);
     assert.match(astro, /data-pdp-bundle-select/);
-    assert.match(astro, /data-pdp-print-trigger/);
+    assert.match(astro, /data-pdp-pdf-trigger/);
+    assert.equal(astro.includes('data-pdp-print-trigger'), false, 'V25: PDF y Print unificados sin botón duplicado');
+    assert.ok(astro.indexOf('data-pdp-condition-wrap') < astro.indexOf('smat-slug-cta-stack'), 'V25: Causalidad 1->2->3->CTA en Trade-In');
+    assert.ok(astro.indexOf('data-pdp-bundle-wrap') < astro.indexOf('smat-slug-cta-stack'), 'V25: Causalidad 1->2->3->CTA en Lote 5-5-4');
     assert.equal((astro.match(/data-pdp-mass-badge/g) || []).length, 1);
     assert.match(css, /\.smat-slug-buybox-controls\s*\{[\s\S]*flex-direction:\s*column/);
     assert.match(css, /\.smat-slug-buybox-top-row\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*96px/);
@@ -35,7 +38,10 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.equal(/\.smat-slug-specs-compact\s*\{\s*display:\s*none/i.test(css), false);
 
     const buyCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpBuyBoxController.js'), 'utf8');
-    assert.match(buyCtrl, /await import\(['"]\.\/slurryEngine\.js['"]\)/, 'Calculador debe cargarse lazy via dynamic import');
+    const calcLoader = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpDomainCalculatorLoader.js'), 'utf8');
+    assert.match(buyCtrl, /pdpDomainCalculatorLoader\.js/, 'Despacho de calculador extraído a pdpDomainCalculatorLoader');
+    assert.match(calcLoader, /await import\(['"]\.\/slurryEngine\.js['"]\)/, 'Calculador bombeo debe cargarse lazy via dynamic import');
+    assert.equal(calcLoader.includes('SMAT-LAB-MARCY-1000'), true, 'Los 5 SKUs de unidad fija omiten diálogo global');
   });
 
   it('quick_checkout_Catalog.json y media_gallery_spec.json cumplen contrato V16 sin logos OEM ni flyers', () => {

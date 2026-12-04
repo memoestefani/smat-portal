@@ -146,6 +146,7 @@ const pdpSpecPayload = {
 <section
   class="smat-slug-main"
   data-pdp-root={sku.id}
+  data-pdp-vertical={sku.vertical || 'bombeo'}
   data-lang={lang}
   data-variant-matrix={JSON.stringify(localizedVariantMatrix)}
   data-pdp-spec-payload={JSON.stringify(pdpSpecPayload)}
@@ -219,6 +220,9 @@ const pdpSpecPayload = {
           data-sku-material={sku.default_material || coupledSku.default_material || 'A05'}
           data-sku-regime={coupledSku.stock_regime || 'cotizacion_directa'}
           data-sku-mass={coupledSku.mass_kg ? String(coupledSku.mass_kg) : ''}
+          data-sku-qty="1"
+          data-sku-tradein="none"
+          data-sku-bundle="single"
           class="smat-sf-btn-add smat-buy-cta"
         >
           {isEs ? '+ Agregar complemento' : '+ Add companion'}

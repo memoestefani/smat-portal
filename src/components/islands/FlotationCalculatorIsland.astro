@@ -329,6 +329,33 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     bindCanonicalFlotationCalculator(standaloneRoot, lang);
     bindCalculatedKitToTrayButtons(standaloneRoot, lang);
+
+    const diaSelect = standaloneRoot.querySelector('#wb-flot-dia') as HTMLSelectElement | null;
+    const kitBtn = standaloneRoot.querySelector('[data-add-calculated-kit="flotacion"]') as HTMLElement | null;
+    const pdpBridgeLink = standaloneRoot.querySelector('[data-pdp-variant-bridge="flotacion"]') as HTMLAnchorElement | null;
+    const VARIANT_MAP: Record<string, { label: string; serie: string }> = {
+      '0.46': { label: '#18 SP (50 ft³)', serie: '50ft' },
+      '0.61': { label: '#24 (100 ft³)', serie: '100ft' },
+      '0.76': { label: '#30 (300 ft³)', serie: '300ft' },
+    };
+    const syncFlotVariantCta = () => {
+      const sel = VARIANT_MAP[String(diaSelect?.value || '0.61')] || VARIANT_MAP['0.61'];
+      if (kitBtn) {
+        kitBtn.setAttribute('data-sku-series', sel.serie);
+        kitBtn.textContent = lang === 'en'
+          ? `+ Add ${sel.label} Mechanism (U01) to Requisition`
+          : `+ Agregar Mecanismo ${sel.label} (U01) a Tu Requisición`;
+      }
+      if (pdpBridgeLink) {
+        const basePath = pdpBridgeLink.href.split('?')[0];
+        pdpBridgeLink.href = `${basePath}?serie=${encodeURIComponent(sel.serie)}&mat=U01&qty=1`;
+      }
+    };
+    if (diaSelect && diaSelect.dataset.flotCtaSync !== '1') {
+      diaSelect.dataset.flotCtaSync = '1';
+      diaSelect.addEventListener('change', syncFlotVariantCta);
+    }
+    syncFlotVariantCta();
   }
 
   initFlotationIsland();

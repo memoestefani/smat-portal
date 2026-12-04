@@ -17,8 +17,15 @@ import {
   decodeRfqSharePayload,
   encodeRfqSharePayload,
 } from './rfqShareCodec.js';
-import { buildLineKey, normalizeCartLineItem, normalizeUnitWeightKg } from './cartLineResolver.js';
-export { EPHEMERAL_TELEMETRY_KEY };
+import { buildLineKey, normalizeCartLineItem } from './cartLineResolver.js';
+import {
+  generateDeterministicFolio,
+  mergeMassMonotonic,
+  normalizePrivatePartList,
+  reduceOrderState,
+  validateOrderForCheckout,
+} from './rfqOrderReducer.js';
+export { EPHEMERAL_TELEMETRY_KEY, generateDeterministicFolio, validateOrderForCheckout };
 
 export const RFQ_SESSION_STORAGE_KEY = 'smat_rfq_session_v3';
 const RFQ_SESSION_MIGRATED_FLAG = 'smat_rfq_session_v3_migrated';
@@ -52,24 +59,6 @@ const CIRCUIT_TO_STATION = Object.freeze({
  */
 function normalizeItem(raw = {}) {
   return normalizeCartLineItem(raw);
-}
-
-/**
- * Normaliza lista privada de codigos o partidas pegadas desde Excel/SAP del cliente.
- * @param {string | Array<any>} [raw=[]]
- * @returns {string[]}
- */
-function normalizePrivatePartList(raw = []) {
-  const lines = Array.isArray(raw)
-    ? raw.map((item) => (typeof item === 'string' ? item : JSON.stringify(item)))
-    : String(raw || '').split(/[\r\n,;]+/);
-  const cleaned = [];
-  for (const line of lines) {
-    const val = String(line || '').trim();
-    if (val && !cleaned.includes(val)) cleaned.push(val);
-    if (cleaned.length >= 100) break;
-  }
-  return cleaned;
 }
 
 function createDefaultSession() {
@@ -415,44 +404,22 @@ export function resolveEmptyRequisitionViewState(trayState = {}, lang = 'es', ha
  * @returns {Record<string, any>}
  */
 export function mergeCartLineItemsMonotonic(prev = {}, incoming = {}) {
-  const mergedWeight =
-    normalizeUnitWeightKg(incoming?.unitWeightKg ?? incoming?.weight_kg ?? incoming?.mass_kg) ??
-    normalizeUnitWeightKg(prev?.unitWeightKg ?? prev?.weight_kg ?? prev?.mass_kg);
-  const prevQty = Math.max(1, Math.min(999, Math.round(Number(prev?.qty) || 1)));
-  const incQty = Math.max(1, Math.min(999, Math.round(Number(incoming?.qty) || 1)));
-  return normalizeCartLineItem({
-    ...prev,
-    ...incoming,
-    size: String(incoming?.size || prev?.size || '').trim(),
-    material: String(incoming?.material || prev?.material || 'STD').trim() || 'STD',
-    variantId: String(incoming?.variantId || prev?.variantId || '').trim(),
-    unitWeightKg: mergedWeight,
-    qty: Math.min(999, prevQty + incQty),
-  }) || incoming;
+  return mergeMassMonotonic(prev, incoming);
 }
 
 /**
  * @param {Record<string, any>} [rawItem={}]
  */
 export function upsertSessionItem(rawItem = {}) {
-  const item = normalizeItem(rawItem);
-  if (!item) return loadRfqSession();
-  const items = [...loadRfqSession().items];
-  const idx = items.findIndex((i) => (i.lineKey || buildLineKey(i) || i.id) === item.lineKey);
-  if (idx >= 0) items[idx] = mergeCartLineItemsMonotonic(items[idx], item);
-  else items.push(item);
-  return saveRfqSession({ items });
+  const current = loadRfqSession();
+  const next = reduceOrderState(current, { type: 'UPSERT_ITEM', payload: rawItem });
+  return saveRfqSession({ items: next.items, privatePartList: next.privatePartList });
 }
 
 export function removeSessionItem(skuOrLineKey = '') {
-  const target = String(skuOrLineKey || '').trim().toUpperCase();
-  if (!target) return loadRfqSession();
   const current = loadRfqSession();
-  const matchesLineKey = current.items.some((i) => (i.lineKey || buildLineKey(i)) === target);
-  const nextItems = matchesLineKey
-    ? current.items.filter((i) => (i.lineKey || buildLineKey(i)) !== target)
-    : current.items.filter((i) => i.id !== target && i.skuId !== target);
-  return saveRfqSession({ items: nextItems });
+  const next = reduceOrderState(current, { type: 'REMOVE_ITEM', payload: skuOrLineKey });
+  return saveRfqSession({ items: next.items, privatePartList: next.privatePartList });
 }
 
 export function clearRfqSession() {

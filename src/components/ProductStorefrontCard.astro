@@ -23,22 +23,9 @@ const sizesCount = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matri
 const matsCount = Array.isArray(sku?.variant_matrix?.materials)
   ? sku.variant_matrix.materials.length
   : (Array.isArray(sku?.available_materials) ? sku.available_materials.length : 1);
-const matsList: string[] = Array.isArray(sku?.variant_matrix?.materials)
-  ? sku.variant_matrix.materials
-  : (Array.isArray(sku?.available_materials) ? sku.available_materials : [sku?.default_material || 'A05']);
-const quickSizes: string[] = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [];
 const ctaTextNoArrow = storefrontAction.label.replace(/\s*→\s*$/, '');
 const hasTrailingArrow = /→\s*$/.test(storefrontAction.label);
 const hasVariantSpread = sizesCount > 1 || matsCount > 1;
-const isMatOnlyCard = quickSizes.length <= 1;
-const quickVariantPills = (hasVariantSpread && storefrontAction.kind !== 'add')
-  ? (isMatOnlyCard ? matsList.slice(0, 3) : quickSizes.slice(0, 3)).map((val) => ({
-      val,
-      href: isMatOnlyCard
-        ? `${detailHref}?mat=${encodeURIComponent(val)}`
-        : `${detailHref}?serie=${encodeURIComponent(val)}&mat=${encodeURIComponent(sku.default_material || matsList[0] || 'A05')}`,
-    }))
-  : [];
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
@@ -90,14 +77,6 @@ const massText = sku.mass_kg
 
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
 
-    {quickVariantPills.length > 0 && (
-      <div class="smat-sf-quick-pills" aria-label={isEs ? 'Variantes frecuentes' : 'Common variants'}>
-        {quickVariantPills.map((pill) => (
-          <a href={pill.href} class="smat-sf-quick-pill">{pill.val}</a>
-        ))}
-      </div>
-    )}
-
     <div class="smat-sf-actions">
       {storefrontAction.kind === 'add' ? (
         <button
@@ -148,24 +127,6 @@ const massText = sku.mass_kg
       background: #f1f5f9;
       border-radius: 4px;
       padding: 0.1rem 0.38rem;
-      white-space: nowrap;
-    }
-    .smat-sf-quick-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      margin-top: 0.15rem;
-    }
-    .smat-sf-quick-pill {
-      font-family: var(--smat-font-mono, monospace);
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #0c4a6e;
-      background: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 4px;
-      padding: 0.14rem 0.42rem;
-      text-decoration: none;
       white-space: nowrap;
     }
     .smat-arrow-nowrap {

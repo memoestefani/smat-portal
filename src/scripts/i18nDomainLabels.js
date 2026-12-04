@@ -173,33 +173,6 @@ export function getDomainLabel(domain, key, lang = 'es') {
 }
 
 /**
- * Construye el mapa de criterios metalúrgicos y riesgo evitado por rol desde roles.json (`SLICE-V51-28`).
- * @param {object} rolesData
- * @returns {Record<string, object>}
- */
-export function buildRolesCriteriaMap(rolesData) {
-  const criteriaMap = {};
-  for (const vertical of rolesData?.verticals || []) {
-    for (const role of [...(vertical.capex || []), ...(vertical.opex || [])]) {
-      if (role?.decision_criteria) {
-        criteriaMap[role.role_id] = {
-          rule_es: role.decision_criteria.metallurgy_rule_es,
-          rule_en: role.decision_criteria.metallurgy_rule_en,
-          risk_es: role.decision_criteria.risk_avoided_es,
-          risk_en: role.decision_criteria.risk_avoided_en,
-          vars_es: role.decision_criteria.required_slurry_vars_es || '',
-          vars_en: role.decision_criteria.required_slurry_vars_en || '',
-          series: role.series || '',
-          spec_es: role.spec_summary_es || '',
-          spec_en: role.spec_summary_en || '',
-        };
-      }
-    }
-  }
-  return criteriaMap;
-}
-
-/**
  * Formatea un rango numérico `[min, max]` conforme a ISO 80000-1 sin concatenar arreglos.
  * @param {number[]|string} range
  * @param {string} [unit='']

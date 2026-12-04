@@ -76,11 +76,15 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(headerSrc.includes('data-lang-switch="mobile"'));
   assert.equal(headerSrc.includes('href={isEs ? alternatePath : currentPath}'), false, 'Bug invertido EN->ES movil debe permanecer eliminado');
   assert.ok(headerSrc.includes('ALLOWED_SWITCH_PARAMS'));
+  for (const param of ['privateList', 'serie', 'mat', 'distrito', 'vertical']) {
+    assert.ok(headerSrc.includes(`'${param}'`), `Header ALLOWED_SWITCH_PARAMS debe conservar ?${param}= al cambiar idioma`);
+  }
+  assert.equal(headerSrc.includes('isQuoteCheckout'), false, 'Rama muerta isQuoteCheckout eliminada de Header');
   assert.equal(headerSrc.includes('smat_locale'), false, 'No debe guardar preferencia de idioma en localStorage');
 
   const mobileMediaMatch = headerSrc.match(/@media\s*\(max-width:\s*960px\)\s*\{([^}]*)\}/);
   assert.ok(mobileMediaMatch, 'Debe existir regla @media (max-width: 960px) en Header.astro');
-  assert.equal(mobileMediaMatch[1].includes('.lang-switch'), false, 'El switcher de idioma no debe ocultarse en <= 960px');
+  assert.equal(headerSrc.includes('data-lang-switch="mobile"'), true, 'Switcher bilingüe debe permanecer accesible en menú ☰ móvil');
 
   const globalCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
   const mobilePanelMatch = globalCss.match(/\.header-mobile-panel\s*\{([^}]*)\}/);

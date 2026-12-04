@@ -84,10 +84,10 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     const flotDiag = diagJson.diagnostics.find((d) => d.id === 'rotor_flotacion');
     assert.equal(flotDiag.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
     const diagCardSrc = readSiteFile('src/components/DiagnosticFailureCard.astro');
-    assert.ok(diagCardSrc.includes('data-diag-configure-required'), 'DiagnosticFailureCard debe exigir configuración en ficha en SKUs multi-talla');
-    assert.equal(diagCardSrc.includes('data-diag-size-select'), false, 'DiagnosticFailureCard no inyecta <select> extra en /diagnostico/');
+    assert.ok(diagCardSrc.includes('data-diag-size-select'), 'V25 B11: DiagnosticFailureCard habilita <select> inline de medida en tarjetas multi-talla');
+    assert.ok(diagCardSrc.includes('data-quick-tray-add'), 'V25 B11: Diagnóstico permite + Agregar directo tras elegir medida');
     const pumpIsland = readSiteFile('src/components/islands/PumpingHubIsland.astro');
-    assert.ok(pumpIsland.includes('pumpingSkus.slice(0, 4)'), '/bombeo/ usa tira compacta de 4 SKUs Opcion A+');
+    assert.equal(pumpIsland.includes('.slice(0, 4)'), false, 'V25 B09: /bombeo/ exhibe el 100% de sus SKUs sin recorte slice(0,4)');
     const storefrontCss = readSiteFile('src/styles/storefront-layout.css');
     assert.ok(storefrontCss.includes('max-width: 780px'), '.smat-featured-row-list evita tarjeta estirada en /flotacion/');
   });

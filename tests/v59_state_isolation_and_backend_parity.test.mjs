@@ -54,6 +54,9 @@ test('D1/D12-V59 (1): Lista blanca estricta de <=3 llaves localStorage y migraci
   assert.equal(headerSrc.includes('smat_requisition_tray_v3'), false, 'Header.astro no debe leer la llave legada smat_requisition_tray_v3');
   assert.ok(headerSrc.includes('id="header-outbox-pending-badge"'), 'Header.astro debe montar el badge condicional de outbox pendiente');
 
+  const wbSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/workbenchBus.js'), 'utf8');
+  assert.equal(/localStorage\??\.setItem|sessionStorage\??\.setItem/.test(wbSrc), false, 'workbenchBus.js debe permanecer puro sin escritura de estado paralelo');
+
   const trayBusSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/requisitionTrayBus.js'), 'utf8');
   assert.equal(/localStorage\??\.setItem/.test(trayBusSrc), false, 'requisitionTrayBus.js debe delegar persistencia a rfqSessionStore');
 });

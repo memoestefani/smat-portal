@@ -1,0 +1,176 @@
+// tests/v250_amazon_purchase_path_e2e.test.mjs
+// Suite conductual E2E de los 6 recorridos Amazon M&A Compra-First ES+EN (V25.0).
+
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  classifyFreightBand,
+  normalizeCartLineItem,
+  resolveCatalogMassKg,
+} from '../src/scripts/cartLineResolver.js';
+import {
+  generateDeterministicFolio,
+  reduceOrderState,
+  validateOrderForCheckout,
+} from '../src/scripts/rfqOrderReducer.js';
+import {
+  OUTBOX_STATUS,
+  canTransition,
+  isPendingOutboxStatus,
+} from '../src/scripts/leadOutboxStateMachine.js';
+import { isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
+import { resolveVariantProjection } from '../src/scripts/variantConstraintEngine.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SITE_ROOT = path.resolve(__dirname, '..');
+
+function readSiteFile(rel) {
+  return fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8');
+}
+
+describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', () => {
+  it('Recorrido 1: Header compacto <=2 filas + Storefront limpio -> PDP Buy Box causal 1->2->3->CTA -> CheckoutOrderSummary -> /acuse/', () => {
+    const headerSrc = readSiteFile('src/components/Header.astro');
+    assert.equal(headerSrc.includes('isQuoteCheckout'), false);
+    assert.ok(headerSrc.includes('isPendingOutboxStatus'));
+    assert.ok(headerSrc.includes('ALLOWED_SWITCH_PARAMS'));
+
+    const buyBoxSrc = readSiteFile('src/components/ProductBuyBox.astro');
+    const condIdx = buyBoxSrc.indexOf('data-pdp-condition-wrap');
+    const bundleIdx = buyBoxSrc.indexOf('data-pdp-bundle-wrap');
+    const ctaIdx = buyBoxSrc.indexOf('smat-slug-cta-stack');
+    assert.ok(condIdx > 0 && bundleIdx > 0 && ctaIdx > condIdx && ctaIdx > bundleIdx);
+
+    const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
+    assert.ok(qwSrc.includes('<CheckoutOrderSummary'));
+    assert.ok(qwSrc.includes('<form class="qw-col-checkout" id="qw-checkout-form" novalidate>'));
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/LiveEngineeringDossier.astro')), false);
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/scripts/wizardDossierProjector.js')), false);
+  });
+
+  it('Recorrido 2: Lote 5-5-4 hidrata masa catalog/variant_matrix >= 245 kg, fuerza DEDICADO-GRUA y la preserva en reduceOrderState', () => {
+    const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const lot554 = catalog.find((s) => s.id === 'SMAT-PUMP-WETKIT-554');
+    const resolvedMass = resolveCatalogMassKg('', lot554, '6x4');
+    assert.ok(resolvedMass && resolvedMass >= 245, `Lote 5-5-4 debe resolver masa real >=245 kg (actual: ${resolvedMass})`);
+    assert.equal(classifyFreightBand(resolvedMass, false), 'DEDICADO-GRUA');
+
+    const buyCtrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
+    assert.equal(buyCtrlSrc.includes("isLot554 ? ''"), false, 'pdpBuyBoxController no debe vaciar masa en lot_554');
+
+    let state = { items: [], privatePartList: ['PN-9910'] };
+    state = reduceOrderState(state, {
+      type: 'UPSERT_ITEM',
+      payload: {
+        skuId: 'SMAT-PUMP-WETKIT-554',
+        size: '6x4',
+        material: 'A05',
+        qty: 1,
+        unitWeightKg: resolvedMass,
+        bundleMode: 'lot_554',
+      },
+    });
+    assert.equal(state.items.length, 1);
+    assert.equal(state.privatePartList.length, 1);
+    assert.equal(state.items[0].bundleMode, 'lot_554');
+    state = reduceOrderState(state, {
+      type: 'UPSERT_ITEM',
+      payload: {
+        skuId: 'SMAT-PUMP-WETKIT-554',
+        size: '6x4',
+        material: 'A05',
+        qty: 1,
+        unitWeightKg: null,
+      },
+    });
+    assert.ok(state.items[0].unitWeightKg >= 245, 'Semirretículo monotónico preserva masa ante fusión nula');
+  });
+
+  it('Recorrido 3: Casco GGG40 (-22%) propagado via normalizeCartLineItem y dispatcher + /acuse/ condicional sin filas técnicas vacías', () => {
+    const dispSrc = readSiteFile('src/scripts/requisitionCartDispatcher.js');
+    assert.ok(dispSrc.includes('data-sku-tradein') && dispSrc.includes('data-sku-bundle'));
+    const payload = normalizeCartLineItem({
+      skuId: 'SMAT-PUMP-BRG-005M',
+      title: 'Cartucho 005M',
+      size: 'E',
+      material: 'SAE4140',
+      unitWeightKg: 62,
+      qty: 1,
+      tradeInMode: 'exchange',
+      bundleMode: 'single',
+    });
+    assert.equal(payload.tradeInMode, 'exchange');
+    assert.equal(payload.bundleMode, 'single');
+    assert.equal(payload.unitWeightKg, 62);
+
+    const acuseSrc = readSiteFile('src/components/islands/AcuseSheetIsland.astro');
+    assert.ok(acuseSrc.includes('id="row-field-hydraulics" class="hidden" hidden'));
+  });
+
+  it('Recorrido 4: Checkout Zero-SKU privado, validación fail-closed, folio determinista FNV-1a y máquina Outbox', () => {
+    const invalid = validateOrderForCheckout({ items: [], privatePartList: [], contact: { name: 'A', email: 'bad', company: '', phone: '12' } });
+    assert.equal(invalid.valid, false);
+    assert.ok(invalid.errors.some((e) => e.code === 'E_EMPTY_ORDER'));
+    assert.ok(invalid.errors.some((e) => e.code === 'E_INVALID_CONTACT'));
+
+    const validOrder = {
+      items: [],
+      privatePartList: ['LOTE-PRIV-402'],
+      contact: { name: 'Ing. Morales', email: 'compras@mina.mx', company: 'Minera Sierra', phone: '6181234567' },
+    };
+    const okCheck = validateOrderForCheckout(validOrder);
+    assert.equal(okCheck.valid, true);
+    const f1 = generateDeterministicFolio(validOrder, new Date('2026-12-03T12:00:00Z'));
+    const f2 = generateDeterministicFolio(validOrder, new Date('2026-12-03T12:00:00Z'));
+    assert.equal(f1, f2);
+    assert.match(f1, /^SMAT-20261203-[0-9A-Z]{4}$/);
+
+    assert.equal(canTransition(OUTBOX_STATUS.PENDING, OUTBOX_STATUS.SENDING), true);
+    assert.equal(canTransition(OUTBOX_STATUS.SENT, OUTBOX_STATUS.PENDING), false);
+    assert.equal(isPendingOutboxStatus(OUTBOX_STATUS.QUEUED), true);
+  });
+
+  it('Recorrido 5: 5 Verticales sin slice(0,4), Flotación dinámico (#18 SP/#24/#30), #met-quote-cta PDP y 5 fixed_unit sin calc global', () => {
+    for (const rel of [
+      'src/components/islands/PumpingHubIsland.astro',
+      'src/components/islands/CycloneScreenIsland.astro',
+      'src/components/islands/FiltrationCalculatorIsland.astro',
+      'src/components/islands/ProcessControlIsland.astro',
+    ]) {
+      assert.equal(readSiteFile(rel).includes('.slice(0, 4)'), false);
+    }
+    const flot = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
+    assert.ok(flot.includes('syncFlotVariantCta') && flot.includes('#30 (300 ft³)'));
+    const ctrl = readSiteFile('src/components/islands/ProcessControlIsland.astro');
+    assert.ok(ctrl.includes('marcyPdpPath') && !ctrl.includes('?circuito=control_procesos&equipo=balanza_marcy'));
+
+    assert.equal(isFixedUnitPdpSku('SMAT-LAB-MARCY-1000', 1), true);
+    assert.equal(isFixedUnitPdpSku('SMAT-PUMP-IMP-AH', 5), false);
+  });
+
+  it('Recorrido 6: Diagnóstico inline, Cobertura ?distrito=, 5 Áreas en /nosotros/ y cero etiquetas internas filtradas', () => {
+    const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
+    assert.ok(diagCard.includes('data-diag-size-select') && diagCard.includes('data-quick-tray-add'));
+    const diagHub = readSiteFile('src/components/DiagnosticsHub.astro');
+    assert.equal(diagHub.includes('(secundario)'), false);
+    assert.equal(diagHub.includes('(secondary)'), false);
+
+    const nos = readSiteFile('src/pages/nosotros.astro');
+    const abt = readSiteFile('src/pages/en/about.astro');
+    assert.ok(nos.includes('Áreas de Planta') && abt.includes('Plant Areas'));
+
+    const covEs = readSiteFile('src/pages/cobertura/index.astro');
+    const covEn = readSiteFile('src/pages/en/coverage/index.astro');
+    assert.ok(covEs.includes('?distrito=') && covEn.includes('?distrito='));
+
+    const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
+    const proj = resolveVariantProjection(imp, '6x4', 'A05', 'es');
+    assert.equal(proj.imageOriginLabel.includes('Fotografía física de equipo'), false);
+  });
+});

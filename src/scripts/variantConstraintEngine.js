@@ -327,7 +327,7 @@ function resolveBuyableVariant(sku, sizeId = '', materialId = '', locale = 'es')
 
 const IMAGE_ORIGIN_LABELS = Object.freeze({
   durango_real: { es: 'Fotografía · Almacén Durango', en: 'Shop photo · Durango' },
-  durango_pending: { es: 'Fotografía física de equipo', en: 'Physical equipment photo' },
+  durango_pending: { es: 'Vista verificada de refacción', en: 'Verified spare part view' },
   embarque_tecnico: { es: 'Fotografía técnica de equipo', en: 'Technical equipment photo' },
   referencia_tecnica: { es: 'Referencia técnica', en: 'Technical reference' },
   licensed_reference: { es: 'Referencia técnica', en: 'Technical reference' },
