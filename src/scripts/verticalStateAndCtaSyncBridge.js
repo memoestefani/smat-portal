@@ -15,7 +15,7 @@ import {
   loadEphemeralStationTelemetry,
   saveEphemeralStationTelemetry,
 } from './ephemeralTelemetryStore.js';
-import { addTrayItem } from './requisitionTrayBus.js';
+import { addToRequisition } from './requisitionCartDispatcher.js';
 import { buildVariantUrl, normalizeUnitWeightKg } from './cartLineResolver.js';
 import {
   getAddedKitConfirmationLabel,
@@ -462,69 +462,6 @@ export function loadUnifiedEngineeringAndWorkbenchState(searchStr = '') {
   };
 }
 
-/**
- * Enlaza de forma idempotente todos los botones `[data-add-tray-sku]`.
- *
- * @param {any} [root]
- * @returns {number} Cantidad de botones `[data-add-tray-sku]` enlazados
- */
-export function bindAtomicPartTrayButtons(root = typeof document !== 'undefined' ? document : null) {
-  if (!root || typeof root.querySelectorAll !== 'function') return 0;
-  const buttons = Array.from(root.querySelectorAll('[data-add-tray-sku]'));
-  let boundCount = 0;
-
-  for (const btn of buttons) {
-    if (btn.dataset && btn.dataset.trayBound === '1') continue;
-    if (btn.dataset) btn.dataset.trayBound = '1';
-    const originalLabel = (btn.textContent || '').trim();
-    const isEn = typeof window !== 'undefined' && window.location && String(window.location.pathname || '').startsWith('/en/');
-
-    if (typeof btn.addEventListener === 'function') {
-      btn.addEventListener('click', (/** @type {any} */ ev) => {
-        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-        const getAttr = (name, prop) => (typeof btn.getAttribute === 'function' ? btn.getAttribute(name) : null) || btn.dataset?.[prop] || '';
-        const skuId = String(getAttr('data-add-tray-sku', 'addTraySku') || '').trim();
-        if (!skuId) return;
-        const partCode = String(getAttr('data-tray-part-code', 'trayPartCode') || '').trim();
-        const title = String(getAttr('data-tray-title', 'trayTitle') || partCode || skuId).trim();
-        const series = String(getAttr('data-tray-series', 'traySeries') || '').trim();
-        const material = String(getAttr('data-tray-material', 'trayMaterial') || 'A05').trim();
-        const circuit = String(getAttr('data-tray-circuit', 'trayCircuit') || 'bombeo').trim() || 'bombeo';
-        const category = String(getAttr('data-tray-category', 'trayCategory') || 'BOMBA_SLURRY').trim();
-        const source = String(getAttr('data-tray-source', 'traySource') || 'atomic_part_card').trim();
-
-        addTrayItem({
-          id: skuId,
-          skuId,
-          atomicCode: partCode || skuId,
-          code: partCode || skuId,
-          nameEs: title,
-          nameEn: title,
-          title,
-          subtitle: series ? `${partCode || skuId} · Serie ${series}` : (partCode || skuId),
-          circuit,
-          category,
-          partCode: partCode || skuId,
-          material,
-          series,
-          qty: 1,
-          source,
-        });
-
-        btn.textContent = isEn ? 'In Tray' : 'En Bandeja';
-        if (typeof setTimeout === 'function') {
-          setTimeout(() => {
-            btn.textContent = originalLabel || (isEn ? '+ Tray' : '+ Bandeja');
-          }, 1600);
-        }
-      });
-    }
-    boundCount += 1;
-  }
-
-  return boundCount;
-}
-
 export { resolveCalculatedKitFromState, syncVerticalKitButtonLabels };
 
 /**
@@ -575,9 +512,10 @@ export function bindCalculatedKitToTrayButtons(
           }
         }
 
-        for (const item of kitItems) {
+        for (let idx = 0; idx < kitItems.length; idx += 1) {
+          const item = kitItems[idx];
           const title = resolvedLang === 'en' ? (item.titleEn || item.titleEs || item.id) : (item.titleEs || item.titleEn || item.id);
-          addTrayItem({
+          addToRequisition({
             id: item.id,
             skuId: item.id,
             atomicCode: item.code || item.id,
@@ -596,7 +534,7 @@ export function bindCalculatedKitToTrayButtons(
             qty: item.qty || 1,
             stockRegime: item.stockRegime || 'cotizacion_directa',
             source: `vertical_calc_${kitKey}`,
-          });
+          }, { openDrawer: idx === kitItems.length - 1 });
         }
         const pdpSlugMap = /** @type {Record<string, string>} */ ({
           bombeo: isEn ? '/en/products/ah-series-slurry-pump-impeller/' : '/productos/impulsor-bomba-lodos-serie-ah/',

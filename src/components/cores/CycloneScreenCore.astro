@@ -187,18 +187,18 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
           </select>
         </div>
         <a
-          href={`${quoteBase}?circuito=clasificacion&equipo=hidrociclon_apex_vortex&sku=SMAT-CYC-D6-D20#rfq`}
+          href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/'}
           class="smat-inline-link"
           id="cyc-rfq-link"
         >
-          {isEs ? 'Cotizar Seleccionado →' : 'Quote Selected →'}
+          {isEs ? 'Ver Ficha y Especificar →' : 'View Spec & Configure →'}
         </a>
         <button
           type="button"
           class="btn btn-outline btn-avenue-tray smat-tap-btn"
           id="cyc-primary-tray-btn"
           data-vertical-tray-btn
-          data-add-tray-sku="SMAT-CYC-D6-D20"
+          data-quick-tray-add="SMAT-CYC-D6-D20"
           data-tray-part-code="D6-D20"
           data-tray-title={isEs ? 'Ensamble Hidrociclón Calibrado (Corte 74 µm)' : 'Calibrated Hydrocyclone Assembly (74 µm Cut)'}
           data-tray-series="74um"
@@ -282,18 +282,18 @@ const productsBase = isEs ? '/productos/' : '/en/products/';
         const isEn = document.documentElement.lang === 'en';
         const qBase = isEn ? '/en/quote/' : '/cotizar/';
         if (mode === 'screen') {
-          if (quoteLink) quoteLink.href = `${qBase}?circuito=clasificacion&equipo=malla_criba_poliuretano&sku=SMAT-SCR-TH48-30&mat=poliuretano#rfq`;
+          if (quoteLink) quoteLink.href = isEn ? '/en/products/high-frequency-urethane-screens-th48-30/?mat=U01' : '/productos/mallas-finas-uretano-th48-30/?mat=U01';
           if (trayBtn) {
-            trayBtn.setAttribute('data-add-tray-sku', 'SMAT-SCR-TH48-30');
+            trayBtn.setAttribute('data-quick-tray-add', 'SMAT-SCR-TH48-30');
             trayBtn.setAttribute('data-tray-part-code', 'TH48-30');
             trayBtn.setAttribute('data-tray-title', isEn ? 'TH48-30 Fine Urethane Screen Panel 0.50mm' : 'Panel Criba Uretano Alta Frecuencia 0.50mm');
             trayBtn.setAttribute('data-tray-series', '0.50mm');
             trayBtn.setAttribute('data-tray-material', 'U01');
           }
         } else {
-          if (quoteLink) quoteLink.href = `${qBase}?circuito=clasificacion&equipo=hidrociclon_apex_vortex&sku=SMAT-CYC-D6-D20#rfq`;
+          if (quoteLink) quoteLink.href = isEn ? '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/' : '/productos/hidrociclon-completo-y-boquillas-d6-d20/';
           if (trayBtn) {
-            trayBtn.setAttribute('data-add-tray-sku', 'SMAT-CYC-D6-D20');
+            trayBtn.setAttribute('data-quick-tray-add', 'SMAT-CYC-D6-D20');
             trayBtn.setAttribute('data-tray-part-code', 'D6-D20');
             trayBtn.setAttribute('data-tray-title', isEn ? 'Calibrated Hydrocyclone Assembly (74 µm Cut)' : 'Ensamble Hidrociclón Calibrado (Corte 74 µm)');
             trayBtn.setAttribute('data-tray-series', '74um');

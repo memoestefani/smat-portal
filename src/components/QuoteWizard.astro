@@ -2,7 +2,6 @@
 import companyData from '../../data/company.json';
 import '../styles/workbench.css';
 import LiveEngineeringDossier from './LiveEngineeringDossier.astro';
-import RequisitionTraySummary from './RequisitionTraySummary.astro';
 import { calculateDriveAndBearingKinematics } from '../scripts/slurryEngine.js';
 import { MINING_GROUPS_CATALOG, MINING_UNITS_COUNT } from '../scripts/wizardCatalogData.js';
 import { SMAT_WORKBENCH_EVENT, getAtomicPartSpecs } from '../scripts/workbenchBus.js';
@@ -62,10 +61,14 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
             <option value="OC_SAP">{isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}</option>
             <option value="EXPORT_USD" selected={!isEs}>{isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}</option>
           </select>
-          <span id="qw-active-lane-badge" class="qw-active-lane-badge font-mono-tech">{isEs ? 'Compra Directa (CFDI 4.0)' : 'EXW Export (USD Wire)'}</span>
-          <a href={isEs ? '/cumplimiento/' : '/en/compliance/'} class="qw-early-compliance-link">
-            {isEs ? 'Alta de proveedor CFDI/REPSE →' : 'Tax Compliance Dossier →'}
-          </a>
+          <details class="qw-cfdi-inline-details">
+            <summary>{isEs ? 'Datos CFDI / REPSE' : 'Tax & Compliance'}</summary>
+            <p class="qw-cfdi-inline-copy">
+              {isEs
+                ? 'CFDI 4.0 inmediato · Carta de Intercambiabilidad 1:1 y trazabilidad XRF incluidos en Durango.'
+                : 'EXW / FOB Durango export docs · 1:1 fit letter & XRF alloy certificate included.'}
+            </p>
+          </details>
         </div>
       </div>
 
@@ -81,41 +84,35 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <h2>{isEs ? SMAT_CART_LABELS.es.emptyTitle : SMAT_CART_LABELS.en.emptyTitle}</h2>
         </div>
 
-        <div id="qw-empty-state-card" class="qw-empty-state-card">
+        <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
           <p class="qw-empty-state-lead">
             {isEs
-              ? 'Agrega una refacción estándar al instante, pega tu lista privada (Excel / SAP) o explora el catálogo:'
-              : 'Add a standard spare immediately, paste your private Excel / SAP part list, or browse the catalog:'}
+              ? 'Pega tu lista privada (Excel / SAP) o explora el catálogo para agregar refacciones al instante:'
+              : 'Paste your private Excel / SAP part list or browse the catalog to add spares immediately:'}
           </p>
           <div class="smat-cta-row">
-            <button
-              type="button"
-              class="btn btn-primary smat-tap-btn"
-              data-quick-tray-add="SMAT-PUMP-BRG-005M"
-              data-sku-title={isEs ? 'Cartucho Rodamientos 005M Heavy Duty' : '005M Heavy Duty Bearing Cartridge'}
-              data-sku-code="SMAT-PUMP-BRG-005M"
-              data-sku-material="ACERO"
-              data-sku-regime="cotizacion_directa"
-              data-sku-mass="46"
-            >
-              {isEs ? '+ Cartucho 005M' : '+ 005M Cartridge'}
-            </button>
             <button type="button" id="qw-empty-open-private-btn" class="btn btn-outline smat-tap-btn" data-open-private-list="1">
               {isEs ? 'Pegar lista privada / RFQ libre' : 'Paste private list / free RFQ'}
             </button>
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? 'Catálogo →' : 'Catalog →'}
+            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-tap-btn" data-empty-recovery-cta="1">
+              {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
             </a>
           </div>
         </div>
 
-        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" hidden>
+        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" hidden data-private-hide="1">
           <button type="button" id="qw-mobile-summary-toggle" class="btn btn-outline qw-mobile-summary-btn" aria-expanded="false">
             {isEs ? 'Ver partidas (3+)' : 'Show items (3+)'}
           </button>
         </div>
 
-        <RequisitionTraySummary lang={lang} />
+        <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray data-private-hide="1">
+          <div class="req-tray-header">
+            <h3 class="req-tray-title">{isEs ? 'Partidas en tu Requisición' : 'Requisition Line Items'}</h3>
+            <button type="button" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</button>
+          </div>
+          <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
+        </div>
 
         <div id="qw-private-toggle-bar" class="qw-private-toggle-bar hidden" hidden>
           <button type="button" id="qw-private-open-toggle-btn" class="btn btn-outline smat-tap-btn" data-open-private-list="1">
@@ -164,52 +161,14 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
         </div>
         <div class="form-row smat-mt-sm">
-          <div class="form-group col-half"><label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label><input type="text" id="wb-company" name="company_name" class="wb-input" required autocomplete="organization" placeholder={isEs ? 'Ej. Unidad Minera / Compañía' : 'e.g. Mining Operation'} /></div>
+          <div class="form-group col-half"><label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label><input type="text" id="wb-company" name="company_name" class="wb-input" required autocomplete="organization" placeholder={isEs ? 'Ej. Unidad Minera' : 'e.g. Mine / Company'} /></div>
           <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? '(618) 810-4408' : '+52 (618) 810-4408'} /></div>
         </div>
 
         <details class="wb-progressive-drawer smat-mt-sm" id="qw-optional-logistics-drawer">
           <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Opcional: Grupo minero, programa preventivo, entrega y tabla SAP/TSV ▾' : 'Optional: Mining group, preventive schedule, delivery & SAP/TSV export ▾'}</span>
+            <span>{isEs ? 'Opcional: Grupo minero, entrega y referencia ERP ▾' : 'Optional: Mining group, delivery & ERP reference ▾'}</span>
           </summary>
-          <div id="qw-preventive-schedule-drawer">
-            <div class="form-row smat-mt-sm" data-domain-root="jrp">
-              <div class="form-group col-half">
-                <label for="wb-jrp-wear-hours"><strong>{isEs ? 'Vida estimada de campaña (h):' : 'Estimated campaign wear life (h):'}</strong></label>
-                <input type="number" id="wb-jrp-wear-hours" data-schema-input="jrp.predictedWearHours" min="720" max="18000" step="120" value="2400" class="wb-input font-mono-tech" />
-              </div>
-              <div class="form-group col-half">
-                <label for="wb-jrp-daily-hours"><strong>{isEs ? 'Horas de operación por día (h/d):' : 'Daily operating hours (h/day):'}</strong></label>
-                <input type="number" id="wb-jrp-daily-hours" name="jrp_daily_hours" min="1" max="24" step="1" value="24" class="wb-input font-mono-tech" />
-              </div>
-              <div class="form-group col-half">
-                <label for="wb-jrp-criticality"><strong>{isEs ? 'Criticidad / Urgencia:' : 'Criticality / Urgency:'}</strong></label>
-                <select id="wb-jrp-criticality" data-schema-input="jrp.criticalityMode" class="wb-select">
-                  <option value="normal" selected>{isEs ? 'Programado' : 'Scheduled'}</option>
-                  <option value="paro_planta">{isEs ? 'Paro de Planta (Urgente)' : 'Plant Shutdown (Urgent)'}</option>
-                </select>
-              </div>
-              <div class="jrp-schedule-strip font-mono-tech">
-                <span>{isEs ? 'Ventana reorden:' : 'Reorder window:'} <strong id="wb-jrp-window-days" data-schema-output="jrp.reorderWindowDays">90 d</strong></span>
-                <span>{isEs ? 'Inspección camisa' : 'Sleeve inspection'} <strong id="jrp-stage-1-days" data-schema-output="jrp.sleeveInspectionDay">90 d</strong></span>
-                <span>{isEs ? 'Cambio húmedo' : 'Wet-end swap'} <strong id="jrp-stage-2-days" data-schema-output="jrp.impellerThroatbushSwapDay">150 d</strong></span>
-                <span>{isEs ? 'Voluta / forro' : 'Volute / liner'} <strong id="jrp-stage-3-days" data-schema-output="jrp.voluteLinerOverhaulDay">180 d</strong></span>
-                <div id="wb-step2-tradein-wrap" class="hidden" hidden>
-                  <label class="jrp-tradein-inline-label" for="wb-core-tradein-toggle">
-                    <input type="checkbox" id="wb-core-tradein-toggle" data-schema-input="jrp.coreReturnEnabled" />
-                    <span>DAM005 Trade-In:</span>
-                    <strong id="wb-core-tradein-eligible" data-schema-output="jrp.eligible">{isEs ? 'Evaluar' : 'Check'}</strong>
-                  </label>
-                </div>
-              </div>
-            </div>
-            <div class="form-row smat-mt-sm" data-domain-root="erpExport">
-              <div class="form-group col-half">
-                <label for="wb-erp-quantity"><strong>{isEs ? 'Lote de referencia ERP (pzas):' : 'ERP reference batch (units):'}</strong></label>
-                <input type="number" id="wb-erp-quantity" data-schema-input="erpExport.quantity" min="1" max="500" step="1" value="1" class="wb-input font-mono-tech" />
-              </div>
-            </div>
-          </div>
           <div class="form-row smat-mt-sm" id="fastlane-mine-controls">
             <div class="form-group col-half">
               <label for="wb-mining-group-select">
@@ -227,7 +186,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
                 <strong>{isEs ? `Unidad Minera (${MINING_UNITS_COUNT}):` : `Mining Unit (${MINING_UNITS_COUNT}):`}</strong>
               </label>
               <select id="wb-mining-unit-select" class="wb-select">
-                <option value="">{isEs ? '— Seleccionar unidad o distrito —' : '— Select site or district —'}</option>
+                <option value="">{isEs ? '— Elegir unidad —' : '— Select unit —'}</option>
               </select>
             </div>
           </div>
@@ -247,7 +206,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <div class="form-row smat-mt-sm">
             <div class="form-group col-half">
               <label for="wb-details"><strong>{isEs ? 'Tag de Planta / Equipo:' : 'Plant Tag / Asset:'}</strong></label>
-              <input type="text" id="wb-details" name="spec_details" class="wb-input" placeholder={isEs ? 'Ej. Bomba #2 / Tag B-201' : 'e.g. Pump #2 / Tag B-201'} />
+              <input type="text" id="wb-details" name="spec_details" class="wb-input" placeholder={isEs ? 'Ej. Tag B-201' : 'e.g. Tag B-201'} />
             </div>
             <div class="form-group col-half" data-domain-root="erpExport">
               <label for="wb-client-ref"><strong>{isEs ? 'Folio Interno / Orden Mantenimiento:' : 'Work Order / Internal Folio:'}</strong></label>
@@ -270,11 +229,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
                 <input type="text" id="wb-erp-destination" data-schema-input="erpExport.delivery_destination" class="wb-input" value="Durango" />
               </div>
             </div>
-          </div>
-          <div class="smat-cta-row smat-mt-sm" id="qw-erp-tsv-drawer" data-domain-root="erpExport">
-            <button type="button" id="wb-step3-tsv-btn" class="btn btn-outline">
-              {isEs ? 'Copiar Tabla TSV (SAP / Excel)' : 'Copy TSV Table (SAP / Excel)'}
-            </button>
           </div>
         </details>
 
@@ -426,8 +380,14 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
     .qw-banner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
-    .qw-early-compliance-link { font-size: 0.76rem; font-weight: 800; color: #7c2d12; text-decoration: underline; white-space: nowrap; }
-    .qw-active-lane-badge { font-size: 0.74rem; font-weight: 700; color: #0f172a; background: #e2e8f0; padding: 0.2rem 0.5rem; border-radius: 6px; }
+    .qw-cfdi-inline-details { font-size: 0.76rem; color: #334155; }
+    .qw-cfdi-inline-details summary { cursor: pointer; font-weight: 700; color: #7c2d12; min-height: 48px; display: inline-flex; align-items: center; }
+    .qw-cfdi-inline-copy { margin: 0.25rem 0 0; font-size: 0.75rem; color: #334155; max-width: 34rem; }
+    .req-tray-card { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 0.75rem; margin-bottom: 0.9rem; }
+    .req-tray-card.hidden { display: none; }
+    .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .req-tray-title { margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; }
+    .req-tray-clear-btn { min-height: 48px; min-width: 48px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .qw-empty-state-card { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 1rem; margin-bottom: 0.9rem; }
     .qw-empty-state-lead { margin: 0 0 0.75rem; font-size: 0.95rem; color: #0f172a; font-weight: 600; }
     .qw-private-toggle-bar { margin: 0.75rem 0 0.5rem; }
@@ -437,6 +397,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .qw-private-mode-banner { background: #7c2d12; color: #ffffff; padding: 0.6rem 0.8rem; border-radius: 8px; margin-bottom: 0.6rem; display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.82rem; }
     .qw-private-mode-banner.hidden, .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden, .wb-private-parts-card.hidden, .qw-private-toggle-bar.hidden { display: none; }
     #stage-diagnostic[data-private-mode="1"] .wb-private-parts-card { border: 2px solid #7c2d12; background: #fffbeb; }
+    #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
     .wb-private-parts-label { display: block; margin-bottom: 0.45rem; font-size: 0.85rem; color: #0f172a; }
     .wb-private-parts-textarea { width: 100%; min-height: 76px; resize: vertical; }
     .wb-private-parts-status { font-size: 0.78rem; color: #065f46; font-weight: 700; }
@@ -447,7 +408,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
       .workbench-split[data-wb-has-items="1"] .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
     }
     @media (max-width: 959px) {
-      #stage-diagnostic[data-mobile-compact="1"] :global(#smat-requisition-tray-summary) { display: none; }
+      #stage-diagnostic[data-mobile-compact="1"] #qw-cart-items-host { display: none; }
     }
   }
 </style>

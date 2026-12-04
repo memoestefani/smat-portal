@@ -154,17 +154,18 @@ const canonicalFlotSku = String(defaultFlotation.recommendedSkuId || 'SMAT-FLOT-
     {showVerticalActions && (
       <div class="smat-cta-row smat-mt-sm">
         <a
-          href={`${quoteBase}?circuito=flotacion&equipo=${quoteEquipo}&serie=100ft&flot_condition=sulfuros_alta_agitacion#rfq`}
-          data-quote-base={quoteBase}
+          href={isEs
+            ? '/productos/mecanismo-suspendido-flotacion-18sp/?serie=100ft&mat=U01'
+            : '/en/products/suspended-flotation-mechanism-18sp/?serie=100ft&mat=U01'}
           class="btn btn-primary smat-tap-btn"
         >
-          {isEs ? 'Cotizar Calibrado →' : 'Quote Calibrated Unit →'}
+          {isEs ? 'Ver Ficha Mecanismo 18SP →' : 'View 18SP Mechanism Spec →'}
         </a>
         <button
           type="button"
           class="btn btn-outline btn-avenue-tray smat-tap-btn"
           data-vertical-tray-btn
-          data-add-tray-sku={canonicalFlotSku}
+          data-quick-tray-add={canonicalFlotSku}
           data-tray-part-code="Ø0.61m"
           data-tray-title={isEs ? 'Mecanismo Rotor-Estator Flotación (Ø0.61 m)' : 'Flotation Rotor-Stator Assembly (Ø0.61 m)'}
           data-tray-series={variant === 'cells' ? '100ft' : '0.61m'}
@@ -192,9 +193,6 @@ const canonicalFlotSku = String(defaultFlotation.recommendedSkuId || 'SMAT-FLOT-
       <div class="smat-cta-row smat-mt-sm">
         <a href={`${productsBase}${isEs ? 'mecanismo-suspendido-flotacion-18sp/' : 'suspended-flotation-mechanism-18sp/'}`} class="btn btn-outline smat-tap-btn">
           SMAT-FLOT-MECH-18SP →
-        </a>
-        <a href={`${quoteBase}?circuito=flotacion&equipo=mecanismo_completo&serie=100ft&flot_condition=sulfuros_alta_agitacion#rfq`} class="btn btn-outline smat-tap-btn">
-          {isEs ? 'Cotizar Rotor + Estator Completo →' : 'Quote Complete Rotor + Stator Kit →'}
         </a>
       </div>
     )}

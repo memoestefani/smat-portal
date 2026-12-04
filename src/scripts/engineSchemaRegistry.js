@@ -363,7 +363,7 @@ export const ENGINE_SCHEMA_REGISTRY = Object.freeze({
     ],
     outputsSchema: [
       { field: 'visibleSkuCount', unit: 'count', decimals: 0, isoPure: true, domBinding: '#catalog-visible-sku-count', schemaKey: 'catalogFacet.visibleSkuCount', aliasBindings: ['[data-schema-output="catalogFacet.visibleSkuCount"]'] },
-      { field: 'catalogCardGrid', unit: 'dom', isoPure: false, domBinding: '[data-add-tray-sku]', schemaKey: 'catalogFacet.catalogCardGrid', aliasBindings: ['[data-schema-output="catalogFacet.catalogCardGrid"]'] }
+      { field: 'catalogCardGrid', unit: 'dom', isoPure: false, domBinding: '[data-quick-tray-add]', schemaKey: 'catalogFacet.catalogCardGrid', aliasBindings: ['[data-schema-output="catalogFacet.catalogCardGrid"]'] }
     ],
     allowUnboundReasons: []
   },
@@ -423,7 +423,7 @@ export const ENGINE_SCHEMA_REGISTRY = Object.freeze({
     interactiveRoutes: ['/cotizar/', '/en/quote/'],
     readonlyRoutes: ['/acuse/', '/en/thank-you/'],
     inputsSchema: [
-      { field: 'quantity', type: 'number', min: 1, max: 500, defaultValue: 1, sobolTier: 1, sobolSensitivityScore: 0.25, domBinding: '#wb-erp-quantity', schemaKey: 'erpExport.quantity', aliasBindings: ['[data-schema-input="erpExport.quantity"]'] },
+      { field: 'quantity', type: 'number', min: 1, max: 500, defaultValue: 1, sobolTier: 1, sobolSensitivityScore: 0.25, domBinding: '[data-tray-qty-delta]', schemaKey: 'erpExport.quantity', aliasBindings: ['[data-schema-input="erpExport.quantity"]'] },
       { field: 'placa_ref', type: 'string', defaultValue: '', sobolTier: 2, sobolSensitivityScore: 0.10, domBinding: '#wb-client-ref', schemaKey: 'erpExport.placa_ref', aliasBindings: ['[data-schema-input="erpExport.placa_ref"]'] },
       { field: 'logistics_mode', type: 'enum', defaultValue: 'Retiro en Almacén Central Durango (Coordinación con Folio)', sobolTier: 2, sobolSensitivityScore: 0.12, domBinding: '#wb-destination', schemaKey: 'erpExport.logistics_mode', aliasBindings: ['[data-schema-input="erpExport.logistics_mode"]'] },
       { field: 'delivery_destination', type: 'string', defaultValue: 'Durango', sobolTier: 2, sobolSensitivityScore: 0.11, domBinding: '#wb-erp-destination', schemaKey: 'erpExport.delivery_destination', aliasBindings: ['[data-schema-input="erpExport.delivery_destination"]'] }

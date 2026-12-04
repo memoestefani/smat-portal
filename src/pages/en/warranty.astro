@@ -39,14 +39,14 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
         </figure>
         <figure class="trust-evidence-fig">
           <img
-            src="/images/productos/impulsor-bomba-lodos-serie-ah.webp"
-            alt="Brand-new machined 27% High Chrome 5-vane impellers inspected at Durango Central Warehouse"
+            src="/images/almacen/almacen-volutas-cromo-caja.webp"
+            alt="High Chrome 27% volute liners crated for dispatch at SMAT Durango Central Warehouse"
             width="640"
             height="480"
             loading="eager"
             decoding="async"
           />
-          <figcaption>New A05 impellers (≥650 HB) with bore &amp; concentricity checked at Durango Warehouse</figcaption>
+          <figcaption>In-stock A05 castings (≥650 HB) with bore &amp; concentricity checked at Durango Warehouse</figcaption>
         </figure>
       </div>
 
@@ -65,7 +65,8 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
           Every component is covered by direct replacement warranty if ANSI flange drillings, shaft keyways, or certified hardness (≥650 HB Cr27 / Shore A R55) deviate from master pattern limits.
         </p>
         <div class="protocol-card-action">
-          <a href="/en/quote/#rfq" class="btn btn-primary">Generate Technical Requisition / RFQ →</a>
+          <a href="/en/catalog/" class="btn btn-primary">Explore Shoppable Catalog →</a>
+          <a href="/en/quote/?privateList=1#rfq" class="btn btn-outline">Upload Private Part List →</a>
           <a href="https://wa.me/526183670664?text=Hello%20SMAT%20Minerals,%20I%20would%20like%20to%20confirm%20dimensional%20fit%20for%20my%20circuit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Consult Technical Fit via WhatsApp</a>
         </div>
       </div>
@@ -140,12 +141,30 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
   }
 
   @media (max-width: 640px) {
+    .trust-page-main {
+      padding-top: 0.4rem;
+    }
     .page-header {
       text-align: left;
+      margin-bottom: 0.45rem;
     }
     .page-lead {
-      font-size: 0.9rem;
-      line-height: 1.45;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .trust-evidence-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+    .trust-evidence-grid--2 img {
+      max-height: 92px;
+      object-fit: cover;
+    }
+    .trust-evidence-grid--2 figcaption {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      margin-top: 0.25rem;
     }
   }
 

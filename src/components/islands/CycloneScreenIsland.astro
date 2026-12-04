@@ -47,9 +47,9 @@ const cycloneRfqSkus: any[] = [];
             {isEs ? 'Ver todo clasificación en Catálogo →' : 'View all classification in Catalog →'}
           </a>
         </div>
-        <div class="smat-sf-grid">
+        <div class="smat-sf-grid smat-vertical-shelf-1row">
           {cyclonePublicSkus.map((sku, idx) => (
-            <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
+            <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} compact={true} />
           ))}
         </div>
         {cycloneRfqSkus.length > 0 && (

@@ -38,18 +38,6 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
       <button type="button" id="smat-qtray-close" class="smat-qtray-close-btn" aria-label={isEs ? 'Cerrar' : 'Close'}>×</button>
     </div>
 
-    <div class="smat-qtray-lane-grid">
-      <button type="button" data-qtray-lane="CAJA_CHICA_CFDI40" class={`qtray-lane-btn${isEs ? ' is-active' : ''}`}>
-        {isEs ? 'Compra Directa CFDI 4.0' : 'Direct CFDI 4.0'}
-      </button>
-      <button type="button" data-qtray-lane="OC_SAP" class="qtray-lane-btn">
-        {isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}
-      </button>
-      <button type="button" data-qtray-lane="EXPORT_USD" class={`qtray-lane-btn${!isEs ? ' is-active' : ''}`}>
-        {isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}
-      </button>
-    </div>
-
     <ul id="smat-qtray-items" class="smat-qtray-items-list">
       <li class="smat-qtray-empty-item">
         {cartLabels.emptyPrompt}

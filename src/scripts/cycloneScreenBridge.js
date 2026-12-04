@@ -17,7 +17,6 @@ import {
   syncReactiveTraySkuButton,
 } from './verticalBidirectionalHydrationLens.js';
 import {
-  bindAtomicPartTrayButtons,
   commitVerticalSimulation,
 } from './verticalStateAndCtaSyncBridge.js';
 import { evaluateHydrocycloneCutPoint } from './mechanicalAndSeparationEngine.js';
@@ -99,14 +98,16 @@ export function bindCoupledClassificationStation(root, lang = 'es', _options = {
 
     if (targetMode === 'screen') {
       if (rfqLink) {
-        rfqLink.href = `${basePath}?circuito=clasificacion&equipo=malla_criba_poliuretano&sku=${encodeURIComponent(weibullRes.recommendedSkuId)}&mat=poliuretano&aperture_mm=${apertureMm}&relief_deg=${reliefAngleDeg}&screen_d80_um=${feedParticleUm}#rfq`;
+        rfqLink.href = isEn
+          ? '/en/products/high-frequency-urethane-screens-th48-30/?mat=U01'
+          : '/productos/mallas-finas-uretano-th48-30/?mat=U01';
       }
       if (primaryTrayBtn) {
         const setAttr = (name, prop, val) => {
           if (typeof primaryTrayBtn.setAttribute === 'function') primaryTrayBtn.setAttribute(name, String(val));
           if (primaryTrayBtn.dataset) primaryTrayBtn.dataset[prop] = String(val);
         };
-        setAttr('data-add-tray-sku', 'addTraySku', weibullRes.recommendedSkuId || 'SMAT-SCR-TH48-30');
+        setAttr('data-quick-tray-add', 'quickTrayAdd', weibullRes.recommendedSkuId || 'SMAT-SCR-TH48-30');
         setAttr('data-tray-part-code', 'trayPartCode', `${apertureMm}mm`);
         setAttr('data-tray-title', 'trayTitle', isEn ? `Urethane Screen Panel (${apertureMm} mm)` : `Malla Criba Uretano (${apertureMm} mm)`);
         setAttr('data-tray-series', 'traySeries', `${apertureMm}mm`);
@@ -117,8 +118,10 @@ export function bindCoupledClassificationStation(root, lang = 'es', _options = {
     }
 
     if (rfqLink && res) {
-      const matRec = res.isRopingCritical ? 'ceramica_sic' : 'alto_cromo_cr27';
-      rfqLink.href = `${basePath}?circuito=clasificacion&equipo=hidrociclon_apex_vortex&sku=${encodeURIComponent(res.recommendedSkuId)}&mat=${matRec}&rho_f=${res.feedSg}&rho_u=${res.underflowSg}&rho_o=${res.overflowSg}&rs_pct=${res.solidsRecoveryPct}&cv_u=${res.cvUnderflowPct}&d50c=${res.d50cMicrons}&aperture_mm=${apertureMm}&screen_d80_um=${coupledD80Um}&roping_risk=${res.isRopingCritical ? '1' : '0'}#rfq`;
+      const matCode = res.isRopingCritical ? 'SiC' : 'R55';
+      rfqLink.href = isEn
+        ? `/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?mat=${matCode}`
+        : `/productos/hidrociclon-completo-y-boquillas-d6-d20/?mat=${matCode}`;
     }
     if (res) {
       syncReactiveTraySkuButton(root, {
@@ -271,8 +274,6 @@ export function bindCoupledClassificationStation(root, lang = 'es', _options = {
       },
     });
   }
-
-  bindAtomicPartTrayButtons(root);
 
   actionTargetSelect?.addEventListener?.('change', () => {
     if (latestScreenPack) {

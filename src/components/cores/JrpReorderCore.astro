@@ -57,6 +57,8 @@ const cardRootAttr = showJrpCard ? 'jrp' : undefined;
     data-jrp-window-card
     data-jrp-criticality="normal"
     data-jrp-mode={mode}
+    data-active-sku={skuId}
+    data-coupled-sku={coupledSkuId}
     class="smat-jrp-core"
   >
     <div class="smat-jrp-head">
@@ -206,7 +208,7 @@ const cardRootAttr = showJrpCard ? 'jrp' : undefined;
             <button
               type="button"
               class="btn btn-outline smat-jrp-btn"
-              data-add-tray-sku={skuId}
+              data-quick-tray-add={skuId}
               data-tray-part-code={partCode}
               data-tray-title={title}
               data-tray-series={series}

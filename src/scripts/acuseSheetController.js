@@ -10,10 +10,16 @@
  */
 
 import { resolveDomainMaterialSpec } from './domainMaterialSpecResolver.js';
+import {
+  buildAcuseSapAndTsvLines,
+  enrichTrayItemsPreservingMetadata as enrichTrayItemsHelper,
+  isNonPumpDomain as isNonPumpDomainHelper,
+  resolvePrimaryJrpSkuForFolio,
+} from './acuseProjectionHelpers.js';
+import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from './emptyRequisitionGate.js';
-import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
+import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman, formatUrgencyBandHuman } from './i18nDomainLabels.js';
 import { resolveHonestWebhookStatus } from './leadOutboxStateMachine.js';
-import { getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
 import { deriveSessionLifecycleState, loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
 import {
@@ -22,7 +28,7 @@ import {
   buildSmatVendorVcardString,
 } from './vendorPassportAndTradeInController.js';
 import { loadUnifiedEngineeringAndWorkbenchState } from './verticalStateAndCtaSyncBridge.js';
-import { formatDualCheckoutPayload, formatSatTigieInvoiceLine } from './workbenchExportFormatters.js';
+import { formatDualCheckoutPayload } from './workbenchExportFormatters.js';
 
 /**
  * Construye ViewModel puro y verificable sin navegador para la hoja formal B2B (/acuse/ y /en/thank-you/).
@@ -67,9 +73,7 @@ export function buildAcuseViewModel(input = {}) {
 
   const urgencyHeading = isEmptyRequisition
     ? ''
-    : (urgencia === 'paro'
-      ? (isEn ? 'PRIORITY: PLANT SHUTDOWN' : 'PRIORIDAD: [PARO DE PLANTA]')
-      : (isEn ? 'PRIORITY: SCHEDULED PROJECT' : 'PRIORIDAD: [PROYECTO / PROGRAMADO]'));
+    : formatUrgencyBandHuman(urgencia === 'paro' ? 'PARO_DE_LINEA' : 'STOCK_SS', isEn ? 'en' : 'es');
 
   return {
     isEmptyRequisition,
@@ -92,61 +96,14 @@ function computeFnv1aOrderHash(seedStr = '') {
   return 'SMAT-ORD-' + h.toString(16).toUpperCase().padStart(8, '0').slice(0, 6);
 }
 
-/**
- * @param {any[]} [rawItems=[]]
- * @param {any[]} [existingItems=[]]
- */
-export function enrichTrayItemsPreservingMetadata(rawItems = [], existingItems = []) {
-  const existingById = new Map(
-    (Array.isArray(existingItems) ? existingItems : []).map((it) => [String(it.id || it.skuId || '').toUpperCase(), it])
-  );
-  return rawItems.map((entry) => {
-    const id = String(entry.id || entry.skuId || 'SMAT-PUMP-IMP-AH').trim().toUpperCase();
-    const prev = /** @type {Record<string, any>} */ (existingById.get(id) || {});
-    const catalogSku = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(id));
-    const vertical = catalogSku?.vertical || prev.circuit || entry.circuit || 'bombeo';
-    const satLine = formatSatTigieInvoiceLine({ skuId: id, vertical });
-    const stockRegime = catalogSku?.stock_regime || prev.stockRegime || 'hay';
-    return {
-      ...prev,
-      ...entry,
-      id: catalogSku?.id || id,
-      skuId: catalogSku?.id || id,
-      atomicCode: prev.atomicCode || (catalogSku?.atomic_codes && catalogSku.atomic_codes[0]) || id,
-      nameEs: prev.nameEs || catalogSku?.title_es || `Componente Industrial ${id}`,
-      nameEn: prev.nameEn || catalogSku?.title_en || `Industrial Component ${id}`,
-      circuit: vertical,
-      material: entry.material || prev.material || catalogSku?.default_material || 'A05',
-      unitWeightKg: Number(prev.unitWeightKg || catalogSku?.mass_kg || 12.0),
-      qty: Math.max(1, Number(entry.qty || prev.qty || 1)),
-      criticalityMode: (entry.criticalityMode || prev.criticalityMode) === 'STOCK_SS' ? 'STOCK_SS' : 'PARO_DE_LINEA',
-      coupledPairSku: catalogSku?.coupled_pair_sku || 'SMAT-PUMP-WETKIT-554',
-      reorderWindowDays: Number(catalogSku?.reorder_window_days || 90),
-      stockRegime,
-      satLine
-    };
-  });
-}
+export const enrichTrayItemsPreservingMetadata = enrichTrayItemsHelper;
 
 function isNonPumpDomain(circuit = '', skuId = '', code = '') {
-  const c = String(circuit || '').toLowerCase();
-  const s = String(skuId || '').toUpperCase();
-  const k = String(code || '').toUpperCase();
-  if (
-    c === 'bombeo' ||
-    s.startsWith('SMAT-PUMP-') ||
-    s.startsWith('SMAT-SEAL-') ||
-    s.startsWith('SMAT-BEAR-') ||
-    s.startsWith('SMAT-SKID-') ||
-    s === 'SMAT-COUPLED-PUMP-CYC' ||
-    k.startsWith('SMAT-PUMP-') ||
-    k.startsWith('SMAT-SEAL-') ||
-    k.startsWith('SMAT-BEAR-') ||
-    k.startsWith('SMAT-SKID-')
-  ) {
-    return false;
-  }
-  return Boolean(c || s || k);
+  return isNonPumpDomainHelper(
+    skuId || code ? [{ id: skuId || code, circuit }] : [],
+    circuit,
+    code
+  );
 }
 
 /**
@@ -300,9 +257,43 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
     if (jrpAsideEl) {
-      jrpAsideEl.classList.toggle('hidden', isEmptyRequisition);
-      if (isEmptyRequisition) jrpAsideEl.setAttribute('hidden', '');
-      else jrpAsideEl.removeAttribute('hidden');
+      const jrpDecision = resolvePrimaryJrpSkuForFolio(trayState.items || [], {
+        lane: normalizeCheckoutLane(selectedLaneParam, isEn ? 'en' : 'es'),
+        lang: isEn ? 'en' : 'es',
+      });
+      const hideJrp = isEmptyRequisition || !jrpDecision.visible;
+      jrpAsideEl.classList.toggle('hidden', hideJrp);
+      if (hideJrp) {
+        jrpAsideEl.setAttribute('hidden', '');
+      } else {
+        jrpAsideEl.removeAttribute('hidden');
+        const jrpCore = jrpAsideEl.querySelector('[data-domain-root="jrp"]');
+        if (jrpCore) {
+          jrpCore.setAttribute('data-active-sku', jrpDecision.skuId);
+          jrpCore.setAttribute('data-coupled-sku', jrpDecision.coupledSkuId || '');
+        }
+        const addBtn = jrpAsideEl.querySelector('[data-quick-tray-add]');
+        if (addBtn && jrpDecision.skuId) {
+          addBtn.setAttribute('data-quick-tray-add', jrpDecision.skuId);
+          addBtn.setAttribute('data-tray-part-code', jrpDecision.partCode || jrpDecision.skuId);
+          addBtn.setAttribute('data-sku-title', jrpDecision.title || jrpDecision.skuId);
+          addBtn.setAttribute('data-sku-size', jrpDecision.series || '');
+          addBtn.setAttribute('data-sku-material', jrpDecision.material || '');
+          addBtn.setAttribute('data-sku-circuit', jrpDecision.circuit || 'bombeo');
+          addBtn.textContent = isEn
+            ? `+ Add ${jrpDecision.partCode || jrpDecision.skuId} to Tray`
+            : `+ Bandeja (${jrpDecision.partCode || jrpDecision.skuId})`;
+        }
+        const pairBtn = jrpAsideEl.querySelector('[data-add-coupled-pair-btn]');
+        if (pairBtn && jrpDecision.coupledSkuId) {
+          pairBtn.setAttribute('data-pair-primary-sku', jrpDecision.skuId);
+          pairBtn.setAttribute('data-pair-primary-title', jrpDecision.title || jrpDecision.skuId);
+          pairBtn.setAttribute('data-pair-secondary-sku', jrpDecision.coupledSkuId);
+          pairBtn.setAttribute('data-pair-secondary-title', jrpDecision.coupledTitle || jrpDecision.coupledSkuId);
+          pairBtn.setAttribute('data-pair-series', jrpDecision.series || '');
+          pairBtn.setAttribute('data-pair-material', jrpDecision.material || '');
+        }
+      }
     }
     if (isEmptyRequisition) {
       return;
@@ -362,7 +353,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const transmision = urlParams.get('transmision') || urlParams.get('arreglo') || cached.arreglo_transmision || wbV2.drive_arrangement || wbV2.driveArrangement || 'ZVZ';
     const estacion = urlParams.get('estacion') || cached.estacion_armado || wbV2.stationCode || 'S4';
     const sealBranch = urlParams.get('seal_branch') || cached.rama_sellado || wbV2.seal_branch || wbV2.sealBranch || 'expeller_dry';
-    const pesoKg = urlParams.get('peso_kg') || cached.peso_pieza_kg || wbV2.partMassKg || wbV2.weight_kg || (leadItem ? String(leadItem.unitWeightKg) : '');
+    const pesoKg = urlParams.get('peso_kg') || cached.peso_pieza_kg || wbV2.partMassKg || wbV2.weight_kg || (leadItem?.unitWeightKg != null ? String(leadItem.unitWeightKg) : '');
     const claroMm = urlParams.get('claro_mm') || cached.claro_axial_mm || wbV2.clearance_mm || wbV2.clearanceMm || '0.75';
     const b2Mm = urlParams.get('b2_mm') || cached.ancho_impulsor_b2_mm || wbV2.b2_mm || wbV2.impellerExitWidthMm || '48';
     const capCKn = urlParams.get('cap_c_kn') || cached.capacidad_rodamiento_c_kn || wbV2.cap_c_kn || wbV2.dynamicCapacityCkN || '185';
@@ -463,7 +454,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
         material_wet_end: material,
         arreglo_transmision: transmision,
         rama_sellado: sealBranch,
-        peso_pieza_kg: pesoKg || '0',
+        peso_pieza_kg: pesoKg || '',
         claro_axial_mm: claroMm,
         ancho_impulsor_b2_mm: b2Mm,
         capacidad_rodamiento_c_kn: capCKn,
@@ -595,8 +586,11 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     if (dlTsvBtn) {
       dlTsvBtn.onclick = () => {
         const headers = ['Folio', 'Gate', 'Boundary', 'Empresa', 'Solicitante', 'Equipo', 'Codigo', 'Material', 'Arreglo', 'Inmunidad_Sumidero', 'Estacion', 'Sello', 'Peso_kg', 'NIOSH_Waters_Tier', 'Claro_mm', 'b2_mm', 'n2_RPM', 'u2_ms', 'Fr_kN', 'Capacidad_C_kN', 'L10h_h', 'Er_Cave', 'Vida_Impulsor_h', 'Delta_NPSH_m', 'Derating_IEC', 'K_Motor_Alt', 'Perdida_v_pct', 'Razon_Estructural', 'Hidraulica', 'Metrologia'];
-        const row = [folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode, matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || '0', nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal, deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason, hidraulica, metrologia];
-        const tsv = headers.join('\t') + '\n' + row.map((v) => String(v || '').replace(/[\t\r\n]+/g, ' ')).join('\t') + '\n';
+        const row = [folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode, matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || (isEn ? 'N/A' : 'S/D'), nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal, deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason, hidraulica, metrologia];
+        const multiTsv = (trayState.items?.length || 0) > 1
+          ? '\n' + buildAcuseSapAndTsvLines(trayState.items, { lane: selectedLaneParam }, uiLang) + '\n'
+          : '';
+        const tsv = headers.join('\t') + '\n' + row.map((v) => String(v || '').replace(/[\t\r\n]+/g, ' ')).join('\t') + '\n' + multiTsv;
         const blob = new Blob(['\uFEFF' + tsv], { type: 'text/tab-separated-values;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -631,10 +625,10 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     if (jsonBtn) {
       jsonBtn.onclick = () => {
         const anexo22 = buildSapAnexo22ComplianceSummary({
-          circuit: activeCircuit || 'bombeo',
-          smatCode: codigo || 'SMAT-PUMP-6X4-WETKIT',
+          circuit: activeCircuit || leadItem?.circuit || 'bombeo',
+          smatCode: codigo || leadItem?.id || '',
           stockRegime: leadItem?.stockRegime || 'hay',
-          estimatedMxn: selectedLaneParam === 'ORDEN_COMPRA_SAP' ? 65000 : 18500,
+          estimatedMxn: normalizeCheckoutLane(selectedLaneParam, isEn ? 'en' : 'es') === 'OC_SAP' ? 65000 : 18500,
           lang: uiLang,
         });
         const payload = {

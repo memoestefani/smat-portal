@@ -67,15 +67,15 @@ const defaultAltData = calculateAltitudeCorrection(2400);
           data-wb-bind="pipe_size"
           data-schema-input="pumping.pipeSeries"
         >
-          <option value="1.5x1">{isEs ? 'Serie 1.5"x1" (D=40 mm — Muestreo / Espuma)' : '1.5"x1" Series (D=40 mm — Sampling / Froth)'}</option>
-          <option value="2x1.5">{isEs ? 'Serie 2"x1.5" (D=50 mm — Reactivos / Lab)' : '2"x1.5" Series (D=50 mm — Reagents / Lab)'}</option>
-          <option value="3x2">{isEs ? 'Serie 3"x2" (D=80 mm — Flotación / Concentrados)' : '3"x2" Series (D=80 mm — Flotation / Concentrates)'}</option>
-          <option value="4x3">{isEs ? 'Serie 4"x3" (D=100 mm — Remolienda)' : '4"x3" Series (D=100 mm — Regrind)'}</option>
-          <option value="6x4" selected>{isEs ? 'Serie 6"x4" (D=150 mm — Línea Principal)' : '6"x4" Series (D=150 mm — Main Header)'}</option>
-          <option value="8x6">{isEs ? 'Serie 8"x6" (D=200 mm — Gran Capacidad / Relaves)' : '8"x6" Series (D=200 mm — High Capacity / Tailings)'}</option>
-          <option value="10x8">{isEs ? 'Serie 10"x8" (D=250 mm — Alto Caudal / Ciclones)' : '10"x8" Series (D=250 mm — High Flow / Cyclones)'}</option>
-          <option value="12x10">{isEs ? 'Serie 12"x10" (D=300 mm — Descarga Molino SAG)' : '12"x10" Series (D=300 mm — SAG Mill Discharge)'}</option>
-          <option value="14x12">{isEs ? 'Serie 14"x12" (D=350 mm — Mega-Concentradora)' : '14"x12" Series (D=350 mm — Mega-Concentrator)'}</option>
+          <option value="1.5x1">{isEs ? '1.5"×1" (40 mm)' : '1.5"×1" (40 mm)'}</option>
+          <option value="2x1.5">{isEs ? '2"×1.5" (50 mm)' : '2"×1.5" (50 mm)'}</option>
+          <option value="3x2">{isEs ? '3"×2" (80 mm)' : '3"×2" (80 mm)'}</option>
+          <option value="4x3">{isEs ? '4"×3" (100 mm)' : '4"×3" (100 mm)'}</option>
+          <option value="6x4" selected>{isEs ? '6"×4" (150 mm · Std)' : '6"×4" (150 mm · Main)'}</option>
+          <option value="8x6">{isEs ? '8"×6" (200 mm)' : '8"×6" (200 mm)'}</option>
+          <option value="10x8">{isEs ? '10"×8" (250 mm)' : '10"×8" (250 mm)'}</option>
+          <option value="12x10">{isEs ? '12"×10" (300 mm)' : '12"×10" (300 mm)'}</option>
+          <option value="14x12">{isEs ? '14"×12" (350 mm)' : '14"×12" (350 mm)'}</option>
         </select>
       </div>
     )}

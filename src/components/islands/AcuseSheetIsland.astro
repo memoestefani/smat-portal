@@ -241,32 +241,36 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
     </div>
 
     <div class="screen-actions no-print hidden" id="acuse-screen-actions">
-      <button type="button" class="btn btn-primary btn-print" id="print-btn" onclick="window.print()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        {isEs ? 'Imprimir / Guardar en PDF (SAP / Coupa)' : 'Print / Save as PDF (SAP / Coupa)'}
-      </button>
-      <button type="button" class="btn btn-secondary" id="copy-sap-acuse-btn">
-        {isEs ? 'Copiar Texto SAP / Ariba' : 'Copy SAP / Ariba Text'}
-      </button>
-      <button type="button" class="btn btn-secondary" id="download-tsv-acuse-btn">
-        {isEs ? 'Descargar TSV / Excel' : 'Download TSV / Excel'}
-      </button>
-      <button type="button" class="btn btn-secondary" id="download-vendor-vcard-btn" data-vendor-passport-btn="vcf" data-download-passport-vcf="1">
-        {isEs ? 'Pasaporte Proveedor (.vcf)' : 'Vendor Passport (.vcf)'}
-      </button>
-      <button type="button" class="btn btn-secondary" id="download-vendor-json-btn" data-vendor-passport-btn="json" data-download-passport-json="1">
-        {isEs ? 'Ficha Alta ERP (.json)' : 'ERP Onboarding (.json)'}
-      </button>
-      <a href={isEs ? '/cotizar/?reorder=1&tray=SMAT-PUMP-IMP-AH:1:PARO_DE_LINEA#rfq' : '/en/quote/?reorder=1&tray=SMAT-PUMP-IMP-AH:1:PARO_DE_LINEA#rfq'} class="btn btn-secondary" id="reorder-ss-link">
-        {isEs ? 'Reorden Preventivo en 1 Clic' : '1-Click Preventive Reorder'}
-      </a>
-      <a href={isEs ? '/' : '/en/'} class="btn btn-secondary">
-        {isEs ? 'Volver al Inicio' : 'Return Home'}
-      </a>
-      <a href="https://wa.me/526183670664" class="btn btn-emergency" target="_blank" rel="noopener noreferrer">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        {isEs ? 'Seguimiento Inmediato por WhatsApp' : 'Immediate Follow-up via WhatsApp'}
-      </a>
+      <div class="acuse-primary-action-row">
+        <button type="button" class="btn btn-primary btn-print" id="print-btn" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          {isEs ? 'Imprimir o Guardar PDF Oficial (A4)' : 'Print or Save Official PDF (A4)'}
+        </button>
+      </div>
+      <div class="acuse-secondary-actions-row">
+        <button type="button" class="btn btn-secondary" id="copy-sap-acuse-btn">
+          {isEs ? 'Copiar para SAP' : 'Copy for SAP'}
+        </button>
+        <button type="button" class="btn btn-secondary" id="download-tsv-acuse-btn">
+          {isEs ? 'Exportar TSV' : 'Export TSV'}
+        </button>
+        <button type="button" class="btn btn-secondary" id="download-vendor-vcard-btn" data-vendor-passport-btn="vcf" data-download-passport-vcf="1">
+          {isEs ? 'Contacto (.vcf)' : 'Vendor (.vcf)'}
+        </button>
+        <button type="button" class="btn btn-secondary" id="download-vendor-json-btn" data-vendor-passport-btn="json" data-download-passport-json="1">
+          {isEs ? 'Alta (.json)' : 'Onboarding (.json)'}
+        </button>
+        <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-secondary" id="reorder-ss-link">
+          {isEs ? 'Reordenar Refacciones' : 'Reorder Spares'}
+        </a>
+        <a href={isEs ? '/' : '/en/'} class="btn btn-secondary">
+          {isEs ? 'Inicio' : 'Home'}
+        </a>
+        <a href="https://wa.me/526183670664" class="btn btn-emergency" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          {isEs ? 'WhatsApp Directo' : 'WhatsApp Follow-up'}
+        </a>
+      </div>
     </div>
 
     <aside id="acuse-jrp-upsell-section" class="smat-mt-md no-print hidden" hidden aria-label={isEs ? 'Programa preventivo de reorden 90/180 días' : '90/180-day preventive reorder schedule'}>
@@ -301,6 +305,10 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 @layer components {
   .ack-main { padding: 3rem 1.5rem 5rem; background-color: var(--smat-bg-page); }
   .ack-container { max-width: 880px; margin: 0 auto; }
+  .acuse-primary-action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 0.65rem; }
+  .acuse-primary-action-row .btn-print { flex: 1 1 260px; min-height: 48px; }
+  .acuse-secondary-actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .acuse-secondary-actions-row .btn { min-height: 48px; }
   .acuse-empty-state-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
   .acuse-empty-eyebrow { font-family: var(--smat-font-mono, monospace); font-size: 0.74rem; font-weight: 800; color: #7c2d12; letter-spacing: 0.04em; }
   .acuse-empty-heading { margin: 0; font-family: var(--smat-font-editorial); font-size: clamp(1.35rem, 2.8vw, 1.85rem); line-height: 1.2; color: #0f172a; }

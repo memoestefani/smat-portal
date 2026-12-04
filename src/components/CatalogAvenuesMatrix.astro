@@ -14,7 +14,6 @@ const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const allSkus = getQuickProductsCatalog();
 const publicSkus = allSkus;
-const rfqOnlySkus: any[] = [];
 const counts = getCatalogVisibilityCounts();
 const projectOrderCount = counts.projectOrderCount;
 
@@ -115,32 +114,6 @@ const categoryFilters = [
       {isEs ? 'Mostrar más refacciones →' : 'Show more spares →'}
     </button>
   </div>
-
-  {rfqOnlySkus.length > 0 && (
-    <details class="wb-progressive-drawer smat-rfq-list-section" id="catalog-rfq-only-list">
-      <summary class="wb-progressive-summary">
-        <span>
-          {isEs
-            ? `Equipos adicionales bajo solicitud directa (${rfqOnlySkus.length} líneas)`
-            : `Additional direct-request lines (${rfqOnlySkus.length} items)`}
-        </span>
-        <span>▾</span>
-      </summary>
-      <ul class="smat-rfq-list-items">
-        {rfqOnlySkus.map((sku: any) => (
-          <li class="smat-rfq-list-row">
-            <div>
-              <strong>{isEs ? sku.title_es : sku.title_en}</strong>
-              <span class="smat-rfq-list-compat">{isEs ? sku.compat_short_es : sku.compat_short_en}</span>
-            </div>
-            <a href={isEs ? `/cotizar/?sku=${encodeURIComponent(sku.id)}#rfq` : `/en/quote/?sku=${encodeURIComponent(sku.id)}#rfq`} class="btn btn-outline smat-tap-btn">
-              {isEs ? `Cotizar ${sku.short_title_es || sku.id} →` : `Quote ${sku.short_title_en || sku.id} →`}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
-  )}
 </section>
 
 <script>
@@ -285,15 +258,9 @@ const categoryFilters = [
     .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }
-    .catalog-sku-slot { display: flex; }
+    .catalog-sku-slot { display: flex; content-visibility: auto; contain-intrinsic-size: 0 360px; }
     .catalog-sku-slot[hidden] { display: none; }
     .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
     .catalog-expand-row { display: flex; justify-content: center; }
-    .smat-rfq-list-section { margin-top: 1.5rem; padding: 1rem 1.1rem; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; }
-    .smat-rfq-list-title { margin: 0 0 0.75rem; font-size: 1rem; color: #0f172a; }
-    .smat-rfq-list-items { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
-    .smat-rfq-list-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.65rem 0.8rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
-    .smat-rfq-list-row > div { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
-    .smat-rfq-list-compat { font-size: 0.78rem; color: #475569; }
   }
 </style>

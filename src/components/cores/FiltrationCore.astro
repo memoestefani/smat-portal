@@ -125,17 +125,18 @@ const defaultPlateWidth = variant === 'press' ? '1500' : '1200';
     {showVerticalActions && (
       <div class="smat-cta-row smat-mt-sm">
         <a
-          href={`${quoteBase}?circuito=filtracion&equipo=${quoteEquipo}&serie=${defaultPlateWidth}&filt_condition=${variant === 'parts' ? 'fuga_chorreo' : 'jales_secos'}#rfq`}
-          data-quote-base={quoteBase}
+          href={isEs
+            ? `/productos/lonas-y-placas-filtro-prensa-16bar/?serie=${encodeURIComponent(defaultPlateWidth)}&mat=PP`
+            : `/en/products/filter-press-cloths-and-pp-plates-16bar/?serie=${encodeURIComponent(defaultPlateWidth)}&mat=PP`}
           class="btn btn-primary smat-tap-btn"
         >
-          {isEs ? 'Cotizar Calibrado →' : 'Quote Calibrated Unit →'}
+          {isEs ? 'Ver Placas / Lonas 16 bar →' : 'View 16-Bar Plates / Cloths →'}
         </a>
         <button
           type="button"
           class="btn btn-outline btn-avenue-tray smat-tap-btn"
           data-vertical-tray-btn
-          data-add-tray-sku="SMAT-FILT-CLOTH-PLATE"
+          data-quick-tray-add="SMAT-FILT-CLOTH-PLATE"
           data-tray-part-code={`PP-${defaultPlateWidth}`}
           data-tray-title={isEs ? `Placas Polipropileno y Telas ${defaultPlateWidth} mm (16 bar)` : `16 bar PP Plates & Filter Cloths ${defaultPlateWidth} mm`}
           data-tray-series={defaultPlateWidth}
@@ -149,7 +150,7 @@ const defaultPlateWidth = variant === 'press' ? '1500' : '1200';
           type="button"
           class="btn btn-outline btn-avenue-tray smat-tap-btn"
           data-vertical-tray-btn
-          data-add-tray-sku="SMAT-FILT-SHIFTER-CHAIN"
+          data-quick-tray-add="SMAT-FILT-SHIFTER-CHAIN"
           data-tray-part-code="SHIFTER-PP"
           data-tray-title={isEs ? `Mecanismo Corre-Placas y Placa ${defaultPlateWidth} mm` : `Plate Shifter Drive & ${defaultPlateWidth} mm Plate Kit`}
           data-tray-series={defaultPlateWidth}

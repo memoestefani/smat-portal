@@ -19,7 +19,8 @@ import {
   renderMiningPresetTelemetry,
   resolveMiningUnitPulpPreset,
 } from './wizardMiningAndCodeDecoder.js';
-import { addTrayItem, buildCmuPrioritySubjectLine, getTrayState } from './requisitionTrayBus.js';
+import { buildCmuPrioritySubjectLine, getTrayState } from './requisitionTrayBus.js';
+import { addToRequisition } from './requisitionCartDispatcher.js';
 import {
   buildShareableRfqUrl,
   clearRfqSession,
@@ -65,11 +66,7 @@ export function collectWizardDomRefs(doc) {
     inputPhone: byId('wb-phone'),
     inputEmail: byId('wb-email'),
     inputDest: byId('wb-destination'),
-    erpQuantity: byId('wb-erp-quantity'),
     erpDestination: byId('wb-erp-destination'),
-    jrpWearInput: byId('wb-jrp-wear-hours'),
-    jrpDailyInput: byId('wb-jrp-daily-hours'),
-    jrpCriticality: byId('wb-jrp-criticality'),
     coreTradeInToggle: byId('wb-core-tradein-toggle'),
     selectMiningGroup: byId('wb-mining-group-select'),
     selectMiningUnit: byId('wb-mining-unit-select'),
@@ -357,13 +354,13 @@ export function bindAllWizardEventListeners(ctx = {}) {
       const nameEs = row.nameEs || cat?.title_es || cat?.role || row.skuId;
       const nameEn = row.nameEn || cat?.title_en || cat?.role || row.skuId;
       const circuit = row.circuit || cat?.vertical || cat?.circuit || 'bombeo';
-      addTrayItem({
+      addToRequisition({
         id: row.skuId,
         qty: row.qty,
         nameEs,
         nameEn,
         circuit,
-      });
+      }, { openDrawer: false, doc });
       upsertSessionItem({
         id: row.skuId,
         skuId: row.skuId,
@@ -379,13 +376,13 @@ export function bindAllWizardEventListeners(ctx = {}) {
       const decodedSingle = decodeSmatCode(raw, isEs ? 'es' : 'en');
       if (decodedSingle) {
         const singleId = String(decodedSingle.code || raw).toUpperCase();
-        addTrayItem({
+        addToRequisition({
           id: singleId,
           qty: 1,
           nameEs: decodedSingle.atomic_label || decodedSingle.role || singleId,
           nameEn: decodedSingle.atomic_label || decodedSingle.role || singleId,
           circuit: decodedSingle.circuit || 'bombeo',
-        });
+        }, { openDrawer: false, doc });
         upsertSessionItem({
           id: singleId,
           skuId: singleId,
@@ -434,8 +431,6 @@ export function bindAllWizardEventListeners(ctx = {}) {
     });
   });
 
-  dom.jrpDailyInput?.addEventListener('input', () => actions.updateDossier?.());
-
   const handleShareClick = () => {
     const url = buildShareableRfqUrl({
       origin: win?.location?.origin || 'https://www.smatminerals.com',
@@ -456,18 +451,21 @@ export function bindAllWizardEventListeners(ctx = {}) {
   dom.tabBtnMaint?.addEventListener('click', () => switchDossierTabView('maint', dom));
   dom.tabBtnSap?.addEventListener('click', () => switchDossierTabView('sap', dom));
 
-  const buildCurrentSnap = () => buildCanonicalEngineeringSnapshot({
-    folio: dom.liveFolio?.textContent?.trim() || 'SMAT-2026-8810',
-    smat_code: dom.liveSmatCode?.textContent?.trim() || 'SMAT-PUMP-6X4-WETKIT',
-    contact_name: dom.inputName?.value.trim() || '',
-    company_name: dom.inputCompany?.value.trim() || '',
-    phone_number: dom.inputPhone?.value.trim() || '',
-    email_address: dom.inputEmail?.value.trim() || '',
-    delivery_destination: dom.erpDestination?.value.trim() || 'Durango',
-    placa_ref: dom.inputClientRef?.value.trim() || '',
-    quantity: Number(dom.erpQuantity?.value || 1),
-    logistics_mode: dom.inputDest?.value || 'retiro_durango',
-  });
+  const buildCurrentSnap = () => {
+    const trayQty = (getTrayState().items || []).reduce((acc, it) => acc + Math.max(1, Number(it?.qty || 1)), 0);
+    return buildCanonicalEngineeringSnapshot({
+      folio: dom.liveFolio?.textContent?.trim() || 'SMAT-2026-8810',
+      smat_code: dom.liveSmatCode?.textContent?.trim() || 'SMAT-PUMP-6X4-WETKIT',
+      contact_name: dom.inputName?.value.trim() || '',
+      company_name: dom.inputCompany?.value.trim() || '',
+      phone_number: dom.inputPhone?.value.trim() || '',
+      email_address: dom.inputEmail?.value.trim() || '',
+      delivery_destination: dom.erpDestination?.value.trim() || 'Durango',
+      placa_ref: dom.inputClientRef?.value.trim() || '',
+      quantity: Math.max(1, trayQty || 1),
+      logistics_mode: dom.inputDest?.value || 'retiro_durango',
+    });
+  };
 
   doc.getElementById('wb-copy-btn')?.addEventListener('click', () => {
     copyTextSafe(win, formatSapPlaintext(buildCurrentSnap()));
@@ -478,7 +476,6 @@ export function bindAllWizardEventListeners(ctx = {}) {
     showToastFeedback(dom, isEs ? 'Tabla TSV para SAP/Excel copiada.' : 'SAP/Excel TSV table copied.');
   };
   doc.getElementById('wb-copy-tsv-btn')?.addEventListener('click', handleCopyTsv);
-  doc.getElementById('wb-step3-tsv-btn')?.addEventListener('click', handleCopyTsv);
   doc.getElementById('wb-whatsapp-btn')?.addEventListener('click', () => {
     const subj = buildCmuPrioritySubjectLine(getTrayState(), { cvPct: 45 });
     const url = formatWhatsappUrl({ ...buildCurrentSnap(), subject_prefix: subj });

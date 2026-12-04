@@ -114,7 +114,7 @@ export function initPumpAssemblyReport(root = typeof document !== 'undefined' ? 
           return isFast && (activeSeries === 'all' || tags.includes('all') || tags.includes(activeSeries));
         });
         fastenerRows.forEach((row) => {
-          const addBtn = row.querySelector('[data-add-tray-sku]');
+          const addBtn = row.querySelector('[data-quick-tray-add]');
           if (addBtn && typeof addBtn.click === 'function') addBtn.click();
         });
         if (fastenerStatusEl) {

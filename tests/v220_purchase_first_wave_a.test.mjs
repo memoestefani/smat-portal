@@ -45,9 +45,9 @@ describe('V22 Wave A — Purchase-First Storefront, Cart Integrity & Checkout', 
     assert.ok(formatCheckoutLaneHuman('EXPORT_USD', 'en').includes('USD'));
 
     const qtraySrc = readSiteFile('src/components/QuickOrderTray.astro');
-    assert.equal(qtraySrc.includes('data-qtray-lane="ORDEN_COMPRA_SAP"'), false, 'Bug #2 fix: QuickOrderTray must emit OC_SAP');
-    assert.ok(qtraySrc.includes('data-qtray-lane="OC_SAP"'));
-    assert.ok(qtraySrc.includes('data-qtray-lane="EXPORT_USD"'));
+    assert.equal(qtraySrc.includes('data-qtray-lane'), false, 'V23 D02: los 3 carriles no deben duplicarse en QuickOrderTray');
+    const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
+    assert.ok(qwSrc.includes('OC_SAP') && qwSrc.includes('EXPORT_USD'), 'QuoteWizard mantiene selector unico de carriles');
   });
 
   it('A02/A04/A06: SUPPLY_REGIMES & isMadeToOrderRegime trigger 50/50 terms on ingenieria_proyecto & FILT/FLOT', () => {

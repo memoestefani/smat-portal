@@ -106,10 +106,12 @@ test('SLICE-V55-25B: Capas CSS @layer, 0 !important no-print, Superficie Única 
   assert.ok(baseReset.includes('clip-path: inset(50%)'));
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
   assert.equal(qwSrc.includes('qw-stepper-bar'), false, 'V21 D04: stepper muerto de 3 pestañas removido');
   assert.ok(qwSrc.includes('qw-empty-state-card'));
-  assert.ok(qwSrc.includes('qw-active-lane-badge'));
-  assert.ok(qwSrc.includes('wb-jrp-daily-hours'));
+  assert.equal(qwSrc.includes('qw-active-lane-badge'), false, 'V23 D06: badge redundante removido junto a #qw-lane-select');
+  assert.ok(qwSrc.includes('qw-lane-select'));
+  assert.ok(jrpCoreSrc.includes('wb-jrp-daily-hours'));
 
   const tribCore = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/TribologyAlloyCore.astro'), 'utf8');
   assert.equal(tribCore.includes('embeddedInWizard'), false);

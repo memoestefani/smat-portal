@@ -1,0 +1,156 @@
+/**
+ * v230_single_purchase_contract_and_checkout.test.mjs
+ * Contrato estructural V23 (Ola A): Compra Unica, Shell Checkout Limpio, SSOT de Bandeja y Acuse Honesto.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { CHECKOUT_LANES, buildLineKey, normalizeCheckoutLane, normalizeUnitWeightKg } from '../src/scripts/cartLineResolver.js';
+import { renderCartLineItems } from '../src/scripts/cartLineItemsRenderer.js';
+import {
+  buildAcuseSapAndTsvLines,
+  enrichTrayItemsPreservingMetadata,
+  resolvePrimaryJrpSkuForFolio,
+} from '../src/scripts/acuseProjectionHelpers.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const SITE_ROOT = path.resolve(__dirname, '..');
+
+test('V23-A01..A05: Dispatcher O(1), Renderer Compartido por lineKey, Shell Checkout <=56px y Purga DEBRIS-V23-01', () => {
+  assert.equal(
+    fs.existsSync(path.join(SITE_ROOT, 'src/components/RequisitionTraySummary.astro')),
+    false,
+    'DEBRIS-V23-01: RequisitionTraySummary.astro debe haber sido eliminado'
+  );
+
+  const qtAstro = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuickOrderTray.astro'), 'utf8');
+  assert.equal(qtAstro.includes('data-qtray-lane'), false, 'Carriles duplicados prohibidos en QuickOrderTray.astro');
+
+  const headerAstro = fs.readFileSync(path.join(SITE_ROOT, 'src/components/Header.astro'), 'utf8');
+  assert.ok(headerAstro.includes('site-header--checkout') && headerAstro.includes('data-shell-mode={resolvedShellMode}'), 'Header.astro debe soportar shellMode checkout minimal');
+
+  const baseLayout = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
+  assert.ok(baseLayout.includes('initRequisitionCartDispatcher'), 'BaseLayout debe montar delegacion global O(1)');
+  assert.ok(baseLayout.includes('shellMode={resolvedShellMode}'), 'BaseLayout debe derivar shellMode checkout');
+
+  const globalCss = fs.readFileSync(path.join(SITE_ROOT, 'src/styles/global.css'), 'utf8');
+  assert.ok(globalCss.includes('.sr-only') && globalCss.includes('.visually-hidden'), 'global.css debe definir .sr-only real sin leak');
+
+  assert.equal(normalizeCheckoutLane('CAJA_CHICA_CFDI40'), CHECKOUT_LANES.DIRECT_CFDI);
+  assert.equal(normalizeCheckoutLane('ORDEN_COMPRA_SAP'), CHECKOUT_LANES.OC_SAP);
+  assert.equal(normalizeCheckoutLane('OC_SAP'), CHECKOUT_LANES.OC_SAP);
+  assert.equal(normalizeCheckoutLane('EXPORT_USD'), CHECKOUT_LANES.EXPORT_USD);
+
+  const keyA = buildLineKey({ skuId: 'SMAT-PUMP-IMP-AH', variantId: '6x4', material: 'A05' });
+  const keyB = buildLineKey({ skuId: 'SMAT-PUMP-IMP-AH', variantId: '8x6', material: 'R55' });
+  assert.notEqual(keyA, keyB, 'Distintas variantes/materiales no deben colisionar en lineKey');
+
+  const fakeList = {
+    innerHTML: '',
+    querySelectorAll() {
+      return [];
+    },
+  };
+  renderCartLineItems(fakeList, [{ id: 'SMAT-FLOT-LINER', skuId: 'SMAT-FLOT-LINER', qty: 2, unitWeightKg: null }], {
+    lang: 'es',
+    mode: 'checkout',
+  });
+  assert.ok(fakeList.innerHTML.includes('data-checkout-item-row="1"'));
+  assert.ok(fakeList.innerHTML.includes('data-tray-qty-delta="-1"'));
+  assert.ok(fakeList.innerHTML.includes('data-tray-qty-delta="1"'));
+});
+
+test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-WETKIT-554 inventados', () => {
+  const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  assert.equal(qwSrc.includes('RequisitionTraySummary'), false, 'QuoteWizard no debe importar RequisitionTraySummary');
+  assert.equal(qwSrc.includes('SMAT-PUMP-BRG-005M'), false, 'Boton muerto + Cartucho 005M debe permanecer eliminado');
+  assert.equal(qwSrc.includes('/cumplimiento/'), false, 'Link de fuga /cumplimiento/ no debe aparecer en checkout');
+  assert.equal(qwSrc.includes('qw-active-lane-badge'), false, 'Badge redundante de carril debe permanecer eliminado');
+  assert.equal(qwSrc.includes('wb-step2-tradein-wrap'), false, 'Trade-In Step 2 fuera de contexto debe permanecer eliminado');
+  assert.ok(qwSrc.includes('id="qw-cart-items-list"'), 'Checkout debe usar lista unica #qw-cart-items-list');
+
+  assert.equal(normalizeUnitWeightKg(undefined), null);
+  assert.equal(normalizeUnitWeightKg(0), null);
+
+  const enriched = enrichTrayItemsPreservingMetadata(
+    [{ id: 'SMAT-MARCY-DENSITY-01', qty: 1 }],
+    [{ id: 'SMAT-MARCY-DENSITY-01', variantId: 'STD', unitWeightKg: null }]
+  );
+  assert.equal(enriched[0].unitWeightKg, null, 'Nunca inventar peso 12.0 kg para metrologia');
+  assert.equal(enriched[0].coupledPairSku, '', 'Nunca inyectar SMAT-PUMP-WETKIT-554 como par por defecto');
+
+  const tsv = buildAcuseSapAndTsvLines(enriched, { lane: 'DIRECT_CFDI' }, 'es');
+  assert.ok(tsv.includes('\tS/D\t'), 'TSV debe imprimir S/D cuando unitWeightKg es null');
+
+  const nonPumpJrp = resolvePrimaryJrpSkuForFolio([{ id: 'SMAT-CYC-VORTEX-20', circuit: 'clasificacion' }], { lang: 'es' });
+  assert.equal(nonPumpJrp.visible, false, 'Folio de ciclones no debe mostrar upsell JRP de impulsor bomba');
+
+  const acuseHelpersSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseProjectionHelpers.js'), 'utf8');
+  const acuseCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseSheetController.js'), 'utf8');
+  for (const forbidden of ['12.0', 'SMAT-PUMP-WETKIT-554', 'TODO', 'FIXME']) {
+    assert.equal(acuseHelpersSrc.includes(forbidden), false, `acuseProjectionHelpers.js no debe contener ${forbidden}`);
+    assert.equal(acuseCtrlSrc.includes(forbidden), false, `acuseSheetController.js no debe contener ${forbidden}`);
+  }
+});
+
+test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Zero Debris V23', () => {
+  const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
+  const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
+  assert.equal(buyBoxSrc.includes('smat-tradein-radio-group'), false, 'PDP BuyBox no debe duplicar selector Trade-In radio');
+  assert.ok(buyBoxSrc.includes('<JrpReorderCore') && jrpCoreSrc.includes('id="wb-core-tradein-toggle"'), 'PDP BuyBox debe delegar Trade-In unico en JrpReorderCore (#wb-core-tradein-toggle)');
+
+  const pdpIslandSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
+  assert.equal(pdpIslandSrc.includes('data-add-coupled-pair-btn'), false, 'PDP no debe usar listener acoplado legacy data-add-coupled-pair-btn');
+
+  const matrixSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CatalogAvenuesMatrix.astro'), 'utf8');
+  assert.equal(matrixSrc.includes('smat-rfq-list'), false, 'Catalogo debe renderizar 23 familias comprables abiertas sin bloque smat-rfq-list');
+  assert.ok(matrixSrc.includes('content-visibility: auto'), 'Catalogo debe virtualizar tarjetas fuera de pantalla');
+
+  const omniboxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/catalogOmniboxSearch.js'), 'utf8');
+  assert.ok(omniboxSrc.includes("getElementById('catalog-open-sku-grid')"), 'Omnibox debe detectar grilla abierta en /catalogo/ para no duplicar dropdown');
+  assert.ok(omniboxSrc.includes('addToRequisition'), 'Omnibox debe delegar en addToRequisition SSOT');
+
+  const pipeCore = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/PumpingHydraulicsCore.astro'), 'utf8');
+  const pipeSelectMatch = pipeCore.match(/id="wb-pipe-size"[\s\S]*?<\/select>/);
+  assert.ok(pipeSelectMatch, 'Debe existir #wb-pipe-size');
+  const optMatches = [...pipeSelectMatch[0].matchAll(/<option[^>]*>([^<]+)<\/option>/g)].flatMap((m) => {
+    const raw = m[1].trim();
+    const quoted = [...raw.matchAll(/'([^']+)'/g)].map((q) => q[1].trim());
+    return quoted.length > 0 ? quoted : [raw];
+  });
+  assert.ok(optMatches.length >= 9, 'Debe haber opciones de tamano de tuberia');
+  for (const label of optMatches) {
+    assert.ok(label.length <= 24, `Etiqueta #wb-pipe-size demasiado larga (>24 chars): ${label}`);
+  }
+
+  const scanDirs = [
+    path.join(SITE_ROOT, 'src/components'),
+    path.join(SITE_ROOT, 'src/scripts'),
+    path.join(SITE_ROOT, 'data'),
+    path.join(SITE_ROOT, 'src/pages'),
+  ];
+  const badFiles = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (/\.(astro|js|mjs|ts|json)$/.test(entry.name)) {
+        const text = fs.readFileSync(full, 'utf8');
+        if (
+          text.includes('bindAtomicPartTrayButtons') ||
+          text.includes('data-add-tray-sku') ||
+          text.includes('/cotizar/?circuito=')
+        ) {
+          badFiles.push(path.relative(SITE_ROOT, full));
+        }
+      }
+    }
+  };
+  for (const dir of scanDirs) walk(dir);
+  assert.deepEqual(badFiles, [], `Debris residual prohibido encontrado en src/: ${badFiles.join(', ')}`);
+});

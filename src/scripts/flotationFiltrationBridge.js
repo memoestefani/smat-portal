@@ -21,7 +21,6 @@ import {
   syncReactiveTraySkuButton,
 } from './verticalBidirectionalHydrationLens.js';
 import {
-  bindAtomicPartTrayButtons,
   commitVerticalSimulation,
 } from './verticalStateAndCtaSyncBridge.js';
 import {
@@ -180,8 +179,6 @@ export function bindCanonicalFiltrationCalculator(root, lang = 'es', _options = 
     return res;
   }
 
-  bindAtomicPartTrayButtons(root);
-
   [pEl, cEl, wEl, tEl, mEl].forEach((el) => {
     if (el && typeof el.addEventListener === 'function') {
       el.addEventListener('input', () => recompute(false));
@@ -335,8 +332,6 @@ export function bindCanonicalFlotationCalculator(root, lang = 'es', _options = {
     });
     return res;
   }
-
-  bindAtomicPartTrayButtons(root);
 
   [jgEl, d32El, diaEl, rpmEl, d80El, cwEl, pEl, rfEl].forEach((el) => {
     if (el && typeof el.addEventListener === 'function') {

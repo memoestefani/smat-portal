@@ -369,19 +369,19 @@ const defaultTribVm = buildTribologyAssemblyViewModel(
     <div class="smat-trib-actions smat-mt-sm">
       <a
         href={isLiners
-          ? `${quoteBase}?circuito=bombeo&equipo=kit_wet_end&pieza=voluta_liners&estacion=S3#rfq`
-          : `${quoteBase}?circuito=bombeo&equipo=solo_impulsor&pieza=impulsor_5_alabes&estacion=S3#rfq`}
+          ? (isEs ? '/productos/lainas-succion-y-platos-ah/' : '/en/products/throatbush-and-frame-plate-liners/')
+          : (isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/')}
         class="btn btn-primary smat-trib-btn-tall"
       >
         {isLiners
-          ? (isEs ? 'Cotizar Lote Húmedo Calibrado →' : 'Quote Calibrated Wet-End Lot →')
-          : (isEs ? 'Cotizar Impulsor Calibrado →' : 'Quote Calibrated Impeller →')}
+          ? (isEs ? 'Ver Ficha Lainas / Succión →' : 'View Liners / Throatbush →')
+          : (isEs ? 'Ver Ficha Impulsor AH →' : 'View AH Impeller Spec →')}
       </a>
       <button
         type="button"
         class="btn btn-outline btn-avenue-tray smat-trib-btn-tall"
         data-vertical-tray-btn
-        data-add-tray-sku={isLiners ? 'SMAT-PUMP-TB-083' : 'SMAT-PUMP-IMP-147'}
+        data-quick-tray-add={isLiners ? 'SMAT-PUMP-TB-083' : 'SMAT-PUMP-IMP-147'}
         data-tray-part-code={isLiners ? 'E4083' : '147/083'}
         data-tray-title={isLiners
           ? (isEs ? 'Lote Revestimientos + Throatbush 5-5-4' : 'Calibrated Wet-End Lot & Throatbush 5-5-4')

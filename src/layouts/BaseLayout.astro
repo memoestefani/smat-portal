@@ -22,6 +22,7 @@ interface Props {
   productSchema?: Record<string, unknown> | null;
   faqItems?: Array<{ question: string; answer: string }>;
   robotsContent?: string;
+  shellMode?: 'browse' | 'checkout';
 }
 
 const ROUTE_ES_TO_EN: Record<string, string> = Object.fromEntries(
@@ -72,6 +73,7 @@ const bingVerification = String(import.meta.env.PUBLIC_BING_VERIFICATION || '').
 const isTransactionTerminal = /^\/(cotizar|en\/quote|acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
 const isQuoteCheckout = /^\/(cotizar|en\/quote)(\/|$)/.test(canonicalPath);
 const isNoIndexRoute = /^\/(acuse|en\/thank-you)(\/|$)/.test(canonicalPath);
+const resolvedShellMode: 'browse' | 'checkout' = Astro.props.shellMode ?? (isTransactionTerminal ? 'checkout' : 'browse');
 const resolvedRobots = robotsContent ?? (isNoIndexRoute ? 'noindex, follow' : 'index, follow');
 const _legacyHasBrandTitle = /SMAT Minerals/i.test(title);
 const seoMeta = resolveRouteSeoMeta({
@@ -142,6 +144,7 @@ const resolvedDescription = seoMeta.description;
         lang={lang}
         currentPath={canonicalPath}
         alternatePath={isEs ? alternateEnPath : alternateEsPath}
+        shellMode={resolvedShellMode}
       />
     </slot>
     <main>
@@ -152,6 +155,13 @@ const resolvedDescription = seoMeta.description;
     </slot>
     {!isQuoteCheckout && <QuickOrderTray lang={lang} />}
     <WhatsAppButton lang={lang} />
+
+    <!-- Despachador Único Global de Requisición B2B (V23 · Cubre Checkout y Catálogo) -->
+    <script>
+      import { initRequisitionCartDispatcher } from '../scripts/requisitionCartDispatcher.js';
+      initRequisitionCartDispatcher(document);
+      document.addEventListener('astro:page-load', () => initRequisitionCartDispatcher(document));
+    </script>
 
     <!-- Atribución Zero-Cookie en Memoria RAM hacia Enlaces WhatsApp (V20.0) -->
     <script>

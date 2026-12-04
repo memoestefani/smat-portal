@@ -9,7 +9,7 @@
  */
 
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
-import { addTrayItem } from './requisitionTrayBus.js';
+import { addToRequisition } from './requisitionCartDispatcher.js';
 import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
 
 /**
@@ -194,6 +194,11 @@ function bindOmniboxInstance(opts = {}) {
   };
 
   const renderResults = () => {
+    const docRef = input.ownerDocument || (typeof document !== 'undefined' ? document : null);
+    if (docRef && docRef.getElementById('catalog-open-sku-grid')) {
+      hideResults();
+      return;
+    }
     const q = input.value.trim();
     if (!q) {
       hideResults();
@@ -261,7 +266,7 @@ function bindOmniboxInstance(opts = {}) {
           quoteBtn.addEventListener('click', (ev) => {
             ev.preventDefault();
             ev.stopPropagation();
-            addTrayItem({
+            addToRequisition({
               id: item.code,
               skuId: item.code,
               size: '',
@@ -272,14 +277,8 @@ function bindOmniboxInstance(opts = {}) {
               unitWeightKg: item.weightKg ?? null,
               qty: 1,
               stockRegime: item.stockRegime || 'cotizacion_directa',
-            });
+            }, { openDrawer: true, doc });
             hideResults();
-            const trayDlg = doc.getElementById('smat-qtray-drawer');
-            if (trayDlg && typeof /** @type {any} */ (trayDlg).showModal === 'function') {
-              trayDlg.classList.remove('hidden');
-              trayDlg.removeAttribute('hidden');
-              if (!/** @type {HTMLDialogElement} */ (trayDlg).open) /** @type {HTMLDialogElement} */ (trayDlg).showModal();
-            }
           });
           row.appendChild(quoteBtn);
         } else {
@@ -325,6 +324,11 @@ function bindOmniboxInstance(opts = {}) {
 
   if (form) {
     form.addEventListener('submit', (ev) => {
+      const docRef = input.ownerDocument || (typeof document !== 'undefined' ? document : null);
+      if (docRef && docRef.getElementById('catalog-open-sku-grid')) {
+        ev.preventDefault();
+        return;
+      }
       const q = input.value.trim();
       if (!q) return;
       const { items } = searchBilingualCatalogMatches(q, lang);

@@ -47,9 +47,9 @@ const pumpingSkus = getVerticalCatalogSubset('bombeo');
               {isEs ? 'Ver todo bombeo en Catálogo →' : 'View all pumping in Catalog →'}
             </a>
           </div>
-          <div class="smat-sf-grid">
+          <div class="smat-sf-grid smat-vertical-shelf-1row">
             {pumpingSkus.map((sku, idx) => (
-              <ProductStorefrontCard sku={sku} lang={locale} eager={idx < 3} />
+              <ProductStorefrontCard sku={sku} lang={locale} eager={idx < 3} compact={true} />
             ))}
           </div>
         </div>

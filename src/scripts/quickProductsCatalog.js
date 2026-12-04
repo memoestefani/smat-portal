@@ -427,7 +427,6 @@ export function mapSkuToAreaBucket(sku) {
 export function getCatalogVisibilityCounts() {
   const allSkus = getQuickProductsCatalog();
   const publicSkus = allSkus;
-  const rfqOnlySkus = [];
   const byBucket = {
     bombeo: 0,
     clasificacion: 0,
@@ -442,7 +441,7 @@ export function getCatalogVisibilityCounts() {
   return {
     totalCount: allSkus.length,
     publicCount: publicSkus.length,
-    rfqOnlyCount: rfqOnlySkus.length,
+    rfqOnlyCount: 0,
     byBucket,
     projectOrderCount,
   };

@@ -35,18 +35,18 @@ import FaqAccordion from '../components/FaqAccordion.astro';
             loading="eager"
             decoding="async"
           />
-          <figcaption>Control de fundición Alto Cromo (27% Cr · ASTM A532). Certificado químico PMI/XRF de colada disponible por lote bajo solicitud.</figcaption>
+          <figcaption>Fundición Alto Cromo (27% Cr · ASTM A532). Certificado PMI/XRF de colada por lote.</figcaption>
         </figure>
         <figure class="trust-evidence-fig">
           <img
-            src="/images/productos/impulsor-bomba-lodos-serie-ah.webp"
-            alt="Impulsor nuevo de 5 álabes mecanizado en Alto Cromo 27% inspeccionado en Almacén Central Durango"
+            src="/images/almacen/almacen-volutas-cromo-caja.webp"
+            alt="Volutas y revestimientos en Alto Cromo 27% embalados en reja industrial para embarque desde Almacén Central Durango"
             width="640"
             height="480"
             loading="eager"
             decoding="async"
           />
-          <figcaption>Impulsores nuevos A05 (≥650 HB) con barrenado y concentricidad verificados en Durango</figcaption>
+          <figcaption>Stock A05 (≥650 HB) con barrenado y concentricidad verificados en Durango.</figcaption>
         </figure>
       </div>
 
@@ -65,7 +65,8 @@ import FaqAccordion from '../components/FaqAccordion.astro';
           Toda refacción despachada cuenta con reemplazo inmediato si difiere en barrenado ANSI, cuñero de flecha o dureza declarada (≥650 HB en Cr27 / Shore A en R55).
         </p>
         <div class="protocol-card-action">
-          <a href="/cotizar/#rfq" class="btn btn-primary">Generar Requisición / RFQ Técnica →</a>
+          <a href="/catalogo/" class="btn btn-primary">Explorar Catálogo Comprable →</a>
+          <a href="/cotizar/?privateList=1#rfq" class="btn btn-outline">Subir Lista Privada RFQ →</a>
           <a href="https://wa.me/526183670664?text=Hola%20SMAT%20Minerals,%20deseo%20confirmar%20compatibilidad%20dimensional%20para%20mi%20circuito" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Consultar Ajuste con Ingeniería vía WhatsApp</a>
         </div>
       </div>
@@ -141,15 +142,38 @@ import FaqAccordion from '../components/FaqAccordion.astro';
 
   @media (max-width: 640px) {
     .trust-page-main {
-      padding-top: 0.4rem;
+      padding-top: 0.25rem;
     }
     .page-header {
       text-align: left;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.3rem;
+    }
+    .trust-badge {
+      font-size: 0.68rem;
+      margin-bottom: 0.2rem;
+    }
+    .page-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
     }
     .page-lead {
-      font-size: 0.86rem;
-      line-height: 1.35;
+      font-size: 0.8rem;
+      line-height: 1.25;
+    }
+    .trust-evidence-grid--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .trust-evidence-grid--2 img {
+      height: 74px;
+      max-height: 74px;
+      object-fit: cover;
+    }
+    .trust-evidence-grid--2 figcaption {
+      font-size: 0.68rem;
+      line-height: 1.18;
+      margin-top: 0.2rem;
     }
   }
 

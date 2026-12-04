@@ -6,10 +6,11 @@
  * Desacoplada de calculadoras verticales e inline projectors obsoletos.
  */
 
-import { getTrayState } from './requisitionTrayBus.js';
+import { clearTray, getTrayState, removeTrayItem, updateTrayItemQty } from './requisitionTrayBus.js';
+import { renderCartLineItems } from './cartLineItemsRenderer.js';
+import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
 import { resolveEmptyRequisitionViewState } from './emptyRequisitionGate.js';
 import { isMadeToOrderRegime, normalizeCheckoutLane } from './cartLineResolver.js';
-import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
 import {
   RFQ_SESSION_STORAGE_KEY,
   RFQ_SESSION_UPDATE_EVENT,
@@ -134,6 +135,7 @@ export function initQuoteWizardController() {
   bindVendorPassportDownloadButtons(document, isEs ? 'es' : 'en');
   initCoreTradeInWidgets(document, isEs ? 'es' : 'en');
   initMiningPresetTelemetryBridge(document);
+  initRequisitionCartDispatcher(document);
 
   const toggleEl = (/** @type {Element|null} */ el, /** @type {boolean} */ visible) => {
     if (!el) return;
@@ -142,6 +144,13 @@ export function initQuoteWizardController() {
     else el.setAttribute('hidden', '');
   };
   const laneSelectEl = /** @type {HTMLSelectElement | null} */ (document.getElementById('qw-lane-select'));
+  const cartHostEl = document.getElementById('qw-cart-items-host');
+  const cartListEl = document.getElementById('qw-cart-items-list');
+  const trayClearBtn = document.getElementById('tray-clear-btn');
+  if (trayClearBtn && trayClearBtn.dataset.bound !== '1') {
+    trayClearBtn.dataset.bound = '1';
+    trayClearBtn.addEventListener('click', () => clearTray());
+  }
   const syncFabricacionTerms = () => {
     const { items = [] } = getTrayState();
     const sess = loadRfqSession();
@@ -157,17 +166,23 @@ export function initQuoteWizardController() {
     splitEl?.setAttribute('data-wb-has-items', hasAny ? '1' : '0');
     splitEl?.setAttribute('data-checkout-mode', view.mode);
     splitEl?.setAttribute('data-checkout-lane', view.selectedLane);
-    toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery);
+    if (cartListEl) {
+      renderCartLineItems(cartListEl, items, {
+        lang: isEs ? 'es' : 'en',
+        mode: 'checkout',
+        onDelta: (lineKey, nextQty) => updateTrayItemQty(lineKey, nextQty),
+        onRemove: (lineKey) => removeTrayItem(lineKey),
+      });
+    }
+    toggleEl(cartHostEl, Array.isArray(items) && items.length > 0 && !isPrivateQuery);
+    toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery && !isPrivateQuery);
     if (laneSelectEl) laneSelectEl.value = view.selectedLane;
-    const activeLaneBadge = document.getElementById('qw-active-lane-badge');
-    if (activeLaneBadge) activeLaneBadge.textContent = formatCheckoutLaneHuman(view.selectedLane, isEs ? 'es' : 'en');
     toggleEl(document.getElementById('stage-specs-contact'), hasAny);
     toggleEl(document.getElementById('stage-3'), hasAny);
     toggleEl(document.getElementById('qw-dossier-disclosure'), emptyState.showDossierBody);
     toggleEl(document.querySelector('.workbench-header-photo'), emptyState.showHeaderThumb);
     toggleEl(document.querySelector('#cmu-summary-strip, [data-cmu-strip]'), emptyState.showCmuStrip);
     toggleEl(document.getElementById('wb-fab-advance-wrap'), Array.isArray(items) && items.some((it) => isMadeToOrderRegime(it)));
-    toggleEl(document.getElementById('wb-step2-tradein-wrap'), items.some((it) => String(it?.id || '').includes('005M') || String(it?.atomicCode || '').includes('DAM005')));
   };
   if (laneSelectEl && laneSelectEl.dataset.laneBound !== '1') {
     laneSelectEl.dataset.laneBound = '1';

@@ -334,10 +334,14 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
         return Err("QuoteWizard.astro debe exponer #qw-private-parts-input unificado (V16.0)".to_string());
     }
 
-    let tray_sum = fs::read_to_string(site_root.join("src/components/RequisitionTraySummary.astro"))
-        .map_err(|e| format!("Error leyendo RequisitionTraySummary.astro: {}", e))?;
-    if !tray_sum.contains("data-tray-qty-delta") {
-        return Err("RequisitionTraySummary.astro requiere paridad táctil data-tray-qty-delta (-/+)".to_string());
+    let summary_path = site_root.join("src/components/RequisitionTraySummary.astro");
+    if summary_path.exists() {
+        return Err("DEBRIS-V23-01: RequisitionTraySummary.astro debe permanecer eliminado".to_string());
+    }
+    let renderer_js = fs::read_to_string(site_root.join("src/scripts/cartLineItemsRenderer.js"))
+        .map_err(|e| format!("Error leyendo cartLineItemsRenderer.js: {}", e))?;
+    if !renderer_js.contains("data-tray-qty-delta") || !renderer_js.contains("data-qtray-qty-delta") {
+        return Err("cartLineItemsRenderer.js requiere paridad tactil data-tray-qty-delta y data-qtray-qty-delta (-/+)".to_string());
     }
 
     if site_root.join("src/components/cores/DropInVerifierCore.astro").exists() {

@@ -15,7 +15,6 @@ import {
 import { initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
 import { formatMaterialKeyHuman } from './i18nDomainLabels.js';
 import {
-  bindAtomicPartTrayButtons,
   commitVerticalSimulation,
   loadUnifiedEngineeringAndWorkbenchState,
 } from './verticalStateAndCtaSyncBridge.js';
@@ -198,7 +197,7 @@ export function hydrateVerticalInputsFromUnifiedState(root, stationKey = 'seal',
 }
 
 /**
- * Sincroniza dinámicamente los atributos `data-add-tray-sku` / `data-tray-*` del botón
+ * Sincroniza dinámicamente los atributos `data-quick-tray-add` / `data-tray-*` del botón
  * rápido `[data-vertical-tray-btn]` cuando cambian serie, material o régimen en la calculadora.
  */
 export function syncReactiveTraySkuButton(root, spec = {}) {
@@ -211,7 +210,12 @@ export function syncReactiveTraySkuButton(root, spec = {}) {
       if (typeof btn.setAttribute === 'function') btn.setAttribute(name, String(val));
       if (btn.dataset) btn.dataset[prop] = String(val);
     };
-    setAttr('data-add-tray-sku', 'addTraySku', spec.skuId);
+    setAttr('data-quick-tray-add', 'quickTrayAdd', spec.skuId);
+    setAttr('data-sku-code', 'skuCode', spec.partCode);
+    setAttr('data-sku-title', 'skuTitle', spec.title);
+    setAttr('data-sku-size', 'skuSize', spec.series);
+    setAttr('data-sku-material', 'skuMaterial', spec.material);
+    setAttr('data-sku-circuit', 'skuCircuit', spec.circuit);
     setAttr('data-tray-part-code', 'trayPartCode', spec.partCode);
     setAttr('data-tray-title', 'trayTitle', spec.title);
     setAttr('data-tray-series', 'traySeries', spec.series);
@@ -234,7 +238,6 @@ export function initBearingSupportInspector(root = typeof document !== 'undefine
   if (!root || typeof root.querySelector !== 'function') return null;
   const isEn = String(lang).toLowerCase() === 'en';
   initCoreTradeInWidgets(root, isEn ? 'en' : 'es');
-  bindAtomicPartTrayButtons(root);
 
   const box = /** @type {any} */ (root.querySelector('[data-bearing-inspector]'));
   if (!box) return null;
@@ -334,7 +337,6 @@ export function initSkidKinematicsInspector(root = typeof document !== 'undefine
   if (!root || typeof root.querySelector !== 'function') return null;
   const isEn = String(lang).toLowerCase() === 'en';
   initCoreTradeInWidgets(root, isEn ? 'en' : 'es');
-  bindAtomicPartTrayButtons(root);
 
   const panel = /** @type {any} */ (root.querySelector('[data-skid-kinematics]'));
   if (!panel) return null;
@@ -437,8 +439,9 @@ export function initSkidKinematicsInspector(root = typeof document !== 'undefine
       alertBox.style.display = (res.rubberThermalLimitExceeded || res.ceramicSpallingSpeedExceeded) ? 'flex' : 'none';
     }
     if (ctaEl) {
-      const base = ctaEl.getAttribute?.('data-quote-base') || (isEn ? '/en/quote/' : '/cotizar/');
-      ctaEl.href = `${base}?circuito=bombeo&equipo=skid_bomba&serie=${pipeSeries}&transmision=${res.arrangement}&material=${wetEndMaterial}&driver_mm=${res.driverPulleyMm}&driven_mm=${res.drivenPulleyMm}&motor_rpm=${res.motorRpm}&power_kw=${res.shaftPowerKw}&n2_rpm=${res.pumpRpm}&fr_kn=${res.beltRadialLoadKn.toFixed(2)}&u2_ms=${res.tipSpeedMs.toFixed(2)}&l10h=${res.bearingL10Hours}&cap_c_kn=${res.dynamicCapacityCkN}#rfq`;
+      const pdpBase = isEn ? '/en/products/slurry-pump-554-wet-end-lot/' : '/productos/lote-humedo-554-bomba-ah/';
+      const matCode = wetEndMaterial === 'hybrid_a05_r55' ? 'HYBRID' : wetEndMaterial;
+      ctaEl.href = `${pdpBase}?serie=${encodeURIComponent(pipeSeries)}&mat=${encodeURIComponent(matCode)}`;
     }
 
     syncReactiveTraySkuButton(panel, {

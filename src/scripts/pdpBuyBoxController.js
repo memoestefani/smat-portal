@@ -235,7 +235,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       trayBtn.setAttribute('data-sku-mass', numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
-    const coupledBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-add-coupled-pair-btn]'));
+    const coupledBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-quick-tray-add].smat-sf-btn-add, [data-add-coupled-pair-btn]'));
     if (coupledBtn) {
       coupledBtn.setAttribute('data-sku-size', proj.size);
       coupledBtn.setAttribute('data-sku-series', proj.size);
@@ -279,19 +279,11 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     qtyInput.addEventListener('change', syncControls);
   }
 
-  root.querySelectorAll('input[data-tradein-mode]').forEach((radio) => {
-    const inputEl = /** @type {HTMLInputElement} */ (radio);
-    if (inputEl.dataset.tradeinRadioBound === '1') return;
-    inputEl.dataset.tradeinRadioBound = '1';
-    inputEl.addEventListener('change', () => {
-      if (!inputEl.checked) return;
-      const modeVal = inputEl.getAttribute('data-tradein-mode') || 'new';
-      if (trayBtn) trayBtn.setAttribute('data-sku-tradein', modeVal);
-      const coreToggle = /** @type {HTMLInputElement | null} */ (root.querySelector('#wb-core-tradein-toggle'));
-      if (coreToggle) {
-        coreToggle.checked = modeVal === 'exchange';
-        coreToggle.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+  const coreToggle = /** @type {HTMLInputElement | null} */ (root.querySelector('#wb-core-tradein-toggle'));
+  if (coreToggle && coreToggle.dataset.tradeinToggleBound !== '1') {
+    coreToggle.dataset.tradeinToggleBound = '1';
+    coreToggle.addEventListener('change', () => {
+      if (trayBtn) trayBtn.setAttribute('data-sku-tradein', coreToggle.checked ? 'exchange' : 'none');
     });
-  });
+  }
 }

@@ -19,6 +19,11 @@ const photoSrc = String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp
 const compatLine = String((isEs ? sku.compat_short_es : sku.compat_short_en) || sku.hardness_spec || '');
 const avail = formatAvailabilityBadgeHuman(sku.stock_regime, lang);
 const storefrontAction = getSkuStorefrontAction(sku, lang);
+const sizesCount = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes.length : 1;
+const matsCount = Array.isArray(sku?.variant_matrix?.materials)
+  ? sku.variant_matrix.materials.length
+  : (Array.isArray(sku?.available_materials) ? sku.available_materials.length : 1);
+const hasVariantSpread = sizesCount > 1 || matsCount > 1;
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
@@ -56,6 +61,11 @@ const massText = sku.mass_kg
       </div>
       <div class="smat-sf-meta-sub">
         {massText && <span class="smat-sf-mass">{massText}</span>}
+        {hasVariantSpread && (
+          <span class="smat-sf-variant-micro">
+            {isEs ? `${sizesCount} tallas · ${matsCount} mat.` : `${sizesCount} sizes · ${matsCount} mat.`}
+          </span>
+        )}
       </div>
     </div>
 
@@ -106,6 +116,16 @@ const massText = sku.mass_kg
     .smat-sf-btn-config:hover {
       background: #7c2d12;
       color: #ffffff;
+    }
+    .smat-sf-variant-micro {
+      font-family: var(--smat-font-mono, monospace);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      border-radius: 4px;
+      padding: 0.1rem 0.38rem;
+      white-space: nowrap;
     }
   }
 </style>

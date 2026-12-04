@@ -147,8 +147,8 @@ const plantAreas = [
     </div>
 
     <div class="smat-sf-grid">
-      {featuredSkus.map((sku, idx) => (
-        <ProductStorefrontCard sku={sku} lang={lang} eager={idx < 3} />
+      {featuredSkus.map((sku) => (
+        <ProductStorefrontCard sku={sku} lang={lang} eager={true} />
       ))}
     </div>
   </div>
@@ -165,7 +165,7 @@ const plantAreas = [
     <div class="smat-home-areas-grid">
       {plantAreas.map((area) => (
         <a href={area.href} class="smat-home-area-card">
-          <img src={area.img} alt={isEs ? area.titleEs : area.titleEn} width="640" height="480" loading="lazy" decoding="async" />
+          <img src={area.img} alt={isEs ? area.titleEs : area.titleEn} width="640" height="480" loading="eager" decoding="async" />
           <div class="smat-home-area-body">
             <h3>{isEs ? area.titleEs : area.titleEn}</h3>
             <p>{isEs ? area.subEs : area.subEn}</p>
@@ -231,6 +231,29 @@ const plantAreas = [
       .equipment-showcase-section { padding: 0.25rem 0 1rem; }
       .showcase-header { margin-bottom: 0.15rem; }
       .showcase-header h2 { font-size: 1.12rem; }
+      .quick-sku-home-section { padding: 1.15rem 0; }
+      .equipment-showcase-section .smat-sf-grid,
+      .smat-home-areas-grid {
+        display: grid;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(228px, 76vw);
+        gap: 0.7rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+      }
+      .equipment-showcase-section .smat-sf-grid > *,
+      .smat-home-areas-grid > * {
+        scroll-snap-align: start;
+      }
+      .equipment-showcase-section .smat-sf-media {
+        max-height: 118px;
+      }
+      .smat-home-area-card img {
+        max-height: 118px;
+      }
     }
   }
 </style>

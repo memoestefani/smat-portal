@@ -105,14 +105,14 @@ const defaultKin = calculateDriveAndBearingKinematics({
     </details>
     {showVerticalActions && (
       <div class="smat-sdb-actions">
-        <a href={`${quoteBase}?circuito=bombeo&equipo=kit_sellado&pieza=expeller_sello&seal_branch=expeller_dry&estacion=S2#rfq`} class="btn btn-primary smat-sdb-btn-tall">
-          {isEs ? 'Cotizar Sellado Calibrado →' : 'Quote Calibrated Sealing →'}
+        <a href={isEs ? '/productos/kit-sellado-seco-expeller-ah/' : '/en/products/expeller-centrifugal-dry-seal-kit/'} class="btn btn-primary smat-sdb-btn-tall">
+          {isEs ? 'Ver Kit Expeller AH →' : 'View Expeller Seal Kit →'}
         </a>
         <button
           type="button"
           class="btn btn-outline btn-avenue-tray smat-sdb-btn-tall"
           data-vertical-tray-btn
-          data-add-tray-sku="SMAT-SEAL-EXPELLER"
+          data-quick-tray-add="SMAT-SEAL-EXPELLER"
           data-tray-part-code="E4028"
           data-tray-title={isEs ? 'Sistema Sellado Expeller Calibrado (02A)' : 'Calibrated Expeller Seal System (02A)'}
           data-tray-series="02A"
@@ -239,18 +239,17 @@ const defaultKin = calculateDriveAndBearingKinematics({
     {showVerticalActions && (
       <div class="smat-sdb-actions">
         <a
-          href={`${quoteBase}?circuito=bombeo&equipo=skid_bomba&transmision=CV&material=alto_cromo_cr27&u2_ms=${defaultKin.tipSpeedMs.toFixed(2)}&l10h=${defaultKin.bearingL10Hours}#rfq`}
+          href={isEs ? '/productos/lote-humedo-554-bomba-ah/?mat=A05' : '/en/products/slurry-pump-554-wet-end-lot/?mat=A05'}
           class="btn btn-primary smat-sdb-btn-tall"
           data-kin-cta
-          data-quote-base={quoteBase}
         >
-          {isEs ? 'Cotizar Bomba con esta Cinemática →' : 'Quote Pump with This Kinematics →'}
+          {isEs ? 'Ver Lote 5-5-4 y Bomba →' : 'View 5-5-4 Lot & Pump →'}
         </a>
         <button
           type="button"
           class="btn btn-outline btn-avenue-tray smat-sdb-btn-tall"
           data-vertical-tray-btn
-          data-add-tray-sku="SMAT-PUMP-DRIVE-SKID"
+          data-quick-tray-add="SMAT-PUMP-DRIVE-SKID"
           data-tray-part-code="CV-6x4"
           data-tray-title={isEs ? 'Tren Motriz Bomba CV (6x4, 55 kW)' : 'Motor-Pump Skid CV (6x4, 55 kW)'}
           data-tray-series="6x4"
@@ -311,8 +310,8 @@ const defaultKin = calculateDriveAndBearingKinematics({
 
     {showVerticalActions && (
       <div class="smat-sdb-actions smat-mt-sm">
-        <a href={`${quoteBase}?circuito=bombeo&equipo=kit_rodamientos&pieza=bearing_assembly&estacion=S1#rfq`} class="btn btn-primary smat-sdb-btn-tall" data-bear-cta>
-          {isEs ? 'Cotizar Bearing Assembly Calibrado →' : 'Quote Calibrated Bearing Assembly →'}
+        <a href={isEs ? '/productos/cartucho-rodamientos-005m/' : '/en/products/bearing-assembly-cartridge-005m/'} class="btn btn-primary smat-sdb-btn-tall" data-bear-cta>
+          {isEs ? 'Ver Cartucho 005M →' : 'View 005M Cartridge →'}
         </a>
       </div>
     )}

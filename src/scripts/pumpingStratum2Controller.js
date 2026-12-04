@@ -9,7 +9,6 @@
 
 import { initPumpingTabRouter, resolvePumpingTabDeepLink } from './pumpingTabRouter.js';
 import {
-  bindAtomicPartTrayButtons,
   bindCalculatedKitToTrayButtons,
 } from './verticalStateAndCtaSyncBridge.js';
 import { bindCanonicalSealBalanceCalculator, bindCanonicalTribologySelector } from './verticalCalculatorsAndLabelsBridge.js';
@@ -124,8 +123,8 @@ function runPumpingCoreDag(root, isEs) {
 
   const cta = /** @type {HTMLAnchorElement | null} */ (root.querySelector('#pumping-island-quote-cta'));
   if (cta) {
-    const base = isEs ? '/cotizar/' : '/en/quote/';
-    cta.href = `${base}?circuito=bombeo&serie=${encodeURIComponent(String(inputs.pipeSeries || '6x4'))}&flow=${Math.round(Number(inputs.flowM3H))}&solids=${Math.round(Number(inputs.solidsWeightPercent))}&d80=${Math.round(Number(inputs.particleSizeD80Microns))}&sg=${Number(inputs.solidsSpecificGravity).toFixed(2)}&alt=${Math.round(Number(inputs.altitudeM))}#rfq`;
+    const pdpBase = isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/';
+    cta.href = `${pdpBase}?serie=${encodeURIComponent(String(inputs.pipeSeries || '6x4'))}&mat=A05&qty=1`;
   }
 }
 
@@ -138,7 +137,6 @@ export function initPumpingAssistantStratum2() {
   const isEs = root.dataset.lang !== 'en';
   /** @type {'es' | 'en'} */
   const lang = isEs ? 'es' : 'en';
-  bindAtomicPartTrayButtons(root);
   bindCalculatedKitToTrayButtons(root, lang);
 
   const tribPanel = /** @type {HTMLElement | null} */ (root.querySelector('#pumping-tribology-station'));

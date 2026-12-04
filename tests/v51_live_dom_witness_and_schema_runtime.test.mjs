@@ -313,6 +313,7 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
   const distFilt = path.join(SITE_ROOT, 'dist/filtracion/index.html');
   const distClas = path.join(SITE_ROOT, 'dist/clasificacion/index.html');
   const distCtrl = path.join(SITE_ROOT, 'dist/control-de-procesos/index.html');
+  const distAcuse = path.join(SITE_ROOT, 'dist/acuse/index.html');
   const hasDist =
     fs.existsSync(distCotizar) &&
     fs.existsSync(distCatalog) &&
@@ -320,7 +321,8 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
     fs.existsSync(distFlot) &&
     fs.existsSync(distFilt) &&
     fs.existsSync(distClas) &&
-    fs.existsSync(distCtrl);
+    fs.existsSync(distCtrl) &&
+    fs.existsSync(distAcuse);
   if (process.env.SMAT_REQUIRE_DIST === '1') {
     assert.ok(hasDist, 'dist/ Task-First routes deben existir en SMAT_REQUIRE_DIST=1');
   }
@@ -333,7 +335,7 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
       'src/components/islands/CatalogFacetedIsland.astro',
     ].map((rel) => fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8')).join('\n');
   const verticalsHtml = hasDist
-    ? [distBombeo, distFlot, distFilt, distClas, distCtrl].map((p) => fs.readFileSync(p, 'utf8')).join('\n')
+    ? [distBombeo, distFlot, distFilt, distClas, distCtrl, distAcuse].map((p) => fs.readFileSync(p, 'utf8')).join('\n')
     : [
       'src/components/islands/PumpingHubIsland.astro',
       'src/components/cores/PumpingHydraulicsCore.astro',
@@ -347,6 +349,8 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
       'src/components/cores/CycloneScreenCore.astro',
       'src/components/islands/ProcessControlIsland.astro',
       'src/components/cores/MetrologyLabCore.astro',
+      'src/components/cores/JrpReorderCore.astro',
+      'src/components/ProductBuyBox.astro',
     ].map((rel) => fs.readFileSync(path.join(SITE_ROOT, rel), 'utf8')).join('\n');
   const fullCorpus = `${cotizarHtml}\n${catalogHtml}\n${verticalsHtml}`;
 
@@ -359,7 +363,7 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
   const cotizarDoc = buildLiveHtmlDom(cotizarHtml);
   const containment = verifyVplDomScopeContainment(cotizarDoc);
   assert.equal(containment.valid, true, `Violaciones de contención VPL: ${containment.violations.join(', ')}`);
-  assert.ok(containment.checkedCount >= 10, `Deben validarse >= 10 affordances checkout en /cotizar/ (actual: ${containment.checkedCount})`);
+  assert.ok(containment.checkedCount >= 8, `Deben validarse >= 8 affordances checkout en /cotizar/ (actual: ${containment.checkedCount})`);
 
   const fullDoc = buildLiveHtmlDom(fullCorpus);
   const fullContainment = verifyVplDomScopeContainment(fullDoc);
@@ -367,10 +371,14 @@ test('V51-T1 DOM Real en dist/ & Cero Bifurcaciones {isEmbedded}: 11 Dominios Bi
   assert.ok(fullContainment.checkedCount >= 40, `Deben validarse >= 40 affordances globales (actual: ${fullContainment.checkedCount})`);
 });
 
-test('V51-T2 Testigo Activo End-to-End (Checkout Task-First jrp/erpExport + XDSM DAG 11 KPIs Δy != 0)', () => {
+test('V51-T2 Testigo Activo End-to-End (Checkout erpExport + Acuse/JRP + XDSM DAG 11 KPIs Δy != 0)', () => {
   const distCotizar = path.join(SITE_ROOT, 'dist/cotizar/index.html');
+  const distAcuse = path.join(SITE_ROOT, 'dist/acuse/index.html');
   const html = fs.existsSync(distCotizar) ? fs.readFileSync(distCotizar, 'utf8') : loadCompositeQuoteWizardSourceFallback();
-  const doc = buildLiveHtmlDom(html);
+  const jrpHtml = fs.existsSync(distAcuse)
+    ? fs.readFileSync(distAcuse, 'utf8')
+    : fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
+  const doc = buildLiveHtmlDom(`${html}\n${jrpHtml}`);
 
   const checkoutDomains = ['jrp', 'erpExport'];
   let callbackFires = 0;
@@ -386,20 +394,20 @@ test('V51-T2 Testigo Activo End-to-End (Checkout Task-First jrp/erpExport + XDSM
     callbackFires += 1;
     runCheckoutPipeline();
   });
-  assert.ok(boundCount >= 5, `bindDomainSchemaRoot debe enlazar controles checkout reales en /cotizar/ (actual: ${boundCount})`);
+  assert.ok(boundCount >= 4, `bindDomainSchemaRoot debe enlazar controles checkout+JRP reales (actual: ${boundCount})`);
 
   runCheckoutPipeline();
   const jrpBefore = doc.querySelector('#wb-jrp-window-days')?.textContent || '';
   const jrpInput = doc.querySelector('#wb-jrp-wear-hours');
-  assert.ok(jrpInput, 'Debe existir #wb-jrp-wear-hours en /cotizar/');
+  assert.ok(jrpInput, 'Debe existir #wb-jrp-wear-hours en superficie Acuse/JRP');
   jrpInput.value = '4800';
   jrpInput.dispatchEvent({ type: 'input', target: jrpInput });
   jrpInput.dispatchEvent({ type: 'change', target: jrpInput });
 
-  const qtyInput = doc.querySelector('#wb-erp-quantity');
-  assert.ok(qtyInput, 'Debe existir #wb-erp-quantity en /cotizar/');
-  qtyInput.value = '12';
-  qtyInput.dispatchEvent({ type: 'input', target: qtyInput });
+  const destInput = doc.querySelector('#wb-erp-destination');
+  assert.ok(destInput, 'Debe existir #wb-erp-destination en /cotizar/');
+  destInput.value = 'Hermosillo, Sonora';
+  destInput.dispatchEvent({ type: 'input', target: destInput });
 
   assert.ok(callbackFires >= 2, `Cambios checkout deben disparar listeners canónicos (disparos: ${callbackFires})`);
   assert.notEqual(doc.querySelector('#wb-jrp-window-days')?.textContent, jrpBefore, 'JRP #wb-jrp-window-days debe actualizarse');

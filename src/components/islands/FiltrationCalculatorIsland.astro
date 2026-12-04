@@ -83,12 +83,13 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               {isEs ? 'Ver todo filtración en Catálogo →' : 'View all filtration in Catalog →'}
             </a>
           </div>
-          <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list' : 'smat-sf-grid'}>
+          <div class={filtrationPublicSkus.length <= 2 ? 'smat-featured-row-list smat-vertical-shelf-1row' : 'smat-sf-grid smat-vertical-shelf-1row'}>
             {filtrationPublicSkus.map((sku, idx) => (
               <ProductStorefrontCard
                 sku={sku}
                 lang={lang}
                 eager={idx < 3}
+                compact={true}
                 layout={filtrationPublicSkus.length <= 2 ? 'horizontal' : 'vertical'}
               />
             ))}

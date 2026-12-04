@@ -121,19 +121,6 @@ const triplet = sku.geometric_triplet_mm || {
     </div>
   </div>
 
-  {showTradeIn && (
-    <div class="smat-tradein-radio-group" role="radiogroup" aria-label={isEs ? 'Modalidad de suministro 005M' : '005M supply option'}>
-      <label class="smat-tradein-option">
-        <input type="radio" name="smat-tradein-mode" value="exchange" data-tradein-mode="exchange" checked />
-        <span>{isEs ? 'Con intercambio de casco usado (-22%)' : 'With used core trade-in (-22%)'}</span>
-      </label>
-      <label class="smat-tradein-option">
-        <input type="radio" name="smat-tradein-mode" value="new" data-tradein-mode="new" />
-        <span>{isEs ? 'Compra nueva sin devolución de casco' : 'Outright new purchase'}</span>
-      </label>
-    </div>
-  )}
-
   <div class="smat-slug-cta-stack">
     <button
       type="button"

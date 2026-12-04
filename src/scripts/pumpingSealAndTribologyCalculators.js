@@ -5,7 +5,7 @@
 
 import { selectOptimalMaterial, evaluateHybridWetEndConfiguration, WET_END_MATERIAL_KITS } from './tribologyAndCompatibilityEngine.js';
 import { evaluatePumpAssemblySequence } from './pumpAssemblyAndDriveEngine.js';
-import { commitVerticalSimulation, bindAtomicPartTrayButtons } from './verticalStateAndCtaSyncBridge.js';
+import { commitVerticalSimulation } from './verticalStateAndCtaSyncBridge.js';
 import { hydrateVerticalInputsFromUnifiedState, syncReactiveTraySkuButton } from './verticalBidirectionalHydrationLens.js';
 import { saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 import { buildTribologyAssemblyViewModel, projectViewModelToDom } from './instrumentViewModels.js';
@@ -205,8 +205,6 @@ export function bindCanonicalSealBalanceCalculator(root, lang = 'es') {
     return res;
   }
 
-  bindAtomicPartTrayButtons(root);
-
   [hdEl, hsEl, diaEl, rpmEl, sgEl].forEach((el) => {
     if (el && typeof el.addEventListener === 'function') {
       el.addEventListener('input', () => recompute(false));
@@ -390,8 +388,6 @@ export function bindCanonicalTribologySelector(root, lang = 'es') {
     });
     return combined;
   }
-
-  bindAtomicPartTrayButtons(root);
 
   [d80El, vtipEl, phEl, branchEl, clearEl, seriesEl].forEach((el) => {
     if (el && typeof el.addEventListener === 'function') {

@@ -2,6 +2,7 @@
 import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
 import ProductSeoKnowledgeBlock from '../ProductSeoKnowledgeBlock.astro';
+import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
 import { getMaterialDescriptor } from '../../scripts/variantConstraintEngine.js';
 import { DURANGO_FREIGHT_CORRIDORS } from '../../scripts/emergencySpareHelper.js';
@@ -211,7 +212,6 @@ const pdpSpecPayload = {
         <button
           type="button"
           data-quick-tray-add={coupledSku.id}
-          data-add-coupled-pair-btn={coupledSku.id}
           data-sku-title={isEs ? coupledSku.title_es : coupledSku.title_en}
           data-sku-code={coupledSku.id}
           data-sku-size={String(variantMatrix.default_size || 'estandar')}
@@ -253,6 +253,15 @@ const pdpSpecPayload = {
           {isEs ? sku.everyday_scale_es : sku.everyday_scale_en}
         </li>
       </ol>
+      <details class="wb-progressive-drawer smat-mt-sm">
+        <summary class="wb-progressive-summary">
+          <span>{isEs ? 'Ver diagrama CAD 2D y tolerancias ISO 2768-m' : 'View 2D CAD diagram & ISO 2768-m tolerances'}</span>
+          <span>▾</span>
+        </summary>
+        <div class="smat-qcard-diagram-wrap">
+          <TechnicalDiagrams diagram={sku.diagram_id} lang={lang} showXrayOverlay={false} showXrayLegend={false} />
+        </div>
+      </details>
     </section>
 
     <section class="smat-slug-telemetry-card">

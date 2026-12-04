@@ -10,7 +10,6 @@
 import {
   getTrayState,
   saveTrayState,
-  addTrayItem,
   removeTrayItem,
   updateTrayItemQty,
   clearTray,
@@ -21,13 +20,14 @@ import {
   syncTrayToWorkbenchStateLens,
   SMAT_TRAY_UPDATE_EVENT,
 } from './requisitionTrayBus.js';
-import { formatAvailabilityBadgeHuman, formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
 import { hydrateRfqSessionFromUrl } from './rfqSessionStore.js';
+import { renderCartLineItems } from './cartLineItemsRenderer.js';
+import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
 import {
   CHECKOUT_LANES,
   isMadeToOrderRegime,
   normalizeCheckoutLane,
-  normalizeUnitWeightKg,
   summarizeCartMassAndFreight,
 } from './cartLineResolver.js';
 
@@ -133,55 +133,18 @@ export function initQuickOrderTray() {
     if (coreToggle) coreToggle.checked = Boolean(tradeIn.coreReturnEnabled);
 
     if (itemsEl) {
-      if (!state.items.length) {
-        itemsEl.innerHTML = `<li class="smat-qtray-empty-item">${cartLabels.emptyPrompt}</li>`;
-      } else {
-        itemsEl.innerHTML = state.items
-          .map((/** @type {any} */ item) => {
-            const lineKey = item.lineKey || item.id;
-            const variantBits = [item.size, item.material && item.material !== 'STD' ? item.material : '']
-              .filter(Boolean)
-              .join(' · ');
-            const weightLabel =
-              item.unitWeightKg !== null && item.unitWeightKg !== undefined
-                ? `${item.unitWeightKg} kg c/u`
-                : isEs
-                  ? 'Peso a confirmar'
-                  : 'Weight TBD';
-            const regimeTag = formatAvailabilityBadgeHuman(item.supplyRegime || item.stockRegime, lang).label;
-            return `
-            <li class="smat-qtray-item-row" data-qtray-line-key="${lineKey}">
-              <div>
-                <div class="smat-qtray-item-code">${item.id} × ${item.qty}</div>
-                <div class="smat-qtray-item-name">${isEs ? item.nameEs : item.nameEn}</div>
-                ${variantBits ? `<div class="smat-qtray-item-variant">${variantBits} · ${weightLabel}</div>` : `<div class="smat-qtray-item-variant">${weightLabel}</div>`}
-                <div class="smat-qtray-priority">${regimeTag}</div>
-              </div>
-              <div class="smat-qtray-item-controls">
-                <button type="button" data-qtray-qty-delta="-1" data-qtray-item-id="${lineKey}" data-qtray-current-qty="${item.qty}" class="smat-qtray-qty-btn" aria-label="${isEs ? 'Disminuir' : 'Decrease'}">−</button>
-                <button type="button" data-qtray-qty-delta="1" data-qtray-item-id="${lineKey}" data-qtray-current-qty="${item.qty}" class="smat-qtray-qty-btn" aria-label="${isEs ? 'Aumentar' : 'Increase'}">+</button>
-                <button type="button" data-qtray-remove="${lineKey}" class="smat-qtray-remove-btn" aria-label="${isEs ? 'Eliminar' : 'Remove'}">×</button>
-              </div>
-            </li>`;
-          })
-          .join('');
-
-        itemsEl.querySelectorAll('[data-qtray-qty-delta]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetKey = btn.getAttribute('data-qtray-item-id') || '';
-            const delta = Number(btn.getAttribute('data-qtray-qty-delta') || 0);
-            const curr = Number(btn.getAttribute('data-qtray-current-qty') || 1);
-            updateTrayItemQty(targetKey, Math.max(0, curr + delta));
-            renderTray();
-          });
-        });
-        itemsEl.querySelectorAll('[data-qtray-remove]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            removeTrayItem(btn.getAttribute('data-qtray-remove') || '');
-            renderTray();
-          });
-        });
-      }
+      renderCartLineItems(itemsEl, state.items, {
+        lang,
+        mode: 'drawer',
+        onDelta: (targetKey, nextQty) => {
+          updateTrayItemQty(targetKey, nextQty);
+          renderTray();
+        },
+        onRemove: (targetKey) => {
+          removeTrayItem(targetKey);
+          renderTray();
+        },
+      });
     }
 
     if (waLink) {
@@ -233,25 +196,7 @@ export function initQuickOrderTray() {
     });
   });
 
-  document.querySelectorAll('[data-quick-tray-add]').forEach((btn) => {
-    if (btn.getAttribute('data-qtray-btn-bound') === '1') return;
-    btn.setAttribute('data-qtray-btn-bound', '1');
-    btn.addEventListener('click', () => {
-      const skuId = btn.getAttribute('data-quick-tray-add') || '';
-      if (!skuId) return;
-      const title = btn.getAttribute('data-sku-title') || skuId;
-      const code = btn.getAttribute('data-sku-code') || skuId;
-      const material = btn.getAttribute('data-sku-material') || 'A05';
-      const size = btn.getAttribute('data-sku-size') || '';
-      const variantId = btn.getAttribute('data-variant-id') || '';
-      const stockRegime = btn.getAttribute('data-sku-regime') || 'cotizacion_directa';
-      const unitWeightKg = normalizeUnitWeightKg(btn.getAttribute('data-sku-mass'));
-      const qty = Math.max(1, Number(btn.getAttribute('data-sku-qty') || 1));
-      addTrayItem({ id: skuId, skuId, variantId, size, atomicCode: code, nameEs: title, nameEn: title, material, unitWeightKg, qty, stockRegime });
-      setDrawerHidden(false);
-      renderTray();
-    });
-  });
+  initRequisitionCartDispatcher(document);
 
   window.addEventListener(SMAT_TRAY_UPDATE_EVENT, renderTray);
   renderTray();

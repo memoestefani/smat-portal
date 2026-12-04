@@ -375,9 +375,9 @@ export function projectLiveDossierSummary(ctx = {}) {
     : (isEs ? (cmuNow.checkoutLaneLabelEs || 'Despacho Programado') : (cmuNow.checkoutLaneLabelEn || 'Scheduled Dispatch'));
   setText('live-budget-category-pill', `${isEs ? 'Carril' : 'Lane'}: ${laneLabel}`);
 
-  const jrpHours = Number(dom.jrpWearInput?.value || 2400);
-  const jrpDaily = Number(dom.jrpDailyInput?.value || 24);
-  const jrpCrit = dom.jrpCriticality?.value || (isOpex ? 'PARO_DE_LINEA' : 'STOCK_SS');
+  const jrpHours = 2400;
+  const jrpDaily = 24;
+  const jrpCrit = isOpex ? 'PARO_DE_LINEA' : 'STOCK_SS';
   const pumpingSnap = session.stationSnapshots?.pumping || engCtx.pumping || {};
   const metSnap = session.stationSnapshots?.metrology || engCtx.metrology || {};
   const cycSnap = session.stationSnapshots?.cycloneScreen || engCtx.classification || {};
@@ -475,7 +475,6 @@ export function projectLiveDossierSummary(ctx = {}) {
   setText('live-material-reason', isEs ? hm.materialReasonEs : hm.materialReasonEn);
 
   const totalTrayQty = (trayStateNow.items || []).reduce((acc, it) => acc + Math.max(1, Number(it?.qty || 1)), 0);
-  if (dom.erpQuantity && totalTrayQty > 0) dom.erpQuantity.value = String(totalTrayQty);
   const folio = doc.getElementById('live-folio')?.textContent?.trim() || (isEmptySession ? (isEs ? 'BORRADOR' : 'DRAFT') : 'SMAT-2026-8810');
   const phoneVal = capturedPhone || '';
   const emailVal = capturedEmail || '';
@@ -488,7 +487,7 @@ export function projectLiveDossierSummary(ctx = {}) {
     delivery_destination: destVal,
     placa_ref: clientRefVal,
     smat_code: smatCode,
-    quantity: Number(dom.erpQuantity?.value || totalTrayQty || 1),
+    quantity: Math.max(1, totalTrayQty || 1),
     logistics_mode: dom.inputDest?.value || 'retiro_durango',
   });
   const erpDictamen = isEmptySession

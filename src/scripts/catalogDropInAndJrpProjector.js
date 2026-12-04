@@ -7,10 +7,10 @@
  *   2. Clausura `Def-Use` 100% en `/control-de-procesos/` (`MARCY_STANDARD_RINGS`, Gy, ASTM E11) (`D6/D10-V48`).
  */
 
-import { calculateCoupledReorderWindowDays, addTrayItem } from './requisitionTrayBus.js';
+import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
+import { addToRequisition } from './requisitionCartDispatcher.js';
 import {
   loadUnifiedEngineeringAndWorkbenchState,
-  bindAtomicPartTrayButtons,
 } from './verticalStateAndCtaSyncBridge.js';
 import { MARCY_STANDARD_RINGS } from './tribologyAndCompatibilityEngine.js';
 import { buildMetrologyViewModel, projectViewModelToDom } from './instrumentViewModels.js';
@@ -29,7 +29,6 @@ export function initHarmonicJrpWindowAndPairCard(
 ) {
   if (!root || typeof root.querySelectorAll !== 'function') return null;
   const isEn = String(lang).toLowerCase() === 'en';
-  bindAtomicPartTrayButtons(root);
 
   const cards = Array.from(root.querySelectorAll('[data-jrp-window-card]'));
   if (cards.length === 0) return null;
@@ -118,7 +117,7 @@ export function initHarmonicJrpWindowAndPairCard(
           const series = getP('data-pair-series', 'pairSeries', '6x4');
           const material = getP('data-pair-material', 'pairMaterial', 'A05');
 
-          addTrayItem({
+          addToRequisition({
             id: pSku,
             skuId: pSku,
             atomicCode: pSku,
@@ -130,8 +129,8 @@ export function initHarmonicJrpWindowAndPairCard(
             criticalityMode: activeCrit === 'paro_planta' ? 'PARO_DE_LINEA' : 'NORMAL',
             qty: 1,
             source: 'jrp_coupled_pair',
-          });
-          addTrayItem({
+          }, { openDrawer: false });
+          addToRequisition({
             id: sSku,
             skuId: sSku,
             atomicCode: sSku,
@@ -143,7 +142,7 @@ export function initHarmonicJrpWindowAndPairCard(
             criticalityMode: activeCrit === 'paro_planta' ? 'PARO_DE_LINEA' : 'NORMAL',
             qty: 1,
             source: 'jrp_coupled_pair',
-          });
+          }, { openDrawer: true });
           pairBtn.textContent = isEn ? 'Synchronized Pair Added' : 'Par Casado Agregado';
         });
       }
@@ -166,7 +165,6 @@ export function projectProcessControlMetrologyInvariants(
 ) {
   if (!root || typeof root.querySelector !== 'function') return null;
   const isEn = String(lang).toLowerCase() === 'en';
-  bindAtomicPartTrayButtons(root);
 
   const marcy = snapshot.marcy || null;
   const gy = snapshot.gy || null;

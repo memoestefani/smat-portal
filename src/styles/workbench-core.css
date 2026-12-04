@@ -1440,4 +1440,41 @@
       font-size: 0.68rem;
     }
   }
+
+  .smat-sf-grid .catalog-sku-slot,
+  .smat-sf-grid .smat-sf-card {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 360px;
+  }
+
+  @media (max-width: 767px) {
+    .smat-vertical-shelf-1row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.65rem;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+    }
+
+    .smat-vertical-shelf-1row > .smat-sf-card {
+      flex: 0 0 228px;
+      scroll-snap-align: start;
+    }
+
+    .smat-vertical-shelf-1row > .smat-sf-card.is-compact .smat-sf-photo {
+      height: 112px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .smat-bombeo-main {
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+    }
+
+    .smat-bombeo-main .smat-mb-md {
+      margin-bottom: 0.45rem;
+    }
+  }
 }

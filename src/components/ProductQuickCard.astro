@@ -1,5 +1,4 @@
 ---
-import TechnicalDiagrams from './TechnicalDiagrams.astro';
 import { formatImageOriginLabel } from '../scripts/variantConstraintEngine.js';
 
 interface GeometricTriplet {
@@ -123,30 +122,9 @@ const triplet = sku.geometric_triplet_mm || {
         />
       </div>
     ))}
-
-    <!-- Diagrama técnico 2D -->
-    <div data-qcard-panel="cad" class="smat-qcard-panel hidden" hidden>
-      <div class="smat-qcard-diagram-wrap">
-        <TechnicalDiagrams diagram={sku.diagram_id} lang={lang} showXrayOverlay={false} showXrayLegend={false} />
-      </div>
-    </div>
-
-    <!-- Escala cotidiana 0.76 mm y desgaste 5:5:4 -->
-    <div data-qcard-panel="xray" class="smat-qcard-panel hidden" hidden>
-      <div class="smat-qcard-scale-box" data-xray-overlay-legend={sku.id} data-diagram-id={sku.diagram_id}>
-        <strong class="smat-qcard-scale-title">
-          {isEs ? 'Cotejo Geométrico Drop-In 1:1' : '1:1 Drop-In Dimensional Verification'}
-        </strong>
-        <p>{isEs ? triplet.label_es : triplet.label_en} ({triplet.tolerance_std || 'ISO 2768-m'})</p>
-        <p>
-          <strong>{isEs ? 'Escala 0.76 mm:' : '0.76 mm Scale:'}</strong>{' '}
-          {isEs ? sku.everyday_scale_es : sku.everyday_scale_en}
-        </p>
-      </div>
-    </div>
   </div>
 
-  <!-- Galería multiángulo siempre visible (3 miniaturas) + planos técnicos en drawer opt-in (D07-V16 / Cowan <= 8.5) -->
+  <!-- Galería multiángulo siempre visible (3 miniaturas >=48px; CAD 2D reubicado debajo del Buy Box en B1) -->
   <div class="smat-qcard-gallery-bar" data-qcard-gallery-bar>
     <div class="smat-qcard-header">
       <div class="smat-qcard-tablist smat-qcard-thumbs-row smat-qcard-thumbs-photos" role="tablist" aria-label={isEs ? 'Galería fotográfica del producto' : 'Product photo gallery'}>
@@ -196,37 +174,6 @@ const triplet = sku.geometric_triplet_mm || {
           {formatImageOriginLabel((sku as any).image_origin || 'referencia_tecnica', lang, (sku as any).human_verified_by || 'pendiente_don_guillermo')}
         </span>
     </div>
-
-    <details class="smat-qcard-tech-details">
-      <summary class="smat-qcard-tech-summary">
-        <span>{isEs ? 'Ver diagrama CAD 2D y medidas A·B·C' : 'View 2D CAD & A·B·C dimensions'}</span>
-        <span>▾</span>
-      </summary>
-      <div class="smat-qcard-tech-pills" role="tablist" aria-label={isEs ? 'Vistas técnicas' : 'Technical views'}>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-qcard-tab="cad"
-          aria-label={isEs ? 'Diagrama técnico' : 'Technical Diagram'}
-          title={isEs ? 'Diagrama técnico 2D' : '2D Technical Diagram'}
-          class="qcard-tab-btn smat-qcard-tech-pill"
-        >
-          <span>{isEs ? 'CAD 2D' : '2D CAD'}</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-qcard-tab="xray"
-          aria-label={isEs ? 'Medidas A-B-C' : 'Dimensions A-B-C'}
-          title={isEs ? 'Medidas A-B-C y tolerancia' : 'A-B-C Dimensions & Tolerance'}
-          class="qcard-tab-btn smat-qcard-tech-pill"
-        >
-          <span>{isEs ? 'A·B·C' : 'A·B·C'}</span>
-        </button>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -278,7 +225,7 @@ const triplet = sku.geometric_triplet_mm || {
   .smat-qcard-tech-summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.74rem; font-weight: 700; color: #7c2d12; list-style: none; }
   .smat-qcard-tech-summary::-webkit-details-marker { display: none; }
   .smat-qcard-tech-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.2rem 0 0.45rem; }
-  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 220px; aspect-ratio: 4 / 3; } .smat-qcard-header { padding: 0.22rem 0.45rem; gap: 0.28rem; } }
+  @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { min-height: 150px; max-height: 168px; aspect-ratio: 4 / 3; } .smat-qcard-header { padding: 0.2rem 0.45rem; gap: 0.28rem; } }
   @media print { .smat-qcard-panel[data-qcard-panel="cad"] { display: block !important; } }
   .smat-qcard-footer { padding: 0.8rem 0.95rem; background: #ffffff; }
   .smat-qcard-footer-row { display: flex; flex-direction: column; gap: 0.7rem; }

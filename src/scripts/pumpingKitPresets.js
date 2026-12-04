@@ -15,6 +15,8 @@ const CANONICAL_WETKIT_SKU = 'SMAT-PUMP-WETKIT-554';
  * @param {string} quoteBase
  */
 export function getPumping554MaterialKits(quoteBase) {
+  const isEn = String(quoteBase || '').startsWith('/en/');
+  const wetkitSlug = isEn ? '/en/products/slurry-pump-554-wet-end-lot/' : '/productos/lote-humedo-554-bomba-ah/';
   return [
     {
       badgeEs: 'ALTO CROMO Cr27% • ≥650 HB',
@@ -25,9 +27,9 @@ export function getPumping554MaterialKits(quoteBase) {
       partsEn: 'Monolithic Volute + 5-Vane Impeller + Throatbush + FPL Insert.',
       envEs: 'Impacto grueso d₅₀ > 6 mm, u₂ ≤ 32 m/s, pH 4.0–12.0.',
       envEn: 'Coarse impact d₅₀ > 6 mm, u₂ ≤ 32 m/s, pH 4.0–12.0.',
-      href: `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=lote_554&material=alto_cromo_cr27&estacion=S4#rfq`,
-      ctaEs: 'Cotizar Kit Alto Cromo →',
-      ctaEn: 'Quote High Chrome Kit →',
+      href: `${wetkitSlug}?mat=A05`,
+      ctaEs: 'Ver Kit Alto Cromo →',
+      ctaEn: 'View High Chrome Kit →',
       sku: CANONICAL_WETKIT_SKU,
       variantCode: 'A05',
       code: 'LOTE-554-A05',
@@ -45,9 +47,9 @@ export function getPumping554MaterialKits(quoteBase) {
       partsEn: 'Cover Plate Liner (CPL) + Frame Plate Liner (FPL) + Impeller + Throatbush.',
       envEs: 'Pulpa fina d₅₀ ≤ 5 mm, u₂ ≤ 27.5 m/s, pH 1.5–11.0.',
       envEn: 'Fine slurry d₅₀ ≤ 5 mm, u₂ ≤ 27.5 m/s, pH 1.5–11.0.',
-      href: `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=lote_554&material=hule_natural&estacion=S4#rfq`,
-      ctaEs: 'Cotizar Kit Hule Natural →',
-      ctaEn: 'Quote Natural Rubber Kit →',
+      href: `${wetkitSlug}?mat=R55`,
+      ctaEs: 'Ver Kit Hule Natural →',
+      ctaEn: 'View Natural Rubber Kit →',
       sku: CANONICAL_WETKIT_SKU,
       variantCode: 'R55',
       code: 'LOTE-554-R55',
@@ -65,9 +67,9 @@ export function getPumping554MaterialKits(quoteBase) {
       partsEn: 'Polyurethane CPL + FPL Liners + PU Impeller + PU Throatbush.',
       envEs: 'Partícula angular d₅₀ ≤ 8 mm, resistente a reactivos, aceites y espumas.',
       envEn: 'Sharp particles d₅₀ ≤ 8 mm, reagent, oil, and froth resistance.',
-      href: `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=lote_554&material=poliuretano&estacion=S4#rfq`,
-      ctaEs: 'Cotizar Kit Poliuretano →',
-      ctaEn: 'Quote Polyurethane Kit →',
+      href: `${wetkitSlug}?mat=U01`,
+      ctaEs: 'Ver Kit Poliuretano →',
+      ctaEn: 'View Polyurethane Kit →',
       sku: CANONICAL_WETKIT_SKU,
       variantCode: 'U01',
       code: 'LOTE-554-U01',
@@ -85,9 +87,9 @@ export function getPumping554MaterialKits(quoteBase) {
       partsEn: 'SiC Composite Volute + SiC Throatbush + Cr27/SiC Impeller.',
       envEs: 'Sílice severa d₈₀ ≤ 800 µm, u₂ ≤ 28.0 m/s, tenacidad 4.1 MPa·√m, pH 1.0–13.5.',
       envEn: 'Severe silica d₈₀ ≤ 800 µm, u₂ ≤ 28.0 m/s, toughness 4.1 MPa·√m, pH 1.0–13.5.',
-      href: `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=lote_554&material=ceramica_sic&estacion=S4#rfq`,
-      ctaEs: 'Cotizar Kit Cerámica SiC →',
-      ctaEn: 'Quote SiC Ceramic Kit →',
+      href: `${wetkitSlug}?mat=SiC`,
+      ctaEs: 'Ver Kit Cerámica SiC →',
+      ctaEn: 'View SiC Ceramic Kit →',
       sku: CANONICAL_WETKIT_SKU,
       variantCode: 'SiC',
       code: 'LOTE-554-SIC',
@@ -105,9 +107,9 @@ export function getPumping554MaterialKits(quoteBase) {
       partsEn: '27% High Chrome Closed Impeller (A05 ≥650 HB) + Split R55 Natural Rubber Liners FPL/CPL.',
       envEs: 'Alimentación mixta a ciclones d₈₀ = 150–400 µm, u₂ ≤ 24.5 m/s, -28% masa.',
       envEn: 'Mixed cyclone feed d₈₀ = 150–400 µm, u₂ ≤ 24.5 m/s, -28% mass reduction.',
-      href: `${quoteBase}?circuito=bombeo&equipo=bombeo_hule_cromo&pieza=lote_554&material=hibrido_a05_r55&estacion=S3#rfq`,
-      ctaEs: 'Cotizar Kit Híbrido A05+R55 →',
-      ctaEn: 'Quote Hybrid A05+R55 Kit →',
+      href: `${wetkitSlug}?mat=HYBRID`,
+      ctaEs: 'Ver Kit Híbrido A05+R55 →',
+      ctaEn: 'View Hybrid A05+R55 Kit →',
       sku: CANONICAL_WETKIT_SKU,
       variantCode: 'HYBRID',
       code: 'LOTE-554-HYB',
@@ -122,9 +124,9 @@ export function getPumping554MaterialKits(quoteBase) {
 /**
  * Devuelve tarjetas de subconjuntos de bombas para lodos.
  * @param {boolean} isEs
- * @param {string} quoteBase
+ * @param {string} _quoteBase
  */
-function getPumpingSubsystems(isEs, quoteBase) {
+function getPumpingSubsystems(isEs, _quoteBase) {
   return [
     {
       titleEs: 'Bombas Completas para Lodos',
@@ -138,7 +140,7 @@ function getPumpingSubsystems(isEs, quoteBase) {
       specHref: '#bombeo-asistente',
       specCtaEs: 'Ver Diagrama y Ficha',
       specCtaEn: 'View Diagram & Specs',
-      quoteHref: `${quoteBase}?circuito=bombeo&equipo=skid_bomba#rfq`,
+      quoteHref: isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/',
     },
     {
       titleEs: 'Cartucho de Rodamientos / Soporte',
@@ -152,7 +154,7 @@ function getPumpingSubsystems(isEs, quoteBase) {
       specHref: isEs ? '/productos/cartucho-rodamientos-005m/' : '/en/products/bearing-assembly-cartridge-005m/',
       specCtaEs: 'Ver Cartucho de Rodamientos',
       specCtaEn: 'View Bearing Assembly',
-      quoteHref: `${quoteBase}?circuito=bombeo&equipo=soporte&estacion=S1#rfq`,
+      quoteHref: isEs ? '/productos/cartucho-rodamientos-005m/' : '/en/products/bearing-assembly-cartridge-005m/',
     },
     {
       titleEs: 'Impulsor (Impeller)',
@@ -166,7 +168,7 @@ function getPumpingSubsystems(isEs, quoteBase) {
       specHref: isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/',
       specCtaEs: 'Características del Impulsor',
       specCtaEn: 'Impeller Characteristics',
-      quoteHref: `${quoteBase}?circuito=bombeo&equipo=impulsor&estacion=S3#rfq`,
+      quoteHref: isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/',
     },
     {
       titleEs: 'Revestimientos de Voluta y Cuello de Succión',
@@ -180,7 +182,7 @@ function getPumpingSubsystems(isEs, quoteBase) {
       specHref: isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/',
       specCtaEs: 'Ver Piezas y Lotes',
       specCtaEn: 'View Parts & Lots',
-      quoteHref: `${quoteBase}?circuito=bombeo&equipo=revestimientos&estacion=S4#rfq`,
+      quoteHref: isEs ? '/productos/lainas-succion-y-platos-ah/' : '/en/products/throatbush-and-frame-plate-liners/',
     },
     {
       titleEs: 'Expulsor Centrífugo y Prensaestopa',
@@ -194,7 +196,7 @@ function getPumpingSubsystems(isEs, quoteBase) {
       specHref: isEs ? '/productos/kit-sellado-seco-expeller-ah/' : '/en/products/expeller-centrifugal-dry-seal-kit/',
       specCtaEs: 'Ver Conjunto de Sellado',
       specCtaEn: 'View Sealing Assembly',
-      quoteHref: `${quoteBase}?circuito=bombeo&equipo=sello&estacion=S2#rfq`,
+      quoteHref: isEs ? '/productos/kit-sellado-seco-expeller-ah/' : '/en/products/expeller-centrifugal-dry-seal-kit/',
     },
   ];
 }

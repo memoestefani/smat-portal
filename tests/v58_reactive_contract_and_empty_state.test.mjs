@@ -93,9 +93,11 @@ test('V58-G1: Zero Phantom DOM IDs across scripts vs components & live #wb-jrp-d
   }
 
   const qwSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
   const bindingsSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/wizardEventBindings.js'), 'utf8');
-  assert.ok(qwSrc.includes('id="wb-jrp-daily-hours"'));
-  assert.ok(bindingsSrc.includes('wb-jrp-daily-hours'));
+  assert.ok(jrpCoreSrc.includes('id="wb-jrp-daily-hours"'));
+  assert.equal(qwSrc.includes('id="wb-jrp-daily-hours"'), false, 'V23 D06: JRP no debe duplicarse en QuoteWizard');
+  assert.equal(bindingsSrc.includes('wb-jrp-daily-hours'), false);
 });
 
 test('V58-G2: Native InstrumentShell visual order (no Flexbox order:) & preserved SI typography', () => {

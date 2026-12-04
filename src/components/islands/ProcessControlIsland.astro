@@ -150,7 +150,6 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
   import { saveEngineeringContextSnapshot } from '../../scripts/rfqSessionStore.js';
   import { projectProcessControlMetrologyInvariants } from '../../scripts/catalogDropInAndJrpProjector.js';
   import {
-    bindAtomicPartTrayButtons,
     bindCalculatedKitToTrayButtons,
     loadUnifiedEngineeringAndWorkbenchState,
   } from '../../scripts/verticalStateAndCtaSyncBridge.js';
@@ -323,7 +322,6 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
         if (p80Input && Number.isFinite(fP80) && fP80 >= 25 && fP80 <= 2000) p80Input.value = String(fP80);
       }
 
-      bindAtomicPartTrayButtons(standaloneRoot);
       bindCalculatedKitToTrayButtons(standaloneRoot, lang);
       stationTabs.forEach((tab) => {
         tab.addEventListener('click', () => activateStation(tab.getAttribute('data-met-station-tab') || '1'));
