@@ -12,34 +12,6 @@
 import { formatScientificUnit } from './i18nDomainLabels.js';
 
 /**
- * Proyecta el resultado de `parseBomPasteInput` exponiendo `lineCount` y `totalUnits` (`ERG-SMAT-008/009`).
- * @param {{ matched?: any[], unmatched?: any[], totalUnits?: number, lineCount?: number }} [parsed={}]
- * @param {'es'|'en'} [lang='es']
- */
-export function buildBomPasteViewModel(parsed = {}, lang = 'es') {
-  const isEn = String(lang).toLowerCase() === 'en';
-  const matchedCount = Array.isArray(parsed.matched) ? parsed.matched.length : 0;
-  const unmatchedCount = Array.isArray(parsed.unmatched) ? parsed.unmatched.length : 0;
-  const lineCount = Number.isFinite(Number(parsed.lineCount)) ? Number(parsed.lineCount) : matchedCount + unmatchedCount;
-  const totalUnits = Number.isFinite(Number(parsed.totalUnits))
-    ? Number(parsed.totalUnits)
-    : (Array.isArray(parsed.matched) ? parsed.matched.reduce((acc, r) => acc + (Number(r?.qty) || 0), 0) : 0);
-
-  const badgeEs = `${lineCount} línea(s) detectada(s) · ${totalUnits} pieza(s) totales (${matchedCount} SKU válido(s)${unmatchedCount > 0 ? `, ${unmatchedCount} sin coincidencia` : ''})`;
-  const badgeEn = `${lineCount} line(s) detected · ${totalUnits} total unit(s) (${matchedCount} valid SKU(s)${unmatchedCount > 0 ? `, ${unmatchedCount} unmatched` : ''})`;
-
-  return {
-    lineCount,
-    totalUnits,
-    matchedCount,
-    unmatchedCount,
-    badgeEs,
-    badgeEn,
-    badgeText: isEn ? badgeEn : badgeEs,
-  };
-}
-
-/**
  * Proyecta métricas enriquecidas de selección tribológica, armado 5-5-4 y cinemática de accionamiento.
  * @param {{ optimalMaterial?: Record<string, any>, hybridEval?: Record<string, any>, assemblySeqEval?: Record<string, any>, driveEval?: Record<string, any> }} [params={}]
  * @param {'es'|'en'} [lang='es']
@@ -130,8 +102,8 @@ export function buildMetrologyViewModel(params = {}, lang = 'es') {
 }
 
 /**
- * Proyecta un ViewModel tipado (`buildTribologyAssemblyViewModel` / `buildMetrologyViewModel` /
- * `buildBomPasteViewModel`) hacia los slots declarativos `[data-vm-slot]` dentro de `root`.
+ * Proyecta un ViewModel tipado (`buildTribologyAssemblyViewModel` / `buildMetrologyViewModel`)
+ * hacia los slots declarativos `[data-vm-slot]` dentro de `root`.
  * Garantiza paridad reactiva SSR + cliente sin selectores fantasma (`D1-V58`, `ARB-SMAT-67`).
  * @param {any} root
  * @param {Record<string, any>} [vm={}]

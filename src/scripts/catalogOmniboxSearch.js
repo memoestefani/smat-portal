@@ -8,9 +8,10 @@
  * - Cero lecturas/escrituras en `localStorage`.
  */
 
-import { getQuickProductsCatalog } from './quickProductsCatalog.js';
+import { getQuickProductsCatalog, getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
 import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { loadOemHashIndex, lookupOemHashSync } from './dropInEquivalenceGuard.js';
 
 /**
  * Normaliza un texto para comparación insensible a acentos, mayúsculas y signos.
@@ -92,6 +93,7 @@ function normalizeAndValidateSynonymGroups(groups = []) {
  * @returns {Promise<Array<Record<string, any>>>}
  */
 async function loadDeferredCatalogIndex() {
+  await loadOemHashIndex();
   return getQuickProductsCatalog();
 }
 
@@ -178,6 +180,37 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
   }
 
   ranked.sort((a, b) => b.score - a.score);
+  if (ranked.length === 0) {
+    const oemMatch = lookupOemHashSync(query);
+    if (oemMatch && oemMatch.matched && oemMatch.skuId) {
+      const targetSku = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(oemMatch.skuId));
+      if (targetSku) {
+        const href = isEn ? `/en/products/${targetSku.slug_en}/` : `/productos/${targetSku.slug_es}/`;
+        const sizeParam = oemMatch.size ? `?serie=${encodeURIComponent(oemMatch.size)}&mat=${encodeURIComponent(oemMatch.material)}` : '';
+        const activeTitle = isEn ? targetSku.title_en : targetSku.title_es;
+        const isFixedUnit = targetSku.purchase_mode === 'fixed_unit';
+        ranked.push({
+          kind: 'sku',
+          code: targetSku.id,
+          title: activeTitle,
+          titleEs: targetSku.title_es,
+          titleEn: targetSku.title_en,
+          href: `${href}${sizeParam}`,
+          thumbSrc: String(targetSku.photo_webp || `/images/productos/${targetSku.slug_es}.webp`),
+          subtitle: isEn
+            ? `Direct cross-match (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`
+            : `Equivalencia directa (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`,
+          materialCode: oemMatch.material || targetSku.default_material || 'A05',
+          defaultSize: oemMatch.size || '',
+          stockRegime: targetSku.stock_regime || 'cotizacion_directa',
+          buyMode: isFixedUnit ? 'fixed_unit' : 'configure_on_pdp',
+          weightKg: targetSku.mass_kg || null,
+          circuit: targetSku.vertical || 'bombeo',
+          score: 88,
+        });
+      }
+    }
+  }
   return {
     items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, thumbSrc, subtitle, materialCode, defaultSize, stockRegime, buyMode, weightKg, circuit }) => ({
       kind,
@@ -222,6 +255,7 @@ function bindOmniboxInstance(opts = {}) {
   const isEn = String(lang).toLowerCase() === 'en';
   /** @type {ReturnType<typeof setTimeout> | null} */
   let debounceTimer = null;
+  let cachedLoadTriggered = false;
 
   const hideResults = () => {
     resultsBox.replaceChildren();
@@ -247,7 +281,7 @@ function bindOmniboxInstance(opts = {}) {
     if (items.length === 0) {
       const emptyEl = doc.createElement('a');
       emptyEl.className = 'home-omnibox-item';
-      emptyEl.href = `${isEn ? '/en/quote/' : '/cotizar/'}?private_code=${encodeURIComponent(q)}&privateList=1#rfq`;
+      emptyEl.href = `${isEn ? '/en/quote/?mode=list' : '/cotizar/?mode=lista'}&private_code=${encodeURIComponent(q)}#rfq`;
       const strong = doc.createElement('strong');
       strong.textContent = isEn
         ? `Quote private part code "${q}" directly in Durango →`
@@ -335,7 +369,7 @@ function bindOmniboxInstance(opts = {}) {
     const stickyPrivate = doc.createElement('a');
     stickyPrivate.className = 'home-omnibox-sticky-private';
     stickyPrivate.setAttribute('data-omnibox-sticky-private', '1');
-    stickyPrivate.href = `${isEn ? '/en/quote/' : '/cotizar/'}?privateList=1#rfq`;
+    stickyPrivate.href = isEn ? '/en/quote/?mode=list#rfq' : '/cotizar/?mode=lista#rfq';
     stickyPrivate.textContent = isEn
       ? 'Have an Excel/SAP list? Paste codes here →'
       : '¿Traes lista Excel/SAP? Pegar códigos aquí →';
@@ -346,10 +380,18 @@ function bindOmniboxInstance(opts = {}) {
   };
 
   input.addEventListener('focus', () => {
-    void loadDeferredCatalogIndex();
+    void loadDeferredCatalogIndex().then(() => {
+      if (input.value.trim()) renderResults();
+    });
   }, { once: true });
 
   input.addEventListener('input', () => {
+    if (!cachedLoadTriggered) {
+      cachedLoadTriggered = true;
+      void loadDeferredCatalogIndex().then(() => {
+        if (input.value.trim()) renderResults();
+      });
+    }
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(renderResults, 150);
   });
@@ -406,5 +448,20 @@ export function initHeaderOmniboxSearch(root = typeof document !== 'undefined' ?
     inputSelector: '#header-omnibox-input',
     resultsSelector: '#header-omnibox-results',
     formSelector: '#header-omnibox-form',
+  });
+}
+
+/**
+ * Conecta el buscador rapido OEM/SKU dentro de Etapa 01 de /cotizar/ y /en/quote/ (`D07-V28`).
+ * @param {ParentNode | Document | null} [root]
+ * @param {'es'|'en'} [lang='es']
+ */
+export function initStage1QuoteOmniboxSearch(root = typeof document !== 'undefined' ? document : null, lang = 'es') {
+  bindOmniboxInstance({
+    root,
+    lang,
+    inputSelector: '#qw-stage1-omnibox-input',
+    resultsSelector: '#qw-stage1-omnibox-results',
+    formSelector: '#qw-stage1-omnibox-form',
   });
 }

@@ -20,8 +20,6 @@ const rawAliases = isEs
   ? [...(Array.isArray(sku.search_aliases_es) ? sku.search_aliases_es : []), ...(Array.isArray(sku.aliases_es) ? sku.aliases_es : [])]
   : [...(Array.isArray(sku.aliases_en) ? sku.aliases_en : [])];
 const aliasChips = [...new Set(rawAliases.map((s) => String(s || '').trim()).filter(Boolean))].slice(0, 6);
-const sizes = Array.isArray(sku.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [];
-const materials = Array.isArray(sku.available_materials) ? sku.available_materials : [sku.default_material || 'A05'];
 
 const matchedGuide =
   guidesData.guides.find((g) =>
@@ -59,10 +57,6 @@ const coverageHref = isEs ? '/cobertura/' : '/en/coverage/';
           {aliasChips.join(' · ')}
         </p>
       )}
-      <p class="smat-pdp-knowledge-line">
-        <strong>{isEs ? 'Medidas y materiales configurables:' : 'Available frames & materials:'}</strong>{' '}
-        {sizes.length > 0 ? sizes.join(', ') : (isEs ? 'Estándar SMAT 1:1' : 'SMAT 1:1 Standard')} ({materials.join(', ')})
-      </p>
     </div>
 
     {faqItems.length > 0 && (

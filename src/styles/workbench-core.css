@@ -112,10 +112,6 @@
     align-items: start;
   }
 
-  .workbench-split[data-wb-has-items="0"] :global(.cos-actions) {
-    display: none;
-  }
-
   @media (max-width: 1200px) {
     .workbench-split {
       gap: 1.1rem;

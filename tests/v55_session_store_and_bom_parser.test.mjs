@@ -25,6 +25,7 @@ import {
   encodeRfqSharePayload,
 } from '../src/scripts/rfqShareCodec.js';
 import { parseBomPasteInput } from '../src/scripts/bomPasteParser.js';
+import { loadOemHashIndex, lookupOemHashSync } from '../src/scripts/dropInEquivalenceGuard.js';
 import {
   MINING_GROUPS_CATALOG,
   MINING_UNITS_COUNT,
@@ -268,4 +269,29 @@ test('SLICE-V25-A02..A05: resolveCatalogMassKg, tradeInMode, folio FNV-1a, valid
   assert.equal(isPendingOutboxStatus('SENT'), false);
   assert.equal(canTransition(OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.DISPATCHED), true);
   assert.equal(canTransition(OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.QUEUED), false);
+});
+
+test('SLICE-V28-A08..A10: dropInEquivalenceGuard FNV-1a cero-OEM y bomPasteParser 4x E4147 A05', async () => {
+  const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const hashJsonPath = path.join(siteRoot, 'public', 'data', 'oem_hash_lookup.json');
+  const rawHashFile = fs.readFileSync(hashJsonPath, 'utf8');
+  assert.equal(rawHashFile.includes('E4147'), false, 'INV-SMAT-SCI-34: Cero codigos OEM en texto plano');
+  assert.equal(rawHashFile.toLowerCase().includes('warman'), false, 'Cero marcas ajenas en tabla hash');
+
+  const compiledHashIdx = JSON.parse(rawHashFile);
+  assert.equal(compiledHashIdx.schema, 'oem-hash-v1');
+  assert.ok(compiledHashIdx.count >= 5000);
+
+  const hashMatch = lookupOemHashSync('E4147A05', compiledHashIdx);
+  assert.ok(hashMatch && hashMatch.matched && hashMatch.skuId);
+  assert.equal(hashMatch.digest.length, 8);
+
+  await loadOemHashIndex(compiledHashIdx);
+  const parsedMulti = parseBomPasteInput('4x E4147 A05\nF6040A05 x 2\nPIEZA-ESPECIAL-99');
+  assert.equal(parsedMulti.matched.length, 2, '4x E4147 A05 y F6040A05 x 2 deben hidratarse directo');
+  assert.equal(parsedMulti.matched[0].qty, 4);
+  assert.equal(parsedMulti.matched[0].material, 'A05');
+  assert.equal(parsedMulti.matched[1].qty, 2);
+  assert.equal(parsedMulti.unmatched.length, 1);
+  await loadOemHashIndex(null);
 });

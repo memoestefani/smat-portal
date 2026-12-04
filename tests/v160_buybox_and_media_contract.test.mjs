@@ -25,11 +25,10 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.match(astro, /data-pdp-calc-trigger/);
     assert.match(astro, /data-pdp-calc-dialog/);
     assert.match(astro, /data-pdp-condition-select/);
-    assert.match(astro, /data-pdp-bundle-select/);
+    assert.equal(astro.includes('data-pdp-bundle-select'), false, 'SLICE-V28-B01: lot_554 removido del Buy Box');
     assert.match(astro, /data-pdp-pdf-trigger/);
     assert.equal(astro.includes('data-pdp-print-trigger'), false, 'V25: PDF y Print unificados sin botón duplicado');
     assert.ok(astro.indexOf('data-pdp-condition-wrap') < astro.indexOf('smat-slug-cta-stack'), 'V25: Causalidad 1->2->3->CTA en Trade-In');
-    assert.ok(astro.indexOf('data-pdp-bundle-wrap') < astro.indexOf('smat-slug-cta-stack'), 'V25: Causalidad 1->2->3->CTA en Lote 5-5-4');
     assert.equal((astro.match(/data-pdp-mass-badge/g) || []).length, 1);
     assert.match(css, /\.smat-slug-buybox-controls\s*\{[\s\S]*flex-direction:\s*column/);
     assert.match(css, /\.smat-slug-buybox-top-row\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*96px/);

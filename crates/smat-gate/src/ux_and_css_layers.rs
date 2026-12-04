@@ -363,6 +363,22 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
     if !qw.contains("id=\"qw-private-parts-input\"") && !qw_priv.contains("id=\"qw-private-parts-input\"") {
         return Err("QuoteWizard.astro / QuotePrivateListPanel.astro debe exponer #qw-private-parts-input unificado (V27)".to_string());
     }
+    if qw.contains("id=\"wb-submit-outbox-btn\"")
+        || qw.contains("id=\"qw-cfdi-popover\"")
+        || qw.contains("data-download-vendor-vcard")
+    {
+        return Err("V28: QuoteWizard.astro no debe exponer #wb-submit-outbox-btn, #qw-cfdi-popover ni boton muerto data-download-vendor-vcard".to_string());
+    }
+    let summary_v28 = fs::read_to_string(site_root.join("src/components/CheckoutOrderSummary.astro"))
+        .map_err(|e| format!("Error leyendo CheckoutOrderSummary.astro: {}", e))?;
+    if !summary_v28.contains("id=\"cos-primary-submit-btn\"") {
+        return Err("V28: CheckoutOrderSummary.astro debe exponer el submit unico #cos-primary-submit-btn".to_string());
+    }
+    let bindings_js = fs::read_to_string(site_root.join("src/scripts/wizardEventBindings.js"))
+        .unwrap_or_default();
+    if bindings_js.contains("fastlane-bom-") {
+        return Err("V28: wizardEventBindings.js no debe conservar IDs huerfanos #fastlane-bom-*".to_string());
+    }
 
     let summary_path = site_root.join("src/components/RequisitionTraySummary.astro");
     if summary_path.exists() {

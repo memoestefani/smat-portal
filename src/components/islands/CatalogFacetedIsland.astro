@@ -5,6 +5,7 @@
  * Isla Canónica Bilingüe para /catalogo/ y /en/catalog/ (v15.0: Cero BOM, Cero Stock).
  */
 import CatalogAvenuesMatrix from '../CatalogAvenuesMatrix.astro';
+import CircuitNavigator from '../CircuitNavigator.astro';
 import rolesData from '../../../data/roles.json';
 import { buildCatalogFacetedViewModel } from '../../scripts/catalogFacetedViewModel.js';
 
@@ -81,6 +82,16 @@ const {
         </div>
       </div>
     </details>
+
+    <details class="wb-progressive-drawer smat-mt-sm" id="catalog-circuit-navigator-drawer">
+      <summary class="wb-progressive-summary">
+        <span>{isEs ? 'Mapa de circuito P&ID por etapas de planta (9 nodos)' : 'Plant P&ID circuit map by concentrator stage (9 nodes)'}</span>
+        <span>▾</span>
+      </summary>
+      <div class="smat-mt-sm">
+        <CircuitNavigator lang={lang} />
+      </div>
+    </details>
   </section>
 </div>
 
@@ -106,15 +117,22 @@ const {
 
 <style>
   @layer components {
+    .catalog-page-container,
+    .catalog-compact-head,
+    .catalog-compact-head > div {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
     .catalog-private-mobile { display: none; }
-    .catalog-private-btn { min-height: 48px; }
+    .catalog-private-btn { min-height: 48px; max-width: 100%; box-sizing: border-box; }
     @media (max-width: 768px) {
-      .smat-island-card { padding: 0.65rem 0.75rem; margin-bottom: 0.55rem; }
-      .catalog-compact-head { flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-      .verifier-title { font-size: 1.08rem; line-height: 1.25; margin: 0; white-space: normal; }
+      .smat-island-card { padding: 0.65rem 0.75rem; margin-bottom: 0.55rem; max-width: 100%; box-sizing: border-box; }
+      .catalog-compact-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 0.45rem; width: 100%; }
+      .verifier-title { font-size: 1.08rem; line-height: 1.25; margin: 0; white-space: normal; overflow-wrap: anywhere; }
       .table-subtitle { font-size: 0.84rem; margin-top: 0.25rem; }
-      .smat-chip-row { margin-top: 0.25rem; gap: 0.35rem; width: 100%; }
-      .catalog-private-btn { width: 100%; justify-content: center; }
+      .smat-chip-row { margin-top: 0.15rem; gap: 0.35rem; width: 100%; min-width: 0; }
+      .catalog-private-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
       .catalog-private-desktop { display: none; }
       .catalog-private-mobile { display: inline; }
     }

@@ -38,7 +38,7 @@ Un cambio **no se publica** si alguno falla. Las **11 compuertas comportamentale
 7. **Simetría bilingüe, cero fugas en `/en/`, `EMPTY_CART_GATE` y redirects 301:** `0` fugas ES ni enums internos crudos en `dist/en/`, `0` `FOLIO: SMAT-2026-RFQ` / `DESPACHO PRIORITARIO` en `/acuse/` vacío, y redirecciones 301 deterministas hacia `23` PDP ES/EN + `13` refacciones por código ES/EN canónicas.
 8. **NAP consistente** (Mariano Salas #114, Col. Primer Presidente, Durango, Dgo. CP 34166).
 9. **Cabeceras de seguridad** (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`) y vista imprimible del acuse (`A4`).
-10. **IDs críticos del cotizador** (`rfq`, `live-folio`, `wb-pdf-btn`, `wb-copy-btn`, `wb-submit-outbox-btn`, etc.) y payload ligero en `/cotizar/`.
+10. **IDs críticos del cotizador** (`rfq`, `live-folio`, `wb-pdf-btn`, `wb-copy-btn`, `cos-primary-submit-btn`, etc.) y payload ligero en `/cotizar/`.
 
 ### Directivas de Don Manuel (revisión de campo antes de publicar)
 Antes de cada publicación verifica que no reaparezcan:

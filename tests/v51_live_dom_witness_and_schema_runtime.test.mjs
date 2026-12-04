@@ -624,9 +624,11 @@ test('V53-T1 Ola C1: Único <main>, Formateo Humano, Zero Hardcodes SSR y <dialo
 
 test('V53-T2 Ola C2: Outbox Paso 3, Nivel 2 Contextual, Offline Reactivo, Dossier No Oclusivo y Sobol S1', () => {
   const wizardSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  assert.ok(wizardSrc.includes('id="wb-submit-outbox-btn"'));
+  assert.equal(wizardSrc.includes('id="wb-submit-outbox-btn"'), false);
   assert.ok(wizardSrc.includes('id="wb-outbox-status-msg"'));
   assert.ok(wizardSrc.includes('initQuoteOutboxController'));
+  const cosSrcV53 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.ok(cosSrcV53.includes('id="cos-primary-submit-btn"'));
   const outboxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/leadOutboxStateMachine.js'), 'utf8');
   assert.ok(outboxSrc.includes('enqueueIdempotentOutboxEntry'));
 

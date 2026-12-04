@@ -301,6 +301,16 @@
     color: #064e3b;
   }
 
+  .smat-slug-static-spec-inline {
+    padding: 0.3rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 0.76rem;
+    line-height: 1.25;
+    color: #0f172a;
+  }
+
   .smat-slug-mat-select {
     width: 100%;
     min-height: 48px;
@@ -545,17 +555,17 @@
 
     section.smat-slug-main .product-quick-card {
       display: grid;
-      grid-template-columns: 152px minmax(0, 1fr);
+      grid-template-columns: 124px minmax(0, 1fr);
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     section.smat-slug-main .product-quick-card .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
-      width: 152px;
-      height: 114px;
+      width: 124px;
+      height: 92px;
       aspect-ratio: 4 / 3;
-      min-height: 114px;
-      max-height: 114px;
+      min-height: 92px;
+      max-height: 92px;
     }
 
     :global(.smat-qcard-photo) {
@@ -588,12 +598,12 @@
     }
 
     .smat-slug-checkout-aside {
-      padding: 0.45rem 0.65rem;
-      gap: 0.28rem;
+      padding: 0.35rem 0.55rem;
+      gap: 0.2rem;
     }
 
     .smat-slug-aside-head {
-      padding-bottom: 0.2rem;
+      padding-bottom: 0.1rem;
       gap: 0.25rem;
       flex-wrap: wrap;
     }
@@ -611,43 +621,43 @@
     }
 
     .smat-slug-badge {
-      padding: 0.12rem 0.4rem;
-      font-size: 0.7rem;
+      padding: 0.1rem 0.38rem;
+      font-size: 0.68rem;
       white-space: normal;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .smat-slug-pdp-title {
-      font-size: 0.98rem;
-      line-height: 1.18;
+      font-size: 0.94rem;
+      line-height: 1.15;
       margin-bottom: 0;
     }
 
     .smat-slug-aside-h2 {
-      margin: 0 0 0.15rem;
-      line-height: 1.15;
-      font-size: 0.76rem;
+      margin: 0 0 0.1rem;
+      line-height: 1.12;
+      font-size: 0.74rem;
     }
 
     .smat-slug-specs-compact {
       order: 1;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.12rem;
-      padding: 0.3rem 0.5rem;
+      gap: 0.08rem;
+      padding: 0.24rem 0.45rem;
       margin: 0;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 0.72rem;
-      line-height: 1.24;
+      font-size: 0.7rem;
+      line-height: 1.2;
     }
 
     .smat-slug-buybox-controls {
       order: 2;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .smat-slug-buybox-top-row {

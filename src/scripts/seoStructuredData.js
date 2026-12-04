@@ -138,7 +138,7 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
       },
       {
         question: `How can mine procurement request pricing, lead time and CFDI 4.0 invoicing?`,
-        answer: `Select your frame and material on this sheet and click Add to Quote, or paste your internal plant part list at /en/quote/?privateList=1#rfq for coordinated dispatch across Mexico and North America.`,
+        answer: `Select your frame and material on this sheet and click Add to Quote, or paste your internal plant part list at /en/quote/?mode=list#rfq for coordinated dispatch across Mexico and North America.`,
       },
     ];
   }
@@ -154,7 +154,7 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
     },
     {
       question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,
-      answer: `Elige medida y material en esta ficha para agregar a tu lista, o pega tus códigos internos en /cotizar/?privateList=1#rfq para atención directa por ingeniería o WhatsApp.`,
+      answer: `Elige medida y material en esta ficha para agregar a tu lista, o pega tus códigos internos en /cotizar/?mode=lista#rfq para atención directa por ingeniería o WhatsApp.`,
     },
   ];
 }

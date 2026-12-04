@@ -105,7 +105,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.ok(buildWhatsappOrderUrl(payload).startsWith('https://wa.me/526183670664?text='));
 
     const traySrc = readSiteFile('src/components/QuickOrderTray.astro');
-    assert.ok(traySrc.includes('?privateList=1#rfq'));
+    assert.ok(traySrc.includes('?mode=lista#rfq'));
     assert.ok(traySrc.includes('smat-qtray-share-btn'), 'Bandeja rápida debe exponer Compartir enlace a Compras');
     assert.ok(traySrc.includes('smat-qtray-continue-btn'), 'Bandeja rápida debe permitir Seguir agregando');
 

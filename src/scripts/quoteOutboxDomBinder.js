@@ -371,7 +371,7 @@ export function initQuoteOutboxController(
     });
   }
 
-  const outboxBtn = doc.getElementById('wb-submit-outbox-btn');
+  const outboxBtn = doc.getElementById('cos-primary-submit-btn') || doc.getElementById('wb-submit-outbox-btn');
   if (outboxBtn && outboxBtn.getAttribute('data-outbox-bound') !== '1') {
     outboxBtn.setAttribute('data-outbox-bound', '1');
     outboxBtn.addEventListener('click', (ev) => {

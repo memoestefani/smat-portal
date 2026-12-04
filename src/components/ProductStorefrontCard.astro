@@ -25,10 +25,14 @@ const matsCount = Array.isArray(sku?.variant_matrix?.materials)
   : (Array.isArray(sku?.available_materials) ? sku.available_materials.length : 1);
 const ctaTextNoArrow = storefrontAction.label.replace(/\s*→\s*$/, '');
 const hasTrailingArrow = /→\s*$/.test(storefrontAction.label);
+const tripletSummary = (sku?.geometric_triplet_mm?.a_id_mm && sku?.geometric_triplet_mm?.b_od_mm)
+  ? `${sku.geometric_triplet_mm.a_id_mm}×${sku.geometric_triplet_mm.b_od_mm} mm`
+  : '';
 const variantMicroLabel = [
   sizesCount > 1 ? `${sizesCount} ${isEs ? 'tallas' : 'sizes'}` : '',
   matsCount > 1 ? `${matsCount} ${isEs ? 'materiales' : 'materials'}` : '',
-].filter(Boolean).join(' · ');
+  tripletSummary,
+].filter(Boolean).slice(0, 2).join(' · ');
 const massText = sku.mass_kg
   ? (sku.mass_is_estimate
       ? (isEs ? `Desde ${sku.mass_kg} kg` : `From ${sku.mass_kg} kg`)
@@ -73,7 +77,11 @@ const massText = sku.mass_kg
     </div>
 
     <h3 class="smat-sf-title">
-      <a href={detailHref} class="smat-sf-title-link">{title}</a>
+      {compact ? (
+        <span>{title}</span>
+      ) : (
+        <a href={detailHref} class="smat-sf-title-link">{title}</a>
+      )}
     </h3>
 
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}

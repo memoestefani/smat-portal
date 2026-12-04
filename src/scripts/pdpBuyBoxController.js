@@ -104,10 +104,9 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     winEl.insertAdjacentText('afterend', ' · ');
   }
 
-    const sizeSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-size-select]'));
+  const sizeSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-size-select]'));
   const matSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-mat-select]'));
   const qtyInput = /** @type {HTMLInputElement | null} */ (root.querySelector('#slug-qty-input'));
-  const bundleSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-pdp-bundle-select]'));
   const conditionSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-pdp-condition-select]'));
   const trayBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-slug-add-to-tray]'));
   const originalSkuId = trayBtn?.getAttribute('data-quick-tray-add') || familyId;
@@ -233,36 +232,22 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       activateSlideForSrc(proj.imageSrc);
     }
 
-    const isLot554 = bundleSelect?.value === 'lot_554';
-    const effectiveMassKg = isLot554 ? Math.max(245, Number(proj.massKg || 0)) : proj.massKg;
-    const numericMass = effectiveMassKg === null ? '' : String(effectiveMassKg);
-    if (econAnchorEl) {
-      if (isLot554) {
-        econAnchorEl.textContent = lang === 'en'
-          ? `5-5-4 Lot active (~${numericMass} kg pallet · LTL/Crane freight)`
-          : `Lote 5-5-4 activo (~${numericMass} kg · tarima/grúa)`;
-      } else if (baseEconAnchorText) {
-        econAnchorEl.textContent = baseEconAnchorText;
-      }
+    const numericMass = proj.massKg === null ? '' : String(proj.massKg);
+    if (econAnchorEl && baseEconAnchorText) {
+      econAnchorEl.textContent = baseEconAnchorText;
     }
     if (massBadge) {
-      massBadge.textContent = isLot554
-        ? `${lang === 'en' ? 'Weight' : 'Peso'}: ~${numericMass} kg`
-        : `${lang === 'en' ? 'Weight' : 'Peso'}: ${proj.massDisplay}`;
+      massBadge.textContent = `${lang === 'en' ? 'Weight' : 'Peso'}: ${proj.massDisplay}`;
     }
     if (trayBtn) {
-      const targetId = isLot554 ? 'SMAT-PUMP-WETKIT-554' : originalSkuId;
-      const targetTitle = isLot554
-        ? (lang === 'en' ? `5-5-4 Wet-End Wear Lot (${proj.size} · ${mat})` : `Lote Húmedo 5-5-4 Completo (${proj.size} · ${mat})`)
-        : originalSkuTitle;
-      trayBtn.setAttribute('data-quick-tray-add', targetId);
-      trayBtn.setAttribute('data-sku-code', targetId);
-      if (targetTitle) trayBtn.setAttribute('data-sku-title', targetTitle);
-      trayBtn.setAttribute('data-sku-bundle', isLot554 ? 'lot_554' : 'single');
+      trayBtn.setAttribute('data-quick-tray-add', originalSkuId);
+      trayBtn.setAttribute('data-sku-code', originalSkuId);
+      if (originalSkuTitle) trayBtn.setAttribute('data-sku-title', originalSkuTitle);
+      trayBtn.setAttribute('data-sku-bundle', 'single');
       if (mat) trayBtn.setAttribute('data-sku-material', mat);
       trayBtn.setAttribute('data-sku-series', proj.size);
       trayBtn.setAttribute('data-sku-size', proj.size);
-      trayBtn.setAttribute('data-variant-id', `${targetId}::${proj.size}::${mat}`.toUpperCase());
+      trayBtn.setAttribute('data-variant-id', `${originalSkuId}::${proj.size}::${mat}`.toUpperCase());
       trayBtn.setAttribute('data-sku-mass', numericMass);
       trayBtn.setAttribute('data-sku-qty', String(qty));
     }
@@ -308,11 +293,6 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     qtyInput.dataset.slugBound = '1';
     qtyInput.addEventListener('input', syncControls);
     qtyInput.addEventListener('change', syncControls);
-  }
-
-  if (bundleSelect && bundleSelect.dataset.bundleBound !== '1') {
-    bundleSelect.dataset.bundleBound = '1';
-    bundleSelect.addEventListener('change', syncControls);
   }
   const coreToggle = /** @type {HTMLInputElement | null} */ (root.querySelector('#wb-core-tradein-toggle'));
   if (conditionSelect && conditionSelect.dataset.condBound !== '1') {

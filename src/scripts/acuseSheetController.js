@@ -376,19 +376,27 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const webhookBanner = document.getElementById('acuse-webhook-status');
     const webhookTextEl = document.getElementById('acuse-webhook-status-text');
     const retryOutboxBtn = document.getElementById('acuse-retry-outbox-btn');
+    const waFolioLink = document.getElementById('acuse-whatsapp-folio-link');
+    const bannerWaLink = document.getElementById('acuse-banner-wa-link');
+    const waMessage = isEn
+      ? `[SMAT-DGO] Folio ${folio}${traySummary ? ` | Items: ${traySummary}` : ''}`
+      : `[SMAT-DGO] Folio ${folio}${traySummary ? ` | Partidas: ${traySummary}` : ''}`;
+    const waPrefilledHref = `https://wa.me/526183670664?text=${encodeURIComponent(waMessage)}`;
+    if (waFolioLink) waFolioLink.setAttribute('href', waPrefilledHref);
+    if (bannerWaLink) bannerWaLink.setAttribute('href', waPrefilledHref);
     if (webhookBanner) {
       webhookBanner.setAttribute('data-webhook-state', resolvedWebhook.dataAttr);
       webhookBanner.setAttribute('data-outbox-state', resolvedWebhook.state);
       webhookBanner.setAttribute('data-acuse-state', acuseState);
       webhookBanner.classList.remove('is-webhook-blocked', 'is-webhook-sent', 'is-webhook-preview', 'is-webhook-draft');
-      webhookBanner.classList.add(resolvedWebhook.verifiedDelivery ? 'is-webhook-sent' : 'is-webhook-blocked');
+      webhookBanner.classList.add(resolvedWebhook.verifiedDelivery ? 'is-webhook-sent' : 'is-webhook-preview');
       const stateMsg = resolvedWebhook.verifiedDelivery
         ? (isEn
           ? 'Confirmed & Delivered (HTTP 200) — Request registered by Durango Engineering.'
           : 'Confirmada y Enviada (HTTP 200) — Solicitud registrada por Ingeniería Durango.')
         : (isEn
-          ? 'Offline / Local Queue — Saved on this device pending signal. Retry, WhatsApp or save PDF (A4).'
-          : 'En Cola Local / Sin Señal — Resguardada en este equipo. Reintente envío, use WhatsApp o guarde su PDF (A4).');
+          ? 'Folio generated and saved on this device — Send via direct WhatsApp or save your Official PDF (A4).'
+          : 'Folio generado y guardado en este equipo — Envíe por WhatsApp directo o guarde su PDF Oficial (A4).');
       if (webhookTextEl) webhookTextEl.textContent = stateMsg;
       else webhookBanner.textContent = stateMsg;
     }

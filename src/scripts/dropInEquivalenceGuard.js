@@ -9,7 +9,10 @@
 
 import { getQuickProductsCatalog, getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 
-const ALLOY_SUFFIX_REGEX = /(A05|A49|A51|R55|R26|R33|C21|U01|S01|SIC|PU|CR27|HVOF)$/i;
+const ALLOY_SUFFIX_REGEX = /(A05|A12|A49|A51|R55|R24|R26|R33|C21|C26|U01|S01|SIC|PU|CR27|HVOF|Q)$/i;
+
+let cachedOemHashIndex = null;
+let pendingOemHashLoad = null;
 
 /**
  * Calcula el hash FNV-1a de 32 bits en formato hexadecimal de 8 caracteres para una raíz normalizada.
@@ -201,5 +204,64 @@ export function verifyDropInEquivalence(rawInput) {
     iso7810Scale: '0.76 mm',
     geometricTripletMm: sku.geometric_triplet_mm,
     satTuple: sku.sat_tuple
+  };
+}
+
+/**
+ * Carga diferida singleton del indice compilado `/data/oem_hash_lookup.json`
+ * (acepta argumento opcional para inyeccion/limpieza en tests).
+ */
+export async function loadOemHashIndex(overrideIndex = undefined) {
+  if (overrideIndex !== undefined) {
+    cachedOemHashIndex = overrideIndex;
+    pendingOemHashLoad = null;
+    return cachedOemHashIndex;
+  }
+  if (cachedOemHashIndex) return cachedOemHashIndex;
+  if (pendingOemHashLoad) return pendingOemHashLoad;
+  if (typeof fetch !== 'function' || typeof window === 'undefined') {
+    return null;
+  }
+  pendingOemHashLoad = fetch('/data/oem_hash_lookup.json', { cache: 'force-cache' })
+    .then((res) => (res && res.ok ? res.json() : null))
+    .then((json) => {
+      if (json && json.schema === 'oem-hash-v1' && json.entries && Array.isArray(json.skus)) {
+        cachedOemHashIndex = json;
+        return cachedOemHashIndex;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      pendingOemHashLoad = null;
+    });
+  return pendingOemHashLoad;
+}
+
+/**
+ * Consulta síncrona O(1) sobre `/data/oem_hash_lookup.json` ya cargado en memoria.
+ */
+export function lookupOemHashSync(rawInput, indexOverride = cachedOemHashIndex) {
+  const indexObj = indexOverride;
+  if (!indexObj || !indexObj.entries || !Array.isArray(indexObj.skus)) return null;
+  const stage = normalizePartTokenTwoStage(rawInput);
+  if (!stage.cleaned || stage.cleaned.length < 3) return null;
+
+  const tuple = indexObj.entries[fnv1a32DropInHash(stage.cleaned)] || indexObj.entries[stage.fnv1aHash];
+  if (!Array.isArray(tuple) || tuple.length < 3) return null;
+
+  const skuId = indexObj.skus[tuple[0]];
+  if (!skuId) return null;
+  const material = stage.alloySuffix || (Array.isArray(indexObj.materials) ? indexObj.materials[tuple[1]] : '') || 'A05';
+  const size = (Array.isArray(indexObj.sizes) ? indexObj.sizes[tuple[2]] : '') || '';
+  const directHash = fnv1a32DropInHash(stage.cleaned);
+  const digest = indexObj.entries[directHash] ? directHash : stage.fnv1aHash;
+
+  return {
+    matched: true,
+    skuId,
+    material,
+    size,
+    digest,
   };
 }

@@ -8,7 +8,9 @@ import PumpingParametricTable from '../PumpingParametricTable.astro';
 import PumpAssemblyReport from '../PumpAssemblyReport.astro';
 import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
+import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import { SMAT_SUPPLY_DOORS, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -20,6 +22,7 @@ const isEs = locale === 'es';
 const showVerticalShell = mode === 'standalone';
 const areaLabel = getCanonicalPlantAreaLabel('bombeo', locale);
 const areaCatalogHref = isEs ? '/catalogo/?area=bombeo' : '/en/catalog/?area=bombeo';
+const stripSkus = showVerticalShell ? getVerticalCatalogSubset('bombeo').slice(0, 1) : [];
 ---
 
 <div data-island-standalone="pumping" data-island-mode={mode} data-lang={locale}>
@@ -58,6 +61,14 @@ const areaCatalogHref = isEs ? '/catalogo/?area=bombeo' : '/en/catalog/?area=bom
           <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="bombeo">
             {isEs ? `Ver catálogo de ${areaLabel} →` : `Browse ${areaLabel} catalog →`}
           </a>
+        </div>
+      )}
+
+      {showVerticalShell && stripSkus.length > 0 && (
+        <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="bombeo">
+          {stripSkus.map((sku) => (
+            <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+          ))}
         </div>
       )}
 

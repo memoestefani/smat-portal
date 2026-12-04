@@ -14,30 +14,8 @@
 
 import {
   generateSmatPartCode,
-  parseSmatPartCode,
   resolveMiningDistrictPreset
 } from './workbenchBus.js';
-
-/**
- * Decodifica un código institucional SMAT o código atómico universal (D3147..DAM005)
- * @param {string} codeStr
- * @param {'es' | 'en'} [lang='es']
- */
-export function decodeSmatCode(codeStr, lang = 'es') {
-  /** @type {'es' | 'en'} */
-  const safeLang = lang === 'en' ? 'en' : 'es';
-  const parsed = parseSmatPartCode(codeStr, safeLang);
-  if (!parsed || !parsed.valid) return null;
-  return {
-    circuit: parsed.circuit,
-    role: parsed.ui_role || parsed.role_id || parsed.role,
-    size: parsed.size || parsed.pipe_size || '6x4',
-    code: parsed.code || parsed.raw,
-    atomic_code: parsed.atomic_code || '',
-    atomic_label: parsed.atomic_label || '',
-    atomic_metallurgy: parsed.atomic_metallurgy || parsed.alloy || 'High Chrome A05 (27% Cr, ≥ 650 HB)'
-  };
-}
 
 /**
  * Resuelve los parámetros reológicos pre-calibrados (Cw, d80, Ss, pH, Q, altitud) para una unidad minera

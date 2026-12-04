@@ -10,7 +10,9 @@
  */
 import MetrologyLabCore from '../cores/MetrologyLabCore.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
+import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import { SMAT_SUPPLY_DOORS, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -24,6 +26,7 @@ const showVerticalShell = mode === 'standalone';
 const areaLabel = getCanonicalPlantAreaLabel('control', locale);
 const areaCatalogHref = isEs ? '/catalogo/?area=control' : '/en/catalog/?area=control';
 const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pulp-density-scale/';
+const stripSkus = showVerticalShell ? getVerticalCatalogSubset('control').slice(0, 3) : [];
 ---
 
 {showVerticalShell && (
@@ -61,6 +64,14 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
             {isEs ? 'Ver catálogo de Laboratorio →' : 'Browse Laboratory catalog →'}
           </a>
         </div>
+
+        {stripSkus.length > 0 && (
+          <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="control">
+            {stripSkus.map((sku) => (
+              <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+            ))}
+          </div>
+        )}
 
         <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion" role="region" aria-label={isEs ? 'Calculadora metrológica de laboratorio' : 'Metrology lab calculator'}>
           <div class="wb-progressive-summary">
@@ -105,7 +116,7 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
     <section class="section circuit-nav-band">
       <div class="container">
         <div class="smat-cta-row">
-          <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
             {isEs ? 'Explorar Mapa de Circuito P&ID Completo (9 Nodos) →' : 'Explore Complete Plant P&ID Map (9 Nodes) →'}
           </a>
         </div>

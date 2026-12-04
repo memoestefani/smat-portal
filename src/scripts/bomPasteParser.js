@@ -8,7 +8,7 @@
  */
 
 import { searchBilingualCatalogMatches } from './catalogOmniboxSearch.js';
-import { verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
+import { lookupOemHashSync, verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
 import { getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { parseUrlContextParams } from './urlContextAndPartCodeParser.js';
 
@@ -25,31 +25,37 @@ function parseLineTokens(line) {
 
   let codeToken = cols[0];
   let qty = 1;
+  let variantHint = '';
 
-  // Soporta formatos "4x SMAT-...", "SMAT-... x 4", "SMAT-... 4"
-  const xPrefix = line.match(/^\s*(\d+)\s*[xX*]\s*([A-Za-z0-9._\-/]+)\s*$/);
-  const xSuffix = line.match(/^\s*([A-Za-z0-9._\-/]+)\s*[xX*]\s*(\d+)\s*$/);
+  // Soporta "4x E4147 A05", "4x SMAT-...", "SMAT-... x 4", "E4147 A05 x 4" y tablas TSV/CSV
+  const xPrefix = line.match(/^\s*(\d+)\s*[xX*]\s*([A-Za-z0-9._\-/]+)(?:\s+([A-Za-z0-9._\-/]+))?(?:\s+([A-Za-z0-9._\-/]+))?\s*$/);
+  const xSuffix = line.match(/^\s*([A-Za-z0-9._\-/]+)(?:\s+([A-Za-z0-9._\-/]+))?\s*[xX*]\s*(\d+)\s*$/);
   if (xPrefix) {
     qty = Number(xPrefix[1]);
     codeToken = xPrefix[2];
+    variantHint = [xPrefix[3], xPrefix[4]].filter(Boolean).join(' ').trim();
   } else if (xSuffix) {
     codeToken = xSuffix[1];
-    qty = Number(xSuffix[2]);
+    variantHint = xSuffix[2] ? String(xSuffix[2]).trim() : '';
+    qty = Number(xSuffix[3]);
   } else if (cols.length >= 2) {
     const maybeLastQty = Number(String(cols[cols.length - 1]).replace(/[^\d]/g, ''));
     const maybeFirstQty = Number(String(cols[0]).replace(/[^\d]/g, ''));
     if (Number.isFinite(maybeLastQty) && maybeLastQty > 0 && /^\d+$/.test(cols[cols.length - 1])) {
       qty = maybeLastQty;
       codeToken = cols[0];
+      variantHint = cols.slice(1, -1).join(' ').trim();
     } else if (/^\d+$/.test(cols[0]) && Number.isFinite(maybeFirstQty) && maybeFirstQty > 0) {
       qty = maybeFirstQty;
       codeToken = cols[1];
+      variantHint = cols.slice(2).join(' ').trim();
     }
   }
 
   return {
     rawLine: line,
     codeToken: String(codeToken || '').trim(),
+    variantHint,
     qty: Math.max(1, Math.min(999, Math.round(qty || 1))),
   };
 }
@@ -84,19 +90,41 @@ export function parseBomPasteInput(rawText = '') {
       continue;
     }
 
-    const dropIn = verifyDropInEquivalence(parsed.codeToken);
-    if (dropIn?.matched && dropIn.recommendedSku) {
-      const linked = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(dropIn.recommendedSku));
+    const combinedToken = parsed.variantHint ? `${parsed.codeToken}${parsed.variantHint}` : parsed.codeToken;
+    const dropIn = verifyDropInEquivalence(combinedToken) || verifyDropInEquivalence(parsed.codeToken);
+    const dropInSkuId = dropIn?.canonicalSkuId || dropIn?.smatSkuId || '';
+    if (dropIn?.matched && dropInSkuId) {
+      const linked = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(dropInSkuId));
       matched.push({
-        skuId: dropIn.recommendedSku,
+        skuId: linked?.id || dropInSkuId,
+        atomicCode: dropIn.atomicCode || parsed.codeToken.toUpperCase(),
+        material: dropIn.alloyCode || parsed.variantHint || linked?.default_material || 'A05',
         qty: parsed.qty,
         source: 'DROP_IN_EQUIVALENCE',
-        nameEs: linked?.name_es || linked?.title_es || dropIn.partNameEs || dropIn.recommendedSku,
-        nameEn: linked?.name_en || linked?.title_en || dropIn.partNameEn || dropIn.recommendedSku,
+        nameEs: linked?.name_es || linked?.title_es || dropIn.titleEs || dropInSkuId,
+        nameEn: linked?.name_en || linked?.title_en || dropIn.titleEn || dropInSkuId,
         unitWeightKg: Number.isFinite(Number(linked?.mass_kg ?? linked?.weight_kg)) && Number(linked?.mass_kg ?? linked?.weight_kg) > 0
           ? Number(linked?.mass_kg ?? linked?.weight_kg)
           : null,
         circuit: linked?.vertical || 'bombeo',
+      });
+      continue;
+    }
+
+    const oemHashed = lookupOemHashSync(combinedToken) || lookupOemHashSync(parsed.codeToken);
+    if (oemHashed && oemHashed.matched && oemHashed.skuId) {
+      const linkedOem = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(oemHashed.skuId));
+      matched.push({
+        skuId: linkedOem?.id || oemHashed.skuId,
+        atomicCode: parsed.codeToken.toUpperCase(),
+        material: oemHashed.material || parsed.variantHint || linkedOem?.default_material || 'A05',
+        size: oemHashed.size || '',
+        qty: parsed.qty,
+        source: 'OEM_HASH_INDEX',
+        nameEs: linkedOem?.name_es || linkedOem?.title_es || oemHashed.skuId,
+        nameEn: linkedOem?.name_en || linkedOem?.title_en || oemHashed.skuId,
+        unitWeightKg: null,
+        circuit: linkedOem?.vertical || 'bombeo',
       });
       continue;
     }

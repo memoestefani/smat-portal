@@ -9,8 +9,10 @@
 import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
+import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import rolesData from '../../../data/roles.json';
 import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -30,6 +32,7 @@ const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
 const areaLabel = getCanonicalPlantAreaLabel('filtracion', locale);
 const areaCatalogHref = isEs ? '/catalogo/?area=filtracion' : '/en/catalog/?area=filtracion';
+const stripSkus = showVerticalShell ? getVerticalCatalogSubset('filtracion').slice(0, 1) : [];
 
 const filtVertical = rolesData.verticals.find((v) => v.id === 'filtracion');
 const roleIdTarget = variant === 'parts' ? 'repuestos_prensa' : 'prensa_completa';
@@ -95,6 +98,14 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
           </a>
         </div>
 
+        {stripSkus.length > 0 && (
+          <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="filtracion">
+            {stripSkus.map((sku) => (
+              <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+            ))}
+          </div>
+        )}
+
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
             <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
@@ -104,7 +115,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
                 </div>
                 <div class="smat-mt-sm">
               {variant === 'hub' ? (
-                <FiltrationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="filt-core-standalone" />
+                <FiltrationCore locale={locale} variant={variant} showVerticalActions={false} panelClass="filt-core-standalone" />
               ) : (
                 <div class="smat-core-shell filt-core-standalone">
                   <div class="smat-flex-between">
@@ -118,11 +129,11 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
                   <p class="smat-hero-sub smat-mt-sm">
                     {variant === 'parts'
                       ? (isEs
-                          ? 'Reemplazos 1:1 en placas de polipropileno virgen (800–1500 mm), telas selladas por láser y mecanismos corre-placas.'
-                          : '1:1 drop-in virgin PP chamber plates (800–1500 mm), laser-cut sealed cloths, and automatic plate-shifter chains.')
+                          ? 'Placas de polipropileno 800–1500 mm, telas selladas y corre-placas 1:1.'
+                          : '1:1 PP chamber plates (800–1500 mm), sealed cloths, and shifter chains.')
                       : (isEs
-                          ? 'Equipos de desaguado de jales secos para cumplimiento NOM-141. Para simular esfuerzo de placa y tiempo de ciclo, use el simulador maestro.'
-                          : 'Dry-stack tailings dewatering presses engineered for NOM-141 compliance. Open the master simulator to compute plate stress and cycle time.')}
+                          ? 'Desaguado NOM-141 de jales secos. Calcule esfuerzo de placa y tiempo de ciclo.'
+                          : 'Dry-stack NOM-141 dewatering presses. Compute plate stress and cycle time.')}
                   </p>
                   <div class="smat-cta-row smat-mt-sm">
                     <a href={`${filtBase}?variant=${variant}#filtracion-main-section`} class="btn btn-primary smat-tap-btn">
@@ -171,11 +182,11 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               <p>
                 {variant === 'press'
                   ? (isEs
-                      ? 'Diseñados para lograr humedades residuales del 12% al 16% con máxima recuperación de agua en circuito cerrado.'
-                      : 'Engineered to reach 12%–16% residual cake moisture with maximum closed-circuit water recovery.')
+                      ? 'Humedades residuales de 12% a 16% con alta recuperación de agua.'
+                      : 'Reaches 12%–16% residual cake moisture with closed-circuit water recovery.')
                   : (isEs
-                      ? 'Protección estructural contra flexión asimétrica (Timoshenko, σ_adm = 18 MPa) y fabricación especial bajo plano confirmado (50% anticipo).'
-                      : 'Structural sizing against asymmetric pressure differential (Timoshenko, σ_allow = 18 MPa) and custom runs under confirmed drawing (50% advance).')}
+                      ? 'Placas reforzadas (σ_adm = 18 MPa, Timoshenko) bajo plano confirmado.'
+                      : 'Reinforced plates (σ_allow = 18 MPa, Timoshenko) under confirmed drawing.')}
               </p>
 
               <table class="tech-table">

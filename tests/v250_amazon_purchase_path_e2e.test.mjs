@@ -42,9 +42,8 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
 
     const buyBoxSrc = readSiteFile('src/components/ProductBuyBox.astro');
     const condIdx = buyBoxSrc.indexOf('data-pdp-condition-wrap');
-    const bundleIdx = buyBoxSrc.indexOf('data-pdp-bundle-wrap');
     const ctaIdx = buyBoxSrc.indexOf('smat-slug-cta-stack');
-    assert.ok(condIdx > 0 && bundleIdx > 0 && ctaIdx > condIdx && ctaIdx > bundleIdx);
+    assert.ok(condIdx > 0 && ctaIdx > condIdx && buyBoxSrc.includes('data-pdp-bundle-wrap') === false);
 
     const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
     assert.ok(qwSrc.includes('<CheckoutOrderSummary'));
@@ -61,7 +60,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.equal(classifyFreightBand(resolvedMass, false), 'DEDICADO-GRUA');
 
     const buyCtrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
-    assert.equal(buyCtrlSrc.includes("isLot554 ? ''"), false, 'pdpBuyBoxController no debe vaciar masa en lot_554');
+    assert.equal(buyCtrlSrc.includes('isLot554'), false, 'SLICE-V28-B01: lot_554 removido del Buy Box de desgaste');
 
     let state = { items: [], privatePartList: ['PN-9910'] };
     state = reduceOrderState(state, {

@@ -9,8 +9,10 @@
 import FlotationCore from '../cores/FlotationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
+import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import rolesData from '../../../data/roles.json';
 import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -29,6 +31,7 @@ const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const areaLabel = getCanonicalPlantAreaLabel('flotacion', locale);
 const areaCatalogHref = isEs ? '/catalogo/?area=flotacion' : '/en/catalog/?area=flotacion';
+const stripSkus = showVerticalShell ? getVerticalCatalogSubset('flotacion').slice(0, 5) : [];
 
 const flotVertical = rolesData.verticals.find((v) => v.id === 'flotacion');
 const roleIdTarget = variant === 'mechanisms' ? 'mecanismos_flotacion' : 'celda_completa';
@@ -88,14 +91,22 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             <strong>{areaLabel}</strong>
             <p>
               {isEs
-                ? 'Mecanismos suspendidos #18 SP, #24 y #30 con rotores/estatores en poliuretano 90A o hule R55 con acople 1:1.'
-                : 'Suspended #18 SP / #24 / #30 mechanisms with 90A urethane or R55 rubber rotors/stators in 1:1 drop-in fit.'}
+                ? 'Mecanismos #18 SP, #24 y #30 con rotores 90A o hule R55 de acople 1:1.'
+                : 'Suspended #18 SP, #24 and #30 mechanisms with 90A urethane or R55 rotors.'}
             </p>
           </div>
           <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="flotacion">
             {isEs ? 'Ver catálogo de Flotación →' : 'Browse Flotation catalog →'}
           </a>
         </div>
+
+        {stripSkus.length > 0 && (
+          <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="flotacion">
+            {stripSkus.map((sku) => (
+              <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+            ))}
+          </div>
+        )}
 
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997" data-stratum-1-instrument>
@@ -119,10 +130,10 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 <p class="smat-hero-sub smat-mt-sm">
                   {variant === 'mechanisms'
                     ? (isEs
-                        ? 'Selección directa de impulsores, estatores y ejes recubiertos en poliuretano Shore 90A o hule R55 con acople 1:1.'
-                        : 'Direct selection of rotors, diffusers, and elastomer-coated shafts in 90A polyurethane or R55 rubber with 1:1 drop-in fit.')
+                        ? 'Rotores, estatores y ejes en poliuretano 90A o hule R55 con acople 1:1.'
+                        : 'Rotors, stators, and coated shafts in 90A polyurethane or R55 rubber.')
                     : (isEs
-                        ? 'Celdas y mecanismos suspendidos precalibrados sin obra civil.'
+                        ? 'Celdas y mecanismos precalibrados sin obra civil.'
                         : 'Pre-calibrated suspended cells and retrofit mechanisms.')}
                 </p>
                 <div class="smat-cta-row smat-mt-sm">
@@ -175,8 +186,8 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 <h2>{isEs ? 'Matriz de Compatibilidad Geométrica Drop-In (Rotor-Estator y Cabezales)' : 'Drop-In Dimensional Compatibility Matrix'}</h2>
                 <p class="matrix-sub">
                   {isEs
-                    ? 'Sustitución directa en bancos existentes sin modificar bridas de faldón ni centros de pernos. Conserva velocidad periférica u₂ y dispersión de gas Jg.'
-                    : 'Direct drop-in replacement without tank or bridge modification, preserving peripheral tip speed u₂ and superficial gas flux Jg.'}
+                    ? 'Sustitución 1:1 sin modificar bridas ni pernos. Conserva u₂ y dispersión Jg.'
+                    : 'Direct 1:1 drop-in fit without flange changes, keeping u₂ and gas flux Jg.'}
                 </p>
                 <div class="table-scroll">
                   <table class="spec-table">
@@ -312,7 +323,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
     {variant === 'hub' && (
       <section class="section circuit-nav-band">
         <div class="container">
-          <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
             {isEs ? 'Diagrama P&ID de Circuito y Reglas Metalúrgicas →' : 'Flotation Circuit P&ID Map & Rules →'}
           </a>
         </div>

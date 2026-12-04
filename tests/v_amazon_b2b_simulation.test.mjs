@@ -116,9 +116,14 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-specs-contact'), true)"));
     assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-3'), true)"));
     const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
-    assert.ok(qwSrc.includes('id="qw-cfdi-popover-btn"'));
-    assert.ok(qwSrc.includes('id="qw-cfdi-popover"'));
+    assert.equal(qwSrc.includes('id="qw-cfdi-popover-btn"'), false);
+    assert.equal(qwSrc.includes('id="qw-cfdi-popover"'), false);
+    assert.equal(qwSrc.includes('id="wb-submit-outbox-btn"'), false);
+    assert.ok(qwSrc.includes('id="qw-stage1-omnibox-input"'));
     assert.ok(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'));
+    const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    assert.ok(cosSrc.includes('id="cos-vendor-passport-details"'));
+    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"'));
   });
 
   it('P2-S5: CheckoutOrderSummary derecho funciona como resumen limpio sin duplicar WhatsApp ni jerga SSOT', () => {
@@ -161,10 +166,12 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(merged.qty, 2);
   });
 
-  it('P3-S9: Buy Box AH permite conmutar inline Pieza suelta vs Lote 5-5-4 y masa nunca muestra Express >30 kg', () => {
+  it('P3-S9: Buy Box AH sin lot_554 inline, lote 5-5-4 rehomado post-CTA y masa nunca muestra Express >30 kg', () => {
     const buyboxSrc = readSiteFile('src/components/ProductBuyBox.astro');
-    assert.ok(buyboxSrc.includes('data-pdp-bundle-select'));
-    assert.ok(buyboxSrc.includes('lot_554'));
+    assert.equal(buyboxSrc.includes('data-pdp-bundle-select'), false);
+    assert.equal(buyboxSrc.includes('lot_554'), false);
+    const pdpIslandSrc = readSiteFile('src/components/islands/ProductDetailIsland.astro');
+    assert.ok(pdpIslandSrc.includes('lote-humedo-554-bomba-ah'));
     const txt = formatMassFreightStatusText([{ skuId: 'SMAT-PUMP-WETKIT-554', unitWeightKg: 245, qty: 1 }], { isEs: true, mode: 'drawer' });
     assert.equal(txt.includes('express'), false);
     assert.ok(txt.includes('245 kg'));
@@ -263,7 +270,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(card.includes('smat-sf-quick-pill'), false, 'V25 B06: retirar pills interactivas redundantes de tarjetas storefront');
     assert.ok(card.includes('smat-sf-variant-micro'), 'Chip informativo pasivo se mantiene en tarjeta storefront');
     assert.equal(readSiteFile('src/components/islands/CatalogFacetedIsland.astro').includes('<footer'), false);
-    assert.ok(readSiteFile('src/pages/nosotros.astro').includes('<section class="smat-mb-md" id="catalog-circuit-navigator-drawer"'));
+    assert.ok(readSiteFile('src/components/islands/CatalogFacetedIsland.astro').includes('id="catalog-circuit-navigator-drawer"'));
+    assert.equal(readSiteFile('src/pages/nosotros.astro').includes('CircuitNavigator'), false);
   });
 
   it('P6-S18: Diagnóstico usa foto real 18sp-v2.webp y ruta obligatoria a ficha en multi-talla sin + Agregar ciego', () => {

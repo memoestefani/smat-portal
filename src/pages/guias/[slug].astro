@@ -92,18 +92,19 @@ const guideRecommendedSkus = (guide.linked_products || [])
 
     <section class="smat-guide-links-box">
       <h2>Equipos y Códigos Directos para este Circuito</h2>
-      {guideRecommendedSkus.length > 0 && (
+      {guideRecommendedSkus.length > 0 ? (
         <div class="smat-sf-grid smat-mb-md">
           {guideRecommendedSkus.map((sku) => (
             <ProductStorefrontCard sku={sku} lang="es" compact={true} />
           ))}
         </div>
+      ) : (
+        <div class="smat-guide-links-grid">
+          {guide.linked_products.map((item) => (
+            <a href={item.href_es} class="smat-guide-sku-btn">{item.label_es}</a>
+          ))}
+        </div>
       )}
-      <div class="smat-guide-links-grid">
-        {guide.linked_products.map((item) => (
-          <a href={item.href_es} class="smat-guide-sku-btn">{item.label_es}</a>
-        ))}
-      </div>
       <div class="smat-guide-actions">
         <a
           href={`https://wa.me/${waPhone}?text=${waText}`}

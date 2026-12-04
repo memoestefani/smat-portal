@@ -158,13 +158,17 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         }
     }
 
-    // 3. V27 B03-B04: Verificar que /flotacion/ enlaza a la tienda unica via barra de area (sin clonar grids data-sf-sku)
+    // 3. V28 Entrada Dual: Verificar que /flotacion/ conserva el enlace secundario al catalogo canonico sin clonar el grid entero
     let flot_html_path = dist_dir.join("flotacion/index.html");
     if flot_html_path.exists() {
         let flot_html = fs::read_to_string(&flot_html_path).unwrap_or_default();
         if !flot_html.contains("smat-vertical-anchor-bar") || !flot_html.contains("/catalogo/?area=flotacion") {
-            return Err("V27: dist/flotacion/index.html debe enlazar al catalogo canonico (/catalogo/?area=flotacion) via smat-vertical-anchor-bar".to_string());
+            return Err("V28: dist/flotacion/index.html debe conservar enlace secundario al catalogo canonico (/catalogo/?area=flotacion) via smat-vertical-anchor-bar".to_string());
         }
+    }
+    // Blindaje Anti-Luis (INV-SMAT-SCI-34): prohibido exponer tablas OEM en texto plano dentro de public/data/
+    if site_root.join("public/data/oem_lookup_clean.json").exists() {
+        return Err("V28 INV-SMAT-SCI-34: prohibido publicar oem_lookup_clean.json en texto plano; use oem_hash_lookup.json (FNV-1a)".to_string());
     }
 
     // 4. V18 Higiene visual movil PDP y bandeja limpia (sin max-height: 150px ni fallback || 15)

@@ -427,7 +427,7 @@ export function readVerticalTelemetryFromDom(root, vertical = 'bombeo') {
 }
 
 /**
- * Sincroniza la etiqueta legible del CTA `[data-add-calculated-kit]` con el cálculo vigente.
+ * Sincroniza la etiqueta legible del CTA `[data-add-calculated-kit]` y el checklist monótono de partidas.
  * @param {any} root
  * @param {string} vertical
  * @param {Record<string, any>} [telemetry]
@@ -435,11 +435,100 @@ export function readVerticalTelemetryFromDom(root, vertical = 'bombeo') {
  */
 export function syncVerticalKitButtonLabels(root, vertical, telemetry = undefined, lang = 'es') {
   if (!root || typeof root.querySelectorAll !== 'function') return null;
+  const isEn = String(lang).toLowerCase() === 'en';
   const effectiveTelemetry = telemetry || readVerticalTelemetryFromDom(root, vertical);
   const kit = resolveCalculatedKitFromState(vertical, effectiveTelemetry, lang);
+  const vKey = kit.vertical;
+  const docRef = root.ownerDocument || (typeof document !== 'undefined' ? document : null);
+
   root.querySelectorAll('[data-add-calculated-kit]').forEach((/** @type {any} */ btn) => {
-    if (btn && btn.dataset?.kitAdding !== '1') {
-      btn.textContent = kit.ctaLabel;
+    if (!btn) return;
+    const btnVert = normalizeVerticalKey(btn.getAttribute?.('data-add-calculated-kit') || vKey);
+    const activeKit = btnVert === vKey ? kit : resolveCalculatedKitFromState(btnVert, effectiveTelemetry, lang);
+
+    if (docRef && typeof docRef.createElement === 'function' && btn.parentElement) {
+      let drawer = btn.parentElement.previousElementSibling;
+      let host = drawer?.querySelector?.('[data-kit-checklist]') || null;
+      if (!drawer || !drawer.classList?.contains?.('smat-kit-check-drawer')) {
+        drawer = docRef.createElement('details');
+        drawer.className = 'wb-progressive-drawer smat-kit-check-drawer';
+        const summary = docRef.createElement('summary');
+        summary.className = 'wb-progressive-summary';
+        summary.textContent = isEn
+          ? `Customize kit parts (${activeKit.items.length}) ▾`
+          : `Personalizar partidas del kit (${activeKit.items.length}) ▾`;
+        host = docRef.createElement('ul');
+        host.className = 'smat-kit-checklist';
+        host.setAttribute('data-kit-checklist', activeKit.vertical);
+        drawer.appendChild(summary);
+        drawer.appendChild(host);
+        btn.parentElement.parentElement?.insertBefore(drawer, btn.parentElement);
+      } else {
+        const sumEl = drawer.querySelector('summary');
+        if (sumEl) {
+          sumEl.textContent = isEn
+            ? `Customize kit parts (${activeKit.items.length}) ▾`
+            : `Personalizar partidas del kit (${activeKit.items.length}) ▾`;
+        }
+      }
+      if (!host) return;
+      const checkedMap = activeKit.items.map(() => true);
+      const syncSelectedAttr = () => {
+        const selected = activeKit.items.filter((_, idx) => checkedMap[idx]);
+        if (selected.length > 0) {
+          btn.setAttribute('data-kit-skus', JSON.stringify(selected));
+          btn.disabled = false;
+        } else {
+          btn.removeAttribute('data-kit-skus');
+          btn.disabled = true;
+        }
+      };
+      const renderChecklistButtons = () => {
+        if (!drawer.open) {
+          host.replaceChildren();
+          return;
+        }
+        const listNodes = activeKit.items.map((item, idx) => {
+          const li = docRef.createElement('li');
+          li.className = 'smat-kit-check-item';
+          const checkBtn = docRef.createElement('button');
+          checkBtn.type = 'button';
+          checkBtn.className = 'smat-kit-check-btn';
+          checkBtn.setAttribute('role', 'checkbox');
+          checkBtn.setAttribute('aria-checked', checkedMap[idx] ? 'true' : 'false');
+          checkBtn.setAttribute('data-kit-item-check', item.id);
+          checkBtn.setAttribute('data-kit-idx', String(idx));
+          const massTxt = item.unitWeightKg ? `${item.unitWeightKg} kg` : (isEn ? 'mass TBD' : 'peso por confirmar');
+          const title = isEn ? item.titleEn : item.titleEs;
+          const boxMark = docRef.createElement('span');
+          boxMark.className = 'smat-kit-check-box';
+          boxMark.setAttribute('aria-hidden', 'true');
+          boxMark.textContent = checkedMap[idx] ? 'X' : '';
+          const txtSpan = docRef.createElement('span');
+          txtSpan.textContent = `${item.qty}× ${title} (${item.size} · ${item.defaultMaterial} · ${massTxt})`;
+          checkBtn.appendChild(boxMark);
+          checkBtn.appendChild(txtSpan);
+          checkBtn.addEventListener('click', () => {
+            checkedMap[idx] = !checkedMap[idx];
+            checkBtn.setAttribute('aria-checked', checkedMap[idx] ? 'true' : 'false');
+            boxMark.textContent = checkedMap[idx] ? 'X' : '';
+            syncSelectedAttr();
+          });
+          li.appendChild(checkBtn);
+          return li;
+        });
+        host.replaceChildren(...listNodes);
+      };
+      syncSelectedAttr();
+      if (drawer.dataset && drawer.dataset.kitToggleBound !== '1') {
+        drawer.dataset.kitToggleBound = '1';
+        drawer.addEventListener('toggle', renderChecklistButtons);
+      }
+      if (drawer.open) renderChecklistButtons();
+    }
+
+    if (btn.dataset?.kitAdding !== '1') {
+      btn.textContent = activeKit.ctaLabel;
     }
   });
   return kit;

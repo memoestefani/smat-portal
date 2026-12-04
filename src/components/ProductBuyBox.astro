@@ -50,7 +50,6 @@ const massLabel = hasNumericMass
   : (isEs ? 'Confirmado en cotización según diámetro' : 'Confirmed on quote by diameter');
 const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : null, lang);
 const showNioshBadge = hasNumericMass && Number(displayMass) <= 150;
-const isAhWearSku = sku.vertical === 'bombeo' && ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-LINERS-AH', 'SMAT-PUMP-TB-083'].includes(sku.id);
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
 const primaryCtaText = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
@@ -73,9 +72,7 @@ const optionStepCount = (hasSizePicker ? 1 : 0) + (hasMatPicker ? 1 : 0);
 const nextStepPrefix = optionStepCount > 0 ? `${optionStepCount + 1}. ` : '';
 const econAnchor = showTradeIn
   ? (isEs ? 'Ventaja por intercambio: -22% con casco GGG40 intacto o compra nueva' : 'Core exchange benefit: -22% with intact GGG40 core or new part')
-  : (isAhWearSku
-      ? (isEs ? 'Formato flexible: pieza individual o Lote 5-5-4 (14 pzs)' : 'Pack format: single wear part or 5-5-4 Lot (14 pcs)')
-      : avail.leadTime);
+  : avail.leadTime;
 const defaultMatOption = configOptions.find((o) => o.value === sku.default_material) || configOptions[0] || {
   value: sku.default_material || 'STD',
   label: displayHardness,
@@ -140,10 +137,11 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
         </>
       ) : (
         <>
-          <span class="smat-slug-aside-h2">
-            {isEs ? 'Material especificado:' : 'Specified material:'}
-          </span>
-          <div class="smat-slug-static-spec font-mono-tech">{defaultMatOption.fullLabel || defaultMatOption.label}</div>
+          <div class="smat-slug-static-spec-inline">
+            <span>{isEs ? 'Aleación:' : 'Alloy:'}</span>{' '}
+            <strong class="font-mono-tech">{defaultMatOption.label}</strong>
+            <span> · {avail.leadTime}</span>
+          </div>
           <input type="hidden" id="slug-mat-select" data-slug-mat-select value={defaultMatOption.value} />
         </>
       )}
@@ -161,22 +159,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
           </option>
           <option value="new">
             {isEs ? 'Pieza nueva directa' : 'New direct part'}
-          </option>
-        </select>
-      </div>
-    )}
-
-    {isAhWearSku && (
-      <div class="smat-slug-buybox-mat-wrap" data-pdp-bundle-wrap>
-        <label for="slug-bundle-select" class="smat-slug-aside-h2">
-          {nextStepPrefix}{isEs ? 'Modalidad de surtido:' : 'Pack Format:'}
-        </label>
-        <select id="slug-bundle-select" data-pdp-bundle-select class="wb-select smat-slug-mat-select">
-          <option value="single" selected>
-            {isEs ? 'Pieza suelta (1 pz)' : 'Single part (1 pc)'}
-          </option>
-          <option value="lot_554">
-            {isEs ? 'Lote 5-5-4 (14 pzs)' : '5-5-4 Lot (14 pcs)'}
           </option>
         </select>
       </div>

@@ -10,8 +10,8 @@ interface Props {
 
 const { item, idx, lang = 'es', primarySku } = Astro.props;
 const isEs = lang === 'es';
-const primaryPhoto = item?.media_kind === 'technical_diagram' ? '' : (item?.photo_webp || primarySku?.photo_webp || '');
-const showTechDiagram = item?.media_kind === 'technical_diagram' && !primaryPhoto;
+const primaryPhoto = item?.photo_webp || primarySku?.photo_webp || '';
+const showTechDiagram = !primaryPhoto;
 const primaryHref = primarySku
   ? isEs
     ? `/productos/${primarySku.slug_es}/`
@@ -88,31 +88,12 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
   <p class="diag-symptom-lead">{isEs ? item.symptom_es : item.symptom_en}</p>
 
   <div class="diag-actions-direct">
-    <div class="diag-threshold-strip" data-diag-threshold={item.threshold} data-station-id={item.stationIdLabel}>
-      <span class="diag-station-chip">{humanCircuit}</span>
-      <span class="diag-threshold-chip">{isEs ? 'Umbral Físico:' : 'Physical Threshold:'} {item.threshold}</span>
-      <span class="diag-station-chip" data-diag-material={item.recommendedMaterial}>
-        {isEs ? 'Aleación:' : 'Alloy:'} {formatMaterialHumanLabel(item.recommendedMaterial, lang)}
-      </span>
-    </div>
-
-    <div class="diag-body">
-      <div class="diag-field">
-        <span class="field-label">{isEs ? 'Causa Raíz:' : 'Root Cause:'}</span>
-        <p class="field-text">{isEs ? item.root_cause_es : item.root_cause_en}</p>
-      </div>
-
-      <div class="diag-field solution-field">
-        <span class="field-label">{isEs ? 'Qué pieza poner y qué revisar en la bomba:' : 'Action & Recommended Replacement Part:'}</span>
-        <p class="field-text highlight">{isEs ? item.recommended_action_es : item.recommended_action_en}</p>
-      </div>
-    </div>
-
     {primarySku ? (
       <div class="smat-diag-buy-strip smat-diag-buy-strip--compact">
         <div class="smat-diag-buy-meta">
           <strong>{primarySku.id}</strong>
           <span>{isEs ? (primarySku.short_title_es || primarySku.title_es) : (primarySku.short_title_en || primarySku.title_en)}</span>
+          <small class="font-mono-tech">{defaultDiagSize ? `${defaultDiagSize} · ${formatMaterialHumanLabel(diagMat, lang)}` : formatMaterialHumanLabel(diagMat, lang)}</small>
         </div>
         {isMultiSize ? (
           <div class="smat-cta-row diag-direct-add-row">
@@ -185,6 +166,34 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
         </a>
       </div>
     )}
+
+    <details class="wb-progressive-drawer diag-details-drawer">
+      <summary class="wb-progressive-summary">
+        <span>{isEs ? 'Ver causa raíz, umbral y acción en planta' : 'View root cause, threshold & action'}</span>
+        <span>▾</span>
+      </summary>
+      <div class="smat-mt-sm">
+        <div class="diag-threshold-strip" data-diag-threshold={item.threshold} data-station-id={item.stationIdLabel}>
+          <span class="diag-station-chip">{humanCircuit}</span>
+          <span class="diag-threshold-chip">{isEs ? 'Umbral Físico:' : 'Physical Threshold:'} {item.threshold}</span>
+          <span class="diag-station-chip" data-diag-material={item.recommendedMaterial}>
+            {isEs ? 'Aleación:' : 'Alloy:'} {formatMaterialHumanLabel(item.recommendedMaterial, lang)}
+          </span>
+        </div>
+
+        <div class="diag-body">
+          <div class="diag-field">
+            <span class="field-label">{isEs ? 'Causa Raíz:' : 'Root Cause:'}</span>
+            <p class="field-text">{isEs ? item.root_cause_es : item.root_cause_en}</p>
+          </div>
+
+          <div class="diag-field solution-field">
+            <span class="field-label">{isEs ? 'Qué pieza poner y qué revisar en la bomba:' : 'Action & Recommended Replacement Part:'}</span>
+            <p class="field-text highlight">{isEs ? item.recommended_action_es : item.recommended_action_en}</p>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
 </article>
 

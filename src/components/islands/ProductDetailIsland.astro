@@ -108,6 +108,8 @@ const waInitialMsg = isEs
   ? `[SMAT-DGO | REF: ${refRoute}] Hola SMAT, solicito cotización y tiempo de entrega para ${title} (Medida: ${variantMatrix.default_size}, Material: ${sku.default_material}, Masa: ${waMassLabel}).`
   : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please share quote and lead time for ${title} (Size: ${variantMatrix.default_size}, Material: ${sku.default_material}, Mass: ${waMassLabel}).`;
 const showTradeIn = sku.id === 'SMAT-PUMP-BRG-005M';
+const showLot554CrossSell = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-LINERS-AH'].includes(sku.id);
+const lot554Href = isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/ah-wet-end-554-wear-lot/';
 const coupledSku = getQuickProductBySlugOrAlias(sku.coupled_pair_sku);
 const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `/en/products/${coupledSku.slug_en}/`) : catalogBase;
 const localizedVariantMatrix = {
@@ -197,7 +199,7 @@ const pdpSpecPayload = {
           class="smat-slug-coupled-thumb"
         />
         <div class="smat-slug-coupled-info">
-          <span class="smat-slug-section-kicker">{isEs ? 'COMPLEMENTO RECOMENDADO EN MISMO DESPACHO' : 'RECOMMENDED COMPANION PART'}</span>
+          <span class="smat-slug-section-kicker">{isEs ? 'COMPLEMENTO HABITUAL EN CIRCUITO' : 'COMMON CIRCUIT COMPANION'}</span>
           <a href={coupledSlug} class="smat-slug-coupled-link">
             {isEs ? coupledSku.title_es : coupledSku.title_en} →
           </a>
@@ -209,6 +211,13 @@ const pdpSpecPayload = {
             {' · '}
             {isEs ? `Reorden sugerido: cada ${sku.reorder_window_days} días` : `Suggested cycle: every ${sku.reorder_window_days} days`}
           </p>
+          {showLot554CrossSell && (
+            <p class="smat-slug-coupled-note">
+              <a href={lot554Href} class="smat-slug-coupled-link">
+                {isEs ? '¿Requieres lote completo 5:5:4 (14 pzs)? Ver paquete AH →' : 'Need full 5:5:4 lot (14 pcs)? View AH wear lot →'}
+              </a>
+            </p>
+          )}
         </div>
         <button
           type="button"

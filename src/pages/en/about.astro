@@ -2,7 +2,6 @@
 // src/pages/en/about.astro
 // Decisión 6-B: Symmetrical Executive B2B Briefing on In-Country Supply Resilience & AISC Reduction
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CircuitNavigator from '../../components/CircuitNavigator.astro';
 ---
 
 <BaseLayout 
@@ -102,14 +101,10 @@ import CircuitNavigator from '../../components/CircuitNavigator.astro';
         <p>Browse our full technical catalog or submit your private part list for direct engineering quotation.</p>
         <div class="cta-actions">
           <a href="/en/catalog/" class="btn btn-primary">Explore Online Catalog →</a>
-          <a href="/en/quote/?privateList=1#rfq" class="btn btn-outline">Upload Private Part List →</a>
+          <a href="/en/quote/?mode=list#rfq" class="btn btn-outline">Upload Private Part List →</a>
           <a href="/en/warranty/" class="btn btn-secondary">1:1 Warranty &amp; Lead-Time Matrix →</a>
         </div>
       </div>
-
-      <section class="smat-mb-md" id="catalog-circuit-navigator-drawer" aria-label="Complete Plant P&ID Circuit Map">
-        <CircuitNavigator lang="en" />
-      </section>
 
       <details class="wb-progressive-drawer smat-mt-sm">
         <summary class="wb-progressive-summary">

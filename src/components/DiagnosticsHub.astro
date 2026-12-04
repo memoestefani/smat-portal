@@ -76,9 +76,9 @@ const diagnostics = diagData.diagnostics.map((item) => {
       <span class="badge badge-emergency">{isEs ? 'ASISTENTE MECÁNICO DE CAMPO' : 'FIELD MECHANIC ASSISTANT'}</span>
       <h1 class="diagnostics-title">{isEs ? 'Guía Visual de Diagnóstico de Fallas en Planta' : 'Visual Failure Diagnostics & Replacement Parts'}</h1>
       <p class="diagnostics-lead">
-        {isEs 
-          ? 'Guía práctica para superintendentes y mecánicos de mina. Identifique el síntoma físico en sus bombas, celdas o filtros para resolver la causa raíz con refacciones de alta durabilidad en Durango.'
-          : 'Practical guide for superintendents and plant mechanics. Identify physical symptoms across pumps, flotation cells, or filters to resolve root causes with high-durability spares in Durango.'}
+        {isEs
+          ? 'Identifique la falla en bombas, celdas o filtros. Elija su medida y agregue la refacción directa desde Durango.'
+          : 'Identify pump, flotation, or filter failures. Select your frame size and add Durango spare parts directly.'}
       </p>
 
       <!-- 5 píldoras one-tap de síntomas de campo -->
@@ -147,7 +147,7 @@ const diagnostics = diagData.diagnostics.map((item) => {
         <div class="diag-actions-direct">
           <div class="diag-footer">
             <a
-              href={isEs ? '/cotizar/?privateList=1&origen=diagnostico#rfq' : '/en/quote/?privateList=1&source=diagnostics#rfq'}
+              href={isEs ? '/cotizar/?mode=lista&origen=diagnostico#rfq' : '/en/quote/?mode=list&source=diagnostics#rfq'}
               class="btn btn-primary smat-buy-cta btn-sm diag-action-btn"
               data-diag-private-fallback
             >

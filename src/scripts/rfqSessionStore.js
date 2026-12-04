@@ -421,12 +421,6 @@ export function upsertSessionItem(rawItem = {}) {
   return saveRfqSession({ items: next.items, privatePartList: next.privatePartList });
 }
 
-export function removeSessionItem(skuOrLineKey = '') {
-  const current = loadRfqSession();
-  const next = reduceOrderState(current, { type: 'REMOVE_ITEM', payload: skuOrLineKey });
-  return saveRfqSession({ items: next.items, privatePartList: next.privatePartList });
-}
-
 export function clearRfqSession() {
   clearEphemeralStationTelemetry();
   return saveRfqSession({ ...createDefaultSession(), __replaceSession: true });

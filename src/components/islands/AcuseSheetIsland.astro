@@ -1,7 +1,6 @@
 ---
 import { buildAcuseViewModel } from '../../scripts/acuseSheetController.js';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
-import { SMAT_CART_LABELS } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -10,7 +9,6 @@ interface Props {
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
 const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], locale: lang });
-const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 ---
 
 <section class="ack-main" data-island-standalone="acuseSheet" data-lang={lang} data-acuse-state="EMPTY_STATE">
@@ -34,7 +32,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
           {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
         </a>
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-outline smat-nav-cta smat-tap-btn">
-          {isEs ? `Abrir ${cartLabels.headerLabel} →` : `Open ${cartLabels.headerLabel} →`}
+          {isEs ? 'Ir al Cotizador →' : 'Go to Quote Builder →'}
         </a>
       </div>
     </div>
@@ -77,9 +75,12 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
       <div id="acuse-webhook-status" data-webhook-state="queued_offline" data-acuse-state="OFFLINE_QUEUED" class="acuse-webhook-banner is-webhook-preview">
         <span id="acuse-webhook-status-text">
           {isEs
-            ? 'Solicitud guardada localmente — Use Reintentar envío, WhatsApp o PDF oficial (A4).'
-            : 'Request saved locally — Retry delivery, send via WhatsApp, or save official PDF (A4).'}
+            ? 'Folio generado y guardado en este equipo — Envíe por WhatsApp directo o guarde su PDF Oficial (A4).'
+            : 'Folio generated and saved on this device — Send via direct WhatsApp or save your Official PDF (A4).'}
         </span>
+        <a id="acuse-banner-wa-link" href="https://wa.me/526183670664" target="_blank" rel="noopener noreferrer" class="btn btn-outline acuse-retry-btn">
+          {isEs ? 'WhatsApp [SMAT-DGO]' : 'WhatsApp [SMAT-DGO]'}
+        </a>
         <button type="button" id="acuse-retry-outbox-btn" class="btn btn-outline acuse-retry-btn hidden" hidden>
           {isEs ? 'Reintentar envío' : 'Retry dispatch'}
         </button>
@@ -259,7 +260,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
         <a href={isEs ? '/' : '/en/'} class="btn btn-secondary">
           {isEs ? 'Inicio' : 'Home'}
         </a>
-        <a href="https://wa.me/526183670664" class="btn btn-emergency" target="_blank" rel="noopener noreferrer">
+        <a id="acuse-whatsapp-folio-link" href="https://wa.me/526183670664" class="btn btn-emergency" target="_blank" rel="noopener noreferrer">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           {isEs ? 'WhatsApp Directo' : 'WhatsApp Follow-up'}
         </a>

@@ -6,32 +6,24 @@
  * Podado de modales/exportaciones heredadas de LiveEngineeringDossier.
  */
 
-import { parseBomPasteInput } from './bomPasteParser.js';
-import { buildBomPasteViewModel } from './instrumentViewModels.js';
 import {
   MINING_GROUPS_CATALOG,
-  QUICK_CHECKOUT_SKU_LIST,
   findMiningGroupById,
   findMiningUnitByName,
 } from './wizardCatalogData.js';
 import {
-  decodeSmatCode,
   matchMiningGroupByEmailDomain,
   renderMiningPresetTelemetry,
   resolveMiningUnitPulpPreset,
 } from './wizardMiningAndCodeDecoder.js';
-import { addToRequisition } from './requisitionCartDispatcher.js';
 import {
   buildShareableRfqUrl,
-  clearRfqSession,
   hydrateRfqSessionFromUrl,
   isFieldUserDirty,
   loadRfqSession,
   markFieldUserDirty,
-  removeSessionItem,
   saveRfqSession,
   subscribeRfqSession,
-  upsertSessionItem,
 } from './rfqSessionStore.js';
 import { RFQ_SHARE_MAX_CHARS } from './rfqShareCodec.js';
 import { bindDomainSchemaRoot } from './schemaRuntimeBinder.js';
@@ -64,9 +56,6 @@ export function collectWizardDomRefs(doc) {
     selectMiningUnit: byId('wb-mining-unit-select'),
     pulpProfileBadge: byId('wb-step1-pulp-profile-badge'),
     miningTelemetryBox: byId('wb-mining-preset-telemetry'),
-    bomInput: byId('fastlane-bom-input'),
-    bomApplyBtn: byId('fastlane-bom-apply-btn'),
-    bomFeedback: byId('fastlane-bom-feedback'),
     btnShareLink: byId('btn-share-purchasing-link'),
     shareFeedback: byId('share-purchasing-feedback'),
     liveFolio: byId('live-folio'),
@@ -278,36 +267,6 @@ export function bindAllWizardEventListeners(ctx = {}) {
         altitudeM: unit.altitudeM || 2200,
       },
     });
-    actions.updateDossier?.();
-  });
-
-  dom.bomApplyBtn?.addEventListener('click', () => {
-    const raw = String(dom.bomInput?.value || '').trim();
-    if (raw.toUpperCase() === 'CLEAR') {
-      clearRfqSession();
-      removeSessionItem('');
-      actions.updateDossier?.();
-      return;
-    }
-    const parsed = parseBomPasteInput(raw);
-    let addedCount = 0;
-    for (const row of parsed.matched || []) {
-      const cat = /** @type {Record<string, any> | null} */ (
-        QUICK_CHECKOUT_SKU_LIST.find((s) => s.id === row.skuId) ||
-        decodeSmatCode(row.skuId, isEs ? 'es' : 'en')
-      );
-      const nameEs = row.nameEs || cat?.title_es || cat?.role || row.skuId;
-      const nameEn = row.nameEn || cat?.title_en || cat?.role || row.skuId;
-      const circuit = row.circuit || cat?.vertical || cat?.circuit || 'bombeo';
-      addToRequisition({ id: row.skuId, qty: row.qty, nameEs, nameEn, circuit }, { openDrawer: false, doc });
-      upsertSessionItem({ id: row.skuId, skuId: row.skuId, atomicCode: row.atomicCode || row.skuId, qty: row.qty, nameEs, nameEn, circuit });
-      addedCount += 1;
-    }
-    if (dom.bomFeedback) {
-      const vm = buildBomPasteViewModel(parsed, isEs ? 'es' : 'en');
-      dom.bomFeedback.textContent = `${addedCount} ${isEs ? 'partida(s)' : 'line(s)'} · ${vm.badgeText}`;
-      dom.bomFeedback.classList.remove('hidden');
-    }
     actions.updateDossier?.();
   });
 

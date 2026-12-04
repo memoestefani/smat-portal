@@ -41,15 +41,17 @@ const tcoRows = PUMPING_TCO_ROWS;
           </span>
         </div>
         <div class="smat-mt-sm">
-          <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
-            <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
-              {isEs ? '1. Hidráulica y Altitud' : '1. Hydraulics & Head'}
-            </button>
+          <div class="smat-station-tabs-wrap">
+            <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
+              <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
+                {isEs ? '1. Hidráulica y Altitud' : '1. Hydraulics & Head'}
+              </button>
+            </div>
             <details class="bombeo-more-tabs-drawer" id="bombeo-more-tabs-drawer">
               <summary class="smat-station-tab-btn bombeo-more-tabs-summary">
                 {isEs ? 'Más estaciones (Tribología, Sellos, 5-5-4) ▾' : 'More stations (Tribology, Seals, 5-5-4) ▾'}
               </summary>
-              <div class="bombeo-more-tabs-list">
+              <div class="bombeo-more-tabs-list" role="tablist" aria-label={isEs ? 'Estaciones técnicas adicionales' : 'Additional engineering stations'}>
                 <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="tribology">
                   {isEs ? '2. Impulsor y Revestimientos' : '2. Impeller & Liners'}
                 </button>
@@ -132,7 +134,7 @@ const tcoRows = PUMPING_TCO_ROWS;
                 <li><strong>{isEs ? 'Estación 5:' : 'Station 5:'}</strong> {isEs ? 'Ajuste de claro axial frontal δ = 0.5–1.0 mm antes de arranque.' : 'Front axial clearance calibration δ = 0.5–1.0 mm prior to startup.'}</li>
               </ol>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-outline smat-tap-btn">
+                <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-outline smat-tap-btn">
                   {isEs ? 'Cotizar lista privada o códigos →' : 'Quote private part list →'}
                 </a>
                 <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/slurry-pump-554-wet-end-lot/?serie=6x4&mat=A05&qty=1'} class="btn btn-primary smat-buy-cta smat-tap-btn">

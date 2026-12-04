@@ -2,7 +2,6 @@
 // src/pages/nosotros.astro
 // Decisión 6-B: Briefing Ejecutivo B2B de Resiliencia de Suministro y Reducción del AISC en México
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CircuitNavigator from '../components/CircuitNavigator.astro';
 ---
 
 <BaseLayout 
@@ -101,14 +100,10 @@ import CircuitNavigator from '../components/CircuitNavigator.astro';
         <p>Explore el catálogo técnico completo o envíe su lista de partes privada para cotización directa.</p>
         <div class="cta-actions">
           <a href="/catalogo/" class="btn btn-primary">Explorar Catálogo en Línea →</a>
-          <a href="/cotizar/?privateList=1#rfq" class="btn btn-outline">Subir Lista Privada RFQ →</a>
+          <a href="/cotizar/?mode=lista#rfq" class="btn btn-outline">Subir Lista Privada RFQ →</a>
           <a href="/garantia/" class="btn btn-secondary">Matriz de Garantía 1:1 y Regímenes →</a>
         </div>
       </div>
-
-      <section class="smat-mb-md" id="catalog-circuit-navigator-drawer" aria-label="Mapa de circuito metalúrgico P&ID">
-        <CircuitNavigator lang="es" />
-      </section>
 
       <details class="wb-progressive-drawer smat-mt-sm">
         <summary class="wb-progressive-summary">

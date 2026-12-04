@@ -10,7 +10,9 @@ import CycloneScreenCore from '../cores/CycloneScreenCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
+import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -23,6 +25,7 @@ const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const areaLabel = getCanonicalPlantAreaLabel('clasificacion', locale);
 const areaCatalogHref = isEs ? '/catalogo/?area=clasificacion' : '/en/catalog/?area=clasificacion';
+const stripSkus = showVerticalShell ? getVerticalCatalogSubset('clasificacion').slice(0, 1) : [];
 ---
 
 {showVerticalShell && (
@@ -59,6 +62,14 @@ const areaCatalogHref = isEs ? '/catalogo/?area=clasificacion' : '/en/catalog/?a
         </a>
       </div>
 
+      {stripSkus.length > 0 && (
+        <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="clasificacion">
+          {stripSkus.map((sku) => (
+            <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+          ))}
+        </div>
+      )}
+
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
         <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
           <div id="cyc-sim-heading" class="wb-progressive-summary">
@@ -76,7 +87,7 @@ const areaCatalogHref = isEs ? '/catalogo/?area=clasificacion' : '/en/catalog/?a
               <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
             </div>
 
-            <CycloneScreenCore locale={locale} showVerticalActions={true} panelClass="cyc-core-standalone" />
+            <CycloneScreenCore locale={locale} showVerticalActions={false} panelClass="cyc-core-standalone" />
 
             <div class="cyc-cta-row smat-mt-sm">
               <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">

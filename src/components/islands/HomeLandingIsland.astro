@@ -4,7 +4,6 @@
  * Cowan <= 4 bloques focales: Hero foto real + Omnibox FNV-1a 1-línea + CTA.
  */
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_PLANT_AREAS_CANONICAL, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -32,12 +31,6 @@ const featuredSkus = featuredIds
   .filter(Boolean);
 
 const catalogPath = isEs ? '/catalogo/' : '/en/catalog/';
-
-const plantAreaChips = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
-  id: area.key,
-  label: getCanonicalPlantAreaLabel(area.key, locale),
-  href: `${catalogPath}?area=${area.key}`,
-}));
 
 const warrantyCards = isEs
   ? [
@@ -80,14 +73,6 @@ const warrantyCards = isEs
           {isEs ? 'Pegar lista Excel / SAP →' : 'Paste Excel / SAP list →'}
         </a>
       </div>
-
-      <nav class="smat-home-area-chips" aria-label={isEs ? 'Explorar por área de planta' : 'Browse by plant area'}>
-        {plantAreaChips.map((chip) => (
-          <a href={chip.href} class="smat-home-area-chip" data-home-area-chip={chip.id}>
-            {chip.label}
-          </a>
-        ))}
-      </nav>
     </div>
 
     <div class="smat-home-hero-media">
@@ -165,9 +150,6 @@ const warrantyCards = isEs
     @media (min-width: 1180px) {
       .equipment-showcase-section .smat-sf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
     }
-    .smat-home-area-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
-    .smat-home-area-chip { display: inline-flex; align-items: center; min-height: 48px; padding: 0.35rem 0.85rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .smat-home-area-chip:hover { border-color: #7c2d12; color: #7c2d12; background: #fff7ed; }
     .smat-home-trust-section { padding: 1.35rem 0 1.75rem; background: #f8fafc; border-top: 1px solid #e2e8f0; }
     .smat-home-warranty-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; align-items: center; }
     .smat-home-warranty-item { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.85rem 1rem; display: grid; gap: 0.25rem; }

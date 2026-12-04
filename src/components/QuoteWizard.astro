@@ -68,6 +68,21 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           </button>
         </div>
 
+        <form id="qw-stage1-omnibox-form" role="search" class="qw-stage1-omnibox-form" data-private-hide="1">
+          <label for="qw-stage1-omnibox-input" class="qw-stage1-omnibox-label">
+            {isEs ? 'Buscar parte OEM, medida o SKU SMAT:' : 'Search OEM part number, size or SMAT SKU:'}
+          </label>
+          <input
+            type="search"
+            id="qw-stage1-omnibox-input"
+            class="wb-input qw-stage1-omnibox-input"
+            autocomplete="off"
+            placeholder={isEs ? 'Ej. E4147, C2140, 6x4, R55, A05...' : 'e.g. E4147, C2140, 6x4, R55, A05...'}
+            aria-controls="qw-stage1-omnibox-results"
+          />
+          <ul id="qw-stage1-omnibox-results" class="qw-stage1-omnibox-results home-omnibox-results" role="listbox" hidden></ul>
+        </form>
+
         <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
           <p class="qw-empty-state-lead">
             {isEs
@@ -211,26 +226,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
               </div>
             </div>
           </div>
-          <div class="smat-mt-sm">
-            <button type="button" id="qw-cfdi-popover-btn" class="qw-cfdi-popover-btn" aria-expanded="false" aria-controls="qw-cfdi-popover">
-              {isEs ? 'Datos CFDI / REPSE ▾' : 'Tax / CFDI Data ▾'}
-            </button>
-            <div id="qw-cfdi-popover" class="qw-cfdi-popover hidden" hidden>
-              <p class="qw-cfdi-inline-copy">
-                {isEs
-                  ? 'SMAT Minerals S.A. de C.V. · Régimen 601 · CFDI 4.0 inmediato · Carta 1:1 y trazabilidad XRF desde Durango.'
-                  : 'SMAT Minerals S.A. de C.V. · EXW / FOB Durango · 1:1 fit letter & XRF alloy certificate included.'}
-              </p>
-              <div class="qw-cfdi-popover-actions">
-                <button type="button" class="btn-pill-action" data-download-vendor-vcard="1">
-                  {isEs ? 'Descargar vCard (.vcf)' : 'Download vCard (.vcf)'}
-                </button>
-                <button type="button" class="btn-pill-action" data-download-vendor-json="1">
-                  {isEs ? 'Ficha Proveedor (.json)' : 'Vendor Sheet (.json)'}
-                </button>
-              </div>
-            </div>
-          </div>
         </details>
 
         <div id="wb-fab-advance-wrap" class="form-group qw-g5-terms hidden" hidden>
@@ -251,9 +246,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
         <input type="text" name="website" id="wb-website" tabindex="-1" autocomplete="off" class="wb-honeypot-field" aria-hidden="true" />
         <div id="qw-form-validation-msg" class="qw-form-validation-msg hidden" role="alert" aria-live="assertive" hidden></div>
         <div class="qw-step3-submit-wrap">
-          <button type="submit" id="wb-submit-outbox-btn" class="btn btn-primary qw-submit-outbox-btn">
-            {isEs ? 'Enviar solicitud a Durango' : 'Submit request to Durango'}
-          </button>
           <a
             id="qw-wa-fallback-link"
             href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
@@ -279,10 +271,15 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
   import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
+  import { initStage1QuoteOmniboxSearch } from '../scripts/catalogOmniboxSearch.js';
   import { loadRfqSession, saveRfqSession } from '../scripts/rfqSessionStore.js';
+
+  const rfqRoot = document.getElementById('rfq');
+  const langCode = rfqRoot?.getAttribute('data-lang') === 'en' ? 'en' : 'es';
 
   initQuoteWizardController();
   initQuoteOutboxController();
+  initStage1QuoteOmniboxSearch(document, langCode);
 
   function bindG5TermsPersistence() {
     const g5El = document.getElementById('wb-g5-advance-confirm') as HTMLInputElement | null;
@@ -301,17 +298,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     window.addEventListener('smat:rfq-session-updated', syncChecked);
   }
   bindG5TermsPersistence();
-
-  const cfdiBtn = document.getElementById('qw-cfdi-popover-btn');
-  const cfdiPopover = document.getElementById('qw-cfdi-popover');
-  cfdiBtn?.addEventListener('click', () => {
-    if (!cfdiPopover) return;
-    const isHiddenNow = cfdiPopover.hasAttribute('hidden') || cfdiPopover.classList.contains('hidden');
-    cfdiPopover.classList.toggle('hidden', !isHiddenNow);
-    if (isHiddenNow) cfdiPopover.removeAttribute('hidden');
-    else cfdiPopover.setAttribute('hidden', '');
-    cfdiBtn.setAttribute('aria-expanded', isHiddenNow ? 'true' : 'false');
-  });
 </script>
 
 <style>
@@ -329,11 +315,10 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
     .qw-banner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
-    .qw-cfdi-popover-btn { min-height: 48px; border: 1px solid #cbd5e1; background: #ffffff; color: #7c2d12; font-size: 0.76rem; font-weight: 700; border-radius: 8px; padding: 0.35rem 0.75rem; cursor: pointer; }
-    .qw-cfdi-popover { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.75rem; }
-    .qw-cfdi-popover.hidden { display: none; }
-    .qw-cfdi-inline-copy { margin: 0 0 0.45rem; font-size: 0.76rem; color: #334155; }
-    .qw-cfdi-popover-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .qw-stage1-omnibox-form { position: relative; margin-bottom: 0.75rem; }
+    .qw-stage1-omnibox-label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem; }
+    .qw-stage1-omnibox-input { width: 100%; min-height: 48px; }
+    .qw-stage1-omnibox-results { margin-top: 0.35rem; }
     .qw-quick-add-summary { min-height: 48px; display: flex; align-items: center; padding: 0.45rem 0.75rem; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; }
     .qw-quick-add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.45rem; }
     .qw-quick-add-btn { min-height: 48px; font-size: 0.76rem; font-weight: 700; justify-content: flex-start; text-align: left; }
@@ -355,7 +340,6 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
     .qw-inline-link, .qw-wa-fallback-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.45rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; }
     .qw-wa-fallback-link { width: 100%; margin-top: 0.5rem; border-color: #065f46; color: #065f46; }
-    @media (max-width: 900px) { #wb-submit-outbox-btn { display: none; } }
     .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
     .workbench-split[data-wb-has-items="1"] .qw-col-checkout > .control-card { display: block; }
     @media (min-width: 960px) {

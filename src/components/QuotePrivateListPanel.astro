@@ -123,7 +123,8 @@ const isEs = lang === 'es';
 <script>
   import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl } from '../scripts/quoteOutboxDomBinder.js';
   import { parseBomPasteInput } from '../scripts/bomPasteParser.js';
-  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList } from '../scripts/rfqSessionStore.js';
+  import { loadOemHashIndex } from '../scripts/dropInEquivalenceGuard.js';
+  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList, upsertSessionItem } from '../scripts/rfqSessionStore.js';
 
   function initPrivatePartListCapture() {
     const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
@@ -150,7 +151,7 @@ const isEs = lang === 'es';
       if (!previewEl) return;
       const rawText = String(inputEl.value || '').trim();
       if (!rawText) {
-        previewEl.textContent = '';
+        previewEl.replaceChildren();
         previewEl.classList.add('hidden');
         previewEl.setAttribute('hidden', '');
         return;
@@ -158,13 +159,30 @@ const isEs = lang === 'es';
       const parsed = parseBomPasteInput(rawText);
       const totalMatched = parsed.matched.length;
       const totalUnmatched = parsed.unmatched.length;
-      previewEl.textContent = isEn
-        ? `Detected ${totalMatched} SMAT catalog code(s) and ${totalUnmatched} custom plant line(s) for Durango engineering review.`
-        : `Detectadas ${totalMatched} clave(s) SMAT de catálogo y ${totalUnmatched} partida(s) personalizada(s) para ingeniería Durango.`;
+
+      const summaryP = document.createElement('p');
+      summaryP.className = 'qw-bom-preview-summary';
+      summaryP.textContent = isEn
+        ? `Detected ${totalMatched} SMAT catalog item(s) (${parsed.totalUnits} pcs) + ${totalUnmatched} custom line(s) for Durango engineering review.`
+        : `Detectadas ${totalMatched} partida(s) SMAT (${parsed.totalUnits} pzs) + ${totalUnmatched} línea(s) personalizada(s) para ingeniería Durango.`;
+
+      const listUl = document.createElement('ul');
+      listUl.className = 'qw-bom-preview-list';
+      for (const m of parsed.matched.slice(0, 6)) {
+        const li = document.createElement('li');
+        const massTxt = m.unitWeightKg ? `${m.unitWeightKg} kg` : (isEn ? 'Mass: TBD' : 'Masa: Por confirmar');
+        li.textContent = `${m.qty}x ${m.skuId}${m.material ? ` (${m.material})` : ''} — ${isEn ? m.nameEn : m.nameEs} · ${massTxt}`;
+        listUl.appendChild(li);
+      }
+
+      previewEl.replaceChildren(summaryP, ...(parsed.matched.length > 0 ? [listUl] : []));
       previewEl.classList.remove('hidden');
       previewEl.removeAttribute('hidden');
     };
     const openPrivateBox = (focusInput = true) => {
+      void loadOemHashIndex().then(() => {
+        if (inputEl.value.trim()) renderBomPreview();
+      });
       const emptyCard = document.getElementById('qw-empty-state-card');
       emptyCard?.classList.add('hidden');
       emptyCard?.setAttribute('hidden', '');
@@ -209,9 +227,28 @@ const isEs = lang === 'es';
       }
     }
 
-    const syncPrivateList = (scrollToContact = false) => {
-      const updated = savePrivatePartList(inputEl.value);
+    const syncPrivateList = async (scrollToContact = false) => {
+      await loadOemHashIndex();
+      const rawValue = String(inputEl.value || '').trim();
+      const parsed = rawValue ? parseBomPasteInput(rawValue) : { matched: [], unmatched: [], totalUnits: 0 };
+
+      for (const row of parsed.matched) {
+        upsertSessionItem({
+          skuId: row.skuId,
+          size: row.size || '',
+          material: row.material || '',
+          atomicCode: row.atomicCode || '',
+          nameEs: row.nameEs,
+          nameEn: row.nameEn,
+          unitWeightKg: row.unitWeightKg ?? null,
+          qty: row.qty,
+          circuit: row.circuit || 'bombeo',
+        });
+      }
+
+      const updated = savePrivatePartList(parsed.unmatched);
       const count = updated.privatePartList.length;
+      const matchedCount = parsed.matched.length;
       const waLink = document.getElementById('qw-wa-fallback-link') as HTMLAnchorElement | null;
       if (waLink) {
         waLink.href = buildWhatsappOrderUrl(buildFullQuoteOutboxPayload({
@@ -221,21 +258,30 @@ const isEs = lang === 'es';
           lang: isEn ? 'en' : 'es',
         }));
       }
-      if (count > 0) splitEl?.setAttribute('data-wb-has-items', '1');
+      if (count > 0 || (updated.items && updated.items.length > 0)) {
+        splitEl?.setAttribute('data-wb-has-items', '1');
+      }
+      renderBomPreview();
       window.dispatchEvent(new CustomEvent('smat:tray-updated'));
       if (statusEl) {
-        statusEl.textContent = count > 0
-          ? (isEn ? `${count} private line(s) saved for direct quote` : `${count} partida(s) guardada(s) para cotización directa`)
-          : '';
+        if (matchedCount > 0 || count > 0) {
+          statusEl.textContent = isEn
+            ? `${matchedCount} catalog item(s) added to quote + ${count} custom line(s) saved`
+            : `${matchedCount} partida(s) cargada(s) al carrito + ${count} código(s) privado(s) adjunto(s)`;
+        } else {
+          statusEl.textContent = '';
+        }
       }
-      if (scrollToContact && count > 0) {
+      if (scrollToContact && (matchedCount > 0 || count > 0)) {
         document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     };
 
-    applyBtn?.addEventListener('click', () => syncPrivateList(true));
+    applyBtn?.addEventListener('click', () => { void syncPrivateList(true); });
+    inputEl.addEventListener('focus', () => { void loadOemHashIndex(); }, { once: true });
     inputEl.addEventListener('input', renderBomPreview);
-    inputEl.addEventListener('blur', () => syncPrivateList(false));
+    inputEl.addEventListener('change', renderBomPreview);
+    inputEl.addEventListener('blur', () => { void syncPrivateList(false); });
     const sp = new URLSearchParams(window.location.search);
     const modeQuery = (sp.get('mode') || '').toLowerCase();
     if (sp.get('privateList') === '1' || sp.get('private_code') || modeQuery === 'lista' || modeQuery === 'list') {

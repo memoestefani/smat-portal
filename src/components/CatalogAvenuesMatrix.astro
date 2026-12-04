@@ -124,7 +124,7 @@ const categoryFilters = [
         ? 'Envía tu código interno, número de serie o pega tu lista de Excel/SAP directo a ingeniería Durango.'
         : 'Submit your internal part code or paste your Excel/SAP list straight to Durango engineering.'}
     </p>
-    <a id="catalog-zero-rescue-link" href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'} class="btn btn-primary smat-tap-btn">
+    <a id="catalog-zero-rescue-link" href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-primary smat-tap-btn">
       {isEs ? 'Cotizar código privado o pegar lista Excel/SAP →' : 'Quote private code or paste Excel/SAP list →'}
     </a>
   </div>
@@ -349,16 +349,19 @@ const categoryFilters = [
     .catalog-avenues-ssot-section { margin: 0 0 1.75rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
     .avenues-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.15rem; min-width: 0; max-width: 100%; }
     .avenues-filter-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; min-width: 0; max-width: 100%; }
-    .avenues-filter-row { display: flex; flex-wrap: wrap; min-width: 0; max-width: 100%; padding: 0; gap: 0.45rem; }
-    .avenues-orthogonal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
-    .smat-cat-ortho-select { min-height: 48px; width: auto; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
+    .avenues-filter-row { display: flex; flex-wrap: wrap; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; padding: 0; gap: 0.45rem; }
+    .avenues-orthogonal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
+    .smat-cat-ortho-select { min-height: 48px; width: auto; max-width: 100%; box-sizing: border-box; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
     @media (max-width: 767px) {
-      .avenues-toolbar { gap: 0.35rem; margin-bottom: 0.45rem; }
-      .avenues-filter-cluster { width: 100%; gap: 0.3rem; }
+      .avenues-toolbar { gap: 0.35rem; margin-bottom: 0.45rem; width: 100%; box-sizing: border-box; }
+      .avenues-filter-cluster { width: 100%; min-width: 0; max-width: 100%; gap: 0.4rem; }
       .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 0 1.25rem 0.1rem 0; mask-image: linear-gradient(to right, #000 90%, transparent 100%); -webkit-mask-image: linear-gradient(to right, #000 90%, transparent 100%); }
       .avenues-filter-row::-webkit-scrollbar { display: none; }
-      .avenues-orthogonal-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 0.35rem; }
-      .smat-cat-ortho-select { width: 100%; min-width: 0; font-size: 0.74rem; padding: 0.3rem 0.45rem; }
+      .avenues-orthogonal-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; min-width: 0; max-width: 100%; gap: 0.4rem; }
+      .smat-cat-ortho-select { width: 100%; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; padding: 0.35rem 0.45rem; }
+    }
+    @media (max-width: 460px) {
+      .avenues-orthogonal-controls { grid-template-columns: minmax(0, 1fr); }
     }
     @media (min-width: 768px) { .avenues-filter-row { flex-wrap: wrap; padding: 0; } }
     .smat-cat-filter-btn { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; }

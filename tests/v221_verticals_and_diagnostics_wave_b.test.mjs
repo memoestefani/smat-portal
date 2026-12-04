@@ -35,41 +35,42 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     assert.ok(bridgeSrc.includes('verticalCalculatedKitResolver.js'));
   });
 
-  it('B02/B03: All 5 vertical islands place compact catalog visual anchor BEFORE engineering calculator without duplicate card grids', () => {
+  it('B02/B03: All 5 vertical islands place compact catalog anchor + storefront strip BEFORE engineering calculator', () => {
     const verticalChecks = [
-      ['src/components/islands/PumpingHubIsland.astro', 'data-vertical-catalog-anchor="bombeo"', '<PumpingAssistantStratum2'],
-      ['src/components/islands/CycloneScreenIsland.astro', 'data-vertical-catalog-anchor="clasificacion"', 'marcy-3cup-cyclone-calculator'],
-      ['src/components/islands/FlotationCalculatorIsland.astro', 'data-vertical-catalog-anchor="flotacion"', 'flot-sim-accordion'],
-      ['src/components/islands/FiltrationCalculatorIsland.astro', 'data-vertical-catalog-anchor="filtracion"', 'filt-sim-accordion'],
-      ['src/components/islands/ProcessControlIsland.astro', 'data-vertical-catalog-anchor="control"', 'met-sim-accordion'],
+      ['src/components/islands/PumpingHubIsland.astro', 'data-vertical-catalog-anchor="bombeo"', 'data-vertical-storefront-strip="bombeo"', '<PumpingAssistantStratum2'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'data-vertical-catalog-anchor="clasificacion"', 'data-vertical-storefront-strip="clasificacion"', 'marcy-3cup-cyclone-calculator'],
+      ['src/components/islands/FlotationCalculatorIsland.astro', 'data-vertical-catalog-anchor="flotacion"', 'data-vertical-storefront-strip="flotacion"', 'flot-sim-accordion'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'data-vertical-catalog-anchor="filtracion"', 'data-vertical-storefront-strip="filtracion"', 'filt-sim-accordion'],
+      ['src/components/islands/ProcessControlIsland.astro', 'data-vertical-catalog-anchor="control"', 'data-vertical-storefront-strip="control"', 'met-sim-accordion'],
     ];
-    for (const [rel, anchorToken, calcToken] of verticalChecks) {
+    for (const [rel, anchorToken, stripToken, calcToken] of verticalChecks) {
       const src = readSiteFile(rel);
       const anchorIdx = src.indexOf(anchorToken);
+      const stripIdx = src.indexOf(stripToken);
       const calcIdx = src.indexOf(calcToken);
-      assert.ok(anchorIdx > 0 && calcIdx > 0, `${rel} must contain both ${anchorToken} and ${calcToken}`);
-      assert.ok(anchorIdx < calcIdx, `${rel} must render catalog visual anchor BEFORE calculator (${anchorIdx} < ${calcIdx})`);
-      assert.equal(src.includes('<ProductStorefrontCard'), false, `${rel} must not duplicate ProductStorefrontCard grids outside Catalog`);
+      assert.ok(anchorIdx > 0 && stripIdx > 0 && calcIdx > 0, `${rel} must contain anchor, storefront strip and calculator`);
+      assert.ok(anchorIdx < stripIdx && stripIdx < calcIdx, `${rel} must render anchor + storefront strip BEFORE calculator`);
+      assert.ok(src.includes('<ProductStorefrontCard'), `${rel} must render ProductStorefrontCard strip`);
     }
 
     const filtCore = readSiteFile('src/components/cores/FiltrationCore.astro');
     assert.equal(filtCore.includes('>SMAT-FILT-SHIFTER-CHAIN<'), false, 'FiltrationCore SSR must not expose raw SMAT-FILT-* code');
   });
 
-  it('B04: P&ID CircuitNavigator moved out of /catalogo/ into nosotros.astro and en/about.astro', () => {
+  it('B04: P&ID CircuitNavigator moved into collapsible Catalog slot and removed from nosotros/about', () => {
     const catSrc = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
     const esAbout = readSiteFile('src/pages/nosotros.astro');
     const enAbout = readSiteFile('src/pages/en/about.astro');
-    assert.equal(catSrc.includes('CircuitNavigator'), false);
-    assert.ok(esAbout.includes('<CircuitNavigator lang="es" />'));
-    assert.ok(enAbout.includes('<CircuitNavigator lang="en" />'));
-    assert.equal(esAbout.includes('<details class="wb-progressive-drawer" id="catalog-circuit-navigator-drawer">'), false, 'P&ID debe estar promovido fuera de <details>');
+    assert.ok(catSrc.includes('<CircuitNavigator lang={lang} />'));
+    assert.ok(catSrc.includes('id="catalog-circuit-navigator-drawer"'));
+    assert.equal(esAbout.includes('CircuitNavigator'), false);
+    assert.equal(enAbout.includes('CircuitNavigator'), false);
 
     const circNav = readSiteFile('src/components/CircuitNavigator.astro');
     assert.equal(circNav.includes('equipo='), false, 'CircuitNavigator debe usar SKUs SSOT, no query equipo= huerfano');
   });
 
-  it('B05: DiagnosticsHub uses 5 one-tap pills, routes Unlisted to ?privateList=1, drops duplicate bindAtomicPartTrayButtons & < 400 LOC', () => {
+  it('B05: DiagnosticsHub uses 5 one-tap pills, routes Unlisted to ?mode=lista, drops duplicate bindAtomicPartTrayButtons & < 400 LOC', () => {
     const diagSrc = readSiteFile('src/components/DiagnosticsHub.astro');
     const lineCount = diagSrc.split(/\r?\n/).length;
     assert.ok(lineCount < 400, `DiagnosticsHub.astro CSS extracted must keep file < 400 LOC (actual: ${lineCount})`);
@@ -77,7 +78,7 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     const pillMatches = diagSrc.match(/class="diag-pill/g) || [];
     assert.equal(pillMatches.length, 5, 'DiagnosticsHub must render exactly 5 one-tap filter pills');
     assert.equal(diagSrc.includes('bindAtomicPartTrayButtons'), false, 'Bug #1 fix on DiagnosticsHub');
-    assert.ok(diagSrc.includes('?privateList=1&origen=diagnostico#rfq'));
+    assert.ok(diagSrc.includes('?mode=lista&origen=diagnostico#rfq'));
     assert.ok(diagSrc.includes('data-diag-private-fallback'));
     assert.ok(readSiteFile('src/styles/storefront-layout.css').includes('.diag-pill'));
 
