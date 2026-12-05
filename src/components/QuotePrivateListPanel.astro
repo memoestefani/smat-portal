@@ -207,8 +207,8 @@ const isEs = lang === 'es';
       window.dispatchEvent(new CustomEvent('smat:tray-updated'));
     };
 
-    tabItemsBtn?.addEventListener('click', () => closePrivateBox());
-    tabListaBtn?.addEventListener('click', () => openPrivateBox(true));
+    tabItemsBtn?.addEventListener('click', (evt) => { evt.preventDefault(); closePrivateBox(); });
+    tabListaBtn?.addEventListener('click', (evt) => { evt.preventDefault(); openPrivateBox(true); });
     document.querySelectorAll('[data-open-private-list]').forEach((btn) => {
       btn.addEventListener('click', () => openPrivateBox(true));
     });

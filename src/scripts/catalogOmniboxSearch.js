@@ -179,9 +179,9 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
     }
   }
 
-  ranked.sort((a, b) => b.score - a.score);
-  if (ranked.length === 0) {
-    const oemMatch = lookupOemHashSync(query);
+  const oemCandidates = [query, ...tokens.filter((tok) => tok.length >= 3)];
+  for (const candidate of oemCandidates) {
+    const oemMatch = lookupOemHashSync(candidate);
     if (oemMatch && oemMatch.matched && oemMatch.skuId) {
       const targetSku = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(oemMatch.skuId));
       if (targetSku) {
@@ -189,28 +189,41 @@ export function searchBilingualCatalogMatches(rawQuery = '', lang = 'es') {
         const sizeParam = oemMatch.size ? `?serie=${encodeURIComponent(oemMatch.size)}&mat=${encodeURIComponent(oemMatch.material)}` : '';
         const activeTitle = isEn ? targetSku.title_en : targetSku.title_es;
         const isFixedUnit = targetSku.purchase_mode === 'fixed_unit';
-        ranked.push({
-          kind: 'sku',
-          code: targetSku.id,
-          title: activeTitle,
-          titleEs: targetSku.title_es,
-          titleEn: targetSku.title_en,
-          href: `${href}${sizeParam}`,
-          thumbSrc: String(targetSku.photo_webp || `/images/productos/${targetSku.slug_es}.webp`),
-          subtitle: isEn
-            ? `Direct cross-match (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`
-            : `Equivalencia directa (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`,
-          materialCode: oemMatch.material || targetSku.default_material || 'A05',
-          defaultSize: oemMatch.size || '',
-          stockRegime: targetSku.stock_regime || 'cotizacion_directa',
-          buyMode: isFixedUnit ? 'fixed_unit' : 'configure_on_pdp',
-          weightKg: targetSku.mass_kg || null,
-          circuit: targetSku.vertical || 'bombeo',
-          score: 88,
-        });
+        const matchSub = isEn
+          ? `Direct cross-match (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`
+          : `Equivalencia directa (${oemMatch.material}${oemMatch.size ? ` · ${oemMatch.size}` : ''}) -> ${targetSku.id}`;
+        const existing = ranked.find((r) => r.code === targetSku.id);
+        if (existing) {
+          existing.href = `${href}${sizeParam}`;
+          existing.subtitle = matchSub;
+          existing.materialCode = oemMatch.material || existing.materialCode;
+          existing.defaultSize = oemMatch.size || existing.defaultSize;
+          existing.score = 94;
+        } else {
+          seenKey.add(targetSku.id);
+          ranked.push({
+            kind: 'sku',
+            code: targetSku.id,
+            title: activeTitle,
+            titleEs: targetSku.title_es,
+            titleEn: targetSku.title_en,
+            href: `${href}${sizeParam}`,
+            thumbSrc: String(targetSku.photo_webp || `/images/productos/${targetSku.slug_es}.webp`),
+            subtitle: matchSub,
+            materialCode: oemMatch.material || targetSku.default_material || 'A05',
+            defaultSize: oemMatch.size || '',
+            stockRegime: targetSku.stock_regime || 'cotizacion_directa',
+            buyMode: isFixedUnit ? 'fixed_unit' : 'configure_on_pdp',
+            weightKg: targetSku.mass_kg || null,
+            circuit: targetSku.vertical || 'bombeo',
+            score: 94,
+          });
+        }
+        break;
       }
     }
   }
+  ranked.sort((a, b) => b.score - a.score);
   return {
     items: ranked.slice(0, 8).map(({ kind, code, title, titleEs, titleEn, href, thumbSrc, subtitle, materialCode, defaultSize, stockRegime, buyMode, weightKg, circuit }) => ({
       kind,

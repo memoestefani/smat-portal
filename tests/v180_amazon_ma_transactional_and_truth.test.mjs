@@ -143,7 +143,9 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('photo catalog'), false);
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').toLowerCase().includes('bajo plano'));
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
-    assert.ok(flotSrc.includes('data-vertical-catalog-anchor="flotacion"') && flotSrc.includes('/catalogo/?area=flotacion'));
+    const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
+    assert.ok(flotSrc.includes('<VerticalStorefrontSection') && flotSrc.includes('areaId="flotacion"'));
+    assert.ok(vStripSrc.includes('data-vertical-catalog-anchor={areaId}') && vStripSrc.includes('/catalogo/?area=${areaId}'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
@@ -176,5 +178,10 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     }
     assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/components/BuyBoxTradeInPanel.astro')), 'V27-A13: panel Trade-In extraído');
     assert.ok(readSiteFile('src/components/ProductBuyBox.astro').includes('data-pdp-vertical={skuVertical}'));
+    assert.ok(readSiteFile('src/components/ProductBuyBox.astro').includes('data-pdp-trust-proofs="1"'));
+    assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('data-cos-trust-proofs="1"'));
+    const homeSrcV29 = readSiteFile('src/components/islands/HomeLandingIsland.astro');
+    assert.ok(homeSrcV29.includes('data-home-area-chip=') && homeSrcV29.includes('aspect-ratio: 16 / 10'));
+    assert.ok(readSiteFile('src/scripts/zeroCookieAttribution.js').includes('sendZeroCookieTelemetryBeacon'));
   });
 });

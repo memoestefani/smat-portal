@@ -122,6 +122,7 @@ describe('V17 Verdad Física por Variante, Cowan Desktop 1440px y Curación 1:1'
     assert.equal(/\.smat-slug-specs-compact\s*\{[\s\S]*order:\s*5/.test(solarCss), false, 'Prohibido order: 5 debajo del CTA en móvil');
     assert.ok(solarCss.includes('.smat-pdp-calc-dialog[open]'), 'Calculador PDP debe ser visible en modal responsive móvil');
     assert.ok(buybox.includes('data-pdp-vertical={skuVertical}'), 'V27-A13: ProductBuyBox debe exponer data-pdp-vertical');
+    assert.equal((buybox.match(/avail\.leadTime/g) || []).length, 1, 'V29-A11: Tiempo de entrega único (sin duplicar 3x en BuyBox)');
 
     const buyCtrlSrc = readSiteFile('src/scripts/pdpBuyBoxController.js');
     assert.ok(buyCtrlSrc.includes('baseEconAnchorText'), 'Toggle Lote 5-5-4 -> Pieza suelta debe restaurar econAnchor');

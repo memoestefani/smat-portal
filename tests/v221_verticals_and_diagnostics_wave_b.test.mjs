@@ -35,22 +35,26 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
     assert.ok(bridgeSrc.includes('verticalCalculatedKitResolver.js'));
   });
 
-  it('B02/B03: All 5 vertical islands place compact catalog anchor + storefront strip BEFORE engineering calculator', () => {
+  it('B02/B03: All 5 vertical islands place unified <VerticalStorefrontSection /> BEFORE engineering calculator without clipping SKUs', () => {
     const verticalChecks = [
-      ['src/components/islands/PumpingHubIsland.astro', 'data-vertical-catalog-anchor="bombeo"', 'data-vertical-storefront-strip="bombeo"', '<PumpingAssistantStratum2'],
-      ['src/components/islands/CycloneScreenIsland.astro', 'data-vertical-catalog-anchor="clasificacion"', 'data-vertical-storefront-strip="clasificacion"', 'marcy-3cup-cyclone-calculator'],
-      ['src/components/islands/FlotationCalculatorIsland.astro', 'data-vertical-catalog-anchor="flotacion"', 'data-vertical-storefront-strip="flotacion"', 'flot-sim-accordion'],
-      ['src/components/islands/FiltrationCalculatorIsland.astro', 'data-vertical-catalog-anchor="filtracion"', 'data-vertical-storefront-strip="filtracion"', 'filt-sim-accordion'],
-      ['src/components/islands/ProcessControlIsland.astro', 'data-vertical-catalog-anchor="control"', 'data-vertical-storefront-strip="control"', 'met-sim-accordion'],
+      ['src/components/islands/PumpingHubIsland.astro', 'areaId="bombeo"', '<PumpingAssistantStratum2'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'areaId="clasificacion"', 'marcy-3cup-cyclone-calculator'],
+      ['src/components/islands/FlotationCalculatorIsland.astro', 'areaId="flotacion"', 'flot-sim-accordion'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'areaId="filtracion"', 'filt-sim-accordion'],
+      ['src/components/islands/ProcessControlIsland.astro', 'areaId="control"', 'met-sim-accordion'],
     ];
-    for (const [rel, anchorToken, stripToken, calcToken] of verticalChecks) {
+    const sectionSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
+    assert.ok(sectionSrc.includes('data-vertical-catalog-anchor={areaId}') && sectionSrc.includes('data-vertical-storefront-strip={areaId}'));
+    assert.ok(sectionSrc.includes('<ProductStorefrontCard') && !sectionSrc.includes('.slice('), 'VerticalStorefrontSection debe renderizar el 100% de SKUs sin slice()');
+
+    for (const [rel, areaToken, calcToken] of verticalChecks) {
       const src = readSiteFile(rel);
-      const anchorIdx = src.indexOf(anchorToken);
-      const stripIdx = src.indexOf(stripToken);
+      const secIdx = src.indexOf(areaToken);
       const calcIdx = src.indexOf(calcToken);
-      assert.ok(anchorIdx > 0 && stripIdx > 0 && calcIdx > 0, `${rel} must contain anchor, storefront strip and calculator`);
-      assert.ok(anchorIdx < stripIdx && stripIdx < calcIdx, `${rel} must render anchor + storefront strip BEFORE calculator`);
-      assert.ok(src.includes('<ProductStorefrontCard'), `${rel} must render ProductStorefrontCard strip`);
+      assert.ok(src.includes('<VerticalStorefrontSection') && secIdx > 0 && calcIdx > 0, `${rel} must mount <VerticalStorefrontSection /> and calculator`);
+      assert.ok(secIdx < calcIdx, `${rel} must render VerticalStorefrontSection BEFORE calculator`);
+      assert.equal(src.includes('smat-vertical-anchor-bar'), false, `${rel} debe purgar .smat-vertical-anchor-bar`);
+      assert.equal(src.includes('.slice('), false, `${rel} no debe truncar SKUs con .slice()`);
     }
 
     const filtCore = readSiteFile('src/components/cores/FiltrationCore.astro');
@@ -100,7 +104,7 @@ describe('V22 Wave B — Vertical Purchase-First, Dynamic Kits, P&ID Relocation 
       assert.equal(src.includes('RfqSkus'), false, `${name} no debe conservar arrays muertos *RfqSkus`);
       assert.equal(src.includes('?avenida='), false, `${name} no debe exponer enlaces circulares hacia Catálogo`);
     }
-    assert.ok(filtIsland.includes('data-vertical-catalog-anchor="filtracion"'), 'Filtración usa enlace compacto a /catalogo/?area=filtracion');
+    assert.ok(filtIsland.includes('areaId="filtracion"') && readSiteFile('src/components/VerticalStorefrontSection.astro').includes('/catalogo/?area=${areaId}'), 'Filtración usa VerticalStorefrontSection hacia /catalogo/?area=filtracion');
     const homeSrcV26 = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.equal(homeSrcV26.includes('smat-home-hero-thumbs'), false, 'Portada V26 elimina miniaturas aplastadas de 64px');
     const storefrontCss = readSiteFile('src/styles/storefront-layout.css');

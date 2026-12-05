@@ -14,6 +14,14 @@ const { lang = 'es', defaultRole = '', defaultType = 'opex' } = Astro.props;
 const isEs = lang === 'es';
 const leadEndpointUrl = import.meta.env.PUBLIC_LEAD_INTAKE_URL || '/api/rfq';
 const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: [] });
+const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
+  (grp.units || []).map((unit) => ({
+    groupId: grp.id,
+    groupName: grp.name,
+    name: unit.name,
+    pulpProfile: unit.pulp_profile || '',
+  }))
+);
 ---
 
 <div
@@ -44,7 +52,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
   <div class="workbench-split" data-wb-has-items={ssrCheckoutView.hasAny ? '1' : '0'} data-checkout-mode={ssrCheckoutView.mode} data-checkout-lane={ssrCheckoutView.selectedLane}>
     <div class="workbench-controls-panel console-bay">
       <div class="console-bay-banner">
-        <span>{isEs ? 'COTIZACIÓN B2B EN 1 PANTALLA • DURANGO' : '1-SCREEN B2B CHECKOUT • DURANGO'}</span>
+        <span>{isEs ? 'COTIZACIÓN B2B DIRECTA • DURANGO' : 'DIRECT B2B CHECKOUT • DURANGO'}</span>
       </div>
 
       <div id="offline-network-pill" class="offline-network-pill hidden" role="status">
@@ -60,12 +68,12 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
         </div>
 
         <div class="qw-mode-tablist" role="tablist" aria-label={isEs ? 'Modo de captura de partidas' : 'Line item capture mode'}>
-          <button type="button" id="qw-tab-items" role="tab" aria-selected="true" aria-controls="qw-cart-items-host" class="qw-mode-tab is-active" data-qw-mode="items">
+          <a href={isEs ? '/cotizar/?mode=items#rfq' : '/en/quote/?mode=items#rfq'} id="qw-tab-items" role="tab" aria-selected="true" aria-controls="qw-cart-items-host" class="qw-mode-tab is-active" data-qw-mode="items">
             {isEs ? 'Partidas del Catálogo' : 'Catalog Line Items'}
-          </button>
-          <button type="button" id="qw-tab-lista" role="tab" aria-selected="false" aria-controls="qw-private-parts-wrap" class="qw-mode-tab" data-qw-mode="lista">
-            {isEs ? 'Pegar Lista Excel / SAP / Códigos' : 'Paste Excel / SAP / Part Codes'}
-          </button>
+          </a>
+          <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} id="qw-tab-lista" role="tab" aria-selected="false" aria-controls="qw-private-parts-wrap" class="qw-mode-tab" data-qw-mode="lista">
+            {SMAT_CART_LABELS[isEs ? 'es' : 'en'].pasteExcelLabel}
+          </a>
         </div>
 
         <form id="qw-stage1-omnibox-form" role="search" class="qw-stage1-omnibox-form" data-private-hide="1">
@@ -149,11 +157,33 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
           <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
         </div>
         <div class="form-row smat-mt-sm">
-          <div class="form-group col-half"><label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label><input type="text" id="wb-company" name="company_name" class="wb-input" required autocomplete="organization" placeholder={isEs ? 'Ej. Unidad Minera' : 'e.g. Mine / Company'} /></div>
+          <div class="form-group col-half">
+            <label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label>
+            <input
+              type="text"
+              id="wb-company"
+              name="company_name"
+              list="qw-mining-units-datalist"
+              class="wb-input"
+              required
+              autocomplete="organization"
+              placeholder={isEs ? 'Ej. San Dimas, Fresnillo o empresa' : 'e.g. San Dimas, Fresnillo or company'}
+            />
+            <datalist id="qw-mining-units-datalist">
+              {ALL_MINING_UNITS.map((unit) => (
+                <option value={unit.name} label={unit.pulpProfile ? `${unit.groupName} — ${unit.pulpProfile}` : unit.groupName} />
+              ))}
+            </datalist>
+          </div>
           <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? '(618) 810-4408' : '+52 (618) 810-4408'} /></div>
         </div>
+        <p id="gate-lead-status" class="qw-lead-status" aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
+          {isEs
+            ? 'Capture empresa o unidad minera (52 unidades verificadas) y teléfono para validación prioritaria.'
+            : 'Enter your company or mine unit (52 verified sites) and phone for priority plant routing.'}
+        </p>
 
-        <details class="wb-progressive-drawer smat-mt-sm" id="qw-optional-logistics-drawer">
+        <details class="wb-progressive-drawer smat-mt-sm" id="qw-advanced-erp-drawer">
           <summary class="wb-progressive-summary">
             <span>{isEs ? 'Opcional: Modalidad (CFDI/SAP/EXW), grupo minero, entrega y ERP ▾' : 'Optional: Procurement Method (CFDI/SAP/EXW), mining group, delivery & ERP ▾'}</span>
           </summary>
@@ -183,6 +213,11 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
               </label>
               <select id="wb-mining-unit-select" class="wb-select">
                 <option value="">{isEs ? '— Elegir unidad —' : '— Select unit —'}</option>
+                {ALL_MINING_UNITS.map((unit) => (
+                  <option value={unit.name} data-group-id={unit.groupId} data-unit-name={unit.name}>
+                    {isEs ? unit.name : unit.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -246,6 +281,14 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
         <input type="text" name="website" id="wb-website" tabindex="-1" autocomplete="off" class="wb-honeypot-field" aria-hidden="true" />
         <div id="qw-form-validation-msg" class="qw-form-validation-msg hidden" role="alert" aria-live="assertive" hidden></div>
         <div class="qw-step3-submit-wrap">
+          <button
+            type="submit"
+            form="qw-checkout-form"
+            id="cos-primary-submit-btn"
+            class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
+          >
+            {isEs ? 'Enviar solicitud a Durango →' : 'Submit request to Durango →'}
+          </button>
           <a
             id="qw-wa-fallback-link"
             href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
@@ -310,6 +353,7 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     @media (min-width: 960px) {
       .workbench-split[data-wb-has-items="0"],
       .workbench-split[data-wb-has-items="1"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1rem; align-items: start; }
+      #qw-dossier-disclosure { position: sticky; top: 4.5rem; }
     }
     .workbench-header-copy { flex: 1 1 auto; min-width: 0; }
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
@@ -333,11 +377,15 @@ const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: []
     .checkout-snapshot-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; }
     .checkout-snapshot-remove-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 700; min-height: 36px; cursor: pointer; }
     .qw-mode-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.85rem; }
-    .qw-mode-tab { min-height: 48px; padding: 0.45rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .qw-mode-tab { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 48px; padding: 0.45rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
     .qw-mode-tab.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
     .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden { display: none; }
-    #stage-diagnostic[data-private-mode="1"] :global(.wb-private-parts-card) { border: 2px solid #7c2d12; background: #fffbeb; }
     #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
+    #stage-diagnostic[data-private-mode="1"] :global(.wb-private-parts-card) { border: 2px solid #7c2d12; background: #fffbeb; }
+    .qw-lead-status { margin: 0.45rem 0 0.25rem; padding: 0.48rem 0.72rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 600; }
+    .qw-lead-status[data-status-tone="ok"] { border-color: #065f46; background: #ecfdf5; color: #065f46; }
+    .qw-lead-status[data-status-tone="warn"] { border-color: #b45309; background: #fffbeb; color: #92400e; }
+    .qw-step3-submit-wrap .cos-submit-btn { width: 100%; min-height: 48px; }
     .qw-inline-link, .qw-wa-fallback-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.45rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; }
     .qw-wa-fallback-link { width: 100%; margin-top: 0.5rem; border-color: #065f46; color: #065f46; }
     .qw-one-screen-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }

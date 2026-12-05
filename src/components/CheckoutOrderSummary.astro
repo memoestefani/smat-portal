@@ -63,15 +63,13 @@ const isEs = lang === 'es';
     </div>
   </details>
 
+  <ul class="cos-trust-proofs" data-cos-trust-proofs="1">
+    <li>{isEs ? 'Despacho directo Durango sin intermediarios' : 'Direct Durango dispatch without middlemen'}</li>
+    <li>{isEs ? 'Verificación dimensional 1:1 en plantilla maestra' : '1:1 master-template dimensional verification'}</li>
+    <li>{isEs ? 'Trazabilidad por lote y certificado ASTM A532 Cr27' : 'Lot traceability & ASTM A532 Cr27 certification'}</li>
+  </ul>
+
   <div class="cos-actions">
-    <button
-      type="submit"
-      form="qw-checkout-form"
-      id="cos-primary-submit-btn"
-      class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
-    >
-      {isEs ? 'Enviar solicitud a Durango →' : 'Submit request to Durango →'}
-    </button>
     <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
       {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
     </button>
@@ -189,6 +187,18 @@ const isEs = lang === 'es';
       border-left: 3px solid #0c4a6e;
       padding: 0.55rem 0.75rem;
       border-radius: 4px;
+    }
+    .cos-trust-proofs {
+      margin: 0;
+      padding: 0.45rem 0.7rem 0.45rem 1.5rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      display: grid;
+      gap: 0.2rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #064e3b;
     }
     .cos-share-btn.hidden {
       display: none;

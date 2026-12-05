@@ -35,6 +35,8 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.match(css, /\.smat-pdp-calc-dialog/);
     assert.match(css, /@media print/);
     assert.match(css, /aspect-ratio:\s*4\s*\/\s*3/);
+    assert.match(css, /aspect-ratio:\s*16\s*\/\s*10/, 'V29-A09: Visor PDP móvil debe usar formato ancho 16:10');
+    assert.equal(css.includes('124px minmax'), false, 'V29-A09: Visor PDP móvil no debe aplastarse en columna 124px');
     assert.equal(/\.smat-slug-specs-compact\s*\{\s*display:\s*none/i.test(css), false);
 
     const buyCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpBuyBoxController.js'), 'utf8');
@@ -66,6 +68,7 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     });
     assert.equal(pumpRec.series, '6x4');
     assert.ok(['A05', 'R55', 'A49'].includes(pumpRec.material));
+    assert.ok(pumpRec.summary.includes('HR ') && pumpRec.summary.includes('ηr '), 'V29-A12: Calculador de bombeo debe mostrar HR y ηr en resumen');
     const filtAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'filtracion', pressureBar: 14, pH: 3.2, availableMaterials: ['PP', 'PVDF'] });
     assert.equal(filtAsync.material, 'PP');
     const flotAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'flotacion', flowM3H: 180, d80Um: 240, availableMaterials: ['U01', 'R55'] });

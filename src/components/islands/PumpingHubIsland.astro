@@ -8,9 +8,8 @@ import PumpingParametricTable from '../PumpingParametricTable.astro';
 import PumpAssemblyReport from '../PumpAssemblyReport.astro';
 import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
-import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_SUPPLY_DOORS, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
-import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
+import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
+import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -20,9 +19,6 @@ interface Props {
 const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const showVerticalShell = mode === 'standalone';
-const areaLabel = getCanonicalPlantAreaLabel('bombeo', locale);
-const areaCatalogHref = isEs ? '/catalogo/?area=bombeo' : '/en/catalog/?area=bombeo';
-const stripSkus = showVerticalShell ? getVerticalCatalogSubset('bombeo').slice(0, 1) : [];
 ---
 
 <div data-island-standalone="pumping" data-island-mode={mode} data-lang={locale}>
@@ -40,36 +36,7 @@ const stripSkus = showVerticalShell ? getVerticalCatalogSubset('bombeo').slice(0
   <section class="section smat-bombeo-main" id="bombeo-main-section">
     <div class="container">
       {showVerticalShell && (
-        <div class="smat-vertical-anchor-bar smat-mb-md" data-vertical-catalog-anchor="bombeo">
-          <img
-            src="/images/productos/impulsor-bomba-lodos-serie-ah.webp"
-            alt={areaLabel}
-            width="640"
-            height="480"
-            loading="eager"
-            decoding="async"
-            class="smat-vertical-anchor-thumb"
-          />
-          <div class="smat-vertical-anchor-copy">
-            <strong>{areaLabel}</strong>
-            <p>
-              {isEs
-                ? 'Impulsores Cr27%, volutas 5-5-4, sellos secos y cartuchos GGG40 disponibles para selección directa en catálogo.'
-                : '27% Cr impellers, 5-5-4 wet-end lots, dry seals, and GGG40 bearing cartridges ready in the full catalog.'}
-            </p>
-          </div>
-          <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="bombeo">
-            {isEs ? `Ver catálogo de ${areaLabel} →` : `Browse ${areaLabel} catalog →`}
-          </a>
-        </div>
-      )}
-
-      {showVerticalShell && stripSkus.length > 0 && (
-        <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="bombeo">
-          {stripSkus.map((sku) => (
-            <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
-          ))}
-        </div>
+        <VerticalStorefrontSection areaId="bombeo" locale={locale} />
       )}
 
       {showVerticalShell && (

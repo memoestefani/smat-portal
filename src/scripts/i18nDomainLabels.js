@@ -208,6 +208,7 @@ export const SMAT_CART_LABELS = Object.freeze({
     drawerTitle: 'Tu Requisición',
     addCta: '+ Agregar a Requisición',
     addShort: '+ Requisición',
+    pasteExcelLabel: 'Pegar lista Excel / SAP',
     emptyTitle: 'Partidas en Tu Requisición',
     emptyPrompt: 'Tu Requisición está vacía. Agrega refacciones desde el catálogo.',
   }),
@@ -217,10 +218,34 @@ export const SMAT_CART_LABELS = Object.freeze({
     drawerTitle: 'Your Requisition',
     addCta: '+ Add to Requisition',
     addShort: '+ Requisition',
+    pasteExcelLabel: 'Paste Excel / SAP list',
     emptyTitle: 'Items in Your Requisition',
     emptyPrompt: 'Your Requisition is empty. Add spares from the catalog.',
   }),
 });
+
+/**
+ * Formatea conteo comercial industrial ("5 medidas" / "5 sizes", cero "tallas").
+ * @param {number} count
+ * @param {'es'|'en'} [lang='es']
+ * @returns {string}
+ */
+export function formatMeasureCountLabel(count, lang = 'es') {
+  const n = Math.max(0, Number(count) || 0);
+  const isEn = String(lang).toLowerCase() === 'en';
+  if (isEn) return `${n} ${n === 1 ? 'size' : 'sizes'}`;
+  return `${n} ${n === 1 ? 'medida' : 'medidas'}`;
+}
+
+/**
+ * Asegura exactamente un espacio tipográfico antes de la flecha en CTAs.
+ * @param {string} [label='']
+ * @returns {string}
+ */
+export function formatCtaArrow(label = '') {
+  const clean = String(label || '').replace(/\s*→+\s*$/g, '').trim();
+  return clean ? `${clean} →` : '→';
+}
 
 /**
  * Obtiene etiqueta operativa traducida y nota metodológica secundaria sin epónimos en títulos primarios.

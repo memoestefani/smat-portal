@@ -13,7 +13,11 @@ import {
   buildFullQuoteOutboxPayload,
   buildWhatsappOrderUrl,
 } from '../src/scripts/quoteOutboxDomBinder.js';
-import { deriveCheckoutViewState } from '../src/scripts/quoteWizardController.js';
+import {
+  buildLeadGateFeedback,
+  deriveCheckoutViewState,
+  matchMiningUnitFromCatalog,
+} from '../src/scripts/quoteWizardController.js';
 import {
   processRfqEdgeRelay,
   signLeadPayloadHmacSha256,
@@ -30,15 +34,20 @@ function readSiteFile(relPath) {
 
 test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checkout 4 campos y términos sin pre-check', () => {
   const header = readSiteFile('src/components/Header.astro');
+  const desktopHeaderSection = header.split('<details class="header-mobile-menu"')[0] || header;
   assert.equal(header.includes('header-bom-link'), false, 'Header no debe incluir .header-bom-link redundante');
-  assert.equal(header.includes('Excel / SAP'), false, 'Header no debe mostrar Excel / SAP en escritorio');
+  assert.equal(desktopHeaderSection.includes('Excel / SAP'), false, 'Header no debe mostrar Excel / SAP en escritorio');
   assert.ok(header.includes('.header-utility-strip { display: none; }'), 'Header debe ocultar franja superior en móvil <= 768px');
 
   const wizard = readSiteFile('src/components/QuoteWizard.astro');
   const privateListPanel = readSiteFile('src/components/QuotePrivateListPanel.astro');
   const checkoutMarkup = `${wizard}\n${privateListPanel}`;
   assert.ok(wizard.includes('id="qw-required-contact-fields"'), 'QuoteWizard debe agrupar #qw-required-contact-fields');
-  assert.ok(wizard.includes('id="qw-optional-logistics-drawer"'), 'QuoteWizard debe mover entrega y folio opcionales a drawer');
+  assert.ok(wizard.includes('id="qw-advanced-erp-drawer"'), 'QuoteWizard debe mover entrega y folio ERP opcionales a drawer #qw-advanced-erp-drawer');
+  assert.equal(wizard.includes('id="qw-optional-logistics-drawer"'), false, 'QuoteWizard debe purgar id legado qw-optional-logistics-drawer');
+  assert.ok(wizard.includes('id="qw-mining-units-datalist"') && wizard.includes('list="qw-mining-units-datalist"'), 'QuoteWizard debe conectar #wb-company a #qw-mining-units-datalist (52 unidades)');
+  assert.ok(wizard.includes('id="gate-lead-status"'), 'QuoteWizard debe exponer retroalimentación visible #gate-lead-status');
+  assert.equal(wizard.includes('EN 1 PANTALLA'), false, 'QuoteWizard no debe incluir jerga interna EN 1 PANTALLA');
   for (const fieldId of ['wb-name', 'wb-email', 'wb-company', 'wb-phone']) {
     assert.match(wizard, new RegExp(`id="${fieldId}"[^>]*required`), `Campo ${fieldId} debe ser obligatorio en Paso 2`);
   }
@@ -50,6 +59,15 @@ test('V140-B9..B10: Header limpio sin Excel/SAP ni barra móvil superior, Checko
   assert.equal(deriveCheckoutViewState({ items: [], privatePartList: [] }).mode, 'empty');
   assert.equal(deriveCheckoutViewState({ items: [], privatePartList: ['E4147'] }).mode, 'private_list');
   assert.equal(deriveCheckoutViewState({ items: [{ id: 'X' }], privatePartList: [], lane: 'OC_SAP' }).selectedLane, 'OC_SAP');
+
+  const matched = matchMiningUnitFromCatalog('San Dimas (Tayoltita, Durango)');
+  assert.equal(matched?.groupId, 'first-majestic');
+  const leadFeedbackOk = buildLeadGateFeedback({ company: 'San Dimas (Tayoltita, Durango)', lang: 'es' });
+  assert.equal(leadFeedbackOk.statusClass, 'ok');
+  assert.equal(leadFeedbackOk.classification, 'PRIORITY_MINING_PLANT');
+  assert.ok(leadFeedbackOk.message.includes('First Majestic Silver Corp.'));
+  const leadFeedbackIdle = buildLeadGateFeedback({ company: '', lang: 'es' });
+  assert.equal(leadFeedbackIdle.statusClass, 'idle');
 
   const tray = readSiteFile('src/components/QuickOrderTray.astro');
   assert.equal(/id="smat-qtray-g5-advance"[^>]*checked/.test(tray), false, '#smat-qtray-g5-advance no debe venir pre-marcado');
@@ -229,4 +247,12 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   });
   assert.equal(upstreamErr.status, 422);
   assert.equal(upstreamErr.payload.ok, false);
+
+  const telemetryRes = await processRfqEdgeRelay({
+    method: 'POST',
+    body: { event_type: 'telemetry', event_name: 'commerce_surface_view', route_path: '/bombeo/' },
+    env: {},
+  });
+  assert.equal(telemetryRes.status, 202);
+  assert.equal(telemetryRes.payload.status, 'telemetry_accepted');
 });

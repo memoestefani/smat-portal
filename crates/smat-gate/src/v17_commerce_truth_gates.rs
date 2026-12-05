@@ -158,12 +158,12 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         }
     }
 
-    // 3. V28 Entrada Dual: Verificar que /flotacion/ conserva el enlace secundario al catalogo canonico sin clonar el grid entero
+    // 3. V29 Entrada Dual: Verificar que /flotacion/ expone vitrina real y enlace secundario al catalogo canonico sin anchor-bar duplicada
     let flot_html_path = dist_dir.join("flotacion/index.html");
     if flot_html_path.exists() {
         let flot_html = fs::read_to_string(&flot_html_path).unwrap_or_default();
-        if !flot_html.contains("smat-vertical-anchor-bar") || !flot_html.contains("/catalogo/?area=flotacion") {
-            return Err("V28: dist/flotacion/index.html debe conservar enlace secundario al catalogo canonico (/catalogo/?area=flotacion) via smat-vertical-anchor-bar".to_string());
+        if flot_html.contains("smat-vertical-anchor-bar") || !flot_html.contains("data-vertical-storefront-strip") || !flot_html.contains("/catalogo/?area=flotacion") {
+            return Err("V29: dist/flotacion/index.html debe exponer vitrina [data-vertical-storefront-strip] + enlace /catalogo/?area=flotacion sin .smat-vertical-anchor-bar".to_string());
         }
     }
     // Blindaje Anti-Luis (INV-SMAT-SCI-34): prohibido exponer tablas OEM en texto plano dentro de public/data/

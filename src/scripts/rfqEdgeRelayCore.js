@@ -107,6 +107,27 @@ export async function processRfqEdgeRelay({
     };
   }
 
+  if (body && typeof body === 'object' && !Array.isArray(body) && String(body.event_type || '').toLowerCase() === 'telemetry') {
+    const honeypot = String(body.website ?? body.website_honeypot ?? '').trim();
+    if (honeypot.length > 0) {
+      return {
+        status: 403,
+        payload: { ok: false, status: 'honeypot_blocked', error: 'honeypot_blocked' },
+      };
+    }
+    const cleanEvent = String(body.event_name || 'commerce_surface_view').replace(/[^a-zA-Z0-9_:-]/g, '').slice(0, 64) || 'commerce_surface_view';
+    const cleanRoute = String(body.route_path || '/').split('?')[0].slice(0, 128) || '/';
+    return {
+      status: 202,
+      payload: {
+        ok: true,
+        status: 'telemetry_accepted',
+        event_name: cleanEvent,
+        route_path: cleanRoute,
+      },
+    };
+  }
+
   const validation = validateRfqSubmissionBody(body);
   if (!validation.ok || !validation.normalized) {
     return {

@@ -1,5 +1,5 @@
 ---
-import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
+import { formatAvailabilityBadgeHuman, formatMeasureCountLabel } from '../scripts/i18nDomainLabels.js';
 import { formatSkuMassLabel, getSkuStorefrontAction } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -28,8 +28,9 @@ const hasTrailingArrow = /→\s*$/.test(storefrontAction.label);
 const tripletSummary = (sku?.geometric_triplet_mm?.a_id_mm && sku?.geometric_triplet_mm?.b_od_mm)
   ? `${sku.geometric_triplet_mm.a_id_mm}×${sku.geometric_triplet_mm.b_od_mm} mm`
   : '';
+const isFixedUnitDirectAdd = storefrontAction.kind === 'add' && String(sku.purchase_mode || '') === 'fixed_unit';
 const variantMicroLabel = [
-  sizesCount > 1 ? `${sizesCount} ${isEs ? 'tallas' : 'sizes'}` : '',
+  sizesCount > 1 ? formatMeasureCountLabel(sizesCount, lang) : '',
   matsCount > 1 ? `${matsCount} ${isEs ? 'materiales' : 'materials'}` : '',
   tripletSummary,
 ].filter(Boolean).slice(0, 2).join(' · ');
@@ -87,7 +88,7 @@ const massText = sku.mass_kg
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
 
     <div class="smat-sf-actions">
-      {storefrontAction.kind === 'add' ? (
+      {isFixedUnitDirectAdd ? (
         <button
           type="button"
           class="smat-sf-btn-add smat-buy-cta"

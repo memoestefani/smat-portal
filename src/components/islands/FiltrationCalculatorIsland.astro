@@ -9,10 +9,8 @@
 import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
-import ProductStorefrontCard from '../ProductStorefrontCard.astro';
+import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import rolesData from '../../../data/roles.json';
-import { getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
-import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -30,9 +28,6 @@ const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
 const productsBase = isEs ? '/productos/' : '/en/products/';
-const areaLabel = getCanonicalPlantAreaLabel('filtracion', locale);
-const areaCatalogHref = isEs ? '/catalogo/?area=filtracion' : '/en/catalog/?area=filtracion';
-const stripSkus = showVerticalShell ? getVerticalCatalogSubset('filtracion').slice(0, 1) : [];
 
 const filtVertical = rolesData.verticals.find((v) => v.id === 'filtracion');
 const roleIdTarget = variant === 'parts' ? 'repuestos_prensa' : 'prensa_completa';
@@ -75,36 +70,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class="smat-vertical-anchor-bar smat-mb-md" data-vertical-catalog-anchor="filtracion">
-          <img
-            src="/images/productos/lonas-y-placas-filtro-prensa-16bar.webp"
-            alt={areaLabel}
-            width="640"
-            height="480"
-            loading="eager"
-            decoding="async"
-            class="smat-vertical-anchor-thumb"
-          />
-          <div class="smat-vertical-anchor-copy">
-            <strong>{areaLabel}</strong>
-            <p>
-              {isEs
-                ? 'Placas de polipropileno 800–1500 mm, lonas selladas NOM-141, corre-placas y mecanismos de espesador en catálogo.'
-                : '800–1500 mm PP plates, NOM-141 sealed filter cloths, plate shifters, and thickener drives in catalog.'}
-            </p>
-          </div>
-          <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="filtracion">
-            {isEs ? 'Ver catálogo de Filtración →' : 'Browse Filtration catalog →'}
-          </a>
-        </div>
-
-        {stripSkus.length > 0 && (
-          <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="filtracion">
-            {stripSkus.map((sku) => (
-              <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
-            ))}
-          </div>
-        )}
+        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
 
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
@@ -261,7 +227,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
     {variant === 'hub' && (
       <section class="section circuit-nav-band">
         <div class="container">
-          <a href={isEs ? '/nosotros/#catalog-circuit-navigator-drawer' : '/en/about/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
+          <a href={isEs ? '/catalogo/#catalog-circuit-navigator-drawer' : '/en/catalog/#catalog-circuit-navigator-drawer'} class="smat-inline-link">
             {isEs ? 'Diagrama P&ID de Circuito y Reglas Metalúrgicas →' : 'Filtration Circuit P&ID Map & Rules →'}
           </a>
         </div>

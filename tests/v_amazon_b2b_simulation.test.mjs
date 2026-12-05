@@ -121,9 +121,10 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(qwSrc.includes('id="wb-submit-outbox-btn"'), false);
     assert.ok(qwSrc.includes('id="qw-stage1-omnibox-input"'));
     assert.ok(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'));
+    assert.ok(qwSrc.includes('id="cos-primary-submit-btn"'));
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.ok(cosSrc.includes('id="cos-vendor-passport-details"'));
-    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"'));
+    assert.equal(cosSrc.includes('id="cos-primary-submit-btn"'), false);
   });
 
   it('P2-S5: CheckoutOrderSummary derecho funciona como resumen limpio sin duplicar WhatsApp ni jerga SSOT', () => {
@@ -213,6 +214,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     const shareUrl = buildShareableRfqUrl({ lang: 'en' });
     assert.ok(shareUrl.includes('/en/quote/'));
     assert.ok(shareUrl.includes('rfq_v3='));
+    const vStrip = readSiteFile('src/components/VerticalStorefrontSection.astro');
+    assert.ok(vStrip.includes('data-vertical-catalog-anchor={areaId}') && !vStrip.includes('.slice('), 'VerticalStorefrontSection debe anclar ?area sin slice()');
     for (const [rel, areaId] of [
       ['src/components/islands/PumpingHubIsland.astro', 'bombeo'],
       ['src/components/islands/CycloneScreenIsland.astro', 'clasificacion'],
@@ -221,7 +224,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     ]) {
       const isl = readSiteFile(rel);
       assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% sin slice(0,4)`);
-      assert.ok(isl.includes(`data-vertical-catalog-anchor="${areaId}"`), `${rel} mantiene ancla física hacia catálogo ?area=${areaId}`);
+      assert.ok(isl.includes('<VerticalStorefrontSection') && isl.includes(`areaId="${areaId}"`), `${rel} monta VerticalStorefrontSection hacia catálogo ?area=${areaId}`);
     }
   });
 

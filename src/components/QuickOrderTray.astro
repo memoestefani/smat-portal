@@ -91,7 +91,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
           {isEs ? 'WhatsApp' : 'WhatsApp'}
         </a>
         <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="smat-qtray-text-link">
-          {isEs ? 'Lista Excel / SAP' : 'Excel / SAP list'}
+          {cartLabels.pasteExcelLabel}
         </a>
         <button type="button" id="smat-qtray-clear-btn" class="smat-qtray-text-btn hidden" hidden>
           {isEs ? 'Vaciar' : 'Clear'}

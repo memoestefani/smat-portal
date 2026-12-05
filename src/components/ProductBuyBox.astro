@@ -1,6 +1,6 @@
 ---
 import BuyBoxTradeInPanel from './BuyBoxTradeInPanel.astro';
-import { formatAvailabilityBadgeHuman } from '../scripts/i18nDomainLabels.js';
+import { formatAvailabilityBadgeHuman, formatCtaArrow } from '../scripts/i18nDomainLabels.js';
 import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
 import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
 import { isFixedUnitPdpSku } from '../scripts/pdpDomainCalculatorLoader.js';
@@ -72,7 +72,7 @@ const optionStepCount = (hasSizePicker ? 1 : 0) + (hasMatPicker ? 1 : 0);
 const nextStepPrefix = optionStepCount > 0 ? `${optionStepCount + 1}. ` : '';
 const econAnchor = showTradeIn
   ? (isEs ? 'Ventaja por intercambio: -22% con casco GGG40 intacto o compra nueva' : 'Core exchange benefit: -22% with intact GGG40 core or new part')
-  : avail.leadTime;
+  : (isEs ? 'Suministro directo desde planta Durango con trazabilidad de lote.' : 'Direct Durango plant supply with dimensional lot traceability.');
 const defaultMatOption = configOptions.find((o) => o.value === sku.default_material) || configOptions[0] || {
   value: sku.default_material || 'STD',
   label: displayHardness,
@@ -140,7 +140,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
           <div class="smat-slug-static-spec-inline">
             <span>{isEs ? 'Aleación:' : 'Alloy:'}</span>{' '}
             <strong class="font-mono-tech">{defaultMatOption.label}</strong>
-            <span> · {avail.leadTime}</span>
           </div>
           <input type="hidden" id="slug-mat-select" data-slug-mat-select value={defaultMatOption.value} />
         </>
@@ -183,12 +182,12 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
       class="smat-slug-btn-primary smat-buy-cta"
     >
-      {primaryCtaText} <span class="smat-arrow-nowrap">→</span>
+      {formatCtaArrow(primaryCtaText)}
     </button>
 
     {!isFixedUnitSku && (
       <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
-        {isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing'} <span class="smat-arrow-nowrap">→</span>
+        {formatCtaArrow(isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing')}
       </button>
     )}
 
@@ -226,7 +225,11 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     <div class="smat-slug-passport-title">
       {isEs ? 'Respaldo de compra en México:' : 'Direct procurement support in Mexico:'}
     </div>
-    <p>• {isEs ? 'Compra directa CFDI 4.0 u Orden de Compra SAP/ERP' : 'Direct CFDI 4.0 invoice or SAP/ERP Purchase Order'}</p>
+    <ul class="smat-pdp-trust-proofs" data-pdp-trust-proofs="1">
+      <li>{isEs ? 'Despacho directo desde planta Durango (CFDI 4.0 u OC SAP)' : 'Direct Durango plant dispatch (CFDI 4.0 or SAP PO)'}</li>
+      <li>{isEs ? 'Cotejo físico 1:1 en barrenos y caras antes de embarque' : '1:1 physical bolt & face verification before shipping'}</li>
+      <li>{isEs ? 'Trazabilidad de lote y dureza ASTM A532 / Shore A' : 'Lot traceability & ASTM A532 / Shore A certification'}</li>
+    </ul>
     <p>• SAT {sat.clave_prod_serv} · {sat.clave_unidad} · {sat.fraccion_arancelaria}</p>
     <p data-pdp-freight-line>• {avail.leadTime}</p>
     <p
@@ -362,6 +365,16 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       display: inline;
       margin: 0;
       font-variant-numeric: tabular-nums;
+    }
+    .smat-pdp-trust-proofs {
+      margin: 0.2rem 0 0.25rem;
+      padding-left: 1rem;
+      display: grid;
+      gap: 0.15rem;
+      font-size: 0.76rem;
+      line-height: 1.3;
+      color: #0f172a;
+      font-weight: 600;
     }
   }
 </style>

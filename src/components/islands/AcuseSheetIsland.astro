@@ -206,8 +206,8 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
             ? 'Válido para suministro directo en Durango (Incoterms EXW / DAP • Certificación ASTM A532 Cr27 HRC ≥ 58). Las partidas privadas o bajo plano se cotizan según sus variables de pulpa.'
             : 'Valid for direct supply from Durango (Incoterms EXW / DAP • ASTM A532 Cr27 Melt Cert HRC ≥ 58). Private part lists and engineered packages are quoted to your slurry operating specs.'}
         </div>
-        <pre id="sap-plaintext-block" data-hash-algo="fnv1a" class="acuse-sap-pre">{ssrEmptyVm.sapPreviewText}</pre>
-        <details class="acuse-payload-details" id="acuse-full-payload-details">
+        <pre id="sap-plaintext-block" data-hash-algo="fnv1a" class="acuse-sap-pre no-print">{ssrEmptyVm.sapPreviewText}</pre>
+        <details class="acuse-payload-details no-print" id="acuse-full-payload-details">
           <summary class="acuse-payload-summary">
             {isEs
               ? 'Ver resumen técnico completo transmitido (hidráulica, metrología y cinemática)'
@@ -280,9 +280,9 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
           <JrpReorderCore
             lang={lang}
             mode="acuse"
-            skuId="SMAT-PUMP-IMP-AH"
-            partCode="E4147"
-            title={isEs ? 'Impulsor Cerrado Alto Cromo 27% (E4147)' : 'High Chrome 27% Closed Impeller (E4147)'}
+            skuId=""
+            partCode=""
+            title={isEs ? 'Refacción Crítica de Desgaste' : 'Critical Wear Spare Part'}
             reorderDays={90}
             traySource="acuse_jrp_upsell"
             showTradeIn={false}
@@ -384,7 +384,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
   }
   @media print {
     :global(body) { background: #ffffff !important; color: #000000 !important; margin: 0 !important; padding: 0 !important; }
-    :global(.no-print), :global(header), :global(footer), .screen-actions, :global(#nav-header), :global(#main-footer) { display: none !important; }
+    :global(.no-print), :global(header), :global(footer), .screen-actions, .acuse-sap-pre, .acuse-payload-details, :global(#nav-header), :global(#main-footer) { display: none !important; }
     .ack-main { padding: 0 !important; background: none !important; }
     .ack-container { max-width: 100% !important; margin: 0 !important; }
     .requisition-sheet { box-shadow: none !important; padding: 0 !important; border: none !important; border-radius: 0 !important; }

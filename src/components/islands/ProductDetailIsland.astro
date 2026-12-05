@@ -109,7 +109,7 @@ const waInitialMsg = isEs
   : `[SMAT-DGO | REF: ${refRoute}] Hello SMAT, please share quote and lead time for ${title} (Size: ${variantMatrix.default_size}, Material: ${sku.default_material}, Mass: ${waMassLabel}).`;
 const showTradeIn = sku.id === 'SMAT-PUMP-BRG-005M';
 const showLot554CrossSell = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-LINERS-AH'].includes(sku.id);
-const lot554Href = isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/ah-wet-end-554-wear-lot/';
+const lot554Href = isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/';
 const coupledSku = getQuickProductBySlugOrAlias(sku.coupled_pair_sku);
 const coupledSlug = coupledSku ? (isEs ? `/productos/${coupledSku.slug_es}/` : `/en/products/${coupledSku.slug_en}/`) : catalogBase;
 const localizedVariantMatrix = {

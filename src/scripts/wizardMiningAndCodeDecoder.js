@@ -16,6 +16,8 @@ import {
   generateSmatPartCode,
   resolveMiningDistrictPreset
 } from './workbenchBus.js';
+import { validatePlantLeadInput } from './slurryEngine.js';
+import { MINING_GROUPS_CATALOG } from './wizardCatalogData.js';
 
 /**
  * Resuelve los parámetros reológicos pre-calibrados (Cw, d80, Ss, pH, Q, altitud) para una unidad minera
@@ -192,4 +194,110 @@ export function initMiningPresetTelemetryBridge(root = typeof document !== 'unde
 }
 
 export { resolveBomPartSpecs } from './pumpAssemblyAndDriveEngine.js';
+
+export function matchMiningUnitFromCatalog(rawInput = '') {
+  const query = String(rawInput || '').trim().toLowerCase();
+  if (query.length < 2) return null;
+  for (const grp of MINING_GROUPS_CATALOG) {
+    for (const unit of grp.units || []) {
+      const unitName = String(unit.name || '');
+      if (unitName.toLowerCase() === query) {
+        return { groupId: grp.id, groupName: grp.name, unitName, pulpProfile: unit.pulp_profile || '' };
+      }
+    }
+  }
+  if (query.length < 4) return null;
+  for (const grp of MINING_GROUPS_CATALOG) {
+    for (const unit of grp.units || []) {
+      const unitName = String(unit.name || '');
+      if (unitName.toLowerCase().includes(query)) {
+        return { groupId: grp.id, groupName: grp.name, unitName, pulpProfile: unit.pulp_profile || '' };
+      }
+    }
+  }
+  return null;
+}
+
+export function buildLeadGateFeedback({ company = '', lang = 'es', pulpParams = {} } = {}) {
+  const isEs = String(lang || 'es').toLowerCase() !== 'en';
+  const trimmed = String(company || '').trim();
+  const matchedUnit = matchMiningUnitFromCatalog(trimmed);
+  const validation = validatePlantLeadInput({ company: trimmed, ...pulpParams });
+
+  if (trimmed.length < 2) {
+    return {
+      statusClass: 'idle',
+      classification: validation.classification,
+      matchedUnit: null,
+      message: isEs
+        ? 'Capture empresa o unidad minera (52 unidades verificadas) y teléfono para validación prioritaria.'
+        : 'Enter your company or mine unit (52 verified sites) and phone for priority plant routing.',
+    };
+  }
+  if (!validation.plausible) {
+    return {
+      statusClass: 'warn',
+      classification: validation.classification,
+      matchedUnit,
+      message: isEs ? validation.badgeLabelEs : validation.badgeLabelEn,
+    };
+  }
+  if (matchedUnit) {
+    return {
+      statusClass: 'ok',
+      classification: validation.classification,
+      matchedUnit,
+      message: isEs
+        ? `Unidad verificada (${matchedUnit.groupName}) • ${matchedUnit.pulpProfile || validation.slaCommitmentEs}`
+        : `Verified site (${matchedUnit.groupName}) • ${matchedUnit.pulpProfile || 'Priority Plant Engineering Desk'}`,
+    };
+  }
+  return {
+    statusClass: 'ok',
+    classification: validation.classification,
+    matchedUnit: null,
+    message: isEs
+      ? `${validation.badgeLabelEs} — ${validation.slaCommitmentEs}`
+      : `${validation.badgeLabelEn} — Priority plant engineering dispatch`,
+  };
+}
+
+/**
+ * Conecta #wb-company (<datalist> 52 unidades) con #gate-lead-status y selectores mineros.
+ * @param {{ doc?: Document | null, lang?: string }} [opts]
+ */
+export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'undefined' ? document : null, lang = 'es' } = {}) {
+  if (!doc) return null;
+  const companyEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-company'));
+  const statusEl = doc.getElementById('gate-lead-status');
+  if (!companyEl || !statusEl) return null;
+
+  const syncLeadGate = () => {
+    const feedback = buildLeadGateFeedback({ company: companyEl.value, lang });
+    statusEl.textContent = feedback.message;
+    statusEl.setAttribute('data-lead-classification', feedback.classification);
+    statusEl.setAttribute('data-status-tone', feedback.statusClass);
+
+    if (feedback.matchedUnit) {
+      const grpSel = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
+      const unitSel = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-unit-select'));
+      if (grpSel && grpSel.value !== feedback.matchedUnit.groupId) {
+        grpSel.value = feedback.matchedUnit.groupId;
+        grpSel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (unitSel && unitSel.value !== feedback.matchedUnit.unitName) {
+        unitSel.value = feedback.matchedUnit.unitName;
+        unitSel.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    return feedback;
+  };
+
+  if (companyEl.getAttribute('data-lead-gate-bound') !== '1') {
+    companyEl.setAttribute('data-lead-gate-bound', '1');
+    companyEl.addEventListener('input', syncLeadGate);
+    companyEl.addEventListener('change', syncLeadGate);
+  }
+  return syncLeadGate();
+}
 

@@ -207,7 +207,7 @@ const productCategories = isEs ? [
               {isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
             </a>
             <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
-              {isEs ? 'Lista privada →' : 'Private list →'}
+              {isEs ? `${SMAT_CART_LABELS.es.pasteExcelLabel} →` : `${SMAT_CART_LABELS.en.pasteExcelLabel} →`}
             </a>
           </div>
           <span class="mobile-nav-group-label">{isEs ? '1. Comprar' : '1. Shop'}</span>

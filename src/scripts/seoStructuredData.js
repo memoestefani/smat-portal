@@ -146,7 +146,7 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
   return [
     {
       question: `¿Qué medidas y materiales están disponibles para ${title}?`,
-      answer: `Tallas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
+      answer: `Medidas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
     },
     {
       question: `¿Cómo verifican el ajuste dimensional 1:1 antes de embarcar desde Durango?`,

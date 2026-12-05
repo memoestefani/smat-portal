@@ -31,13 +31,12 @@ import { getDomainRouteMode } from './schemaRuntimeBinder.js';
 import { PIPE_SERIES_DIAMETER_MM } from './slurryEngine.js';
 import { bindVendorPassportDownloadButtons, initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
 import { bindAllWizardEventListeners, collectWizardDomRefs } from './wizardEventBindings.js';
-import { initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
+import { bindCompanyDatalistAndLeadGate, initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
+export { bindCompanyDatalistAndLeadGate, buildLeadGateFeedback, matchMiningUnitFromCatalog } from './wizardMiningAndCodeDecoder.js';
 import { normalizeLegacyCheckoutQuery } from './urlContextAndPartCodeParser.js';
 import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
 import { generateSmatPartCode, getAtomicPartSpecs, parseUrlContextParams, resolveInternalBudgetCategory } from './workbenchBus.js';
-
 const CHECKOUT_LANE_STORAGE_KEY = 'smat_checkout_lane_v1';
-
 export function deriveCheckoutViewState(rfqState = {}) {
   const items = Array.isArray(rfqState?.items) ? rfqState.items : [];
   const privateList = Array.isArray(rfqState?.privatePartList) ? rfqState.privatePartList : [];
@@ -293,5 +292,6 @@ export function initQuoteWizardController() {
   syncFabricacionTerms();
   win?.addEventListener('smat:tray-updated', syncFabricacionTerms);
   win?.addEventListener(RFQ_SESSION_UPDATE_EVENT, syncFabricacionTerms);
+  bindCompanyDatalistAndLeadGate({ doc: document, lang: isEs ? 'es' : 'en' });
   return syncSummary();
 }

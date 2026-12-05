@@ -171,7 +171,7 @@ export function getSkuStorefrontAction(sku, lang = 'es') {
   if (sizesCount > 1 && matsCount > 1) {
     return {
       kind: 'link',
-      label: isEn ? 'Select size & alloy →' : 'Seleccionar talla y aleación →',
+      label: isEn ? 'Select size & alloy →' : 'Seleccionar medida y aleación →',
     };
   }
   if (sizesCount > 1 && matsCount <= 1) {
@@ -188,7 +188,7 @@ export function getSkuStorefrontAction(sku, lang = 'es') {
   }
   return {
     kind: 'link',
-    label: isEn ? 'Select size & alloy →' : 'Seleccionar talla y aleación →',
+    label: isEn ? 'Select size & alloy →' : 'Seleccionar medida y aleación →',
   };
 }
 

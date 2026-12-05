@@ -167,6 +167,31 @@ export function buildCatalogFacetedViewModel(_options = {}) {
 
 export const CATALOG_PAGE_SIZE = 36;
 
+export const CATALOG_MATERIAL_FILTERS = Object.freeze([
+  { id: 'all', es: 'Material: Todos', en: 'Material: All' },
+  { id: 'A05', es: 'Alto Cromo Cr27% (A05)', en: 'High Chrome 27% Cr (A05)' },
+  { id: 'R55', es: 'Hule Natural (R55)', en: 'Natural Rubber (R55)' },
+  { id: 'U01', es: 'Poliuretano (U01/PU)', en: 'Polyurethane (U01/PU)' },
+  { id: 'SiC', es: 'Carburo de Silicio (SiC)', en: 'Silicon Carbide (SiC)' },
+  { id: 'PP', es: 'Polipropileno / Filtro (PP)', en: 'Polypropylene / Filter (PP)' },
+]);
+
+/**
+ * Pure material facet matcher matching catalog SKU materials (normalizes PU/U01 aliases).
+ * @param {string | string[]} [materialsRaw]
+ * @param {string} [selectedMaterial]
+ */
+export function matchesCatalogMaterialFilter(materialsRaw = '', selectedMaterial = 'all') {
+  const mat = String(selectedMaterial || 'all').trim().toUpperCase();
+  if (!mat || mat === 'ALL') return true;
+  const list = Array.isArray(materialsRaw)
+    ? materialsRaw.map((m) => String(m || '').trim().toUpperCase())
+    : String(materialsRaw || '').split(',').map((m) => m.trim().toUpperCase()).filter(Boolean);
+  if (mat === 'U01') return list.some((m) => m === 'U01' || m === 'PU' || m.includes('URETANO'));
+  if (mat === 'PP') return list.some((m) => m === 'PP' || m === 'PVDF' || m === 'PP_R');
+  return list.some((m) => m === mat || m.includes(mat));
+}
+
 /**
  * Bimodal pagination: open Gestalt grid when `totalItems <= pageSize` (default 36),
  * deterministic slice window when `totalItems > pageSize`.
@@ -195,20 +220,22 @@ export function computeCatalogBimodalPagination({ totalItems = 0, page = 1, page
 
 /**
  * Builds canonical catalog URL search string omitting default values (`all`, `''`, `relevance`, `page <= 1`).
- * @param {{ area?: string, q?: string, avail?: string, sort?: string, page?: number }} [params]
+ * @param {{ area?: string, q?: string, avail?: string, material?: string, sort?: string, page?: number }} [params]
  * @returns {string}
  */
-export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', sort = 'relevance', page = 1 } = {}) {
+export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', sort = 'relevance', page = 1 } = {}) {
   const sp = new URLSearchParams();
   const cleanArea = String(area || 'all').trim().toLowerCase();
   const cleanQ = String(q || '').trim();
   const cleanAvail = String(avail || 'all').trim().toLowerCase();
+  const cleanMaterial = String(material || 'all').trim();
   const cleanSort = String(sort || 'relevance').trim().toLowerCase();
   const cleanPage = Math.max(1, Math.floor(Number(page) || 1));
 
   if (cleanArea && cleanArea !== 'all') sp.set('area', cleanArea);
   if (cleanQ) sp.set('q', cleanQ);
   if (cleanAvail && cleanAvail !== 'all') sp.set('disponibilidad', cleanAvail);
+  if (cleanMaterial && cleanMaterial.toLowerCase() !== 'all') sp.set('material', cleanMaterial);
   if (cleanSort && cleanSort !== 'relevance') sp.set('orden', cleanSort);
   if (cleanPage > 1) sp.set('pagina', String(cleanPage));
   const qs = sp.toString();

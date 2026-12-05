@@ -109,7 +109,9 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   assert.equal(qtAstroV24.includes('DAM005'), false, 'QuickOrderTray no debe exponer codigo DAM005 (usar GGG40)');
   assert.ok(qtAstroV24.includes('grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px'));
   const cosSrcV27 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
-  assert.ok(cosSrcV27.includes('id="cos-primary-submit-btn"') && cosSrcV27.includes('form="qw-checkout-form"'), 'CheckoutOrderSummary debe exponer CTA sticky conectado al formulario');
+  const wizardSrcV29 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
+  assert.equal(cosSrcV27.includes('id="cos-primary-submit-btn"'), false, 'CheckoutOrderSummary no debe duplicar boton submit');
+  assert.ok(wizardSrcV29.includes('id="cos-primary-submit-btn"') && wizardSrcV29.includes('form="qw-checkout-form"'), 'QuoteWizard #stage-3 debe alojar el unico boton submit conectado al formulario');
 
   const acuseAstroV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8');
   assert.equal(acuseAstroV26.includes('almacen-patio-cotizador.webp'), false, 'Acuse no debe incluir miniatura decorativa Goodhart');
@@ -127,10 +129,25 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 
   const acuseHelpersSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseProjectionHelpers.js'), 'utf8');
   const acuseCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseSheetController.js'), 'utf8');
+  const acuseExportSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseExportFormatters.js'), 'utf8');
+  assert.ok(acuseCtrlSrc.includes('./acuseExportFormatters.js') && acuseExportSrc.includes('buildAcuseSapPlaintextBlock'));
+  assert.ok(acuseAstroV26.includes('id="sap-plaintext-block"') && acuseAstroV26.includes('class="acuse-sap-pre no-print"'));
+  assert.equal(acuseAstroV26.includes('E4147'), false, 'V29-B01: AcuseSheetIsland SSR no debe hardcodear E4147');
   for (const forbidden of ['12.0', 'SMAT-PUMP-WETKIT-554', 'TODO', 'FIXME']) {
     assert.equal(acuseHelpersSrc.includes(forbidden), false, `acuseProjectionHelpers.js no debe contener ${forbidden}`);
     assert.equal(acuseCtrlSrc.includes(forbidden), false, `acuseSheetController.js no debe contener ${forbidden}`);
   }
+
+  const sfCardSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductStorefrontCard.astro'), 'utf8');
+  const qcSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/quickProductsCatalog.js'), 'utf8');
+  const seoSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/seoStructuredData.js'), 'utf8');
+  assert.equal(/\btallas?\b/i.test(sfCardSrc), false, 'V29-B03: ProductStorefrontCard no debe usar talla/tallas');
+  assert.equal(qcSrc.includes('Seleccionar talla'), false, 'V29-B03: quickProductsCatalog no debe usar talla');
+  assert.equal(seoSrc.includes('Tallas y series'), false, 'V29-B03: seoStructuredData no debe usar Tallas');
+  assert.ok(sfCardSrc.includes("purchase_mode || '') === 'fixed_unit'"), 'V29-B02: + Agregar directo restringido a fixed_unit');
+
+  const matrixFacetSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CatalogAvenuesMatrix.astro'), 'utf8');
+  assert.ok(matrixFacetSrc.includes('id="catalog-material-select"') && matrixFacetSrc.includes('matchesCatalogMaterialFilter'), 'V29-B04: Catalogo expone faceta Material');
 });
 
 test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Zero Debris V23', () => {

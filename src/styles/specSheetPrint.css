@@ -87,6 +87,8 @@
   .smat-wa-float,
   #smat-quick-order-tray,
   .no-print,
+  .acuse-sap-pre,
+  .acuse-payload-details,
   #stratum1-slug-card,
   .smat-slug-breadcrumb {
     display: none !important;

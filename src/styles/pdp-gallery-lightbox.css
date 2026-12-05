@@ -325,6 +325,9 @@
   .smat-qcard-tech-tabs {
     display: none;
   }
+  .smat-qcard-footer {
+    padding: 0.35rem 0.55rem;
+  }
   .smat-slug-telemetry-grid {
     grid-template-columns: 1fr;
   }

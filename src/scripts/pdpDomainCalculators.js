@@ -160,8 +160,10 @@ export async function evaluatePdpDomainCalculationAsync({
   return {
     series: targetSeries,
     material: recMat,
+    headRatio: metrics.headDeratingFactorHr,
+    efficiencyRatio: metrics.effDeratingFactorEr,
     summary: isEn
-      ? `Recommended: Series ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, velocity ${metrics.actualPipeVelocityMs.toFixed(2)} m/s).`
-      : `Recomendado: Serie ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, velocidad ${metrics.actualPipeVelocityMs.toFixed(2)} m/s).`,
+      ? `Recommended: Series ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, v ${metrics.actualPipeVelocityMs.toFixed(2)} m/s · HR ${metrics.headDeratingFactorHr.toFixed(3)} / ηr ${metrics.effDeratingFactorEr.toFixed(3)}).`
+      : `Recomendado: Serie ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, v ${metrics.actualPipeVelocityMs.toFixed(2)} m/s · HR ${metrics.headDeratingFactorHr.toFixed(3)} / ηr ${metrics.effDeratingFactorEr.toFixed(3)}).`,
   };
 }

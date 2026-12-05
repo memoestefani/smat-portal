@@ -11,7 +11,8 @@ const JSON_HEADERS: Record<string, string> = {
 export const POST: APIRoute = async ({ request, locals }) => {
   let body: Record<string, any> | null = null;
   try {
-    body = await request.json();
+    const rawText = await request.text();
+    body = rawText ? JSON.parse(rawText) : null;
   } catch {
     return new Response(
       JSON.stringify({ ok: false, status: 'invalid_json', error: 'invalid_json' }),

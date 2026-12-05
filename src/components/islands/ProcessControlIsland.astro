@@ -10,9 +10,8 @@
  */
 import MetrologyLabCore from '../cores/MetrologyLabCore.astro';
 import VerticalPageHeader from '../VerticalPageHeader.astro';
-import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_SUPPLY_DOORS, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
-import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
+import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
+import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -23,10 +22,7 @@ const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
 const showVerticalShell = mode === 'standalone';
-const areaLabel = getCanonicalPlantAreaLabel('control', locale);
-const areaCatalogHref = isEs ? '/catalogo/?area=control' : '/en/catalog/?area=control';
 const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pulp-density-scale/';
-const stripSkus = showVerticalShell ? getVerticalCatalogSubset('control').slice(0, 3) : [];
 ---
 
 {showVerticalShell && (
@@ -42,36 +38,7 @@ const stripSkus = showVerticalShell ? getVerticalCatalogSubset('control').slice(
 
     <section class="section smat-stage-compact" id="stage-diagnostic">
       <div class="container">
-        <div class="smat-vertical-anchor-bar smat-mb-md" data-vertical-catalog-anchor="control">
-          <img
-            src="/images/productos/balanza-marcy.webp"
-            alt={areaLabel}
-            width="640"
-            height="480"
-            loading="eager"
-            decoding="async"
-            class="smat-vertical-anchor-thumb"
-          />
-          <div class="smat-vertical-anchor-copy">
-            <strong>{areaLabel}</strong>
-            <p>
-              {isEs
-                ? 'Balanzas Marcy, pulverizadores de discos, filtros batch de presión, tamices ASTM E11 y platos en catálogo.'
-                : 'Marcy scales, disc pulverizers, pressure batch filters, and ASTM E11 test sieves in the catalog.'}
-            </p>
-          </div>
-          <a href={areaCatalogHref} class="btn btn-outline smat-tap-btn" data-vertical-catalog-link="control">
-            {isEs ? 'Ver catálogo de Laboratorio →' : 'Browse Laboratory catalog →'}
-          </a>
-        </div>
-
-        {stripSkus.length > 0 && (
-          <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip="control">
-            {stripSkus.map((sku) => (
-              <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
-            ))}
-          </div>
-        )}
+        <VerticalStorefrontSection areaId="control" locale={locale} />
 
         <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion" role="region" aria-label={isEs ? 'Calculadora metrológica de laboratorio' : 'Metrology lab calculator'}>
           <div class="wb-progressive-summary">

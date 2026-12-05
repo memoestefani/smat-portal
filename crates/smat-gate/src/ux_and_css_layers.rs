@@ -124,8 +124,8 @@ pub fn verify_print_pwa_and_core_hygiene(site_root: &Path) -> Result<(), String>
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().is_file())
         .count();
-    if src_file_count > 165 {
-        return Err(format!("V27: presupuesto ortho src/ <= 165 excedido ({} archivos)", src_file_count));
+    if src_file_count > 167 {
+        return Err(format!("V29: presupuesto ortho src/ <= 167 excedido ({} archivos)", src_file_count));
     }
 
     verify_instrument_shell_input_first(site_root)?;
@@ -222,7 +222,7 @@ pub fn verify_v160_antigoodhart_dist_gates(site_root: &Path) -> Result<(), Strin
     let tag_re = Regex::new(r"<[^>]+>").unwrap();
     let sf_sku_re = Regex::new(r#"data-sf-sku\s*=\s*"([^"]+)""#).unwrap();
     let forbidden_dist_re = Regex::new(
-        r"(?i)(inventario\s+real|in-country\s+stock|vendor\s+onboarding|\ben\s+stock\b|\bBOM:)"
+        r"(?i)(inventario\s+real|in-country\s+stock|vendor\s+onboarding|\ben\s+stock\b|\btallas\b|\bBOM:)"
     ).unwrap();
 
     for entry in WalkDir::new(&dist_dir).into_iter().filter_map(|e| e.ok()) {
@@ -369,10 +369,8 @@ pub fn verify_v90_purchase_first_wave_a(site_root: &Path) -> Result<(), String> 
     {
         return Err("V28: QuoteWizard.astro no debe exponer #wb-submit-outbox-btn, #qw-cfdi-popover ni boton muerto data-download-vendor-vcard".to_string());
     }
-    let summary_v28 = fs::read_to_string(site_root.join("src/components/CheckoutOrderSummary.astro"))
-        .map_err(|e| format!("Error leyendo CheckoutOrderSummary.astro: {}", e))?;
-    if !summary_v28.contains("id=\"cos-primary-submit-btn\"") {
-        return Err("V28: CheckoutOrderSummary.astro debe exponer el submit unico #cos-primary-submit-btn".to_string());
+    if !qw.contains("id=\"cos-primary-submit-btn\"") {
+        return Err("V29: QuoteWizard.astro (#stage-3) debe contener el submit primario #cos-primary-submit-btn".to_string());
     }
     let bindings_js = fs::read_to_string(site_root.join("src/scripts/wizardEventBindings.js"))
         .unwrap_or_default();

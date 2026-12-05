@@ -6,7 +6,7 @@ name = "smat-site"
 languages = ["rust", "javascript", "typescript", "html", "css"]
 
 [budget]
-max_files = 160
+max_files = 167
 max_loc = 22000
 max_html_tags = 680
 max_css_bytes = 204800
@@ -58,6 +58,7 @@ entry_points = [
     "src/components/QuoteWizard.astro",
     "src/components/QuotePrivateListPanel.astro",
     "src/components/BuyBoxTradeInPanel.astro",
+    "src/components/VerticalStorefrontSection.astro",
     "src/pages/api/rfq.ts",
     "src/scripts/rfqEdgeRelayCore.js",
     "src/scripts/pdpDomainCalculators.js",
@@ -67,6 +68,7 @@ entry_points = [
     "src/scripts/quickOrderTrayController.js",
     "src/scripts/quoteWizardController.js",
     "src/scripts/acuseProjectionHelpers.js",
+    "src/scripts/acuseExportFormatters.js",
     "src/scripts/verticalCalculatedKitResolver.js",
     "src/scripts/verticalStateAndCtaSyncBridge.js",
     "src/scripts/variantConstraintEngine.js",

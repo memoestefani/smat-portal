@@ -10,13 +10,17 @@
  */
 
 import {
-  buildAcuseSapAndTsvLines,
   buildAcuseViewModel as buildAcuseVmPure,
   enrichTrayItemsPreservingMetadata as enrichTrayItemsHelper,
   formatAcuseTrayRowHtml,
   isNonPumpDomain as isNonPumpDomainHelper,
   resolvePrimaryJrpSkuForFolio,
 } from './acuseProjectionHelpers.js';
+import {
+  buildAcuseSapPlaintextBlock,
+  buildAcuseSapTsvExport,
+  buildAcuseVendorPassportJson,
+} from './acuseExportFormatters.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
 import { resolveHonestWebhookStatus, OUTBOX_STATUS, isPlaceholderWebhookUrl } from './leadOutboxStateMachine.js';
@@ -29,7 +33,6 @@ import {
 } from './rfqSessionStore.js';
 import {
   bindVendorPassportDownloadButtons,
-  buildSapAnexo22ComplianceSummary,
   buildSmatVendorVcardString,
 } from './vendorPassportAndTradeInController.js';
 import { loadUnifiedEngineeringAndWorkbenchState } from './verticalStateAndCtaSyncBridge.js';
@@ -558,27 +561,40 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
           : `${urgencia === 'paro' ? 'Paro Operativo Prioritario' : 'Requisición Formal de Proyecto'} [${gateClassVal}${trustBoundaryId !== 'NONE' ? ' • ' + trustBoundaryId : ''}]`)
     );
 
-    const sapTrayLines = Array.isArray(trayState.items) && trayState.items.length > 0
-      ? trayState.items.map((it) => `LINE_ITEM: ${String(it.satLine || it.id || 'SMAT-SKU')} | QTY=${Number(it.qty) || 1}${it.coupledPairSku ? ` | COUPLED=${it.coupledPairSku}` : ''}`)
-      : [];
-    const sapBlockText = isEmptyRequisition
-      ? (isEn
-        ? `FOLIO: ${folio} | STATUS: DRAFT (NO ACTIVE LINE ITEMS)\nACTION: Select spares or paste parts list in /en/quote/ before dispatching to Durango Warehouse.`
-        : `FOLIO: ${folio} | ESTADO: BORRADOR SIN PARTIDAS ACTIVAS\nACCIÓN: Seleccione refacciones o pegue lista de partes en /cotizar/ antes de enviar al Almacén Durango.`)
-      : [
-        `FOLIO: ${folio} | ORDER_HASH: ${orderHashCode} | GATE: ${gateClassVal} | BOUNDARY: ${trustBoundaryId} | ${isEn ? 'LANE' : 'CARRIL'}: ${formatCheckoutLaneHuman(checkoutMeta.lane, uiLang)}`,
-        `${isEn ? 'COMPANY' : 'EMPRESA'}: ${empresa} | ${isEn ? 'REQUESTER' : 'SOLICITANTE'}: ${nombre}`,
-        `${isEn ? 'EQUIPMENT' : 'EQUIPO'}: ${equipo} (${fullCode})`,
-        ...sapTrayLines,
-        ...(isNonPumpRequisition
-          ? []
-          : [
-            `${isEn ? 'METALLURGY & DRIVE' : 'METALURGIA Y ARREGLO'}: ${matLabel} | ${transmision} (${floodImm}) | ${estacion} (${sealLabel})${nioshLabel}`,
-            `${isEn ? 'HYDRAULICS & ALTITUDE' : 'HIDRAULICA Y ALTITUD'}: ${hidraulica}`,
-            `KINEMATICS: delta=${claroMm}mm (b2=${b2Mm}mm, dEtaV=-${deltaEtaV}%, dvPipe=-${pipeVelLossVal}%), n2=${n2Rpm}RPM, u2=${u2Ms}m/s, Fr=${frKn}kN, C=${capCKn}kN, L10h=${l10h}h${structReason ? ' | ' + structReason : ''}`
-          ]),
-        `${isEn ? 'METROLOGY' : 'METROLOGIA'}: ${metrologia}`
-      ].join('\n');
+    const sapBlockText = buildAcuseSapPlaintextBlock({
+      isEmptyRequisition,
+      isEn,
+      uiLang,
+      folio,
+      orderHashCode,
+      gateClassVal,
+      trustBoundaryId,
+      selectedLaneParam: checkoutMeta.lane,
+      empresa,
+      nombre,
+      equipo,
+      fullCode,
+      trayItems: trayState.items || [],
+      isNonPumpRequisition,
+      matLabel,
+      transmision,
+      floodImm,
+      estacion,
+      sealLabel,
+      nioshLabel,
+      hidraulica,
+      claroMm,
+      b2Mm,
+      deltaEtaV,
+      pipeVelLossVal,
+      n2Rpm,
+      u2Ms,
+      frKn,
+      capCKn,
+      l10h,
+      structReason,
+      metrologia,
+    });
     setText('sap-plaintext-block', sapBlockText);
 
     const copySapBtn = document.getElementById('copy-sap-acuse-btn');
@@ -594,12 +610,19 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const dlTsvBtn = document.getElementById('download-tsv-acuse-btn');
     if (dlTsvBtn) {
       dlTsvBtn.onclick = () => {
-        const headers = ['Folio', 'Gate', 'Boundary', 'Empresa', 'Solicitante', 'Equipo', 'Codigo', 'Material', 'Arreglo', 'Inmunidad_Sumidero', 'Estacion', 'Sello', 'Peso_kg', 'NIOSH_Waters_Tier', 'Claro_mm', 'b2_mm', 'n2_RPM', 'u2_ms', 'Fr_kN', 'Capacidad_C_kN', 'L10h_h', 'Er_Cave', 'Vida_Impulsor_h', 'Delta_NPSH_m', 'Derating_IEC', 'K_Motor_Alt', 'Perdida_v_pct', 'Razon_Estructural', 'Hidraulica', 'Metrologia'];
-        const row = [folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode, matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || (isEn ? 'N/A' : 'S/D'), nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal, deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason, hidraulica, metrologia];
-        const multiTsv = (trayState.items?.length || 0) > 1
-          ? '\n' + buildAcuseSapAndTsvLines(trayState.items, { lane: selectedLaneParam }, uiLang) + '\n'
-          : '';
-        const tsv = headers.join('\t') + '\n' + row.map((v) => String(v || '').replace(/[\t\r\n]+/g, ' ')).join('\t') + '\n' + multiTsv;
+        const tsv = buildAcuseSapTsvExport({
+          isEn,
+          uiLang,
+          selectedLaneParam,
+          trayItems: trayState.items || [],
+          rowValues: [
+            folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode,
+            matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || (isEn ? 'N/A' : 'S/D'),
+            nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal,
+            deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason,
+            hidraulica, metrologia,
+          ],
+        });
         const blob = new Blob(['\uFEFF' + tsv], { type: 'text/tab-separated-values;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -633,23 +656,14 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const jsonBtn = document.getElementById('download-vendor-json-btn');
     if (jsonBtn) {
       jsonBtn.onclick = () => {
-        const anexo22 = buildSapAnexo22ComplianceSummary({
-          circuit: activeCircuit || leadItem?.circuit || 'bombeo',
-          smatCode: codigo || leadItem?.id || '',
-          stockRegime: leadItem?.stockRegime || 'hay',
-          estimatedMxn: normalizeCheckoutLane(selectedLaneParam, isEn ? 'en' : 'es') === 'OC_SAP' ? 65000 : 18500,
-          lang: uiLang,
+        const payload = buildAcuseVendorPassportJson({
+          isEn,
+          uiLang,
+          selectedLaneParam,
+          activeCircuit,
+          codigo,
+          leadItem,
         });
-        const payload = {
-          schema: 'smat.vendor.passport.v3',
-          companyName: 'SMAT Minerals S.A. de C.V.',
-          industrialHub: 'Mariano Salas #114, Col. Primer Presidente, Durango, DGO, C.P. 34166, México',
-          postalCode: '34166',
-          incoterms: ['EXW Durango', isEn ? 'DAP Mine Site' : 'DAP Unidad Minera'],
-          unspscCodes: ['40151500', '20121500', '40161500', '41111500'],
-          metallurgyCert: 'ASTM A532 Clase III Tipo A Cr27 >= 650 HB / HRC >= 58',
-          anexo22Compliance: anexo22,
-        };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');

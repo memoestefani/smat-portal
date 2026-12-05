@@ -42,27 +42,20 @@ const tcoRows = PUMPING_TCO_ROWS;
         </div>
         <div class="smat-mt-sm">
           <div class="smat-station-tabs-wrap">
-            <div class="smat-station-tabs" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
-              <button type="button" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
+            <div class="smat-station-tabs smat-station-tabs--visible" id="bombeo-station-tabs" role="tablist" aria-label={isEs ? 'Consolas de Bombeo de Lodos' : 'Slurry Pump Consoles'}>
+              <a href="?tab=hydraulics#bombeo-asistente" role="tab" aria-selected="true" class="smat-station-tab-btn is-active" data-station-tab="hydraulics">
                 {isEs ? '1. Hidráulica y Altitud' : '1. Hydraulics & Head'}
-              </button>
+              </a>
+              <a href="?tab=tribology#bombeo-asistente" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="tribology">
+                {isEs ? '2. Impulsor y Revestimientos' : '2. Impeller & Liners'}
+              </a>
+              <a href="?tab=seals#bombeo-asistente" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="seals">
+                {isEs ? '3. Sellado, Transmisión y Soporte' : '3. Seal, Drive & Bearings'}
+              </a>
+              <a href="?tab=assembly#bombeo-asistente" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="assembly">
+                {isEs ? '4. Armado Integral 5-5-4' : '4. Full 5-5-4 Assembly'}
+              </a>
             </div>
-            <details class="bombeo-more-tabs-drawer" id="bombeo-more-tabs-drawer">
-              <summary class="smat-station-tab-btn bombeo-more-tabs-summary">
-                {isEs ? 'Más estaciones (Tribología, Sellos, 5-5-4) ▾' : 'More stations (Tribology, Seals, 5-5-4) ▾'}
-              </summary>
-              <div class="bombeo-more-tabs-list" role="tablist" aria-label={isEs ? 'Estaciones técnicas adicionales' : 'Additional engineering stations'}>
-                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="tribology">
-                  {isEs ? '2. Impulsor y Revestimientos' : '2. Impeller & Liners'}
-                </button>
-                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="seals">
-                  {isEs ? '3. Sellado, Transmisión y Soporte' : '3. Seal, Drive & Bearings'}
-                </button>
-                <button type="button" role="tab" aria-selected="false" class="smat-station-tab-btn" data-station-tab="assembly">
-                  {isEs ? '4. Armado Integral 5-5-4' : '4. Full 5-5-4 Assembly'}
-                </button>
-              </div>
-            </details>
           </div>
 
           <div class="card smat-bombeo-sim-card smat-station-panel" id="pumping-hydraulics-stratum1" data-station-panel="hydraulics" data-stratum-1-instrument>
@@ -262,25 +255,27 @@ const tcoRows = PUMPING_TCO_ROWS;
       color: #7c2d12;
       text-decoration: underline;
     }
-    .bombeo-more-tabs-drawer {
-      display: inline-flex;
-      flex-direction: column;
-      gap: 0.4rem;
+    .smat-station-tabs--visible {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.45rem;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
     }
-    .bombeo-more-tabs-summary {
-      list-style: none;
+    .smat-station-tabs--visible .smat-station-tab-btn {
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       min-height: 48px;
-      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
     }
-    .bombeo-more-tabs-summary::-webkit-details-marker {
-      display: none;
-    }
-    .bombeo-more-tabs-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    @media (min-width: 768px) {
+      .smat-station-tabs--visible {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
     }
     .smat-bombeo-stratum2 :global(.smat-station-panel),
     .smat-bombeo-stratum2 :global(.sliders-wrap),

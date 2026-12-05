@@ -134,13 +134,6 @@ export function initPumpingTabRouter(root, initialDeepLink = null) {
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
     });
 
-    if (normalized !== 'hydraulics') {
-      const moreTabsDrawer = root.querySelector('#bombeo-more-tabs-drawer');
-      if (moreTabsDrawer instanceof HTMLDetailsElement) {
-        moreTabsDrawer.open = true;
-      }
-    }
-
     stationPanels.forEach((panel) => {
       const on = panel.getAttribute('data-station-panel') === normalized;
       if (on) {
@@ -175,7 +168,8 @@ export function initPumpingTabRouter(root, initialDeepLink = null) {
   };
 
   stationBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (evt) => {
+      evt.preventDefault();
       activateStation(btn.getAttribute('data-station-tab') || 'hydraulics');
     });
   });

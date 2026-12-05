@@ -2,7 +2,7 @@
 // Arquitectura PWA Soberana: Network-First para navegación HTML, Cache-First para estáticos versionados.
 // Purga determinista de versiones previas en evento 'activate'.
 
-const CACHE_NAME = 'smat-pwa-v16.0'; // Purges legacy BOM/pre-v16 caches & enforces /api NetworkOnly
+const CACHE_NAME = 'smat-pwa-v29'; // Purges pre-v29 caches & enforces /api NetworkOnly
 
 const PRECACHE_SHELL = [
   '/',
