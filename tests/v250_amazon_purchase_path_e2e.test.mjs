@@ -219,5 +219,10 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.equal(diagSrc.includes('<select'), false);
     assert.equal((diagSrc.match(/class="diag-pill/g) || []).length, 5);
     assert.ok(diagSrc.includes('data-diag-private-fallback'));
+
+    const headerSrc = readSiteFile('src/components/Header.astro');
+    const homeSrc = readSiteFile('src/components/islands/HomeLandingIsland.astro');
+    assert.ok(headerSrc.includes('SMAT_PLANT_AREAS_CANONICAL.map') && headerSrc.includes('area.stationEs'));
+    assert.ok(homeSrc.includes('area.stationEs') && !homeSrc.includes('href={`${catalogPath}?area=${area.key}`}'));
   });
 });

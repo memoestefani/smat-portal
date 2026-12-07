@@ -2,7 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
-import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
+import { SMAT_CART_LABELS, SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -18,19 +18,34 @@ const resolvedShellMode: 'browse' | 'checkout' = shellMode ?? (isTransactionTerm
 const isCheckoutShell = resolvedShellMode === 'checkout';
 const catalogCount = getQuickProductsCatalog().length;
 
-const productCategories = isEs ? [
-  { href: '/bombeo/', label: 'Bombas para Lodos', sub: 'Impulsores Cr27, volutas 5-5-4, sellos secos y Cartuchos de Rodamientos' },
-  { href: '/clasificacion/', label: 'Hidrociclones y Cribas', sub: 'Boquillas Ápex SiC, paquete casado y mallas TH48-30 / 1\'x1\'' },
-  { href: '/flotacion/', label: 'Flotación', sub: 'Mecanismos #18 SP / #24 / #30 y kits rotor-estator en poliuretano' },
-  { href: '/filtracion/', label: 'Filtración', sub: 'Placas de polipropileno 800–1500 mm, lonas y corre-placas' },
-  { href: '/control-de-procesos/', label: 'Control de Procesos', sub: 'Balanzas Marcy, filtros batch, tamices ASTM E11 y pulverizadores' },
-] : [
-  { href: '/en/pumping/', label: 'Slurry Pumps', sub: '27% Cr impellers, 5-5-4 wet-end lots, dry seals & Bearing Assemblies' },
-  { href: '/en/classification/', label: 'Hydrocyclones & Screens', sub: 'SiC Apex spigots, coupled package & TH48-30 / 1\'x1\' urethane mats' },
-  { href: '/en/flotation/', label: 'Flotation', sub: '#18 SP / #24 / #30 mechanisms & drop-in polyurethane rotor-stators' },
-  { href: '/en/filtration/', label: 'Filtration', sub: '800–1500 mm virgin PP plates, cloths & automatic plate shifters' },
-  { href: '/en/process-control/', label: 'Process Control', sub: 'Marcy scales, batch filters, ASTM E11 sieves & disc pulverizers' },
-];
+const AREA_DROPDOWN_SUBS: Record<string, { es: string; en: string }> = {
+  bombeo: {
+    es: 'Impulsores Cr27, volutas 5-5-4, sellos secos y Cartuchos de Rodamientos',
+    en: '27% Cr impellers, 5-5-4 wet-end lots, dry seals & Bearing Assemblies',
+  },
+  clasificacion: {
+    es: 'Boquillas Ápex SiC, paquete casado y mallas TH48-30 / 1\'x1\'',
+    en: 'SiC Apex spigots, coupled package & TH48-30 / 1\'x1\' urethane mats',
+  },
+  flotacion: {
+    es: 'Mecanismos #18 SP / #24 / #30 y kits rotor-estator en poliuretano',
+    en: '#18 SP / #24 / #30 mechanisms & drop-in polyurethane rotor-stators',
+  },
+  filtracion: {
+    es: 'Placas de polipropileno 800–1500 mm, lonas y corre-placas',
+    en: '800–1500 mm virgin PP plates, cloths & automatic plate shifters',
+  },
+  control: {
+    es: 'Balanzas Marcy, filtros batch, tamices ASTM E11 y pulverizadores',
+    en: 'Marcy scales, batch filters, ASTM E11 sieves & disc pulverizers',
+  },
+};
+
+const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
+  href: isEs ? area.stationEs : area.stationEn,
+  label: isEs ? area.labelEs : area.labelEn,
+  sub: isEs ? AREA_DROPDOWN_SUBS[area.key].es : AREA_DROPDOWN_SUBS[area.key].en,
+}));
 ---
 
 <header class:list={['site-header', { 'site-header--checkout': isCheckoutShell }]} data-shell-mode={resolvedShellMode}>

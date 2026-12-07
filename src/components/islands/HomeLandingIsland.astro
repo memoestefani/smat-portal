@@ -81,7 +81,7 @@ const warrantyCards = isEs
       <nav class="smat-home-area-chips" aria-label={isEs ? 'Áreas de planta minera' : 'Plant process areas'}>
         {homeAreas.map((area) => (
           <a
-            href={`${catalogPath}?area=${area.key}`}
+            href={isEs ? area.stationEs : area.stationEn}
             class="smat-home-area-chip smat-tap-btn"
             data-home-area-chip={area.key}
           >
