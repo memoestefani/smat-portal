@@ -120,11 +120,11 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(qwSrc.includes('id="qw-cfdi-popover"'), false);
     assert.equal(qwSrc.includes('id="wb-submit-outbox-btn"'), false);
     assert.ok(qwSrc.includes('id="qw-stage1-omnibox-input"'));
-    assert.ok(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'));
-    assert.ok(qwSrc.includes('id="cos-primary-submit-btn"'));
+    assert.equal(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'), false, 'V30: sin botones ciegos de 1 clic en vacio de QuoteWizard');
+    assert.equal(qwSrc.includes('id="cos-primary-submit-btn"'), false);
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.ok(cosSrc.includes('id="cos-vendor-passport-details"'));
-    assert.equal(cosSrc.includes('id="cos-primary-submit-btn"'), false);
+    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"'));
   });
 
   it('P2-S5: CheckoutOrderSummary derecho funciona como resumen limpio sin duplicar WhatsApp ni jerga SSOT', () => {
@@ -283,8 +283,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(flot.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
     assert.equal(flot.media_kind, undefined);
     const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
-    assert.ok(diagCard.includes('data-diag-size-select'), 'V25 B11: Diagnóstico expone selector inline de medida');
-    assert.ok(diagCard.includes('data-quick-tray-add'), 'V25 B11: Diagnóstico permite + Agregar directo al carrito');
+    assert.ok(diagCard.includes('data-diag-configure-link'), 'V30: piezas configurables enlazan a PDP sin alta ciega');
+    assert.ok(diagCard.includes('data-quick-tray-add'), 'V30: Diagnóstico permite + Agregar directo solo en fixed_unit');
     assert.ok(readSiteFile('src/components/DiagnosticsHub.astro').includes('data-diag-private-fallback'));
   });
 
@@ -293,7 +293,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(cos.includes('Carril de compra:'), false);
     assert.ok(cos.includes('Modalidad de compra:'));
     const hdr = readSiteFile('src/components/Header.astro');
-    assert.ok(hdr.includes('WhatsApp Ventas / Ingeniería:'));
+    const labels = readSiteFile('src/scripts/i18nDomainLabels.js');
+    assert.ok(hdr.includes('SURFACE_CONTRACT.phones.whatsapp') && labels.includes('WhatsApp Ventas Técnicas'));
     assert.ok(hdr.includes('id="header-areas-btn"') && hdr.includes('<button'), 'Header Desktop debe usar <button> accesible para Áreas de Planta');
   });
 

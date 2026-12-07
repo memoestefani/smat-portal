@@ -80,7 +80,7 @@ export const SUPPLY_REGIMES = Object.freeze({
  * @param {unknown} rawRegime
  * @returns {'direct_quote' | 'made_to_order'}
  */
-export function normalizeSupplyRegime(rawRegime = '') {
+function normalizeSupplyRegime(rawRegime = '') {
   const key = String(rawRegime || '').trim().toLowerCase();
   if (
     key === 'made_to_order' ||

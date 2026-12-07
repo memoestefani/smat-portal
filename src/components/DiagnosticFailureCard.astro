@@ -19,6 +19,7 @@ const primaryHref = primarySku
   : '';
 const skuSizes: string[] = Array.isArray(primarySku?.variant_matrix?.sizes) ? primarySku.variant_matrix.sizes : [];
 const isMultiSize = skuSizes.length > 1;
+const isFixedUnit = String(primarySku?.purchase_mode || '') === 'fixed_unit' && skuSizes.length <= 1;
 const diagMat = String(primarySku?.default_material || item?.recommendedMaterial || 'A05');
 const diagDetailHref = primaryHref
   ? `${primaryHref}?mat=${encodeURIComponent(diagMat)}&${isEs ? 'origen=diagnostico' : 'source=diagnostics'}#slug-size-select`
@@ -95,37 +96,7 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
           <span>{isEs ? (primarySku.short_title_es || primarySku.title_es) : (primarySku.short_title_en || primarySku.title_en)}</span>
           <small class="font-mono-tech">{defaultDiagSize ? `${defaultDiagSize} · ${formatMaterialHumanLabel(diagMat, lang)}` : formatMaterialHumanLabel(diagMat, lang)}</small>
         </div>
-        {isMultiSize ? (
-          <div class="smat-cta-row diag-direct-add-row">
-            <select
-              aria-label={isEs ? `Medida ${primarySku.id}` : `${primarySku.id} size`}
-              class="wb-select font-mono-tech diag-inline-size-select"
-              data-diag-size-select
-              data-diag-mass-map={JSON.stringify(primarySku?.variant_matrix?.mass_by_size_kg || {})}
-            >
-              {skuSizes.map((sz) => (
-                <option value={sz} selected={sz === defaultDiagSize}>{sz}</option>
-              ))}
-            </select>
-            <button
-              type="button"
-              class="btn smat-buy-cta btn-sm"
-              data-quick-tray-add={primarySku.id}
-              data-sku-title={isEs ? primarySku.title_es : primarySku.title_en}
-              data-sku-code={primarySku.id}
-              data-sku-series={defaultDiagSize}
-              data-sku-size={defaultDiagSize}
-              data-sku-material={primarySku.default_material || item.recommendedMaterial}
-              data-sku-regime={primarySku.stock_regime || 'cotizacion_directa'}
-              data-sku-mass={defaultDiagMass}
-            >
-              {isEs ? '+ Agregar directo' : '+ Quick add'}
-            </button>
-            <a href={diagDetailHref} class="btn smat-nav-cta btn-sm">
-              {isEs ? 'Ver ficha →' : 'View spec →'}
-            </a>
-          </div>
-        ) : (
+        {isFixedUnit ? (
           <div class="smat-cta-row">
             <button
               type="button"
@@ -147,6 +118,14 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
               {isEs ? 'Ver ficha →' : 'View spec →'}
             </a>
           </div>
+        ) : (
+          <div class="smat-cta-row diag-direct-add-row">
+            <a href={diagDetailHref} class="btn smat-buy-cta btn-sm" data-diag-configure-link={primarySku.id}>
+              {isEs
+                ? (isMultiSize ? 'Elegir medida / aleación y cotizar →' : 'Ver ficha y cotizar →')
+                : (isMultiSize ? 'Select size / alloy & quote →' : 'View spec & quote →')}
+            </a>
+          </div>
         )}
       </div>
     ) : (
@@ -154,8 +133,8 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
         <a
           href={`https://wa.me/526183670664?text=${encodeURIComponent(
             isEs
-              ? `[ATENCIÓN TÉCNICA] Hola SMAT Minerals, tengo una falla tipo '${item.title_es}' en mi planta. Requiero disponibilidad de refacción en Durango.`
-              : `[TECHNICAL INQUIRY] Hello SMAT Minerals, I have a '${item.title_en}' failure in my plant. Checking replacement part availability in Durango.`
+              ? `[ATENCIÓN TÉCNICA] Hola SMAT Minerals, tengo una falla tipo '${item.title_es}' en mi planta. Solicito cotización técnica en Durango.`
+              : `[TECHNICAL INQUIRY] Hello SMAT Minerals, I have a '${item.title_en}' failure in my plant. Requesting technical quote from Durango.`
           )}`}
           target="_blank"
           rel="noopener noreferrer"

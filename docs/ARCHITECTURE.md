@@ -265,3 +265,15 @@ El sitio web de **SMAT Minerals (`smatminerals.com`)** está concebido como una 
 
 - **Checkout Concentrado (`QuoteWizard.astro`, `CheckoutOrderSummary.astro`, `quoteWizardController.js`):** Botón `#cos-primary-submit-btn` único dentro de `#stage-3` (`#qw-dossier-disclosure` sticky en desktop), autocompletado de `52` unidades en `#qw-mining-units-datalist` sobre `#wb-company` + validación viva `#gate-lead-status`, `#qw-cart-items-host` visible entre pestañas y purga de `#qw-optional-logistics-drawer`.
 - **PDPs `16:10`, Verticales Unificadas y Acuse Modular:** `VerticalStorefrontSection.astro` reemplaza los bloques duplicados `.smat-vertical-anchor-bar` en las `5` verticales mostrando `100%` de SKUs sin `.slice()`; tabs horizontales visibles en `PumpingAssistantStratum2.astro`; serialización pura SAP/TSV/JSON extraída en `src/scripts/acuseExportFormatters.js`; faceta `#catalog-material-select` (`catalogFacetedViewModel.js`); `5` chips de área en portada; beacon Zero-Cookie `sendZeroCookieTelemetryBeacon('/api/rfq')` (`202 telemetry_accepted` en `rfqEdgeRelayCore.js`) y `smat-pwa-v29`.
+
+
+---
+
+## Arquitectura V30 — Contact-First, Rail Sticky de Checkout, Idempotencia `SET_PASTE_BATCH` y Entrada Dual
+
+- **Contrato Único de Superficie (`SURFACE_CONTRACT` en `i18nDomainLabels.js`):** Centraliza carriles de navegación, etiqueta única `"Pegar lista Excel / SAP"`, y roles telefónicos `(618) 367-0664` (WhatsApp Ventas Técnicas) vs `(618) 810-4408` (Conmutador Planta Durango) consumidos por `Header.astro`, `Footer.astro`, `HomeLandingIsland.astro` y `CatalogFacetedIsland.astro`.
+- **Checkout Sticky y Lista Privada Idempotente (`CheckoutOrderSummary.astro`, `QuoteWizard.astro`, `QuotePrivateListPanel.astro`, `rfqOrderReducer.js`):**
+  - El botón primario `#cos-primary-submit-btn` (`form="qw-checkout-form"`) vive al tope de `.cos-actions--primary` en el rail derecho sticky, relegando `#cos-vendor-passport-details` (`.vcf/.json`) al pie colapsado.
+  - `blur` solo actualiza preview; `click` ejecuta `applyPrivatePasteBatch` (`SET_PASTE_BATCH` + `canonicalBatchFingerprint`) evitando duplicación `4x -> 8x`.
+- **Telemetría Real Cero-Cookies (`/api/rfq` + `quoteOutboxDomBinder.js` + `rfqEdgeRelayCore.js`):** Acepta exclusivamente `['pdp_add', 'list_attach', 'rfq_submit_ok', 'whatsapp_click']` (`400` fuera de esquema, persistencia KV/webhook `200 telemetry_persisted`, o `503 telemetry_unconfigured`).
+- **Catálogo Cero-Disponibilidad, Verticales Entrada Dual y PDP Completo:** Elimina `<select id="catalog-availability-select">` y píldoras repetidas de suministro en `ProductStorefrontCard.astro`; las `5` islas verticales presentan foto real + calculadora antes de `<VerticalStorefrontSection data-sparse-count />`; `DiagnosticFailureCard.astro` exige configuración en PDP salvo `fixed_unit`; `ProductQuickCard.astro` muestra `photoSlides.slice(1)` (`100%` XRF `27.209% Cr`).

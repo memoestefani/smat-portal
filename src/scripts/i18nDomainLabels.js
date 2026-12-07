@@ -225,6 +225,45 @@ export const SMAT_CART_LABELS = Object.freeze({
 });
 
 /**
+ * Contrato único SSOT de superficie comercial V30 (`D01-V30` / `D06-V30`):
+ * unifica los 2 carriles de navegación, la etiqueta canónica de lista privada y los canales telefónicos.
+ */
+export const SURFACE_CONTRACT = Object.freeze({
+  lanes: Object.freeze({
+    catalog: Object.freeze({
+      es: 'Catálogo',
+      en: 'Catalog',
+      hrefEs: '/catalogo/',
+      hrefEn: '/en/catalog/',
+    }),
+    areas: Object.freeze({
+      es: 'Áreas de Planta',
+      en: 'Plant Areas',
+    }),
+  }),
+  pasteList: Object.freeze({
+    es: 'Pegar lista Excel / SAP',
+    en: 'Paste Excel / SAP list',
+    hrefEs: '/cotizar/?mode=lista#rfq',
+    hrefEn: '/en/quote/?mode=list#rfq',
+  }),
+  phones: Object.freeze({
+    whatsapp: Object.freeze({
+      number: '(618) 367-0664',
+      href: 'https://wa.me/526183670664',
+      roleEs: 'WhatsApp Ventas Técnicas',
+      roleEn: 'Technical Sales WhatsApp',
+    }),
+    switchboard: Object.freeze({
+      number: '(618) 810-4408',
+      href: 'tel:+526188104408',
+      roleEs: 'Conmutador Planta Durango',
+      roleEn: 'Durango Plant Switchboard',
+    }),
+  }),
+});
+
+/**
  * Formatea conteo comercial industrial ("5 medidas" / "5 sizes", cero "tallas").
  * @param {number} count
  * @param {'es'|'en'} [lang='es']
@@ -550,14 +589,14 @@ export function formatAvailabilityBadgeHuman(stockRegime = 'cotizacion_directa',
     key === 'se_pide'
   ) {
     return {
-      label: isEn ? 'Made-to-Order · 21–60 days' : 'Fabricación bajo plano · 21–60 días',
+      label: isEn ? 'Made-to-Order · Durango' : 'Fabricación bajo plano · Durango',
       tone: 'proyecto',
-      leadTime: isEn ? '21–60 days engineered fabrication' : '21–60 días bajo plano y colada',
+      leadTime: isEn ? 'Engineered fabrication confirmed on quote' : 'Fabricación confirmada en cotización',
     };
   }
   return {
-    label: isEn ? 'Direct Supply · 3–14 days' : 'Suministro directo · 3–14 días',
+    label: isEn ? 'Direct Quote · Durango' : 'Cotización directa · Durango',
     tone: 'hay',
-    leadTime: isEn ? '3–14 business days from Durango' : '3–14 días hábiles desde Durango',
+    leadTime: isEn ? 'Technical quote from Durango' : 'Cotización técnica desde Durango',
   };
 }

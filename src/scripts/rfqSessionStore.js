@@ -19,13 +19,14 @@ import {
 } from './rfqShareCodec.js';
 import { buildLineKey, normalizeCartLineItem } from './cartLineResolver.js';
 import {
+  canonicalBatchFingerprint,
   generateDeterministicFolio,
   mergeMassMonotonic,
   normalizePrivatePartList,
   reduceOrderState,
   validateOrderForCheckout,
 } from './rfqOrderReducer.js';
-export { EPHEMERAL_TELEMETRY_KEY, generateDeterministicFolio, validateOrderForCheckout };
+export { EPHEMERAL_TELEMETRY_KEY, canonicalBatchFingerprint, generateDeterministicFolio, validateOrderForCheckout };
 
 export const RFQ_SESSION_STORAGE_KEY = 'smat_rfq_session_v3';
 const RFQ_SESSION_MIGRATED_FLAG = 'smat_rfq_session_v3_migrated';
@@ -58,7 +59,9 @@ const CIRCUIT_TO_STATION = Object.freeze({
  * @param {Record<string, any>} [raw={}]
  */
 function normalizeItem(raw = {}) {
-  return normalizeCartLineItem(raw);
+  const norm = normalizeCartLineItem(raw);
+  if (!norm) return null;
+  return raw?.source === 'private_list' ? { ...norm, source: 'private_list' } : norm;
 }
 
 function createDefaultSession() {
@@ -74,6 +77,7 @@ function createDefaultSession() {
     requestIntent: 'opex_paro',
     deliveryMode: 'warehouse_durango_pickup',
     privatePartList: /** @type {string[]} */ ([]),
+    lastPasteFingerprint: '',
     plantContext: /** @type {Record<string, any>} */ ({
       miningGroupId: '', miningUnitName: '', company: '', name: '', email: '', phone: '',
       destination: 'warehouse_durango_pickup', clientRef: '', details: '',
@@ -134,6 +138,7 @@ function normalizeSession(raw = {}) {
   const requestIntent = String(src.requestIntent || plant.requestIntent || base.requestIntent).trim();
   const deliveryMode = String(src.deliveryMode || plant.deliveryMode || contact.destination || base.deliveryMode).trim();
   const g5AdvanceConfirmed = Boolean(src.g5AdvanceConfirmed ?? plant.g5AdvanceConfirmed ?? false);
+  const lastPasteFingerprint = String(src.lastPasteFingerprint || '').trim();
   return {
     version: 3, updatedAtIso: String(src.updatedAtIso || base.updatedAtIso), dirtyFields,
     coreReturnEnabled: Boolean(src.coreReturnEnabled),
@@ -144,6 +149,7 @@ function normalizeSession(raw = {}) {
     requestIntent,
     deliveryMode,
     privatePartList,
+    lastPasteFingerprint,
     plantContext: /** @type {Record<string, any>} */ ({
       ...base.plantContext,
       ...plant,
@@ -226,6 +232,7 @@ export function saveRfqSession(nextSession = {}) {
     contact: { ...current.contact, ...(patch.contact || {}) },
     items: Array.isArray(patch.items) ? patch.items : current.items,
     privatePartList: patch.privatePartList !== undefined ? patch.privatePartList : current.privatePartList,
+    lastPasteFingerprint: patch.lastPasteFingerprint !== undefined ? String(patch.lastPasteFingerprint) : current.lastPasteFingerprint,
     dirtyFields: Array.isArray(patch.dirtyFields) ? patch.dirtyFields : current.dirtyFields,
     stationSnapshots: { ...current.stationSnapshots, ...(patch.stationSnapshots || {}) },
     metrology: { ...current.metrology, ...(patch.metrology || {}) },
@@ -253,6 +260,31 @@ export function saveRfqSession(nextSession = {}) {
  */
 export function savePrivatePartList(rawInput = []) {
   return saveRfqSession({ privatePartList: normalizePrivatePartList(rawInput) });
+}
+
+/**
+ * Aplica un lote pegado Excel/SAP de forma idempotente vía `SET_PASTE_BATCH`.
+ * Evita duplicar cantidades ante eventos consecutivos `blur -> click`.
+ * @param {{ matched?: any[], unmatched?: any[], rawText?: string, fingerprint?: string }} [batch={}]
+ */
+export function applyPrivatePasteBatch(batch = {}) {
+  /** @type {any} */
+  const current = loadRfqSession();
+  /** @type {any} */
+  const next = reduceOrderState(current, { type: 'SET_PASTE_BATCH', payload: batch });
+  if (
+    next.lastPasteFingerprint &&
+    next.lastPasteFingerprint === current.lastPasteFingerprint &&
+    next.items.length === current.items.length &&
+    next.privatePartList.length === current.privatePartList.length
+  ) {
+    return current;
+  }
+  return saveRfqSession({
+    items: next.items,
+    privatePartList: next.privatePartList,
+    lastPasteFingerprint: next.lastPasteFingerprint || '',
+  });
 }
 
 export function markFieldUserDirty(fieldName = '') {

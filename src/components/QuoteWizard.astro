@@ -94,31 +94,12 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
           <p class="qw-empty-state-lead">
             {isEs
-              ? 'Agrega una refacción frecuente en 1 clic, busca por código o pega tu lista Excel / SAP:'
-              : 'Quick-add a top spare part, search by code, or paste your private Excel / SAP list:'}
+              ? 'Busca por código OEM / medida arriba, explora el catálogo o pega tu lista Excel / SAP:'
+              : 'Search by OEM part / size above, browse the catalog, or paste your private Excel / SAP list:'}
           </p>
-          <details class="qw-quick-add-details">
-            <summary class="qw-quick-add-summary">
-              {isEs ? '+ Agregar refacción frecuente (4)' : '+ Quick-add top spare (4)'}
-            </summary>
-            <div class="qw-quick-add-grid">
-              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-PUMP-IMP-AH" data-sku-size="6x4" data-sku-material="A05" data-sku-mass="68">
-                + {isEs ? 'Impulsor 6x4 (A05)' : 'Impeller 6x4 (A05)'}
-              </button>
-              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-PUMP-EXPELLER-KIT" data-sku-size="6x4" data-sku-material="A05" data-sku-mass="24">
-                + {isEs ? 'Kit Sellado Seco 6x4' : 'Dry Expeller Seal 6x4'}
-              </button>
-              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-SCR-TH48-30" data-sku-size="1044x700mm" data-sku-material="U01" data-sku-mass="9.4">
-                + {isEs ? 'Malla Uretano TH48-30' : 'TH48-30 Urethane Screen'}
-              </button>
-              <button type="button" class="btn btn-outline qw-quick-add-btn" data-quick-tray-add="SMAT-LAB-MARCY-1000" data-sku-size="1000ml" data-sku-material="SS304" data-sku-mass="6.5">
-                + {isEs ? 'Balanza Marcy 1000 cm³' : 'Marcy Scale 1000 ml'}
-              </button>
-            </div>
-          </details>
           <div class="smat-cta-row smat-mt-sm">
             <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}
+              {isEs ? '+ Explorar catálogo' : '+ Browse catalog'}
             </a>
           </div>
         </div>
@@ -175,7 +156,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
               ))}
             </datalist>
           </div>
-          <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? '(618) 810-4408' : '+52 (618) 810-4408'} /></div>
+          <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? 'Ej. (618) 123-4567' : 'e.g. +52 (618) 123-4567'} /></div>
         </div>
         <p id="gate-lead-status" class="qw-lead-status" aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
           {isEs
@@ -280,26 +261,11 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
 
         <input type="text" name="website" id="wb-website" tabindex="-1" autocomplete="off" class="wb-honeypot-field" aria-hidden="true" />
         <div id="qw-form-validation-msg" class="qw-form-validation-msg hidden" role="alert" aria-live="assertive" hidden></div>
-        <div class="qw-step3-submit-wrap">
-          <button
-            type="submit"
-            form="qw-checkout-form"
-            id="cos-primary-submit-btn"
-            class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
-          >
-            {isEs ? 'Enviar solicitud a Durango →' : 'Submit request to Durango →'}
-          </button>
-          <a
-            id="qw-wa-fallback-link"
-            href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="qw-wa-fallback-link smat-tap-btn"
-          >
-            {isEs ? 'Enviar pedido directo por WhatsApp' : 'Send direct order via WhatsApp'}
-          </a>
-          <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
-        </div>
+        <p class="qw-step3-helper">
+          {isEs
+            ? 'Confirma tu solicitud con el botón principal del panel "Tu Solicitud de Cotización" para generar tu acuse formal y envío directo a Durango.'
+            : 'Confirm your request using the primary button in the "Your Quote Summary" panel to generate your formal receipt and direct Durango dispatch.'}
+        </p>
       </section>
       </form>
       </div>
@@ -363,9 +329,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .qw-stage1-omnibox-label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem; }
     .qw-stage1-omnibox-input { width: 100%; min-height: 48px; }
     .qw-stage1-omnibox-results { margin-top: 0.35rem; }
-    .qw-quick-add-summary { min-height: 48px; display: flex; align-items: center; padding: 0.45rem 0.75rem; border: 1px dashed #94a3b8; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 0.84rem; font-weight: 700; cursor: pointer; margin-bottom: 0.5rem; }
-    .qw-quick-add-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.45rem; }
-    .qw-quick-add-btn { min-height: 48px; font-size: 0.76rem; font-weight: 700; justify-content: flex-start; text-align: left; }
+    .qw-step3-helper { margin: 0; font-size: 0.84rem; line-height: 1.45; color: #334155; }
     .req-tray-card { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 0.75rem; margin-bottom: 0.9rem; }
     .req-tray-card.hidden { display: none; }
     .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }

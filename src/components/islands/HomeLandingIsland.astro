@@ -4,7 +4,7 @@
  * Cowan <= 4 bloques focales: Hero foto real + Omnibox FNV-1a 1-línea + CTA.
  */
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_PLANT_AREAS_CANONICAL, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -73,8 +73,8 @@ const warrantyCards = isEs
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
           {isEs ? `Explorar catálogo (${visibilityCounts.publicCount}) →` : `Browse catalog (${visibilityCounts.publicCount}) →`}
         </a>
-        <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-outline btn-lg smat-tap-btn">
-          {isEs ? 'Pegar lista Excel / SAP →' : 'Paste Excel / SAP list →'}
+        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline btn-lg smat-tap-btn">
+          {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
         </a>
       </div>
 
@@ -187,7 +187,8 @@ const warrantyCards = isEs
       .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: clamp(180px, 46vw, 195px); min-height: 180px; max-height: 195px; aspect-ratio: 16 / 10; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
       .hero-actions .btn-lg { min-height: 48px; padding: 0.32rem 0.65rem; font-size: 0.78rem; }
-      .smat-home-area-chips { display: none; }
+      .smat-home-area-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.35rem; scrollbar-width: none; padding-bottom: 0.15rem; margin-top: 0.15rem; }
+      .smat-home-area-chip { flex: 0 0 auto; height: 48px; min-height: 48px; padding: 0.25rem 0.65rem; font-size: 0.76rem; }
       .smat-home-area-chips::-webkit-scrollbar { display: none; }
       .equipment-showcase-section { padding: 0.25rem 0 1rem; }
       .showcase-header { margin-bottom: 0.15rem; }

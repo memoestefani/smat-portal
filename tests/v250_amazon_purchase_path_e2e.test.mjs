@@ -154,7 +154,8 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
 
   it('Recorrido 6: Diagnóstico inline, Cobertura ?distrito=, 5 Áreas en /nosotros/ y cero etiquetas internas filtradas', () => {
     const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
-    assert.ok(diagCard.includes('data-diag-size-select') && diagCard.includes('data-quick-tray-add'));
+    assert.ok(diagCard.includes('data-diag-configure-link') && diagCard.includes('data-quick-tray-add'));
+    assert.equal(diagCard.includes('data-diag-size-select'), false, 'V30: piezas configurables en diagnostico enlazan a PDP sin alta ciega');
     const diagHub = readSiteFile('src/components/DiagnosticsHub.astro');
     assert.equal(diagHub.includes('(secundario)'), false);
     assert.equal(diagHub.includes('(secondary)'), false);
@@ -186,10 +187,37 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(qwCtrl.includes('Sin partidas agregadas'));
 
     const qwAstro = readSiteFile('src/components/QuoteWizard.astro');
-    assert.ok(qwAstro.includes('id="cos-primary-submit-btn"') && qwAstro.includes('id="gate-lead-status"'));
+    const cosAstro = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    assert.ok(cosAstro.includes('id="cos-primary-submit-btn"') && qwAstro.includes('id="gate-lead-status"'));
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('id="catalog-material-select"'));
-    assert.ok(readSiteFile('src/components/VerticalStorefrontSection.astro').includes('data-vertical-storefront-strip={areaId}'));
+    assert.ok(readSiteFile('src/components/VerticalStorefrontSection.astro').includes('data-sparse-count'));
     assert.ok(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('data-home-area-chip='));
     assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v29'"));
+  });
+
+  it('Recorrido 8 (V30 consolidado B01/B04/B05 + Entrada Dual): 5 verticales calculador->vitrina, P&ID colapsable y 5 píldoras Diagnóstico', () => {
+    for (const [rel, calcToken, areaToken] of [
+      ['src/components/islands/PumpingHubIsland.astro', '<PumpingAssistantStratum2', 'areaId="bombeo"'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'marcy-3cup-cyclone-calculator', 'areaId="clasificacion"'],
+      ['src/components/islands/FlotationCalculatorIsland.astro', 'flot-sim-accordion', 'areaId="flotacion"'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion', 'areaId="filtracion"'],
+      ['src/components/islands/ProcessControlIsland.astro', 'met-sim-accordion', 'areaId="control"'],
+    ]) {
+      const src = readSiteFile(rel);
+      const calcIdx = src.indexOf(calcToken);
+      const secIdx = src.indexOf(areaToken);
+      assert.ok(calcIdx > 0 && secIdx > calcIdx, `${rel} debe montar Entrada Dual (calculador antes de VerticalStorefrontSection)`);
+      assert.equal(src.includes('.slice('), false, `${rel} no debe truncar SKUs con .slice()`);
+    }
+
+    const catSrc = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
+    assert.ok(catSrc.includes('<CircuitNavigator lang={lang} />') && catSrc.includes('id="catalog-circuit-navigator-drawer"'));
+    assert.equal(readSiteFile('src/pages/nosotros.astro').includes('CircuitNavigator'), false);
+    assert.equal(readSiteFile('src/pages/en/about.astro').includes('CircuitNavigator'), false);
+
+    const diagSrc = readSiteFile('src/components/DiagnosticsHub.astro');
+    assert.equal(diagSrc.includes('<select'), false);
+    assert.equal((diagSrc.match(/class="diag-pill/g) || []).length, 5);
+    assert.ok(diagSrc.includes('data-diag-private-fallback'));
   });
 });

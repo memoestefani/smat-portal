@@ -1320,6 +1320,30 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* V30: rail sticky primario checkout y vitrina secundaria sin huecos fantasma */
+      .cos-actions--primary {
+        display: grid;
+        gap: 0.45rem;
+      }
+      .cos-actions--primary .qw-wa-fallback-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 48px;
+        padding: 0.45rem 0.9rem;
+        border: 1px solid #065f46;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #065f46;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .smat-sf-grid[data-sparse-count="1"],
+      .smat-sf-grid[data-sparse-count="2"] {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 360px));
+      }
     }
 
     @layer utilities {

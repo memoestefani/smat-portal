@@ -38,6 +38,9 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.match(css, /aspect-ratio:\s*16\s*\/\s*10/, 'V29-A09: Visor PDP móvil debe usar formato ancho 16:10');
     assert.equal(css.includes('124px minmax'), false, 'V29-A09: Visor PDP móvil no debe aplastarse en columna 124px');
     assert.equal(/\.smat-slug-specs-compact\s*\{\s*display:\s*none/i.test(css), false);
+    const qcard = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductQuickCard.astro'), 'utf8');
+    assert.equal(qcard.includes('photoSlides.slice(1, 3)'), false, 'V30: Galeria PDP debe exponer 100% de slides reales (incluyendo XRF 27.209% Cr)');
+    assert.ok(qcard.includes('photoSlides.slice(1)'));
 
     const buyCtrl = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpBuyBoxController.js'), 'utf8');
     const calcLoader = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/pdpDomainCalculatorLoader.js'), 'utf8');

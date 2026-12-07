@@ -115,6 +115,156 @@ export function buildWhatsappOrderUrl(payload = {}) {
   return `https://wa.me/526183670664?text=${encodeURIComponent(parts.join(' | '))}`;
 }
 
+export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
+  'pdp_add',
+  'list_attach',
+  'rfq_submit_ok',
+  'whatsapp_click',
+]);
+
+/**
+ * Emite un evento cerrado del embudo B2B sin cookies ni PII hacia `/api/rfq`.
+ * @param {'pdp_add' | 'list_attach' | 'rfq_submit_ok' | 'whatsapp_click' | string} eventName
+ * @param {{ routePath?: string, endpointUrl?: string, doc?: Document | null, win?: Window | null }} [opts={}]
+ * @returns {boolean}
+ */
+export function emitFunnelTelemetryEvent(eventName, opts = {}) {
+  const cleanEvent = String(eventName || '').trim();
+  if (!ALLOWED_FUNNEL_EVENTS.includes(cleanEvent)) return false;
+  const win = opts.win ?? (typeof window !== 'undefined' ? window : null);
+  const doc = opts.doc ?? (typeof document !== 'undefined' ? document : null);
+  const routePath = String(opts.routePath || win?.location?.pathname || '/').split('?')[0].slice(0, 128) || '/';
+  const endpoint = String(
+    opts.endpointUrl || doc?.getElementById('rfq')?.getAttribute('data-lead-endpoint') || '/api/rfq'
+  ).trim();
+  if (!endpoint || isPlaceholderWebhookUrl(endpoint)) return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+  const body = JSON.stringify({ event_type: 'telemetry', event_name: cleanEvent, route_path: routePath });
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob === 'function') {
+      return Boolean(navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' })));
+    }
+    if (typeof fetch === 'function') {
+      void fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+function readOutboxStorageQueue(win, storageKey) {
+  try {
+    const raw = win.localStorage?.getItem(storageKey);
+    const parsed = raw ? JSON.parse(raw) : [];
+    const recovered = recoverInterruptedOutboxEntries(Array.isArray(parsed) ? parsed : []);
+    win.localStorage?.setItem(storageKey, JSON.stringify(recovered));
+    return recovered;
+  } catch {
+    return [];
+  }
+}
+
+function resolveLeadEndpoint(doc, win) {
+  return (
+    doc.getElementById('rfq')?.getAttribute('data-lead-endpoint') ||
+    /** @type {any} */ (win).SMAT_LEAD_WEBHOOK_URL ||
+    DEFAULT_SMAT_LEAD_WEBHOOK_URL
+  ).trim();
+}
+
+function readDomInputValue(doc, id) {
+  const el = doc.getElementById(id);
+  return el && 'value' in el ? String(/** @type {HTMLInputElement} */ (el).value || '').trim() : '';
+}
+
+/**
+ * @param {Record<string, any>} [payload]
+ * @param {{ state?: string; dataAttr?: string; cssClass?: string; message?: string; verifiedDelivery?: boolean } | null} [resolution]
+ * @param {string} [endpointUrl]
+ * @param {number} [httpStatus]
+ */
+function syncOutboxStateSnapshot(payload = {}, resolution = null, endpointUrl = '', httpStatus = 0) {
+  const resolvedAttr = resolution?.dataAttr || 'offline_queued';
+  saveStationSnapshot('outbox', {
+    dispatchStatus: {
+      status: resolution?.state || OUTBOX_STATUS.QUEUED,
+      dataAttr: resolvedAttr,
+      endpointUrl,
+      httpStatus: Number(httpStatus || 0),
+      blocked: !resolution?.verifiedDelivery,
+      updatedAtIso: new Date().toISOString(),
+    },
+    lastPayload: payload,
+  });
+}
+
+function renderOutboxStatusBanner(doc, win, attemptCount = 1, httpStatus = 0) {
+  const statusEl = doc.getElementById('wb-outbox-status-msg');
+  if (!statusEl) return null;
+  const isEn = doc.documentElement?.lang === 'en';
+  const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
+  const endpointUrl = resolveLeadEndpoint(doc, win);
+  const resolution = resolveHonestWebhookStatus({ endpointUrl, httpStatus, isOnline, isEn });
+  statusEl.textContent = resolution.message;
+  statusEl.setAttribute('data-outbox-state', resolution.dataAttr);
+  statusEl.className = `wb-outbox-status font-mono-tech ${resolution.cssClass}`;
+  win.dispatchEvent(new CustomEvent('smat:outbox-updated', { detail: { attemptCount, isOnline, state: resolution.state } }));
+  return resolution;
+}
+
+function showCheckoutValidationError(doc, firstError, isEn) {
+  const box = doc.getElementById('qw-form-validation-msg');
+  const msg = isEn ? firstError.messageEn : firstError.messageEs;
+  if (box) {
+    box.textContent = msg;
+    box.classList.remove('hidden');
+    box.removeAttribute('hidden');
+  }
+  if (firstError.field === 'items') {
+    doc.getElementById('stage-diagnostic')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  } else {
+    const targetInput = /** @type {HTMLElement | null} */ (doc.getElementById(firstError.field));
+    targetInput?.setAttribute('aria-invalid', 'true');
+    targetInput?.focus?.();
+  }
+}
+
+function clearCheckoutValidationError(doc) {
+  const box = doc.getElementById('qw-form-validation-msg');
+  if (box) {
+    box.textContent = '';
+    box.classList.add('hidden');
+    box.setAttribute('hidden', '');
+  }
+  ['wb-name', 'wb-email', 'wb-company', 'wb-phone'].forEach((id) => {
+    doc.getElementById(id)?.removeAttribute('aria-invalid');
+  });
+}
+
+function readCheckoutFieldContext(doc, isEn) {
+  const laneEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('qw-lane-select'));
+  const groupEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
+  const unitEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-unit-select'));
+  const intentEl = /** @type {HTMLInputElement | null} */ (doc.querySelector('input[name="intent"]:checked'));
+  const destModeEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-destination'));
+  const erpDestEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-erp-destination'));
+  const g5El = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-g5-advance-confirm'));
+  const coreEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-core-tradein-toggle'));
+  const sessNow = loadRfqSession();
+  return {
+    lane: laneEl ? String(laneEl.value || '').trim() : String(sessNow.procurementLane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40')),
+    miningGroup: groupEl ? String(groupEl.value || '').trim() : String(sessNow.miningGroup || ''),
+    miningUnit: unitEl ? String(unitEl.value || '').trim() : String(sessNow.miningUnit || ''),
+    intent: intentEl ? String(intentEl.value || '').trim() : String(sessNow.requestIntent || 'opex_paro'),
+    deliveryMode: destModeEl ? String(destModeEl.value || '').trim() : String(sessNow.deliveryMode || ''),
+    erpDestination: erpDestEl ? String(erpDestEl.value || '').trim() : String(sessNow.contact?.destination || 'Durango'),
+    g5AdvanceConfirmed: g5El ? Boolean(g5El.checked) : Boolean(sessNow.g5AdvanceConfirmed),
+    coreReturnEnabled: coreEl ? Boolean(coreEl.checked) : Boolean(sessNow.coreReturnEnabled),
+  };
+}
+
 /**
  * Monta validación fail-closed `<form novalidate>`, cola outbox idempotente y redirección real a `/acuse/`.
  * @param {Document | null} [doc]
@@ -126,129 +276,21 @@ export function initQuoteOutboxController(
 ) {
   if (!doc || !win) return;
   const OUTBOX_STORAGE_KEY = 'smat_lead_outbox_v1';
-  const readOutboxQueue = () => {
-    try {
-      const raw = win.localStorage?.getItem(OUTBOX_STORAGE_KEY);
-      const parsed = raw ? JSON.parse(raw) : [];
-      const recovered = recoverInterruptedOutboxEntries(Array.isArray(parsed) ? parsed : []);
-      win.localStorage?.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(recovered));
-      return recovered;
-    } catch {
-      return [];
-    }
-  };
-  readOutboxQueue();
-
-  const resolveEndpointUrl = () => (
-    doc.getElementById('rfq')?.getAttribute('data-lead-endpoint') ||
-    /** @type {any} */ (win).SMAT_LEAD_WEBHOOK_URL ||
-    DEFAULT_SMAT_LEAD_WEBHOOK_URL
-  ).trim();
-
-  const readInputValue = (id) => {
-    const el = doc.getElementById(id);
-    return el && 'value' in el ? String(/** @type {HTMLInputElement} */ (el).value || '').trim() : '';
-  };
-
-  /**
-   * @param {Record<string, any>} [payload={}]
-   * @param {{ state?: string, dataAttr?: string, verifiedDelivery?: boolean } | null} [resolution=null]
-   * @param {string} [endpointUrl='']
-   * @param {number} [httpStatus=0]
-   */
-  const syncOutboxSnapshot = (payload = {}, resolution = null, endpointUrl = '', httpStatus = 0) => {
-    const resolvedAttr = resolution?.dataAttr || 'offline_queued';
-    saveStationSnapshot('outbox', {
-      dispatchStatus: {
-        status: resolution?.state || OUTBOX_STATUS.QUEUED,
-        dataAttr: resolvedAttr,
-        endpointUrl,
-        httpStatus: Number(httpStatus || 0),
-        blocked: !resolution?.verifiedDelivery,
-        updatedAtIso: new Date().toISOString(),
-      },
-      lastPayload: payload,
-    });
-  };
-
-  const renderOutboxStatus = (attemptCount = 1, httpStatus = 0) => {
-    const statusEl = doc.getElementById('wb-outbox-status-msg');
-    if (!statusEl) return null;
-    const isEn = doc.documentElement?.lang === 'en';
-    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
-    const endpointUrl = resolveEndpointUrl();
-    const resolution = resolveHonestWebhookStatus({ endpointUrl, httpStatus, isOnline, isEn });
-    statusEl.textContent = resolution.message;
-    statusEl.setAttribute('data-outbox-state', resolution.dataAttr);
-    statusEl.className = `wb-outbox-status font-mono-tech ${resolution.cssClass}`;
-    win.dispatchEvent(new CustomEvent('smat:outbox-updated', { detail: { attemptCount, isOnline, state: resolution.state } }));
-    return resolution;
-  };
-
-  const showValidationError = (firstError, isEn) => {
-    const box = doc.getElementById('qw-form-validation-msg');
-    const msg = isEn ? firstError.messageEn : firstError.messageEs;
-    if (box) {
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      box.removeAttribute('hidden');
-    }
-    if (firstError.field === 'items') {
-      doc.getElementById('stage-diagnostic')?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
-    } else {
-      const targetInput = /** @type {HTMLElement | null} */ (doc.getElementById(firstError.field));
-      targetInput?.setAttribute('aria-invalid', 'true');
-      targetInput?.focus?.();
-    }
-  };
-
-  const clearValidationError = () => {
-    const box = doc.getElementById('qw-form-validation-msg');
-    if (box) {
-      box.textContent = '';
-      box.classList.add('hidden');
-      box.setAttribute('hidden', '');
-    }
-    ['wb-name', 'wb-email', 'wb-company', 'wb-phone'].forEach((id) => {
-      doc.getElementById(id)?.removeAttribute('aria-invalid');
-    });
-  };
-
-  const readFieldContext = (isEn) => {
-    const laneEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('qw-lane-select'));
-    const groupEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
-    const unitEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-unit-select'));
-    const intentEl = /** @type {HTMLInputElement | null} */ (doc.querySelector('input[name="intent"]:checked'));
-    const destModeEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-destination'));
-    const erpDestEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-erp-destination'));
-    const g5El = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-g5-advance-confirm'));
-    const coreEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-core-tradein-toggle'));
-    const sessNow = loadRfqSession();
-    return {
-      lane: laneEl ? String(laneEl.value || '').trim() : String(sessNow.procurementLane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40')),
-      miningGroup: groupEl ? String(groupEl.value || '').trim() : String(sessNow.miningGroup || ''),
-      miningUnit: unitEl ? String(unitEl.value || '').trim() : String(sessNow.miningUnit || ''),
-      intent: intentEl ? String(intentEl.value || '').trim() : String(sessNow.requestIntent || 'opex_paro'),
-      deliveryMode: destModeEl ? String(destModeEl.value || '').trim() : String(sessNow.deliveryMode || ''),
-      erpDestination: erpDestEl ? String(erpDestEl.value || '').trim() : String(sessNow.contact?.destination || 'Durango'),
-      g5AdvanceConfirmed: g5El ? Boolean(g5El.checked) : Boolean(sessNow.g5AdvanceConfirmed),
-      coreReturnEnabled: coreEl ? Boolean(coreEl.checked) : Boolean(sessNow.coreReturnEnabled),
-    };
-  };
+  readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY);
 
   const handleCheckoutSubmit = async () => {
-    clearValidationError();
+    clearCheckoutValidationError(doc);
     const session = loadRfqSession();
     const isEn = doc.documentElement?.lang === 'en';
     const lang = isEn ? 'en' : 'es';
-    const name = readInputValue('wb-name');
-    const email = readInputValue('wb-email');
-    const company = readInputValue('wb-company');
-    const phone = readInputValue('wb-phone');
-    const details = readInputValue('wb-details');
-    const ctxFields = readFieldContext(isEn);
+    const name = readDomInputValue(doc, 'wb-name');
+    const email = readDomInputValue(doc, 'wb-email');
+    const company = readDomInputValue(doc, 'wb-company');
+    const phone = readDomInputValue(doc, 'wb-phone');
+    const details = readDomInputValue(doc, 'wb-details');
+    const ctxFields = readCheckoutFieldContext(doc, isEn);
     const destination = ctxFields.deliveryMode || ctxFields.erpDestination || 'Durango';
-    const clientRef = readInputValue('wb-client-ref');
+    const clientRef = readDomInputValue(doc, 'wb-client-ref');
 
     const validation = validateOrderForCheckout({
       items: session?.items || [],
@@ -256,7 +298,7 @@ export function initQuoteOutboxController(
       contact: { name, email, company, phone },
     });
     if (!validation.valid) {
-      showValidationError(validation.errors[0], isEn);
+      showCheckoutValidationError(doc, validation.errors[0], isEn);
       return;
     }
 
@@ -305,7 +347,7 @@ export function initQuoteOutboxController(
       privatePartList: session?.privatePartList || [],
       lang,
     });
-    const endpointUrl = resolveEndpointUrl();
+    const endpointUrl = resolveLeadEndpoint(doc, win);
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
     const canDispatchNow = isOnline && !isPlaceholderWebhookUrl(endpointUrl);
 
@@ -323,7 +365,7 @@ export function initQuoteOutboxController(
       items: payload.items,
       lista_partidas_privada: payload.lista_partidas_privada,
     }));
-    const updated = enqueueIdempotentOutboxEntry(readOutboxQueue(), {
+    const updated = enqueueIdempotentOutboxEntry(readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY), {
       idempotencyKey: queuedIdempotencyKey,
       folio,
       email,
@@ -339,7 +381,7 @@ export function initQuoteOutboxController(
     if (canDispatchNow) {
       const sendResult = await dispatchLeadWebhookAsync(payload, 'web_quote_outbox', endpointUrl);
       httpStatus = sendResult.httpStatus || 0;
-      const settled = enqueueIdempotentOutboxEntry(readOutboxQueue(), {
+      const settled = enqueueIdempotentOutboxEntry(readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY), {
         idempotencyKey: queuedIdempotencyKey,
         folio,
         email,
@@ -347,10 +389,13 @@ export function initQuoteOutboxController(
         status: httpStatus === 200 ? OUTBOX_STATUS.DISPATCHED : OUTBOX_STATUS.QUEUED,
       });
       try { win.localStorage?.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(settled)); } catch { /* ignore */ }
+      if (httpStatus === 200) {
+        emitFunnelTelemetryEvent('rfq_submit_ok', { doc, win, endpointUrl });
+      }
     }
 
-    const res = renderOutboxStatus(updated.length, httpStatus);
-    syncOutboxSnapshot(payload, res, endpointUrl, httpStatus);
+    const res = renderOutboxStatusBanner(doc, win, updated.length, httpStatus);
+    syncOutboxStateSnapshot(payload, res, endpointUrl, httpStatus);
 
     const laneParam = encodeURIComponent(ctxFields.lane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40'));
     const statusParam = encodeURIComponent(res?.verifiedDelivery ? 'confirmed_server' : 'offline_queued');
@@ -382,16 +427,16 @@ export function initQuoteOutboxController(
     });
 
     const flushPendingOutbox = async () => {
-      const q = readOutboxQueue();
+      const q = readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY);
       const pending = q.filter((x) => isPendingOutboxStatus(x?.status));
       if (pending.length === 0) {
-        renderOutboxStatus(q.length, 0);
+        renderOutboxStatusBanner(doc, win, q.length, 0);
         return;
       }
-      const endpointUrl = resolveEndpointUrl();
+      const endpointUrl = resolveLeadEndpoint(doc, win);
       const isOnline = typeof navigator !== 'undefined' ? navigator.onLine !== false : true;
       if (!isOnline || isPlaceholderWebhookUrl(endpointUrl)) {
-        renderOutboxStatus(q.length, 0);
+        renderOutboxStatusBanner(doc, win, q.length, 0);
         return;
       }
       let currentQueue = q;
@@ -411,12 +456,12 @@ export function initQuoteOutboxController(
         });
       }
       try { win.localStorage?.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(currentQueue)); } catch { /* ignore */ }
-      const rendered = renderOutboxStatus(currentQueue.length, lastHttp);
-      syncOutboxSnapshot(lastPayload, rendered, endpointUrl, lastHttp);
+      const rendered = renderOutboxStatusBanner(doc, win, currentQueue.length, lastHttp);
+      syncOutboxStateSnapshot(lastPayload, rendered, endpointUrl, lastHttp);
     };
 
     win.addEventListener('online', () => {
-      const q = readOutboxQueue();
+      const q = readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY);
       if (!q.some((x) => isPendingOutboxStatus(x?.status))) return;
       const delayMs = computeOutboxRetryJitterMs(q.length);
       win.setTimeout(() => { void flushPendingOutbox(); }, Math.min(delayMs, 2500));
@@ -430,16 +475,16 @@ export function initQuoteOutboxController(
     const priv = Array.isArray(sess?.privatePartList) ? sess.privatePartList : [];
     const isEs = doc.documentElement?.lang !== 'en';
     const waFallback = /** @type {HTMLAnchorElement | null} */ (doc.getElementById('qw-wa-fallback-link'));
-    const ctxFields = readFieldContext(!isEs);
+    const ctxFields = readCheckoutFieldContext(doc, !isEs);
     if (waFallback) {
       waFallback.href = buildWhatsappOrderUrl(
         buildFullQuoteOutboxPayload({
           folio: generateDeterministicFolio({ items, privatePartList: priv, contact: sess?.contact }),
-          name: readInputValue('wb-name'),
-          company: readInputValue('wb-company'),
-          phone: readInputValue('wb-phone'),
-          email: readInputValue('wb-email'),
-          details: readInputValue('wb-details'),
+          name: readDomInputValue(doc, 'wb-name'),
+          company: readDomInputValue(doc, 'wb-company'),
+          phone: readDomInputValue(doc, 'wb-phone'),
+          email: readDomInputValue(doc, 'wb-email'),
+          details: readDomInputValue(doc, 'wb-details'),
           lane: ctxFields.lane,
           mining_group: ctxFields.miningGroup,
           mining_unit: ctxFields.miningUnit,
@@ -452,6 +497,12 @@ export function initQuoteOutboxController(
           lang: isEs ? 'es' : 'en',
         })
       );
+      if (waFallback.getAttribute('data-wa-telemetry-bound') !== '1') {
+        waFallback.setAttribute('data-wa-telemetry-bound', '1');
+        waFallback.addEventListener('click', () => {
+          emitFunnelTelemetryEvent('whatsapp_click', { doc, win });
+        });
+      }
     }
     const compactWrap = doc.getElementById('qw-mobile-compact-toggle-wrap');
     const compactBtn = doc.getElementById('qw-mobile-summary-toggle');

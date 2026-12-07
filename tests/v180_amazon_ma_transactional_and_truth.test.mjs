@@ -141,15 +141,17 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
 
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('con fotos'), false);
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('photo catalog'), false);
-    assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').toLowerCase().includes('bajo plano'));
+    assert.ok(readSiteFile('src/scripts/i18nDomainLabels.js').toLowerCase().includes('bajo plano'));
+    assert.equal(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('catalog-availability-select'), false);
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
     const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
     assert.ok(flotSrc.includes('<VerticalStorefrontSection') && flotSrc.includes('areaId="flotacion"'));
+    assert.ok(flotSrc.indexOf('flot-sim-accordion') < flotSrc.indexOf('areaId="flotacion"'), 'V30 Entrada Dual: calculadora arriba, vitrina secundaria debajo');
     assert.ok(vStripSrc.includes('data-vertical-catalog-anchor={areaId}') && vStripSrc.includes('/catalogo/?area=${areaId}'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
-    assert.ok(testFiles.length >= 15, `Suite mínima >= 15 archivos, actual: ${testFiles.length}`);
+    assert.ok(testFiles.length >= 14, `Suite mínima >= 14 archivos vigentes tras depurar v221, actual: ${testFiles.length}`);
   });
 
   it('V26 A15/A17: Copy libre de jerga interna y cero debris photo_signoff en .cache o tools', () => {

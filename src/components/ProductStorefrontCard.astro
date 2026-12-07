@@ -64,11 +64,13 @@ const massText = sku.mass_kg
 
   <div class="smat-sf-body">
     <div class="smat-sf-meta-row">
-      <div class="smat-sf-meta-top">
-        <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>
-          {avail.label}
-        </span>
-      </div>
+      {avail.tone === 'proyecto' && (
+        <div class="smat-sf-meta-top">
+          <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>
+            {avail.label}
+          </span>
+        </div>
+      )}
       <div class="smat-sf-meta-sub">
         {massText && <span class="smat-sf-mass">{massText}</span>}
         {variantMicroLabel && (

@@ -72,15 +72,15 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <VerticalStorefrontSection areaId="flotacion" locale={locale} />
-
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997" data-stratum-1-instrument>
             <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>
               <div class="wb-progressive-summary">
                 <span>{isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople 1:1)' : 'Technical Flotation Calculator (Air Dispersion Jg & 1:1 Drop-In Fit)'}</span>
               </div>
-              <div class="smat-mt-sm">
+              <div class="smat-dual-entry-visual smat-mt-sm">
+                <img src="/images/productos/mecanismo-suspendido-flotacion-18sp.webp" alt={isEs ? 'Mecanismo suspendido de flotación #18 SP / #24 / #30' : 'Suspended flotation mechanism #18 SP / #24 / #30'} width="240" height="160" loading="eager" decoding="async" class="smat-dual-entry-photo" />
+                <div class="smat-dual-entry-body">
             {variant === 'hub' ? (
               <FlotationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="flot-core-standalone" />
             ) : (
@@ -126,6 +126,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 </div>
               </div>
             </div>
+          </div>
           </div>
 
           <details class="wb-progressive-drawer smat-mb-md" id="flot-diagram-drawer">
@@ -283,6 +284,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             </>
           )}
         </div>
+        <VerticalStorefrontSection areaId="flotacion" locale={locale} />
       </div>
     </section>
 

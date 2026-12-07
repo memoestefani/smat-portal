@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   RFQ_SESSION_STORAGE_KEY,
+  applyPrivatePasteBatch,
   buildShareableRfqUrl,
   clearRfqSession,
   hydrateRfqSessionFromUrl,
@@ -19,6 +20,7 @@ import {
   shouldSuppressEmptyFolio,
   upsertSessionItem,
 } from '../src/scripts/rfqSessionStore.js';
+import { reduceOrderState } from '../src/scripts/rfqOrderReducer.js';
 import {
   RFQ_SHARE_MAX_CHARS,
   decodeRfqSharePayload,
@@ -293,5 +295,39 @@ test('SLICE-V28-A08..A10: dropInEquivalenceGuard FNV-1a cero-OEM y bomPasteParse
   assert.equal(parsedMulti.matched[0].material, 'A05');
   assert.equal(parsedMulti.matched[1].qty, 2);
   assert.equal(parsedMulti.unmatched.length, 1);
+  const panelSrc = fs.readFileSync(path.join(siteRoot, 'src/components/QuotePrivateListPanel.astro'), 'utf8');
+  assert.equal(panelSrc.includes("addEventListener('blur', () => { void syncPrivateList"), false, 'SEV-1: blur no debe mutar cantidades en sesion');
+  assert.ok(panelSrc.includes('applyPrivatePasteBatch('), 'Panel privado debe usar reemplazo idempotente por lote');
+
+  // Carrera blur -> click o doble click en SET_PASTE_BATCH no duplica 4x -> 8x
+  clearRfqSession();
+  addTrayItem({ skuId: 'SMAT-LAB-MARCY-1000', size: '1000ml', material: 'SS304', unitWeightKg: 6.5, qty: 1 });
+  const batch4 = {
+    rawText: '4x E4147 A05',
+    matched: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '6x4', material: 'A05', unitWeightKg: 68, qty: 4, source: 'private_list' }],
+    unmatched: ['PIEZA-ESPECIAL-99'],
+  };
+  applyPrivatePasteBatch(batch4);
+  applyPrivatePasteBatch(batch4);
+  const afterDoubleDispatch = loadRfqSession();
+  const pastedItem = afterDoubleDispatch.items.find((i) => i.skuId === 'SMAT-PUMP-IMP-AH');
+  assert.equal(pastedItem?.qty, 4, 'SET_PASTE_BATCH repetido debe preservar exactamente qty=4 (nunca 8)');
+  assert.equal(afterDoubleDispatch.items.find((i) => i.skuId === 'SMAT-LAB-MARCY-1000')?.qty, 1, 'Partida manual intacta');
+
+  // Editar lote reemplaza cantidad sin sumar 4+6=10
+  applyPrivatePasteBatch({
+    rawText: '6x E4147 A05',
+    matched: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '6x4', material: 'A05', unitWeightKg: 68, qty: 6, source: 'private_list' }],
+    unmatched: [],
+  });
+  const afterEdit = loadRfqSession();
+  assert.equal(afterEdit.items.find((i) => i.skuId === 'SMAT-PUMP-IMP-AH')?.qty, 6);
+
+  // Reducer puro conserva source manual separado ante SET_PASTE_BATCH
+  const pureReduced = reduceOrderState({ items: [{ skuId: 'SMAT-LAB-MARCY-1000', qty: 1 }], privatePartList: [] }, {
+    type: 'SET_PASTE_BATCH',
+    payload: batch4,
+  });
+  assert.equal(pureReduced.items.length, 2);
   await loadOemHashIndex(null);
 });

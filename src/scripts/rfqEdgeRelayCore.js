@@ -84,6 +84,115 @@ export function validateRfqSubmissionBody(body) {
   return { ok: true, status: 200, normalized };
 }
 
+export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
+  'pdp_add',
+  'list_attach',
+  'rfq_submit_ok',
+  'whatsapp_click',
+]);
+
+/**
+ * Persiste evento cerrado de telemetría (0 cookies, 0 PII) hacia KV o webhook real.
+ * @param {Record<string, any>} body
+ * @param {Record<string, any>} env
+ * @param {typeof fetch | null} fetchImpl
+ * @returns {Promise<{ status: number, payload: Record<string, any> }>}
+ */
+async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fetch === 'function' ? fetch : null) {
+  const honeypot = String(body.website ?? body.website_honeypot ?? '').trim();
+  if (honeypot.length > 0) {
+    return { status: 403, payload: { ok: false, status: 'honeypot_blocked', error: 'honeypot_blocked' } };
+  }
+  const cleanEvent = String(body.event_name || '').trim();
+  if (!ALLOWED_FUNNEL_EVENTS.includes(cleanEvent)) {
+    return {
+      status: 400,
+      payload: {
+        ok: false,
+        status: 'invalid_telemetry_event',
+        error: 'invalid_telemetry_event',
+        allowed_events: ALLOWED_FUNNEL_EVENTS,
+      },
+    };
+  }
+  const cleanRoute = String(body.route_path || '/').split('?')[0].slice(0, 128) || '/';
+  const dayUtc = new Date().toISOString().slice(0, 10);
+
+  const kv = env?.SMAT_TELEMETRY_KV;
+  if (kv && typeof kv.get === 'function' && typeof kv.put === 'function') {
+    try {
+      const kvKey = `funnel:${dayUtc}:${cleanEvent}`;
+      const prev = Number(await kv.get(kvKey)) || 0;
+      const nextCount = prev + 1;
+      await kv.put(kvKey, String(nextCount));
+      return {
+        status: 200,
+        payload: {
+          ok: true,
+          status: 'telemetry_persisted',
+          sink: 'kv',
+          event_name: cleanEvent,
+          route_path: cleanRoute,
+          count: nextCount,
+        },
+      };
+    } catch {
+      return { status: 502, payload: { ok: false, status: 'telemetry_kv_error', error: 'telemetry_kv_error' } };
+    }
+  }
+
+  const telemetryUrl = String(
+    env?.SMAT_TELEMETRY_WEBHOOK_URL ||
+    env?.GSHEET_WEBHOOK_URL ||
+    env?.SMAT_LEAD_UPSTREAM_URL ||
+    ''
+  ).trim();
+  if (!telemetryUrl || !/^https?:\/\//i.test(telemetryUrl) || /REPLACE_WITH_DEPLOY_ID|PLACEHOLDER/i.test(telemetryUrl)) {
+    return {
+      status: 503,
+      payload: {
+        ok: false,
+        status: 'telemetry_unconfigured',
+        error: 'telemetry_sink_unconfigured',
+        event_name: cleanEvent,
+      },
+    };
+  }
+  if (typeof fetchImpl !== 'function') {
+    return { status: 503, payload: { ok: false, status: 'telemetry_unconfigured', error: 'fetch_unavailable' } };
+  }
+  try {
+    const resp = await fetchImpl(telemetryUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        event_type: 'telemetry',
+        event_name: cleanEvent,
+        route_path: cleanRoute,
+        day_utc: dayUtc,
+      }),
+    });
+    if (resp.ok) {
+      return {
+        status: 200,
+        payload: {
+          ok: true,
+          status: 'telemetry_persisted',
+          sink: 'webhook',
+          event_name: cleanEvent,
+          route_path: cleanRoute,
+        },
+      };
+    }
+    return {
+      status: Number(resp.status) || 502,
+      payload: { ok: false, status: 'telemetry_upstream_error', error: 'telemetry_upstream_error' },
+    };
+  } catch {
+    return { status: 502, payload: { ok: false, status: 'telemetry_upstream_error', error: 'telemetry_network_error' } };
+  }
+}
+
 /**
  * Processes an edge RFQ POST request and forwards it to the configured upstream webhook.
  * Never masks 4xx/5xx failures into fake 200 responses.
@@ -108,24 +217,7 @@ export async function processRfqEdgeRelay({
   }
 
   if (body && typeof body === 'object' && !Array.isArray(body) && String(body.event_type || '').toLowerCase() === 'telemetry') {
-    const honeypot = String(body.website ?? body.website_honeypot ?? '').trim();
-    if (honeypot.length > 0) {
-      return {
-        status: 403,
-        payload: { ok: false, status: 'honeypot_blocked', error: 'honeypot_blocked' },
-      };
-    }
-    const cleanEvent = String(body.event_name || 'commerce_surface_view').replace(/[^a-zA-Z0-9_:-]/g, '').slice(0, 64) || 'commerce_surface_view';
-    const cleanRoute = String(body.route_path || '/').split('?')[0].slice(0, 128) || '/';
-    return {
-      status: 202,
-      payload: {
-        ok: true,
-        status: 'telemetry_accepted',
-        event_name: cleanEvent,
-        route_path: cleanRoute,
-      },
-    };
+    return processFunnelTelemetryRelay(body, env, fetchImpl);
   }
 
   const validation = validateRfqSubmissionBody(body);

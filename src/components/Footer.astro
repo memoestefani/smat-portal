@@ -1,7 +1,7 @@
 ---
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
-import { SMAT_SUPPLY_DOORS } from '../scripts/i18nDomainLabels.js';
+import { SMAT_SUPPLY_DOORS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -41,8 +41,10 @@ const catalogCount = getQuickProductsCatalog().length;
             <strong>{isEs ? 'Horario:' : 'Hours:'}</strong> {isEs ? `${companyData.logistics.warehouse_hours}.` : 'Mon - Fri: 08:00 to 18:00 (CST)'}
           </p>
           <p class="nap-item">
-            <strong>{isEs ? 'Teléfono principal:' : 'Main line:'}</strong>{' '}
-            <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a> • <a href={`mailto:${companyData.contact.emails[0].address}`}>{companyData.contact.emails[0].address}</a>
+            <strong>{isEs ? `${SURFACE_CONTRACT.phones.switchboard.roleEs}:` : `${SURFACE_CONTRACT.phones.switchboard.roleEn}:`}</strong>{' '}
+            <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a><br />
+            <strong>{isEs ? `${SURFACE_CONTRACT.phones.whatsapp.roleEs}:` : `${SURFACE_CONTRACT.phones.whatsapp.roleEn}:`}</strong>{' '}
+            <a href={SURFACE_CONTRACT.phones.whatsapp.href} target="_blank" rel="noopener noreferrer">{SURFACE_CONTRACT.phones.whatsapp.number}</a> · <a href={`mailto:${companyData.contact.emails[0].address}`}>{companyData.contact.emails[0].address}</a>
           </p>
         </div>
       </div>
@@ -89,7 +91,7 @@ const catalogCount = getQuickProductsCatalog().length;
 
     <div class="footer-bottom">
       <p class="copyright">
-        © {new Date().getFullYear()} SMAT Minerals · {companyData.address.city}, Dgo. · <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a>
+        © {new Date().getFullYear()} SMAT Minerals · {companyData.address.city}, Dgo. · {isEs ? 'Conmutador:' : 'Switchboard:'} <a href={`tel:${companyData.contact.phones[0].e164}`}>{companyData.contact.phones[0].display}</a> · WhatsApp: <a href={SURFACE_CONTRACT.phones.whatsapp.href} target="_blank" rel="noopener noreferrer">{SURFACE_CONTRACT.phones.whatsapp.number}</a>
       </p>
       <div class="legal-links">
         <span id="smat-offline-status" data-pwa-offline-indicator class="smat-pwa-status" role="status" hidden>

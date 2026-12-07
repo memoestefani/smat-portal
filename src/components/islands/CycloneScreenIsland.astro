@@ -34,8 +34,6 @@ const showVerticalShell = mode === 'standalone';
       compact={true}
     />
     <div class="container">
-      <VerticalStorefrontSection areaId="clasificacion" locale={locale} />
-
       <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
         <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
           <div id="cyc-sim-heading" class="wb-progressive-summary">
@@ -47,6 +45,7 @@ const showVerticalShell = mode === 'standalone';
           </div>
           <div class="smat-mt-sm">
             <div class="cyc-sim-header">
+              <img src="/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp" alt={isEs ? 'Hidrociclón D6–D20 y boquillas SiC SMAT' : 'SMAT D6–D20 Hydrocyclone & SiC Apex Spigots'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />
               <h3>
                 {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
               </h3>
@@ -70,6 +69,8 @@ const showVerticalShell = mode === 'standalone';
           </div>
         </div>
       </section>
+
+      <VerticalStorefrontSection areaId="clasificacion" locale={locale} />
 
       <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">
         <summary class="tier2-cyc-summary">

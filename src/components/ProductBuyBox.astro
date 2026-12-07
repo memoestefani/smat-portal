@@ -83,7 +83,9 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
 <aside class="smat-slug-checkout-aside" data-product-buybox="v27" data-pdp-vertical={skuVertical}>
   <div class="smat-slug-aside-head">
     <span class="smat-slug-aside-kicker">{displayKicker}</span>
-    <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>{avail.label}</span>
+    {avail.tone === 'proyecto' && (
+      <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>{avail.label}</span>
+    )}
   </div>
 
   <div>
@@ -164,7 +166,9 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     )}
   </div>
 
-  <p class="smat-slug-econ-anchor" data-pdp-econ-anchor>{econAnchor}</p>
+  {showTradeIn && (
+    <p class="smat-slug-econ-anchor" data-pdp-econ-anchor>{econAnchor}</p>
+  )}
 
   <div class="smat-slug-cta-stack">
     <button

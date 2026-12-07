@@ -33,6 +33,8 @@ const showVerticalShell = mode === 'standalone';
     />
   )}
 
+  <PumpingAssistantStratum2 locale={locale} mode={mode} />
+
   <section class="section smat-bombeo-main" id="bombeo-main-section">
     <div class="container">
       {showVerticalShell && (
@@ -59,8 +61,6 @@ const showVerticalShell = mode === 'standalone';
       )}
     </div>
   </section>
-
-  <PumpingAssistantStratum2 locale={locale} mode={mode} />
 </div>
 
 <script>

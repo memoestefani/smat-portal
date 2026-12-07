@@ -121,10 +121,10 @@ const isEs = lang === 'es';
 </style>
 
 <script>
-  import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl } from '../scripts/quoteOutboxDomBinder.js';
+  import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl, emitFunnelTelemetryEvent } from '../scripts/quoteOutboxDomBinder.js';
   import { parseBomPasteInput } from '../scripts/bomPasteParser.js';
   import { loadOemHashIndex } from '../scripts/dropInEquivalenceGuard.js';
-  import { hydrateRfqSessionFromUrl, loadRfqSession, savePrivatePartList, upsertSessionItem } from '../scripts/rfqSessionStore.js';
+  import { applyPrivatePasteBatch, hydrateRfqSessionFromUrl, loadRfqSession } from '../scripts/rfqSessionStore.js';
 
   function initPrivatePartListCapture() {
     const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;
@@ -232,8 +232,8 @@ const isEs = lang === 'es';
       const rawValue = String(inputEl.value || '').trim();
       const parsed = rawValue ? parseBomPasteInput(rawValue) : { matched: [], unmatched: [], totalUnits: 0 };
 
-      for (const row of parsed.matched) {
-        upsertSessionItem({
+      const updated = applyPrivatePasteBatch({
+        matched: parsed.matched.map((row) => ({
           skuId: row.skuId,
           size: row.size || '',
           material: row.material || '',
@@ -243,12 +243,16 @@ const isEs = lang === 'es';
           unitWeightKg: row.unitWeightKg ?? null,
           qty: row.qty,
           circuit: row.circuit || 'bombeo',
-        });
-      }
-
-      const updated = savePrivatePartList(parsed.unmatched);
+          source: 'private_list',
+        })),
+        unmatched: parsed.unmatched,
+        rawText: rawValue,
+      });
       const count = updated.privatePartList.length;
       const matchedCount = parsed.matched.length;
+      if (matchedCount > 0 || count > 0) {
+        emitFunnelTelemetryEvent('list_attach');
+      }
       const waLink = document.getElementById('qw-wa-fallback-link') as HTMLAnchorElement | null;
       if (waLink) {
         waLink.href = buildWhatsappOrderUrl(buildFullQuoteOutboxPayload({
@@ -281,7 +285,7 @@ const isEs = lang === 'es';
     inputEl.addEventListener('focus', () => { void loadOemHashIndex(); }, { once: true });
     inputEl.addEventListener('input', renderBomPreview);
     inputEl.addEventListener('change', renderBomPreview);
-    inputEl.addEventListener('blur', () => { void syncPrivateList(false); });
+    inputEl.addEventListener('blur', renderBomPreview);
     const sp = new URLSearchParams(window.location.search);
     const modeQuery = (sp.get('mode') || '').toLowerCase();
     if (sp.get('privateList') === '1' || sp.get('private_code') || modeQuery === 'lista' || modeQuery === 'list') {

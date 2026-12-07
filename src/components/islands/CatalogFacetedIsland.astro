@@ -8,6 +8,7 @@ import CatalogAvenuesMatrix from '../CatalogAvenuesMatrix.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
 import rolesData from '../../../data/roles.json';
 import { buildCatalogFacetedViewModel } from '../../scripts/catalogFacetedViewModel.js';
+import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -43,9 +44,8 @@ const {
         </p>
       </div>
       <div class="smat-chip-row">
-        <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-outline btn-sm smat-tap-btn catalog-private-btn">
-          <span class="catalog-private-desktop">{isEs ? 'Cotizar lista en privado →' : 'Quote private list →'}</span>
-          <span class="catalog-private-mobile">{isEs ? 'Lista Excel/SAP →' : 'Excel/SAP →'}</span>
+        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline btn-sm smat-tap-btn catalog-private-btn">
+          <span>{isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}</span>
         </a>
       </div>
     </div>

@@ -2,7 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
-import { SMAT_CART_LABELS } from '../scripts/i18nDomainLabels.js';
+import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -78,8 +78,8 @@ const productCategories = isEs ? [
         <span>{isEs ? 'Ingeniería y Manufactura Durango • Cotización Directa' : 'Durango Engineering & Fabrication • Direct Quote'}</span>
       </div>
       <div class="utility-contact">
-        <span class="utility-label">{isEs ? 'WhatsApp Ventas / Ingeniería:' : 'Sales & Engineering WhatsApp:'}</span>
-        <a href="https://wa.me/526183670664?text=%5BCONSULTA%20DURANGO%5D%20Hola%20SMAT%20Minerals%2C%20solicito%20disponibilidad." target="_blank" rel="noopener noreferrer" class="utility-phone font-mono-tech">(618) 367-0664</a>
+        <span class="utility-label">{isEs ? `${SURFACE_CONTRACT.phones.whatsapp.roleEs}:` : `${SURFACE_CONTRACT.phones.whatsapp.roleEn}:`}</span>
+        <a href="https://wa.me/526183670664?text=%5BCONSULTA%20DURANGO%5D%20Hola%20SMAT%20Minerals%2C%20solicito%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="utility-phone font-mono-tech">{SURFACE_CONTRACT.phones.whatsapp.number}</a>
       </div>
     </div>
   </div>
@@ -92,8 +92,8 @@ const productCategories = isEs ? [
     <nav class="desktop-nav" aria-label={isEs ? 'Navegación Principal' : 'Main Navigation'}>
       <ul class="nav-list">
         <li>
-          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class:list={['nav-item', { active: currentPath.includes('catalogo') || currentPath.includes('catalog') }]}>
-            {isEs ? 'Catálogo' : 'Catalog'}
+          <a href={isEs ? SURFACE_CONTRACT.lanes.catalog.hrefEs : SURFACE_CONTRACT.lanes.catalog.hrefEn} class:list={['nav-item', { active: currentPath.includes('catalogo') || currentPath.includes('catalog') }]}>
+            {isEs ? SURFACE_CONTRACT.lanes.catalog.es : SURFACE_CONTRACT.lanes.catalog.en}
           </a>
         </li>
 
@@ -105,7 +105,7 @@ const productCategories = isEs ? [
             aria-expanded="false"
             aria-controls="header-areas-menu"
           >
-            {isEs ? 'Áreas de Planta' : 'Plant Areas'}
+            {isEs ? SURFACE_CONTRACT.lanes.areas.es : SURFACE_CONTRACT.lanes.areas.en}
             <span class="dropdown-arrow" aria-hidden="true">▾</span>
           </button>
           <div id="header-areas-menu" class="dropdown-menu">
@@ -206,8 +206,8 @@ const productCategories = isEs ? [
             >
               {isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
             </a>
-            <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
-              {isEs ? `${SMAT_CART_LABELS.es.pasteExcelLabel} →` : `${SMAT_CART_LABELS.en.pasteExcelLabel} →`}
+            <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-primary btn-sm smat-tap-btn mobile-cta-link">
+              {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
             </a>
           </div>
           <span class="mobile-nav-group-label">{isEs ? '1. Comprar' : '1. Shop'}</span>

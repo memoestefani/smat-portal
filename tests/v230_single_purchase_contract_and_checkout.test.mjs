@@ -110,8 +110,8 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   assert.ok(qtAstroV24.includes('grid-template-columns: 48px minmax(2rem, 1fr) 48px 48px'));
   const cosSrcV27 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
   const wizardSrcV29 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuoteWizard.astro'), 'utf8');
-  assert.equal(cosSrcV27.includes('id="cos-primary-submit-btn"'), false, 'CheckoutOrderSummary no debe duplicar boton submit');
-  assert.ok(wizardSrcV29.includes('id="cos-primary-submit-btn"') && wizardSrcV29.includes('form="qw-checkout-form"'), 'QuoteWizard #stage-3 debe alojar el unico boton submit conectado al formulario');
+  assert.ok(cosSrcV27.includes('id="cos-primary-submit-btn"') && cosSrcV27.includes('form="qw-checkout-form"'), 'CheckoutOrderSummary debe alojar el boton submit primario sticky conectado al formulario');
+  assert.equal(wizardSrcV29.includes('id="cos-primary-submit-btn"'), false, 'QuoteWizard #stage-3 no debe duplicar el submit movido al rail sticky');
 
   const acuseAstroV26 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8');
   assert.equal(acuseAstroV26.includes('almacen-patio-cotizador.webp'), false, 'Acuse no debe incluir miniatura decorativa Goodhart');
@@ -148,6 +148,8 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 
   const matrixFacetSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CatalogAvenuesMatrix.astro'), 'utf8');
   assert.ok(matrixFacetSrc.includes('id="catalog-material-select"') && matrixFacetSrc.includes('matchesCatalogMaterialFilter'), 'V29-B04: Catalogo expone faceta Material');
+  assert.equal(matrixFacetSrc.includes('id="catalog-availability-select"'), false, 'V30: Catalogo Cero-Disponibilidad omite select de disponibilidad');
+  assert.equal(sfCardSrc.includes('Suministro directo'), false, 'V30: ProductStorefrontCard omite pildora repetitiva de disponibilidad');
 });
 
 test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Zero Debris V23', () => {

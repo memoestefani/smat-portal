@@ -70,8 +70,6 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
 
     <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
       <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
-
         <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
           <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
             <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
@@ -79,7 +77,9 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
                 <div class="wb-progressive-summary">
                   <span>{isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}</span>
                 </div>
-                <div class="smat-mt-sm">
+                <div class="smat-dual-entry-visual smat-mt-sm">
+                  <img src="/images/productos/lonas-y-placas-filtro-prensa-16bar.webp" alt={isEs ? 'Placa de polipropileno 16 bar y lonas SMAT' : '16-bar polypropylene filter plate & cloths'} width="220" height="150" loading="eager" decoding="async" class="smat-dual-entry-photo" />
+                  <div class="smat-dual-entry-body">
               {variant === 'hub' ? (
                 <FiltrationCore locale={locale} variant={variant} showVerticalActions={false} panelClass="filt-core-standalone" />
               ) : (
@@ -127,6 +127,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               </div>
             </div>
           </div>
+        </div>
 
           <details class="wb-progressive-drawer smat-mb-md" id="filt-diagram-drawer">
             <summary class="wb-progressive-summary">
@@ -221,6 +222,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
             </>
           )}
         </div>
+        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
       </div>
     </section>
 

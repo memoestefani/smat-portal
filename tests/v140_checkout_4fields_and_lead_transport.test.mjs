@@ -176,7 +176,7 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
   const transportSrc = readSiteFile('src/scripts/leadWebhookTransport.js');
   assert.ok(transportSrc.includes('PUBLIC_LEAD_INTAKE_URL'), 'Transporte debe resolver PUBLIC_LEAD_INTAKE_URL con prioridad');
   assert.ok(gsSrc.includes('modalidad_compra') && csvHeader.includes('modalidad_compra') && csvHeader.includes('confirmacion_anticipo_g5'));
-  assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-wa-fallback-link"'));
+  assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="qw-wa-fallback-link"'));
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-checkout-form"') && readSiteFile('src/components/QuoteWizard.astro').includes('novalidate'));
   assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="live-folio"'));
   assert.ok(fs.existsSync(path.join(SITE_ROOT, '.env.example')));
@@ -248,11 +248,35 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.equal(upstreamErr.status, 422);
   assert.equal(upstreamErr.payload.ok, false);
 
-  const telemetryRes = await processRfqEdgeRelay({
+  const unknownTelemetryRes = await processRfqEdgeRelay({
     method: 'POST',
     body: { event_type: 'telemetry', event_name: 'commerce_surface_view', route_path: '/bombeo/' },
     env: {},
   });
-  assert.equal(telemetryRes.status, 202);
-  assert.equal(telemetryRes.payload.status, 'telemetry_accepted');
+  assert.equal(unknownTelemetryRes.status, 400);
+  assert.equal(unknownTelemetryRes.payload.status, 'invalid_telemetry_event');
+
+  const unconfiguredTelemetryRes = await processRfqEdgeRelay({
+    method: 'POST',
+    body: { event_type: 'telemetry', event_name: 'rfq_submit_ok', route_path: '/cotizar/' },
+    env: {},
+  });
+  assert.equal(unconfiguredTelemetryRes.status, 503);
+  assert.equal(unconfiguredTelemetryRes.payload.status, 'telemetry_unconfigured');
+
+  const kvStore = new Map();
+  const persistedTelemetryRes = await processRfqEdgeRelay({
+    method: 'POST',
+    body: { event_type: 'telemetry', event_name: 'list_attach', route_path: '/cotizar/' },
+    env: {
+      SMAT_TELEMETRY_KV: {
+        get: async (k) => kvStore.get(k) ?? null,
+        put: async (k, v) => { kvStore.set(k, v); },
+      },
+    },
+  });
+  assert.equal(persistedTelemetryRes.status, 200);
+  assert.equal(persistedTelemetryRes.payload.status, 'telemetry_persisted');
+  assert.equal(persistedTelemetryRes.payload.sink, 'kv');
+  assert.equal(persistedTelemetryRes.payload.count, 1);
 });

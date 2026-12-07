@@ -30,9 +30,18 @@ const headingId = `smat-vstrip-${areaId}`;
   </header>
 
   {stripSkus.length > 0 && (
-    <div class="smat-sf-grid smat-mb-md" data-vertical-storefront-strip={areaId}>
+    <div
+      class="smat-sf-grid smat-mb-md"
+      data-vertical-storefront-strip={areaId}
+      data-sparse-count={stripSkus.length <= 2 ? String(stripSkus.length) : undefined}
+    >
       {stripSkus.map((sku) => (
-        <ProductStorefrontCard sku={sku} lang={locale} compact={true} />
+        <ProductStorefrontCard
+          sku={sku}
+          lang={locale}
+          compact={true}
+          layout={stripSkus.length === 1 ? 'horizontal' : 'vertical'}
+        />
       ))}
     </div>
   )}

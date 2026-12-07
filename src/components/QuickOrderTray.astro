@@ -140,7 +140,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
     .smat-qtray-lane-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; font-size: 0.72rem; flex-shrink: 0; }
     .qtray-lane-btn { min-height: 48px; padding: 0.4rem 0.55rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 700; cursor: pointer; }
     .qtray-lane-btn.is-active { border-color: #059669; background: #ecfdf5; color: #064e3b; }
-    .smat-qtray-items-list { list-style: none; margin: 0 0 0.75rem 0; padding: 0; flex: 1 1 auto; min-height: 6rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem; }
+    .smat-qtray-items-list { list-style: none; margin: 0 0 0.75rem 0; padding: 0; flex: 0 0 auto; min-height: 4rem; overflow-y: visible; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.78rem; }
     :global(.smat-qtray-empty-item) { padding: 0.75rem 0; text-align: center; color: #475569; }
     :global(.smat-qtray-item-row) { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; }
     :global(.smat-qtray-item-code) { font-family: var(--smat-font-mono, monospace); font-weight: 700; color: #7c2d12; }
@@ -149,6 +149,10 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
     :global(.smat-qtray-remove-btn) { padding: 0.25rem 0.5rem; border: none; background: transparent; font-size: 0.9rem; color: #9f1239; cursor: pointer; }
     .smat-qtray-tradein-box { padding: 0.55rem 0.7rem; margin-bottom: 0.65rem; border-radius: 10px; background: #ecfdf5; border: 1px solid #059669; font-size: 0.74rem; flex-shrink: 0; }
     .smat-qtray-tradein-label { display: flex; align-items: center; min-height: 48px; gap: 0.55rem; cursor: pointer; }
+    .smat-qtray-checkbox { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 48px; height: 48px; min-width: 48px; min-height: 48px; margin: 0; background: transparent; border: none; cursor: pointer; }
+    .smat-qtray-checkbox::before { content: ''; position: absolute; inset: 13px; border-radius: 5px; border: 2px solid #065f46; background: #ffffff; }
+    .smat-qtray-checkbox:checked::before { background: #065f46; }
+    .smat-qtray-checkbox:checked::after { content: ''; position: absolute; left: 21px; top: 16px; width: 6px; height: 12px; border: solid #ffffff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
     .smat-qtray-tradein-note { display: block; font-size: 0.68rem; color: #064e3b; }
     .smat-qtray-actions { display: flex; flex-direction: column; gap: 0.45rem; flex-shrink: 0; }
     .smat-qtray-subactions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; padding-top: 0.2rem; }
