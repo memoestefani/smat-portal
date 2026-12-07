@@ -5,7 +5,7 @@
  */
 import ProductStorefrontCard from './ProductStorefrontCard.astro';
 import { CATALOG_MATERIAL_FILTERS } from '../scripts/catalogFacetedViewModel.js';
-import { SMAT_PLANT_AREAS_CANONICAL, getCanonicalPlantAreaLabel } from '../scripts/i18nDomainLabels.js';
+import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../scripts/i18nDomainLabels.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog, mapSkuToAreaBucket } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -125,8 +125,8 @@ const categoryFilters = [
         ? 'Envía tu código interno, número de serie o pega tu lista de Excel/SAP directo a ingeniería Durango.'
         : 'Submit your internal part code or paste your Excel/SAP list straight to Durango engineering.'}
     </p>
-    <a id="catalog-zero-rescue-link" href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-primary smat-tap-btn">
-      {isEs ? 'Cotizar código privado o pegar lista Excel/SAP →' : 'Quote private code or paste Excel/SAP list →'}
+    <a id="catalog-zero-rescue-link" href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-primary smat-tap-btn">
+      {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
     </a>
   </div>
 

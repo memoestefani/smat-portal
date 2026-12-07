@@ -8,6 +8,7 @@ import PumpingHydraulicsCore from '../cores/PumpingHydraulicsCore.astro';
 import TribologyAlloyCore from '../cores/TribologyAlloyCore.astro';
 import SealDriveBearingCore from '../cores/SealDriveBearingCore.astro';
 import { getPumping554MaterialKits, PUMPING_TCO_ROWS } from '../../scripts/pumpingKitPresets.js';
+import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -131,8 +132,8 @@ const tcoRows = PUMPING_TCO_ROWS;
                 <li><strong>{isEs ? 'Estación 5:' : 'Station 5:'}</strong> {isEs ? 'Ajuste de claro axial frontal δ = 0.5–1.0 mm antes de arranque.' : 'Front axial clearance calibration δ = 0.5–1.0 mm prior to startup.'}</li>
               </ol>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} class="btn btn-outline smat-tap-btn">
-                  {isEs ? 'Cotizar lista privada o códigos →' : 'Quote private part list →'}
+                <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline smat-tap-btn">
+                  {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
                 </a>
                 <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/slurry-pump-554-wet-end-lot/?serie=6x4&mat=A05&qty=1'} class="btn btn-primary smat-buy-cta smat-tap-btn">
                   {isEs ? 'Configurar Lote Húmedo 5-5-4 →' : 'Configure 5-5-4 Wet-End Lot →'}

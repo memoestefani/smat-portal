@@ -10,7 +10,7 @@
 
 import { getQuickProductsCatalog, getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
-import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { SMAT_CART_LABELS, SURFACE_CONTRACT } from './i18nDomainLabels.js';
 import { loadOemHashIndex, lookupOemHashSync } from './dropInEquivalenceGuard.js';
 
 /**
@@ -382,10 +382,10 @@ function bindOmniboxInstance(opts = {}) {
     const stickyPrivate = doc.createElement('a');
     stickyPrivate.className = 'home-omnibox-sticky-private';
     stickyPrivate.setAttribute('data-omnibox-sticky-private', '1');
-    stickyPrivate.href = isEn ? '/en/quote/?mode=list#rfq' : '/cotizar/?mode=lista#rfq';
+    stickyPrivate.href = isEn ? SURFACE_CONTRACT.pasteList.hrefEn : SURFACE_CONTRACT.pasteList.hrefEs;
     stickyPrivate.textContent = isEn
-      ? 'Have an Excel/SAP list? Paste codes here →'
-      : '¿Traes lista Excel/SAP? Pegar códigos aquí →';
+      ? `${SURFACE_CONTRACT.pasteList.en} →`
+      : `${SURFACE_CONTRACT.pasteList.es} →`;
     nodes.push(stickyPrivate);
 
     resultsBox.replaceChildren(...nodes);

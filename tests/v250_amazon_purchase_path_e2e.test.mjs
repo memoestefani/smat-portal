@@ -224,5 +224,22 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     const homeSrc = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.ok(headerSrc.includes('SMAT_PLANT_AREAS_CANONICAL.map') && headerSrc.includes('area.stationEs'));
     assert.ok(homeSrc.includes('area.stationEs') && !homeSrc.includes('href={`${catalogPath}?area=${area.key}`}'));
+    assert.ok(homeSrc.includes('.equipment-showcase-section :global(.smat-sf-media-link)'));
+
+    for (const [rel, forbidden] of [
+      ['src/components/CatalogAvenuesMatrix.astro', 'Cotizar código privado o pegar lista'],
+      ['src/components/islands/PumpingAssistantStratum2.astro', 'Cotizar lista privada o códigos'],
+      ['src/scripts/catalogOmniboxSearch.js', '¿Traes lista Excel/SAP?'],
+      ['src/pages/contacto.astro', 'Subir Lista Privada RFQ'],
+      ['src/pages/garantia.astro', 'Subir Lista Privada RFQ'],
+      ['src/pages/nosotros.astro', 'Subir Lista Privada RFQ'],
+      ['src/pages/en/contact.astro', 'Upload Private Part List'],
+      ['src/pages/en/warranty.astro', 'Upload Private Part List'],
+      ['src/pages/en/about.astro', 'Upload Private Part List'],
+    ]) {
+      const content = readSiteFile(rel);
+      assert.equal(content.includes(forbidden), false, `${rel} no debe conservar texto divergente "${forbidden}"`);
+      assert.ok(content.includes('SURFACE_CONTRACT.pasteList'), `${rel} debe consumir SURFACE_CONTRACT.pasteList`);
+    }
   });
 });

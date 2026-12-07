@@ -2,6 +2,7 @@
 // src/pages/nosotros.astro
 // Decisión 6-B: Briefing Ejecutivo B2B de Resiliencia de Suministro y Reducción del AISC en México
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 ---
 
 <BaseLayout 
@@ -100,7 +101,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>Explore el catálogo técnico completo o envíe su lista de partes privada para cotización directa.</p>
         <div class="cta-actions">
           <a href="/catalogo/" class="btn btn-primary">Explorar Catálogo en Línea →</a>
-          <a href="/cotizar/?mode=lista#rfq" class="btn btn-outline">Subir Lista Privada RFQ →</a>
+          <a href={SURFACE_CONTRACT.pasteList.hrefEs} class="btn btn-outline">{`${SURFACE_CONTRACT.pasteList.es} →`}</a>
           <a href="/garantia/" class="btn btn-secondary">Matriz de Garantía 1:1 y Regímenes →</a>
         </div>
       </div>

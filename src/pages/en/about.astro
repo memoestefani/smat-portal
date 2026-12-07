@@ -2,6 +2,7 @@
 // src/pages/en/about.astro
 // Decisión 6-B: Symmetrical Executive B2B Briefing on In-Country Supply Resilience & AISC Reduction
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 ---
 
 <BaseLayout 
@@ -101,7 +102,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <p>Browse our full technical catalog or submit your private part list for direct engineering quotation.</p>
         <div class="cta-actions">
           <a href="/en/catalog/" class="btn btn-primary">Explore Online Catalog →</a>
-          <a href="/en/quote/?mode=list#rfq" class="btn btn-outline">Upload Private Part List →</a>
+          <a href={SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline">{`${SURFACE_CONTRACT.pasteList.en} →`}</a>
           <a href="/en/warranty/" class="btn btn-secondary">1:1 Warranty &amp; Lead-Time Matrix →</a>
         </div>
       </div>

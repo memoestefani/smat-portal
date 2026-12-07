@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import companyData from '../../../data/company.json';
-import { SMAT_CART_LABELS } from '../../scripts/i18nDomainLabels.js';
+import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 ---
 
 <BaseLayout 
@@ -112,7 +112,7 @@ import { SMAT_CART_LABELS } from '../../scripts/i18nDomainLabels.js';
               To generate your <strong>Official A4 Engineering Folio</strong>, SAP TSV requisition line, or quote slurry pumping, flotation, filtration, or metallurgical lab spares, open our dedicated console:
             </p>
             <div class="smat-contact-cta-row">
-              <a href="/en/quote/?mode=list#rfq" class="btn smat-nav-cta">Upload Private Part List →</a>
+              <a href={SURFACE_CONTRACT.pasteList.hrefEn} class="btn smat-nav-cta">{`${SURFACE_CONTRACT.pasteList.en} →`}</a>
               <a href="/en/quote/#rfq" class="btn btn-outline">Open Direct Quote Builder →</a>
               <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline">
                 Download Corporate Contact (.VCF)
