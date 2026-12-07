@@ -24,9 +24,11 @@ const headingId = `smat-vstrip-${areaId}`;
         {stripSkus.length} {isEs ? (stripSkus.length === 1 ? 'familia' : 'familias') : (stripSkus.length === 1 ? 'family' : 'families')}
       </span>
     </div>
-    <a href={areaCatalogHref} class="smat-vertical-catalog-link smat-tap-btn" data-vertical-catalog-link={areaId}>
-      {isEs ? `Ver catálogo de ${areaLabel} →` : `Browse ${areaLabel} catalog →`}
-    </a>
+    {stripSkus.length > 1 && (
+      <a href={areaCatalogHref} class="smat-vertical-catalog-link smat-tap-btn" data-vertical-catalog-link={areaId}>
+        {isEs ? `Ver catálogo de ${areaLabel} →` : `Browse ${areaLabel} catalog →`}
+      </a>
+    )}
   </header>
 
   {stripSkus.length > 0 && (

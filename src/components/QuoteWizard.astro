@@ -92,16 +92,12 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         </form>
 
         <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
-          <p class="qw-empty-state-lead">
-            {isEs
-              ? 'Busca por código OEM / medida arriba, explora el catálogo o pega tu lista Excel / SAP:'
-              : 'Search by OEM part / size above, browse the catalog, or paste your private Excel / SAP list:'}
-          </p>
-          <div class="smat-cta-row smat-mt-sm">
-            <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
-              {isEs ? '+ Explorar catálogo' : '+ Browse catalog'}
-            </a>
-          </div>
+          <span class="qw-empty-state-hint">
+            {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
+          </span>
+          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
+            {isEs ? 'Explorar catálogo (23 familias) →' : 'Browse catalog (23 families) →'}
+          </a>
         </div>
 
         <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" data-private-hide="1" hidden>
@@ -335,8 +331,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
     .req-tray-title { margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; }
     .req-tray-clear-btn { min-height: 48px; min-width: 48px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .qw-empty-state-card { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 1rem; margin-bottom: 0.9rem; }
-    .qw-empty-state-lead { margin: 0 0 0.75rem; font-size: 0.95rem; color: #0f172a; font-weight: 600; }
+    .qw-empty-state-card { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; border: 0; border-top: 1px solid #e2e8f0; background: transparent; padding: 0.55rem 0 0; margin-top: 0.35rem; margin-bottom: 0.75rem; }
+    .qw-empty-state-hint { font-size: 0.84rem; color: #475569; font-weight: 600; }
     .qw-private-toggle-bar { margin: 0.75rem 0 0.5rem; }
     .checkout-snapshot-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; }
     .checkout-snapshot-remove-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 700; min-height: 36px; cursor: pointer; }

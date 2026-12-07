@@ -1,5 +1,6 @@
 ---
 import { buildAcuseViewModel } from '../../scripts/acuseSheetController.js';
+import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
 
 interface Props {
@@ -24,17 +25,26 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
       </div>
       <p class="acuse-empty-lead">
         {isEs
-          ? 'Agrega refacciones en el catálogo o arma tu solicitud en el cotizador para generar aquí tu acuse formal A4 y descarga para SAP/Excel.'
-          : 'Add spare parts from the catalog or build your request in the B2B quote wizard to generate your printable A4 requisition receipt and SAP/Excel export here.'}
+          ? 'Arma tu solicitud en línea o pega tu lista para obtener tu acuse formal A4 y descarga para SAP.'
+          : 'Build your request online or paste your part list to generate your official A4 receipt and SAP export.'}
       </p>
       <div class="smat-cta-row">
-        <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
-          {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
-        </a>
-        <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-outline smat-nav-cta smat-tap-btn">
+        <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-primary smat-buy-cta smat-tap-btn">
           {isEs ? 'Ir al Cotizador →' : 'Go to Quote Builder →'}
         </a>
+        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline smat-nav-cta smat-tap-btn">
+          {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
+        </a>
+        <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-nav-cta smat-tap-btn">
+          {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
+        </a>
       </div>
+      <p class="acuse-empty-help">
+        {isEs ? '¿Necesitas atención directa sin armar folio?' : 'Need direct engineering help without building a folio first?'}{' '}
+        <a href="https://wa.me/526183670664" target="_blank" rel="noopener noreferrer" class="acuse-empty-wa-link">
+          {isEs ? 'Escribir por WhatsApp (618) 367-0664 →' : 'Message WhatsApp +52 (618) 367-0664 →'}
+        </a>
+      </p>
     </div>
 
     <div class="requisition-sheet hidden" id="print-sheet">
@@ -313,6 +323,8 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
   .acuse-empty-eyebrow { font-family: var(--smat-font-mono, monospace); font-size: 0.74rem; font-weight: 800; color: #7c2d12; letter-spacing: 0.04em; }
   .acuse-empty-heading { margin: 0; font-family: var(--smat-font-editorial); font-size: clamp(1.35rem, 2.8vw, 1.85rem); line-height: 1.2; color: #0f172a; }
   .acuse-empty-lead { margin: 0; font-size: 0.96rem; line-height: 1.5; color: #334155; max-width: 64ch; }
+  .acuse-empty-help { margin: 0.25rem 0 0; font-size: 0.88rem; color: #334155; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  .acuse-empty-wa-link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 800; color: #065f46; text-decoration: underline; }
   .requisition-sheet { background: #ffffff; color: #0f172a; border-radius: 8px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   .sheet-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; }
   .company-brand { display: flex; flex-direction: column; gap: 0.15rem; }

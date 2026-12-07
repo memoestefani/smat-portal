@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import companyData from '../../data/company.json';
 import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 ---
 
@@ -89,34 +88,46 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
           <div class="contact-block">
             <span class="block-label">Horario de Almacén y Despacho:</span>
             <p class="block-val">
-              Lunes a Viernes: 08:00 a 18:00 (Hora Centro / Durango)<br />
-              <em>* Mensajes vía WhatsApp atendidos por ingeniería de planta en horario laboral (Lunes a Viernes 08:00 a 18:00 CST).</em>
-            </p>
-          </div>
-
-          <div class="logistics-protocol-box">
-            <h4>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="smat-svg-inline--mr4"><rect width="16" height="13" x="1" y="3" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              Acceso para Transporte Pesado y Protocolo de Inspección
-            </h4>
-            <p>
-              {companyData.logistics.maneuvers_access}. {companyData.logistics.client_inspection_protocol}.
+              Lunes a Viernes: 08:00 a 18:00 (Hora Centro / Durango).<br />
+              <em>Atención directa por WhatsApp en horario de planta.</em>
             </p>
           </div>
         </div>
 
-        <!-- Directorio Directo de Ingeniería, Logística y Acceso a Consola de Cotización (Decisión 7-C+) -->
+        <!-- Mesa de Ingeniería, Consulta Rápida Directa y Solicitud de Folio -->
         <div class="card nap-detail-card">
           <h2>Mesa de Ingeniería y Solicitud de Folio</h2>
-          <div class="contact-block">
+          <form id="contact-quick-form" class="contact-quick-form" novalidate>
+            <div class="contact-quick-row">
+              <label class="contact-quick-field">
+                <span class="block-label">Tu nombre o planta *</span>
+                <input type="text" id="cq-name" class="contact-quick-input" required placeholder="Ej. Ing. Pérez" />
+              </label>
+              <label class="contact-quick-field">
+                <span class="block-label">WhatsApp o correo *</span>
+                <input type="text" id="cq-channel" class="contact-quick-input" required placeholder="Tel. o correo" />
+              </label>
+            </div>
+            <label class="contact-quick-field">
+              <span class="block-label">Equipo, medida o consulta breve *</span>
+              <textarea id="cq-note" class="contact-quick-input contact-quick-textarea" rows="2" required placeholder="Ej. Impulsor 6x4 A05"></textarea>
+            </label>
+            <p id="cq-status" class="contact-quick-status" role="status" hidden></p>
+            <div class="smat-contact-cta-row">
+              <button type="button" id="cq-send-wa" class="btn smat-buy-cta smat-tap-btn">Enviar consulta por WhatsApp →</button>
+              <button type="button" id="cq-send-mail" class="btn btn-outline smat-tap-btn">Enviar por correo →</button>
+            </div>
+          </form>
+
+          <div class="contact-block smat-mt-sm">
             <span class="block-label">Consola de {SMAT_CART_LABELS.es.noun} y Folio A4 para Compras:</span>
             <p class="block-val">
-              Para generar su <strong>Folio Institucional en A4</strong>, tabla TSV para SAP o cotizar refacciones de bombeo, flotación, filtración o laboratorio metalúrgico, utilice nuestra consola dedicada:
+              Genera tu <strong>Folio en A4</strong> o tabla para SAP en nuestra consola dedicada.
             </p>
             <div class="smat-contact-cta-row">
-              <a href={SURFACE_CONTRACT.pasteList.hrefEs} class="btn smat-nav-cta">{`${SURFACE_CONTRACT.pasteList.es} →`}</a>
-              <a href="/cotizar/#rfq" class="btn btn-outline">Iniciar Requisición Directa →</a>
-              <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline">
+              <a href={SURFACE_CONTRACT.pasteList.hrefEs} class="btn smat-nav-cta smat-tap-btn">{`${SURFACE_CONTRACT.pasteList.es} →`}</a>
+              <a href="/cotizar/#rfq" class="btn btn-outline smat-tap-btn">Iniciar Requisición Directa →</a>
+              <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline smat-tap-btn">
                 Descargar Tarjeta Corporativa (.VCF)
               </button>
             </div>
@@ -124,12 +135,12 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
 
           <div class="contact-block">
             <span class="block-label">Accesos Directos por Área de Planta:</span>
-            <p class="block-val">
-              • <a href="/bombeo/">Bombas para Lodos y Lotes Húmedos 5-5-4 (Cr27% / Hule / PU)</a><br />
-              • <a href="/flotacion/">Mecanismos y Celdas de Flotación (50 a 300 ft³)</a><br />
-              • <a href="/filtracion/">Filtros Prensa 16 bar, Placas PP y Lonas Filtrantes</a><br />
-              • <a href="/control-de-procesos/">Balanza Marcy (1000 cm³), Filtro Batch y Tamices ASTM E11</a>
-            </p>
+            <ul class="contact-area-list">
+              <li><a href="/bombeo/">Bombas para Lodos y Lotes Húmedos 5-5-4 (Cr27% / Hule / PU)</a></li>
+              <li><a href="/flotacion/">Mecanismos y Celdas de Flotación (50 a 300 ft³)</a></li>
+              <li><a href="/filtracion/">Filtros Prensa 16 bar, Placas PP y Lonas Filtrantes</a></li>
+              <li><a href="/control-de-procesos/">Balanza Marcy (1000 cm³), Filtro Batch y Tamices ASTM E11</a></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -139,8 +150,55 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
 
 <script>
   import { bindVendorPassportDownloadButtons } from '../scripts/vendorPassportAndTradeInController.js';
-  bindVendorPassportDownloadButtons(document, 'es');
-  document.addEventListener('astro:page-load', () => bindVendorPassportDownloadButtons(document, 'es'));
+  function initContactDesk() {
+    bindVendorPassportDownloadButtons(document, 'es');
+    const form = document.getElementById('contact-quick-form');
+    if (!form || form.dataset.cqBound === '1') return;
+    form.dataset.cqBound = '1';
+    const nameEl = document.getElementById('cq-name') as HTMLInputElement | null;
+    const channelEl = document.getElementById('cq-channel') as HTMLInputElement | null;
+    const noteEl = document.getElementById('cq-note') as HTMLTextAreaElement | null;
+    const statusEl = document.getElementById('cq-status');
+    const buildSummary = () => {
+      const name = String(nameEl?.value || '').trim();
+      const channel = String(channelEl?.value || '').trim();
+      const note = String(noteEl?.value || '').trim();
+      if (!name || !channel || !note) {
+        if (statusEl) {
+          statusEl.textContent = 'Completa tu nombre, dato de contacto y equipo a consultar.';
+          statusEl.dataset.tone = 'warn';
+          statusEl.hidden = false;
+        }
+        return null;
+      }
+      return { name, channel, note };
+    };
+    document.getElementById('cq-send-wa')?.addEventListener('click', () => {
+      const data = buildSummary();
+      if (!data) return;
+      const msg = `Hola SMAT Durango, soy ${data.name} (${data.channel}). Consulta: ${data.note}`;
+      window.open(`https://wa.me/526183670664?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      if (statusEl) {
+        statusEl.textContent = 'Abriendo WhatsApp con tu consulta lista para enviar.';
+        statusEl.dataset.tone = 'ok';
+        statusEl.hidden = false;
+      }
+    });
+    document.getElementById('cq-send-mail')?.addEventListener('click', () => {
+      const data = buildSummary();
+      if (!data) return;
+      const subject = `Consulta técnica SMAT — ${data.name}`;
+      const body = `Nombre / Planta: ${data.name}\nContacto: ${data.channel}\nConsulta:\n${data.note}`;
+      window.location.href = `mailto:ventas@smatminerals.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (statusEl) {
+        statusEl.textContent = 'Preparando correo a ventas@smatminerals.com.';
+        statusEl.dataset.tone = 'ok';
+        statusEl.hidden = false;
+      }
+    });
+  }
+  initContactDesk();
+  document.addEventListener('astro:page-load', initContactDesk);
 </script>
 
 <style>
@@ -244,28 +302,17 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
     text-decoration: underline;
   }
 
-  .logistics-protocol-box {
-    background: #f8fafc;
-    border: 1px solid var(--smat-border-light);
-    border-left: 3px solid var(--smat-copper-accent);
-    padding: 1rem;
-    border-radius: var(--smat-radius-sm);
-    margin-top: 1.5rem;
-  }
-
-  .logistics-protocol-box h4 {
-    color: var(--smat-text-primary);
-    margin: 0 0 0.35rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-
-  .logistics-protocol-box p {
-    font-size: 0.8rem;
-    color: var(--smat-text-secondary);
-    line-height: 1.45;
-    margin: 0;
-  }
+  .contact-quick-form { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.9rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; margin-bottom: 1.15rem; }
+  .contact-quick-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
+  @media (max-width: 640px) { .contact-quick-row { grid-template-columns: 1fr; } }
+  .contact-quick-field { display: flex; flex-direction: column; gap: 0.2rem; }
+  .contact-quick-input { width: 100%; min-height: 48px; padding: 0.55rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-size: 0.88rem; color: #0f172a; }
+  .contact-quick-textarea { min-height: 72px; resize: vertical; }
+  .contact-quick-status { margin: 0; font-size: 0.82rem; font-weight: 700; color: #065f46; }
+  .contact-quick-status[data-tone="warn"] { color: #b91c1c; }
+  .contact-area-list { margin: 0.25rem 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
+  .contact-area-list a { color: var(--smat-copper-accent); font-weight: 600; text-decoration: none; }
+  .contact-area-list a:hover { text-decoration: underline; }
 
   @media (max-width: 900px) {
     .contact-grid {

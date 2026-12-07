@@ -259,10 +259,10 @@
         "caption_en": "Closed 5-vane A05 ≥ 650 HB slurry impeller"
       },
       {
-        "slot": "v2",
-        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp",
-        "caption_es": "Geometría de ojo y álabes expulsadores posteriores",
-        "caption_en": "Suction eye geometry and rear pump-out vanes"
+        "slot": "v3",
+        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3.webp",
+        "caption_es": "Verificación metalúrgica XRF (27.209% Cr · >=650 HB) sobre impulsor A05",
+        "caption_en": "XRF metallurgical verification (27.209% Cr · >=650 HB) on A05 impeller"
       },
       {
         "slot": "r55",
@@ -271,10 +271,10 @@
         "caption_en": "Molded R55 natural rubber impeller for fine slurry duty"
       },
       {
-        "slot": "v3",
-        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v3.webp",
-        "caption_es": "Verificación metalúrgica XRF (27.209% Cr · >=650 HB) sobre impulsor A05",
-        "caption_en": "XRF metallurgical verification (27.209% Cr · >=650 HB) on A05 impeller"
+        "slot": "v2",
+        "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp",
+        "caption_es": "Acabado con pintura anticorrosiva azul de embarque · Geometría de ojo y álabes expulsadores posteriores",
+        "caption_en": "Blue anti-corrosion transit coat · Suction eye geometry and rear pump-out vanes"
       }
     ],
     "short_title_es": "Impulsor Cerrado 5 Álabes A05 (Cr27) / R55 · Serie AH",

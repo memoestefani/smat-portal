@@ -241,5 +241,27 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       assert.equal(content.includes(forbidden), false, `${rel} no debe conservar texto divergente "${forbidden}"`);
       assert.ok(content.includes('SURFACE_CONTRACT.pasteList'), `${rel} debe consumir SURFACE_CONTRACT.pasteList`);
     }
+
+    const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
+    assert.ok(vStripSrc.includes('{stripSkus.length > 1 && (') && vStripSrc.includes('data-vertical-catalog-link={areaId}'), 'VerticalStorefrontSection debe condicionar data-vertical-catalog-link a stripSkus.length > 1');
+
+    const catalogJson = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const ahSku = (Array.isArray(catalogJson) ? catalogJson : (catalogJson.products || [])).find((p) => p.id === 'SMAT-PUMP-IMP-AH');
+    const v3Idx = ahSku.gallery_webp.findIndex((g) => g.slot === 'v3');
+    const v2Idx = ahSku.gallery_webp.findIndex((g) => g.slot === 'v2');
+    assert.ok(v3Idx !== -1 && v2Idx !== -1 && v3Idx < v2Idx, 'SMAT-PUMP-IMP-AH debe colocar v3 antes que v2 en gallery_webp');
+    assert.ok(ahSku.gallery_webp[v2Idx].caption_es.includes('pintura anticorrosiva azul'), 'SMAT-PUMP-IMP-AH v2 debe aclarar pintura anticorrosiva azul');
+
+    const contactSrc = readSiteFile('src/pages/contacto.astro');
+    assert.ok(contactSrc.includes('id="contact-quick-form"'), 'contacto.astro debe incluir formulario rápido inline');
+    assert.equal(contactSrc.includes('logistics-protocol-box'), false, 'contacto.astro no debe duplicar .logistics-protocol-box');
+
+    for (const warrantyRel of ['src/pages/garantia.astro', 'src/pages/en/warranty.astro']) {
+      const wSrc = readSiteFile(warrantyRel);
+      assert.ok(wSrc.includes('impulsor-bomba-lodos-serie-ah-v3.webp'), `${warrantyRel} debe usar foto XRF v3.webp`);
+      for (const badLead of ['(3–14 días)', '(21–60 días)', '(3–14 days)', '(21–60 days)']) {
+        assert.equal(wSrc.includes(badLead), false, `${warrantyRel} no debe contener plazo sintético ${badLead}`);
+      }
+    }
   });
 });

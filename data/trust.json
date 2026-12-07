@@ -1,37 +1,37 @@
 {
-  "title_es": "Pacto de Certeza Técnica y Garantía Comercial",
+  "title_es": "Pacto de Certeza y Garantía en Durango",
   "title_en": "Commercial Trust & Engineering Warranty Charter",
-  "subtitle_es": "Respaldo operativo en Almacén Central Durango. Conozca con exactitud nuestro alcance de garantía de ensamble, compatibilidad dimensional y límites de aplicación técnica.",
+  "subtitle_es": "Respaldo directo en Almacén Durango. Revisa nuestra garantía de ajuste y los límites claros de cada pieza.",
   "subtitle_en": "Operational assurance at our Durango Central Warehouse. Clear clarity on assembly warranty, dimensional interchangeability, and technical application boundaries.",
-  "protocol_policy_es": "Los componentes son sometidos a verificación dimensional 1:1 contra carcasas estándar, prueba de giro en flechas e inspección de dureza Brinell en nuestro almacén de Durango previo al embarque.",
+  "protocol_policy_es": "Medimos cada pieza contra patrón 1:1 en Durango. Probamos el giro y la dureza antes de enviar.",
   "protocol_policy_en": "Components undergo 1:1 dimensional verification against standard casings, shaft rotation testing, and Brinell hardness inspection at our Durango warehouse prior to shipment.",
   "pillars": [
     {
       "id": "planta_durango",
-      "title_es": "1. Inspección y Verificación Dimensional en Almacén Durango",
+      "title_es": "1. Revisión física en Almacén Durango",
       "title_en": "1. Dimensional Inspection & Fit Verification at Durango Warehouse",
-      "description_es": "Toda refacción y ensamble es sometido a verificación metrológica en nuestras instalaciones de Durango previo a su liberación. Garantizamos compatibilidad milimétrica con marcos estándar de bombeo y celdas sin requerir maquinados ni adaptaciones con soplete en la mina.",
+      "description_es": "Medimos cada pieza en Durango antes del envío. Aseguramos ajuste exacto con tu equipo sin recortes ni soplete en la mina.",
       "description_en": "Every component and assembly undergoes metrological dimensional verification at our Durango facilities prior to dispatch. We guarantee 100% interchangeable fit with standard frames without field torch adaptations."
     },
     {
       "id": "balanceo_dinamico",
-      "title_es": "2. Concentricidad de Eje y Ajuste Dimensional Drop-In 1:1",
+      "title_es": "2. Giro de eje y ajuste 1:1",
       "title_en": "2. Shaft Concentricity & 1:1 Drop-In Dimensional Fit",
-      "description_es": "Los impulsores, camisas y cartuchos porta-rodamientos pasan por control metrológico de concentricidad y asiento cónico en nuestro almacén de Durango antes del despacho.",
+      "description_es": "Revisamos el cono, el giro y el ajuste de impulsores, camisas y cartuchos en Durango antes de cargar.",
       "description_en": "Impellers, shaft sleeves, and bearing cartridges undergo metrological concentricity and tapered seat verification at our Durango warehouse prior to dispatch."
     },
     {
       "id": "certificados_colada",
-      "title_es": "3. Trazabilidad Metalúrgica y Control de Dureza",
+      "title_es": "3. Dureza real y control de colada",
       "title_en": "3. Metallurgical Integrity & Hardness Testing",
-      "description_es": "Fundición en Alto Cromo 27% (A05) con dureza verificada superior a 650 HB (Brinell) para pulpas de alta fricción, elastómeros vulcanizados resistentes al impacto y polipropileno técnico para filtración.",
+      "description_es": "Usamos Alto Cromo 27% (A05) con más de 650 HB para pulpa dura. También surtimos hule firme y placas de polipropileno.",
       "description_en": "High Chrome 27% (A05) casting with verified hardness exceeding 650 HB (Brinell) for high-wear slurry duty, impact-resistant vulcanized elastomers, and engineering polypropylene for filtration."
     },
     {
       "id": "patio_entrega",
-      "title_es": "4. Logística y Despacho en Almacén (Acceso Torton y Plataforma)",
+      "title_es": "4. Carga rápida en patio Durango",
       "title_en": "4. Warehouse Logistics & Immediate Dispatch (Torton & Flatbed Access)",
-      "description_es": "Instalaciones de Almacén Durango habilitadas con maniobra de montacargas para carga en camión unitario, torton o plataforma. Despacho ágil a cualquier corredor minero del país.",
+      "description_es": "Nuestro patio en Durango cuenta con montacargas para rabón, torton o tráiler. Enviamos directo a cualquier zona minera del país.",
       "description_en": "Durango Warehouse facilities equipped with forklift maneuvering for loading onto rigid trucks, torton, or flatbed trailers with direct freight across Mexico."
     }
   ],
@@ -63,21 +63,21 @@
   ],
   "boundaries": [
     {
-      "title_es": "Aplicaciones químicas ácidas extremas sin aleaciones nobles",
+      "title_es": "Pulpa ácida fuerte sin aleaciones especiales",
       "title_en": "Extreme acidic slurry duty without noble alloys",
-      "reason_es": "Declinamos cotizar piezas estándar de A05 o hule natural en soluciones de lixiviación ácida con pH < 2.0 a temperaturas mayores a 60°C. Estas condiciones requieren aceros superausteníticos (Hastelloy, Titanio) que evaluamos exclusivamente bajo proyecto especial.",
+      "reason_es": "No cotizamos A05 ni hule normal en ácido fuerte (pH < 2.0 a más de 60 °C). Esos casos piden aleaciones especiales bajo proyecto.",
       "reason_en": "We decline standard A05 or natural rubber quotes for acid leach solutions with pH < 2.0 above 60°C. These conditions require special alloys (Hastelloy, Titanium) evaluated strictly as custom projects."
     },
     {
-      "title_es": "Cotizaciones a ciegas sin datos mínimos de proceso",
+      "title_es": "Cotizaciones sin datos básicos de operación",
       "title_en": "Blind inquiries without baseline process parameters",
-      "reason_es": "No cotizamos bombas completas ni configuraciones de impulsor si el cliente no puede indicar al menos el caudal aproximado, la gravedad específica estimada y si la pulpa contiene sólidos angulares cortantes. Cotizar a ciegas compromete la seguridad de su planta.",
+      "reason_es": "Pedimos flujo, densidad y tamaño de sólido antes de cotizar bombas o impulsores. Cotizar a ciegas pone en riesgo tu línea.",
       "reason_en": "We do not quote complete slurry pump packages or impeller specs if baseline flow, slurry SG, and particle abrasiveness are missing. Quoting blindly endangers your plant operations."
     },
     {
-      "title_es": "Modificaciones de campo no homologadas",
+      "title_es": "Cortes o soldaduras en campo",
       "title_en": "Unapproved field modifications",
-      "reason_es": "La garantía de patio se invalida si la pieza es sometida a soldadura estructural no homologada o rectificados abrasivos en la mina que alteren las tolerancias de ajuste dimensional.",
+      "reason_es": "La garantía se anula si la pieza recibe soldadura o desbaste no autorizado en la mina que cambie sus medidas.",
       "reason_en": "Yard warranty is voided if components undergo uncertified field structural welding or abrasive grinding at the mine site altering dimensional fit tolerances."
     }
   ]
