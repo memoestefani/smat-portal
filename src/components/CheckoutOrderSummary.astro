@@ -62,12 +62,13 @@ const isEs = lang === 'es';
       {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send this requisition via WhatsApp →'}
     </a>
     <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
-    <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
-      {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
-    </button>
-    <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
     <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>
   </div>
+
+  <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
+    {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
+  </button>
+  <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
 
   <p class="cos-guarantee-note" id="qw-order-freight-summary">
     {isEs
@@ -221,10 +222,30 @@ const isEs = lang === 'es';
         position: sticky;
         bottom: 0;
         z-index: 20;
-        background: rgba(255, 255, 255, 0.96);
-        padding: 0.5rem 0.25rem;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 0.4rem;
+        padding: 0.45rem 0.55rem;
+        background: rgba(255, 255, 255, 0.97);
         border-top: 1px solid #cbd5e1;
       }
+      .cos-actions--primary .cos-submit-btn,
+      .cos-actions--primary .qw-wa-fallback-link {
+        min-height: 48px;
+        margin-top: 0;
+        font-size: 0.8rem;
+        padding: 0.4rem 0.55rem;
+      }
+      #wb-outbox-status-msg,
+      #wb-toast {
+        grid-column: 1 / -1;
+        margin: 0;
+        font-size: 0.72rem;
+      }
+    }
+    #wb-outbox-status-msg:empty,
+    .cos-toast.hidden,
+    .cos-share-feedback.hidden {
+      display: none;
     }
     .cos-submit-btn {
       width: 100%;

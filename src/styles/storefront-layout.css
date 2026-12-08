@@ -279,10 +279,10 @@
   }
 
   .smat-sf-compat {
-    margin: 0;
+    margin: 0.1rem 0 0.25rem;
     font-size: 0.78rem;
-    line-height: 1.38;
-    color: #334155;
+    line-height: 1.35;
+    color: #475569;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;

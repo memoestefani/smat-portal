@@ -31,7 +31,11 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.ok(astro.indexOf('data-pdp-condition-wrap') < astro.indexOf('smat-slug-cta-stack'), 'V25: Causalidad 1->2->3->CTA en Trade-In');
     assert.equal((astro.match(/data-pdp-mass-badge/g) || []).length, 1);
     assert.ok(astro.includes('smat-slug-sat-fold'), 'V31-B06: Clave SAT plegada bajo el pliegue en Buy Box');
-    assert.ok(astro.indexOf('data-pdp-calc-trigger') < astro.indexOf('smat-slug-buybox-controls'), 'V31-B06: Dimensionar cerca de los selectores');
+    assert.ok(
+      astro.indexOf('smat-slug-buybox-controls') < astro.indexOf('smat-slug-cta-stack') &&
+      astro.indexOf('smat-slug-cta-stack') < astro.indexOf('data-pdp-calc-trigger'),
+      'RC-BuyBox: Selectores -> CTA -> Dimensionar opcional'
+    );
     assert.match(css, /\.smat-slug-buybox-controls\s*\{[\s\S]*flex-direction:\s*column/);
     assert.match(css, /\.smat-slug-buybox-top-row\s*\{[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*96px/);
     assert.match(css, /\.smat-pdp-calc-dialog/);

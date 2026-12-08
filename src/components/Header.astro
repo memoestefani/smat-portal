@@ -41,9 +41,17 @@ const AREA_DROPDOWN_SUBS: Record<string, { es: string; en: string }> = {
   },
 };
 
+const AREA_SIZER_LABELS: Record<string, { es: string; en: string }> = {
+  bombeo: { es: 'Asistente: Bombeo y Curva TdH', en: 'Sizer: Pump & TDH Curve' },
+  clasificacion: { es: 'Asistente: Hidrociclones y Cribas', en: 'Sizer: Cyclones & Screens' },
+  flotacion: { es: 'Asistente: Flotación y Aireación', en: 'Sizer: Flotation & Aeration' },
+  filtracion: { es: 'Asistente: Filtro Prensa y Lonas', en: 'Sizer: Filter Press & Cloth' },
+  control: { es: 'Asistente: Balanza Marcy y Tamices', en: 'Sizer: Marcy Scale & Sieves' },
+};
+
 const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
   href: isEs ? area.stationEs : area.stationEn,
-  label: isEs ? area.labelEs : area.labelEn,
+  label: isEs ? AREA_SIZER_LABELS[area.key].es : AREA_SIZER_LABELS[area.key].en,
   sub: isEs ? AREA_DROPDOWN_SUBS[area.key].es : AREA_DROPDOWN_SUBS[area.key].en,
 }));
 ---
@@ -230,11 +238,11 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
           <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="mobile-nav-link">{isEs ? `Catálogo (${catalogCount} productos)` : `Catalog (${catalogCount} SKUs)`}</a>
           <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="mobile-nav-link">{isEs ? 'Ir al Cotizador' : 'Open Quote Console'}</a>
           <span class="mobile-nav-group-label">{isEs ? '2. Asistentes por Circuito' : '2. Circuit Assistants'}</span>
-          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? 'Bombas para Lodos' : 'Slurry Pumps'}</a>
-          <a href={isEs ? '/clasificacion/' : '/en/classification/'} class="mobile-nav-link">{isEs ? 'Hidrociclones y Cribas' : 'Cyclones & Screens'}</a>
-          <a href={isEs ? '/flotacion/' : '/en/flotation/'} class="mobile-nav-link">{isEs ? 'Flotación' : 'Flotation'}</a>
-          <a href={isEs ? '/filtracion/' : '/en/filtration/'} class="mobile-nav-link">{isEs ? 'Filtración Prensa' : 'Filter Press'}</a>
-          <a href={isEs ? '/control-de-procesos/' : '/en/process-control/'} class="mobile-nav-link">{isEs ? 'Laboratorio y Control' : 'Lab & Control'}</a>
+          <a href={isEs ? '/bombeo/' : '/en/pumping/'} class="mobile-nav-link">{isEs ? AREA_SIZER_LABELS.bombeo.es : AREA_SIZER_LABELS.bombeo.en}</a>
+          <a href={isEs ? '/clasificacion/' : '/en/classification/'} class="mobile-nav-link">{isEs ? AREA_SIZER_LABELS.clasificacion.es : AREA_SIZER_LABELS.clasificacion.en}</a>
+          <a href={isEs ? '/flotacion/' : '/en/flotation/'} class="mobile-nav-link">{isEs ? AREA_SIZER_LABELS.flotacion.es : AREA_SIZER_LABELS.flotacion.en}</a>
+          <a href={isEs ? '/filtracion/' : '/en/filtration/'} class="mobile-nav-link">{isEs ? AREA_SIZER_LABELS.filtracion.es : AREA_SIZER_LABELS.filtracion.en}</a>
+          <a href={isEs ? '/control-de-procesos/' : '/en/process-control/'} class="mobile-nav-link">{isEs ? AREA_SIZER_LABELS.control.es : AREA_SIZER_LABELS.control.en}</a>
           <a href={isEs ? '/diagnostico/' : '/en/diagnostics/'} class="mobile-nav-link">{isEs ? 'Diagnóstico de Fallas' : 'Failure Diagnostics'}</a>
           <span class="mobile-nav-group-label">{isEs ? '3. Planta y Alta SAT' : '3. Durango & Compliance'}</span>
           <a href={isEs ? '/nosotros/' : '/en/about/'} class="mobile-nav-link">{isEs ? 'Planta Durango' : 'Durango Facility'}</a>

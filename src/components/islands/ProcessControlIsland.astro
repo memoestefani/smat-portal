@@ -54,15 +54,9 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
           </h3>
           <div id="metrology-calculator" class="card metrology-calc-card smat-mt-sm" data-stratum-1-instrument>
             <div class="metrology-calc-header">
-              <img src="/images/productos/balanza-marcy.webp" alt={isEs ? 'Balanza Marcy 1000 cm³ acero inoxidable SMAT' : 'SMAT 1000 ml Marcy Pulp Density Scale'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />
               <span class="badge badge-copper">
                 {isEs ? 'HERRAMIENTA DE CONTROL METALÚRGICO EN PLANTA' : 'PLANT METALLURGICAL CONTROL INSTRUMENT'}
               </span>
-              <h2>
-                {isEs
-                  ? 'Simulador de Carátula Marcy, Filtro Prensa Lab y Serie √2 ASTM E11'
-                  : 'Marcy Dial Simulator, Lab Filter Press & ASTM E11 √2 Sieve Stack'}
-              </h2>
             </div>
 
             <MetrologyLabCore locale={locale} showRoleSelectors={false} panelClass="metrology-core-standalone" />

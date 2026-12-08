@@ -43,6 +43,9 @@ const {
       </p>
     </div>
     <div class="smat-chip-row">
+      <a href="#catalog-circuit-navigator-drawer" id="catalog-jump-pid-btn" class="smat-home-paste-link smat-tap-btn">
+        <span>{isEs ? 'Mapa P&ID (9 nodos) ↓' : 'P&ID Map (9 nodes) ↓'}</span>
+      </a>
       <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-home-paste-link smat-tap-btn catalog-private-btn">
         <span>{isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}</span>
       </a>
@@ -107,6 +110,13 @@ const {
       const targetBtn = document.querySelector(`[data-cat-filter="${urlAvenue}"]`) as HTMLElement | null;
       if (targetBtn) targetBtn.click();
     }
+    const pidJump = document.getElementById('catalog-jump-pid-btn');
+    if (pidJump && pidJump.getAttribute('data-pid-bound') !== '1') {
+      pidJump.setAttribute('data-pid-bound', '1');
+      pidJump.addEventListener('click', () => {
+        document.getElementById('catalog-circuit-navigator-drawer')?.setAttribute('open', '');
+      });
+    }
   }
 
   initCatalogIslandInstruments();
@@ -126,11 +136,12 @@ const {
     .catalog-private-btn { min-height: 48px; max-width: 100%; box-sizing: border-box; }
     @media (max-width: 768px) {
       .smat-island-card { padding: 0.45rem 0.65rem; margin-bottom: 0.45rem; max-width: 100%; box-sizing: border-box; }
-      .catalog-compact-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 0.3rem; width: 100%; }
+      .catalog-compact-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 0.3rem; width: 100%; margin-bottom: 0.3rem; }
       .verifier-title { font-size: 1rem; line-height: 1.2; margin: 0; white-space: normal; overflow-wrap: anywhere; }
       .table-subtitle { font-size: 0.8rem; margin: 0.15rem 0 0; }
-      .smat-chip-row { margin-top: 0.1rem; gap: 0.35rem; width: 100%; min-width: 0; }
-      .catalog-private-btn { width: 100%; justify-content: center; white-space: normal; text-align: center; }
+      .smat-chip-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.1rem; gap: 0.35rem; width: 100%; min-width: 0; }
+      #catalog-jump-pid-btn,
+      .catalog-private-btn { width: 100%; min-height: 48px; padding: 0.3rem 0.45rem; font-size: 0.74rem; line-height: 1.15; justify-content: center; white-space: normal; text-align: center; }
       .catalog-private-desktop { display: none; }
       .catalog-private-mobile { display: inline; }
     }

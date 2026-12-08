@@ -249,7 +249,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(privPanel.includes('rows="2"') && privPanel.includes('min-height: 46px'));
 
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
-    assert.ok(cosSrc.includes('position: sticky;') && cosSrc.includes('max-width: 959px') && cosSrc.includes('order: -1'));
+    assert.ok((cosSrc.includes('position: sticky;') || cosSrc.includes('position: fixed;')) && cosSrc.includes('max-width: 959px') && cosSrc.includes('order: -1'));
 
     const binderPath = path.join(SITE_ROOT, 'src/scripts/acuseActionBarBinder.js');
     assert.ok(fs.existsSync(binderPath), 'acuseActionBarBinder.js debe existir como módulo LCOM4=1');
@@ -271,5 +271,37 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(readSiteFile('src/pages/nosotros.astro').includes('smat-about-narrative'));
     assert.ok(readSiteFile('src/pages/en/about.astro').includes('smat-about-narrative'));
     assert.ok(readSiteFile('src/pages/cobertura/index.astro').includes('data-cov-wa-corridor="1"'));
+  });
+
+  it('Oráculo 12 (Cierre quirúrgico Amazon-grade): Asistentes unificados, P&ID visible, Buy Box limpio, verticales sin doble foto y checkout fijo móvil', () => {
+    const header = readSiteFile('src/components/Header.astro');
+    assert.ok(header.includes('Asistente:') && header.includes('Sizer:'), 'Header debe distinguir los asistentes de dimensionamiento del catálogo');
+
+    const catalog = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
+    assert.ok(catalog.includes('id="catalog-jump-pid-btn"'), 'Catalogo debe ofrecer salto directo al Mapa P&ID');
+
+    const buyBox = readSiteFile('src/components/ProductBuyBox.astro');
+    assert.ok(!buyBox.includes('smat-slug-econ-anchor'), 'BuyBox no debe repetir ancla económica duplicada en 005M');
+
+    const ctrl = readSiteFile('src/scripts/pdpBuyBoxController.js');
+    const massBadgeCount = (ctrl.match(/massBadge\.textContent\s*=/g) || []).length;
+    assert.strictEqual(massBadgeCount, 1, 'massBadge.textContent debe asignarse una sola vez');
+
+    const acuse = readSiteFile('src/components/islands/AcuseSheetIsland.astro');
+    assert.ok(!acuse.includes('download-vendor-vcard-btn') && !acuse.includes('download-vendor-json-btn'), 'Acuse no debe duplicar .vcf/.json de /cumplimiento/');
+
+    const privPanel = readSiteFile('src/components/QuotePrivateListPanel.astro');
+    assert.ok(!privPanel.includes('scrollIntoView'), 'QuotePrivateListPanel no debe desplazar la vista con scrollIntoView');
+
+    const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
+    assert.ok(diagCard.includes('height: 132px;'), 'DiagnosticFailureCard debe mantener miniatura compacta');
+
+    const checkoutSummary = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    assert.ok(
+      checkoutSummary.includes('position: sticky;') &&
+        checkoutSummary.includes('order: -1;') &&
+        checkoutSummary.includes('grid-template-columns: 1.2fr 1fr;'),
+      'CheckoutOrderSummary debe mantener barra sticky móvil en 2 columnas con order: -1'
+    );
   });
 });

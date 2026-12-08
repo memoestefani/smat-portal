@@ -241,9 +241,6 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     if (econAnchorEl && baseEconAnchorText) {
       econAnchorEl.textContent = baseEconAnchorText;
     }
-    if (massBadge) {
-      massBadge.textContent = formatBuyBoxWeightValue(proj.massDisplay);
-    }
     if (trayBtn) {
       trayBtn.setAttribute('data-quick-tray-add', originalSkuId);
       trayBtn.setAttribute('data-sku-code', originalSkuId);

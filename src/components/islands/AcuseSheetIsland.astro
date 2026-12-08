@@ -258,12 +258,6 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
         <button type="button" class="btn btn-secondary" id="download-tsv-acuse-btn">
           {isEs ? 'Exportar TSV' : 'Export TSV'}
         </button>
-        <button type="button" class="btn btn-secondary" id="download-vendor-vcard-btn" data-vendor-passport-btn="vcf" data-download-passport-vcf="1">
-          {isEs ? 'Contacto (.vcf)' : 'Vendor (.vcf)'}
-        </button>
-        <button type="button" class="btn btn-secondary" id="download-vendor-json-btn" data-vendor-passport-btn="json" data-download-passport-json="1">
-          {isEs ? 'Alta (.json)' : 'Onboarding (.json)'}
-        </button>
         <a href={isEs ? '/cumplimiento/' : '/en/compliance/'} class="btn btn-secondary">
           {isEs ? 'Pasaporte SAT' : 'Compliance'}
         </a>

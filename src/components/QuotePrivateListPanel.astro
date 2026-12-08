@@ -200,7 +200,9 @@ const isEs = lang === 'es';
       setModeTabs(true);
       renderBomPreview();
       window.dispatchEvent(new CustomEvent('smat:tray-updated'));
-      if (focusInput) inputEl.focus();
+      if (focusInput) {
+        try { inputEl.focus({ preventScroll: true }); } catch { inputEl.focus(); }
+      }
     };
     const closePrivateBox = () => {
       document.getElementById('stage-diagnostic')?.removeAttribute('data-private-mode');
@@ -284,11 +286,10 @@ const isEs = lang === 'es';
           statusEl.textContent = '';
         }
       }
-      if (scrollToContact && (matchedCount > 0 || count > 0)) {
-        const nameInput = document.getElementById('wb-name');
-        document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        if (nameInput && typeof nameInput.focus === 'function') {
-          try { nameInput.focus({ preventScroll: true }); } catch { nameInput.focus(); }
+      if (scrollToContact && previewEl && !previewEl.classList.contains('hidden')) {
+        const rect = previewEl.getBoundingClientRect();
+        if (rect.top < 12 || rect.top > 480) {
+          window.scrollTo(0, Math.max(0, window.scrollY + rect.top - 120));
         }
       }
     };

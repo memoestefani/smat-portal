@@ -112,8 +112,8 @@ export const SURFACE_CONTRACT = Object.freeze({
       hrefEn: '/en/catalog/',
     }),
     areas: Object.freeze({
-      es: 'Áreas de Planta',
-      en: 'Plant Areas',
+      es: 'Asistentes Técnicos',
+      en: 'Sizing Assistants',
     }),
   }),
   pasteList: Object.freeze({

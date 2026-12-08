@@ -20,12 +20,13 @@ const stripSkus = getVerticalCatalogSubset(areaId);
       data-vertical-storefront-strip={areaId}
       data-sparse-count={stripSkus.length <= 2 ? String(stripSkus.length) : undefined}
     >
-      {stripSkus.map((sku) => (
+      {stripSkus.map((sku, idx) => (
         <ProductStorefrontCard
           sku={sku}
           lang={locale}
           compact={true}
           layout="vertical"
+          eager={idx < 4}
         />
       ))}
     </div>

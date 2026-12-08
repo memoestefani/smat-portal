@@ -152,7 +152,7 @@ export function getSkuPrimaryCtaLabel(sku, lang = 'es') {
   const regime = String(sku?.stock_regime || 'cotizacion_directa');
   const isEn = String(lang).toLowerCase() === 'en';
   if (regime === 'ingenieria_proyecto' || regime === 'bajo_proyecto') {
-    return isEn ? '+ Add equipment to engineering requisition' : '+ Agregar equipo a requisición técnica';
+    return isEn ? '+ Add equipment' : '+ Agregar equipo';
   }
   return isEn ? SMAT_CART_LABELS.en.addCta : SMAT_CART_LABELS.es.addCta;
 }

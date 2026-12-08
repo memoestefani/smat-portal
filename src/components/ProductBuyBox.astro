@@ -99,12 +99,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd data-pdp-metallurgy>{displayHardness}</dd></div>
   </dl>
 
-  {!isFixedUnitSku && (
-    <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
-      {formatCtaArrow(isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing')}
-    </button>
-  )}
-
   <div class="smat-slug-buybox-controls">
     <div class={`smat-slug-buybox-top-row${sizeOptions.length <= 1 ? ' is-qty-only' : ''}`}>
       {sizeOptions.length > 1 && (
@@ -169,10 +163,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     )}
   </div>
 
-  {showTradeIn && (
-    <p class="smat-slug-econ-anchor" data-pdp-econ-anchor>{econAnchor}</p>
-  )}
-
   <div class="smat-slug-cta-stack">
     <div class="smat-slug-cta-pair">
       <button
@@ -228,6 +218,12 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       </a>
     </div>
   </div>
+
+  {!isFixedUnitSku && (
+    <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
+      {formatCtaArrow(isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing')}
+    </button>
+  )}
 
   <div class="smat-slug-passport-box">
     <div class="smat-slug-passport-title">
