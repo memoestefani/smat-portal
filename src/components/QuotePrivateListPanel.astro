@@ -9,11 +9,11 @@ const isEs = lang === 'es';
 
 <div id="qw-private-parts-wrap" class="wb-private-parts-card hidden" hidden>
   <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
-    <strong>{isEs ? 'MODO CAPTURA PRIVADA ACTIVO' : 'PRIVATE LIST CAPTURE ACTIVE'}</strong>
+    <strong>{isEs ? 'Captura directa de lista Excel / SAP' : 'Direct Excel / SAP List Capture'}</strong>
     <span>
       {isEs
-        ? 'Sus códigos internos, listas Excel/SAP y medidas de flexómetro se envían directo a ingeniería Durango.'
-        : 'Your internal codes, Excel/SAP lists, and field measurements go straight to Durango engineering.'}
+        ? 'Sus códigos internos, listas Excel/SAP y medidas de flexómetro se detectan e inyectan directo al carrito para ingeniería Durango.'
+        : 'Your internal codes, Excel/SAP lines, and field measurements are auto-parsed into your quote for Durango engineering.'}
     </span>
   </div>
 
@@ -44,7 +44,7 @@ const isEs = lang === 'es';
 
   <div class="smat-cta-row smat-mt-sm">
     <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
-      {isEs ? 'Adjuntar lista a cotización →' : 'Attach list to quote →'}
+      {isEs ? 'Confirmar lista e ir a contacto →' : 'Confirm list & go to contact →'}
     </button>
     <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
       {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}
@@ -287,11 +287,40 @@ const isEs = lang === 'es';
       }
     };
 
-    applyBtn?.addEventListener('click', () => { void syncPrivateList(true); });
+    let autoSyncTimer: ReturnType<typeof setTimeout> | null = null;
+    const scheduleAutoSync = () => {
+      renderBomPreview();
+      if (autoSyncTimer) clearTimeout(autoSyncTimer);
+      const rawValue = String(inputEl.value || '').trim();
+      if (rawValue.length < 2) return;
+      autoSyncTimer = setTimeout(() => {
+        autoSyncTimer = null;
+        void syncPrivateList(false);
+      }, 350);
+    };
+
+    applyBtn?.addEventListener('click', () => {
+      if (autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      void syncPrivateList(true);
+    });
     inputEl.addEventListener('focus', () => { void loadOemHashIndex(); }, { once: true });
-    inputEl.addEventListener('input', renderBomPreview);
-    inputEl.addEventListener('change', renderBomPreview);
-    inputEl.addEventListener('blur', renderBomPreview);
+    inputEl.addEventListener('input', scheduleAutoSync);
+    inputEl.addEventListener('paste', scheduleAutoSync);
+    inputEl.addEventListener('change', () => { void syncPrivateList(false); });
+    inputEl.addEventListener('blur', () => {
+      if (autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+      }
+      if (String(inputEl.value || '').trim().length >= 2) {
+        void syncPrivateList(false);
+      } else {
+        renderBomPreview();
+      }
+    });
     const sp = new URLSearchParams(window.location.search);
     const modeQuery = (sp.get('mode') || '').toLowerCase();
     if (sp.get('privateList') === '1' || sp.get('private_code') || modeQuery === 'lista' || modeQuery === 'list') {

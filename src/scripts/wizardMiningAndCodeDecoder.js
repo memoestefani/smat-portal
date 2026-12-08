@@ -272,11 +272,20 @@ export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'unde
   const statusEl = doc.getElementById('gate-lead-status');
   if (!companyEl || !statusEl) return null;
 
+  const revealLeadStatus = () => {
+    statusEl.hidden = false;
+    statusEl.classList.remove('hidden');
+  };
+
   const syncLeadGate = () => {
     const feedback = buildLeadGateFeedback({ company: companyEl.value, lang });
     statusEl.textContent = feedback.message;
     statusEl.setAttribute('data-lead-classification', feedback.classification);
     statusEl.setAttribute('data-status-tone', feedback.statusClass);
+
+    if (companyEl.value.trim()) {
+      revealLeadStatus();
+    }
 
     if (feedback.matchedUnit) {
       const grpSel = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
@@ -293,10 +302,30 @@ export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'unde
     return feedback;
   };
 
+  if (!companyEl.value.trim()) {
+    statusEl.hidden = true;
+    statusEl.classList.add('hidden');
+  }
+
   if (companyEl.getAttribute('data-lead-gate-bound') !== '1') {
     companyEl.setAttribute('data-lead-gate-bound', '1');
-    companyEl.addEventListener('input', syncLeadGate);
-    companyEl.addEventListener('change', syncLeadGate);
+    companyEl.addEventListener('focus', revealLeadStatus);
+    companyEl.addEventListener('input', () => {
+      revealLeadStatus();
+      syncLeadGate();
+    });
+    companyEl.addEventListener('change', () => {
+      revealLeadStatus();
+      syncLeadGate();
+    });
+    companyEl.addEventListener('blur', () => {
+      if (!companyEl.value.trim()) {
+        statusEl.hidden = true;
+        statusEl.classList.add('hidden');
+      }
+    });
+    doc.getElementById('wb-mining-unit-select')?.addEventListener('change', revealLeadStatus);
+    doc.getElementById('wb-mining-group-select')?.addEventListener('change', revealLeadStatus);
   }
   return syncLeadGate();
 }

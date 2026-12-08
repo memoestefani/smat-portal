@@ -36,7 +36,7 @@ const passport = buildSmatVendorPassportPayload();
             <button type="button" id="btn-download-vendor-vcf" class="btn btn-primary smat-tap-btn">
               Descargar Contacto Corporativo (.vcf)
             </button>
-            <button type="button" id="btn-copy-vendor-json" class="btn btn-outline smat-tap-btn">
+            <button type="button" id="btn-copy-vendor-json" class="compliance-text-link compliance-text-btn smat-tap-btn">
               Copiar JSON ERP
             </button>
             <a href="/garantia/" class="compliance-text-link smat-tap-btn">Ver Garantía →</a>
@@ -157,6 +157,7 @@ const passport = buildSmatVendorPassportPayload();
   .compliance-hub { margin: 0; font-size: 0.9rem; color: #334155; }
   .compliance-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
   .compliance-text-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0.25rem 0.5rem; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; text-decoration: underline; text-underline-offset: 2px; }
+  .compliance-text-btn { background: transparent; border: none; cursor: pointer; }
   .compliance-yard-figure { margin: 1.25rem 0 0; border-radius: 10px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; max-width: 560px; }
   .compliance-yard-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .compliance-yard-figure figcaption { padding: 0.5rem 0.85rem; font-size: 0.78rem; color: #334155; font-weight: 600; }

@@ -1502,8 +1502,9 @@
     }
   }
 
-  /* SLICE-V31-A14: Tokens unificados <InstrumentShell> + Split-Hero vertical */
+  /* SLICE-V31-A14 / V31-C03: Tokens unificados <InstrumentShell> + Split-Hero vertical */
   .smat-instrument-shell,
+  .smat-bombeo-sim-card,
   .cyc-sim-card,
   .flotation-5zone-box,
   .filtration-5family-box,
@@ -1511,6 +1512,7 @@
     background: #ffffff;
     border: 1px solid #cbd5e1;
     border-radius: 12px;
+    padding: clamp(0.9rem, 1.8vw, 1.35rem);
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
 

@@ -335,8 +335,11 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
         {isEs ? 'Ajuste sus parámetros para calcular recomendación…' : 'Adjust parameters to compute recommendation…'}
       </div>
       <div class="smat-pdp-calc-actions">
-        <button type="button" data-pdp-calc-apply class="smat-slug-btn-primary">
-          {isEs ? 'Aplicar selección recomendada →' : 'Apply recommended selection →'}
+        <button type="button" data-pdp-calc-add class="smat-slug-btn-primary">
+          {isEs ? 'Agregar configuración recomendada →' : 'Add recommended configuration →'}
+        </button>
+        <button type="button" data-pdp-calc-apply class="smat-slug-link-workbench">
+          {isEs ? 'Solo aplicar a selectores' : 'Apply to selectors only'}
         </button>
       </div>
     </dialog>

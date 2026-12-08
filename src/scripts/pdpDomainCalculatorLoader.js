@@ -56,6 +56,7 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
 
   const calcClose = /** @type {HTMLElement | null} */ (calcDialog.querySelector('[data-pdp-calc-close]'));
   const calcApply = /** @type {HTMLElement | null} */ (calcDialog.querySelector('[data-pdp-calc-apply]'));
+  const calcAdd = /** @type {HTMLElement | null} */ (calcDialog.querySelector('[data-pdp-calc-add]'));
   const calcResult = /** @type {HTMLElement | null} */ (calcDialog.querySelector('[data-pdp-calc-result]'));
   const availableSizes = sizeSelect instanceof HTMLSelectElement ? Array.from(sizeSelect.options).map((o) => o.value) : [];
   const availableMaterials = matSelect instanceof HTMLSelectElement ? Array.from(matSelect.options).map((o) => o.value) : [];
@@ -99,7 +100,7 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
   };
   calcClose?.addEventListener('click', closeCalc);
   calcDialog.addEventListener('click', (ev) => { if (ev.target === calcDialog) closeCalc(); });
-  calcApply?.addEventListener('click', () => {
+  const applyRecommendation = () => {
     if (sizeSelect instanceof HTMLSelectElement && availableSizes.includes(lastSuggestion.series)) {
       sizeSelect.value = lastSuggestion.series;
     }
@@ -109,6 +110,15 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
       matSelect.value = lastSuggestion.material;
     }
     syncControls();
+  };
+  calcApply?.addEventListener('click', () => {
+    applyRecommendation();
     closeCalc();
+  });
+  calcAdd?.addEventListener('click', () => {
+    applyRecommendation();
+    closeCalc();
+    const addBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-add-cta]'));
+    addBtn?.click();
   });
 }

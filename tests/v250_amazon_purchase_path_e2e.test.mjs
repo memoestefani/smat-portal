@@ -327,4 +327,32 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       assert.equal(fs.existsSync(filePath) && fs.statSync(filePath).size > 0, true, `Falta WebP: ${url}`);
     }
   });
+
+  it('Recorrido 10 (V31-C Cierre de 6 pendientes: lead-gate sutil, quick-std, calculador add, auto-paste, submit móvil y cierres)', () => {
+    const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
+    const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
+    const decoderSrc = readSiteFile('src/scripts/wizardMiningAndCodeDecoder.js');
+    assert.ok(qwSrc.includes('id="gate-lead-status" class="qw-lead-status hidden" hidden'));
+    assert.ok(decoderSrc.includes('revealLeadStatus') && decoderSrc.includes("addEventListener('focus'"));
+    assert.ok(!qwSrc.includes('id="cos-primary-submit-btn"') && !qwSrc.includes('id="qw-mobile-submit-btn"'));
+    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"') && cosSrc.includes('order: -1') && cosSrc.includes('max-width: 959px'));
+
+    const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
+    assert.ok(cardSrc.includes('smat-sf-btn-quickstd') && cardSrc.includes('isConfigurableQuickStd'));
+    assert.ok(cardSrc.includes("purchase_mode || '') === 'fixed_unit'"));
+    assert.equal(cardSrc.includes('|| 15'), false);
+
+    const buyBoxSrc = readSiteFile('src/components/ProductBuyBox.astro');
+    const calcLoaderSrc = readSiteFile('src/scripts/pdpDomainCalculatorLoader.js');
+    assert.ok(buyBoxSrc.includes('data-pdp-calc-add') && calcLoaderSrc.includes('[data-pdp-calc-add]'));
+
+    const listSrc = readSiteFile('src/components/QuotePrivateListPanel.astro');
+    assert.ok(listSrc.includes('scheduleAutoSync') && listSrc.includes('syncPrivateList(false)'));
+    assert.equal(listSrc.includes('MODO CAPTURA PRIVADA ACTIVO'), false);
+
+    const compEs = readSiteFile('src/pages/cumplimiento.astro');
+    assert.equal((compEs.match(/class="btn btn-primary/g) || []).length, 1);
+    const acuseSrc = readSiteFile('src/components/islands/AcuseSheetIsland.astro');
+    assert.equal(acuseSrc.includes('SURFACE_CONTRACT.pasteList'), false);
+  });
 });

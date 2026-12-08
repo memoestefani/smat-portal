@@ -1,6 +1,5 @@
 ---
 import { buildAcuseViewModel } from '../../scripts/acuseSheetController.js';
-import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 import JrpReorderCore from '../cores/JrpReorderCore.astro';
 
 interface Props {
@@ -31,9 +30,6 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
       <div class="smat-cta-row">
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-primary smat-buy-cta smat-tap-btn">
           {isEs ? 'Ir al Cotizador →' : 'Go to Quote Builder →'}
-        </a>
-        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-acuse-empty-cta smat-tap-btn">
-          {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
         </a>
         <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="smat-acuse-empty-cta smat-tap-btn">
           {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}

@@ -92,8 +92,8 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 <div class="smat-flex-between">
                   <strong class="embedded-title">
                     {variant === 'mechanisms'
-                      ? (isEs ? 'CONFIGURACIÓN DE REPUESTOS ROTOR-ESTATOR (#18 SP A #30)' : 'ROTOR-STATOR SPARES CONFIGURATION (#18 SP TO #30)')
-                      : (isEs ? 'FICHA TÉCNICA DE CELDAS Y MECANISMOS (50–300 FT³)' : 'FLOTATION CELLS & MECHANISMS APPLICATION SHEET (50–300 FT³)')}
+                      ? (isEs ? 'Configuración de Repuestos Rotor-Estator (#18 SP a #30)' : 'Rotor-Stator Spares Configuration (#18 SP to #30)')
+                      : (isEs ? 'Ficha Técnica de Celdas y Mecanismos (50–300 ft³)' : 'Flotation Cells & Mechanisms Application Sheet (50–300 ft³)')}
                   </strong>
                   <span class="embedded-badge">{isEs ? 'Acople 1:1 #18 SP / #24 / #30' : 'Drop-In #18 SP / #24 / #30'}</span>
                 </div>
@@ -355,12 +355,11 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
   .content-container { max-width: 920px; margin: 0 auto; }
   .flotation-5zone-box {
     margin-bottom: 1.25rem;
-    padding: clamp(0.75rem, 1.5vw, 1.2rem);
-    border-radius: 10px;
-    background: #f8fafc;
+    padding: clamp(0.9rem, 1.8vw, 1.35rem);
+    border-radius: 12px;
+    background: #ffffff;
     color: var(--smat-text-primary);
-    border: 1.5px solid #cbd5e1;
-    border-left: 4px solid #7c2d12;
+    border: 1px solid #cbd5e1;
   }
   .gorain-readout-banner {
     padding: 0.6rem 0.8rem;

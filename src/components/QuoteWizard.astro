@@ -159,7 +159,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           </div>
           <div class="form-group col-half"><label for="wb-phone"><strong>{isEs ? 'Teléfono / WhatsApp:' : 'Phone / WhatsApp:'} *</strong></label><input type="tel" id="wb-phone" name="phone_number" class="wb-input" required autocomplete="tel" placeholder={isEs ? 'Ej. (618) 123-4567' : 'e.g. +52 (618) 123-4567'} /></div>
         </div>
-        <p id="gate-lead-status" class="qw-lead-status" aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
+        <p id="gate-lead-status" class="qw-lead-status hidden" hidden aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
           {isEs
             ? 'Capture empresa o unidad minera (52 unidades verificadas) y teléfono para validación prioritaria.'
             : 'Enter your company or mine unit (52 verified sites) and phone for priority plant routing.'}
@@ -344,7 +344,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden { display: none; }
     #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
     #stage-diagnostic[data-private-mode="1"] :global(.wb-private-parts-card) { border: 2px solid #7c2d12; background: #fffbeb; }
-    .qw-lead-status { margin: 0.45rem 0 0.25rem; padding: 0.48rem 0.72rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; font-size: 0.78rem; font-weight: 600; }
+    .qw-lead-status { margin: 0.35rem 0 0.25rem; padding: 0.32rem 0.55rem; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; font-size: 0.76rem; font-weight: 600; }
+    .qw-lead-status.hidden { display: none; }
     .qw-lead-status[data-status-tone="ok"] { border-color: #065f46; background: #ecfdf5; color: #065f46; }
     .qw-lead-status[data-status-tone="warn"] { border-color: #b45309; background: #fffbeb; color: #92400e; }
     .qw-step3-submit-wrap .cos-submit-btn { width: 100%; min-height: 48px; }
