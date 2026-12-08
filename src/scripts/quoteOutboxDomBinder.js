@@ -118,12 +118,13 @@ export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
   'list_attach',
   'rfq_submit_ok',
   'whatsapp_click',
+  'unmatched_oem_query',
 ]);
 
 /**
  * Emite un evento cerrado del embudo B2B sin cookies ni PII hacia `/api/rfq`.
- * @param {'pdp_add' | 'list_attach' | 'rfq_submit_ok' | 'whatsapp_click' | string} eventName
- * @param {{ routePath?: string, endpointUrl?: string, doc?: Document | null, win?: Window | null }} [opts={}]
+ * @param {'pdp_add' | 'list_attach' | 'rfq_submit_ok' | 'whatsapp_click' | 'unmatched_oem_query' | string} eventName
+ * @param {{ routePath?: string, skuId?: string, variant?: string, queryTerm?: string, endpointUrl?: string, doc?: Document | null, win?: Window | null }} [opts={}]
  * @returns {boolean}
  */
 export function emitFunnelTelemetryEvent(eventName, opts = {}) {
@@ -132,12 +133,22 @@ export function emitFunnelTelemetryEvent(eventName, opts = {}) {
   const win = opts.win ?? (typeof window !== 'undefined' ? window : null);
   const doc = opts.doc ?? (typeof document !== 'undefined' ? document : null);
   const routePath = String(opts.routePath || win?.location?.pathname || '/').split('?')[0].slice(0, 128) || '/';
+  const cleanSkuId = String(opts.skuId || '').trim().slice(0, 48);
+  const cleanVariant = String(opts.variant || '').trim().slice(0, 48);
+  const cleanQueryTerm = String(opts.queryTerm || '').trim().slice(0, 64);
   const endpoint = String(
     opts.endpointUrl || doc?.getElementById('rfq')?.getAttribute('data-lead-endpoint') || '/api/rfq'
   ).trim();
   if (!endpoint || isPlaceholderWebhookUrl(endpoint)) return false;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
-  const body = JSON.stringify({ event_type: 'telemetry', event_name: cleanEvent, route_path: routePath });
+  const body = JSON.stringify({
+    event_type: 'telemetry',
+    event_name: cleanEvent,
+    route_path: routePath,
+    ...(cleanSkuId ? { sku_id: cleanSkuId } : {}),
+    ...(cleanVariant ? { variant: cleanVariant } : {}),
+    ...(cleanQueryTerm ? { query_term: cleanQueryTerm } : {}),
+  });
   try {
     if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob === 'function') {
       return Boolean(navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' })));

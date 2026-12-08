@@ -137,3 +137,38 @@ export const SURFACE_CONTRACT = Object.freeze({
     }),
   }),
 });
+
+export const SUPPLY_CLASS_CANONICAL = Object.freeze([
+  Object.freeze({
+    key: 'wear_spare',
+    es: 'Refacciones de Desgaste',
+    en: 'Wear Spares',
+  }),
+  Object.freeze({
+    key: 'lab_instrument',
+    es: 'Control y Laboratorio',
+    en: 'Lab & Process Control',
+  }),
+  Object.freeze({
+    key: 'capital_equipment',
+    es: 'Equipos Bajo Plano',
+    en: 'Made-to-Order Equipment',
+  }),
+]);
+
+export const CANONICAL_FOUR_SURFACES = Object.freeze([
+  Object.freeze({ id: 'catalog', pathEs: '/catalogo/', pathEn: '/en/catalog/' }),
+  Object.freeze({ id: 'buybox', pathEs: '/productos/[slug]/', pathEn: '/en/products/[slug]/' }),
+  Object.freeze({ id: 'assistants', pathEs: '/bombeo/', pathEn: '/en/pumping/' }),
+  Object.freeze({ id: 'checkout', pathEs: '/cotizar/', pathEn: '/en/quote/' }),
+]);
+
+/**
+ * @param {string} [supplyKey='wear_spare']
+ * @param {'es'|'en'} [lang='es']
+ */
+export function getSupplyClassLabel(supplyKey = 'wear_spare', lang = 'es') {
+  const k = String(supplyKey || 'wear_spare').trim().toLowerCase();
+  const hit = SUPPLY_CLASS_CANONICAL.find((c) => c.key === k) || SUPPLY_CLASS_CANONICAL[0];
+  return String(lang).toLowerCase() === 'en' ? hit.en : hit.es;
+}

@@ -11,11 +11,12 @@ interface Props {
   kicker: string;
   title: string;
   subtitle: string;
-  productCount: number;
+  productCount?: number;
   sectionId?: string;
   assistantTabLabelEs?: string;
   assistantTabLabelEn?: string;
 }
+import { getVerticalCatalogSubset } from '../scripts/quickProductsCatalog.js';
 
 const {
   areaId,
@@ -30,8 +31,11 @@ const {
 } = Astro.props;
 
 const isEs = locale === 'es';
-const isSingleProduct = Number(productCount) === 1;
-const productsLabel = isEs ? `Productos (${productCount})` : `Products (${productCount})`;
+const resolvedProductCount = typeof productCount === 'number' && productCount >= 0
+  ? productCount
+  : getVerticalCatalogSubset(areaId).length;
+const isSingleProduct = resolvedProductCount === 1;
+const productsLabel = isEs ? `Productos (${resolvedProductCount})` : `Products (${resolvedProductCount})`;
 const assistantLabel = isEs ? assistantTabLabelEs : assistantTabLabelEn;
 const tablistLabel = isEs ? `Vista de departamento ${title}` : `${title} department view`;
 ---

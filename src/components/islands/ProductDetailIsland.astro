@@ -1,6 +1,7 @@
 ---
 import ProductQuickCard from '../ProductQuickCard.astro';
 import ProductBuyBox from '../ProductBuyBox.astro';
+import ProductExtendedSpecsSection from '../ProductExtendedSpecsSection.astro';
 import ProductSeoKnowledgeBlock from '../ProductSeoKnowledgeBlock.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
@@ -256,6 +257,8 @@ const pdpSpecPayload = {
         </p>
       )}
     </div>
+
+    <ProductExtendedSpecsSection sku={sku} lang={lang} />
 
     <section class="smat-slug-validation-card">
       <h2 class="smat-slug-section-kicker smat-slug-section-kicker--emerald">

@@ -1,6 +1,6 @@
 ---
 import { formatAvailabilityBadgeHuman, formatMeasureCountLabel } from '../scripts/i18nDomainLabels.js';
-import { formatSkuMassLabel, getSkuStorefrontAction } from '../scripts/quickProductsCatalog.js';
+import { formatSkuMassLabel, getSkuStorefrontAction, getSupplyClassForSku } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   sku: any;
@@ -29,15 +29,7 @@ const tripletSummary = (sku?.geometric_triplet_mm?.a_id_mm && sku?.geometric_tri
   ? `${sku.geometric_triplet_mm.a_id_mm}×${sku.geometric_triplet_mm.b_od_mm} mm`
   : '';
 const isFixedUnitDirectAdd = storefrontAction.kind === 'add' && String(sku.purchase_mode || '') === 'fixed_unit';
-const isConfigurableQuickStd = !isFixedUnitDirectAdd && String(sku.purchase_mode || '') === 'configurable';
-const stdSize = String(sku?.variant_matrix?.default_size || sku?.variant_matrix?.sizes?.[0] || '');
-const stdMat = String(sku?.default_material || sku?.variant_matrix?.materials?.[0] || 'A05');
-const stdMass = stdSize && sku?.variant_matrix?.mass_by_size_kg?.[stdSize]
-  ? String(sku.variant_matrix.mass_by_size_kg[stdSize])
-  : (sku?.mass_kg ? String(sku.mass_kg) : '');
-const shortNoun = title.split(/[·(/–—-]/)[0].trim().split(/\s+/).slice(0, 2).join(' ');
-const stdSpecTag = [stdSize, stdMat].filter(Boolean).join(' · ');
-const quickStdLabel = `+ ${shortNoun} (${stdSpecTag})`;
+const supplyClassKey = getSupplyClassForSku(sku);
 const showTradeInBadge = sku.id === 'SMAT-PUMP-BRG-005M';
 const variantMicroLabel = [
   sizesCount > 1 ? formatMeasureCountLabel(sizesCount, lang) : '',
@@ -58,6 +50,7 @@ const massText = sku.mass_kg
   data-ergos-homogeneous-card="1"
   data-sf-sku={sku.id}
   data-sf-vertical={sku.vertical || 'bombeo'}
+  data-sf-supply-class={supplyClassKey}
   data-sf-regime={sku.stock_regime || 'cotizacion_directa'}
 >
   <a href={detailHref} class="smat-sf-media-link" aria-label={title}>
@@ -97,11 +90,7 @@ const massText = sku.mass_kg
     </div>
 
     <h3 class="smat-sf-title">
-      {compact ? (
-        <span>{title}</span>
-      ) : (
-        <a href={detailHref} class="smat-sf-title-link">{title}</a>
-      )}
+      <a href={detailHref} class="smat-sf-title-link">{title}</a>
     </h3>
 
     {compatLine && <p class="smat-sf-compat">{compatLine}</p>}
@@ -121,27 +110,9 @@ const massText = sku.mass_kg
           {storefrontAction.label}
         </button>
       ) : (
-        <>
-          <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
-            <span>{ctaTextNoArrow}{hasTrailingArrow && <span class="smat-arrow-nowrap"> →</span>}</span>
-          </a>
-          {isConfigurableQuickStd && (
-            <button
-              type="button"
-              class="smat-sf-btn-quickstd"
-              data-quick-tray-add={sku.id}
-              data-sku-title={title}
-              data-sku-code={sku.id}
-              data-sku-series={stdSize}
-              data-sku-size={stdSize}
-              data-sku-material={stdMat}
-              data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-              data-sku-mass={stdMass}
-            >
-              {quickStdLabel}
-            </button>
-          )}
-        </>
+        <a href={detailHref} class="smat-sf-btn-add smat-sf-btn-config">
+          <span>{ctaTextNoArrow}{hasTrailingArrow && <span class="smat-arrow-nowrap"> →</span>}</span>
+        </a>
       )}
     </div>
   </div>
@@ -149,12 +120,6 @@ const massText = sku.mass_kg
 
 <style>
   @layer components {
-    .smat-sf-actions-pair {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.4rem;
-      width: 100%;
-    }
     .smat-sf-btn-config {
       background: #ffffff;
       color: #7c2d12;
@@ -184,25 +149,6 @@ const massText = sku.mass_kg
       flex-direction: column;
       gap: 0.35rem;
       width: 100%;
-    }
-    .smat-sf-btn-quickstd {
-      min-height: 48px;
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.35rem 0.6rem;
-      cursor: pointer;
-      text-align: center;
-      line-height: 1.2;
-      box-sizing: border-box;
-    }
-    .smat-sf-btn-quickstd:hover {
-      border-color: #0f172a;
-      background: #f1f5f9;
     }
     .smat-sf-badge--tradein {
       background: #ecfdf5;

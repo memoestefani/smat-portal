@@ -246,6 +246,10 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           {isEs ? 'Imprimir o Guardar PDF Oficial (A4)' : 'Print or Save Official PDF (A4)'}
         </button>
+        <a id="acuse-whatsapp-folio-link" href="https://wa.me/526183670664" class="btn btn-wa-acuse" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          {isEs ? 'Enviar Folio por WhatsApp →' : 'Send Folio via WhatsApp →'}
+        </a>
       </div>
       <div class="acuse-secondary-actions-row">
         <button type="button" class="btn btn-secondary" id="copy-sap-acuse-btn">
@@ -260,15 +264,14 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
         <button type="button" class="btn btn-secondary" id="download-vendor-json-btn" data-vendor-passport-btn="json" data-download-passport-json="1">
           {isEs ? 'Alta (.json)' : 'Onboarding (.json)'}
         </button>
+        <a href={isEs ? '/cumplimiento/' : '/en/compliance/'} class="btn btn-secondary">
+          {isEs ? 'Pasaporte SAT' : 'Compliance'}
+        </a>
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-secondary" id="reorder-ss-link">
           {isEs ? 'Reordenar Refacciones' : 'Reorder Spares'}
         </a>
         <a href={isEs ? '/' : '/en/'} class="btn btn-secondary">
           {isEs ? 'Inicio' : 'Home'}
-        </a>
-        <a id="acuse-whatsapp-folio-link" href="https://wa.me/526183670664" class="btn btn-emergency" target="_blank" rel="noopener noreferrer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="acuse-btn-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          {isEs ? 'WhatsApp Directo' : 'WhatsApp Follow-up'}
         </a>
       </div>
     </div>
@@ -308,9 +311,11 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
   .acuse-retry-btn.hidden { display: none; }
   .ack-container { max-width: 880px; margin: 0 auto; }
   .acuse-primary-action-row { display: flex; flex-wrap: wrap; gap: 0.75rem; width: 100%; margin-bottom: 0.65rem; }
-  .acuse-primary-action-row .btn-print { flex: 1 1 260px; min-height: 48px; }
-  .acuse-secondary-actions-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  .acuse-secondary-actions-row .btn { min-height: 48px; }
+  .acuse-primary-action-row .btn-print, .acuse-primary-action-row .btn-wa-acuse { flex: 1 1 240px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+  .btn-wa-acuse { background: #065f46; border: 1px solid #064e3b; color: #ffffff; text-decoration: none; border-radius: 8px; padding: 0.75rem 1.25rem; }
+  .btn-wa-acuse:hover { background: #047857; }
+  .acuse-secondary-actions-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; justify-content: center; }
+  .acuse-secondary-actions-row .btn { min-height: 48px; font-size: 0.78rem; padding: 0.35rem 0.65rem; }
   .acuse-empty-state-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: clamp(1.4rem, 3vw, 2.25rem); display: flex; flex-direction: column; gap: 0.85rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06); }
   .acuse-empty-header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .acuse-empty-copy { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; flex: 1 1 auto; }

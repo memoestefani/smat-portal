@@ -157,7 +157,7 @@ test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Z
   const tradeInPanelSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/BuyBoxTradeInPanel.astro'), 'utf8');
   const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
   assert.equal(buyBoxSrc.includes('smat-tradein-radio-group'), false, 'PDP BuyBox no debe duplicar selector Trade-In radio');
-  assert.ok(buyBoxSrc.includes('<BuyBoxTradeInPanel') && tradeInPanelSrc.includes('<JrpReorderCore') && jrpCoreSrc.includes('id="wb-core-tradein-toggle"'), 'PDP BuyBox debe delegar Trade-In en BuyBoxTradeInPanel -> JrpReorderCore (#wb-core-tradein-toggle)');
+  assert.ok(buyBoxSrc.includes('<BuyBoxTradeInPanel') && (tradeInPanelSrc.includes('<JrpReorderCore') || tradeInPanelSrc.includes('data-tradein-info-panel')), 'PDP BuyBox debe incluir BuyBoxTradeInPanel sin doble toggle competidor');
 
   const pdpIslandSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
   assert.equal(pdpIslandSrc.includes('data-add-coupled-pair-btn'), false, 'PDP no debe usar listener acoplado legacy data-add-coupled-pair-btn');

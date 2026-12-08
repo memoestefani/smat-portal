@@ -11,6 +11,7 @@ import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -28,7 +29,7 @@ const showVerticalShell = mode === 'standalone';
     <VerticalDepartmentShell
       areaId="clasificacion"
       locale={locale}
-      productCount={5}
+      productCount={getVerticalCatalogSubset('clasificacion').length}
       sectionId="clasificacion-main-section"
       kicker={isEs ? 'CONMINUCIÓN, MOLIENDA Y CICLONES' : 'COMMINUTION, GRINDING & CYCLONES'}
       title={isEs ? 'Trituración, Molienda y Ciclones' : 'Crushing, Grinding & Cyclones'}
@@ -45,13 +46,11 @@ const showVerticalShell = mode === 'standalone';
       <div slot="assistant">
         <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
           <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
-            <div id="cyc-sim-heading" class="wb-progressive-summary">
-              <span>
-                {isEs
-                  ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
-                  : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
-              </span>
-            </div>
+            <h2 id="cyc-sim-heading" class="smat-sim-heading-clean">
+              {isEs
+                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
+                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
+            </h2>
             <div class="smat-mt-sm">
               <div class="cyc-sim-header">
                 <img src="/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp" alt={isEs ? 'Hidrociclón D6–D20 y boquillas SiC SMAT' : 'SMAT D6–D20 Hydrocyclone & SiC Apex Spigots'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />

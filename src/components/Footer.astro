@@ -2,6 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { SMAT_PLANT_AREAS_CANONICAL, SMAT_SUPPLY_DOORS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
+import { CANONICAL_FOUR_SURFACES } from '../scripts/commercialSurfaceContract.js';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -15,6 +16,8 @@ const isEs = lang === 'es';
 const isCheckoutShell = shellMode === 'checkout';
 const resolvedAlternatePath = alternatePath || (isEs ? '/en/' : '/');
 const catalogCount = getQuickProductsCatalog().length;
+const catalogSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'catalog') || CANONICAL_FOUR_SURFACES[0];
+const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout') || CANONICAL_FOUR_SURFACES[3];
 ---
 
 <footer class={`site-footer${isCheckoutShell ? ' site-footer--checkout' : ''}`} data-pwa-ready="1" data-shell-mode={shellMode}>
@@ -49,14 +52,14 @@ const catalogCount = getQuickProductsCatalog().length;
         </div>
       </div>
 
-      <!-- Columna 2: Áreas de Planta y Cotización Directa -->
+      <!-- Columna 2: Asistentes Técnicos y Cotización Directa -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Áreas de Planta y Compra' : 'Plant Areas & Checkout'}</h4>
+        <h4 class="col-heading">{isEs ? 'Asistentes Técnicos y Compra' : 'Sizing Assistants & Checkout'}</h4>
         <ul class="footer-links">
           {SMAT_PLANT_AREAS_CANONICAL.map((area) => (
             <li><a href={isEs ? area.stationEs : area.stationEn}><strong>{isEs ? area.labelEs : area.labelEn}</strong></a></li>
           ))}
-          <li><a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'}>{isEs ? 'Cotizador B2B y Lista Excel/SAP' : 'B2B Quote & Excel/SAP List'}</a></li>
+          <li><a href={isEs ? `${checkoutSurface.pathEs}#rfq` : `${checkoutSurface.pathEn}#rfq`}>{isEs ? 'Cotizador B2B y Lista Excel/SAP' : 'B2B Quote & Excel/SAP List'}</a></li>
         </ul>
       </div>
 
@@ -64,7 +67,7 @@ const catalogCount = getQuickProductsCatalog().length;
       <div class="footer-col">
         <h4 class="col-heading">{isEs ? 'Catálogo, Ingeniería y Protocolo' : 'Catalog, Facility & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
-          <li><a href={isEs ? '/catalogo/' : '/en/catalog/'}><strong>{isEs ? `Catálogo completo (${catalogCount} familias)` : `Full Catalog (${catalogCount} families)`}</strong></a></li>
+          <li><a href={isEs ? catalogSurface.pathEs : catalogSurface.pathEn}><strong>{isEs ? `Catálogo completo (${catalogCount} familias)` : `Full Catalog (${catalogCount} families)`}</strong></a></li>
           <li><a href={isEs ? '/diagnostico/' : '/en/diagnostics/'}>{isEs ? 'Diagnóstico de Fallas en Planta' : 'Plant Equipment Failure Diagnostics'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor SAT / CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>

@@ -966,20 +966,10 @@
     .workbench-split,
     .workbench-controls-panel,
     .console-bay,
-    .control-card,
-    .fastlane-bom-bar {
+    .control-card {
       max-width: 100%;
       min-width: 0;
       overflow-x: hidden;
-    }
-
-    .qw-stepper-bar {
-      flex-wrap: wrap;
-    }
-
-    .qw-stepper-bar .smat-station-tab-btn {
-      flex: 1 1 100%;
-      text-align: left;
     }
   }
 

@@ -167,6 +167,24 @@ export function buildCatalogFacetedViewModel(_options = {}) {
 
 export const CATALOG_PAGE_SIZE = 36;
 
+export const CATALOG_SUPPLY_CLASS_FILTERS = Object.freeze([
+  { id: 'all', es: 'Clase: Todas', en: 'Class: All' },
+  { id: 'wear_spare', es: 'Refacciones de Desgaste', en: 'Wear Spares' },
+  { id: 'lab_instrument', es: 'Control y Laboratorio', en: 'Lab & Control' },
+  { id: 'capital_equipment', es: 'Equipos Bajo Plano', en: 'Made-to-Order Equipment' },
+]);
+
+/**
+ * Empareja filtro rápido `?clase=` / `supply_class` contra la clasificación del SKU.
+ * @param {string} [skuSupplyClass]
+ * @param {string} [selectedSupplyClass]
+ */
+export function matchesCatalogSupplyClassFilter(skuSupplyClass = 'wear_spare', selectedSupplyClass = 'all') {
+  const q = String(selectedSupplyClass || 'all').trim().toLowerCase();
+  if (!q || q === 'all') return true;
+  return String(skuSupplyClass || 'wear_spare').trim().toLowerCase() === q;
+}
+
 export const CATALOG_MATERIAL_FILTERS = Object.freeze([
   { id: 'all', es: 'Material: Todos', en: 'Material: All' },
   { id: 'A05', es: 'Alto Cromo Cr27% (A05)', en: 'High Chrome 27% Cr (A05)' },
@@ -251,16 +269,17 @@ export function computeCatalogBimodalPagination({ totalItems = 0, page = 1, page
 
 /**
  * Builds canonical catalog URL search string omitting default values (`all`, `''`, `relevance`, `page <= 1`).
- * @param {{ area?: string, q?: string, avail?: string, material?: string, serie?: string, sort?: string, page?: number }} [params]
+ * @param {{ area?: string, q?: string, avail?: string, material?: string, serie?: string, supplyClass?: string, sort?: string, page?: number }} [params]
  * @returns {string}
  */
-export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', serie = 'all', sort = 'relevance', page = 1 } = {}) {
+export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', serie = 'all', supplyClass = 'all', sort = 'relevance', page = 1 } = {}) {
   const sp = new URLSearchParams();
   const cleanArea = String(area || 'all').trim().toLowerCase();
   const cleanQ = String(q || '').trim();
   const cleanAvail = String(avail || 'all').trim().toLowerCase();
   const cleanMaterial = String(material || 'all').trim();
   const cleanSerie = String(serie || 'all').trim();
+  const cleanSupply = String(supplyClass || 'all').trim().toLowerCase();
   const cleanSort = String(sort || 'relevance').trim().toLowerCase();
   const cleanPage = Math.max(1, Math.floor(Number(page) || 1));
 
@@ -269,6 +288,7 @@ export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all'
   if (cleanAvail && cleanAvail !== 'all') sp.set('disponibilidad', cleanAvail);
   if (cleanMaterial && cleanMaterial.toLowerCase() !== 'all') sp.set('material', cleanMaterial);
   if (cleanSerie && cleanSerie.toLowerCase() !== 'all') sp.set('serie', cleanSerie);
+  if (cleanSupply && cleanSupply !== 'all') sp.set('clase', cleanSupply);
   if (cleanSort && cleanSort !== 'relevance') sp.set('orden', cleanSort);
   if (cleanPage > 1) sp.set('pagina', String(cleanPage));
   const qs = sp.toString();

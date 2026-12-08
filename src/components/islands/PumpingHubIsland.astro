@@ -10,6 +10,7 @@ import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -26,7 +27,7 @@ const showVerticalShell = mode === 'standalone';
     <VerticalDepartmentShell
       areaId="bombeo"
       locale={locale}
-      productCount={7}
+      productCount={getVerticalCatalogSubset('bombeo').length}
       sectionId="bombeo-main-section"
       kicker={isEs ? SMAT_SUPPLY_DOORS.door2.badgeEs : SMAT_SUPPLY_DOORS.door2.badgeEn}
       title={isEs ? 'Bombas para Lodos y Refacciones' : 'Slurry Pumps & Spare Parts'}

@@ -9,28 +9,11 @@ interface Props {
 }
 
 const { areaId, locale = 'es' } = Astro.props;
-const isEs = locale === 'es';
 const areaLabel = getCanonicalPlantAreaLabel(areaId, locale);
-const areaCatalogHref = isEs ? `/catalogo/?area=${areaId}` : `/en/catalog/?area=${areaId}`;
 const stripSkus = getVerticalCatalogSubset(areaId);
-const headingId = `smat-vstrip-${areaId}`;
 ---
 
-<section class="smat-vertical-storefront" aria-labelledby={headingId}>
-  <header class="smat-vertical-strip-head smat-mb-sm" data-vertical-catalog-anchor={areaId}>
-    <div class="smat-vertical-strip-title-row">
-      <h2 id={headingId} class="smat-section-title">{areaLabel}</h2>
-      <span class="smat-vertical-count-badge font-mono-tech">
-        {stripSkus.length} {isEs ? (stripSkus.length === 1 ? 'familia' : 'familias') : (stripSkus.length === 1 ? 'family' : 'families')}
-      </span>
-    </div>
-    {stripSkus.length > 1 && (
-      <a href={areaCatalogHref} class="smat-vertical-catalog-link smat-tap-btn" data-vertical-catalog-link={areaId}>
-        {isEs ? `Ver catálogo de ${areaLabel} →` : `Browse ${areaLabel} catalog →`}
-      </a>
-    )}
-  </header>
-
+<section class="smat-vertical-storefront" aria-label={areaLabel}>
   {stripSkus.length > 0 && (
     <div
       class="smat-sf-grid smat-mb-md"

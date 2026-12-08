@@ -127,9 +127,9 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
             <div class="smat-contact-cta-row">
               <a href={SURFACE_CONTRACT.pasteList.hrefEs} class="btn smat-nav-cta smat-tap-btn">{`${SURFACE_CONTRACT.pasteList.es} →`}</a>
               <a href="/cotizar/#rfq" class="btn btn-outline smat-tap-btn">Iniciar Requisición Directa →</a>
-              <button type="button" id="contact-download-vcard-btn" data-download-passport-vcf class="btn btn-outline smat-tap-btn">
-                Descargar Tarjeta Corporativa (.VCF)
-              </button>
+              <a href="/cumplimiento/" class="btn btn-outline smat-tap-btn">
+                Pasaporte Fiscal SAT (.VCF / .JSON) →
+              </a>
             </div>
           </div>
 
@@ -149,9 +149,8 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
 </BaseLayout>
 
 <script>
-  import { bindVendorPassportDownloadButtons } from '../scripts/vendorPassportAndTradeInController.js';
+  import { emitFunnelTelemetryEvent } from '../scripts/quoteOutboxDomBinder.js';
   function initContactDesk() {
-    bindVendorPassportDownloadButtons(document, 'es');
     const form = document.getElementById('contact-quick-form');
     if (!form || form.dataset.cqBound === '1') return;
     form.dataset.cqBound = '1';
@@ -176,6 +175,7 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
     document.getElementById('cq-send-wa')?.addEventListener('click', () => {
       const data = buildSummary();
       if (!data) return;
+      emitFunnelTelemetryEvent('whatsapp_click', { routePath: '/contacto/', variant: 'contact_quick_form' });
       const msg = `Hola SMAT Durango, soy ${data.name} (${data.channel}). Consulta: ${data.note}`;
       window.open(`https://wa.me/526183670664?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       if (statusEl) {
@@ -203,7 +203,7 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
 
 <style>
   .page-hero {
-    padding: 3.5rem 0 2.5rem;
+    padding: 1.35rem 0 1.05rem;
     background: linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
     border-bottom: 1px solid var(--smat-border-light);
   }
@@ -216,19 +216,19 @@ import { SMAT_CART_LABELS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.
 
   .page-hero h1 {
     font-family: var(--smat-font-editorial);
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
     color: var(--smat-text-primary);
-    margin: 0.75rem 0 0.5rem;
+    margin: 0.45rem 0 0.35rem;
   }
 
   .subtitle {
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--smat-text-secondary);
-    line-height: 1.5;
+    line-height: 1.45;
   }
 
   .section-spacing {
-    padding: 2.5rem 0;
+    padding: 1.25rem 0 2rem;
     background: #fafaf9;
   }
 

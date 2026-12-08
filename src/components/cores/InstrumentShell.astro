@@ -65,6 +65,12 @@ const hasDetails = Astro.slots.has('details');
     </div>
   )}
 
+  {Astro.slots.has('actions') && (
+    <div class="smat-instrument-actions smat-cta-row smat-mt-sm">
+      <slot name="actions" />
+    </div>
+  )}
+
   {hasDetails && (
     <details class="wb-progressive-drawer instrument-memory-drawer smat-mt-sm" open={openDetailsByDefault}>
       <summary class="wb-progressive-summary instrument-disclosure-summary">

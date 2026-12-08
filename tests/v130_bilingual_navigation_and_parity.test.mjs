@@ -85,9 +85,11 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(headerSrc.includes('data-lang-switch="mobile"'));
   assert.equal(headerSrc.includes('href={isEs ? alternatePath : currentPath}'), false, 'Bug invertido EN->ES movil debe permanecer eliminado');
   assert.ok(headerSrc.includes('ALLOWED_SWITCH_PARAMS'));
-  for (const param of ['area', 'privateList', 'mode', 'serie', 'mat', 'distrito', 'vertical']) {
+  for (const param of ['area', 'clase', 'privateList', 'mode', 'serie', 'mat', 'distrito', 'vertical']) {
     assert.ok(headerSrc.includes(`'${param}'`), `Header ALLOWED_SWITCH_PARAMS debe conservar ?${param}= al cambiar idioma`);
   }
+  const homeIslandSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/HomeLandingIsland.astro'), 'utf8');
+  assert.ok(homeIslandSrc.includes('area.slugEs') && homeIslandSrc.includes('area.slugEn'), 'Home chips deben enrutar hacia /catalogo/?area=');
   assert.equal(headerSrc.includes('isQuoteCheckout'), false, 'Rama muerta isQuoteCheckout eliminada de Header');
   assert.equal(headerSrc.includes('smat_locale'), false, 'No debe guardar preferencia de idioma en localStorage');
 

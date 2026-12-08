@@ -1,0 +1,189 @@
+---
+import { getSupplyClassLabel } from '../scripts/commercialSurfaceContract.js';
+import { getSupplyClassForSku } from '../scripts/quickProductsCatalog.js';
+
+interface ExtendedSpecRow {
+  label_es: string;
+  label_en?: string;
+  value_es: string;
+  value_en?: string;
+}
+
+interface SubcomponentRow {
+  role_es: string;
+  role_en?: string;
+  spec?: string;
+  spec_es?: string;
+  spec_en?: string;
+}
+
+interface Props {
+  sku: any;
+  lang?: 'es' | 'en';
+}
+
+const { sku, lang = 'es' } = Astro.props;
+const isEs = lang === 'es';
+const supplyClassKey = getSupplyClassForSku(sku);
+const supplyClassLabel = getSupplyClassLabel(supplyClassKey, lang);
+
+const extTable: ExtendedSpecRow[] = Array.isArray(sku?.extended_specs_table) ? sku.extended_specs_table : [];
+const subcomponents: SubcomponentRow[] = Array.isArray(sku?.subcomponents_list) ? sku.subcomponents_list : [];
+const operatingLimits = isEs ? sku?.operating_limits?.es : (sku?.operating_limits?.en || sku?.operating_limits?.es);
+const mountingNotes = isEs ? sku?.mounting_notes?.es : (sku?.mounting_notes?.en || sku?.mounting_notes?.es);
+const compatOems = isEs ? sku?.compatible_oems_summary?.es : (sku?.compatible_oems_summary?.en || sku?.compatible_oems_summary?.es);
+
+const hasExtendedDetail =
+  extTable.length > 0 ||
+  subcomponents.length > 0 ||
+  Boolean(operatingLimits) ||
+  Boolean(mountingNotes) ||
+  Boolean(compatOems);
+---
+
+{hasExtendedDetail && (
+  <section
+    class="smat-slug-validation-card smat-extended-specs-section"
+    data-extended-specs-section={sku.id}
+    data-supply-class={supplyClassKey}
+    aria-label={isEs ? 'Detalle técnico extendido y subcomponentes' : 'Extended engineering details and subcomponents'}
+  >
+    <div class="smat-ext-header">
+      <h2 class="smat-slug-section-kicker">
+        {isEs ? 'Detalle Técnico Extendido y Subcomponentes' : 'Extended Engineering Details & Subcomponents'}
+      </h2>
+      <span class="smat-ext-class-badge font-mono-tech">{supplyClassLabel}</span>
+    </div>
+
+    {extTable.length > 0 && (
+      <dl class="smat-ext-specs-grid">
+        {extTable.map((row) => (
+          <div class="smat-ext-spec-row">
+            <dt>{isEs ? row.label_es : (row.label_en || row.label_es)}</dt>
+            <dd>{isEs ? row.value_es : (row.value_en || row.value_es)}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+
+    {subcomponents.length > 0 && (
+      <div class="smat-ext-subcomponents">
+        <h3 class="smat-ext-sub-title">{isEs ? 'Subcomponentes y materiales del conjunto' : 'Assembly subcomponents & metallurgy'}</h3>
+        <ul class="smat-ext-sub-list">
+          {subcomponents.map((item) => (
+            <li>
+              <strong>{isEs ? item.role_es : (item.role_en || item.role_es)}:</strong>{' '}
+              <span class="font-mono-tech">{isEs ? (item.spec_es || item.spec) : (item.spec_en || item.spec || item.spec_es)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {(operatingLimits || mountingNotes || compatOems) && (
+      <div class="smat-ext-notes-grid">
+        {operatingLimits && (
+          <div class="smat-ext-note-card">
+            <strong>{isEs ? 'Límites de operación' : 'Operating limits'}</strong>
+            <p>{operatingLimits}</p>
+          </div>
+        )}
+        {mountingNotes && (
+          <div class="smat-ext-note-card">
+            <strong>{isEs ? 'Notas de armado en campo' : 'Field assembly notes'}</strong>
+            <p>{mountingNotes}</p>
+          </div>
+        )}
+        {compatOems && (
+          <div class="smat-ext-note-card">
+            <strong>{isEs ? 'Compatibilidad dimensional' : 'Dimensional interchangeability'}</strong>
+            <p>{compatOems}</p>
+          </div>
+        )}
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  @layer components {
+    .smat-ext-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .smat-ext-class-badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .smat-ext-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+      margin: 0 0 0.85rem 0;
+    }
+    .smat-ext-spec-row {
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .smat-ext-spec-row dt {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+    .smat-ext-spec-row dd {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .smat-ext-sub-title {
+      margin: 0 0 0.45rem 0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .smat-ext-sub-list {
+      margin: 0 0 0.85rem 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.84rem;
+      color: #1e293b;
+    }
+    .smat-ext-notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.65rem;
+    }
+    .smat-ext-note-card {
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .smat-ext-note-card strong {
+      display: block;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .smat-ext-note-card p {
+      margin: 0;
+    }
+  }
+</style>

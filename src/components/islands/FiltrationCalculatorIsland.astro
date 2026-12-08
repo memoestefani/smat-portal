@@ -10,6 +10,7 @@ import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
+import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 import rolesData from '../../../data/roles.json';
 
 interface Props {
@@ -52,7 +53,7 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
     <VerticalDepartmentShell
       areaId="filtracion"
       locale={locale}
-      productCount={3}
+      productCount={getVerticalCatalogSubset('filtracion').length}
       sectionId="filtracion-main-section"
       kicker={variant === 'parts'
         ? (isEs ? 'CÁMARA EMPOTRADA • 800 A 1500 MM' : 'RECESSED CHAMBER • 800 TO 1500 MM')
@@ -80,9 +81,9 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
         <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
           <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
             <div class="wb-progressive-drawer smat-sim-accordion" id="filt-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de filtración' : 'Technical filtration calculator'}>
-              <div class="wb-progressive-summary">
-                <span>{isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}</span>
-              </div>
+              <h2 class="smat-sim-heading-clean">
+                {isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}
+              </h2>
               <div class="smat-dual-entry-visual smat-mt-sm">
                 <img src="/images/productos/lonas-y-placas-filtro-prensa-16bar.webp" alt={isEs ? 'Placa de polipropileno 16 bar y lonas SMAT' : '16-bar polypropylene filter plate & cloths'} width="220" height="150" loading="eager" decoding="async" class="smat-dual-entry-photo" />
                 <div class="smat-dual-entry-body">

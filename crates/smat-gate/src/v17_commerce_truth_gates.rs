@@ -175,9 +175,9 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         let bomb_html = fs::read_to_string(&bomb_html_path).unwrap_or_default();
         if bomb_html.contains("smat-vertical-anchor-bar")
             || !bomb_html.contains("data-vertical-storefront-strip")
-            || !bomb_html.contains("/catalogo/?area=bombeo")
+            || bomb_html.contains("data-vertical-catalog-link")
         {
-            return Err("V29: dist/bombeo/index.html debe exponer vitrina [data-vertical-storefront-strip] + enlace /catalogo/?area=bombeo sin .smat-vertical-anchor-bar".to_string());
+            return Err("RC-4.1: dist/bombeo/index.html debe exponer vitrina [data-vertical-storefront-strip] sin cabecera circular ni .smat-vertical-anchor-bar".to_string());
         }
     }
     // Blindaje Anti-Luis (INV-SMAT-SCI-34): prohibido exponer tablas OEM en texto plano dentro de public/data/

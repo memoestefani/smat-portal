@@ -1,6 +1,4 @@
 ---
-import JrpReorderCore from './cores/JrpReorderCore.astro';
-
 interface Props {
   lang?: 'es' | 'en';
   skuId?: string;
@@ -17,11 +15,15 @@ const isEs = lang === 'es';
 ---
 
 {showTradeIn && (
-  <details class="smat-pdp-tradein-details no-print" id="smat-pdp-tradein-panel">
+  <details class="smat-pdp-tradein-details no-print" id="smat-pdp-tradein-panel" data-tradein-info-panel="1" data-tradein-sku={skuId}>
     <summary class="smat-pdp-tradein-summary">
       {isEs ? 'Criterios de inspección casco GGG40 H7 (-22%)' : 'GGG40 H7 core inspection criteria (-22%)'}
     </summary>
-    <JrpReorderCore lang={lang} mode="tradein" skuId={skuId} showJrpCard={false} showTradeIn={true} />
+    <ul class="smat-tradein-criteria-list">
+      <li>{isEs ? '1. Alojamientos de rodamientos sin ovalamiento ni grietas estructurales.' : '1. Bearing bores free of ovality or structural cracks.'}</li>
+      <li>{isEs ? '2. Caras de montaje limpias para verificar paralelismo antes de intercambio.' : '2. Clean mounting faces verified before exchange dispatch.'}</li>
+      <li>{isEs ? '3. El descuento -22% se selecciona arriba en Modalidad sin duplicar controles.' : '3. Select the -22% exchange option directly in Supply Condition above.'}</li>
+    </ul>
   </details>
 )}
 
@@ -32,13 +34,25 @@ const isEs = lang === 'es';
       display: flex;
       align-items: center;
       cursor: pointer;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #064e3b;
-      padding: 0.4rem 0.65rem;
+      padding: 0.35rem 0.65rem;
       border: 1px solid #059669;
       border-radius: 8px;
       background: #ecfdf5;
+    }
+    .smat-tradein-criteria-list {
+      margin: 0.4rem 0 0;
+      padding: 0.55rem 0.75rem 0.55rem 1.45rem;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+      background: #f0fdf4;
+      color: #064e3b;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      display: grid;
+      gap: 0.25rem;
     }
   }
 </style>

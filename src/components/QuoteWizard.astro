@@ -76,13 +76,13 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           </a>
         </div>
 
-        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" data-private-hide="1" hidden>
+        <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" hidden>
           <button type="button" id="qw-mobile-summary-toggle" class="btn btn-outline qw-mobile-summary-btn" aria-expanded="false">
             {isEs ? 'Ver partidas (3+)' : 'Show items (3+)'}
           </button>
         </div>
 
-        <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray data-private-hide="1">
+        <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray>
           <div class="req-tray-header">
             <h3 class="req-tray-title">{isEs ? 'Partidas en tu Requisición' : 'Requisition Line Items'}</h3>
             <button type="button" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</button>
@@ -90,7 +90,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
         </div>
 
-        <details id="qw-stage1-omnibox-drawer" class="wb-progressive-drawer qw-omnibox-drawer" data-private-hide="1">
+        <details id="qw-stage1-omnibox-drawer" class="wb-progressive-drawer qw-omnibox-drawer">
           <summary class="wb-progressive-summary">
             <span>{isEs ? '+ Buscar y agregar por código OEM, medida o SKU SMAT ▾' : '+ Search & add by OEM part number, size or SMAT SKU ▾'}</span>
           </summary>
@@ -110,7 +110,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           </form>
         </details>
 
-        <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
+        <div id="qw-empty-state-card" class="qw-empty-state-card">
           <span class="qw-empty-state-hint">
             {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
           </span>
@@ -338,11 +338,11 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .qw-private-toggle-bar { margin: 0.75rem 0 0.5rem; }
     .checkout-snapshot-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0; }
     .checkout-snapshot-remove-btn { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; border-radius: 6px; padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 700; min-height: 36px; cursor: pointer; }
-    .qw-mode-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.85rem; }
-    .qw-mode-tab { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 48px; padding: 0.45rem 0.65rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
+    .qw-mode-tablist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.55rem; }
+    .qw-mode-tab { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 48px; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
     .qw-mode-tab.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
     .qw-mobile-compact-wrap.hidden, .qw-empty-state-card.hidden { display: none; }
-    #stage-diagnostic[data-private-mode="1"] [data-private-hide="1"] { display: none; }
+    #stage-diagnostic[data-private-mode="1"] #qw-empty-state-card { display: none; }
     #stage-diagnostic[data-private-mode="1"] :global(.wb-private-parts-card) { border: 2px solid #7c2d12; background: #fffbeb; }
     .qw-lead-status { margin: 0.35rem 0 0.25rem; padding: 0.32rem 0.55rem; border-radius: 6px; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; font-size: 0.76rem; font-weight: 600; }
     .qw-lead-status.hidden { display: none; }

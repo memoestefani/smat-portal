@@ -178,7 +178,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-PUMP-IMP-AH",
@@ -366,7 +367,59 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare",
+    "extended_specs_table": [
+      {
+        "label_es": "Geometría hidráulica",
+        "label_en": "Hydraulic geometry",
+        "value_es": "5 álabes cerrados de alta eficiencia",
+        "value_en": "5-vane high-efficiency closed impeller"
+      },
+      {
+        "label_es": "Aleación primaria",
+        "label_en": "Primary alloy",
+        "value_es": "Hierro Blanco Cr27% ASTM A532 II-D (>=650 HB)",
+        "value_en": "Cr27% White Iron ASTM A532 II-D (>=650 HB)"
+      },
+      {
+        "label_es": "Elastómeros alternativos",
+        "label_en": "Alternate elastomers",
+        "value_es": "Hule Natural R55 / Poliuretano U01",
+        "value_en": "Natural Rubber R55 / Polyurethane U01"
+      },
+      {
+        "label_es": "Régimen comercial",
+        "label_en": "Supply regime",
+        "value_es": "Cotización directa · Durango",
+        "value_en": "Direct quote · Durango"
+      }
+    ],
+    "subcomponents_list": [
+      {
+        "role_es": "Impulsor cerrado 5 álabes",
+        "role_en": "5-vane closed impeller",
+        "spec": "A05 / R55 / U01 / SiC"
+      },
+      {
+        "role_es": "Inserto de flecha roscado",
+        "role_en": "Threaded shaft insert",
+        "spec_es": "Acero SAE 4140 / Cuña estándar",
+        "spec_en": "SAE 4140 Steel / Standard Keyway"
+      }
+    ],
+    "operating_limits": {
+      "es": "Velocidad periférica recomendada <= 28 m/s en A05 para pulpa gruesa (d50 > 150 µm); optar por R55/U01 cuando d80 < 75 µm.",
+      "en": "Recommended peripheral tip speed <= 28 m/s in A05 for coarse slurry (d50 > 150 µm); select R55/U01 when d80 < 75 µm."
+    },
+    "mounting_notes": {
+      "es": "Ajustar juego axial frontal entre 0.5 mm y 1.0 mm respecto al plato de succión (throatbush) tras el apriete en flecha.",
+      "en": "Set front axial clearance between 0.5 mm and 1.0 mm against the throatbush after shaft torque lockup."
+    },
+    "compatible_oems_summary": {
+      "es": "Intercambiable dimensional 1:1 en bastidores horizontales serie AH 3x2, 4x3, 6x4, 8x6 y 10x8.",
+      "en": "1:1 dimensional drop-in fit across horizontal AH frames 3x2, 4x3, 6x4, 8x6, and 10x8."
+    }
   },
   {
     "id": "SMAT-PUMP-LINERS-AH",
@@ -565,7 +618,8 @@
       "Laina motriz",
       "Cuello de succión",
       "Plato FPL"
-    ]
+    ],
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-PUMP-EXPELLER-KIT",
@@ -745,7 +799,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-PUMP-BRG-005M",
@@ -900,7 +955,66 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare",
+    "extended_specs_table": [
+      {
+        "label_es": "Bastidores compatibles",
+        "label_en": "Compatible frames",
+        "value_es": "B, C, D, E, F (3x2 hasta 10x8)",
+        "value_en": "B, C, D, E, F (3x2 through 10x8)"
+      },
+      {
+        "label_es": "Modalidades de suministro",
+        "label_en": "Supply options",
+        "value_es": "Cartucho nuevo o Intercambio Casco GGG40 (-22%)",
+        "value_en": "New assembly or GGG40 Core Exchange (-22%)"
+      },
+      {
+        "label_es": "Material de flecha",
+        "label_en": "Shaft metallurgy",
+        "value_es": "Acero Aleado SAE 4140 templado y rectificado",
+        "value_en": "Quenched & ground SAE 4140 Alloy Steel"
+      },
+      {
+        "label_es": "Régimen comercial",
+        "label_en": "Supply regime",
+        "value_es": "Cotización directa · Durango",
+        "value_en": "Direct quote · Durango"
+      }
+    ],
+    "subcomponents_list": [
+      {
+        "role_es": "Alojamiento de fundición nodular",
+        "role_en": "Ductile iron bearing housing",
+        "spec_es": "GGG40 maquinado CNC",
+        "spec_en": "GGG40 CNC machined"
+      },
+      {
+        "role_es": "Flecha motriz y sellos laberinto",
+        "role_en": "Drive shaft & labyrinth seals",
+        "spec_es": "SAE 4140 + retenes dobles",
+        "spec_en": "SAE 4140 + dual labyrinth seals"
+      },
+      {
+        "role_es": "Rodamientos de rodillos cónicos",
+        "role_en": "Tapered roller bearings",
+        "spec_es": "Precarga axial calibrada ISO 281",
+        "spec_en": "ISO 281 calibrated axial preload"
+      }
+    ],
+    "operating_limits": {
+      "es": "Para intercambio con descuento -22% el casco GGG40 devuelto debe conservar alojamientos de rodamientos sin fisuras ni ovalamiento.",
+      "en": "For -22% core exchange, returned GGG40 housing must retain crack-free, round bearing bores."
+    },
+    "mounting_notes": {
+      "es": "Verificar juego axial final de 0.08–0.13 mm en frío antes de acoplar transmisión por poleas o cople directo.",
+      "en": "Verify 0.08–0.13 mm cold axial end-play prior to belt sheave or direct coupling installation."
+    },
+    "compatible_oems_summary": {
+      "es": "Cartucho armable 1:1 para reemplazo directo en planta sin retrabajo de base ni placa motor.",
+      "en": "1:1 drop-in cartridge assembly requiring zero baseplate or motor pedestal modification."
+    }
   },
   {
     "id": "SMAT-COUPLED-PUMP-CYC",
@@ -1060,7 +1174,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "diagrama_cad",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-CYC-D6-D20",
@@ -1253,7 +1368,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-SCR-TH48-30",
@@ -1380,7 +1496,8 @@
     "search_aliases_es": [
       "Mallas autolimpiables",
       "Malla fina poliuretano"
-    ]
+    ],
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-SCR-MOD-1X1",
@@ -1526,7 +1643,8 @@
     "search_aliases_es": [
       "Mallas autolimpiables",
       "Módulo poliuretano 1x1"
-    ]
+    ],
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-FILT-CLOTH-PLATE",
@@ -1717,7 +1835,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-FILT-SHIFTER-CHAIN",
@@ -1866,7 +1985,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "referencia_tecnica",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-FLOT-MECH-18SP",
@@ -2043,7 +2163,8 @@
       "Reactiveros",
       "Celda flotación",
       "Acondicionador"
-    ]
+    ],
+    "supply_class": "wear_spare"
   },
   {
     "id": "SMAT-LAB-MARCY-1000",
@@ -2195,7 +2316,8 @@
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "referencia_tecnica",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-VASO-1000",
@@ -2336,7 +2458,8 @@
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-TAMIZ-E11",
@@ -2496,7 +2619,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "referencia_tecnica",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-ROTAP-MECH",
@@ -2633,7 +2757,8 @@
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "diagrama_cad",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-PLATO-TENT",
@@ -2789,7 +2914,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-PULV-DISC",
@@ -2923,7 +3049,8 @@
     },
     "purchase_mode": "configurable",
     "image_origin": "referencia_tecnica",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-LAB-FILTRO-BATCH",
@@ -3074,7 +3201,8 @@
     },
     "purchase_mode": "fixed_unit",
     "image_origin": "durango_real",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "lab_instrument"
   },
   {
     "id": "SMAT-CRUSH-JAW-CONE",
@@ -3230,7 +3358,8 @@
     },
     "purchase_mode": "engineering_rfq",
     "image_origin": "embarque_tecnico",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "capital_equipment"
   },
   {
     "id": "SMAT-MILL-BALL-LINER",
@@ -3401,7 +3530,8 @@
     },
     "purchase_mode": "engineering_rfq",
     "image_origin": "embarque_tecnico",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "capital_equipment"
   },
   {
     "id": "SMAT-THICK-MECH",
@@ -3572,7 +3702,8 @@
     },
     "purchase_mode": "engineering_rfq",
     "image_origin": "embarque_tecnico",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "capital_equipment"
   },
   {
     "id": "SMAT-PUMP-VERT-SP",
@@ -3737,6 +3868,7 @@
     },
     "purchase_mode": "engineering_rfq",
     "image_origin": "embarque_tecnico",
-    "human_verified_by": "pendiente_don_guillermo"
+    "human_verified_by": "pendiente_don_guillermo",
+    "supply_class": "capital_equipment"
   }
 ]

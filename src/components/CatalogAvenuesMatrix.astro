@@ -4,9 +4,18 @@
  * Reemplaza las antiguas tarjetas de texto plano + barra Master-Detail redundante.
  */
 import ProductStorefrontCard from './ProductStorefrontCard.astro';
-import { CATALOG_MATERIAL_FILTERS, CATALOG_SERIES_FILTERS } from '../scripts/catalogFacetedViewModel.js';
+import {
+  CATALOG_MATERIAL_FILTERS,
+  CATALOG_SERIES_FILTERS,
+  CATALOG_SUPPLY_CLASS_FILTERS,
+} from '../scripts/catalogFacetedViewModel.js';
 import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../scripts/commercialSurfaceContract.js';
-import { getCatalogVisibilityCounts, getQuickProductsCatalog, mapSkuToAreaBucket } from '../scripts/quickProductsCatalog.js';
+import {
+  getCatalogVisibilityCounts,
+  getQuickProductsCatalog,
+  getSupplyClassForSku,
+  mapSkuToAreaBucket,
+} from '../scripts/quickProductsCatalog.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -48,6 +57,21 @@ const categoryFilters = [
             {isEs ? cat.es : cat.en}
           </a>
         ))}
+      </div>
+      <div class="avenues-supply-class-row" role="group" aria-label={isEs ? 'Filtrar por tipo de suministro' : 'Filter by supply class'}>
+        {CATALOG_SUPPLY_CLASS_FILTERS.map((sc, idx) => {
+          const scCount = sc.id === 'all' ? counts.publicCount : (counts.bySupplyClass?.[sc.id] || 0);
+          return (
+            <button
+              type="button"
+              class={`smat-cat-supply-btn${idx === 0 ? ' is-active' : ''}`}
+              data-cat-supply-filter={sc.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {isEs ? sc.es : sc.en} ({scCount})
+            </button>
+          );
+        })}
       </div>
       <div class="avenues-orthogonal-controls">
         <label for="catalog-serie-select" class="sr-only">{isEs ? 'Serie o medida' : 'Frame or size'}</label>
@@ -109,6 +133,7 @@ const categoryFilters = [
           data-sku-series={(Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [sku?.variant_matrix?.default_size || sku?.series || '']).filter(Boolean).join(',')}
           data-sku-materials={(Array.isArray(sku.available_materials) ? sku.available_materials : []).concat(sku.default_material ? [sku.default_material] : []).join(',')}
           data-cat-bucket={catBucket}
+          data-supply-class={getSupplyClassForSku(sku)}
           data-primary-avenue={sku.avenue || ''}
           data-facet-avenues={[sku.avenue, ...(sku.secondary_avenues || [])].filter(Boolean).join(',')}
           data-search-blob={searchBlob}
@@ -152,6 +177,7 @@ const categoryFilters = [
     computeCatalogBimodalPagination,
     matchesCatalogMaterialFilter,
     matchesCatalogSeriesFilter,
+    matchesCatalogSupplyClassFilter,
   } from '../scripts/catalogFacetedViewModel.js';
   import { searchBilingualCatalogMatches } from '../scripts/catalogOmniboxSearch.js';
 
@@ -160,6 +186,7 @@ const categoryFilters = [
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
     const catBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-filter]'));
+    const supplyBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-supply-filter]'));
     const serieSelect = document.getElementById('catalog-serie-select') as HTMLSelectElement | null;
     const materialSelect = document.getElementById('catalog-material-select') as HTMLSelectElement | null;
     const sortSelect = document.getElementById('catalog-sort-select') as HTMLSelectElement | null;
@@ -173,10 +200,11 @@ const categoryFilters = [
     const isEn = document.documentElement.lang === 'en';
 
     const readStateFromUrl = () => {
-      if (typeof window === 'undefined') return { area: 'all', q: '', material: 'all', serie: 'all', sort: 'relevance', page: 1 };
+      if (typeof window === 'undefined') return { area: 'all', supplyClass: 'all', q: '', material: 'all', serie: 'all', sort: 'relevance', page: 1 };
       const sp = new URLSearchParams(window.location.search);
       return {
         area: (sp.get('area') || sp.get('avenida') || sp.get('vertical') || 'all').trim().toLowerCase() || 'all',
+        supplyClass: (sp.get('clase') || sp.get('supply_class') || 'all').trim().toLowerCase() || 'all',
         q: String(sp.get('q') || '').trim(),
         material: (sp.get('material') || 'all').trim() || 'all',
         serie: (sp.get('serie') || 'all').trim() || 'all',
@@ -191,6 +219,7 @@ const categoryFilters = [
     if (materialSelect && initial.material !== 'all') materialSelect.value = initial.material;
     if (sortSelect && initial.sort !== 'relevance') sortSelect.value = initial.sort;
     let activeCat = initial.area;
+    let activeSupplyClass = initial.supplyClass;
     let currentPage = initial.page;
     let extraVisible = 0;
 
@@ -200,12 +229,18 @@ const categoryFilters = [
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      supplyBtns.forEach((b) => {
+        const active = (b.getAttribute('data-cat-supply-filter') || 'all') === activeSupplyClass;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
     };
 
     const syncUrlHistory = (historyMode: 'none' | 'replace' | 'push' = 'none') => {
       if (historyMode === 'none' || typeof window === 'undefined') return;
       const nextQs = buildCanonicalCatalogQuery({
         area: activeCat,
+        supplyClass: activeSupplyClass,
         q: String(headerInput?.value || '').trim(),
         material: materialSelect?.value || 'all',
         serie: serieSelect?.value || 'all',
@@ -243,16 +278,18 @@ const categoryFilters = [
       sorted.forEach((slot) => {
         const skuUpper = String(slot.getAttribute('data-sku-id') || '').toUpperCase();
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
+        const slotSupply = slot.getAttribute('data-supply-class') || 'wear_spare';
         const slotSeries = slot.getAttribute('data-sku-series') || '';
         const slotMaterials = slot.getAttribute('data-sku-materials') || '';
         const blob = slot.getAttribute('data-search-blob') || '';
         const matchCat = activeCat === 'all' || bucket === activeCat;
+        const matchSupply = matchesCatalogSupplyClassFilter(slotSupply, activeSupplyClass);
         const matchSeries = matchesCatalogSeriesFilter(slotSeries, selectedSeries, blob);
         const matchMaterial = matchesCatalogMaterialFilter(slotMaterials, selectedMaterial);
         const matchQuery = tokens.length === 0
           || tokens.every((t) => blob.includes(t))
           || Boolean(omniboxIds && omniboxIds.has(skuUpper));
-        if (matchCat && matchSeries && matchMaterial && matchQuery) {
+        if (matchCat && matchSupply && matchSeries && matchMaterial && matchQuery) {
           matchedSlots.push(slot);
         } else {
           slot.hidden = true;
@@ -289,7 +326,7 @@ const categoryFilters = [
             : `${quoteBase}?mode=lista#rfq`;
         }
       }
-      const denom = rawQuery || activeCat !== 'all' || selectedMaterial !== 'all' || selectedSeries !== 'all' ? matchedSlots.length : slots.length;
+      const denom = rawQuery || activeCat !== 'all' || activeSupplyClass !== 'all' || selectedMaterial !== 'all' || selectedSeries !== 'all' ? matchedSlots.length : slots.length;
       if (countBadge && totalBadge) {
         countBadge.textContent = String(shownCount);
         totalBadge.textContent = String(denom);
@@ -307,6 +344,17 @@ const categoryFilters = [
       btn.addEventListener('click', (evt) => {
         evt.preventDefault();
         activeCat = btn.getAttribute('data-cat-filter') || 'all';
+        currentPage = 1;
+        extraVisible = 0;
+        applyFilterAndSort('push');
+      });
+    });
+
+    supplyBtns.forEach((btn) => {
+      if (btn.dataset.supplyBound === '1') return;
+      btn.dataset.supplyBound = '1';
+      btn.addEventListener('click', () => {
+        activeSupplyClass = btn.getAttribute('data-cat-supply-filter') || 'all';
         currentPage = 1;
         extraVisible = 0;
         applyFilterAndSort('push');
@@ -357,6 +405,7 @@ const categoryFilters = [
       window.addEventListener('popstate', () => {
         const s = readStateFromUrl();
         activeCat = s.area;
+        activeSupplyClass = s.supplyClass;
         currentPage = s.page;
         if (headerInput) headerInput.value = s.q;
         if (serieSelect) serieSelect.value = s.serie;
@@ -365,7 +414,7 @@ const categoryFilters = [
         applyFilterAndSort('none');
       });
     }
-    if (initial.q || initial.area !== 'all' || initial.material !== 'all' || initial.serie !== 'all' || initial.sort !== 'relevance' || initial.page > 1) {
+    if (initial.q || initial.area !== 'all' || initial.supplyClass !== 'all' || initial.material !== 'all' || initial.serie !== 'all' || initial.sort !== 'relevance' || initial.page > 1) {
       applyFilterAndSort('none');
     }
   }
@@ -394,6 +443,10 @@ const categoryFilters = [
     .smat-cat-filter-btn { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
+    .avenues-supply-class-row { display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; }
+    .smat-cat-supply-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.32rem 0.78rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .smat-cat-supply-btn:hover { border-color: #7c2d12; color: #7c2d12; }
+    .smat-cat-supply-btn.is-active { background: #7c2d12; border-color: #7c2d12; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }
     .catalog-sku-slot { display: flex; content-visibility: auto; contain-intrinsic-size: 0 360px; }
     .catalog-sku-slot[hidden] { display: none; }

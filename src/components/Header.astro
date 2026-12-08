@@ -119,6 +119,7 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
             class="nav-item nav-dropdown-trigger has-dropdown"
             aria-expanded="false"
             aria-controls="header-areas-menu"
+            title={isEs ? 'Asistentes de Selección Técnica por Circuito' : 'Engineering Sizing Assistants by Circuit'}
           >
             {isEs ? SURFACE_CONTRACT.lanes.areas.es : SURFACE_CONTRACT.lanes.areas.en}
             <span class="dropdown-arrow" aria-hidden="true">▾</span>
@@ -256,7 +257,7 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     initHeaderOmniboxSearch(document, lang);
 
-    const ALLOWED_SWITCH_PARAMS = ['q', 'area', 'avenida', 'vertical', 'familia', 'pieza', 'circuito', 'privateList', 'mode', 'disponibilidad', 'orden', 'pagina', 'serie', 'mat', 'distrito'];
+    const ALLOWED_SWITCH_PARAMS = ['q', 'area', 'avenida', 'vertical', 'clase', 'familia', 'pieza', 'circuito', 'privateList', 'mode', 'disponibilidad', 'orden', 'pagina', 'serie', 'mat', 'distrito'];
 
     const areasBtn = document.getElementById('header-areas-btn');
     const areasMenu = document.getElementById('header-areas-menu');

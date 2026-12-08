@@ -23,7 +23,7 @@ const waText = encodeURIComponent(`[SMAT-DGO | REF: ${canonicalPath}] Hola SMAT,
 const catalog = getQuickProductsCatalog();
 const guideRecommendedSkus = (guide.linked_products || [])
   .map((item) => catalog.find((s) => item.href_es && item.href_es.includes(`/productos/${s.slug_es}/`)))
-  .filter(Boolean)
+  .filter((sku): sku is NonNullable<typeof sku> => Boolean(sku))
   .slice(0, 3);
 ---
 
@@ -49,6 +49,30 @@ const guideRecommendedSkus = (guide.linked_products || [])
       <span class="smat-guide-tag">{guide.district_label_es}</span>
       <h1>{guide.title_es}</h1>
       <p>{guide.summary_es}</p>
+      <div class="smat-guide-top-bridge" data-guide-top-bridge="1">
+        <div class="smat-guide-sku-pills">
+          {guideRecommendedSkus.map((sku) => (
+            <a href={`/productos/${sku.slug_es}/?distrito=${encodeURIComponent(guide.district_label_es)}`} class="smat-guide-sku-pill">
+              {sku.short_title_es || sku.title_es} →
+            </a>
+          ))}
+        </div>
+        <div class="smat-guide-actions">
+          <a
+            href={`https://wa.me/${waPhone}?text=${waText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-sku-id={guideRecommendedSkus[0]?.id || 'SMAT-GUIA'}
+            data-variant={guide.slug_es}
+            class="smat-guide-cta smat-guide-cta--wa"
+          >
+            Cotizar distrito por WhatsApp →
+          </a>
+          <a href={`/cotizar/?distrito=${encodeURIComponent(guide.district_label_es)}#rfq`} class="smat-guide-cta smat-guide-cta--rfq">
+            Iniciar Folio {guide.district_label_es.split(',')[0]} →
+          </a>
+        </div>
+      </div>
     </header>
 
     <div class="smat-guide-grid">
@@ -151,8 +175,32 @@ const guideRecommendedSkus = (guide.linked_products || [])
     border: 1px solid #cbd5e1;
     border-left: 5px solid #7c2d12;
     border-radius: 12px;
-    padding: 1.5rem;
-    margin-bottom: 1.75rem;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.35rem;
+  }
+  .smat-guide-top-bridge {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .smat-guide-sku-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .smat-guide-sku-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #0c4a6e;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0c4a6e;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
   }
   .smat-guide-tag {
     display: inline-block;

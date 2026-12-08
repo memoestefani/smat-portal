@@ -18,10 +18,9 @@ import {
 } from './acuseProjectionHelpers.js';
 import {
   buildAcuseSapPlaintextBlock,
-  buildAcuseSapTsvExport,
-  buildAcuseVendorPassportJson,
   buildAcuseWhatsAppOrderUrl,
 } from './acuseExportFormatters.js';
+import { bindAcuseActionBar } from './acuseActionBarBinder.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
 import { resolveHonestWebhookStatus, OUTBOX_STATUS, isPlaceholderWebhookUrl } from './leadOutboxStateMachine.js';
@@ -32,10 +31,6 @@ import {
   loadRfqSession,
   saveRfqSession,
 } from './rfqSessionStore.js';
-import {
-  bindVendorPassportDownloadButtons,
-  buildSmatVendorVcardString,
-} from './vendorPassportAndTradeInController.js';
 import { loadUnifiedEngineeringAndWorkbenchState } from './verticalStateAndCtaSyncBridge.js';
 import { formatDualCheckoutPayload } from './workbenchExportFormatters.js';
 
@@ -604,95 +599,26 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     });
     setText('sap-plaintext-block', sapBlockText);
 
-    const copySapBtn = document.getElementById('copy-sap-acuse-btn');
-    if (copySapBtn) {
-      copySapBtn.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(sapBlockText);
-          copySapBtn.textContent = isEn ? 'SAP Text Copied' : 'Texto SAP Copiado';
-        } catch (_e) { }
-      };
-    }
-
-    const dlTsvBtn = document.getElementById('download-tsv-acuse-btn');
-    if (dlTsvBtn) {
-      dlTsvBtn.onclick = () => {
-        const tsv = buildAcuseSapTsvExport({
-          isEn,
-          uiLang,
-          selectedLaneParam,
-          trayItems: trayState.items || [],
-          rowValues: [
-            folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode,
-            matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || (isEn ? 'N/A' : 'S/D'),
-            nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal,
-            deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason,
-            hidraulica, metrologia,
-          ],
-        });
-        const blob = new Blob(['\uFEFF' + tsv], { type: 'text/tab-separated-values;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${folio}_SAP_ERP.tsv`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      };
-    }
-
-    bindVendorPassportDownloadButtons(document, uiLang);
-
-    const vcardBtn = document.getElementById('download-vendor-vcard-btn');
-    if (vcardBtn) {
-      vcardBtn.onclick = () => {
-        const vcf = buildSmatVendorVcardString();
-        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'SMAT_Minerals_Vendor_Passport.vcf';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      };
-    }
-
-    const jsonBtn = document.getElementById('download-vendor-json-btn');
-    if (jsonBtn) {
-      jsonBtn.onclick = () => {
-        const payload = buildAcuseVendorPassportJson({
-          isEn,
-          uiLang,
-          selectedLaneParam,
-          activeCircuit,
-          codigo,
-          leadItem,
-        });
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'SMAT_Minerals_Vendor_Passport.json';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      };
-    }
-
-    const reorderLink = document.getElementById('reorder-ss-link');
-    if (reorderLink) {
-      try {
-        if (Array.isArray(trayState.items) && trayState.items.length > 0) {
-          const ser = trayState.items.map((i) => `${encodeURIComponent(i.id)}:${i.qty}:STOCK_SS`).join(',');
-          const baseQuote = isEn ? '/en/quote/' : '/cotizar/';
-          reorderLink.setAttribute('href', `${baseQuote}?reorder=1&tray=${ser}#rfq`);
-        }
-      } catch (_e) { }
-    }
+    bindAcuseActionBar({
+      doc: document,
+      isEn,
+      uiLang,
+      folio,
+      selectedLaneParam,
+      activeCircuit,
+      codigo,
+      leadItem,
+      trayState,
+      sapBlockText,
+      rowValues: [
+        folio, gateClassVal, trustBoundaryId, empresa, nombre, equipo, fullCode,
+        matLabel, transmision, floodImm, estacion, sealLabel, pesoKg || (isEn ? 'N/A' : 'S/D'),
+        nioshTier, claroMm, b2Mm, n2Rpm, u2Ms, frKn, capCKn, l10h, erVal, impLifeVal,
+        deltaNpshVal, motorDeratingVal, kMotorAltVal, pipeVelLossVal, structReason,
+        hidraulica, metrologia,
+      ],
+      waPrefilledHref,
+    });
   }
 
   populateSheet();

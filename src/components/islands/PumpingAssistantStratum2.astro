@@ -7,7 +7,7 @@
 import PumpingHydraulicsCore from '../cores/PumpingHydraulicsCore.astro';
 import TribologyAlloyCore from '../cores/TribologyAlloyCore.astro';
 import SealDriveBearingCore from '../cores/SealDriveBearingCore.astro';
-import { getPumping554MaterialKits, PUMPING_TCO_ROWS } from '../../scripts/pumpingKitPresets.js';
+import { PUMPING_TCO_ROWS } from '../../scripts/pumpingKitPresets.js';
 import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
@@ -18,9 +18,6 @@ interface Props {
 const { locale = 'es', mode = 'standalone' } = Astro.props;
 const isEs = locale === 'es';
 const showVerticalShell = mode === 'standalone';
-const quoteBase = isEs ? '/cotizar/' : '/en/quote/';
-
-const kits = getPumping554MaterialKits(quoteBase);
 const tcoRows = PUMPING_TCO_ROWS;
 ---
 
@@ -34,13 +31,11 @@ const tcoRows = PUMPING_TCO_ROWS;
       </div>
 
       <div class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion" role="region" aria-labelledby="bombeo-calc-title">
-        <div id="bombeo-calc-title" class="wb-progressive-summary">
-          <span>
-            {isEs
-              ? 'Asistente hidráulico directo: ¿Alto Cromo A05 o Hule R55? Configura y agrega a cotización'
-              : 'Direct hydraulic sizer: A05 High Chrome or R55 Rubber? Configure and add to quote'}
-          </span>
-        </div>
+        <h3 id="bombeo-calc-title" class="smat-sim-heading-clean">
+          {isEs
+            ? 'Asistente hidráulico directo: ¿Alto Cromo A05 o Hule R55? Configura y agrega a cotización'
+            : 'Direct hydraulic sizer: A05 High Chrome or R55 Rubber? Configure and add to quote'}
+        </h3>
         <div class="smat-mt-sm">
           <div class="smat-dual-entry-visual smat-mb-sm">
             <img src="/images/productos/impulsor-bomba-lodos-serie-ah.webp" alt={isEs ? 'Impulsor y partes de desgaste 5-5-4 Bomba Serie AH SMAT' : 'SMAT AH Slurry Pump Impeller & 5-5-4 Wet-End Parts'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />
@@ -159,36 +154,16 @@ const tcoRows = PUMPING_TCO_ROWS;
           <div class="bombeo-circuit-drawer__body">
             <div class="material-kits-showcase" id={isEs ? 'lotes-por-material' : 'kits-by-material'}>
               <span id={isEs ? 'kits-by-material' : 'lotes-por-material'} aria-hidden="true"></span>
-              <div class="grid-3-atomic smat-bombeo-grid-gap">
-                {kits.map((kit) => (
-                  <article class="card atomic-silo-card" data-hybrid-branch-d-card={kit.isHybrid ? 'true' : undefined}>
-                    <span class="badge badge-copper smat-bombeo-card-badge">{isEs ? kit.badgeEs : kit.badgeEn}</span>
-                    <strong class="smat-bombeo-card-title">{isEs ? kit.titleEs : kit.titleEn}</strong>
-                    <p class="smat-bombeo-card-copy">
-                      <strong>{isEs ? 'Incluye:' : 'Kit parts:'}</strong> {isEs ? kit.partsEs : kit.partsEn}<br />
-                      <strong>{isEs ? 'Operación:' : 'Duty:'}</strong> {isEs ? kit.envEs : kit.envEn}
-                    </p>
-                    <div class="smat-bombeo-card-actions">
-                      <a href={kit.href} class="btn btn-primary smat-bombeo-cta-flex">{isEs ? kit.ctaEs : kit.ctaEn}</a>
-                      <button
-                        type="button"
-                        class="btn btn-outline btn-avenue-tray smat-bombeo-tray-btn"
-                        data-quick-tray-add={kit.sku}
-                        data-tray-part-code={kit.code}
-                        data-tray-title={isEs ? kit.trayTitleEs : kit.trayTitleEn}
-                        data-tray-series="5-5-4"
-                        data-tray-material={kit.material}
-                        data-tray-circuit="bombeo"
-                        data-tray-source="bombeo_tab1_kit"
-                      >
-                        {isEs ? '+ Cotización' : '+ Quote'}
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <p class="smat-hero-sub">
+                {isEs
+                  ? 'El Lote Húmedo 5-5-4 (5 impulsores + 5 revestimientos + 4 sellos) se configura por serie (3x2 a 10x8) y aleación (Cr27% A05, Hule R55, Poliuretano U01 o SiC) directamente en la ficha del SKU.'
+                  : 'The 5-5-4 Wet-End Lot (5 impellers + 5 liners + 4 seals) is configured by pump frame (3x2 to 10x8) and metallurgy (27% Cr A05, R55 Rubber, U01 Polyurethane, or SiC) directly on the canonical product sheet.'}
+              </p>
               <div class="smat-cta-row smat-mt-sm">
-                <a href={isEs ? '/catalogo/?avenida=bombeo' : '/en/catalog/?avenida=bombeo'} class="smat-inline-link">
+                <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
+                  {isEs ? 'Configurar Lote Húmedo 5-5-4 en ficha →' : 'Configure 5-5-4 Wet-End Lot →'}
+                </a>
+                <a href={isEs ? '/catalogo/?area=bombeo' : '/en/catalog/?area=bombeo'} class="smat-inline-link">
                   {isEs ? 'Ver familias de bombeo en Catálogo →' : 'Browse slurry pump families in Catalog →'}
                 </a>
               </div>

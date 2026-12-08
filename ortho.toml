@@ -6,7 +6,7 @@ name = "smat-site"
 languages = ["rust", "javascript", "typescript", "html", "css"]
 
 [budget]
-max_files = 167
+max_files = 170
 max_loc = 22000
 max_html_tags = 680
 max_css_bytes = 204800
@@ -89,6 +89,9 @@ entry_points = [
     "src/scripts/i18nDomainLabels.js",
     "src/scripts/urlContextAndPartCodeParser.js",
     "crates/smat-gate/src/lib.rs",
+    "src/scripts/pdpBuyBoxProjection.js",
+    "src/components/ProductExtendedSpecsSection.astro",
+    "src/scripts/acuseActionBarBinder.js",
     "tools/generate_brand_assets.mjs",
     "tools/clean_debris.ps1",
     "tools/compile_redirects.ps1"

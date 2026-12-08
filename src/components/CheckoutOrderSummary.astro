@@ -49,7 +49,7 @@ const isEs = lang === 'es';
       id="cos-primary-submit-btn"
       class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
     >
-      {isEs ? 'Enviar solicitud de cotización →' : 'Submit quote request →'}
+      {isEs ? 'Enviar solicitud y generar Folio A4 →' : 'Submit request & generate A4 Folio →'}
     </button>
     <a
       id="qw-wa-fallback-link"
@@ -59,7 +59,7 @@ const isEs = lang === 'es';
       rel="noopener noreferrer"
       class="qw-wa-fallback-link smat-tap-btn"
     >
-      {isEs ? 'Enviar pedido directo por WhatsApp' : 'Send direct order via WhatsApp'}
+      {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send this requisition via WhatsApp →'}
     </a>
     <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
     <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
@@ -218,6 +218,12 @@ const isEs = lang === 'es';
     @media (max-width: 959px) {
       .cos-actions--primary {
         order: -1;
+        position: sticky;
+        bottom: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.96);
+        padding: 0.5rem 0.25rem;
+        border-top: 1px solid #cbd5e1;
       }
     }
     .cos-submit-btn {
@@ -230,7 +236,11 @@ const isEs = lang === 'es';
       width: 100%;
       min-height: 48px;
       justify-content: center;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.76rem;
+      color: #475569;
+      background: #f8fafc;
+      border-color: #e2e8f0;
     }
     .cos-share-feedback,
     .cos-toast {

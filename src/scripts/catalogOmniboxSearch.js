@@ -10,6 +10,7 @@
 
 import { getQuickProductsCatalog, getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
+import { emitFunnelTelemetryEvent } from './quoteOutboxDomBinder.js';
 import { SMAT_CART_LABELS, SURFACE_CONTRACT } from './i18nDomainLabels.js';
 import { loadOemHashIndex, lookupOemHashSync } from './dropInEquivalenceGuard.js';
 
@@ -294,12 +295,16 @@ function bindOmniboxInstance(opts = {}) {
     if (items.length === 0) {
       const emptyEl = doc.createElement('a');
       emptyEl.className = 'home-omnibox-item';
+      emptyEl.setAttribute('data-omnibox-unmatched-cta', '1');
       emptyEl.href = `${isEn ? '/en/quote/?mode=list' : '/cotizar/?mode=lista'}&private_code=${encodeURIComponent(q)}#rfq`;
       const strong = doc.createElement('strong');
       strong.textContent = isEn
         ? `Quote private part code "${q}" directly in Durango →`
         : `Cotizar código o pieza "${q}" en privado →`;
       emptyEl.appendChild(strong);
+      emptyEl.addEventListener('click', () => {
+        emitFunnelTelemetryEvent('unmatched_oem_query', { doc, queryTerm: q });
+      });
       nodes.push(emptyEl);
     } else {
       for (const item of items) {

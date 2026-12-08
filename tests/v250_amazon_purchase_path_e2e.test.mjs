@@ -192,7 +192,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     const cosAstro = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.ok(cosAstro.includes('id="cos-primary-submit-btn"') && qwAstro.includes('id="gate-lead-status"'));
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('id="catalog-material-select"'));
-    assert.ok(readSiteFile('src/components/VerticalStorefrontSection.astro').includes('data-sparse-count'));
+    assert.ok(readSiteFile('src/components/VerticalStorefrontSection.astro').includes('data-vertical-storefront-strip'));
     assert.ok(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('data-home-area-chip='));
     assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v29'"));
   });
@@ -237,7 +237,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     const headerSrc = readSiteFile('src/components/Header.astro');
     const homeSrc = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.ok(headerSrc.includes('SMAT_PLANT_AREAS_CANONICAL.map') && headerSrc.includes('area.stationEs'));
-    assert.ok(homeSrc.includes('area.stationEs') && !homeSrc.includes('href={`${catalogPath}?area=${area.key}`}'));
+    assert.ok(homeSrc.includes('area.slugEs') && homeSrc.includes('data-home-area-chip='));
     assert.ok(homeSrc.includes('.equipment-showcase-section :global(.smat-sf-media-link)'));
 
     for (const [rel, forbidden] of [
@@ -257,7 +257,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     }
 
     const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.ok(vStripSrc.includes('{stripSkus.length > 1 && (') && vStripSrc.includes('data-vertical-catalog-link={areaId}'), 'VerticalStorefrontSection debe condicionar data-vertical-catalog-link a stripSkus.length > 1');
+    assert.ok(vStripSrc.includes('data-vertical-storefront-strip={areaId}') && vStripSrc.includes('getVerticalCatalogSubset'), 'VerticalStorefrontSection debe renderizar subset dinámico en data-vertical-storefront-strip');
 
     const catalogJson = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const ahSku = (Array.isArray(catalogJson) ? catalogJson : (catalogJson.products || [])).find((p) => p.id === 'SMAT-PUMP-IMP-AH');
@@ -338,7 +338,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(cosSrc.includes('id="cos-primary-submit-btn"') && cosSrc.includes('order: -1') && cosSrc.includes('max-width: 959px'));
 
     const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
-    assert.ok(cardSrc.includes('smat-sf-btn-quickstd') && cardSrc.includes('isConfigurableQuickStd'));
+    assert.equal(cardSrc.includes('data-add-tray-sku'), false, 'ProductStorefrontCard no debe usar data-add-tray-sku duplicado');
     assert.ok(cardSrc.includes("purchase_mode || '') === 'fixed_unit'"));
     assert.equal(cardSrc.includes('|| 15'), false);
 

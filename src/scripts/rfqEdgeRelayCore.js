@@ -89,7 +89,23 @@ export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
   'list_attach',
   'rfq_submit_ok',
   'whatsapp_click',
+  'unmatched_oem_query',
 ]);
+
+/**
+ * Sanitiza un término libre evitando filtrar correos o teléfonos en telemetría 0-PII.
+ * @param {unknown} raw
+ * @param {number} maxLen
+ * @returns {string}
+ */
+function sanitizeTelemetryToken(raw, maxLen = 48) {
+  return String(raw || '')
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
+    .replace(/\b\d{7,}\b/g, '[num]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
 
 /**
  * Persiste evento cerrado de telemetría (0 cookies, 0 PII) hacia KV o webhook real.
@@ -103,7 +119,7 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
   if (honeypot.length > 0) {
     return { status: 403, payload: { ok: false, status: 'honeypot_blocked', error: 'honeypot_blocked' } };
   }
-  const cleanEvent = String(body.event_name || '').trim();
+  const cleanEvent = String(body.event_name || body.event || '').trim();
   if (!ALLOWED_FUNNEL_EVENTS.includes(cleanEvent)) {
     return {
       status: 400,
@@ -115,7 +131,10 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
       },
     };
   }
-  const cleanRoute = String(body.route_path || '/').split('?')[0].slice(0, 128) || '/';
+  const cleanRoute = String(body.route_path || body.route_origin || '/').split('?')[0].slice(0, 128) || '/';
+  const cleanSkuId = sanitizeTelemetryToken(body.sku_id, 48);
+  const cleanVariant = sanitizeTelemetryToken(body.variant, 48);
+  const cleanQueryTerm = sanitizeTelemetryToken(body.query_term, 64);
   const dayUtc = new Date().toISOString().slice(0, 10);
 
   const kv = env?.SMAT_TELEMETRY_KV;
@@ -133,6 +152,9 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
           sink: 'kv',
           event_name: cleanEvent,
           route_path: cleanRoute,
+          ...(cleanSkuId ? { sku_id: cleanSkuId } : {}),
+          ...(cleanVariant ? { variant: cleanVariant } : {}),
+          ...(cleanQueryTerm ? { query_term: cleanQueryTerm } : {}),
           count: nextCount,
         },
       };
@@ -169,6 +191,9 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
         event_type: 'telemetry',
         event_name: cleanEvent,
         route_path: cleanRoute,
+        ...(cleanSkuId ? { sku_id: cleanSkuId } : {}),
+        ...(cleanVariant ? { variant: cleanVariant } : {}),
+        ...(cleanQueryTerm ? { query_term: cleanQueryTerm } : {}),
         day_utc: dayUtc,
       }),
     });

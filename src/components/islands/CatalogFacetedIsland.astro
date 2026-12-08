@@ -102,7 +102,7 @@ const {
     if (rootEl) rootEl.setAttribute('data-domain-title', getDomainLabel('catalogFacet', 'title', lang));
 
     const spUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-    const urlAvenue = spUrl ? (spUrl.get('avenida') || spUrl.get('vertical')) : null;
+    const urlAvenue = spUrl ? (spUrl.get('area') || spUrl.get('avenida') || spUrl.get('vertical')) : null;
     if (urlAvenue && urlAvenue !== 'all') {
       const targetBtn = document.querySelector(`[data-cat-filter="${urlAvenue}"]`) as HTMLElement | null;
       if (targetBtn) targetBtn.click();

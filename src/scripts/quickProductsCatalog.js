@@ -9,6 +9,19 @@
 import quickCheckoutCatalog from '../../data/quick_checkout_Catalog.json' with { type: 'json' };
 import { evaluateVariantConstraints, getMaterialDescriptor } from './variantConstraintEngine.js';
 import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { SUPPLY_CLASS_CANONICAL, getSupplyClassLabel } from './commercialSurfaceContract.js';
+
+const VALID_SUPPLY_CLASSES = new Set(SUPPLY_CLASS_CANONICAL.map((c) => c.key));
+
+export function getSupplyClassForSku(sku) {
+  const explicit = String(sku?.supply_class || '').trim().toLowerCase();
+  if (VALID_SUPPLY_CLASSES.has(explicit)) return explicit;
+  if (String(sku?.vertical || '').toLowerCase() === 'control') return 'lab_instrument';
+  if (String(sku?.purchase_mode || '') === 'engineering_rfq' || String(sku?.stock_regime || '') === 'ingenieria_proyecto') {
+    return 'capital_equipment';
+  }
+  return 'wear_spare';
+}
 
 const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
@@ -288,6 +301,9 @@ export function getQuickProductsCatalog() {
       ...sku,
       id: sku.id || sku.sku_id,
       sku_id: sku.sku_id || sku.id,
+      supply_class: getSupplyClassForSku(sku),
+      supply_class_label_es: getSupplyClassLabel(getSupplyClassForSku(sku), 'es'),
+      supply_class_label_en: getSupplyClassLabel(getSupplyClassForSku(sku), 'en'),
       stock_regime: regimeKey,
       availability_regime: regimeKey,
       short_title_es: sku.short_title_es || sku.title_es,
@@ -379,13 +395,14 @@ export function verifyCatalogReferentialIntegrity() {
   for (const sku of CANONICAL_QUICK_SKUS) {
     const hasMatrix = sku.variant_matrix && Array.isArray(sku.variant_matrix.sizes) && sku.variant_matrix.sizes.length > 0;
     const hasBomLeak = Array.isArray(sku.atomic_codes) && sku.atomic_codes.length > 0;
+    const validClass = VALID_SUPPLY_CLASSES.has(getSupplyClassForSku(sku));
     const defaultCheck = evaluateVariantConstraints(
       sku.sku_id || sku.id,
       sku.variant_matrix?.default_size || sku.variant_matrix?.sizes?.[0] || '',
       sku.default_material || 'A05',
       'es'
     );
-    if (!hasMatrix || hasBomLeak || !defaultCheck.valid) {
+    if (!hasMatrix || hasBomLeak || !validClass || !defaultCheck.valid) {
       invalidVariants.push(sku.sku_id || sku.id);
     }
   }
@@ -457,8 +474,14 @@ export function getCatalogVisibilityCounts() {
     filtracion: 0,
     control: 0,
   };
+  const bySupplyClass = {
+    wear_spare: 0,
+    lab_instrument: 0,
+    capital_equipment: 0,
+  };
   for (const sku of publicSkus) {
     byBucket[mapSkuToAreaBucket(sku)] += 1;
+    bySupplyClass[getSupplyClassForSku(sku)] += 1;
   }
   const projectOrderCount = publicSkus.filter((s) => s.stock_regime === 'ingenieria_proyecto').length;
   return {
@@ -466,6 +489,7 @@ export function getCatalogVisibilityCounts() {
     publicCount: publicSkus.length,
     rfqOnlyCount: 0,
     byBucket,
+    bySupplyClass,
     projectOrderCount,
   };
 }

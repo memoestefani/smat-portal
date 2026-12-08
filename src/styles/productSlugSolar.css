@@ -100,9 +100,9 @@
   }
 
   .smat-slug-pdp-title {
-    font-size: clamp(1.18rem, 2vw, 1.55rem);
-    line-height: 1.22;
-    margin-bottom: 0.25rem;
+    font-size: clamp(1.06rem, 1.55vw, 1.32rem);
+    line-height: 1.16;
+    margin-bottom: 0.1rem;
   }
 
   .smat-slug-lead {
@@ -179,14 +179,14 @@
   }
 
   .smat-slug-checkout-aside {
-    padding: 0.72rem 0.95rem;
+    padding: 0.58rem 0.85rem;
     border-radius: 16px;
     border: 2px solid var(--smat-solar-amber-border, #92400e);
     background: #ffffff;
     box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 0.38rem;
+    gap: 0.26rem;
     min-width: 0;
   }
 
@@ -195,7 +195,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    padding-bottom: 0.35rem;
+    padding-bottom: 0.24rem;
     border-bottom: 1px solid var(--smat-solar-border, #cbd5e1);
   }
 
@@ -209,8 +209,8 @@
   }
 
   .smat-slug-aside-h2 {
-    margin: 0 0 0.35rem 0;
-    font-size: 0.92rem;
+    margin: 0 0 0.2rem 0;
+    font-size: 0.84rem;
     font-weight: 800;
     color: var(--smat-solar-ink, #0f172a);
     display: block;
@@ -256,19 +256,20 @@
 
   .smat-slug-specs-compact {
     display: grid;
-    gap: 0.18rem;
-    padding: 0.38rem 0.65rem;
+    gap: 0.1rem;
+    padding: 0.28rem 0.55rem;
     border-radius: 10px;
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    font-size: 0.76rem;
+    font-size: 0.73rem;
+    line-height: 1.24;
     color: #1e293b;
   }
 
   .smat-slug-buybox-controls {
     display: flex;
     flex-direction: column;
-    gap: 0.42rem;
+    gap: 0.28rem;
   }
 
   .smat-slug-buybox-top-row {
@@ -329,7 +330,47 @@
   .smat-slug-cta-stack {
     display: flex;
     flex-direction: column;
-    gap: 0.36rem;
+    gap: 0.32rem;
+  }
+
+  .smat-slug-cta-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.42rem;
+  }
+
+  @media (min-width: 640px) {
+    .smat-slug-cta-pair {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: stretch;
+    }
+  }
+
+  .smat-slug-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid #064e3b;
+    background: #065f46;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .smat-slug-btn-wa:hover {
+    background: #064e3b;
+  }
+
+  .smat-slug-regime-note {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #065f46;
   }
 
   .smat-slug-btn-primary {
@@ -397,10 +438,21 @@
     color: #0c4a6e;
   }
 
+  @media (min-width: 821px) {
+    .smat-slug-calc-trigger {
+      min-height: 26px;
+      padding: 0.08rem 0;
+    }
+    .smat-slug-mat-select,
+    .smat-slug-qty-input {
+      min-height: 40px;
+    }
+  }
+
   .smat-slug-calc-trigger {
     width: auto;
     min-height: 48px;
-    padding: 0.25rem 0.1rem;
+    padding: 0.2rem 0.1rem;
     border: none;
     border-radius: 4px;
     background: transparent;
@@ -611,7 +663,8 @@
 
     .smat-slug-coupled-note {
       display: block;
-      font-size: 0.74rem;
+      order: 5;
+      font-size: 0.72rem;
       margin: 0;
     }
 
@@ -665,19 +718,19 @@
     .smat-slug-specs-compact {
       order: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.08rem;
-      padding: 0.12rem 0.4rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.08rem 0.35rem;
+      padding: 0.2rem 0.4rem;
       margin: 0;
-      max-height: 46px;
-      overflow: hidden;
-      font-size: 0.72rem;
-      line-height: 1.18;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
-      font-size: 0.7rem;
-      line-height: 1.2;
+      font-size: 0.71rem;
+      line-height: 1.22;
+    }
+
+    .smat-slug-specs-compact > .smat-slug-spec-row:last-child {
+      grid-column: 1 / -1;
     }
 
     .smat-slug-buybox-controls {
@@ -731,9 +784,24 @@
 
   @media (max-width: 639px) {
     section.smat-slug-main .product-quick-card .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
-      height: 144px;
-      min-height: 144px;
-      max-height: 148px;
+      height: 120px;
+      min-height: 120px;
+      max-height: 124px;
+    }
+
+    section.smat-slug-main .product-quick-card .smat-qcard-header {
+      padding: 0.15rem 0.35rem;
+      gap: 0.15rem;
+    }
+
+    .smat-slug-cta-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .smat-slug-cta-pair .btn {
+      padding: 0.35rem 0.45rem;
+      font-size: 0.76rem;
     }
 
     .smat-slug-calc-trigger {

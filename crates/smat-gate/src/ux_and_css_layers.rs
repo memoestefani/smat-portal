@@ -129,8 +129,8 @@ pub fn verify_print_pwa_and_core_hygiene(site_root: &Path) -> Result<(), String>
         .filter_map(|e| e.ok())
         .filter(|e| e.file_type().is_file())
         .count();
-    if src_file_count > 167 {
-        return Err(format!("Presupuesto ortho src/ <= 167 excedido ({} archivos)", src_file_count));
+    if src_file_count > 170 {
+        return Err(format!("Presupuesto ortho src/ <= 170 excedido ({} archivos)", src_file_count));
     }
 
     verify_v30_purchase_surface_contracts(site_root)?;
@@ -189,6 +189,9 @@ pub fn verify_v30_purchase_surface_contracts(site_root: &Path) -> Result<(), Str
 
     let slug_css = fs::read_to_string(site_root.join("src/styles/productSlugSolar.css"))
         .map_err(|e| format!("Error leyendo productSlugSolar.css: {}", e))?;
+    if slug_css.contains("max-height: 46px") {
+        return Err("RC-2.2: productSlugSolar.css no debe recortar Medidas A-B-C en movil con max-height: 46px".to_string());
+    }
     if !slug_css.contains("minmax(0, 7fr) minmax(0, 5fr)") {
         return Err("productSlugSolar.css debe usar minmax(0, 7fr) minmax(0, 5fr)".to_string());
     }
@@ -272,6 +275,7 @@ pub fn verify_v160_antigoodhart_dist_gates(site_root: &Path) -> Result<(), Strin
         r"(?i)(inventario\s+real|in-country\s+stock|vendor\s+onboarding|\ben\s+stock\b|\btallas\b|\bBOM:)"
     ).unwrap();
 
+    let double_label_re = Regex::new(r"(?i)(?:\bPeso:\s*Peso:|\bWeight:\s*Weight:)").unwrap();
     for entry in WalkDir::new(&dist_dir).into_iter().filter_map(|e| e.ok()) {
         if !entry.file_type().is_file()
             || entry.path().extension().and_then(|s| s.to_str()) != Some("html")
@@ -301,6 +305,13 @@ pub fn verify_v160_antigoodhart_dist_gates(site_root: &Path) -> Result<(), Strin
         let no_scripts = script_re.replace_all(&html, " ");
         let no_styles = style_re.replace_all(&no_scripts, " ");
         let visible_text = tag_re.replace_all(&no_styles, " ");
+        if let Some(m) = double_label_re.find(&visible_text) {
+            return Err(format!(
+                "RC-2.2: etiqueta prefijada duplicada '{}' en {}",
+                m.as_str(),
+                entry.path().display()
+            ));
+        }
         if let Some(m) = forbidden_dist_re.find(&visible_text) {
             return Err(format!(
                 "Fuga V16.0 '{}' detectada en {}",

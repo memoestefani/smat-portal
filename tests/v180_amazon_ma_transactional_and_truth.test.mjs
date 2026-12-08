@@ -147,7 +147,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
     assert.ok(flotSrc.includes('<VerticalStorefrontSection') && flotSrc.includes('areaId="flotacion"'));
     assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.indexOf('areaId="flotacion"') < flotSrc.indexOf('flot-sim-accordion'), 'V31 Compra-First D08-C+: VerticalStorefrontSection antes del calculador en Split-Hero');
-    assert.ok(vStripSrc.includes('data-vertical-catalog-anchor={areaId}') && vStripSrc.includes('/catalogo/?area=${areaId}'));
+    assert.ok(vStripSrc.includes('data-vertical-storefront-strip={areaId}') && vStripSrc.includes('getVerticalCatalogSubset'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));

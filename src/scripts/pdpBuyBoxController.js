@@ -11,6 +11,11 @@ import { formatNioshErgonomicStatus } from './districtProfilesAndSkuCatalog.js';
 import { resolveVariantProjection, validateCoupledSkuForVariant } from './variantConstraintEngine.js';
 import { syncPdpVariantBridge } from './verticalStateAndCtaSyncBridge.js';
 import { bindPdpDomainCalculator } from './pdpDomainCalculatorLoader.js';
+import {
+  buildStructuredPdpWhatsAppUrl,
+  emitPdpWhatsAppTelemetry,
+  formatBuyBoxWeightValue,
+} from './pdpBuyBoxProjection.js';
 
 /**
  * Inicializa todos los controles interactivos del Buy Box PDP.
@@ -199,7 +204,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     const qty = Math.max(1, Math.min(999, Number(qtyInput?.value) || 1));
 
     if (massBadge) {
-      massBadge.textContent = `${lang === 'en' ? 'Weight' : 'Peso'}: ${proj.massDisplay}`;
+      massBadge.textContent = formatBuyBoxWeightValue(proj.massDisplay);
     }
     if (nioshBadge) {
       if (!proj.showNiosh) {
@@ -237,7 +242,7 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       econAnchorEl.textContent = baseEconAnchorText;
     }
     if (massBadge) {
-      massBadge.textContent = `${lang === 'en' ? 'Weight' : 'Peso'}: ${proj.massDisplay}`;
+      massBadge.textContent = formatBuyBoxWeightValue(proj.massDisplay);
     }
     if (trayBtn) {
       trayBtn.setAttribute('data-quick-tray-add', originalSkuId);
@@ -266,17 +271,35 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
       }
     }
     if (waBtn && mat) {
-      const skuId = waBtn.getAttribute('data-sku-id') || '';
-      const skuTitle = waBtn.getAttribute('data-sku-title') || '';
-      const isEn = lang === 'en';
-      const msg = isEn
-        ? `[SMAT-DGO] Hello SMAT, please quote ${qty}x ${skuTitle} (${skuId} | Size: ${proj.size} | Material: ${mat} | Mass: ${proj.massDisplay}).`
-        : `[SMAT-DGO] Hola SMAT, solicito cotizar ${qty}x ${skuTitle} (${skuId} | Medida: ${proj.size} | Material: ${mat} | Masa: ${proj.massDisplay}).`;
-      waBtn.href = `https://wa.me/526183670664?text=${encodeURIComponent(msg)}`;
+      const skuId = waBtn.getAttribute('data-sku-id') || originalSkuId;
+      const skuTitle = waBtn.getAttribute('data-sku-title') || originalSkuTitle;
+      const tradeInMode = conditionSelect?.value === 'exchange' ? 'exchange' : 'none';
+      waBtn.href = buildStructuredPdpWhatsAppUrl({
+        skuId,
+        title: skuTitle,
+        size: proj.size,
+        material: mat,
+        qty,
+        massDisplay: proj.massDisplay,
+        tradeInMode,
+        lang,
+      });
       waBtn.setAttribute('data-sku-mass', numericMass);
+      waBtn.setAttribute('data-sku-variant', `${proj.size}::${mat}`);
     }
     syncPdpVariantBridge(root, skuPayload.vertical || 'bombeo', { size: proj.size, material: mat, qty, fromPdp: true });
   };
+
+  if (waBtn && waBtn.dataset.waTelemetryBound !== '1') {
+    waBtn.dataset.waTelemetryBound = '1';
+    waBtn.addEventListener('click', () => {
+      emitPdpWhatsAppTelemetry({
+        routeOrigin: typeof window !== 'undefined' ? window.location?.pathname || '/productos/' : '/productos/',
+        skuId: waBtn.getAttribute('data-sku-id') || originalSkuId,
+        variant: waBtn.getAttribute('data-sku-variant') || '',
+      });
+    });
+  }
 
   if (sizeSelect && sizeSelect.dataset.slugSizeBound !== '1') {
     sizeSelect.dataset.slugSizeBound = '1';

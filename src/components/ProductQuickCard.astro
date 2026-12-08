@@ -219,6 +219,9 @@ const triplet = sku.geometric_triplet_mm || {
   .smat-qcard-header { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0.4rem; padding: 0.3rem 0.65rem; background: #f8fafc; border-top: 1px solid #e2e8f0; }
   .smat-qcard-origin-tag { font-family: var(--smat-font-mono, monospace); font-size: 0.64rem; font-weight: 700; color: #334155; text-align: right; line-height: 1.15; }
   .smat-qcard-thumbs-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.35rem; overflow-x: auto; scrollbar-width: thin; flex-shrink: 0; }
+  .qcard-thumb-btn { min-width: 48px; min-height: 48px; padding: 2px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .qcard-thumb-btn.is-active { border: 2px solid #7c2d12; }
+  .smat-qcard-thumb-img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; display: block; }
   .smat-qcard-tech-details { border-top: 1px solid #e2e8f0; background: #ffffff; padding: 0 0.55rem; }
   .smat-qcard-tech-summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.74rem; font-weight: 700; color: #7c2d12; list-style: none; }
   .smat-qcard-tech-summary::-webkit-details-marker { display: none; }

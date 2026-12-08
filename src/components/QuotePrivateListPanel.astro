@@ -9,19 +9,19 @@ const isEs = lang === 'es';
 
 <div id="qw-private-parts-wrap" class="wb-private-parts-card hidden" hidden>
   <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
-    <strong>{isEs ? 'Captura directa de lista Excel / SAP' : 'Direct Excel / SAP List Capture'}</strong>
+    <strong>{isEs ? 'Excel / SAP → auto-detectado:' : 'Excel / SAP auto-parser:'}</strong>
     <span>
       {isEs
-        ? 'Sus códigos internos, listas Excel/SAP y medidas de flexómetro se detectan e inyectan directo al carrito para ingeniería Durango.'
-        : 'Your internal codes, Excel/SAP lines, and field measurements are auto-parsed into your quote for Durango engineering.'}
+        ? 'códigos y medidas pasan directo al carrito para ingeniería Durango.'
+        : 'codes & measurements inject directly into your Durango quote.'}
     </span>
   </div>
 
   <label for="qw-private-parts-input" class="wb-private-parts-label">
     <strong>
       {isEs
-        ? 'Pegue su lista privada (1 código, fila Excel/SAP o partida por línea):'
-        : 'Paste your private list (1 code, Excel/SAP row, or line item per row):'}
+        ? 'Pegue su lista privada (1 código, fila Excel/SAP o medida por línea):'
+        : 'Paste your private list (1 code, Excel/SAP line or dimension per row):'}
     </strong>
   </label>
 
@@ -29,7 +29,7 @@ const isEs = lang === 'es';
     id="qw-private-parts-input"
     name="lista_partidas_privada"
     class="wb-input font-mono-tech wb-private-parts-textarea"
-    rows="3"
+    rows="2"
     placeholder={isEs
       ? 'Ej. 4x E4147 A05 | 2x Cuello Succión 6x4 Cr27 | Lista interna de planta'
       : 'e.g. 4x E4147 A05 | 2x 6x4 Cr27 Throat Bush | Internal plant BOM lines'}
@@ -44,7 +44,7 @@ const isEs = lang === 'es';
 
   <div class="smat-cta-row smat-mt-sm">
     <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
-      {isEs ? 'Confirmar lista e ir a contacto →' : 'Confirm list & go to contact →'}
+      {isEs ? 'Continuar a datos de contacto ↓' : 'Continue to contact details ↓'}
     </button>
     <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
       {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}
@@ -59,8 +59,8 @@ const isEs = lang === 'es';
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 0.6rem 0.75rem;
-      margin-bottom: 0.65rem;
+      padding: 0.42rem 0.6rem;
+      margin-bottom: 0.4rem;
     }
     .wb-private-parts-card.hidden,
     .qw-private-mode-banner.hidden,
@@ -70,35 +70,40 @@ const isEs = lang === 'es';
     .qw-private-mode-banner {
       background: #7c2d12;
       color: #ffffff;
-      padding: 0.42rem 0.68rem;
-      border-radius: 8px;
-      margin-bottom: 0.45rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.3rem;
       display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      font-size: 0.78rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.28rem;
+      font-size: 0.74rem;
+      line-height: 1.25;
     }
     .wb-private-parts-label {
       display: block;
-      margin-bottom: 0.35rem;
-      font-size: 0.82rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.78rem;
       color: #0f172a;
     }
     .wb-private-parts-textarea {
       width: 100%;
-      min-height: 68px;
+      min-height: 46px;
+      max-height: 92px;
+      padding: 0.35rem 0.55rem;
       resize: vertical;
     }
     .qw-private-parts-preview {
-      margin-top: 0.4rem;
-      padding: 0.4rem 0.65rem;
+      margin-top: 0.28rem;
+      padding: 0.28rem 0.5rem;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
-      font-size: 0.75rem;
-      line-height: 1.38;
-      max-height: 112px;
+      font-size: 0.73rem;
+      line-height: 1.3;
+      max-height: 62px;
       overflow-y: auto;
     }
     .wb-private-parts-status {
@@ -188,6 +193,7 @@ const isEs = lang === 'es';
       const emptyCard = document.getElementById('qw-empty-state-card');
       emptyCard?.classList.add('hidden');
       emptyCard?.setAttribute('hidden', '');
+      document.getElementById('qw-stage1-omnibox-drawer')?.removeAttribute('open');
       privateWrap?.classList.remove('hidden');
       privateWrap?.removeAttribute('hidden');
       document.getElementById('stage-diagnostic')?.setAttribute('data-private-mode', '1');
@@ -280,7 +286,7 @@ const isEs = lang === 'es';
       }
       if (scrollToContact && (matchedCount > 0 || count > 0)) {
         const nameInput = document.getElementById('wb-name');
-        document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         if (nameInput && typeof nameInput.focus === 'function') {
           try { nameInput.focus({ preventScroll: true }); } catch { nameInput.focus(); }
         }

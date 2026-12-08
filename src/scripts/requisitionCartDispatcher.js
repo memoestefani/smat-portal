@@ -154,8 +154,16 @@ export function initRequisitionCartDispatcher(doc = typeof document !== 'undefin
     const target = /** @type {Element | null} */ (ev.target);
     if (!target || typeof target.closest !== 'function') return;
     const waAnchor = target.closest('a[href*="wa.me/526183670664"]');
-    if (waAnchor && waAnchor.getAttribute('data-wa-telemetry-bound') !== '1') {
-      emitFunnelTelemetryEvent('whatsapp_click', { doc });
+    if (
+      waAnchor &&
+      waAnchor.getAttribute('data-wa-telemetry-bound') !== '1' &&
+      waAnchor.getAttribute('data-wa-acuse-bound') !== '1'
+    ) {
+      emitFunnelTelemetryEvent('whatsapp_click', {
+        doc,
+        skuId: waAnchor.getAttribute('data-sku-id') || '',
+        variant: waAnchor.getAttribute('data-variant') || '',
+      });
     }
     const addBtn = target.closest('[data-quick-tray-add]');
     if (!addBtn || addBtn.hasAttribute('disabled')) return;

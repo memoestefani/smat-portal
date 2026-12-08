@@ -33,6 +33,7 @@ import {
   CATALOG_PAGE_SIZE,
   buildCanonicalCatalogQuery,
   computeCatalogBimodalPagination,
+  matchesCatalogSupplyClassFilter,
 } from '../src/scripts/catalogFacetedViewModel.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -215,7 +216,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(shareUrl.includes('/en/quote/'));
     assert.ok(shareUrl.includes('rfq_v3='));
     const vStrip = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.ok(vStrip.includes('data-vertical-catalog-anchor={areaId}') && !vStrip.includes('.slice('), 'VerticalStorefrontSection debe anclar ?area sin slice()');
+    assert.ok(vStrip.includes('data-vertical-storefront-strip={areaId}') && !vStrip.includes('.slice('), 'VerticalStorefrontSection debe proyectar strip dinámico sin slice()');
     for (const [rel, areaId] of [
       ['src/components/islands/PumpingHubIsland.astro', 'bombeo'],
       ['src/components/islands/CycloneScreenIsland.astro', 'clasificacion'],
@@ -224,8 +225,10 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     ]) {
       const isl = readSiteFile(rel);
       assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% sin slice(0,4)`);
-      assert.ok(isl.includes('<VerticalStorefrontSection') && isl.includes(`areaId="${areaId}"`), `${rel} monta VerticalStorefrontSection hacia catálogo ?area=${areaId}`);
+      assert.ok(isl.includes('<VerticalStorefrontSection') && isl.includes(`areaId="${areaId}"`), `${rel} monta VerticalStorefrontSection para área ${areaId}`);
     }
+    assert.equal(matchesCatalogSupplyClassFilter('capital_equipment', 'capital_equipment'), true);
+    assert.equal(matchesCatalogSupplyClassFilter('wear_spare', 'capital_equipment'), false);
   });
 
   // Persona 6: Resiliencia de Red, Transporte Outbox, Diagnóstico y Home/Catálogo/Móvil

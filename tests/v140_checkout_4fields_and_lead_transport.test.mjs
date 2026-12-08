@@ -279,4 +279,49 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.equal(persistedTelemetryRes.payload.status, 'telemetry_persisted');
   assert.equal(persistedTelemetryRes.payload.sink, 'kv');
   assert.equal(persistedTelemetryRes.payload.count, 1);
+
+  const waClickTelemetry = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      event_type: 'telemetry',
+      event_name: 'whatsapp_click',
+      route_path: '/productos/impulsor-bomba-lodos-serie-ah/?mat=A05',
+      sku_id: 'SMAT-PUMP-IMP-AH',
+      variant: '6x4-A05',
+    },
+    env: {
+      SMAT_TELEMETRY_KV: {
+        get: async (k) => kvStore.get(k) ?? null,
+        put: async (k, v) => { kvStore.set(k, v); },
+      },
+    },
+  });
+  assert.equal(waClickTelemetry.status, 200);
+  assert.equal(waClickTelemetry.payload.event_name, 'whatsapp_click');
+  assert.equal(waClickTelemetry.payload.sku_id, 'SMAT-PUMP-IMP-AH');
+  assert.equal(waClickTelemetry.payload.variant, '6x4-A05');
+
+  const unmatchedTelemetry = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      event_type: 'telemetry',
+      event_name: 'unmatched_oem_query',
+      route_path: '/catalogo/',
+      query_term: 'E4147-SPEC 6181234567 a@b.mx',
+    },
+    env: {
+      SMAT_TELEMETRY_KV: {
+        get: async (k) => kvStore.get(k) ?? null,
+        put: async (k, v) => { kvStore.set(k, v); },
+      },
+    },
+  });
+  assert.equal(unmatchedTelemetry.status, 200);
+  assert.equal(unmatchedTelemetry.payload.event_name, 'unmatched_oem_query');
+  assert.equal(unmatchedTelemetry.payload.query_term, 'E4147-SPEC [num] [email]');
+
+  const omniboxSrc = readSiteFile('src/scripts/catalogOmniboxSearch.js');
+  assert.ok(omniboxSrc.includes("emitFunnelTelemetryEvent('unmatched_oem_query'"));
+  const dispatcherSrc = readSiteFile('src/scripts/requisitionCartDispatcher.js');
+  assert.ok(dispatcherSrc.includes('wa.me/526183670664') && dispatcherSrc.includes("emitFunnelTelemetryEvent('whatsapp_click'"));
 });

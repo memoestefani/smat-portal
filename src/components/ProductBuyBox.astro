@@ -174,25 +174,25 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
   )}
 
   <div class="smat-slug-cta-stack">
-    <button
-      type="button"
-      data-quick-tray-add={sku.id}
-      data-slug-add-to-tray={sku.id}
-      data-pdp-add-cta={sku.id}
-      data-sku-title={title}
-      data-sku-code={sku.id}
-      data-sku-series={defaultSize}
-      data-sku-material={sku.default_material || 'A05'}
-      data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
-      data-sku-mass={hasNumericMass ? String(displayMass) : ''}
-      data-sku-qty="1"
-      data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
-      class="smat-slug-btn-primary smat-buy-cta"
-    >
-      {formatCtaArrow(primaryCtaText)}
-    </button>
+    <div class="smat-slug-cta-pair">
+      <button
+        type="button"
+        data-quick-tray-add={sku.id}
+        data-slug-add-to-tray={sku.id}
+        data-pdp-add-cta={sku.id}
+        data-sku-title={title}
+        data-sku-code={sku.id}
+        data-sku-series={defaultSize}
+        data-sku-material={sku.default_material || 'A05'}
+        data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
+        data-sku-mass={hasNumericMass ? String(displayMass) : ''}
+        data-sku-qty="1"
+        data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
+        class="smat-slug-btn-primary smat-buy-cta"
+      >
+        {formatCtaArrow(primaryCtaText)}
+      </button>
 
-    <div class="smat-slug-secondary-links no-print">
       <a
         href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
         target="_blank"
@@ -203,13 +203,20 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
         data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
         data-sku-mass={hasNumericMass ? String(displayMass) : ''}
         data-sku-lang={lang}
-        class="smat-slug-link-wa smat-slug-link-wa--subordinate"
+        class="smat-slug-btn-wa no-print"
       >
         {isProjectSku
-          ? (isEs ? 'Consultar fabricación WhatsApp' : 'Project inquiry via WhatsApp')
-          : (isEs ? 'Consultar por WhatsApp' : 'Ask via WhatsApp')}
+          ? (isEs ? 'WhatsApp · Fabricación →' : 'WhatsApp · Custom Quote →')
+          : (isEs ? 'Cotizar por WhatsApp →' : 'Quote via WhatsApp →')}
       </a>
+    </div>
 
+    <div class="smat-slug-secondary-links no-print">
+      <span class="smat-slug-regime-note font-mono-tech">
+        {isProjectSku
+          ? (isEs ? 'Fabricación bajo plano · Durango' : 'Made to drawing · Durango')
+          : (isEs ? 'Cotización directa · Durango' : 'Direct quote · Durango')}
+      </span>
       <a
         href={isEs ? `/fichas/${sku.slug_es}.pdf` : `/fichas/${sku.slug_en}.pdf`}
         target="_blank"

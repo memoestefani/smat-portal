@@ -28,6 +28,15 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
       </p>
       <div class="smat-cov-cta-row">
         <a href="/catalogo/" class="smat-cov-btn smat-cov-btn--primary">Ver Catálogo de Equipos y Refacciones</a>
+        <a
+          href="https://wa.me/526183670664?text=Hola%20SMAT%20Durango,%20requiero%20cotizaci%C3%B3n%20de%20embarque%20directo%20a%20unidad%20minera."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="smat-cov-btn smat-cov-btn--wa"
+          data-variant="cobertura_hero"
+        >
+          WhatsApp Logística (618) 367-0664 →
+        </a>
         <a href="#guides-heading" class="smat-cov-btn smat-cov-btn--secondary">Ver 4 Guías Técnicas ↓</a>
       </div>
     </header>
@@ -41,9 +50,21 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
             <h3>{c.region_es}</h3>
             <p class="smat-cov-hubs"><strong>Unidades y distritos:</strong> {c.hubs_es}</p>
             <p>{c.freight_es}</p>
-            <a href={`/cotizar/?distrito=${encodeURIComponent(c.region_es)}#rfq`} class="smat-cov-link">
-              Cotizar despacho a {c.region_es.split('—')[0].trim()} →
-            </a>
+            <div class="smat-cov-card-links">
+              <a href={`/cotizar/?distrito=${encodeURIComponent(c.region_es)}#rfq`} class="smat-cov-link">
+                Cotizar despacho a {c.region_es.split('—')[0].trim()} →
+              </a>
+              <a
+                href={`https://wa.me/526183670664?text=${encodeURIComponent(`[SMAT-DGO | DISTRITO: ${c.region_es}] Solicito cotización de refacciones y embarque directo.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="smat-cov-link smat-cov-link--wa"
+                data-cov-wa-corridor="1"
+                data-variant={c.region_es.slice(0, 40)}
+              >
+                WhatsApp {c.region_es.split('—')[0].trim()} →
+              </a>
+            </div>
           </article>
         ))}
       </div>
@@ -90,8 +111,8 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
     border: 1px solid #cbd5e1;
     border-left: 5px solid #0c4a6e;
     border-radius: 12px;
-    padding: 1.75rem;
-    margin-bottom: 2rem;
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1.35rem;
   }
   .smat-cov-kicker {
     font-size: 0.85rem;
@@ -132,9 +153,22 @@ const coverageSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-CYC-D6-D
     background: #7c2d12;
     color: #ffffff;
   }
+  .smat-cov-btn--wa {
+    background: #065f46;
+    color: #ffffff;
+  }
   .smat-cov-btn--secondary {
     background: #0c4a6e;
     color: #ffffff;
+  }
+  .smat-cov-card-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .smat-cov-link--wa {
+    color: #065f46;
   }
   .smat-cov-section {
     margin-bottom: 2.25rem;
