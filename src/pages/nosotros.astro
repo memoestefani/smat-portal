@@ -2,7 +2,13 @@
 // src/pages/nosotros.astro
 // Decisión 6-B: Briefing Ejecutivo B2B de Resiliencia de Suministro y Reducción del AISC en México
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductStorefrontCard from '../components/ProductStorefrontCard.astro';
 import { SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
+import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
+const catalog = getQuickProductsCatalog();
+const aboutFlagshipSkus = ['SMAT-PUMP-IMP-AH', 'SMAT-PUMP-WETKIT-554', 'SMAT-PUMP-BRG-005M']
+  .map((id) => catalog.find((s) => s.id === id))
+  .filter((sku): sku is NonNullable<typeof sku> => Boolean(sku));
 ---
 
 <BaseLayout 
@@ -71,6 +77,18 @@ import { SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
           </div>
         </div>
       </div>
+
+      <section class="card smat-about-skus-card smat-mb-md" data-about-buyable-skus="1" aria-label="Equipos y refacciones fabricados en Durango">
+        <div class="smat-flex-between smat-mb-sm">
+          <h2>Equipos y refacciones fabricados en Durango</h2>
+          <a href="/catalogo/" class="smat-about-skus-link">Ver catálogo completo →</a>
+        </div>
+        <div class="smat-sf-grid">
+          {aboutFlagshipSkus.map((sku) => (
+            <ProductStorefrontCard sku={sku} lang="es" compact={true} layout="vertical" />
+          ))}
+        </div>
+      </section>
 
       <!-- Métricas Clave de Negocio -->
       <div class="metrics-bar smat-mb-md">
@@ -211,6 +229,12 @@ import { SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
     font-size: 0.94rem;
     line-height: 1.55;
     color: #1e293b;
+  }
+  .smat-about-skus-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #7c2d12;
+    text-decoration: underline;
   }
 
   .badge-copper {

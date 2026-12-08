@@ -468,18 +468,3 @@ export function initHeaderOmniboxSearch(root = typeof document !== 'undefined' ?
     formSelector: '#header-omnibox-form',
   });
 }
-
-/**
- * Conecta el buscador rapido OEM/SKU dentro de Etapa 01 de /cotizar/ y /en/quote/ (`D07-V28`).
- * @param {ParentNode | Document | null} [root]
- * @param {'es'|'en'} [lang='es']
- */
-export function initStage1QuoteOmniboxSearch(root = typeof document !== 'undefined' ? document : null, lang = 'es') {
-  bindOmniboxInstance({
-    root,
-    lang,
-    inputSelector: '#qw-stage1-omnibox-input',
-    resultsSelector: '#qw-stage1-omnibox-results',
-    formSelector: '#qw-stage1-omnibox-form',
-  });
-}

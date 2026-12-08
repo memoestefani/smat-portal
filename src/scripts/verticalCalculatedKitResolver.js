@@ -209,8 +209,8 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     ]);
 
     const ctaLabel = isEn
-      ? `+ Add ${series} ${mat} Pumping Kit (${items.length} lines) to Requisition`
-      : `+ Agregar kit Bombeo ${series} (${mat}) a Tu Requisición`;
+      ? `+ Add ${series} ${mat} Kit`
+      : `+ Agregar kit ${series} (${mat})`;
     return { vertical: vKey, seriesLabel: series, materialCode: mat, ctaLabel, items };
   }
 

@@ -270,7 +270,6 @@ export function initQuoteWizardController() {
       });
     }
     toggleEl(cartHostEl, Array.isArray(items) && items.length > 0);
-    if (Array.isArray(items) && items.length > 0) document.getElementById('qw-stage1-omnibox-drawer')?.removeAttribute('open');
     toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery && items.length === 0 && !isPrivateQuery);
     if (laneSelectEl) laneSelectEl.value = view.selectedLane;
     toggleEl(document.getElementById('stage-specs-contact'), true);

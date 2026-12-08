@@ -9,7 +9,6 @@
 import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
-import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 import rolesData from '../../../data/roles.json';
 
@@ -73,10 +72,6 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
       assistantTabLabelEs="Calculadora 16 bar / NOM-141"
       assistantTabLabelEn="16-Bar / NOM-141 Calculator"
     >
-      <div slot="products">
-        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
-      </div>
-
       <div slot="assistant" class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
         <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
           <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>

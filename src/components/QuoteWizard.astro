@@ -90,26 +90,6 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
         </div>
 
-        <details id="qw-stage1-omnibox-drawer" class="wb-progressive-drawer qw-omnibox-drawer">
-          <summary class="wb-progressive-summary">
-            <span>{isEs ? '+ Buscar y agregar por código OEM, medida o SKU SMAT ▾' : '+ Search & add by OEM part number, size or SMAT SKU ▾'}</span>
-          </summary>
-          <form id="qw-stage1-omnibox-form" role="search" class="qw-stage1-omnibox-form">
-            <label for="qw-stage1-omnibox-input" class="qw-stage1-omnibox-label">
-              {isEs ? 'Buscar parte OEM, medida o SKU SMAT:' : 'Search OEM part number, size or SMAT SKU:'}
-            </label>
-            <input
-              type="search"
-              id="qw-stage1-omnibox-input"
-              class="wb-input qw-stage1-omnibox-input"
-              autocomplete="off"
-              placeholder={isEs ? 'Ej. E4147, C2140, 6x4, R55, A05...' : 'e.g. E4147, C2140, 6x4, R55, A05...'}
-              aria-controls="qw-stage1-omnibox-results"
-            />
-            <ul id="qw-stage1-omnibox-results" class="qw-stage1-omnibox-results home-omnibox-results" role="listbox" hidden></ul>
-          </form>
-        </details>
-
         <div id="qw-empty-state-card" class="qw-empty-state-card">
           <span class="qw-empty-state-hint">
             {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
@@ -268,15 +248,10 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
   import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
-  import { initStage1QuoteOmniboxSearch } from '../scripts/catalogOmniboxSearch.js';
   import { loadRfqSession, saveRfqSession } from '../scripts/rfqSessionStore.js';
-
-  const rfqRoot = document.getElementById('rfq');
-  const langCode = rfqRoot?.getAttribute('data-lang') === 'en' ? 'en' : 'es';
 
   initQuoteWizardController();
   initQuoteOutboxController();
-  initStage1QuoteOmniboxSearch(document, langCode);
 
   function bindG5TermsPersistence() {
     const g5El = document.getElementById('wb-g5-advance-confirm') as HTMLInputElement | null;
@@ -313,11 +288,6 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
     .qw-banner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
-    .qw-omnibox-drawer { margin-bottom: 0.75rem; }
-    .qw-stage1-omnibox-form { position: relative; margin: 0.45rem 0 0.25rem; }
-    .qw-stage1-omnibox-label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem; }
-    .qw-stage1-omnibox-input { width: 100%; min-height: 48px; }
-    .qw-stage1-omnibox-results { margin-top: 0.35rem; }
     :global(.smat-qtray-items-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
     :global(.smat-qtray-item-row) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 0.55rem 0.65rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; min-width: 0; }
     :global(.smat-qtray-item-top) { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: start; gap: 0.5rem; min-width: 0; }

@@ -144,10 +144,10 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.ok(readSiteFile('src/scripts/i18nDomainLabels.js').toLowerCase().includes('bajo plano'));
     assert.equal(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('catalog-availability-select'), false);
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
-    const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.ok(flotSrc.includes('<VerticalStorefrontSection') && flotSrc.includes('areaId="flotacion"'));
-    assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.indexOf('areaId="flotacion"') < flotSrc.indexOf('flot-sim-accordion'), 'V31 Compra-First D08-C+: VerticalStorefrontSection antes del calculador en Split-Hero');
-    assert.ok(vStripSrc.includes('data-vertical-storefront-strip={areaId}') && vStripSrc.includes('getVerticalCatalogSubset'));
+    const vShellSrc = readSiteFile('src/components/VerticalDepartmentShell.astro');
+    assert.ok(!flotSrc.includes('<VerticalStorefrontSection'), 'Verticales no deben clonar rejilla de tienda');
+    assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.includes('flot-sim-accordion'), 'RC-3: VerticalDepartmentShell monta asistente directo en Flotación');
+    assert.ok(vShellSrc.includes('data-dept-mode="assistant-first"') && vShellSrc.includes('data-vertical-handoff-strip={areaId}'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));

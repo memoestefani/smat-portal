@@ -192,12 +192,12 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     const cosAstro = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.ok(cosAstro.includes('id="cos-primary-submit-btn"') && qwAstro.includes('id="gate-lead-status"'));
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('id="catalog-material-select"'));
-    assert.ok(readSiteFile('src/components/VerticalStorefrontSection.astro').includes('data-vertical-storefront-strip'));
+    assert.ok(readSiteFile('src/components/VerticalDepartmentShell.astro').includes('data-vertical-handoff-strip'));
     assert.ok(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('data-home-area-chip='));
     assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v29'"));
   });
 
-  it('Recorrido 8 (V31 Compra-First D08-C+): 5 verticales en VerticalDepartmentShell (Productos antes de Asistente), Drawer 2 filas y WhatsApp Folio', () => {
+  it('Recorrido 8 (One Storefront / RC-3): 5 verticales en VerticalDepartmentShell assistant-first, Drawer 2 filas y WhatsApp Folio', () => {
     for (const [rel, areaToken, calcToken] of [
       ['src/components/islands/PumpingHubIsland.astro', 'areaId="bombeo"', '<PumpingAssistantStratum2'],
       ['src/components/islands/CycloneScreenIsland.astro', 'areaId="clasificacion"', 'marcy-3cup-cyclone-calculator'],
@@ -206,15 +206,13 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       ['src/components/islands/ProcessControlIsland.astro', 'areaId="control"', 'met-sim-accordion'],
     ]) {
       const src = readSiteFile(rel);
-      const secIdx = src.indexOf(areaToken);
-      const calcIdx = src.indexOf(calcToken);
-      assert.ok(src.includes('<VerticalDepartmentShell'), `${rel} debe usar VerticalDepartmentShell V31`);
-      assert.ok(secIdx > 0 && calcIdx > secIdx, `${rel} debe renderizar vitrina de Productos antes que el Asistente (${areaToken} -> ${calcToken})`);
+      assert.ok(src.includes('<VerticalDepartmentShell') && src.includes(areaToken) && src.includes(calcToken), `${rel} debe usar VerticalDepartmentShell con asistente directo (${areaToken} -> ${calcToken})`);
+      assert.equal(src.includes('<VerticalStorefrontSection'), false, `${rel} no debe clonar rejilla VerticalStorefrontSection`);
       assert.equal(src.includes('.slice('), false, `${rel} no debe truncar SKUs con .slice()`);
     }
 
     const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
-    assert.ok(vShell.includes('isSingleProduct') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-dept-mode="tabs"'));
+    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}'));
     const cartRenderer = readSiteFile('src/scripts/cartLineItemsRenderer.js');
     assert.ok(cartRenderer.includes('smat-qtray-item-top') && cartRenderer.includes('smat-qtray-item-bottom'));
     const outboxBinder = readSiteFile('src/scripts/quoteOutboxDomBinder.js');
@@ -256,8 +254,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       assert.ok(content.includes('SURFACE_CONTRACT.pasteList'), `${rel} debe consumir SURFACE_CONTRACT.pasteList`);
     }
 
-    const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.ok(vStripSrc.includes('data-vertical-storefront-strip={areaId}') && vStripSrc.includes('getVerticalCatalogSubset'), 'VerticalStorefrontSection debe renderizar subset dinámico en data-vertical-storefront-strip');
+    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('getVerticalCatalogSubset'), 'VerticalDepartmentShell debe enlazar subset dinámico a Buy Box');
 
     const catalogJson = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const ahSku = (Array.isArray(catalogJson) ? catalogJson : (catalogJson.products || [])).find((p) => p.id === 'SMAT-PUMP-IMP-AH');

@@ -120,7 +120,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(qwSrc.includes('id="qw-cfdi-popover-btn"'), false);
     assert.equal(qwSrc.includes('id="qw-cfdi-popover"'), false);
     assert.equal(qwSrc.includes('id="wb-submit-outbox-btn"'), false);
-    assert.ok(qwSrc.includes('id="qw-stage1-omnibox-input"'));
+    assert.equal(qwSrc.includes('id="qw-stage1-omnibox-input"'), false, 'RC-9: sin buscador duplicado en /cotizar/');
     assert.equal(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'), false, 'V30: sin botones ciegos de 1 clic en vacio de QuoteWizard');
     assert.equal(qwSrc.includes('id="cos-primary-submit-btn"'), false);
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
@@ -215,8 +215,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     const shareUrl = buildShareableRfqUrl({ lang: 'en' });
     assert.ok(shareUrl.includes('/en/quote/'));
     assert.ok(shareUrl.includes('rfq_v3='));
-    const vStrip = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.ok(vStrip.includes('data-vertical-storefront-strip={areaId}') && !vStrip.includes('.slice('), 'VerticalStorefrontSection debe proyectar strip dinámico sin slice()');
+    const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
+    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}') && !vShell.includes('.slice('), 'VerticalDepartmentShell debe enlazar subset dinámico a Buy Box sin slice()');
     for (const [rel, areaId] of [
       ['src/components/islands/PumpingHubIsland.astro', 'bombeo'],
       ['src/components/islands/CycloneScreenIsland.astro', 'clasificacion'],
@@ -225,7 +225,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     ]) {
       const isl = readSiteFile(rel);
       assert.equal(isl.includes('.slice(0, 4)'), false, `${rel} debe exponer 100% sin slice(0,4)`);
-      assert.ok(isl.includes('<VerticalStorefrontSection') && isl.includes(`areaId="${areaId}"`), `${rel} monta VerticalStorefrontSection para área ${areaId}`);
+      assert.equal(isl.includes('<VerticalStorefrontSection'), false, `${rel} no debe clonar VerticalStorefrontSection`);
+      assert.ok(isl.includes('<VerticalDepartmentShell') && isl.includes(`areaId="${areaId}"`), `${rel} monta VerticalDepartmentShell para área ${areaId}`);
     }
     assert.equal(matchesCatalogSupplyClassFilter('capital_equipment', 'capital_equipment'), true);
     assert.equal(matchesCatalogSupplyClassFilter('wear_spare', 'capital_equipment'), false);

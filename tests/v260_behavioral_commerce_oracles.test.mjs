@@ -211,10 +211,11 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(home.includes('area.slugEs') && home.includes('smat-home-intro-prose'));
   });
 
-  it('Oráculo 9 (Verticales Adaptativas B1): Cero cabeceras/fotos clonadas, conteo dinámico y InstrumentShell unificado', () => {
-    const vStrip = readSiteFile('src/components/VerticalStorefrontSection.astro');
-    assert.equal(vStrip.includes('data-vertical-catalog-link'), false, 'Sin enlace circular redundante en verticales');
-    assert.equal(vStrip.includes('<h2'), false, 'Sin doble <h2> debajo de tabs');
+  it('Oráculo 9 (Verticales Adaptativas B1 / RC-3): Assistant-first sin rejilla clonada, conteo dinámico y InstrumentShell unificado', () => {
+    const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
+    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}'), 'Verticales deben abrir directo en asistente con puente al Buy Box');
+    assert.equal(vShell.includes('data-vertical-catalog-link'), false, 'Sin enlace circular heredado');
+    assert.equal(vShell.includes('<h2'), false, 'Sin doble <h2>');
 
     const flot = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
     assert.equal(flot.includes('mecanismo-suspendido-flotacion-18sp.webp'), false, '/flotacion/ no debe clonar la foto del héroe split');
@@ -303,5 +304,11 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
         checkoutSummary.includes('grid-template-columns: 1.2fr 1fr;'),
       'CheckoutOrderSummary debe mantener barra sticky móvil en 2 columnas con order: -1'
     );
+
+    const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
+    assert.equal(qwSrc.includes('qw-stage1-omnibox-drawer'), false, 'RC-9: sin <details> buscador redundante en /cotizar/');
+    assert.ok(readSiteFile('src/pages/nosotros.astro').includes('data-about-buyable-skus="1"'), 'RC-10a: /nosotros/ debe exponer SKUs comprables');
+    assert.ok(readSiteFile('src/pages/en/about.astro').includes('data-about-buyable-skus="1"'), 'RC-10a: /en/about/ debe exponer SKUs comprables');
+    assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/VerticalStorefrontSection.astro')), false, 'VerticalStorefrontSection eliminado como residuo');
   });
 });

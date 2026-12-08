@@ -10,7 +10,6 @@
  */
 import MetrologyLabCore from '../cores/MetrologyLabCore.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
-import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
@@ -41,10 +40,6 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
       assistantTabLabelEs="Calculadora Marcy / Lab"
       assistantTabLabelEn="Marcy / Lab Calculator"
     >
-      <div slot="products">
-        <VerticalStorefrontSection areaId="control" locale={locale} />
-      </div>
-
       <div slot="assistant">
         <div class="wb-progressive-drawer smat-sim-accordion smat-mb-md" id="met-sim-accordion" role="region" aria-label={isEs ? 'Calculadora metrológica de laboratorio' : 'Metrology lab calculator'}>
           <h3 class="smat-sim-heading-clean">

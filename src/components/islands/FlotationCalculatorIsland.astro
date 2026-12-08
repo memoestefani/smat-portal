@@ -9,7 +9,6 @@
 import FlotationCore from '../cores/FlotationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
-import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 import rolesData from '../../../data/roles.json';
 
@@ -73,10 +72,6 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para celdas y acondicionadores sin obra civil.'
             : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
     >
-      <div slot="products">
-        <VerticalStorefrontSection areaId="flotacion" locale={locale} />
-      </div>
-
       <div slot="assistant" class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
         <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997">
           <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>

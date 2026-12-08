@@ -8,7 +8,6 @@ import PumpingParametricTable from '../PumpingParametricTable.astro';
 import PumpAssemblyReport from '../PumpAssemblyReport.astro';
 import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
-import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
@@ -37,10 +36,6 @@ const showVerticalShell = mode === 'standalone';
       assistantTabLabelEs="Asistente hidráulico"
       assistantTabLabelEn="Hydraulic assistant"
     >
-      <div slot="products">
-        <VerticalStorefrontSection areaId="bombeo" locale={locale} />
-      </div>
-
       <div slot="assistant">
         <PumpingAssistantStratum2 locale={locale} mode={mode} />
       </div>

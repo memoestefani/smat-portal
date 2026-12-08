@@ -10,7 +10,6 @@ import CycloneScreenCore from '../cores/CycloneScreenCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
 import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
-import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { getVerticalCatalogSubset } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -39,10 +38,6 @@ const showVerticalShell = mode === 'standalone';
       assistantTabLabelEs="Calculadora d50c y 3 Vasos"
       assistantTabLabelEn="d50c & 3-Cup Calculator"
     >
-      <div slot="products">
-        <VerticalStorefrontSection areaId="clasificacion" locale={locale} />
-      </div>
-
       <div slot="assistant">
         <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
           <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
