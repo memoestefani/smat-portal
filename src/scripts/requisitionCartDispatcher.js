@@ -15,6 +15,7 @@ import {
 } from './requisitionTrayBus.js';
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import { normalizeCartLineItem, normalizeUnitWeightKg, resolveCatalogMassKg } from './cartLineResolver.js';
+import { emitFunnelTelemetryEvent } from './quoteOutboxDomBinder.js';
 
 const CATALOG_INDEX = (() => {
   const map = new Map();
@@ -92,6 +93,7 @@ export function addToRequisition(rawItem = {}, options = {}) {
   const nextState = addTrayItem(normalized);
   const doc = options.doc || (typeof document !== 'undefined' ? document : null);
   const shouldOpen = options.openDrawer !== false;
+  emitFunnelTelemetryEvent('pdp_add', { doc });
 
   if (doc) {
     if (shouldOpen) {
@@ -151,6 +153,10 @@ export function initRequisitionCartDispatcher(doc = typeof document !== 'undefin
   doc.addEventListener('click', (ev) => {
     const target = /** @type {Element | null} */ (ev.target);
     if (!target || typeof target.closest !== 'function') return;
+    const waAnchor = target.closest('a[href*="wa.me/526183670664"]');
+    if (waAnchor && waAnchor.getAttribute('data-wa-telemetry-bound') !== '1') {
+      emitFunnelTelemetryEvent('whatsapp_click', { doc });
+    }
     const addBtn = target.closest('[data-quick-tray-add]');
     if (!addBtn || addBtn.hasAttribute('disabled')) return;
     if (addBtn.getAttribute('data-pdp-managed-add') === '1') return;

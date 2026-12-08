@@ -7,7 +7,7 @@
 import PumpingParametricTable from '../PumpingParametricTable.astro';
 import PumpAssemblyReport from '../PumpAssemblyReport.astro';
 import PumpingAssistantStratum2 from './PumpingAssistantStratum2.astro';
-import VerticalPageHeader from '../VerticalPageHeader.astro';
+import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import { SMAT_SUPPLY_DOORS } from '../../scripts/i18nDomainLabels.js';
 
@@ -23,25 +23,28 @@ const showVerticalShell = mode === 'standalone';
 
 <div data-island-standalone="pumping" data-island-mode={mode} data-lang={locale}>
   {showVerticalShell && (
-    <VerticalPageHeader
+    <VerticalDepartmentShell
+      areaId="bombeo"
+      locale={locale}
+      productCount={7}
+      sectionId="bombeo-main-section"
       kicker={isEs ? SMAT_SUPPLY_DOORS.door2.badgeEs : SMAT_SUPPLY_DOORS.door2.badgeEn}
       title={isEs ? 'Bombas para Lodos y Refacciones' : 'Slurry Pumps & Spare Parts'}
       subtitle={isEs
         ? 'Partes de desgaste 5-5-4 en Alto Cromo ≥650 HB, hule y poliuretano, más cartuchos de rodamientos.'
         : '5-5-4 wet-end wear parts in High Chrome ≥650 HB, rubber and polyurethane, plus Bearing Assembly cartridges.'}
-      compact={true}
-    />
-  )}
-
-  <PumpingAssistantStratum2 locale={locale} mode={mode} />
-
-  <section class="section smat-bombeo-main" id="bombeo-main-section">
-    <div class="container">
-      {showVerticalShell && (
+      assistantTabLabelEs="Asistente hidráulico"
+      assistantTabLabelEn="Hydraulic assistant"
+    >
+      <div slot="products">
         <VerticalStorefrontSection areaId="bombeo" locale={locale} />
-      )}
+      </div>
 
-      {showVerticalShell && (
+      <div slot="assistant">
+        <PumpingAssistantStratum2 locale={locale} mode={mode} />
+      </div>
+
+      <div slot="extras">
         <details class="wb-progressive-drawer smat-mt-md" id="bombeo-engineering-bundle">
           <summary class="wb-progressive-summary">
             <span>{isEs ? 'Tabla paramétrica (9 series), croquis ANSI 1:1 y guía de armado 5-5-4' : 'Parametric matrix (9 frames), ANSI 1:1 footprint & 5-5-4 assembly guide'}</span>
@@ -58,18 +61,10 @@ const showVerticalShell = mode === 'standalone';
             </div>
           </div>
         </details>
-      )}
-    </div>
-  </section>
+      </div>
+    </VerticalDepartmentShell>
+  )}
 </div>
-
-<script>
-  const hash = typeof window !== 'undefined' ? window.location.hash : '';
-  if (hash === '#como-se-arma-una-bomba' || hash === '#how-a-slurry-pump-is-assembled') {
-    const bundle = document.getElementById('bombeo-engineering-bundle') as HTMLDetailsElement | null;
-    if (bundle) bundle.open = true;
-  }
-</script>
 
 <style>
   @layer components {

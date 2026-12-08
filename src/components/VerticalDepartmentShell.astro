@@ -1,0 +1,260 @@
+---
+/**
+ * VerticalDepartmentShell.astro — V31 Compra-First Department Shell (D08-C+ / ARB-SMAT-96)
+ * Adaptive by catalog size N_area:
+ *  - N_area >= 2: products grid visible above-the-fold (scrollY = 0) + Harel XOR tab to Assistant
+ *  - N_area === 1: 2-column Split-Hero (standard vertical SKU card + live assistant side-by-side)
+ */
+interface Props {
+  areaId: 'bombeo' | 'clasificacion' | 'filtracion' | 'flotacion' | 'control';
+  locale?: 'es' | 'en';
+  kicker: string;
+  title: string;
+  subtitle: string;
+  productCount: number;
+  sectionId?: string;
+  assistantTabLabelEs?: string;
+  assistantTabLabelEn?: string;
+}
+
+const {
+  areaId,
+  locale = 'es',
+  kicker,
+  title,
+  subtitle,
+  productCount,
+  sectionId = `${areaId}-main-section`,
+  assistantTabLabelEs = 'Asistente técnico',
+  assistantTabLabelEn = 'Engineering assistant',
+} = Astro.props;
+
+const isEs = locale === 'es';
+const isSingleProduct = Number(productCount) === 1;
+const productsLabel = isEs ? `Productos (${productCount})` : `Products (${productCount})`;
+const assistantLabel = isEs ? assistantTabLabelEs : assistantTabLabelEn;
+const tablistLabel = isEs ? `Vista de departamento ${title}` : `${title} department view`;
+---
+
+<section class="page-hero smat-vertical-hero smat-compact-hero">
+  <div class="container">
+    <div class="smat-vheader-row">
+      <span class="badge badge-copper smat-vheader-badge">{kicker}</span>
+      <h1 class="smat-vheader-title">{title}</h1>
+      <p class="smat-hero-sub smat-vheader-sub">{subtitle}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section smat-dept-main" id={sectionId}>
+  <div class="container">
+    {isSingleProduct ? (
+      <div class="smat-dept-split-hero" data-dept-shell={areaId} data-dept-mode="split-hero">
+        <div class="smat-dept-split-products">
+          <slot name="products" />
+        </div>
+        <div class="smat-dept-split-assistant">
+          <slot name="assistant" />
+        </div>
+      </div>
+    ) : (
+      <div class="smat-dept-tabs-shell" data-dept-shell={areaId} data-dept-mode="tabs">
+        <div class="smat-dept-tablist" role="tablist" aria-label={tablistLabel}>
+          <button
+            type="button"
+            id={`dept-tab-products-${areaId}`}
+            role="tab"
+            aria-selected="true"
+            aria-controls={`dept-panel-products-${areaId}`}
+            class="smat-dept-tab is-active"
+            data-dept-tab="products"
+          >
+            {productsLabel}
+          </button>
+          <button
+            type="button"
+            id={`dept-tab-assistant-${areaId}`}
+            role="tab"
+            aria-selected="false"
+            aria-controls={`dept-panel-assistant-${areaId}`}
+            class="smat-dept-tab"
+            data-dept-tab="assistant"
+          >
+            {assistantLabel}
+          </button>
+        </div>
+
+        <div
+          id={`dept-panel-products-${areaId}`}
+          role="tabpanel"
+          aria-labelledby={`dept-tab-products-${areaId}`}
+          class="smat-dept-panel"
+          data-dept-panel="products"
+          data-dept-panel-active="1"
+        >
+          <slot name="products" />
+        </div>
+
+        <div
+          id={`dept-panel-assistant-${areaId}`}
+          role="tabpanel"
+          aria-labelledby={`dept-tab-assistant-${areaId}`}
+          class="smat-dept-panel"
+          data-dept-panel="assistant"
+          data-dept-panel-active="0"
+        >
+          <slot name="assistant" />
+        </div>
+      </div>
+    )}
+
+    {Astro.slots.has('extras') && (
+      <div class="smat-dept-extras smat-mt-md">
+        <slot name="extras" />
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  function initVerticalDepartmentShells() {
+    const shells = Array.from(document.querySelectorAll('[data-dept-shell]')) as HTMLElement[];
+    if (!shells.length) return;
+
+    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    const rawTab = (params?.get('tab') || '').toLowerCase();
+    const wantsAssistant =
+      ['assistant', 'asistente', 'hydraulics', 'tribology', 'seals', 'assembly', 'calculator'].includes(rawTab) ||
+      Boolean(params?.get('variant')) ||
+      (typeof window !== 'undefined' && window.location.hash === '#bombeo-asistente');
+
+    shells.forEach((shell) => {
+      if (shell.dataset.deptBound === '1') return;
+      shell.dataset.deptBound = '1';
+
+      if (shell.getAttribute('data-dept-mode') === 'tabs') {
+        const tabs = Array.from(shell.querySelectorAll('[data-dept-tab]')) as HTMLButtonElement[];
+        const panels = Array.from(shell.querySelectorAll('[data-dept-panel]')) as HTMLElement[];
+        const activate = (target: 'products' | 'assistant') => {
+          tabs.forEach((btn) => {
+            const isMatch = btn.getAttribute('data-dept-tab') === target;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          });
+          panels.forEach((panel) => {
+            const isMatch = panel.getAttribute('data-dept-panel') === target;
+            panel.setAttribute('data-dept-panel-active', isMatch ? '1' : '0');
+          });
+        };
+
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-dept-tab') === 'assistant' ? 'assistant' : 'products';
+            activate(target);
+          });
+        });
+
+        if (wantsAssistant) activate('assistant');
+      }
+    });
+
+    const hash = typeof window !== 'undefined' ? window.location.hash : '';
+    if (hash === '#como-se-arma-una-bomba' || hash === '#how-a-slurry-pump-is-assembled') {
+      const bundle = document.getElementById('bombeo-engineering-bundle') as HTMLDetailsElement | null;
+      if (bundle) {
+        bundle.open = true;
+        bundle.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  initVerticalDepartmentShells();
+  document.addEventListener('astro:page-load', initVerticalDepartmentShells);
+</script>
+
+<style>
+  @layer components {
+    .smat-vheader-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      max-width: 60rem;
+    }
+    .smat-vheader-badge {
+      width: fit-content;
+      max-width: 100%;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      letter-spacing: 0.05em;
+      text-wrap: balance;
+    }
+    .smat-vheader-title {
+      margin: 0;
+      color: #0f172a;
+      line-height: 1.15;
+      overflow-wrap: break-word;
+      text-wrap: balance;
+    }
+    .smat-vheader-sub {
+      margin: 0;
+      color: #334155;
+      max-width: 56rem;
+    }
+    .smat-dept-main {
+      padding-top: 0.9rem;
+      padding-bottom: 2.5rem;
+    }
+    .smat-dept-tablist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding: 0.35rem;
+      margin-bottom: 1rem;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 560px;
+      box-sizing: border-box;
+    }
+    .smat-dept-tab {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0.45rem 0.6rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #0f172a;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .smat-dept-tab.is-active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .smat-dept-panel[data-dept-panel-active="0"] {
+      display: none;
+    }
+    .smat-dept-split-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (min-width: 960px) {
+      .smat-dept-split-hero {
+        grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+        gap: 1.35rem;
+      }
+    }
+    .smat-dept-split-products,
+    .smat-dept-split-assistant {
+      min-width: 0;
+    }
+  }
+</style>

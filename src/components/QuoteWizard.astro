@@ -76,30 +76,6 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           </a>
         </div>
 
-        <form id="qw-stage1-omnibox-form" role="search" class="qw-stage1-omnibox-form" data-private-hide="1">
-          <label for="qw-stage1-omnibox-input" class="qw-stage1-omnibox-label">
-            {isEs ? 'Buscar parte OEM, medida o SKU SMAT:' : 'Search OEM part number, size or SMAT SKU:'}
-          </label>
-          <input
-            type="search"
-            id="qw-stage1-omnibox-input"
-            class="wb-input qw-stage1-omnibox-input"
-            autocomplete="off"
-            placeholder={isEs ? 'Ej. E4147, C2140, 6x4, R55, A05...' : 'e.g. E4147, C2140, 6x4, R55, A05...'}
-            aria-controls="qw-stage1-omnibox-results"
-          />
-          <ul id="qw-stage1-omnibox-results" class="qw-stage1-omnibox-results home-omnibox-results" role="listbox" hidden></ul>
-        </form>
-
-        <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
-          <span class="qw-empty-state-hint">
-            {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
-          </span>
-          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
-            {isEs ? 'Explorar catálogo (23 familias) →' : 'Browse catalog (23 families) →'}
-          </a>
-        </div>
-
         <div id="qw-mobile-compact-toggle-wrap" class="qw-mobile-compact-wrap hidden" data-private-hide="1" hidden>
           <button type="button" id="qw-mobile-summary-toggle" class="btn btn-outline qw-mobile-summary-btn" aria-expanded="false">
             {isEs ? 'Ver partidas (3+)' : 'Show items (3+)'}
@@ -112,6 +88,35 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
             <button type="button" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</button>
           </div>
           <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
+        </div>
+
+        <details id="qw-stage1-omnibox-drawer" class="wb-progressive-drawer qw-omnibox-drawer" data-private-hide="1">
+          <summary class="wb-progressive-summary">
+            <span>{isEs ? '+ Buscar y agregar por código OEM, medida o SKU SMAT ▾' : '+ Search & add by OEM part number, size or SMAT SKU ▾'}</span>
+          </summary>
+          <form id="qw-stage1-omnibox-form" role="search" class="qw-stage1-omnibox-form">
+            <label for="qw-stage1-omnibox-input" class="qw-stage1-omnibox-label">
+              {isEs ? 'Buscar parte OEM, medida o SKU SMAT:' : 'Search OEM part number, size or SMAT SKU:'}
+            </label>
+            <input
+              type="search"
+              id="qw-stage1-omnibox-input"
+              class="wb-input qw-stage1-omnibox-input"
+              autocomplete="off"
+              placeholder={isEs ? 'Ej. E4147, C2140, 6x4, R55, A05...' : 'e.g. E4147, C2140, 6x4, R55, A05...'}
+              aria-controls="qw-stage1-omnibox-results"
+            />
+            <ul id="qw-stage1-omnibox-results" class="qw-stage1-omnibox-results home-omnibox-results" role="listbox" hidden></ul>
+          </form>
+        </details>
+
+        <div id="qw-empty-state-card" class="qw-empty-state-card" data-private-hide="1">
+          <span class="qw-empty-state-hint">
+            {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
+          </span>
+          <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
+            {isEs ? 'Explorar catálogo (23 familias) →' : 'Browse catalog (23 families) →'}
+          </a>
         </div>
 
         <QuotePrivateListPanel lang={lang} />
@@ -247,21 +252,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           </label>
         </div>
 
-      </section>
-
-      <section class="control-card contact-card-priority" id="stage-3" data-stage="stage-3" data-wb-step-panel="3" data-domain-root="erpExport">
-        <div class="control-card-header">
-          <span class="step-num">03</span>
-          <h2>{isEs ? 'Despacho Directo a Ingeniería Durango y Exportación SAP' : 'Durango Engineering Dispatch & SAP Export'}</h2>
-        </div>
-
         <input type="text" name="website" id="wb-website" tabindex="-1" autocomplete="off" class="wb-honeypot-field" aria-hidden="true" />
         <div id="qw-form-validation-msg" class="qw-form-validation-msg hidden" role="alert" aria-live="assertive" hidden></div>
-        <p class="qw-step3-helper">
-          {isEs
-            ? 'Confirma tu solicitud con el botón principal del panel "Tu Solicitud de Cotización" para generar tu acuse formal y envío directo a Durango.'
-            : 'Confirm your request using the primary button in the "Your Quote Summary" panel to generate your formal receipt and direct Durango dispatch.'}
-        </p>
       </section>
       </form>
       </div>
@@ -321,11 +313,21 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
     .qw-banner-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
-    .qw-stage1-omnibox-form { position: relative; margin-bottom: 0.75rem; }
+    .qw-omnibox-drawer { margin-bottom: 0.75rem; }
+    .qw-stage1-omnibox-form { position: relative; margin: 0.45rem 0 0.25rem; }
     .qw-stage1-omnibox-label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem; }
     .qw-stage1-omnibox-input { width: 100%; min-height: 48px; }
     .qw-stage1-omnibox-results { margin-top: 0.35rem; }
-    .qw-step3-helper { margin: 0; font-size: 0.84rem; line-height: 1.45; color: #334155; }
+    :global(.smat-qtray-items-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+    :global(.smat-qtray-item-row) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 0.55rem 0.65rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; min-width: 0; }
+    :global(.smat-qtray-item-top) { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: start; gap: 0.5rem; min-width: 0; }
+    :global(.smat-cart-line-info) { min-width: 0; }
+    :global(.smat-qtray-item-bottom) { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; min-width: 0; }
+    :global(.smat-qtray-item-name) { font-size: 0.82rem; font-weight: 700; color: #0f172a; line-height: 1.3; overflow-wrap: anywhere; }
+    :global(.smat-qtray-item-variant) { font-size: 0.74rem; font-weight: 600; color: #334155; overflow-wrap: anywhere; }
+    :global(.smat-qtray-item-controls) { display: inline-grid; grid-template-columns: 48px minmax(2rem, auto) 48px; align-items: center; justify-items: center; gap: 0.25rem; }
+    :global(.smat-qtray-qty-btn) { min-width: 48px; min-height: 48px; padding: 0.25rem 0.5rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+    :global(.smat-qtray-remove-btn) { color: #9f1239; font-size: 1rem; }
     .req-tray-card { border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; padding: 0.75rem; margin-bottom: 0.9rem; }
     .req-tray-card.hidden { display: none; }
     .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }

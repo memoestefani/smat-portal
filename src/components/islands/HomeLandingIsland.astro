@@ -4,7 +4,7 @@
  * Cowan <= 4 bloques focales: Hero foto real + Omnibox FNV-1a 1-línea + CTA.
  */
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
-import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../../scripts/i18nDomainLabels.js';
+import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../../scripts/commercialSurfaceContract.js';
 import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -73,7 +73,7 @@ const warrantyCards = isEs
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
           {isEs ? `Explorar catálogo (${visibilityCounts.publicCount}) →` : `Browse catalog (${visibilityCounts.publicCount}) →`}
         </a>
-        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline btn-lg smat-tap-btn">
+        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-home-paste-link">
           {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
         </a>
       </div>
@@ -82,10 +82,10 @@ const warrantyCards = isEs
         {homeAreas.map((area) => (
           <a
             href={isEs ? area.stationEs : area.stationEn}
-            class="smat-home-area-chip smat-tap-btn"
+            class="smat-home-area-chip"
             data-home-area-chip={area.key}
           >
-            <span>{getCanonicalPlantAreaLabel(area.key, lang)}</span>
+            <span>{getCanonicalPlantAreaLabel(area.key, lang, true)}</span>
             <span class="smat-home-area-chip-count font-mono-tech">{visibilityCounts.byBucket[area.key] || 0}</span>
           </a>
         ))}
@@ -157,9 +157,10 @@ const warrantyCards = isEs
     .smat-home-hero-media { display: grid; gap: 0.4rem; }
     .smat-home-hero-main-fig { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; aspect-ratio: 16 / 10; max-height: 220px; width: 100%; }
     .smat-home-hero-main-fig img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
-    .smat-home-area-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
-    .smat-home-area-chip { display: inline-flex; align-items: center; gap: 0.35rem; height: 48px; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0.28rem 0.68rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .smat-home-paste-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0.25rem 0.45rem; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; text-decoration: underline; text-underline-offset: 3px; }
+    .smat-home-area-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
+    .smat-home-area-chip { display: inline-flex; align-items: center; gap: 0.32rem; height: 48px; min-height: 48px; min-width: 48px; box-sizing: border-box; padding: 0.25rem 0.62rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .smat-home-area-chip:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-home-area-chip-count { font-size: 0.7rem; color: #7c2d12; background: #fff7ed; border-radius: 9999px; padding: 0.08rem 0.38rem; }
     .btn-lg { min-height: 48px; padding: 0.5rem 1rem; font-size: 0.86rem; }
@@ -199,7 +200,7 @@ const warrantyCards = isEs
       .hero-badge-pill, .showcase-header .section-eyebrow { display: none; }
       .smat-home-lead { font-size: 0.8rem; line-height: 1.25; }
       .hero-home h1 { font-size: 1.06rem; line-height: 1.12; }
-      .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: clamp(180px, 46vw, 195px); min-height: 180px; max-height: 195px; aspect-ratio: 16 / 10; }
+      .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: 118px; min-height: 112px; max-height: 132px; aspect-ratio: 16 / 9; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
       .hero-actions .btn-lg { min-height: 48px; padding: 0.32rem 0.65rem; font-size: 0.78rem; }
       .smat-home-area-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.35rem; scrollbar-width: none; padding-bottom: 0.15rem; margin-top: 0.15rem; }

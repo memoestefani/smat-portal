@@ -78,45 +78,48 @@ export function renderCartLineItems(container, items = [], options = {}) {
       const weightLabel = hasMass
         ? `${item.unitWeightKg} kg c/u`
         : (isEs ? 'Peso a confirmar' : 'Weight TBD');
-      const specMeta = [sizeStr, matStr, weightLabel].filter(Boolean).join(' · ');
+      const specMeta = [sku, sizeStr, matStr, weightLabel].filter(Boolean).join(' · ');
       const regimeTag = formatAvailabilityBadgeHuman(item.supplyRegime || item.stockRegime, lang).label;
       const qty = Math.max(1, Number(item.qty || 1));
 
       return `
         <li class="smat-qtray-item-row" data-checkout-item-row="1" data-qtray-line-key="${esc(lineKey)}">
-          ${buildLineThumbHtml(sku, title)}
-          <div class="smat-cart-line-info">
-            <div class="smat-qtray-item-code">${esc(sku)} × ${qty}</div>
-            <div class="smat-qtray-item-name">${esc(title)}</div>
-            <div class="smat-qtray-item-variant">${esc(specMeta)}</div>
-            <div class="smat-qtray-priority">${esc(regimeTag)}</div>
-          </div>
-          <div class="smat-qtray-item-controls">
-            <button
-              type="button"
-              data-tray-qty-delta="-1"
-              data-qtray-qty-delta="-1"
-              data-tray-item-id="${esc(lineKey)}"
-              data-qtray-current-qty="${qty}"
-              class="smat-qtray-qty-btn"
-              aria-label="${isEs ? 'Disminuir cantidad' : 'Decrease quantity'}"
-            >−</button>
-            <span class="smat-cart-qty-readout" aria-live="polite">${qty}</span>
-            <button
-              type="button"
-              data-tray-qty-delta="1"
-              data-qtray-qty-delta="1"
-              data-tray-item-id="${esc(lineKey)}"
-              data-qtray-current-qty="${qty}"
-              class="smat-qtray-qty-btn"
-              aria-label="${isEs ? 'Aumentar cantidad' : 'Increase quantity'}"
-            >+</button>
+          <div class="smat-qtray-item-top">
+            ${buildLineThumbHtml(sku, title)}
+            <div class="smat-cart-line-info">
+              <div class="smat-qtray-item-name">${esc(title)}</div>
+              <div class="smat-qtray-item-variant">${esc(specMeta)}</div>
+            </div>
             <button
               type="button"
               data-qtray-remove="${esc(lineKey)}"
               class="smat-qtray-remove-btn smat-qtray-qty-btn"
               aria-label="${isEs ? 'Eliminar partida' : 'Remove item'}"
             >×</button>
+          </div>
+          <div class="smat-qtray-item-bottom">
+            <div class="smat-qtray-item-controls">
+              <button
+                type="button"
+                data-tray-qty-delta="-1"
+                data-qtray-qty-delta="-1"
+                data-tray-item-id="${esc(lineKey)}"
+                data-qtray-current-qty="${qty}"
+                class="smat-qtray-qty-btn"
+                aria-label="${isEs ? 'Disminuir cantidad' : 'Decrease quantity'}"
+              >−</button>
+              <span class="smat-cart-qty-readout" aria-live="polite">${qty}</span>
+              <button
+                type="button"
+                data-tray-qty-delta="1"
+                data-qtray-qty-delta="1"
+                data-tray-item-id="${esc(lineKey)}"
+                data-qtray-current-qty="${qty}"
+                class="smat-qtray-qty-btn"
+                aria-label="${isEs ? 'Aumentar cantidad' : 'Increase quantity'}"
+              >+</button>
+            </div>
+            <div class="smat-qtray-priority">${esc(regimeTag)}</div>
           </div>
         </li>`;
     })

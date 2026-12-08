@@ -1501,4 +1501,26 @@
       margin-bottom: 0.45rem;
     }
   }
+
+  /* SLICE-V31-A14: Tokens unificados <InstrumentShell> + Split-Hero vertical */
+  .smat-instrument-shell,
+  .cyc-sim-card,
+  .flotation-5zone-box,
+  .filtration-5family-box,
+  .metrology-calc-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  .smat-instrument-shell .smat-buy-cta,
+  .smat-dept-split-assistant .smat-buy-cta {
+    min-height: 48px;
+  }
+
+  .smat-dept-tablist .smat-dept-tab {
+    min-height: 48px;
+    min-width: 48px;
+  }
 }

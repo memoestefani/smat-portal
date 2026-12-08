@@ -8,7 +8,7 @@
  */
 import FlotationCore from '../cores/FlotationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
-import VerticalPageHeader from '../VerticalPageHeader.astro';
+import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import rolesData from '../../../data/roles.json';
 
@@ -51,7 +51,11 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
 {showVerticalShell && (
   <div class="flot-standalone-wrap" data-island-standalone="flotation">
-    <VerticalPageHeader
+    <VerticalDepartmentShell
+      areaId="flotacion"
+      locale={locale}
+      productCount={1}
+      sectionId="flotacion-main-section"
       kicker={variant === 'mechanisms'
         ? (isEs ? 'REFACCIONES DE FLOTACIÓN • POLIURETANO Y HULE' : 'FLOTATION WEAR PARTS • POLYURETHANE & RUBBER')
         : variant === 'cells'
@@ -67,20 +71,20 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
         : (isEs
             ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para celdas y acondicionadores sin obra civil.'
             : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
-      compact={true}
-    />
+    >
+      <div slot="products">
+        <VerticalStorefrontSection areaId="flotacion" locale={locale} />
+      </div>
 
-    <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="flotacion-main-section">
-      <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
-          <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997" data-stratum-1-instrument>
-            <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>
-              <div class="wb-progressive-summary">
-                <span>{isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople 1:1)' : 'Technical Flotation Calculator (Air Dispersion Jg & 1:1 Drop-In Fit)'}</span>
-              </div>
-              <div class="smat-dual-entry-visual smat-mt-sm">
-                <img src="/images/productos/mecanismo-suspendido-flotacion-18sp.webp" alt={isEs ? 'Mecanismo suspendido de flotación #18 SP / #24 / #30' : 'Suspended flotation mechanism #18 SP / #24 / #30'} width="240" height="160" loading="eager" decoding="async" class="smat-dual-entry-photo" />
-                <div class="smat-dual-entry-body">
+      <div slot="assistant" class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
+        <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997">
+          <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>
+            <div class="wb-progressive-summary">
+              <span>{isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople 1:1)' : 'Technical Flotation Calculator (Air Dispersion Jg & 1:1 Drop-In Fit)'}</span>
+            </div>
+            <div class="smat-dual-entry-visual smat-mt-sm">
+              <img src="/images/productos/mecanismo-suspendido-flotacion-18sp.webp" alt={isEs ? 'Mecanismo suspendido de flotación #18 SP / #24 / #30' : 'Suspended flotation mechanism #18 SP / #24 / #30'} width="240" height="160" loading="eager" decoding="async" class="smat-dual-entry-photo" />
+              <div class="smat-dual-entry-body">
             {variant === 'hub' ? (
               <FlotationCore locale={locale} variant={variant} showVerticalActions={true} panelClass="flot-core-standalone" />
             ) : (
@@ -127,7 +131,10 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
               </div>
             </div>
           </div>
-          </div>
+        </div>
+      </div>
+
+      <div slot="extras">
 
           <details class="wb-progressive-drawer smat-mb-md" id="flot-diagram-drawer">
             <summary class="wb-progressive-summary">
@@ -283,10 +290,8 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
               </details>
             </>
           )}
-        </div>
-        <VerticalStorefrontSection areaId="flotacion" locale={locale} />
       </div>
-    </section>
+    </VerticalDepartmentShell>
 
     {variant === 'hub' && (
       <section class="section circuit-nav-band">

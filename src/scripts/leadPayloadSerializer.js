@@ -274,3 +274,62 @@ export function buildLeadWebhookPayload(d = {}, channelOrigin = 'web_quote_wizar
     website: honeypotVal
   };
 }
+
+/**
+ * Serializador puro único para enlace WhatsApp con Folio, partidas/masa y banda logística (`SLICE-V31-A08`).
+ * @param {Record<string, any>} [opts={}]
+ * @returns {string}
+ */
+export function buildStructuredWhatsAppOrderUrl(opts = {}) {
+  const isEn = String(opts.lang || 'es').toLowerCase() === 'en';
+  const folio = String(opts.folio || '').trim() || 'SMAT-2026-RFQ';
+  const items = Array.isArray(opts.items) ? opts.items : [];
+  const priv = Array.isArray(opts.privatePartList) ? opts.privatePartList.map((x) => String(x || '').trim()).filter(Boolean) : [];
+  const contact = opts.contact || {};
+  const company = String(opts.company || contact.company || '').trim();
+  const requester = String(opts.name || contact.name || '').trim();
+  const miningGroup = String(opts.miningGroup ?? opts.mining_group ?? '').trim();
+  const miningUnit = String(opts.miningUnit ?? opts.mining_unit ?? '').trim();
+  const lane = String(opts.lane || '').trim();
+  const intent = String(opts.intent || '').trim();
+  const destination = String(opts.destination || contact.destination || '').trim();
+  const details = String(opts.details || contact.details || '').trim();
+  const freightBand = String(opts.freightBand || '').trim();
+  const totalMassKg = opts.totalMassKg !== null && opts.totalMassKg !== undefined && Number(opts.totalMassKg) > 0
+    ? Number(opts.totalMassKg)
+    : null;
+
+  const itemLines = items.map((it) => {
+    const sku = String(it?.skuId || it?.id || 'SMAT-SKU').trim().toUpperCase();
+    const dims = [String(it?.size || '').trim(), String(it?.material || '').trim()].filter(Boolean).join(' ');
+    const qty = Math.max(1, Math.round(Number(it?.qty) || 1));
+    const hasMass = it?.unitWeightKg !== null && it?.unitWeightKg !== undefined && Number(it?.unitWeightKg) > 0;
+    const wt = hasMass ? `${it.unitWeightKg} kg` : (isEn ? 'wt TBD' : 'peso x conf.');
+    return `${sku}${dims ? ` (${dims})` : ''} x${qty} [${wt}]`;
+  });
+
+  const header = isEn ? '[SMAT-DGO B2B RFQ]' : '[SMAT-DGO COTIZACION B2B]';
+  const siteInfo = [miningGroup, miningUnit].filter(Boolean).join(' / ');
+  const massBandLabel = freightBand
+    ? (totalMassKg ? `${totalMassKg} kg · ${freightBand}` : freightBand)
+    : (totalMassKg ? `${totalMassKg} kg` : '');
+
+  const parts = [
+    header,
+    `Folio: ${folio}`,
+    lane ? `${isEn ? 'Lane' : 'Modalidad'}: ${lane}` : '',
+    intent ? `${isEn ? 'Type' : 'Tipo'}: ${intent}` : '',
+    company ? `${isEn ? 'Company/Mine' : 'Empresa/Mina'}: ${company}` : '',
+    siteInfo ? `${isEn ? 'Site' : 'Unidad'}: ${siteInfo}` : '',
+    requester ? `${isEn ? 'Requester' : 'Solicitante'}: ${requester}` : '',
+    destination ? `${isEn ? 'Delivery' : 'Entrega'}: ${destination}` : '',
+    itemLines.length ? `${isEn ? 'Items' : 'Partidas'}: ${itemLines.join('; ')}` : '',
+    massBandLabel ? `${isEn ? 'Mass/Freight' : 'Masa/Flete'}: ${massBandLabel}` : '',
+    priv.length ? `${isEn ? 'Private list' : 'Lista privada'}: ${priv.join(' | ')}` : '',
+    opts.g5AdvanceConfirmed ? (isEn ? '50%/50% confirmed' : '50%/50% confirmado') : '',
+    opts.coreReturnEnabled ? (isEn ? 'GGG40 Core exchange included' : 'Casco GGG40 incluido') : '',
+    details ? `${isEn ? 'Notes/Tag' : 'Notas/Tag'}: ${details}` : '',
+  ].filter(Boolean);
+
+  return `https://wa.me/526183670664?text=${encodeURIComponent(parts.join(' | '))}`;
+}

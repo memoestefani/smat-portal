@@ -273,7 +273,6 @@ export function initQuoteWizardController() {
     toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery && items.length === 0 && !isPrivateQuery);
     if (laneSelectEl) laneSelectEl.value = view.selectedLane;
     toggleEl(document.getElementById('stage-specs-contact'), true);
-    toggleEl(document.getElementById('stage-3'), true);
     toggleEl(document.getElementById('qw-dossier-disclosure'), true);
     toggleEl(document.getElementById('wb-fab-advance-wrap'), Array.isArray(items) && items.some((it) => isMadeToOrderRegime(it)));
     const massText = formatMassFreightStatusText(items, { isEs, mode: 'checkout' });

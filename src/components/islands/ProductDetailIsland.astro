@@ -6,6 +6,7 @@ import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import { getQuickProductBySlugOrAlias } from '../../scripts/quickProductsCatalog.js';
 import { getMaterialDescriptor } from '../../scripts/variantConstraintEngine.js';
 import { DURANGO_FREIGHT_CORRIDORS } from '../../scripts/emergencySpareHelper.js';
+import { SMAT_PLANT_AREAS_CANONICAL } from '../../scripts/commercialSurfaceContract.js';
 import { buildProductFaqPairs } from '../../scripts/seoStructuredData.js';
 import '../../styles/pdp-gallery-lightbox.css';
 import '../../styles/specSheetPrint.css';
@@ -38,14 +39,15 @@ const triplet = sku.geometric_triplet_mm || {
   label_en: 'A: Bore ID 100 mm | B: Outer OD 400 mm | C: Thickness 80 mm',
 };
 
-const verticalAreaMap: Record<string, { es: string; en: string; hrefEs: string; hrefEn: string }> = {
-  bombeo: { es: 'Bombas y Repuestos', en: 'Pumping & Spares', hrefEs: '/bombeo/', hrefEn: '/en/pumping/' },
-  clasificacion: { es: 'Trituración, Molienda y Clasificación', en: 'Crushing, Grinding & Classification', hrefEs: '/clasificacion/', hrefEn: '/en/classification/' },
-  flotacion: { es: 'Flotación', en: 'Flotation', hrefEs: '/flotacion/', hrefEn: '/en/flotation/' },
-  filtracion: { es: 'Espesamiento y Filtración', en: 'Thickening & Filtration', hrefEs: '/filtracion/', hrefEn: '/en/filtration/' },
-  control: { es: 'Laboratorio y Control', en: 'Lab & Control', hrefEs: '/control-de-procesos/', hrefEn: '/en/process-control/' },
+const areaCanonical = SMAT_PLANT_AREAS_CANONICAL.find((a) => a.key === String(sku.vertical || 'bombeo').toLowerCase()) || SMAT_PLANT_AREAS_CANONICAL[0];
+const areaMeta = {
+  es: areaCanonical.labelEs,
+  en: areaCanonical.labelEn,
+  hrefEs: areaCanonical.stationEs,
+  hrefEn: areaCanonical.stationEn,
 };
-const areaMeta = verticalAreaMap[sku.vertical] || verticalAreaMap.bombeo;
+const isPumpSku = String(sku.vertical || '') === 'bombeo' || String(sku.id || '').startsWith('SMAT-PUMP-');
+const pumpBundleHref = isEs ? '/bombeo/#como-se-arma-una-bomba' : '/en/pumping/#how-a-slurry-pump-is-assembled';
 
 const telLabelsMap: Record<string, { sg: string; d50: string; life: string }> = {
   control: {
@@ -244,6 +246,15 @@ const pdpSpecPayload = {
     <div class="smat-slug-below-lead">
       <h2 class="smat-slug-section-kicker">{isEs ? 'Descripción Operativa y Aplicación en Planta' : 'Operational Summary & Mill Application'}</h2>
       <p>{summary}</p>
+      {isPumpSku && (
+        <p class="smat-slug-pump-guide-link">
+          <a href={pumpBundleHref} class="smat-slug-nav-link">
+            {isEs
+              ? 'Ver tabla de 9 series (1.5x1" a 14x12") y guía de armado 5-5-4 →'
+              : 'View 9-frame table (1.5x1" to 14x12") & 5-5-4 assembly guide →'}
+          </a>
+        </p>
+      )}
     </div>
 
     <section class="smat-slug-validation-card">

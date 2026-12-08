@@ -21,7 +21,7 @@ const passport = buildSmatVendorPassportPayload();
         <span class="badge badge-copper">EXPEDIENTE DE ALTA RÁPIDA EN COMPRAS MINERAS · SAT CFDI 4.0</span>
         <h1 class="compliance-title">Pasaporte de Cumplimiento y Alta de Proveedor B2B (SAT CFDI 4.0)</h1>
         <p class="compliance-lead">
-          Agiliza tu alta de proveedor en SAP Ariba, Coupa u Oracle. Descarga aquí nuestra tarjeta vCard (<code>.vcf</code>) o copia los datos fiscales SAT CFDI 4.0, códigos UNSPSC y respaldo ASTM A532.
+          Completa tu alta de proveedor en SAP Ariba, Coupa u Oracle. Descarga nuestra tarjeta de contacto (<code>.vcf</code>) o copia la ficha fiscal SAT CFDI 4.0.
         </p>
       </div>
 
@@ -33,20 +33,20 @@ const passport = buildSmatVendorPassportPayload();
             <p class="compliance-hub">{passport.industrialHub}</p>
           </div>
           <div class="compliance-actions">
-            <button type="button" id="btn-download-vendor-vcf" class="btn btn-primary">
+            <button type="button" id="btn-download-vendor-vcf" class="btn btn-primary smat-tap-btn">
               Descargar Contacto Corporativo (.vcf)
             </button>
-            <button type="button" id="btn-copy-vendor-json" class="btn btn-outline">
-              Copiar JSON ERP (SAP / Coupa)
+            <button type="button" id="btn-copy-vendor-json" class="btn btn-outline smat-tap-btn">
+              Copiar JSON ERP
             </button>
-            <a href="/garantia/" class="btn btn-outline">Ver Pacto de Garantía →</a>
-            <a href="/catalogo/" class="btn btn-outline">Catálogo en Línea →</a>
+            <a href="/garantia/" class="compliance-text-link smat-tap-btn">Ver Garantía →</a>
+            <a href="/catalogo/" class="compliance-text-link smat-tap-btn">Ver Catálogo →</a>
           </div>
         </div>
 
         <div class="compliance-erp-strip smat-mt-sm">
-          <h3>Alta Directa de Proveedor en SAP Ariba, Coupa y Oracle</h3>
-          <p>Expediente fiscal mexicano activo con emisión SAT CFDI 4.0 (MXN/USD), códigos UNSPSC verificados y entrega EXW/DAP Durango.</p>
+          <h3>Alta Directa en SAP Ariba, Coupa y Oracle</h3>
+          <p>Empresa mexicana activa con facturación SAT CFDI 4.0 (MXN/USD), claves UNSPSC y entrega EXW o DAP Durango.</p>
         </div>
 
         <div class="compliance-grid">
@@ -155,7 +155,8 @@ const passport = buildSmatVendorPassportPayload();
   .compliance-tag { display: inline-block; font-family: var(--smat-font-mono); font-size: 0.72rem; font-weight: 700; color: var(--smat-solar-accent, #7c2d12); background: #fff7ed; border: 1px solid #92400e; padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.45rem; }
   .compliance-card-top h2 { margin: 0 0 0.35rem; font-size: 1.45rem; color: #0f172a; }
   .compliance-hub { margin: 0; font-size: 0.9rem; color: #334155; }
-  .compliance-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+  .compliance-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: center; }
+  .compliance-text-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0.25rem 0.5rem; font-size: 0.86rem; font-weight: 700; color: #0c4a6e; text-decoration: underline; text-underline-offset: 2px; }
   .compliance-yard-figure { margin: 1.25rem 0 0; border-radius: 10px; overflow: hidden; border: 1px solid #cbd5e1; background: #f8fafc; max-width: 560px; }
   .compliance-yard-figure img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
   .compliance-yard-figure figcaption { padding: 0.5rem 0.85rem; font-size: 0.78rem; color: #334155; font-weight: 600; }

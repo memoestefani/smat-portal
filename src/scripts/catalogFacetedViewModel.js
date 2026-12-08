@@ -176,6 +176,37 @@ export const CATALOG_MATERIAL_FILTERS = Object.freeze([
   { id: 'PP', es: 'Polipropileno / Filtro (PP)', en: 'Polypropylene / Filter (PP)' },
 ]);
 
+export const CATALOG_SERIES_FILTERS = Object.freeze([
+  { id: 'all', es: 'Serie: Todas', en: 'Frame / Size: All' },
+  { id: '3x2', es: 'Serie 3x2"', en: 'Frame 3x2"' },
+  { id: '4x3', es: 'Serie 4x3"', en: 'Frame 4x3"' },
+  { id: '6x4', es: 'Serie 6x4"', en: 'Frame 6x4"' },
+  { id: '8x6', es: 'Serie 8x6"', en: 'Frame 8x6"' },
+  { id: '10x8', es: 'Serie 10x8"', en: 'Frame 10x8"' },
+  { id: 'D6-D20', es: 'Hidrociclones D6–D20', en: 'Hydrocyclones D6–D20' },
+  { id: '50-300ft', es: 'Flotación 50–300 ft³', en: 'Flotation 50–300 ft³' },
+  { id: '800-1500mm', es: 'Placas 800–1500 mm', en: 'Plates 800–1500 mm' },
+]);
+
+/**
+ * Empareja filtro rápido `?serie=` contra las tallas/series declaradas por el SKU.
+ * @param {string | string[]} [seriesRaw]
+ * @param {string} [selectedSeries]
+ * @param {string} [searchBlob]
+ */
+export function matchesCatalogSeriesFilter(seriesRaw = '', selectedSeries = 'all', searchBlob = '') {
+  const q = String(selectedSeries || 'all').trim().toLowerCase();
+  if (!q || q === 'all') return true;
+  const hay = [
+    Array.isArray(seriesRaw) ? seriesRaw.join(' ') : String(seriesRaw || ''),
+    String(searchBlob || ''),
+  ].join(' ').toLowerCase();
+  if (q === 'd6-d20') return /\bd(6|10|15|20)\b|d6|d20|hidrociclon|hydrocyclone/.test(hay);
+  if (q === '50-300ft') return /50ft|100ft|200ft|300ft|flot|flotation|#18/.test(hay);
+  if (q === '800-1500mm') return /\b(800|1000|1200|1500)\b|16bar|prensa|filter/.test(hay);
+  return hay.includes(q);
+}
+
 /**
  * Pure material facet matcher matching catalog SKU materials (normalizes PU/U01 aliases).
  * @param {string | string[]} [materialsRaw]
@@ -220,15 +251,16 @@ export function computeCatalogBimodalPagination({ totalItems = 0, page = 1, page
 
 /**
  * Builds canonical catalog URL search string omitting default values (`all`, `''`, `relevance`, `page <= 1`).
- * @param {{ area?: string, q?: string, avail?: string, material?: string, sort?: string, page?: number }} [params]
+ * @param {{ area?: string, q?: string, avail?: string, material?: string, serie?: string, sort?: string, page?: number }} [params]
  * @returns {string}
  */
-export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', sort = 'relevance', page = 1 } = {}) {
+export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', serie = 'all', sort = 'relevance', page = 1 } = {}) {
   const sp = new URLSearchParams();
   const cleanArea = String(area || 'all').trim().toLowerCase();
   const cleanQ = String(q || '').trim();
   const cleanAvail = String(avail || 'all').trim().toLowerCase();
   const cleanMaterial = String(material || 'all').trim();
+  const cleanSerie = String(serie || 'all').trim();
   const cleanSort = String(sort || 'relevance').trim().toLowerCase();
   const cleanPage = Math.max(1, Math.floor(Number(page) || 1));
 
@@ -236,6 +268,7 @@ export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all'
   if (cleanQ) sp.set('q', cleanQ);
   if (cleanAvail && cleanAvail !== 'all') sp.set('disponibilidad', cleanAvail);
   if (cleanMaterial && cleanMaterial.toLowerCase() !== 'all') sp.set('material', cleanMaterial);
+  if (cleanSerie && cleanSerie.toLowerCase() !== 'all') sp.set('serie', cleanSerie);
   if (cleanSort && cleanSort !== 'relevance') sp.set('orden', cleanSort);
   if (cleanPage > 1) sp.set('pagina', String(cleanPage));
   const qs = sp.toString();

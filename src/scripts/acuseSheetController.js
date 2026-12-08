@@ -20,6 +20,7 @@ import {
   buildAcuseSapPlaintextBlock,
   buildAcuseSapTsvExport,
   buildAcuseVendorPassportJson,
+  buildAcuseWhatsAppOrderUrl,
 } from './acuseExportFormatters.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
@@ -381,10 +382,16 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const retryOutboxBtn = document.getElementById('acuse-retry-outbox-btn');
     const waFolioLink = document.getElementById('acuse-whatsapp-folio-link');
     const bannerWaLink = document.getElementById('acuse-banner-wa-link');
-    const waMessage = isEn
-      ? `[SMAT-DGO] Folio ${folio}${traySummary ? ` | Items: ${traySummary}` : ''}`
-      : `[SMAT-DGO] Folio ${folio}${traySummary ? ` | Partidas: ${traySummary}` : ''}`;
-    const waPrefilledHref = `https://wa.me/526183670664?text=${encodeURIComponent(waMessage)}`;
+    const waPrefilledHref = buildAcuseWhatsAppOrderUrl({
+      folio,
+      items: Array.isArray(trayState?.items) ? trayState.items : [],
+      privatePartList: Array.isArray(rfqSession?.privatePartList) ? rfqSession.privatePartList : [],
+      empresa,
+      nombre,
+      lane: selectedLaneParam,
+      destino: outboxSnapshot?.lastPayload?.destination || '',
+      lang: uiLang,
+    });
     if (waFolioLink) waFolioLink.setAttribute('href', waPrefilledHref);
     if (bannerWaLink) bannerWaLink.setAttribute('href', waPrefilledHref);
     if (webhookBanner) {

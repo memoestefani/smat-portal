@@ -105,7 +105,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.ok(buildWhatsappOrderUrl(payload).startsWith('https://wa.me/526183670664?text='));
 
     const traySrc = readSiteFile('src/components/QuickOrderTray.astro');
-    assert.ok(traySrc.includes('?mode=lista#rfq'));
+    assert.ok(traySrc.includes('smat-qtray-item-top') && traySrc.includes('smat-qtray-pdf-link'), 'V31-A04: Bandeja rápida 2 filas y CTA primario a /cotizar/');
     assert.ok(traySrc.includes('smat-qtray-share-btn'), 'Bandeja rápida debe exponer Compartir enlace a Compras');
     assert.ok(traySrc.includes('smat-qtray-continue-btn'), 'Bandeja rápida debe permitir Seguir agregando');
 
@@ -146,7 +146,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
     const vStripSrc = readSiteFile('src/components/VerticalStorefrontSection.astro');
     assert.ok(flotSrc.includes('<VerticalStorefrontSection') && flotSrc.includes('areaId="flotacion"'));
-    assert.ok(flotSrc.indexOf('flot-sim-accordion') < flotSrc.indexOf('areaId="flotacion"'), 'V30 Entrada Dual: calculadora arriba, vitrina secundaria debajo');
+    assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.indexOf('areaId="flotacion"') < flotSrc.indexOf('flot-sim-accordion'), 'V31 Compra-First D08-C+: VerticalStorefrontSection antes del calculador en Split-Hero');
     assert.ok(vStripSrc.includes('data-vertical-catalog-anchor={areaId}') && vStripSrc.includes('/catalogo/?area=${areaId}'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 

@@ -9,7 +9,7 @@
 import CycloneScreenCore from '../cores/CycloneScreenCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
 import CycloneAndScreenReport from '../CycloneAndScreenReport.astro';
-import VerticalPageHeader from '../VerticalPageHeader.astro';
+import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 
 interface Props {
@@ -25,63 +25,73 @@ const showVerticalShell = mode === 'standalone';
 
 {showVerticalShell && (
   <div class="cyc-main" id="stage-diagnostic" data-island-standalone="cycloneScreen">
-    <VerticalPageHeader
-      kicker={isEs ? 'CONMINUCIÓN, MOLIENDA Y CLASIFICACIÓN' : 'COMMINUTION, GRINDING & CLASSIFICATION'}
-      title={isEs ? 'Trituración, Molienda y Clasificación' : 'Crushing, Grinding & Classification'}
+    <VerticalDepartmentShell
+      areaId="clasificacion"
+      locale={locale}
+      productCount={5}
+      sectionId="clasificacion-main-section"
+      kicker={isEs ? 'CONMINUCIÓN, MOLIENDA Y CICLONES' : 'COMMINUTION, GRINDING & CYCLONES'}
+      title={isEs ? 'Trituración, Molienda y Ciclones' : 'Crushing, Grinding & Cyclones'}
       subtitle={isEs
         ? 'Quijadas, corazas de molino, hidrociclones D6–D20 y boquillas SiC con despacho directo desde Durango.'
         : 'Jaw plates, mill liners, D6–D20 hydrocyclones, and SiC apex spigots dispatched directly from Durango.'}
-      compact={true}
-    />
-    <div class="container">
-      <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
-        <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
-          <div id="cyc-sim-heading" class="wb-progressive-summary">
-            <span>
-              {isEs
-                ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
-                : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
-            </span>
+      assistantTabLabelEs="Calculadora d50c y 3 Vasos"
+      assistantTabLabelEn="d50c & 3-Cup Calculator"
+    >
+      <div slot="products">
+        <VerticalStorefrontSection areaId="clasificacion" locale={locale} />
+      </div>
+
+      <div slot="assistant">
+        <section class="cyc-sim-card" id="marcy-3cup-cyclone-calculator" data-stratum-1-instrument aria-labelledby="cyc-sim-heading">
+          <div class="wb-progressive-drawer smat-sim-accordion" id="cyc-sim-accordion" role="region" aria-labelledby="cyc-sim-heading">
+            <div id="cyc-sim-heading" class="wb-progressive-summary">
+              <span>
+                {isEs
+                  ? 'Calculadora de Balance 3 Vasos y Tamaño de Corte d50c'
+                  : '3-Cup Balance & Cut-Size d50c Technical Calculator'}
+              </span>
+            </div>
+            <div class="smat-mt-sm">
+              <div class="cyc-sim-header">
+                <img src="/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp" alt={isEs ? 'Hidrociclón D6–D20 y boquillas SiC SMAT' : 'SMAT D6–D20 Hydrocyclone & SiC Apex Spigots'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />
+                <h3>
+                  {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
+                </h3>
+                <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
+              </div>
+
+              <CycloneScreenCore locale={locale} showVerticalActions={false} panelClass="cyc-core-standalone" />
+
+              <div class="cyc-cta-row smat-mt-sm">
+                <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">
+                  {isEs ? '+ Agregar kit Clasificación D15 (SiC) a Tu Requisición' : '+ Add D15 SiC Classification Kit to Requisition'}
+                </button>
+                <a
+                  href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
+                  class="smat-inline-link"
+                  data-pdp-variant-bridge="clasificacion"
+                >
+                  {isEs ? 'Aplicar a ficha técnica o configurar →' : 'Apply to spec sheet & configure →'}
+                </a>
+              </div>
+            </div>
           </div>
+        </section>
+      </div>
+
+      <div slot="extras">
+        <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">
+          <summary class="tier2-cyc-summary">
+            {isEs ? 'Diagrama técnico, Repuestos Críticos (Ápex / Vortex / Malla TH48-30) y Reporte de Geometría ▾' : 'Technical Diagram, Critical Spares (Apex / Vortex / TH48-30 Screen) & Geometry Report ▾'}
+          </summary>
           <div class="smat-mt-sm">
-            <div class="cyc-sim-header">
-              <img src="/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp" alt={isEs ? 'Hidrociclón D6–D20 y boquillas SiC SMAT' : 'SMAT D6–D20 Hydrocyclone & SiC Apex Spigots'} width="180" height="120" loading="eager" decoding="async" class="smat-dual-entry-photo" />
-              <h3>
-                {isEs ? 'Balance de 3 Vasos, Separación por Tamaño y Eficiencia de Criba' : '3-Cup Pulp Mass Balance, Cut-Size & Screen Separation Simulator'}
-              </h3>
-              <span class="cyc-sim-tag">{isEs ? 'CERO BÁSCULA • CERO FLUJÓMETRO' : 'ZERO BELT SCALE • ZERO FLOWMETER'}</span>
-            </div>
-
-            <CycloneScreenCore locale={locale} showVerticalActions={false} panelClass="cyc-core-standalone" />
-
-            <div class="cyc-cta-row smat-mt-sm">
-              <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="clasificacion">
-                {isEs ? '+ Agregar kit Clasificación D15 (SiC) a Tu Requisición' : '+ Add D15 SiC Classification Kit to Requisition'}
-              </button>
-              <a
-                href={isEs ? '/productos/hidrociclon-completo-y-boquillas-d6-d20/?serie=D10&mat=SiC&qty=1' : '/en/products/hydrocyclone-assembly-and-spigots-d6-d20/?serie=D10&mat=SiC&qty=1'}
-                class="smat-inline-link"
-                data-pdp-variant-bridge="clasificacion"
-              >
-                {isEs ? 'Aplicar a ficha técnica o configurar →' : 'Apply to spec sheet & configure →'}
-              </a>
-            </div>
+            <TechnicalDiagrams diagram="cyclone-apex-vortex" lang={lang} showXrayOverlay={true} />
           </div>
-        </div>
-      </section>
-
-      <VerticalStorefrontSection areaId="clasificacion" locale={locale} />
-
-      <details class="wb-progressive-drawer smat-mt-sm" id="cyc-report-and-spares-drawer">
-        <summary class="tier2-cyc-summary">
-          {isEs ? 'Diagrama técnico, Repuestos Críticos (Ápex / Vortex / Malla TH48-30) y Reporte de Geometría ▾' : 'Technical Diagram, Critical Spares (Apex / Vortex / TH48-30 Screen) & Geometry Report ▾'}
-        </summary>
-        <div class="smat-mt-sm">
-          <TechnicalDiagrams diagram="cyclone-apex-vortex" lang={lang} showXrayOverlay={true} />
-        </div>
-        <CycloneAndScreenReport lang={lang} />
-      </details>
-    </div>
+          <CycloneAndScreenReport lang={lang} />
+        </details>
+      </div>
+    </VerticalDepartmentShell>
   </div>
 )}
 

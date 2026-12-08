@@ -32,10 +32,10 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
         <a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'} class="btn btn-primary smat-buy-cta smat-tap-btn">
           {isEs ? 'Ir al Cotizador →' : 'Go to Quote Builder →'}
         </a>
-        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline smat-nav-cta smat-tap-btn">
+        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-acuse-empty-cta smat-tap-btn">
           {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
         </a>
-        <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="btn btn-outline smat-nav-cta smat-tap-btn">
+        <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="smat-acuse-empty-cta smat-tap-btn">
           {isEs ? 'Explorar catálogo →' : 'Browse catalog →'}
         </a>
       </div>

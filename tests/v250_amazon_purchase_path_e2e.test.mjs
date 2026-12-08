@@ -23,7 +23,9 @@ import {
   isPendingOutboxStatus,
 } from '../src/scripts/leadOutboxStateMachine.js';
 import { isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
-import { resolveVariantProjection } from '../src/scripts/variantConstraintEngine.js';
+import { formatImageOriginLabel, resolveVariantProjection, validateCoupledSkuForVariant } from '../src/scripts/variantConstraintEngine.js';
+import { getCatalogVisibilityCounts, getVerticalCatalogSubset } from '../src/scripts/quickProductsCatalog.js';
+import { LB_TO_KG, lbToKg, verifyGroundTruthCatalog } from '../tools/verify_ground_truth_2smat.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -195,20 +197,32 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v29'"));
   });
 
-  it('Recorrido 8 (V30 consolidado B01/B04/B05 + Entrada Dual): 5 verticales calculador->vitrina, P&ID colapsable y 5 píldoras Diagnóstico', () => {
-    for (const [rel, calcToken, areaToken] of [
-      ['src/components/islands/PumpingHubIsland.astro', '<PumpingAssistantStratum2', 'areaId="bombeo"'],
-      ['src/components/islands/CycloneScreenIsland.astro', 'marcy-3cup-cyclone-calculator', 'areaId="clasificacion"'],
-      ['src/components/islands/FlotationCalculatorIsland.astro', 'flot-sim-accordion', 'areaId="flotacion"'],
-      ['src/components/islands/FiltrationCalculatorIsland.astro', 'filt-sim-accordion', 'areaId="filtracion"'],
-      ['src/components/islands/ProcessControlIsland.astro', 'met-sim-accordion', 'areaId="control"'],
+  it('Recorrido 8 (V31 Compra-First D08-C+): 5 verticales en VerticalDepartmentShell (Productos antes de Asistente), Drawer 2 filas y WhatsApp Folio', () => {
+    for (const [rel, areaToken, calcToken] of [
+      ['src/components/islands/PumpingHubIsland.astro', 'areaId="bombeo"', '<PumpingAssistantStratum2'],
+      ['src/components/islands/CycloneScreenIsland.astro', 'areaId="clasificacion"', 'marcy-3cup-cyclone-calculator'],
+      ['src/components/islands/FlotationCalculatorIsland.astro', 'areaId="flotacion"', 'flot-sim-accordion'],
+      ['src/components/islands/FiltrationCalculatorIsland.astro', 'areaId="filtracion"', 'filt-sim-accordion'],
+      ['src/components/islands/ProcessControlIsland.astro', 'areaId="control"', 'met-sim-accordion'],
     ]) {
       const src = readSiteFile(rel);
-      const calcIdx = src.indexOf(calcToken);
       const secIdx = src.indexOf(areaToken);
-      assert.ok(calcIdx > 0 && secIdx > calcIdx, `${rel} debe montar Entrada Dual (calculador antes de VerticalStorefrontSection)`);
+      const calcIdx = src.indexOf(calcToken);
+      assert.ok(src.includes('<VerticalDepartmentShell'), `${rel} debe usar VerticalDepartmentShell V31`);
+      assert.ok(secIdx > 0 && calcIdx > secIdx, `${rel} debe renderizar vitrina de Productos antes que el Asistente (${areaToken} -> ${calcToken})`);
       assert.equal(src.includes('.slice('), false, `${rel} no debe truncar SKUs con .slice()`);
     }
+
+    const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
+    assert.ok(vShell.includes('isSingleProduct') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-dept-mode="tabs"'));
+    const cartRenderer = readSiteFile('src/scripts/cartLineItemsRenderer.js');
+    assert.ok(cartRenderer.includes('smat-qtray-item-top') && cartRenderer.includes('smat-qtray-item-bottom'));
+    const outboxBinder = readSiteFile('src/scripts/quoteOutboxDomBinder.js');
+    for (const evt of ['pdp_add', 'list_attach', 'rfq_submit_ok', 'whatsapp_click']) {
+      assert.ok(outboxBinder.includes(evt), `quoteOutboxDomBinder debe incluir evento '${evt}'`);
+    }
+    const leadSerializer = readSiteFile('src/scripts/leadPayloadSerializer.js');
+    assert.ok(leadSerializer.includes('buildStructuredWhatsAppOrderUrl'));
 
     const catSrc = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
     assert.ok(catSrc.includes('<CircuitNavigator lang={lang} />') && catSrc.includes('id="catalog-circuit-navigator-drawer"'));
@@ -262,6 +276,55 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       for (const badLead of ['(3–14 días)', '(21–60 días)', '(3–14 days)', '(21–60 days)']) {
         assert.equal(wSrc.includes(badLead), false, `${warrantyRel} no debe contener plazo sintético ${badLead}`);
       }
+    }
+  });
+
+  it('Recorrido 9 (V31-B10 Verdad Física SI, Variantes, Paridad 23/23 y WebP reales en disco)', () => {
+    assert.ok(Math.abs(LB_TO_KG - 0.45359237) < 1e-8);
+    assert.equal(lbToKg(27.0), 12.2);
+    assert.equal(lbToKg(150.0), 68.0);
+    const truth = verifyGroundTruthCatalog({ siteRoot: SITE_ROOT });
+    assert.equal(truth.checkedSkus, 23);
+
+    const catalog = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
+    const a05Small = resolveVariantProjection(imp, '3x2', 'A05', 'es');
+    const r55Large = resolveVariantProjection(imp, '8x6', 'R55', 'es');
+    assert.equal(a05Small.massKg, 12.2);
+    assert.equal(r55Large.massKg, 186.0);
+    assert.equal(r55Large.showNiosh, false);
+    assert.equal(formatImageOriginLabel('durango_real', 'es', 'approved_don_guillermo_20261202'), 'Fotografía · Almacén Durango');
+
+    const disc = catalog.find((s) => s.id === 'SMAT-LAB-PULV-DISC');
+    const discProj = resolveVariantProjection(disc, 'UA-6', 'A05', 'es');
+    assert.equal(discProj.massKg, null);
+    assert.equal(discProj.showNiosh, false);
+
+    const counts = getCatalogVisibilityCounts();
+    const bucketSum = Object.values(counts.byBucket).reduce((a, b) => a + b, 0);
+    assert.equal(counts.totalCount, 23);
+    assert.equal(counts.publicCount, 23);
+    assert.equal(bucketSum, counts.publicCount);
+    assert.equal(getVerticalCatalogSubset('flotacion').some((s) => s.id === 'SMAT-FLOT-MECH-18SP'), true);
+
+    const cSiCBlock = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, { id: 'SMAT-PUMP-TB-083', variant_matrix: { sizes: ['3x2', '4x3', '6x4', '8x6'], materials: ['A05', 'R55'] }, default_material: 'A05' }, '6x4', 'SiC', 'es');
+    assert.equal(cSiCBlock.valid, false);
+    assert.equal(cSiCBlock.compatibleMaterial, 'A05');
+
+    const prodDir = path.join(SITE_ROOT, 'public/images/productos');
+    const urls = new Set();
+    for (const sku of catalog) {
+      if (typeof sku.photo_webp === 'string' && sku.photo_webp.startsWith('/images/productos/')) urls.add(sku.photo_webp);
+      if (Array.isArray(sku.gallery_webp)) {
+        for (const slide of sku.gallery_webp) {
+          if (typeof slide?.src === 'string' && slide.src.startsWith('/images/productos/')) urls.add(slide.src);
+        }
+      }
+    }
+    assert.ok(urls.size >= 50);
+    for (const url of urls) {
+      const filePath = path.join(prodDir, path.basename(url));
+      assert.equal(fs.existsSync(filePath) && fs.statSync(filePath).size > 0, true, `Falta WebP: ${url}`);
     }
   });
 });

@@ -92,15 +92,18 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     <h1 class="smat-slug-h1 smat-slug-pdp-title">{title}</h1>
   </div>
 
-  <div class="smat-slug-badge-row">
-    <span class="smat-slug-badge smat-slug-badge--neutral" data-pdp-mass-badge>{isEs ? 'Peso' : 'Weight'}: {massLabel}</span>
-  </div>
-
   <dl class="smat-slug-specs-compact" data-pdp-specs-parity="1" aria-label={isEs ? 'Especificaciones clave' : 'Key specifications'}>
+    <div><dt>{isEs ? 'Peso:' : 'Weight:'}</dt> <dd data-pdp-mass-badge>{massLabel.replace(/^(?:Peso|Weight):\s*/i, '')}</dd></div>
     <div><dt>{isEs ? 'Aplicación:' : 'Application:'}</dt> <dd>{compatShort}</dd></div>
     <div><dt>{isEs ? 'Medidas A·B·C:' : 'Dimensions A·B·C:'}</dt> <dd data-pdp-abc>{isEs ? triplet.label_es : triplet.label_en}</dd></div>
     <div><dt>{isEs ? 'Metalurgia:' : 'Metallurgy:'}</dt> <dd data-pdp-metallurgy>{displayHardness}</dd></div>
   </dl>
+
+  {!isFixedUnitSku && (
+    <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
+      {formatCtaArrow(isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing')}
+    </button>
+  )}
 
   <div class="smat-slug-buybox-controls">
     <div class={`smat-slug-buybox-top-row${sizeOptions.length <= 1 ? ' is-qty-only' : ''}`}>
@@ -189,12 +192,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       {formatCtaArrow(primaryCtaText)}
     </button>
 
-    {!isFixedUnitSku && (
-      <button type="button" data-pdp-calc-trigger={sku.id} class="smat-slug-calc-trigger no-print">
-        {formatCtaArrow(isEs ? '¿Dudas entre aleación o serie? Dimensionar en planta' : 'Unsure on alloy or series? Run quick plant sizing')}
-      </button>
-    )}
-
     <div class="smat-slug-secondary-links no-print">
       <a
         href={`https://wa.me/526183670664?text=${encodeURIComponent(waInitialMsg)}`}
@@ -234,7 +231,6 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       <li>{isEs ? 'Cotejo físico 1:1 en barrenos y caras antes de embarque' : '1:1 physical bolt & face verification before shipping'}</li>
       <li>{isEs ? 'Trazabilidad de lote y dureza ASTM A532 / Shore A' : 'Lot traceability & ASTM A532 / Shore A certification'}</li>
     </ul>
-    <p>• SAT {sat.clave_prod_serv} · {sat.clave_unidad} · {sat.fraccion_arancelaria}</p>
     <p data-pdp-freight-line>• {avail.leadTime}</p>
     <p
       class={`smat-slug-ergo-note${showNioshBadge ? '' : ' hidden'}`}
@@ -244,6 +240,10 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     >
       • {niosh.badgeText}
     </p>
+    <details class="smat-slug-sat-fold">
+      <summary>{isEs ? 'Clave fiscal SAT CFDI 4.0 y fracción TIGIE' : 'SAT CFDI 4.0 & tariff classification'}</summary>
+      <p class="font-mono-tech">SAT {sat.clave_prod_serv} · {sat.clave_unidad} · {sat.fraccion_arancelaria}</p>
+    </details>
   </div>
 
   <BuyBoxTradeInPanel lang={lang} skuId={sku.id} showTradeIn={showTradeIn} />

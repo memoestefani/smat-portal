@@ -114,7 +114,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(empty.emptyFolioLabel, '');
     const qwCtrlSrc = readSiteFile('src/scripts/quoteWizardController.js');
     assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-specs-contact'), true)"));
-    assert.ok(qwCtrlSrc.includes("toggleEl(document.getElementById('stage-3'), true)"));
+    assert.equal(qwCtrlSrc.includes("document.getElementById('stage-3')"), false, 'V31-A06: Paso 03 redundante retirado');
     const qwSrc = readSiteFile('src/components/QuoteWizard.astro');
     assert.equal(qwSrc.includes('id="qw-cfdi-popover-btn"'), false);
     assert.equal(qwSrc.includes('id="qw-cfdi-popover"'), false);
@@ -123,8 +123,8 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(qwSrc.includes('data-quick-tray-add="SMAT-PUMP-IMP-AH"'), false, 'V30: sin botones ciegos de 1 clic en vacio de QuoteWizard');
     assert.equal(qwSrc.includes('id="cos-primary-submit-btn"'), false);
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
-    assert.ok(cosSrc.includes('id="cos-vendor-passport-details"'));
-    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"'));
+    assert.equal(cosSrc.includes('id="cos-vendor-passport-details"'), false, 'V31-A06: .vcf/.json exclusivo de /cumplimiento/');
+    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"') && cosSrc.includes('id="cos-sticky-actions"'));
   });
 
   it('P2-S5: CheckoutOrderSummary derecho funciona como resumen limpio sin duplicar WhatsApp ni jerga SSOT', () => {
@@ -277,10 +277,10 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(readSiteFile('src/pages/nosotros.astro').includes('CircuitNavigator'), false);
   });
 
-  it('P6-S18: Diagnóstico usa foto real 18sp-v2.webp y ruta obligatoria a ficha en multi-talla sin + Agregar ciego', () => {
+  it('P6-S18: Diagnóstico usa foto real 18sp.webp y ruta obligatoria a ficha en multi-talla sin + Agregar ciego', () => {
     const diagJson = JSON.parse(readSiteFile('data/diagnostics.json'));
     const flot = diagJson.diagnostics.find((d) => d.id === 'rotor_flotacion');
-    assert.equal(flot.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp');
+    assert.equal(flot.photo_webp, '/images/productos/mecanismo-suspendido-flotacion-18sp.webp');
     assert.equal(flot.media_kind, undefined);
     const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
     assert.ok(diagCard.includes('data-diag-configure-link'), 'V30: piezas configurables enlazan a PDP sin alta ciega');
@@ -288,13 +288,13 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.ok(readSiteFile('src/components/DiagnosticsHub.astro').includes('data-diag-private-fallback'));
   });
 
-  it('P6-S19 (V26 A15): CheckoutOrderSummary y Header distinguen Modalidad y WhatsApp Ventas / Ingeniería', () => {
+  it('P6-S19 (V26 A15 / V31 B01): CheckoutOrderSummary y Header distinguen Modalidad y WhatsApp Ventas / Ingeniería', () => {
     const cos = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.equal(cos.includes('Carril de compra:'), false);
     assert.ok(cos.includes('Modalidad de compra:'));
     const hdr = readSiteFile('src/components/Header.astro');
-    const labels = readSiteFile('src/scripts/i18nDomainLabels.js');
-    assert.ok(hdr.includes('SURFACE_CONTRACT.phones.whatsapp') && labels.includes('WhatsApp Ventas Técnicas'));
+    const surfaceContract = readSiteFile('src/scripts/commercialSurfaceContract.js');
+    assert.ok(hdr.includes('SURFACE_CONTRACT.phones.whatsapp') && surfaceContract.includes('WhatsApp Ventas Técnicas'));
     assert.ok(hdr.includes('id="header-areas-btn"') && hdr.includes('<button'), 'Header Desktop debe usar <button> accesible para Áreas de Planta');
   });
 

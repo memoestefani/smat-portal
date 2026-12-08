@@ -2,7 +2,7 @@
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
-import { SMAT_CART_LABELS, SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
+import { SMAT_CART_LABELS, SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT } from '../scripts/commercialSurfaceContract.js';
 
 interface Props {
   lang?: 'es' | 'en';
@@ -24,8 +24,8 @@ const AREA_DROPDOWN_SUBS: Record<string, { es: string; en: string }> = {
     en: '27% Cr impellers, 5-5-4 wet-end lots, dry seals & Bearing Assemblies',
   },
   clasificacion: {
-    es: 'Boquillas Ápex SiC, paquete casado y mallas TH48-30 / 1\'x1\'',
-    en: 'SiC Apex spigots, coupled package & TH48-30 / 1\'x1\' urethane mats',
+    es: 'Quijadas Mn18Cr2, corazas de molino, ciclones D6–D20 y boquillas SiC',
+    en: 'Mn18Cr2 jaw plates, mill liners, D6–D20 hydrocyclones & SiC apex spigots',
   },
   flotacion: {
     es: 'Mecanismos #18 SP / #24 / #30 y kits rotor-estator en poliuretano',
@@ -197,7 +197,7 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
 
       <a
         id="header-outbox-pending-badge"
-        href={isEs ? '/cotizar/#stage-3' : '/en/quote/#stage-3'}
+        href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'}
         class="badge badge-copper hidden"
         hidden
       >

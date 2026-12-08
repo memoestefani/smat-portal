@@ -1,7 +1,7 @@
 ---
 import LogoSmat from './LogoSmat.astro';
 import companyData from '../../data/company.json';
-import { SMAT_SUPPLY_DOORS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
+import { SMAT_PLANT_AREAS_CANONICAL, SMAT_SUPPLY_DOORS, SURFACE_CONTRACT } from '../scripts/i18nDomainLabels.js';
 import { getQuickProductsCatalog } from '../scripts/quickProductsCatalog.js';
 
 interface Props {
@@ -53,11 +53,9 @@ const catalogCount = getQuickProductsCatalog().length;
       <div class="footer-col">
         <h4 class="col-heading">{isEs ? 'Áreas de Planta y Compra' : 'Plant Areas & Checkout'}</h4>
         <ul class="footer-links">
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door2.hrefEs : SMAT_SUPPLY_DOORS.door2.hrefEn}><strong>{isEs ? 'Bombas para Lodos y Lotes 5-5-4' : 'Slurry Pumps & 5-5-4 Lots'}</strong></a></li>
-          <li><a href={isEs ? '/clasificacion/' : '/en/classification/'}><strong>{isEs ? 'Clasificación, Trituración y Ciclones' : 'Classification & Hydrocyclones'}</strong></a></li>
-          <li><a href={isEs ? '/flotacion/' : '/en/flotation/'}><strong>{isEs ? 'Flotación y Acondicionamiento' : 'Flotation & Conditioners'}</strong></a></li>
-          <li><a href={isEs ? '/filtracion/' : '/en/filtration/'}><strong>{isEs ? 'Espesamiento y Filtración 16 bar' : 'Thickening & 16-Bar Filtration'}</strong></a></li>
-          <li><a href={isEs ? SMAT_SUPPLY_DOORS.door3.hrefEs : SMAT_SUPPLY_DOORS.door3.hrefEn}><strong>{isEs ? SMAT_SUPPLY_DOORS.door3.labelEs : SMAT_SUPPLY_DOORS.door3.labelEn}</strong></a></li>
+          {SMAT_PLANT_AREAS_CANONICAL.map((area) => (
+            <li><a href={isEs ? area.stationEs : area.stationEn}><strong>{isEs ? area.labelEs : area.labelEn}</strong></a></li>
+          ))}
           <li><a href={isEs ? '/cotizar/#rfq' : '/en/quote/#rfq'}>{isEs ? 'Cotizador B2B y Lista Excel/SAP' : 'B2B Quote & Excel/SAP List'}</a></li>
         </ul>
       </div>

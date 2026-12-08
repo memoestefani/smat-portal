@@ -75,9 +75,17 @@ export function initQuickOrderTray() {
     if (isHidden) {
       drawer.setAttribute('hidden', '');
       if (typeof drawer.close === 'function' && drawer.open) drawer.close();
+      const triggerEl = document.getElementById('header-qtray-trigger');
+      if (triggerEl && typeof triggerEl.focus === 'function') {
+        try { triggerEl.focus({ preventScroll: true }); } catch { triggerEl.focus(); }
+      }
     } else {
       drawer.removeAttribute('hidden');
       if (typeof drawer.showModal === 'function' && !drawer.open) drawer.showModal();
+      const closeTarget = document.getElementById('smat-qtray-close');
+      if (closeTarget && typeof closeTarget.focus === 'function') {
+        try { closeTarget.focus({ preventScroll: true }); } catch { closeTarget.focus(); }
+      }
     }
     document.getElementById('header-qtray-trigger')?.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
   }

@@ -372,14 +372,29 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0.2rem 0.55rem;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
+    padding: 0.2rem 0.25rem;
+    border: none;
     color: #064e3b;
-    background: #ffffff;
-    font-size: 0.76rem;
-    font-weight: 600;
-    text-decoration: none;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .smat-slug-sat-fold {
+    margin-top: 0.35rem;
+    font-size: 0.74rem;
+    color: #334155;
+  }
+
+  .smat-slug-sat-fold summary {
+    cursor: pointer;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: #0c4a6e;
   }
 
   .smat-slug-calc-trigger {
@@ -711,6 +726,19 @@
       min-height: 48px;
       box-sizing: border-box;
       font-variant-numeric: tabular-nums;
+    }
+  }
+
+  @media (max-width: 639px) {
+    section.smat-slug-main .product-quick-card .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
+      height: 144px;
+      min-height: 144px;
+      max-height: 148px;
+    }
+
+    .smat-slug-calc-trigger {
+      order: 4;
+      margin-top: 0.1rem;
     }
   }
 

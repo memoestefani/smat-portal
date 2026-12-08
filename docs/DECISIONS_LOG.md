@@ -718,3 +718,12 @@
 - **Catálogo Cero-Disponibilidad, Entrada Dual y Galería Completa XRF (`D08-V30..D15-V30`):**
   - Remoción de `<select id="catalog-availability-select">` y píldoras `"Suministro directo · 3–14 días"` (`CatalogAvenuesMatrix.astro`, `ProductStorefrontCard.astro`), chips móviles visibles en `HomeLandingIsland.astro`.
   - Entrada Dual (`Thorpe 150 ms` + `Randall 3–4 inputs`) en las 5 verticales (`calcIdx < secIdx`) con `VerticalStorefrontSection.astro` adaptativo (`data-sparse-count`) sin huecos fantasma de `75%`; política uniforme `fixed_unit` vs `configurable` en `DiagnosticFailureCard.astro`; galería PDP completa `photoSlides.slice(1)` con 4.º slide XRF `27.209% Cr` en `ProductQuickCard.astro` y Buy Box compacto en `ProductBuyBox.astro` + `productSlugSolar.css`.
+
+
+---
+
+## V31.0 — Binding Constraint Purchase-First, Cero Overflow Drawer/Checkout y Calibración Ergós (`D01-V31..D15-V31`, `ARB-SMAT-96`)
+
+- **Base Limpia y Amnistía Tests (`D01..D02-V31`):** Retiro de `WhatsAppButton.astro`, resolución histórica `ERG-SMAT-004/005/006`, creación de 3 personas mineras reales en `smat/ergos/personas/` y migración de `v140`/`v230`/`v250`/`v_amazon` eliminando `tests/v170_variant_truth_and_desktop_cowan.test.mjs`.
+- **Cierre Transaccional (`D03..D07-V31`):** `cartLineItemsRenderer.js` + `QuickOrderTray.astro` a 2 filas (`<= 439 px` sin overflow), barra móvil fija `<960 px` en `CheckoutOrderSummary.astro` sin `.vcf/.json` ni `#stage-3`, `?mode=lista` compacto directo a `#wb-name`, `buildStructuredWhatsAppOrderUrl` con Folio + masa + flete, y telemetría HRV 4 eventos en `quoteOutboxDomBinder.js` + `requisitionCartDispatcher.js` manteniendo `src/ <= 167`.
+- **Verticales Compra-First y Superficie SSOT (`D08..D14-V31`):** `VerticalDepartmentShell.astro` (`Split-Hero` en $N=1$, productos above-the-fold + tab XOR en $N \ge 2$), absorción de `VerticalPageHeader.astro`, fachada `commercialSurfaceContract.js` (`Trituración, Molienda y Ciclones`), compactación Home (`Cowan <= 4.50`, héroe móvil `<= 132 px`), retiro de `#stratum1-dropin-verifier` + filtro `?serie=` en Catálogo, badge `-22%` en `005M`, higiene Buy Box PDP, foto `18sp.webp` en Diagnóstico y simplificación CTA en Cumplimiento/Acuse. (`D15-V31` en `betsela/ergos` diferido explícitamente al backlog dedicado sin editar `betsela/*`).

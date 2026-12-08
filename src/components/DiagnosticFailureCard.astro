@@ -24,6 +24,11 @@ const diagMat = String(primarySku?.default_material || item?.recommendedMaterial
 const diagDetailHref = primaryHref
   ? `${primaryHref}?mat=${encodeURIComponent(diagMat)}&${isEs ? 'origen=diagnostico' : 'source=diagnostics'}#slug-size-select`
   : '';
+const diagShortName = String(
+  (isEs ? (primarySku?.short_title_es || primarySku?.title_es) : (primarySku?.short_title_en || primarySku?.title_en))
+  || primarySku?.id
+  || ''
+).trim();
 const defaultDiagSize = String(primarySku?.variant_matrix?.default_size || skuSizes[0] || '');
 const defaultDiagMass = defaultDiagSize && primarySku?.variant_matrix?.mass_by_size_kg?.[defaultDiagSize]
   ? String(primarySku.variant_matrix.mass_by_size_kg[defaultDiagSize])
@@ -122,8 +127,8 @@ const cardTags = `${item.id} ${item.title_es} ${item.title_en} ${item.target_rol
           <div class="smat-cta-row diag-direct-add-row">
             <a href={diagDetailHref} class="btn smat-buy-cta btn-sm" data-diag-configure-link={primarySku.id}>
               {isEs
-                ? (isMultiSize ? 'Elegir medida / aleación y cotizar →' : 'Ver ficha y cotizar →')
-                : (isMultiSize ? 'Select size / alloy & quote →' : 'View spec & quote →')}
+                ? `Configurar ${diagShortName} →`
+                : `Configure ${diagShortName} →`}
             </a>
           </div>
         )}

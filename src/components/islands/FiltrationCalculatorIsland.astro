@@ -8,7 +8,7 @@
  */
 import FiltrationCore from '../cores/FiltrationCore.astro';
 import TechnicalDiagrams from '../TechnicalDiagrams.astro';
-import VerticalPageHeader from '../VerticalPageHeader.astro';
+import VerticalDepartmentShell from '../VerticalDepartmentShell.astro';
 import VerticalStorefrontSection from '../VerticalStorefrontSection.astro';
 import rolesData from '../../../data/roles.json';
 
@@ -49,7 +49,11 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
 
 {showVerticalShell && (
   <div class="filt-standalone-wrap" data-island-standalone="filtration">
-    <VerticalPageHeader
+    <VerticalDepartmentShell
+      areaId="filtracion"
+      locale={locale}
+      productCount={3}
+      sectionId="filtracion-main-section"
       kicker={variant === 'parts'
         ? (isEs ? 'CÁMARA EMPOTRADA • 800 A 1500 MM' : 'RECESSED CHAMBER • 800 TO 1500 MM')
         : (isEs ? 'ESPESAMIENTO Y FILTRACIÓN • 800 A 1500 MM' : 'THICKENING & FILTRATION • 800 TO 1500 MM')}
@@ -65,21 +69,23 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
         : (isEs
             ? 'Mecanismos centrales de espesador, filtros prensa 16 bar, placas de polipropileno y lonas NOM-141.'
             : 'Thickener center drives, 16-bar filter presses, polypropylene plates, and NOM-141 cloths.')}
-      compact={true}
-    />
+      assistantTabLabelEs="Calculadora 16 bar / NOM-141"
+      assistantTabLabelEn="16-Bar / NOM-141 Calculator"
+    >
+      <div slot="products">
+        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
+      </div>
 
-    <section class={`section ${variant !== 'hub' ? 'section-spacing smat-stage-compact' : ''}`} id="filtracion-main-section">
-      <div class={`container ${variant !== 'hub' ? 'content-container' : ''}`}>
-        <div class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
-          <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
-            <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
-              <div class="wb-progressive-drawer smat-sim-accordion" id="filt-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de filtración' : 'Technical filtration calculator'}>
-                <div class="wb-progressive-summary">
-                  <span>{isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}</span>
-                </div>
-                <div class="smat-dual-entry-visual smat-mt-sm">
-                  <img src="/images/productos/lonas-y-placas-filtro-prensa-16bar.webp" alt={isEs ? 'Placa de polipropileno 16 bar y lonas SMAT' : '16-bar polypropylene filter plate & cloths'} width="220" height="150" loading="eager" decoding="async" class="smat-dual-entry-photo" />
-                  <div class="smat-dual-entry-body">
+      <div slot="assistant" class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
+        <div id="nom141-plate-flexure-verifier" data-smat-calc={variant === 'hub' ? 'filtration' : undefined}>
+          <div class="filtration-5family-box" id={stratumId} data-plate-flexure-panel="timoshenko-g5" data-stratum-1-instrument>
+            <div class="wb-progressive-drawer smat-sim-accordion" id="filt-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de filtración' : 'Technical filtration calculator'}>
+              <div class="wb-progressive-summary">
+                <span>{isEs ? 'Calculadora técnica de Filtración (Ciclo 16 bar y Torta NOM-141)' : 'Technical Filtration Calculator (16-bar Cycle & NOM-141 Cake)'}</span>
+              </div>
+              <div class="smat-dual-entry-visual smat-mt-sm">
+                <img src="/images/productos/lonas-y-placas-filtro-prensa-16bar.webp" alt={isEs ? 'Placa de polipropileno 16 bar y lonas SMAT' : '16-bar polypropylene filter plate & cloths'} width="220" height="150" loading="eager" decoding="async" class="smat-dual-entry-photo" />
+                <div class="smat-dual-entry-body">
               {variant === 'hub' ? (
                 <FiltrationCore locale={locale} variant={variant} showVerticalActions={false} panelClass="filt-core-standalone" />
               ) : (
@@ -128,6 +134,9 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
             </div>
           </div>
         </div>
+      </div>
+
+      <div slot="extras">
 
           <details class="wb-progressive-drawer smat-mb-md" id="filt-diagram-drawer">
             <summary class="wb-progressive-summary">
@@ -221,10 +230,8 @@ const filtBase = isEs ? '/filtracion/' : '/en/filtration/';
               </details>
             </>
           )}
-        </div>
-        <VerticalStorefrontSection areaId="filtracion" locale={locale} />
       </div>
-    </section>
+    </VerticalDepartmentShell>
 
     {variant === 'hub' && (
       <section class="section circuit-nav-band">

@@ -82,3 +82,12 @@ Este documento establece la propiedad, fuente de verdad y consumidores de cada c
 - **Contact-First / Cero-Disponibilidad:** Quedan obsoletos el filtro `#catalog-availability-select` y las píldoras `"Suministro directo · 3–14 días"`; únicamente se señaliza `"Fabricación bajo plano · Durango"` cuando aplica régimen bajo pedido.
 - **`ALLOWED_FUNNEL_EVENTS` (`rfqEdgeRelayCore.js` / `quoteOutboxDomBinder.js`):** Esquema cerrado de 4 eventos sin cookies ni PII (`pdp_add`, `list_attach`, `rfq_submit_ok`, `whatsapp_click`) persistidos en KV/webhook (`0` respuestas placebo `202 telemetry_accepted`).
 - **Entrada Dual en Verticales (`[ARB-SMAT-95]`):** Foto real física + calculadora compacta preceden a `<VerticalStorefrontSection data-sparse-count />`, y `ProductQuickCard.astro` renderiza `100%` de slides reales (`photoSlides.slice(1)`).
+
+---
+
+## V31.0 — Compra-First Vertical, Checkout Unificado y Fachada SSOT (`[ARB-SMAT-96]`)
+
+- **`VerticalDepartmentShell.astro` (`D08-C+`):** Shell adaptativo único para las `5` verticales que reemplaza `VerticalPageHeader.astro`: vitrina above-the-fold + tab XOR en $N \ge 2$ y `Split-Hero 2-col` en Flotación ($N = 1$).
+- **`commercialSurfaceContract.js` (`D12-V31`):** Fachada modular LCOM4 para `SMAT_PLANT_AREAS_CANONICAL` (`Trituración, Molienda y Ciclones`), `SURFACE_CONTRACT` y `SMAT_CART_LABELS` con re-exportación `i18nDomainLabels.js`.
+- **`buildStructuredWhatsAppOrderUrl` (`leadPayloadSerializer.js`):** Serializador único ES/EN de Folio + partidas/masa + banda logística para Checkout y Acuse.
+- **Catálogo `?serie=` (`D13-B+`) + Poda V31:** Selector `#catalog-serie-select` en `CatalogAvenuesMatrix.astro` sin `#stratum1-dropin-verifier`, retiro físico de `WhatsAppButton.astro` y migración de `v170` a `v250`.

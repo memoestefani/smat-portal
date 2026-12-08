@@ -15,6 +15,8 @@ import {
   canonicalizeValue,
   dispatchLeadWebhookAsync,
 } from './leadWebhookTransport.js';
+import { summarizeCartMassAndFreight } from './cartLineResolver.js';
+import { buildStructuredWhatsAppOrderUrl } from './leadPayloadSerializer.js';
 import {
   generateDeterministicFolio,
   loadRfqSession,
@@ -90,29 +92,25 @@ export function buildFullQuoteOutboxPayload(input = {}) {
  */
 export function buildWhatsappOrderUrl(payload = {}) {
   const data = buildFullQuoteOutboxPayload(payload);
-  const itemLines = data.items.map((it) => {
-    const dims = [it.size, it.material].filter(Boolean).join(' ');
-    const wt = it.unitWeightKg ? `${it.unitWeightKg} kg` : (data.lang === 'en' ? 'wt TBD' : 'peso x conf.');
-    return `${it.skuId}${dims ? ` (${dims})` : ''} x${it.qty} [${wt}]`;
+  const massSummary = summarizeCartMassAndFreight(data.items);
+  return buildStructuredWhatsAppOrderUrl({
+    folio: data.folio,
+    items: data.items,
+    privatePartList: data.privatePartList,
+    company: data.company,
+    name: data.name,
+    miningGroup: data.mining_group,
+    miningUnit: data.mining_unit,
+    lane: data.lane,
+    intent: data.intent,
+    destination: data.destination,
+    details: data.details,
+    totalMassKg: massSummary.totalKnownMassKg,
+    freightBand: data.items.length ? massSummary.freightBand : '',
+    g5AdvanceConfirmed: data.g5_advance_confirmed,
+    coreReturnEnabled: data.core_return_enabled,
+    lang: data.lang,
   });
-  const header = data.lang === 'en' ? '[SMAT-DGO B2B RFQ]' : '[SMAT-DGO COTIZACION B2B]';
-  const siteInfo = [data.mining_group, data.mining_unit].filter(Boolean).join(' / ');
-  const parts = [
-    header,
-    `Folio: ${data.folio}`,
-    data.lane ? `Modalidad: ${data.lane}` : '',
-    data.intent ? `Tipo: ${data.intent}` : '',
-    data.company ? `Empresa/Mina: ${data.company}` : '',
-    siteInfo ? `Unidad: ${siteInfo}` : '',
-    data.name ? `Solicitante: ${data.name}` : '',
-    data.destination ? `Entrega: ${data.destination}` : '',
-    itemLines.length ? `Partidas: ${itemLines.join('; ')}` : '',
-    data.privatePartList.length ? `Lista privada: ${data.privatePartList.join(' | ')}` : '',
-    data.g5_advance_confirmed ? '50%/50% confirmado' : '',
-    data.core_return_enabled ? 'Casco GGG40 incluido' : '',
-    data.details ? `Notas/Tag: ${data.details}` : '',
-  ].filter(Boolean);
-  return `https://wa.me/526183670664?text=${encodeURIComponent(parts.join(' | '))}`;
 }
 
 export const ALLOWED_FUNNEL_EVENTS = Object.freeze([

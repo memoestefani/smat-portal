@@ -4,7 +4,6 @@ import '../styles/storefront-layout.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SchemaOrg from '../components/SchemaOrg.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
 import QuickOrderTray from '../components/QuickOrderTray.astro';
 import i18nRoutes from '../../data/i18n_routes.json';
 import { resolveRouteSeoMeta } from '../scripts/seoSerpBudget.js';
@@ -154,7 +153,6 @@ const resolvedDescription = seoMeta.description;
       <Footer lang={lang} alternatePath={isEs ? alternateEnPath : alternateEsPath} shellMode={resolvedShellMode} />
     </slot>
     {!isQuoteCheckout && <QuickOrderTray lang={lang} />}
-    <WhatsAppButton lang={lang} />
 
     <!-- Despachador Único Global de Requisición B2B (V23 · Cubre Checkout y Catálogo) -->
     <script>

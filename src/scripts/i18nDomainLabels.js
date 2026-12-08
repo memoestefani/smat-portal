@@ -135,133 +135,15 @@ const DOMAIN_LABELS_I18N = Object.freeze({
 });
 
 /**
- * Taxonomía Comercial Canónica Única de 5 Áreas de Planta (`D03-V27`, cero códigos `AV-*` visibles).
- * Usada de forma idéntica en Header, Home, Catálogo, PDP y Footer.
+ * Taxonomía Comercial Canónica y Contrato de Superficie V31 (`D12-V31`).
+ * Re-exportado desde `commercialSurfaceContract.js` preservando fachada 100% compatible.
  */
-export const SMAT_PLANT_AREAS_CANONICAL = Object.freeze([
-  Object.freeze({
-    key: 'bombeo',
-    slugEs: '/catalogo/?area=bombeo',
-    slugEn: '/en/catalog/?area=bombeo',
-    stationEs: '/bombeo/',
-    stationEn: '/en/pumping/',
-    labelEs: 'Bombas para Lodos',
-    labelEn: 'Slurry Pumps',
-  }),
-  Object.freeze({
-    key: 'clasificacion',
-    slugEs: '/catalogo/?area=clasificacion',
-    slugEn: '/en/catalog/?area=clasificacion',
-    stationEs: '/clasificacion/',
-    stationEn: '/en/classification/',
-    labelEs: 'Hidrociclones y Cribas',
-    labelEn: 'Hydrocyclones & Screens',
-  }),
-  Object.freeze({
-    key: 'flotacion',
-    slugEs: '/catalogo/?area=flotacion',
-    slugEn: '/en/catalog/?area=flotacion',
-    stationEs: '/flotacion/',
-    stationEn: '/en/flotation/',
-    labelEs: 'Flotación',
-    labelEn: 'Flotation',
-  }),
-  Object.freeze({
-    key: 'filtracion',
-    slugEs: '/catalogo/?area=filtracion',
-    slugEn: '/en/catalog/?area=filtracion',
-    stationEs: '/filtracion/',
-    stationEn: '/en/filtration/',
-    labelEs: 'Filtración',
-    labelEn: 'Filtration',
-  }),
-  Object.freeze({
-    key: 'control',
-    slugEs: '/catalogo/?area=control',
-    slugEn: '/en/catalog/?area=control',
-    stationEs: '/control-de-procesos/',
-    stationEn: '/en/process-control/',
-    labelEs: 'Control y Laboratorio',
-    labelEn: 'Process Control & Lab',
-  }),
-]);
-
-/**
- * @param {string} [areaKey='bombeo']
- * @param {'es'|'en'} [lang='es']
- * @returns {string}
- */
-export function getCanonicalPlantAreaLabel(areaKey = 'bombeo', lang = 'es') {
-  const k = String(areaKey || 'bombeo').trim().toLowerCase();
-  const isEn = String(lang).toLowerCase() === 'en';
-  const hit = SMAT_PLANT_AREAS_CANONICAL.find((a) => a.key === k) || SMAT_PLANT_AREAS_CANONICAL[0];
-  return isEn ? hit.labelEn : hit.labelEs;
-}
-
-/**
- * Etiquetas canónicas únicas del carrito / cotización en todo el embudo (Cero sinónimos mezclados).
- */
-export const SMAT_CART_LABELS = Object.freeze({
-  es: Object.freeze({
-    noun: 'Requisición',
-    headerLabel: 'Tu Requisición',
-    drawerTitle: 'Tu Requisición',
-    addCta: '+ Agregar a Requisición',
-    addShort: '+ Requisición',
-    pasteExcelLabel: 'Pegar lista Excel / SAP',
-    emptyTitle: 'Partidas en Tu Requisición',
-    emptyPrompt: 'Tu Requisición está vacía. Agrega refacciones desde el catálogo.',
-  }),
-  en: Object.freeze({
-    noun: 'Requisition',
-    headerLabel: 'Your Requisition',
-    drawerTitle: 'Your Requisition',
-    addCta: '+ Add to Requisition',
-    addShort: '+ Requisition',
-    pasteExcelLabel: 'Paste Excel / SAP list',
-    emptyTitle: 'Items in Your Requisition',
-    emptyPrompt: 'Your Requisition is empty. Add spares from the catalog.',
-  }),
-});
-
-/**
- * Contrato único SSOT de superficie comercial V30 (`D01-V30` / `D06-V30`):
- * unifica los 2 carriles de navegación, la etiqueta canónica de lista privada y los canales telefónicos.
- */
-export const SURFACE_CONTRACT = Object.freeze({
-  lanes: Object.freeze({
-    catalog: Object.freeze({
-      es: 'Catálogo',
-      en: 'Catalog',
-      hrefEs: '/catalogo/',
-      hrefEn: '/en/catalog/',
-    }),
-    areas: Object.freeze({
-      es: 'Áreas de Planta',
-      en: 'Plant Areas',
-    }),
-  }),
-  pasteList: Object.freeze({
-    es: 'Pegar lista Excel / SAP',
-    en: 'Paste Excel / SAP list',
-    hrefEs: '/cotizar/?mode=lista#rfq',
-    hrefEn: '/en/quote/?mode=list#rfq',
-  }),
-  phones: Object.freeze({
-    whatsapp: Object.freeze({
-      number: '(618) 367-0664',
-      href: 'https://wa.me/526183670664',
-      roleEs: 'WhatsApp Ventas Técnicas',
-      roleEn: 'Technical Sales WhatsApp',
-    }),
-    switchboard: Object.freeze({
-      number: '(618) 810-4408',
-      href: 'tel:+526188104408',
-      roleEs: 'Conmutador Planta Durango',
-      roleEn: 'Durango Plant Switchboard',
-    }),
-  }),
-});
+export {
+  SMAT_PLANT_AREAS_CANONICAL,
+  getCanonicalPlantAreaLabel,
+  SMAT_CART_LABELS,
+  SURFACE_CONTRACT,
+} from './commercialSurfaceContract.js';
 
 /**
  * Formatea conteo comercial industrial ("5 medidas" / "5 sizes", cero "tallas").

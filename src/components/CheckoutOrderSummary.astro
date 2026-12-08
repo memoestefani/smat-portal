@@ -53,6 +53,7 @@ const isEs = lang === 'es';
     </button>
     <a
       id="qw-wa-fallback-link"
+      data-wa-folio-link="1"
       href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
       target="_blank"
       rel="noopener noreferrer"
@@ -79,21 +80,6 @@ const isEs = lang === 'es';
     <li>{isEs ? 'Verificación dimensional 1:1 en plantilla maestra' : '1:1 master-template dimensional verification'}</li>
     <li>{isEs ? 'Trazabilidad por lote y certificado ASTM A532 Cr27' : 'Lot traceability & ASTM A532 Cr27 certification'}</li>
   </ul>
-
-  <details class="cos-passport-details" id="cos-vendor-passport-details">
-    <summary class="cos-passport-summary">
-      {isEs ? 'Datos fiscales SAT CFDI 4.0 (.vcf / .json)' : 'SAT CFDI 4.0 Vendor Sheet (.vcf / .json)'}
-    </summary>
-    <div class="cos-passport-actions">
-      <button type="button" class="btn btn-outline btn-sm smat-tap-btn" data-download-passport-vcf="1">
-        {isEs ? 'Descargar vCard (.vcf)' : 'Download vCard (.vcf)'}
-      </button>
-      <button type="button" class="btn btn-outline btn-sm smat-tap-btn" data-download-passport-json="1">
-        {isEs ? 'Ficha Proveedor (.json)' : 'Vendor Sheet (.json)'}
-      </button>
-      <p class="cos-toast hidden" data-passport-status role="status" aria-live="polite" hidden></p>
-    </div>
-  </details>
 </aside>
 
 <script>
@@ -241,44 +227,12 @@ const isEs = lang === 'es';
       justify-content: center;
       font-weight: 700;
     }
-    @media (max-width: 959px) {
-      .cos-actions {
-        position: sticky;
-        bottom: 0;
-        background: #ffffff;
-        padding-top: 0.5rem;
-        padding-bottom: env(safe-area-inset-bottom, 0.25rem);
-        border-top: 1px solid #e2e8f0;
-        z-index: 5;
-      }
-    }
     .cos-share-feedback,
     .cos-toast {
       margin: 0;
       font-size: 0.76rem;
       font-weight: 700;
       color: #065f46;
-    }
-    .cos-passport-details {
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f8fafc;
-      padding: 0.35rem 0.7rem;
-    }
-    .cos-passport-summary {
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      cursor: pointer;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #0c4a6e;
-    }
-    .cos-passport-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.35rem 0 0.45rem;
     }
   }
 </style>

@@ -29,7 +29,7 @@ const isEs = lang === 'es';
     id="qw-private-parts-input"
     name="lista_partidas_privada"
     class="wb-input font-mono-tech wb-private-parts-textarea"
-    rows="4"
+    rows="3"
     placeholder={isEs
       ? 'Ej. 4x E4147 A05 | 2x Cuello Succión 6x4 Cr27 | Lista interna de planta'
       : 'e.g. 4x E4147 A05 | 2x 6x4 Cr27 Throat Bush | Internal plant BOM lines'}
@@ -59,8 +59,8 @@ const isEs = lang === 'es';
       background: #f8fafc;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.65rem;
     }
     .wb-private-parts-card.hidden,
     .qw-private-mode-banner.hidden,
@@ -70,34 +70,36 @@ const isEs = lang === 'es';
     .qw-private-mode-banner {
       background: #7c2d12;
       color: #ffffff;
-      padding: 0.6rem 0.8rem;
+      padding: 0.42rem 0.68rem;
       border-radius: 8px;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.45rem;
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
-      font-size: 0.82rem;
+      gap: 0.1rem;
+      font-size: 0.78rem;
     }
     .wb-private-parts-label {
       display: block;
-      margin-bottom: 0.45rem;
-      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
       color: #0f172a;
     }
     .wb-private-parts-textarea {
       width: 100%;
-      min-height: 88px;
+      min-height: 68px;
       resize: vertical;
     }
     .qw-private-parts-preview {
-      margin-top: 0.55rem;
-      padding: 0.55rem 0.75rem;
+      margin-top: 0.4rem;
+      padding: 0.4rem 0.65rem;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
       color: #0f172a;
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: 0.75rem;
+      line-height: 1.38;
+      max-height: 112px;
+      overflow-y: auto;
     }
     .wb-private-parts-status {
       font-size: 0.78rem;
@@ -277,7 +279,11 @@ const isEs = lang === 'es';
         }
       }
       if (scrollToContact && (matchedCount > 0 || count > 0)) {
+        const nameInput = document.getElementById('wb-name');
         document.getElementById('stage-specs-contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (nameInput && typeof nameInput.focus === 'function') {
+          try { nameInput.focus({ preventScroll: true }); } catch { nameInput.focus(); }
+        }
       }
     };
 

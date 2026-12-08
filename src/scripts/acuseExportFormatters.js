@@ -8,8 +8,9 @@
  */
 
 import { buildAcuseSapAndTsvLines } from './acuseProjectionHelpers.js';
-import { normalizeCheckoutLane } from './cartLineResolver.js';
+import { normalizeCheckoutLane, summarizeCartMassAndFreight } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
+import { buildStructuredWhatsAppOrderUrl } from './leadPayloadSerializer.js';
 import { buildSapAnexo22ComplianceSummary } from './vendorPassportAndTradeInController.js';
 
 /**
@@ -141,4 +142,26 @@ export function buildAcuseVendorPassportJson(opts = {}) {
     metallurgyCert: 'ASTM A532 Clase III Tipo A Cr27 >= 650 HB / HRC >= 58',
     anexo22Compliance: anexo22,
   };
+}
+
+/**
+ * Construye URL WhatsApp estructurada para el Acuse Formal (`/acuse/` y `/en/thank-you/`).
+ * @param {Record<string, any>} [opts={}]
+ * @returns {string}
+ */
+export function buildAcuseWhatsAppOrderUrl(opts = {}) {
+  const items = Array.isArray(opts.items) ? opts.items : [];
+  const massSummary = summarizeCartMassAndFreight(items);
+  return buildStructuredWhatsAppOrderUrl({
+    folio: opts.folio || 'SMAT-2026-RFQ',
+    items,
+    privatePartList: opts.privatePartList || [],
+    company: opts.empresa || opts.company || '',
+    name: opts.nombre || opts.name || '',
+    lane: opts.lane || '',
+    destination: opts.destino || opts.destination || '',
+    totalMassKg: massSummary.totalKnownMassKg,
+    freightBand: items.length ? massSummary.freightBand : '',
+    lang: opts.lang === 'en' ? 'en' : 'es',
+  });
 }

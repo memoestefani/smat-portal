@@ -33,23 +33,21 @@ const {
   data-diagram-surjectivity={diagramSurjectivity.surjective ? '1' : '0'}
   data-avenues-count={String(Object.keys(quickByAvenue).length)}
 >
-  <section id="stratum1-dropin-verifier" class="card no-print smat-island-card smat-mb-sm" data-stratum-1-instrument>
-    <div class="smat-flex-between catalog-compact-head">
-      <div>
-        <h1 class="verifier-title">{isEs ? 'Catálogo SMAT Minerals' : 'SMAT Minerals Catalog'}</h1>
-        <p class="table-subtitle">
-          {isEs
-            ? 'Refacciones, conjuntos de desgaste y equipos por circuito minero.'
-            : 'Wear assemblies, spares and process equipment by mining circuit.'}
-        </p>
-      </div>
-      <div class="smat-chip-row">
-        <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline btn-sm smat-tap-btn catalog-private-btn">
-          <span>{isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}</span>
-        </a>
-      </div>
+  <header class="smat-flex-between catalog-compact-head smat-mb-sm no-print">
+    <div>
+      <h1 class="verifier-title">{isEs ? `Catálogo SMAT Minerals (${Object.values(quickByAvenue).reduce((s, a) => s + a.length, 0)})` : `SMAT Minerals Catalog (${Object.values(quickByAvenue).reduce((s, a) => s + a.length, 0)})`}</h1>
+      <p class="table-subtitle">
+        {isEs
+          ? 'Refacciones, conjuntos de desgaste y equipos por área de planta.'
+          : 'Wear assemblies, spares and process equipment by plant area.'}
+      </p>
     </div>
-  </section>
+    <div class="smat-chip-row">
+      <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-home-paste-link smat-tap-btn catalog-private-btn">
+        <span>{isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}</span>
+      </a>
+    </div>
+  </header>
 
   <CatalogAvenuesMatrix lang={lang} />
 
