@@ -310,5 +310,21 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(readSiteFile('src/pages/nosotros.astro').includes('data-about-buyable-skus="1"'), 'RC-10a: /nosotros/ debe exponer SKUs comprables');
     assert.ok(readSiteFile('src/pages/en/about.astro').includes('data-about-buyable-skus="1"'), 'RC-10a: /en/about/ debe exponer SKUs comprables');
     assert.equal(fs.existsSync(path.join(SITE_ROOT, 'src/components/VerticalStorefrontSection.astro')), false, 'VerticalStorefrontSection eliminado como residuo');
+
+    const smatPlantPattern = /\b(Planta Durango|Planta Central|Planta SMAT|nuestra planta|Durango Plant|Durango Facility)\b/i;
+    for (const rel of [
+      'src/components/Header.astro',
+      'src/components/Footer.astro',
+      'src/pages/nosotros.astro',
+      'src/pages/en/about.astro',
+      'src/components/ProductBuyBox.astro',
+      'src/components/islands/HomeLandingIsland.astro',
+      'src/pages/cumplimiento.astro',
+      'src/pages/en/compliance.astro',
+      'src/pages/cobertura/index.astro',
+      'src/pages/en/coverage/index.astro',
+    ]) {
+      assert.equal(smatPlantPattern.test(readSiteFile(rel)), false, `${rel} debe referirse a SMAT como Almacén / Warehouse y no como Planta / Facility`);
+    }
   });
 });

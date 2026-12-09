@@ -4,7 +4,7 @@
 # Version: v20.0
 # Sitemap: https://smatminerals.com/sitemap-index.xml
 # Robots: https://smatminerals.com/robots.txt
-# Fiscal Headquarters & Engineering Facility: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., C.P. 34166, Mexico
+# Fiscal Headquarters & Central Warehouse: Mariano Salas #114, Col. Primer Presidente, Durango, Dgo., C.P. 34166, Mexico
 # Direct Phones: (618) 810-4408 / (618) 810-4428
 # Engineering WhatsApp: +52 (618) 367-0664
 # Contacts: ventas@smatminerals.com, contacto@smatminerals.com

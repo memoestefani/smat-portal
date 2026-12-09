@@ -24,7 +24,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
   <div class="container footer-content">
     {!isCheckoutShell && (
     <div class="footer-grid footer-grid--3cols">
-      <!-- Columna 1: Identidad y Planta Central Durango (NAP) -->
+      <!-- Columna 1: Identidad y Almacén Central Durango (NAP) -->
       <div class="footer-col brand-col">
         <div class="footer-brand">
           <LogoSmat variant="dark" height={36} />
@@ -37,7 +37,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
         </p>
         <div class="nap-box">
           <p class="nap-item">
-            <strong>{isEs ? 'Domicilio Fiscal y Planta:' : 'Fiscal HQ & Plant:'}</strong><br />
+            <strong>{isEs ? 'Domicilio Fiscal y Almacén:' : 'Fiscal HQ & Warehouse:'}</strong><br />
             {companyData.address.street || 'Mariano Salas #114'}, {companyData.address.colonia}, {companyData.address.city}, Dgo., C.P. {companyData.address.postal_code}.
           </p>
           <p class="nap-item">
@@ -65,13 +65,13 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
 
       <!-- Columna 3: Catálogo, Ingeniería y Protocolos -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Catálogo, Ingeniería y Protocolo' : 'Catalog, Facility & Protocol'}</h4>
+        <h4 class="col-heading">{isEs ? 'Catálogo, Ingeniería y Protocolo' : 'Catalog, Warehouse & Protocol'}</h4>
         <ul class="footer-links smat-footer-links-spaced">
           <li><a href={isEs ? catalogSurface.pathEs : catalogSurface.pathEn}><strong>{isEs ? `Catálogo completo (${catalogCount} familias)` : `Full Catalog (${catalogCount} families)`}</strong></a></li>
           <li><a href={isEs ? '/diagnostico/' : '/en/diagnostics/'}>{isEs ? 'Diagnóstico de Fallas en Planta' : 'Plant Equipment Failure Diagnostics'}</a></li>
           <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor SAT / CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
-          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Planta Durango' : 'Durango Facility'}</a> · <a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura' : 'Coverage'}</a> · <a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías' : 'Guides'}</a> · <a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Contacto' : 'Contact'}</a></li>
+          <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Almacén Durango' : 'Durango Warehouse'}</a> · <a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura' : 'Coverage'}</a> · <a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías' : 'Guides'}</a> · <a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Contacto' : 'Contact'}</a></li>
         </ul>
         <div class="logistics-card">
           <div class="logistics-badge-title">

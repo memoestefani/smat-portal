@@ -150,7 +150,7 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
     },
     {
       question: `¿Cómo verifican el ajuste dimensional 1:1 antes de embarcar desde Durango?`,
-      answer: `Cada partida pasa por cotejo físico con plantilla maestra de barrenos/caras y medición de dureza Brinell o Shore en nuestra planta de Durango. ${massTextEs}`,
+      answer: `Cada partida pasa por cotejo físico con plantilla maestra de barrenos/caras y medición de dureza Brinell o Shore en nuestro almacén de Durango. ${massTextEs}`,
     },
     {
       question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,

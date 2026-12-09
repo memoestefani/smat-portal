@@ -7,9 +7,9 @@
 
 /** @type {Array<[RegExp, string]>} */
 const FORBIDDEN_HEAD_REPLACEMENTS = [
-  [/\b(?:Almacén|Almacen)\s+Central(?:\s+Durango)?\b/gi, 'Planta SMAT Durango'],
-  [/\bDurango\s+Central\s+Warehouse\b/gi, 'SMAT Durango Engineering'],
-  [/\bCentral\s+Warehouse\b/gi, 'SMAT Durango Facility'],
+  [/\bPlanta\s+(?:SMAT\s+)?Durango\b/gi, 'Almacén Durango'],
+  [/\bSMAT\s+Durango\s+(?:Plant|Facility)\b/gi, 'SMAT Durango Warehouse'],
+  [/\bDurango\s+(?:Plant|Facility)\b/gi, 'Durango Warehouse'],
   [/\b24\s*a\s*72\s*horas\b/gi, 'envío coordinado nacional'],
   [/\b(?:E4147|D3147|D075C21|F6147|G8147|DAM005)\b/gi, ''],
 ];
@@ -248,14 +248,14 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Inspect real slurry cavitation, Cr27 abrasion, filter cloth blinding and cyclone roping failures to specify the exact 1:1 replacement.',
   },
   '/nosotros/': {
-    title: 'Ingeniería, Fundición Cr27 y Planta Durango | SMAT',
+    title: 'Ingeniería, Cr27 y Almacén Durango | SMAT',
     description:
-      'Planta SMAT Minerals en Durango, México: fundición Alto Cromo 27% A05, colado de elastómeros R55/PU, metrología 1:1 y embarques nacionales.',
+      'Almacén SMAT Minerals en Durango, México: fabricación bajo plano, Cr27 27% A05, elastómeros R55/PU, metrología 1:1 y embarques nacionales.',
   },
   '/en/about/': {
-    title: 'Durango Foundry, Metallurgy & Engineering | SMAT',
+    title: 'Durango Foundry, Fabrication & Warehouse | SMAT',
     description:
-      'SMAT Minerals facility in Durango, Mexico: 27% High Chrome A05 casting, R55/PU elastomer molding, 1:1 metrology and national dispatch.',
+      'SMAT Minerals Warehouse in Durango, Mexico: custom fabrication, 27% High Chrome A05, R55/PU elastomers, 1:1 metrology and national dispatch.',
   },
   '/aviso/': {
     title: 'Aviso Legal y Política de Privacidad Zero-Cookie | SMAT',

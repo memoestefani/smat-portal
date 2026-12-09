@@ -115,9 +115,10 @@ fn validate_serp_head_html(html: &str, label: &str, seen_titles: &mut HashSet<St
         "f6147",
         "g8147",
         "dam005",
-        "almacén central",
-        "almacen central",
-        "central warehouse",
+        "planta smat",
+        "planta durango",
+        "durango plant",
+        "durango facility",
     ] {
         if head_lower.contains(forbidden) {
             return Err(format!(
@@ -205,7 +206,7 @@ mod tests {
         );
         assert!(validate_serp_head_html(&long_title_html, "long.html", &mut seen).is_err());
 
-        let bom_head_html = "<html><head><title>Bombas | SMAT</title><meta name=\"description\" content=\"Lotes E4147 desde Almacén Central Durango.\"></head></html>";
+        let bom_head_html = "<html><head><title>Bombas | SMAT</title><meta name=\"description\" content=\"Lotes E4147 desde Planta Durango.\"></head></html>";
         assert!(validate_serp_head_html(bom_head_html, "bom.html", &mut seen).is_err());
 
         let valid_pdf = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\nxref\n0 2\n%%EOF\n";

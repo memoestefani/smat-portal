@@ -132,8 +132,8 @@ export const SURFACE_CONTRACT = Object.freeze({
     switchboard: Object.freeze({
       number: '(618) 810-4408',
       href: 'tel:+526188104408',
-      roleEs: 'Conmutador Planta Durango',
-      roleEn: 'Durango Plant Switchboard',
+      roleEs: 'Conmutador Almacén Durango',
+      roleEn: 'Durango Warehouse Switchboard',
     }),
   }),
 });

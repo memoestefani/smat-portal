@@ -25,8 +25,8 @@
         "e164": "+526188104408",
         "type": "primary_office_line",
         "secondary": false,
-        "label_es": "Conmutador Oficina / Planta Durango",
-        "label_en": "Durango Office & Plant Switchboard"
+        "label_es": "Conmutador Oficina / Almacén Durango",
+        "label_en": "Durango Office & Warehouse Switchboard"
       },
       {
         "display": "(618) 810-4428",

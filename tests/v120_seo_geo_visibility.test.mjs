@@ -234,16 +234,17 @@ describe('v19.0 Fase 4 — Auditoria Estática y Compilado dist/ (0-404, Hreflan
 });
 
 describe('v20.0 — Presupuesto SERP <=60/<=155, 46 PDFs Deterministas, Atribucion Zero-Cookie y CI', () => {
-  test('SLICE-V20-01/03: seoSerpBudget acota <=60 chars / <=580 px, <=155 desc y purga E4147/Almacen Central', () => {
+  test('SLICE-V20-01/03: seoSerpBudget acota <=60 chars / <=580 px, <=155 desc y purga E4147/Planta Durango', () => {
     const customTitle = buildSeoTitle({ primary: 'Impulsor Cerrado Alto Cromo 27% para Bomba Lodos Serie AH', maxChars: 60 });
     const customMeta = resolveRouteSeoMeta({ canonicalPath: '/productos/test/', title: customTitle, description: 'ok' });
     assert.ok(customMeta.title.length <= 60 && customMeta.titlePx <= 580);
     const cleanedDesc = buildSeoDescription({
-      text: 'Suministro desde Almacén Central Durango de lotes E4147, D3147 y camisa D075C21 en 24 a 72 horas para mineria mexicana.',
+      text: 'Suministro desde Planta Durango de lotes E4147, D3147 y camisa D075C21 en 24 a 72 horas para mineria mexicana.',
       maxChars: 155,
     });
     assert.ok(cleanedDesc.length <= 155);
-    assert.equal(/E4147|D3147|D075C21|Almac[eé]n Central|24 a 72 horas/i.test(cleanedDesc), false);
+    assert.equal(/E4147|D3147|D075C21|Planta Durango|24 a 72 horas/i.test(cleanedDesc), false);
+    assert.ok(cleanedDesc.includes('Almacén Durango'));
 
     const i18nRoutes = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
     for (const pair of i18nRoutes.static_pairs) {

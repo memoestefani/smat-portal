@@ -60,7 +60,7 @@ export function formatSapPlaintextImpl(data = {}) {
   const logisticsText = logisticsLabels[logisticsMode] || logisticsMode;
   const channelLabels = {
     llamada: 'Llamada telefónica directa',
-    whatsapp: 'WhatsApp de Planta (L-V 08:00-18:00)',
+    whatsapp: 'WhatsApp de Almacén (L-V 08:00-18:00)',
     correo: 'Correo formal con cotización PDF'
   };
   const channelMode = data.channel_preference || data.canal_preferido || data.channel_pref || 'whatsapp';

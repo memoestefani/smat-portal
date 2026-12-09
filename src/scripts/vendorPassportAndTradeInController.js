@@ -123,7 +123,7 @@ export function buildSmatVendorVcardString(companyMeta = {}) {
     'VERSION:4.0',
     `FN:${tradeName} — Ingeniería y Suministro Minero`,
     `ORG:${companyName};Ingeniería de Aplicaciones y Almacén Central Durango`,
-    'TITLE:Mesa de Ingeniería de Planta y Atención a Compras B2B',
+    'TITLE:Mesa de Ingeniería, Almacén y Atención a Compras B2B',
     'TEL;TYPE=work,voice;VALUE=uri:tel:+52-618-810-4408',
     'TEL;TYPE=cell,text;VALUE=uri:tel:+52-618-367-0664',
     `EMAIL;TYPE=work:${contactEmail}`,
