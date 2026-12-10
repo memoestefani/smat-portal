@@ -21,27 +21,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node 20
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: 'npm'
 
-      - name: Wait for Cloudflare Pages propagation (HTTP 200 on IndexNow key & sitemap)
+      - name: Wait for Cloudflare Pages propagation (HTTP 200 on IndexNow key)
         shell: bash
         run: |
           KEY_URL="https://smatminerals.com/a7d9e4c2b8f1406395a2c6e1d4b8f037.txt"
-          SITEMAP_URL="https://smatminerals.com/sitemap-0.xml"
-          for i in $(seq 1 16); do
+          for i in $(seq 1 12); do
             KEY_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$KEY_URL" || echo "000")
-            SM_CODE=$(curl -s -o /dev/null -w "%{http_code}" "$SITEMAP_URL" || echo "000")
-            echo "Attempt $i/16 -> key=$KEY_CODE sitemap=$SM_CODE"
-            if [ "$KEY_CODE" = "200" ] && [ "$SM_CODE" = "200" ]; then
+            echo "Attempt $i/12 -> key=$KEY_CODE"
+            if [ "$KEY_CODE" = "200" ]; then
               exit 0
             fi
             sleep 15
           done
-          echo "Cloudflare propagation timeout waiting for HTTP 200"
+          echo "Cloudflare propagation timeout waiting for IndexNow key HTTP 200"
           exit 1
 
-      - name: Push delta URLs to IndexNow from live sitemap
-        run: node tools/ping_indexnow.mjs --push --live-sitemap
+      - name: Install dependencies and build static sitemap
+        run: npm ci --no-audit --no-fund && npm run build
+
+      - name: Push delta URLs to IndexNow from built dist
+        run: node tools/ping_indexnow.mjs --push
