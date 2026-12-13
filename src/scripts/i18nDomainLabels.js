@@ -300,26 +300,6 @@ export function formatUrgencyBandHuman(rawUrgency = '', lang = 'es') {
   return String(rawUrgency || '').replace(/_/g, ' ').trim();
 }
 
-const HUMAN_CATALOG_PART_LABELS = Object.freeze({
-  FILTRO_BATCH_LAB: { es: 'Filtro de Presión Batch (Lab)', en: 'Batch Pressure Filter (Lab)' },
-  BALANZA_MARCY: { es: 'Balanza de Densidad Marcy', en: 'Marcy Pulp Density Scale' },
-  TAMICES_ASTM: { es: 'Juego de Tamices ASTM E11', en: 'ASTM E11 Test Sieve Stack' },
-});
-
-/**
- * Traduce claves internas de rol/instrumento en etiquetas limpias para el catálogo.
- * @param {string} rawCode
- * @param {'es'|'en'} [lang='es']
- * @returns {string}
- */
-export function formatCatalogPartCodeHuman(rawCode = '', lang = 'es') {
-  const isEn = String(lang).toLowerCase() === 'en';
-  const k = String(rawCode || '').trim().toUpperCase();
-  const entry = HUMAN_CATALOG_PART_LABELS[k];
-  if (entry) return isEn ? entry.en : entry.es;
-  return String(rawCode || '').replace(/_/g, ' ').trim();
-}
-
 /**
  * Taxonomía comercial limpia de las líneas operativas (sin etiquetas internas de puertas).
  */
@@ -354,27 +334,6 @@ export const SMAT_SUPPLY_DOORS = Object.freeze({
   classificationSubEs: 'Clasificación • Hidrociclones D6–D20 y Cribas',
   classificationSubEn: 'Classification • D6–D20 Hydrocyclones & Screens',
 });
-
-const HUMAN_DISCHARGE_REGIME_LABELS = Object.freeze({
-  ROPING_CORDON: { es: 'Alerta: acordonamiento en ápex', en: 'Alert: apex roping detected' },
-  UMBRELLA_DILUTE: { es: 'Descarga diluida en paraguas', en: 'Dilute umbrella spray' },
-  SEMI_UMBRELLA: { es: 'Cono estable semi-paraguas', en: 'Stable semi-umbrella cone' },
-  SPRAY_NORMAL: { es: 'Descarga normal en cono abierto', en: 'Normal open-cone spray' },
-});
-
-/**
- * Formatea el régimen de descarga de hidrociclón sin exponer tokens internos.
- * @param {string} [rawRegime='']
- * @param {'es'|'en'} [lang='es']
- * @returns {string}
- */
-export function formatDischargeRegimeHuman(rawRegime = '', lang = 'es') {
-  const isEn = String(lang).toLowerCase() === 'en';
-  const k = String(rawRegime || '').trim().toUpperCase();
-  const entry = HUMAN_DISCHARGE_REGIME_LABELS[k];
-  if (entry) return isEn ? entry.en : entry.es;
-  return String(rawRegime || '').replace(/_/g, ' ').trim();
-}
 
 const HUMAN_LOGISTICS_DESTINATIONS = Object.freeze({
   warehouse_durango_pickup: {

@@ -14,25 +14,24 @@ import {
   enrichTrayItemsPreservingMetadata as enrichTrayItemsHelper,
   formatAcuseTrayRowHtml,
   isNonPumpDomain as isNonPumpDomainHelper,
-  resolvePrimaryJrpSkuForFolio,
 } from './acuseProjectionHelpers.js';
 import {
   buildAcuseSapPlaintextBlock,
   buildAcuseWhatsAppOrderUrl,
-} from './acuseExportFormatters.js';
+  formatDualCheckoutPayload,
+} from './requisitionFormatters.js';
 import { bindAcuseActionBar } from './acuseActionBarBinder.js';
 import { normalizeCheckoutLane } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman, formatLogisticsDestinationHuman } from './i18nDomainLabels.js';
 import { resolveHonestWebhookStatus, OUTBOX_STATUS, isPlaceholderWebhookUrl } from './leadOutboxStateMachine.js';
 import { dispatchLeadWebhookAsync } from './leadWebhookTransport.js';
-import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
+import { calculateCoupledReorderWindowDays } from './requisitionPriorityAndJrpEngine.js';
 import {
   deriveSessionLifecycleState,
   loadRfqSession,
   saveRfqSession,
-} from './rfqSessionStore.js';
+} from './requisitionCartCore.js';
 import { loadUnifiedEngineeringAndWorkbenchState } from './verticalStateAndCtaSyncBridge.js';
-import { formatDualCheckoutPayload } from './workbenchExportFormatters.js';
 
 export const buildAcuseViewModel = buildAcuseVmPure;
 
@@ -198,52 +197,12 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const emptyCardEl = document.getElementById('acuse-empty-state-card');
     const printSheetEl = document.getElementById('print-sheet');
     const actionsEl = document.getElementById('acuse-screen-actions');
-    const jrpAsideEl = document.getElementById('acuse-jrp-upsell-section');
     if (sectionRoot) {
       sectionRoot.setAttribute('data-acuse-state', isEmptyRequisition ? 'EMPTY_STATE' : 'OFFLINE_QUEUED');
     }
     if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
-    if (jrpAsideEl) {
-      const jrpDecision = resolvePrimaryJrpSkuForFolio(trayState.items || [], {
-        lane: normalizeCheckoutLane(selectedLaneParam, isEn ? 'en' : 'es'),
-        lang: isEn ? 'en' : 'es',
-      });
-      const hideJrp = isEmptyRequisition || !jrpDecision.visible;
-      jrpAsideEl.classList.toggle('hidden', hideJrp);
-      if (hideJrp) {
-        jrpAsideEl.setAttribute('hidden', '');
-      } else {
-        jrpAsideEl.removeAttribute('hidden');
-        const jrpCore = jrpAsideEl.querySelector('[data-domain-root="jrp"]');
-        if (jrpCore) {
-          jrpCore.setAttribute('data-active-sku', jrpDecision.skuId);
-          jrpCore.setAttribute('data-coupled-sku', jrpDecision.coupledSkuId || '');
-        }
-        const addBtn = jrpAsideEl.querySelector('[data-quick-tray-add]');
-        if (addBtn && jrpDecision.skuId) {
-          addBtn.setAttribute('data-quick-tray-add', jrpDecision.skuId);
-          addBtn.setAttribute('data-tray-part-code', jrpDecision.partCode || jrpDecision.skuId);
-          addBtn.setAttribute('data-sku-title', jrpDecision.title || jrpDecision.skuId);
-          addBtn.setAttribute('data-sku-size', jrpDecision.series || '');
-          addBtn.setAttribute('data-sku-material', jrpDecision.material || '');
-          addBtn.setAttribute('data-sku-circuit', jrpDecision.circuit || 'bombeo');
-          addBtn.textContent = isEn
-            ? `+ Add ${jrpDecision.partCode || jrpDecision.skuId} to Tray`
-            : `+ Bandeja (${jrpDecision.partCode || jrpDecision.skuId})`;
-        }
-        const pairBtn = jrpAsideEl.querySelector('[data-add-coupled-pair-btn]');
-        if (pairBtn && jrpDecision.coupledSkuId) {
-          pairBtn.setAttribute('data-pair-primary-sku', jrpDecision.skuId);
-          pairBtn.setAttribute('data-pair-primary-title', jrpDecision.title || jrpDecision.skuId);
-          pairBtn.setAttribute('data-pair-secondary-sku', jrpDecision.coupledSkuId);
-          pairBtn.setAttribute('data-pair-secondary-title', jrpDecision.coupledTitle || jrpDecision.coupledSkuId);
-          pairBtn.setAttribute('data-pair-series', jrpDecision.series || '');
-          pairBtn.setAttribute('data-pair-material', jrpDecision.material || '');
-        }
-      }
-    }
     if (isEmptyRequisition) {
       return;
     }
@@ -454,41 +413,6 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
         : ''
     ].filter(Boolean).join(' • ') || (isEn ? 'Operational continuity assessment at Durango Central Warehouse.' : 'Evaluación de continuidad operativa en Almacén Central Durango.');
 
-    const fullPayloadPre = document.getElementById('acuse-full-payload-pre');
-    if (fullPayloadPre) {
-      const detailPayload = {
-        folio,
-        urgencia,
-        gate_classification: gateClassVal,
-        trust_boundary_id: trustBoundaryId,
-        webhook_status: resolvedWebhook.state,
-        webhook_verified_delivery: resolvedWebhook.verifiedDelivery,
-        memoria_hidraulica: hidraulica,
-        estacion_despiece: estacion,
-        cedula_metrologia: metrologia,
-        tco_resumen: fullTcoAndProfile,
-        material_wet_end: material,
-        arreglo_transmision: transmision,
-        rama_sellado: sealBranch,
-        peso_pieza_kg: pesoKg || '',
-        claro_axial_mm: claroMm,
-        ancho_impulsor_b2_mm: b2Mm,
-        capacidad_rodamiento_c_kn: capCKn,
-        velocidad_punta_u2_ms: u2Ms,
-        rpm_bomba_n2: n2Rpm,
-        carga_radial_fr_kn: frKn,
-        vida_rodamiento_l10h: l10h,
-        derating_eficiencia_er: erVal,
-        vida_estimada_impulsor_h: impLifeVal,
-        perdida_npsh_altitud_m: deltaNpshVal,
-        derating_motor_iec: motorDeratingVal,
-        multiplicador_motor_altitud: kMotorAltVal,
-        perdida_margen_vc_pct: pipeVelLossVal,
-        tray_items: trayState.items || []
-      };
-      fullPayloadPre.textContent = JSON.stringify(detailPayload, null, 2);
-    }
-
     const setText = (id, val) => {
       const el = document.getElementById(id);
       if (el) el.textContent = val;
@@ -597,7 +521,6 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       structReason,
       metrologia,
     });
-    setText('sap-plaintext-block', sapBlockText);
 
     bindAcuseActionBar({
       doc: document,

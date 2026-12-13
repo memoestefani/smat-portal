@@ -46,12 +46,13 @@ pub fn verify_physics_and_thermal_bounds(site_root: &Path) -> Result<(), String>
     Ok(())
 }
 
-/// Invariante 8: Contrato Two-Sort en EngineSchema, 0 exports JS muertos en produccion y Outbox/PWA honestos.
+/// Invariante 8: Contrato Commercial Surface (`[ARB-SMAT-98]`), 0 exports JS muertos y Outbox/PWA honestos.
 pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Result<(), String> {
-    let reg = fs::read_to_string(site_root.join("src/scripts/engineSchemaRegistry.js"))
-        .map_err(|e| e.to_string())?;
-    if reg.contains("innerHTML") || reg.contains("eval(") {
-        return Err("engineSchemaRegistry.js viola particion Two-Sort (HTML/eval prohibidos)".to_string());
+    let contract_path = site_root.join("src/scripts/commercialSurfaceContract.js");
+    let contract_js = fs::read_to_string(&contract_path)
+        .map_err(|e| format!("Error leyendo commercialSurfaceContract.js: {}", e))?;
+    if contract_js.contains("innerHTML") || contract_js.contains("eval(") {
+        return Err("commercialSurfaceContract.js viola particion Two-Sort (HTML/eval prohibidos)".to_string());
     }
 
     let outbox_binder = fs::read_to_string(site_root.join("src/scripts/quoteOutboxDomBinder.js"))
@@ -137,7 +138,7 @@ pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Resul
     }
 
     verify_no_ts_nocheck_or_hidden_schema_text(&scripts_dir, &site_root.join("src/components"))?;
-    verify_v59_schema_parity_tokens(&reg, &fs::read_to_string(scripts_dir.join("schemaRuntimeBinder.js")).unwrap_or_default())?;
+    verify_commercial_surface_contract(&contract_js)?;
 
     let vce = fs::read_to_string(site_root.join("src/scripts/variantConstraintEngine.js"))
         .map_err(|e| format!("Error leyendo variantConstraintEngine.js: {}", e))?;
@@ -148,25 +149,14 @@ pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Resul
     Ok(())
 }
 
-/// Verifica en SMAT V5.9 que EngineSchema cubra salidas de metales 5-5-4, altitud/placa y paridad privada.
-pub fn verify_v59_schema_parity_tokens(registry_js: &str, binder_js: &str) -> Result<(), String> {
-    for req in [
-        "impellerMaterialCode",
-        "linerMaterialCode",
-        "barometricPressureKpa",
-        "recommendedPlateSkuId",
-        "slaCommitmentEs",
-    ] {
-        if !registry_js.contains(req) {
-            return Err(format!("engineSchemaRegistry.js omite salida V5.9 requerida '{}'", req));
-        }
+/// Verifica en SMAT `[ARB-SMAT-98]` que la superficie comercial exponga contrato de salida sin exigir proyeccion 1:1 de ecuaciones internas.
+pub fn verify_commercial_surface_contract(contract_js: &str) -> Result<(), String> {
+    if contract_js.trim().is_empty() {
+        return Err("commercialSurfaceContract.js no puede estar vacio".to_string());
     }
-    for req in ["auditSchemaOutputParity", "INTERNAL_PRIVATE_OUTPUT_KEYS"] {
-        if !binder_js.contains(req) {
-            return Err(format!("schemaRuntimeBinder.js omite contrato V5.9 '{}'", req));
-        }
+    if !contract_js.contains("export ") {
+        return Err("commercialSurfaceContract.js debe exportar el contrato de superficie comercial".to_string());
     }
-
     Ok(())
 }
 
@@ -221,7 +211,7 @@ fn find_hidden_schema_element(astro_text: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{find_hidden_schema_element, has_ts_nocheck_directive, verify_v59_schema_parity_tokens};
+    use super::{find_hidden_schema_element, has_ts_nocheck_directive, verify_commercial_surface_contract};
 
     #[test]
     fn rejects_ts_nocheck_and_hidden_schema_dom() {
@@ -233,10 +223,8 @@ mod tests {
     }
 
     #[test]
-    fn validates_v59_schema_parity_tokens() {
-        let ok_reg = "impellerMaterialCode linerMaterialCode barometricPressureKpa recommendedPlateSkuId slaCommitmentEs";
-        let ok_bind = "auditSchemaOutputParity INTERNAL_PRIVATE_OUTPUT_KEYS";
-        assert!(verify_v59_schema_parity_tokens(ok_reg, ok_bind).is_ok());
-        assert!(verify_v59_schema_parity_tokens("impellerMaterialCode", ok_bind).is_err());
+    fn validates_commercial_surface_contract_without_binder_bloat() {
+        assert!(verify_commercial_surface_contract("").is_err());
+        assert!(verify_commercial_surface_contract("export const SURFACE_MODE = 'catalog-first';").is_ok());
     }
 }

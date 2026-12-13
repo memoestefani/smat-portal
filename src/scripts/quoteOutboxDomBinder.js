@@ -2,6 +2,7 @@
 import {
   OUTBOX_STATUS,
   WEBHOOK_OUTBOX_STATES,
+  canTransition,
   isPendingOutboxStatus,
   isPlaceholderWebhookUrl,
   recoverInterruptedOutboxEntries,
@@ -21,9 +22,8 @@ import {
   generateDeterministicFolio,
   loadRfqSession,
   saveRfqSession,
-  saveStationSnapshot,
   validateOrderForCheckout,
-} from './rfqSessionStore.js';
+} from './requisitionCartCore.js';
 
 /**
  * Construye payload estructurado completo del pedido B2B (`SLICE-V18A-12`).
@@ -196,16 +196,18 @@ function readDomInputValue(doc, id) {
  */
 function syncOutboxStateSnapshot(payload = {}, resolution = null, endpointUrl = '', httpStatus = 0) {
   const resolvedAttr = resolution?.dataAttr || 'offline_queued';
-  saveStationSnapshot('outbox', {
-    dispatchStatus: {
-      status: resolution?.state || OUTBOX_STATUS.QUEUED,
-      dataAttr: resolvedAttr,
-      endpointUrl,
-      httpStatus: Number(httpStatus || 0),
-      blocked: !resolution?.verifiedDelivery,
-      updatedAtIso: new Date().toISOString(),
+  saveRfqSession({
+    outbox: {
+      dispatchStatus: {
+        status: resolution?.state || OUTBOX_STATUS.QUEUED,
+        dataAttr: resolvedAttr,
+        endpointUrl,
+        httpStatus: Number(httpStatus || 0),
+        blocked: !resolution?.verifiedDelivery,
+        updatedAtIso: new Date().toISOString(),
+      },
+      lastPayload: payload,
     },
-    lastPayload: payload,
   });
 }
 
@@ -374,12 +376,13 @@ export function initQuoteOutboxController(
       items: payload.items,
       lista_partidas_privada: payload.lista_partidas_privada,
     }));
+    const initialStatus = !isOnline || !canDispatchNow ? OUTBOX_STATUS.QUEUED : OUTBOX_STATUS.SENDING;
     const updated = enqueueIdempotentOutboxEntry(readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY), {
       idempotencyKey: queuedIdempotencyKey,
       folio,
       email,
       payload,
-      status: !isOnline ? OUTBOX_STATUS.QUEUED : (canDispatchNow ? OUTBOX_STATUS.SENDING : OUTBOX_STATUS.QUEUED),
+      status: initialStatus,
     });
     try { win.localStorage?.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(updated)); } catch { /* ignore */ }
 
@@ -390,12 +393,14 @@ export function initQuoteOutboxController(
     if (canDispatchNow) {
       const sendResult = await dispatchLeadWebhookAsync(payload, 'web_quote_outbox', endpointUrl);
       httpStatus = sendResult.httpStatus || 0;
+      const targetStatus = httpStatus === 200 ? OUTBOX_STATUS.DISPATCHED : OUTBOX_STATUS.QUEUED;
+      const nextStatus = canTransition(initialStatus, targetStatus) ? targetStatus : OUTBOX_STATUS.QUEUED;
       const settled = enqueueIdempotentOutboxEntry(readOutboxStorageQueue(win, OUTBOX_STORAGE_KEY), {
         idempotencyKey: queuedIdempotencyKey,
         folio,
         email,
         payload,
-        status: httpStatus === 200 ? OUTBOX_STATUS.DISPATCHED : OUTBOX_STATUS.QUEUED,
+        status: nextStatus,
       });
       try { win.localStorage?.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(settled)); } catch { /* ignore */ }
       if (httpStatus === 200) {
@@ -425,7 +430,7 @@ export function initQuoteOutboxController(
     });
   }
 
-  const outboxBtn = doc.getElementById('cos-primary-submit-btn') || doc.getElementById('wb-submit-outbox-btn');
+  const outboxBtn = doc.getElementById('cos-primary-submit-btn');
   if (outboxBtn && outboxBtn.getAttribute('data-outbox-bound') !== '1') {
     outboxBtn.setAttribute('data-outbox-bound', '1');
     outboxBtn.addEventListener('click', (ev) => {

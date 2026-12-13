@@ -90,10 +90,9 @@ const marcySkuHref = isEs ? '/productos/balanza-marcy/' : '/en/products/marcy-pu
 
 <script>
   import { MARCY_STANDARD_RINGS } from '../../scripts/slurryEngine.js';
-  import { saveWorkbenchState, loadWorkbenchState } from '../../scripts/workbenchBus.js';
-  import { bindDomainSchemaRoot, projectDomainOutputs, readAllCanonicalInputs } from '../../scripts/schemaRuntimeBinder.js';
+  import { saveWorkbenchState, loadWorkbenchState, saveEngineeringContextSnapshot } from '../../scripts/ephemeralTelemetryStore.js';
+  import { bindDomainSchemaRoot, projectDomainOutputs, readAllCanonicalInputs } from '../../scripts/domainDomBinder.js';
   import { solveXdsmMultidisciplinaryDag } from '../../scripts/wizardXdsmDagSolver.js';
-  import { saveEngineeringContextSnapshot } from '../../scripts/rfqSessionStore.js';
   import { projectProcessControlMetrologyInvariants } from '../../scripts/catalogDropInAndJrpProjector.js';
   import {
     bindCalculatedKitToTrayButtons,

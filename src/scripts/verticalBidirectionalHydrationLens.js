@@ -411,7 +411,7 @@ export function initSkidKinematicsInspector(root = typeof document !== 'undefine
       u2StatusEl.textContent = wetEndMaterial === 'hybrid_a05_r55'
         ? (isEn
           ? `Hybrid A05+R55 (${res.tipSpeedMs <= 24.5 ? 'Within R55 24.5 m/s limit' : 'Exceeds 24.5 m/s'}) • K_Ic=18.5 MPa·√m`
-          : `Rama D Híbrida A05+R55 (${res.tipSpeedMs <= 24.5 ? 'Bajo límite R55 24.5 m/s' : 'Excede 24.5 m/s'}) • K_Ic=18.5 MPa·√m`)
+          : `Híbrido A05+R55 (${res.tipSpeedMs <= 24.5 ? 'Bajo límite R55 24.5 m/s' : 'Excede 24.5 m/s'}) • K_Ic=18.5 MPa·√m`)
         : (res.rubberSafeTipSpeed
           ? (isEn ? `Safe Hule/PU/A05 (Suggested: ${humanRecU2})` : `Apto Hule/PU/A05 (Sugerido: ${humanRecU2})`)
           : (isEn ? `Exceeds 24.5 m/s: Exclusive ${humanRecU2}` : `Excede 24.5 m/s: Exclusivo ${humanRecU2}`));
@@ -423,8 +423,8 @@ export function initSkidKinematicsInspector(root = typeof document !== 'undefine
     if (hybridNoteEl) {
       hybridNoteEl.textContent = wetEndMaterial === 'hybrid_a05_r55'
         ? (isEn
-          ? `Hybrid Branch D Savings: -${hybridEval.massSavingsPct}% (-${hybridEval.savedMassKg} kg NIOSH) • A05 Impeller + R55 Liners`
-          : `Rama D Híbrida A05+R55: Ahorro -${hybridEval.massSavingsPct}% masa (-${hybridEval.savedMassKg} kg NIOSH)`)
+          ? `Hybrid Savings: -${hybridEval.massSavingsPct}% (-${hybridEval.savedMassKg} kg NIOSH) • A05 Impeller + R55 Liners`
+          : `Híbrido A05+R55: Ahorro -${hybridEval.massSavingsPct}% masa (-${hybridEval.savedMassKg} kg NIOSH)`)
         : '';
     }
     const floodOut = panel.querySelector('#wb-kin-flood-out');

@@ -6,13 +6,12 @@
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import {
   buildLineKey,
-  isMadeToOrderRegime,
   normalizeUnitWeightKg,
   SUPPLY_REGIMES,
 } from './cartLineResolver.js';
 import { resolveDomainMaterialSpec } from './domainMaterialSpecResolver.js';
 import { formatUrgencyBandHuman } from './i18nDomainLabels.js';
-import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from './rfqSessionStore.js';
+import { resolveEmptyRequisitionViewState, shouldSuppressEmptyFolio } from './requisitionCartCore.js';
 
 const PUMP_TOKENS = ['PUMP', 'WETKIT', 'AH', 'IMP', 'THROAT', 'LINER', 'DAM005', 'SEAL', 'BOMBEO'];
 const NON_PUMP_DOMAIN_TOKENS = ['FLOT', 'FILT', 'CYC', 'SCREEN', 'GY', 'MARCY', 'VALV', 'MALLA', 'HIDROCICLON', 'FLOTACION', 'FILTRACION', 'METROLOG'];
@@ -186,48 +185,6 @@ export function formatAcuseTrayRowHtml(it = {}, itemJrp = {}, laneLabel = '', is
 }
 
 /**
- * Resuelve si corresponde mostrar el modulo JRP de reorden post-folio y con que SKU real del catalogo.
- * Oculto para flujos exclusivamente CAPEX / fabricacion bajo plano o dominios sin par casado catalogado.
- */
-export function resolvePrimaryJrpSkuForFolio(items = [], { lane = '', lang = 'es', catalog = null } = {}) {
-  const safeItems = Array.isArray(items) ? items : [];
-  if (safeItems.length === 0) {
-    return { visible: false, reason: 'empty_folio', skuId: '', coupledSkuId: '' };
-  }
-  const activeCatalog = Array.isArray(catalog) ? catalog : getQuickProductsCatalog();
-  const enriched = enrichTrayItemsPreservingMetadata(safeItems, [], activeCatalog);
-  const allCustomCapex = enriched.every((it) => isMadeToOrderRegime(it.supplyRegime));
-  if (allCustomCapex && String(lane || '').toUpperCase() === 'OC_SAP') {
-    return { visible: false, reason: 'capex_custom_engineering', skuId: '', coupledSkuId: '' };
-  }
-  if (isNonPumpDomain(enriched)) {
-    return { visible: false, reason: 'non_pump_domain', skuId: '', coupledSkuId: '' };
-  }
-  const catMap = new Map(activeCatalog.map((s) => [String(s.id || '').toUpperCase(), s]));
-  for (const it of enriched) {
-    const skuKey = String(it.skuId || it.id || '').toUpperCase();
-    const cat = catMap.get(skuKey);
-    const coupled = String(it.coupledPairSku || cat?.coupled_pair_sku || '').trim();
-    if (cat && coupled) {
-      const coupledCat = catMap.get(coupled.toUpperCase());
-      return {
-        visible: true,
-        reason: 'catalog_coupled_pair',
-        skuId: cat.id,
-        partCode: cat.part_code || cat.id,
-        title: lang === 'en' ? (cat.title_en || cat.id) : (cat.title_es || cat.id),
-        series: cat.serie || it.variantId || 'AH 6x4',
-        material: cat.default_material || cat.material || it.material || 'A05 27% Cr',
-        circuit: cat.vertical || it.circuit || 'bombeo',
-        coupledSkuId: coupledCat?.id || coupled,
-        coupledTitle: lang === 'en' ? (coupledCat?.title_en || coupled) : (coupledCat?.title_es || coupled),
-      };
-    }
-  }
-  return { visible: false, reason: 'no_coupled_spare', skuId: '', coupledSkuId: '' };
-}
-
-/**
  * Construye filas tabulares TSV/ERP honestas con peso nullable (S/D cuando no aplica).
  */
 export function buildAcuseSapAndTsvLines(items = [], meta = {}, lang = 'es') {
@@ -240,7 +197,15 @@ export function buildAcuseSapAndTsvLines(items = [], meta = {}, lang = 'es') {
   const rows = enriched.map((it) => {
     const desc = (isEs ? it.nameEs : it.nameEn) || it.id;
     const weight = it.unitWeightKg == null ? sd : String(Number(it.unitWeightKg).toFixed(1));
-    return [it.id, it.lineKey, desc, String(it.qty), it.material || sd, weight, meta.lane || 'DIRECT_CFDI'].join('\t');
+    return [
+      it.id,
+      String(it?.lineKey || ''),
+      desc,
+      String(it.qty),
+      it.material || sd,
+      weight,
+      String(meta?.lane || 'DIRECT_CFDI'),
+    ].join('\t');
   });
   return [header, ...rows].join('\n');
 }

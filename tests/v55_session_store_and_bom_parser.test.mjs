@@ -6,20 +6,26 @@ import { fileURLToPath } from 'node:url';
 
 import {
   RFQ_SESSION_STORAGE_KEY,
+  addTrayItem,
   applyPrivatePasteBatch,
   buildShareableRfqUrl,
   clearRfqSession,
+  getTrayState,
   hydrateRfqSessionFromUrl,
   isFieldUserDirty,
   loadRfqSession,
   markFieldUserDirty,
   mergeCartLineItemsMonotonic,
+  removeTrayItem,
   resolveEmptyRequisitionViewState,
-  savePrivatePartList,
-  saveStationSnapshot,
+  saveRfqSession,
   shouldSuppressEmptyFolio,
-  upsertSessionItem,
-} from '../src/scripts/rfqSessionStore.js';
+  updateTrayItemQty,
+} from '../src/scripts/requisitionCartCore.js';
+import {
+  EPHEMERAL_TELEMETRY_KEY,
+  saveEngineeringContextSnapshot,
+} from '../src/scripts/ephemeralTelemetryStore.js';
 import { reduceOrderState } from '../src/scripts/rfqOrderReducer.js';
 import {
   RFQ_SHARE_MAX_CHARS,
@@ -35,7 +41,7 @@ import {
   findMiningUnitByName,
 } from '../src/scripts/wizardCatalogData.js';
 import { ENGINE_SCHEMA_REGISTRY } from '../src/scripts/engineSchemaRegistry.js';
-import { getDomainRouteMode } from '../src/scripts/schemaRuntimeBinder.js';
+import { getDomainRouteMode } from '../src/scripts/domainDomBinder.js';
 import { calculateThreeCupMarcyCycloneBalance } from '../src/scripts/slurryEngine.js';
 import {
   EXPRESS_FREIGHT_LIMIT_KG,
@@ -58,7 +64,6 @@ import {
   validateOrderForCheckout,
 } from '../src/scripts/rfqOrderReducer.js';
 import { resolveCalculatedKitFromState } from '../src/scripts/verticalCalculatedKitResolver.js';
-import { addTrayItem, getTrayState, removeTrayItem, updateTrayItemQty } from '../src/scripts/requisitionTrayBus.js';
 
 function installStorageStub() {
   const localMap = new Map();
@@ -80,11 +85,13 @@ function installStorageStub() {
   return { localMap, sessionMap };
 }
 
-test('SLICE-V55-05: rfqSessionStore + rfqShareCodec round-trip, dirty-flag y enlace compartible Ingeniero->Compras', () => {
-  const { localMap } = installStorageStub();
+test('SLICE-V55-05: requisitionCartCore + rfqShareCodec v4 round-trip, dirty-flag, aislamiento efímero y enlace compartible', () => {
+  const { localMap, sessionMap } = installStorageStub();
   clearRfqSession();
-  upsertSessionItem({ skuId: 'SMAT-PUMP-6X4-WETKIT', qty: 2, circuit: 'bombeo' });
-  saveStationSnapshot('pumping', { flowM3H: 210, criticalVelocityMs: 3.15 });
+  addTrayItem({ skuId: 'SMAT-PUMP-6X4-WETKIT', qty: 2, circuit: 'bombeo' });
+  saveEngineeringContextSnapshot('pumping', { flowM3H: 210, criticalVelocityMs: 3.15 });
+  assert.ok(sessionMap.has(EPHEMERAL_TELEMETRY_KEY), 'Simulacion efimera vive en sessionStorage sin contaminar committedRfq');
+  saveRfqSession({ stationSnapshots: { pumping: { flowM3H: 210, criticalVelocityMs: 3.15 } } });
   markFieldUserDirty('company');
 
   const stored = JSON.parse(localMap.get(RFQ_SESSION_STORAGE_KEY));
@@ -92,15 +99,26 @@ test('SLICE-V55-05: rfqSessionStore + rfqShareCodec round-trip, dirty-flag y enl
   assert.equal(stored.items[0].qty, 2);
   assert.equal(isFieldUserDirty('company', stored), true);
 
-  const token = encodeRfqSharePayload(stored);
+  const shareSession = {
+    ...stored,
+    coreReturnEnabled: true,
+    items: [{ skuId: 'SMAT-PUMP-BRG-005M', qty: 2, criticalityMode: 'PARO_DE_LINEA', size: 'E', material: 'GGG40', tradeInMode: true }],
+    privatePartList: ['E4147 A05 x2'],
+  };
+  const token = encodeRfqSharePayload(shareSession);
   assert.ok(token.length > 20 && token.length <= RFQ_SHARE_MAX_CHARS);
   const decoded = decodeRfqSharePayload(token);
-  assert.equal(decoded.items[0].skuId, 'SMAT-PUMP-6X4-WETKIT');
+  assert.equal(decoded.version, 4);
+  assert.equal(decoded.items[0].skuId, 'SMAT-PUMP-BRG-005M');
+  assert.equal(decoded.items[0].size, 'E');
+  assert.equal(decoded.items[0].material, 'GGG40');
+  assert.equal(decoded.items[0].tradeInMode, true);
+  assert.deepEqual(decoded.privatePartList, ['E4147 A05 x2']);
   assert.equal(decoded.stationSnapshots.pumping.flowM3H, 210);
   assert.equal(decodeRfqSharePayload('!!!bad_token!!!'), null);
 
   const shareUrl = buildShareableRfqUrl({ lang: 'es' });
-  assert.ok(shareUrl.startsWith('https://www.smatminerals.com/cotizar/?rfq_v3='));
+  assert.ok(shareUrl.startsWith('https://www.smatminerals.com/cotizar/?rfq_v4='));
 
   clearRfqSession();
   const query = shareUrl.slice(shareUrl.indexOf('?'), shareUrl.indexOf('#'));
@@ -108,7 +126,7 @@ test('SLICE-V55-05: rfqSessionStore + rfqShareCodec round-trip, dirty-flag y enl
   assert.equal(hydrated.hydrated, true);
   assert.equal(loadRfqSession().items[0].qty, 2);
 
-  savePrivatePartList('C2017MR55 x 2\nD4147A05 x 1');
+  applyPrivatePasteBatch({ unmatched: ['C2017MR55 x 2', 'D4147A05 x 1'], rawText: 'C2017MR55 x 2\nD4147A05 x 1' });
   assert.deepEqual(loadRfqSession().privatePartList, ['C2017MR55 x 2', 'D4147A05 x 1']);
   const privHydrated = hydrateRfqSessionFromUrl('?private_code=E4147A05');
   assert.equal(privHydrated.hydrated, true);
@@ -252,8 +270,8 @@ test('SLICE-V25-A02..A05: resolveCatalogMassKg, tradeInMode, folio FNV-1a, valid
   assert.equal(resolveCatalogMassKg('', { mass_kg: 245, variant_matrix: { mass_by_size_kg: { '6x4': 245 } } }, '6x4'), 245);
   assert.equal(resolveCatalogMassKg('', { mass_kg: 245, variant_matrix: { mass_by_size_kg: { '8x6': 410 } } }, '8x6'), 410);
 
-  upsertSessionItem({ skuId: 'SMAT-PUMP-BRG-005M', size: '6x4', material: 'GGG40', tradeInMode: 'exchange', unitWeightKg: 117, qty: 1 });
-  savePrivatePartList(['E4147A05 x 2']);
+  addTrayItem({ skuId: 'SMAT-PUMP-BRG-005M', size: '6x4', material: 'GGG40', tradeInMode: 'exchange', unitWeightKg: 117, qty: 1 });
+  applyPrivatePasteBatch({ unmatched: ['E4147A05 x 2'], rawText: 'E4147A05 x 2' });
   const s = loadRfqSession();
   assert.equal(s.items[0].tradeInMode, 'exchange');
   assert.deepEqual(s.privatePartList, ['E4147A05 x 2']);

@@ -7,7 +7,7 @@
  *   2. Clausura `Def-Use` 100% en `/control-de-procesos/` (`MARCY_STANDARD_RINGS`, Gy, ASTM E11) (`D6/D10-V48`).
  */
 
-import { calculateCoupledReorderWindowDays } from './requisitionTrayBus.js';
+import { calculateCoupledReorderWindowDays } from './requisitionPriorityAndJrpEngine.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
 import {
   loadUnifiedEngineeringAndWorkbenchState,

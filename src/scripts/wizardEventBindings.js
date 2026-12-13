@@ -8,11 +8,11 @@
 
 import {
   MINING_GROUPS_CATALOG,
-  findMiningGroupById,
   findMiningUnitByName,
 } from './wizardCatalogData.js';
 import {
   matchMiningGroupByEmailDomain,
+  matchMiningUnitFromCatalog,
   renderMiningPresetTelemetry,
   resolveMiningUnitPulpPreset,
 } from './wizardMiningAndCodeDecoder.js';
@@ -24,10 +24,10 @@ import {
   markFieldUserDirty,
   saveRfqSession,
   subscribeRfqSession,
-} from './rfqSessionStore.js';
+} from './requisitionCartCore.js';
 import { RFQ_SHARE_MAX_CHARS } from './rfqShareCodec.js';
-import { bindDomainSchemaRoot } from './schemaRuntimeBinder.js';
-import { normalizeCircuitSerie, normalizeMaterialKey } from './workbenchBus.js';
+import { bindDomainSchemaRoot } from './domainDomBinder.js';
+import { normalizeCircuitSerie, normalizeMaterialKey } from './ephemeralTelemetryStore.js';
 
 /**
  * Recolecta referencias DOM exclusivas del Checkout /cotizar/.
@@ -52,8 +52,6 @@ export function collectWizardDomRefs(doc) {
     inputDest: byId('wb-destination'),
     erpDestination: byId('wb-erp-destination'),
     coreTradeInToggle: byId('wb-core-tradein-toggle'),
-    selectMiningGroup: byId('wb-mining-group-select'),
-    selectMiningUnit: byId('wb-mining-unit-select'),
     pulpProfileBadge: byId('wb-step1-pulp-profile-badge'),
     miningTelemetryBox: byId('wb-mining-preset-telemetry'),
     btnShareLink: byId('btn-share-purchasing-link'),
@@ -64,35 +62,12 @@ export function collectWizardDomRefs(doc) {
 }
 
 /**
- * @param {any} doc
- * @param {Record<string, any>} dom
- * @param {any} groupObj
- * @param {string} [selectedUnit='']
- * @param {boolean} [isEs=true]
- */
-function hydrateMiningUnitsDropdown(doc, dom, groupObj, selectedUnit = '', isEs = true) {
-  if (!doc || !dom.selectMiningUnit) return;
-  const placeholder = doc.createElement('option');
-  placeholder.value = '';
-  placeholder.textContent = isEs ? '— Seleccionar unidad o distrito —' : '— Select site or district —';
-  const options = [placeholder];
-  for (const unit of groupObj?.units || []) {
-    const opt = doc.createElement('option');
-    opt.value = unit.name;
-    opt.textContent = `${unit.name} (${unit.state || 'MX'} • ${unit.altitudeM || 1900} m)`;
-    options.push(opt);
-  }
-  dom.selectMiningUnit.replaceChildren(...options);
-  if (selectedUnit) dom.selectMiningUnit.value = selectedUnit;
-}
-
-/**
- * @param {any} doc
+ * @param {any} _doc
  * @param {Record<string, any>} dom
  * @param {any} session
- * @param {boolean} isEs
+ * @param {boolean} _isEs
  */
-function hydrateCheckoutDomFromSession(doc, dom, session, isEs) {
+function hydrateCheckoutDomFromSession(_doc, dom, session, _isEs) {
   if (!session) return;
   const contact = { ...(session.plantContext || {}), ...(session.contact || {}) };
   /** @type {Array<[string, any]>} */
@@ -111,12 +86,6 @@ function hydrateCheckoutDomFromSession(doc, dom, session, isEs) {
   }
   if (dom.erpDestination && contact.destination && contact.destination !== 'warehouse_durango_pickup' && !isFieldUserDirty('destination', session)) {
     dom.erpDestination.value = contact.destination;
-  }
-  const grpId = session.plantContext?.miningGroupId;
-  if (dom.selectMiningGroup && grpId) {
-    dom.selectMiningGroup.value = grpId;
-    const grpObj = findMiningGroupById(grpId);
-    hydrateMiningUnitsDropdown(doc, dom, grpObj, session.plantContext?.miningUnitName || '', isEs);
   }
 }
 
@@ -201,9 +170,7 @@ export function bindAllWizardEventListeners(ctx = {}) {
   dom.inputEmail?.addEventListener('blur', () => {
     const email = dom.inputEmail?.value.trim() || '';
     const match = /** @type {Record<string, any> | null} */ (matchMiningGroupByEmailDomain(email, MINING_GROUPS_CATALOG));
-    if (match?.id && dom.selectMiningGroup && !dom.selectMiningGroup.value) {
-      dom.selectMiningGroup.value = match.id;
-      hydrateMiningUnitsDropdown(doc, dom, match, '', isEs);
+    if (match?.id) {
       const current = /** @type {Record<string, any>} */ (loadRfqSession());
       saveRfqSession({
         ...current,
@@ -215,7 +182,9 @@ export function bindAllWizardEventListeners(ctx = {}) {
       });
       if (match.name && dom.inputCompany && !isFieldUserDirty('company')) {
         dom.inputCompany.value = match.name;
+        dom.inputCompany.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      renderMiningPresetTelemetry(dom.miningTelemetryBox || doc, match.id, isEs ? 'es' : 'en');
       actions.updateDossier?.();
     }
   });
@@ -229,42 +198,25 @@ export function bindAllWizardEventListeners(ctx = {}) {
   dom.btnOpex?.addEventListener('click', () => setIntent(true));
   dom.btnCapex?.addEventListener('click', () => setIntent(false));
 
-  dom.selectMiningGroup?.addEventListener('change', () => {
-    const grp = /** @type {Record<string, any> | null} */ (findMiningGroupById(dom.selectMiningGroup.value));
-    hydrateMiningUnitsDropdown(doc, dom, grp, '', isEs);
-    if (grp?.name && dom.inputCompany && !isFieldUserDirty('company')) {
-      dom.inputCompany.value = grp.name;
-    }
-    const current = /** @type {Record<string, any>} */ (loadRfqSession());
-    saveRfqSession({
-      ...current,
-      plantContext: {
-        ...(current.plantContext || {}),
-        miningGroupId: grp?.id || '',
-        miningUnitName: '',
-      },
-    });
-    actions.updateDossier?.();
-  });
-
-  dom.selectMiningUnit?.addEventListener('change', () => {
-    const grp = /** @type {Record<string, any> | null} */ (findMiningGroupById(dom.selectMiningGroup?.value || ''));
-    const unit = /** @type {Record<string, any> | null} */ (findMiningUnitByName(grp?.id || '', dom.selectMiningUnit.value));
-    if (!unit) return;
-    const preset = /** @type {Record<string, any> | null} */ (resolveMiningUnitPulpPreset(grp, unit, unit.altitudeM || 2200));
-    if (dom.pulpProfileBadge && preset?.summaryEs) {
-      dom.pulpProfileBadge.textContent = isEs ? preset.summaryEs : (preset.summaryEn || preset.summaryEs);
+  dom.inputCompany?.addEventListener('change', () => {
+    const hit = matchMiningUnitFromCatalog(dom.inputCompany?.value || '');
+    if (!hit) return;
+    const grp = MINING_GROUPS_CATALOG.find((g) => g.id === hit.groupId);
+    const unit = /** @type {any} */ (findMiningUnitByName(hit.groupId, hit.unitName));
+    const preset = unit ? resolveMiningUnitPulpPreset(grp, unit, unit.altitudeM || 2200) : null;
+    if (dom.pulpProfileBadge && preset?.profileText) {
+      dom.pulpProfileBadge.textContent = `${preset.companyLabel} — ${preset.profileText}`;
       dom.pulpProfileBadge.classList.remove('hidden');
     }
-    if (dom.miningTelemetryBox) renderMiningPresetTelemetry(dom.miningTelemetryBox, preset, isEs ? 'es' : 'en');
+    if (dom.miningTelemetryBox) renderMiningPresetTelemetry(dom.miningTelemetryBox, hit.unitName, isEs ? 'es' : 'en');
     const current = /** @type {Record<string, any>} */ (loadRfqSession());
     saveRfqSession({
       ...current,
       plantContext: {
         ...(current.plantContext || {}),
-        miningGroupId: grp?.id || '',
-        miningUnitName: unit.name,
-        altitudeM: unit.altitudeM || 2200,
+        miningGroupId: hit.groupId,
+        miningUnitName: hit.unitName,
+        altitudeM: unit?.altitudeM || 2200,
       },
     });
     actions.updateDossier?.();

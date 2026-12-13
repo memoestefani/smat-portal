@@ -41,6 +41,12 @@ const categoryFilters = [
   { id: 'all', es: `Todos (${counts.publicCount})`, en: `All (${counts.publicCount})` },
   ...areaDefinitions,
 ];
+const CRUSHING_MILL_SKU_IDS = new Set(['SMAT-CRUSH-JAW-CONE', 'SMAT-MILL-BALL-LINER']);
+const SUBAREA_FILTERS = [
+  { id: 'all', es: 'Todo Clasificación y Molienda', en: 'All Crushing & Classification' },
+  { id: 'trituracion', es: 'Trituración y Molienda (2)', en: 'Crushing & Grinding (2)' },
+  { id: 'ciclones', es: 'Hidrociclones y Cribas (3)', en: 'Hydrocyclones & Screens (3)' },
+];
 ---
 
 <section class="catalog-avenues-ssot-section" id="indice-19-skus-7-avenidas" data-testid="catalog-avenues-matrix">
@@ -55,6 +61,18 @@ const categoryFilters = [
             aria-pressed={idx === 0 ? 'true' : 'false'}
           >
             {isEs ? cat.es : cat.en}
+          </a>
+        ))}
+      </div>
+      <div id="catalog-subarea-row" class="avenues-subarea-row hidden" hidden role="group" aria-label={isEs ? 'Sub-áreas de trituración, molienda y ciclones' : 'Crushing, grinding & cyclone sub-areas'}>
+        {SUBAREA_FILTERS.map((sub, idx) => (
+          <a
+            href={`#subarea-${sub.id}`}
+            class={`smat-cat-supply-btn smat-cat-subarea-btn${idx === 0 ? ' is-active' : ''}`}
+            data-cat-subarea={sub.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {isEs ? sub.es : sub.en}
           </a>
         ))}
       </div>
@@ -133,6 +151,7 @@ const categoryFilters = [
           data-sku-series={(Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [sku?.variant_matrix?.default_size || sku?.series || '']).filter(Boolean).join(',')}
           data-sku-materials={(Array.isArray(sku.available_materials) ? sku.available_materials : []).concat(sku.default_material ? [sku.default_material] : []).join(',')}
           data-cat-bucket={catBucket}
+          data-cat-subbucket={catBucket === 'clasificacion' ? (CRUSHING_MILL_SKU_IDS.has(sku.id) ? 'trituracion' : 'ciclones') : 'all'}
           data-supply-class={getSupplyClassForSku(sku)}
           data-primary-avenue={sku.avenue || ''}
           data-facet-avenues={[sku.avenue, ...(sku.secondary_avenues || [])].filter(Boolean).join(',')}
@@ -186,6 +205,8 @@ const categoryFilters = [
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
     const catBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-filter]'));
+    const subareaRow = document.getElementById('catalog-subarea-row');
+    const subareaBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-subarea]'));
     const supplyBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-supply-filter]'));
     const serieSelect = document.getElementById('catalog-serie-select') as HTMLSelectElement | null;
     const materialSelect = document.getElementById('catalog-material-select') as HTMLSelectElement | null;
@@ -219,6 +240,7 @@ const categoryFilters = [
     if (materialSelect && initial.material !== 'all') materialSelect.value = initial.material;
     if (sortSelect && initial.sort !== 'relevance') sortSelect.value = initial.sort;
     let activeCat = initial.area;
+    let activeSubarea = 'all';
     let activeSupplyClass = initial.supplyClass;
     let currentPage = initial.page;
     let extraVisible = 0;
@@ -226,6 +248,17 @@ const categoryFilters = [
     const syncButtonsUi = () => {
       catBtns.forEach((b) => {
         const active = (b.getAttribute('data-cat-filter') || 'all') === activeCat;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (subareaRow) {
+        const showSub = activeCat === 'clasificacion';
+        subareaRow.classList.toggle('hidden', !showSub);
+        subareaRow.hidden = !showSub;
+        if (!showSub) activeSubarea = 'all';
+      }
+      subareaBtns.forEach((b) => {
+        const active = (b.getAttribute('data-cat-subarea') || 'all') === activeSubarea;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
@@ -278,18 +311,20 @@ const categoryFilters = [
       sorted.forEach((slot) => {
         const skuUpper = String(slot.getAttribute('data-sku-id') || '').toUpperCase();
         const bucket = slot.getAttribute('data-cat-bucket') || 'bombeo';
+        const subbucket = slot.getAttribute('data-cat-subbucket') || 'all';
         const slotSupply = slot.getAttribute('data-supply-class') || 'wear_spare';
         const slotSeries = slot.getAttribute('data-sku-series') || '';
         const slotMaterials = slot.getAttribute('data-sku-materials') || '';
         const blob = slot.getAttribute('data-search-blob') || '';
         const matchCat = activeCat === 'all' || bucket === activeCat;
+        const matchSub = activeCat !== 'clasificacion' || activeSubarea === 'all' || subbucket === activeSubarea;
         const matchSupply = matchesCatalogSupplyClassFilter(slotSupply, activeSupplyClass);
         const matchSeries = matchesCatalogSeriesFilter(slotSeries, selectedSeries, blob);
         const matchMaterial = matchesCatalogMaterialFilter(slotMaterials, selectedMaterial);
         const matchQuery = tokens.length === 0
           || tokens.every((t) => blob.includes(t))
           || Boolean(omniboxIds && omniboxIds.has(skuUpper));
-        if (matchCat && matchSupply && matchSeries && matchMaterial && matchQuery) {
+        if (matchCat && matchSub && matchSupply && matchSeries && matchMaterial && matchQuery) {
           matchedSlots.push(slot);
         } else {
           slot.hidden = true;
@@ -344,9 +379,22 @@ const categoryFilters = [
       btn.addEventListener('click', (evt) => {
         evt.preventDefault();
         activeCat = btn.getAttribute('data-cat-filter') || 'all';
+        activeSubarea = 'all';
         currentPage = 1;
         extraVisible = 0;
         applyFilterAndSort('push');
+      });
+    });
+
+    subareaBtns.forEach((btn) => {
+      if (btn.dataset.subareaBound === '1') return;
+      btn.dataset.subareaBound = '1';
+      btn.addEventListener('click', (evt) => {
+        evt.preventDefault();
+        activeSubarea = btn.getAttribute('data-cat-subarea') || 'all';
+        currentPage = 1;
+        extraVisible = 0;
+        applyFilterAndSort('none');
       });
     });
 
@@ -443,8 +491,9 @@ const categoryFilters = [
     .smat-cat-filter-btn { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.45rem 0.9rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.82rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-filter-btn:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
-    .avenues-supply-class-row { display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; }
-    .smat-cat-supply-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.32rem 0.78rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .avenues-supply-class-row, .avenues-subarea-row { display: flex; flex-wrap: wrap; gap: 0.4rem; width: 100%; }
+    .avenues-subarea-row.hidden { display: none; }
+    .smat-cat-supply-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.32rem 0.78rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.78rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-supply-btn:hover { border-color: #7c2d12; color: #7c2d12; }
     .smat-cat-supply-btn.is-active { background: #7c2d12; border-color: #7c2d12; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.8rem; font-weight: 700; color: #334155; }

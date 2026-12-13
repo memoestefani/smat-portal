@@ -85,6 +85,7 @@ export function validateRfqSubmissionBody(body) {
 }
 
 export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
+  'commerce_surface_view',
   'pdp_add',
   'list_attach',
   'rfq_submit_ok',
@@ -144,6 +145,11 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
       const prev = Number(await kv.get(kvKey)) || 0;
       const nextCount = prev + 1;
       await kv.put(kvKey, String(nextCount));
+      if (cleanEvent === 'unmatched_oem_query' && cleanQueryTerm) {
+        const qKey = `unmatched:${dayUtc}:${cleanQueryTerm}`;
+        const prevQ = Number(await kv.get(qKey)) || 0;
+        await kv.put(qKey, String(prevQ + 1));
+      }
       return {
         status: 200,
         payload: {
@@ -163,20 +169,17 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
     }
   }
 
-  const telemetryUrl = String(
-    env?.SMAT_TELEMETRY_WEBHOOK_URL ||
-    env?.GSHEET_WEBHOOK_URL ||
-    env?.SMAT_LEAD_UPSTREAM_URL ||
-    ''
-  ).trim();
+  // Aislamiento estricto R2: telemetry jamás cae al webhook de leads ni genera leads falsos
+  const telemetryUrl = String(env?.SMAT_TELEMETRY_WEBHOOK_URL || '').trim();
   if (!telemetryUrl || !/^https?:\/\//i.test(telemetryUrl) || /REPLACE_WITH_DEPLOY_ID|PLACEHOLDER/i.test(telemetryUrl)) {
     return {
-      status: 503,
+      status: 202,
       payload: {
-        ok: false,
-        status: 'telemetry_unconfigured',
-        error: 'telemetry_sink_unconfigured',
+        ok: true,
+        status: 'telemetry_accepted_ephemeral',
+        sink: 'ephemeral',
         event_name: cleanEvent,
+        route_path: cleanRoute,
       },
     };
   }
@@ -281,8 +284,19 @@ export async function processRfqEdgeRelay({
     };
   }
 
-  const serializedBody = JSON.stringify(normalized);
-  const signature = await signLeadPayloadHmacSha256(serializedBody, String(env?.RFQ_HMAC_SECRET || ''));
+  /** @type {Record<string, any>} */
+  const signedPayload = { ...normalized, _ts: Date.now() };
+  delete signedPayload._sig;
+  const canonicalKeys = Object.keys(signedPayload).sort();
+  /** @type {Record<string, any>} */
+  const canonicalBody = {};
+  for (const k of canonicalKeys) canonicalBody[k] = signedPayload[k];
+  const canonicalMessage = JSON.stringify(canonicalBody);
+  const signature = await signLeadPayloadHmacSha256(canonicalMessage, String(env?.RFQ_HMAC_SECRET || ''));
+  if (signature) {
+    signedPayload._sig = signature;
+  }
+  const serializedBody = JSON.stringify(signedPayload);
   /** @type {Record<string, string>} */
   const headers = {
     'Content-Type': 'application/json; charset=utf-8',

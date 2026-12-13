@@ -15,6 +15,7 @@ interface Props {
   assistantTabLabelEs?: string;
   assistantTabLabelEn?: string;
 }
+import ProductStorefrontCard from './ProductStorefrontCard.astro';
 import { getVerticalCatalogSubset } from '../scripts/quickProductsCatalog.js';
 
 const {
@@ -25,6 +26,8 @@ const {
   subtitle,
   productCount,
   sectionId = `${areaId}-main-section`,
+  assistantTabLabelEs,
+  assistantTabLabelEn,
 } = Astro.props;
 
 const isEs = locale === 'es';
@@ -34,8 +37,14 @@ const resolvedProductCount = typeof productCount === 'number' && productCount >=
   : areaSkus.length;
 const catalogAreaHref = isEs ? `/catalogo/?area=${areaId}` : `/en/catalog/?area=${areaId}`;
 const flagshipSku = areaSkus[0] || null;
+const flagshipSlug = flagshipSku ? String(isEs ? flagshipSku.slug_es : flagshipSku.slug_en || flagshipSku.slug_es) : '';
+const flagshipHref = flagshipSku ? (isEs ? `/productos/${flagshipSlug}/` : `/en/products/${flagshipSlug}/`) : catalogAreaHref;
 const flagshipTitle = flagshipSku ? String((isEs ? (flagshipSku.short_title_es || flagshipSku.title_es) : (flagshipSku.short_title_en || flagshipSku.title_en)) || flagshipSku.id) : title;
 const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/productos/${flagshipSku.slug_es}.webp`) : '';
+const deptMode = areaId === 'flotacion' || areaSkus.length <= 1 ? 'split-hero' : 'catalog-first';
+const sizingSummaryLabel = isEs
+  ? (assistantTabLabelEs ? `${assistantTabLabelEs} — Validar dimensiones y parámetros` : 'Calculadora técnica y selección por parámetros')
+  : (assistantTabLabelEn ? `${assistantTabLabelEn} — Validate dimensions & duty` : 'Technical Sizing Calculator — Validate parameters');
 ---
 
 <section class="page-hero smat-vertical-hero smat-compact-hero">
@@ -47,23 +56,25 @@ const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/pr
         <p class="smat-hero-sub smat-vheader-sub">{subtitle}</p>
         <div class="smat-vheader-actions">
           <a href={catalogAreaHref} class="smat-vheader-cat-link smat-tap-btn">
-            {isEs ? `Ver ${resolvedProductCount} en Catálogo →` : `Browse ${resolvedProductCount} in Catalog →`}
+            {isEs ? `Filtrar ${resolvedProductCount} en Catálogo →` : `Browse ${resolvedProductCount} in Catalog →`}
           </a>
         </div>
       </div>
       {flagshipPhoto && (
-        <figure class="smat-vheader-media">
-          <img
-            src={flagshipPhoto}
-            alt={flagshipTitle}
-            width="120"
-            height="90"
-            loading="eager"
-            decoding="async"
-            class="smat-vheader-thumb"
-          />
-          <figcaption class="smat-vheader-media-caption">{flagshipTitle}</figcaption>
-        </figure>
+        <a href={flagshipHref} class="smat-vheader-media-link" aria-label={flagshipTitle}>
+          <figure class="smat-vheader-media">
+            <img
+              src={flagshipPhoto}
+              alt={flagshipTitle}
+              width="120"
+              height="90"
+              loading="eager"
+              decoding="async"
+              class="smat-vheader-thumb"
+            />
+            <figcaption class="smat-vheader-media-caption">{flagshipTitle} →</figcaption>
+          </figure>
+        </a>
       )}
     </div>
   </div>
@@ -71,35 +82,51 @@ const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/pr
 
 <section class="section smat-dept-main" id={sectionId}>
   <div class="container">
-    <div class="smat-dept-assistant-shell" data-dept-shell={areaId} data-dept-mode="assistant-first">
-      <slot name="assistant" />
-    </div>
+    {deptMode === 'split-hero' ? (
+      <div class="smat-dept-assistant-shell smat-split-hero-2col" data-dept-shell={areaId} data-dept-mode="split-hero">
+        {areaSkus[0] && (
+          <div class="smat-split-hero-card">
+            <ProductStorefrontCard sku={areaSkus[0]} lang={locale} eager={true} />
+          </div>
+        )}
+        <div class="smat-split-hero-tool">
+          <slot name="assistant" />
+        </div>
+      </div>
+    ) : (
+      <div class="smat-dept-assistant-shell" data-dept-shell={areaId} data-dept-mode="catalog-first">
+        {areaSkus.length > 0 && (
+          <div class="smat-sf-grid smat-dept-storefront-grid">
+            {areaSkus.map((sku: any, idx: number) => (
+              <ProductStorefrontCard sku={sku} lang={locale} eager={idx < 4} />
+            ))}
+          </div>
+        )}
+        <details class="wb-progressive-drawer smat-mt-md smat-dept-sizing-drawer" id={`${areaId}-sizing-drawer`}>
+          <summary class="wb-progressive-summary">
+            <span>{sizingSummaryLabel}</span>
+            <span class="wb-step1-more-arrow">▾</span>
+          </summary>
+          <div class="wb-progressive-body smat-mt-sm">
+            <slot name="assistant" />
+          </div>
+        </details>
+      </div>
+    )}
 
     {areaSkus.length > 0 && (
       <section
         class="smat-vertical-handoff smat-mt-md"
         data-vertical-handoff-strip={areaId}
-        aria-label={isEs ? 'Acceso directo a configuración y Buy Box por equipo' : 'Direct configuration & Buy Box handoff'}
+        aria-label={isEs ? 'Catálogo filtrado del área' : 'Filtered area catalog'}
       >
         <div class="smat-vertical-handoff-head">
           <strong class="smat-vertical-handoff-title">
-            {isEs ? 'Equipos y refacciones de esta área (Buy Box directo):' : 'Direct Buy Box configuration for this area:'}
+            {isEs ? `${resolvedProductCount} equipos y refacciones disponibles para configuración directa.` : `${resolvedProductCount} equipment & wear parts ready for direct configuration.`}
           </strong>
           <a href={catalogAreaHref} class="smat-vertical-handoff-all">
-            {isEs ? `Abrir catálogo filtrado (${resolvedProductCount}) →` : `Open filtered catalog (${resolvedProductCount}) →`}
+            {isEs ? `Abrir catálogo completo (${resolvedProductCount}) →` : `Open full area catalog (${resolvedProductCount}) →`}
           </a>
-        </div>
-        <div class="smat-vertical-handoff-chips">
-          {areaSkus.map((sku: any) => {
-            const skuSlug = String(isEs ? sku.slug_es : sku.slug_en || sku.slug_es);
-            const skuHref = isEs ? `/productos/${skuSlug}/` : `/en/products/${skuSlug}/`;
-            const skuName = String((isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)) || sku.id);
-            return (
-              <a href={skuHref} class="smat-vertical-handoff-chip smat-tap-btn">
-                {skuName} →
-              </a>
-            );
-          })}
         </div>
       </section>
     )}
@@ -114,13 +141,20 @@ const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/pr
 
 <script>
   function initVerticalDepartmentShells() {
-    const hash = typeof window !== 'undefined' ? window.location.hash : '';
+    if (typeof window === 'undefined') return;
+    const hash = window.location.hash || '';
+    const hasTabParam = new URLSearchParams(window.location.search).has('tab');
     if (hash === '#como-se-arma-una-bomba' || hash === '#how-a-slurry-pump-is-assembled') {
       const bundle = document.getElementById('bombeo-engineering-bundle') as HTMLDetailsElement | null;
       if (bundle) {
         bundle.open = true;
         bundle.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
       }
+    }
+    if (hasTabParam || hash.includes('asistente') || hash.includes('sizing-drawer') || hash.includes('sim-accordion')) {
+      document.querySelectorAll<HTMLDetailsElement>('.smat-dept-sizing-drawer').forEach((drawer) => {
+        drawer.open = true;
+      });
     }
   }
 
@@ -164,6 +198,30 @@ const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/pr
     .smat-vheader-cat-link:hover {
       border-color: #7c2d12;
       background: #fff7ed;
+    }
+    .smat-vheader-media-link {
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 10px;
+    }
+    .smat-vheader-media-link:hover .smat-vheader-media {
+      border-color: #7c2d12;
+      background: #fff7ed;
+    }
+    .smat-dept-storefront-grid {
+      margin-top: 0.25rem;
+    }
+    .smat-split-hero-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      min-width: 0;
+    }
+    @media (min-width: 900px) {
+      .smat-split-hero-2col {
+        grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+      }
     }
     .smat-vheader-media {
       display: flex;

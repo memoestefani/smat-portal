@@ -77,6 +77,11 @@ const tcoRows = PUMPING_TCO_ROWS;
               panelClass="pumping-core-standalone"
             />
 
+            <div id="trust-boundary-alert" class="pumping-npsh-warning-banner smat-mt-sm hidden" hidden role="status" aria-live="polite">
+              <strong id="trust-boundary-title"></strong>
+              <p id="trust-boundary-reason" style="margin: 0.2rem 0 0 0;"></p>
+            </div>
+
             <div class="smat-bombeo-sim-actions">
               <button type="button" class="btn btn-primary smat-tap-btn smat-buy-cta" data-add-calculated-kit="bombeo">
                 {isEs ? '+ Agregar kit 6x4 (A05)' : '+ Add 6x4 A05 Kit'}

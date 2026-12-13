@@ -211,9 +211,9 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(home.includes('area.slugEs') && home.includes('smat-home-intro-prose'));
   });
 
-  it('Oráculo 9 (Verticales Adaptativas B1 / RC-3): Assistant-first sin rejilla clonada, conteo dinámico y InstrumentShell unificado', () => {
+  it('Oráculo 9 (Verticales Adaptativas B1 / RC-3): Catalog-first (N>=2) + Split-hero (N=1), conteo dinámico y InstrumentShell unificado', () => {
     const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
-    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}'), 'Verticales deben abrir directo en asistente con puente al Buy Box');
+    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-vertical-handoff-strip={areaId}'), 'Verticales deben renderizar modo adaptable según N_area');
     assert.equal(vShell.includes('data-vertical-catalog-link'), false, 'Sin enlace circular heredado');
     assert.equal(vShell.includes('<h2'), false, 'Sin doble <h2>');
 
@@ -250,7 +250,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(privPanel.includes('rows="2"') && privPanel.includes('min-height: 46px'));
 
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
-    assert.ok((cosSrc.includes('position: sticky;') || cosSrc.includes('position: fixed;')) && cosSrc.includes('max-width: 959px') && cosSrc.includes('order: -1'));
+    assert.ok((cosSrc.includes('position: fixed;') || cosSrc.includes('position: sticky;')) && cosSrc.includes('max-width: 959px') && cosSrc.includes('bottom: 0;'));
 
     const binderPath = path.join(SITE_ROOT, 'src/scripts/acuseActionBarBinder.js');
     assert.ok(fs.existsSync(binderPath), 'acuseActionBarBinder.js debe existir como módulo LCOM4=1');
@@ -274,9 +274,9 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(readSiteFile('src/pages/cobertura/index.astro').includes('data-cov-wa-corridor="1"'));
   });
 
-  it('Oráculo 12 (Cierre quirúrgico Amazon-grade): Asistentes unificados, P&ID visible, Buy Box limpio, verticales sin doble foto y checkout fijo móvil', () => {
+  it('Oráculo 12 (Cierre quirúrgico Amazon-grade): Áreas unificadas, P&ID visible, Buy Box limpio, verticales sin doble foto y checkout fijo móvil', () => {
     const header = readSiteFile('src/components/Header.astro');
-    assert.ok(header.includes('Asistente:') && header.includes('Sizer:'), 'Header debe distinguir los asistentes de dimensionamiento del catálogo');
+    assert.ok(header.includes('AREA_SIZER_LABELS') && !header.includes('Asistente:'), 'Header debe listar áreas limpias sin prefijo "Asistente:"');
 
     const catalog = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
     assert.ok(catalog.includes('id="catalog-jump-pid-btn"'), 'Catalogo debe ofrecer salto directo al Mapa P&ID');
@@ -295,14 +295,14 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(!privPanel.includes('scrollIntoView'), 'QuotePrivateListPanel no debe desplazar la vista con scrollIntoView');
 
     const diagCard = readSiteFile('src/components/DiagnosticFailureCard.astro');
-    assert.ok(diagCard.includes('height: 132px;'), 'DiagnosticFailureCard debe mantener miniatura compacta');
+    assert.ok(diagCard.includes('height: 100%;'), 'DiagnosticFailureCard debe llenar 100% del contenedor sin franja gris');
 
     const checkoutSummary = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.ok(
       checkoutSummary.includes('position: sticky;') &&
-        checkoutSummary.includes('order: -1;') &&
+        checkoutSummary.includes('bottom: 0;') &&
         checkoutSummary.includes('grid-template-columns: 1.2fr 1fr;'),
-      'CheckoutOrderSummary debe mantener barra sticky móvil en 2 columnas con order: -1'
+      'CheckoutOrderSummary debe fijar barra móvil al fondo en 2 columnas sin ocluir #wb-email'
     );
 
     const qwSrc = readSiteFile('src/components/QuoteWizard.astro');

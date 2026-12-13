@@ -143,9 +143,9 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Impulsores, volutas, cuellos de succión, expulsores en seco y cartuchos SAE 4140 1:1 para bombeo de pulpa abrasiva en minería mexicana.',
   },
   '/en/pumping/': {
-    title: 'Slurry Pumps & 5:5:4 Wet-End Spares Cr27/R55 | SMAT',
+    title: 'Abrasive Slurry Pumps & Wet-End Spares Cr27 | SMAT',
     description:
-      '1:1 drop-in impellers, volute liners, throatbushes, dry centrifugal expellers and SAE 4140 bearing cartridges engineered in Durango.',
+      '1:1 drop-in Cr27/R55 impellers, volute liners, stuffing box & expeller ring dry seals, and SAE 4140 bearing cartridges from Durango.',
   },
   '/clasificacion/': {
     title: 'Trituración, Molienda, Hidrociclones SiC y Cribas | SMAT',
@@ -163,9 +163,9 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Mecanismos suspendidos completos, rotores estrella y estatores de poliuretano colado en caliente para celdas de flotación y acondicionadores.',
   },
   '/en/flotation/': {
-    title: 'Flotation Cell Mechanisms & PU Rotor-Stators | SMAT',
+    title: 'Flotation Cell Rotor-Stator & Mechanisms | SMAT',
     description:
-      'Suspended flotation drive mechanisms and drop-in polyurethane rotor-stator kits for #18 SP, #24, and #30 cells plus conditioner tanks.',
+      'Industrial supplier of flotation tank stator and rotor PU kits plus suspended drive mechanisms for #18 SP, #24, and #30 cells from Durango.',
   },
   '/filtracion/': {
     title: 'Filtros Prensa 16 bar, Placas PP y Lonas | SMAT',
@@ -276,6 +276,26 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
     title: 'Printable A4 Engineering Requisition Receipt | SMAT',
     description:
       'Printable A4 engineering requisition sheet for plant maintenance approval, warehouse verification and SAP/ERP procurement.',
+  },
+  '/productos/balanza-marcy/': {
+    title: 'Balanza Marcy de Pulpa con Vaso 1000 mL | SMAT',
+    description:
+      'Báscula y balanza Marcy metalúrgica con vaso inox 1000 mL para lectura directa de gravedad específica y % sólidos. Cotización CFDI 4.0.',
+  },
+  '/en/products/expeller-centrifugal-dry-seal-kit/': {
+    title: 'Slurry Pump Stuffing Box & Expeller Ring Kit | SMAT',
+    description:
+      'Dry centrifugal expeller, expeller ring seal chamber & hardened shaft sleeve kit to eliminate slurry stuffing box leakage. Quote from Durango.',
+  },
+  '/en/products/ah-series-slurry-pump-impeller/': {
+    title: 'Slurry Pump Impeller 27% High Chrome A05/R55 | SMAT',
+    description:
+      '1:1 drop-in 5-vane closed abrasive slurry pump impellers in Cr27 (A05) and R55 rubber with rear pump-out vanes for stuffing box relief.',
+  },
+  '/en/products/suspended-flotation-mechanism-18sp/': {
+    title: 'Flotation Tank Rotor-Stator & Mechanism | SMAT',
+    description:
+      'Flotation cell rotor and stator supplier: cast PU star rotors, stator hoods and suspended drive mechanisms for #18 SP, #24, and #30 tanks.',
   },
 };
 

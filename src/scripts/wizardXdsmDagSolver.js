@@ -31,14 +31,13 @@ import {
   calculateCoupledReorderWindowDays,
   computeCmuPriorityDescriptor,
   evaluateBearingCartridgeCoreTradeIn
-} from './requisitionTrayBus.js';
+} from './requisitionPriorityAndJrpEngine.js';
 import {
   buildAcuseUrlParams,
   buildLeadWebhookPayload,
-  formatSapTsv,
-  parseSmatPartCode,
   resolveInternalBudgetCategory
-} from './sapAndLeadExportEngine.js';
+} from './leadPayloadSerializer.js';
+import { formatSapTsv, parseSmatPartCode } from './requisitionFormatters.js';
 import {
   calculateAltitudeCorrection,
   calculateSlurryMetrics,
@@ -453,7 +452,7 @@ export function solveXdsmMultidisciplinaryDag(rawState = {}) {
  * @param {number} [nSamples=64]
  * @returns {{ totalVariance: number, indices: Record<string, number>, ranked: Array<{ name: string, si: number }>, interactionResidual: number }}
  */
-export function computeSobolFirstOrderIndices(modelFn, paramSpecs = [], nSamples = 64) {
+function computeSobolFirstOrderIndices(modelFn, paramSpecs = [], nSamples = 64) {
   if (typeof modelFn !== 'function' || !Array.isArray(paramSpecs) || paramSpecs.length === 0) {
     return { totalVariance: 0, indices: {}, ranked: [], interactionResidual: 0 };
   }

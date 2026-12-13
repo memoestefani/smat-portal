@@ -15,13 +15,18 @@ import {
   clearTray,
   encodeReorderUrlQuery,
   hydrateTrayFromReorderQuery,
-  evaluateBearingCartridgeCoreTradeIn,
   SMAT_TRAY_UPDATE_EVENT,
-} from './requisitionTrayBus.js';
+  buildShareableRfqUrl,
+  hydrateRfqSessionFromUrl,
+  loadRfqSession,
+  saveRfqSession,
+} from './requisitionCartCore.js';
+import { evaluateBearingCartridgeCoreTradeIn as evaluateBearingCartridgeCoreTradeInPure } from './requisitionPriorityAndJrpEngine.js';
 import { formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
-import { buildShareableRfqUrl, hydrateRfqSessionFromUrl, loadRfqSession, saveRfqSession } from './rfqSessionStore.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
+
+const evaluateBearingCartridgeCoreTradeIn = (trayState = null, override = null) => evaluateBearingCartridgeCoreTradeInPure(trayState || getTrayState(), override);
 import {
   CHECKOUT_LANES,
   formatMassFreightStatusText,
@@ -36,7 +41,7 @@ export function initQuickOrderTray() {
   root.setAttribute('data-qtray-bound', '1');
 
   if (typeof window !== 'undefined' && window.location) {
-    if (window.location.search.includes('rfq_v3=')) hydrateRfqSessionFromUrl(window.location.search);
+    if (window.location.search.includes('rfq_v4=') || window.location.search.includes('rfq_v3=')) hydrateRfqSessionFromUrl(window.location.search);
     else if (window.location.search.includes('tray=')) hydrateTrayFromReorderQuery(window.location.search);
   }
 
@@ -165,6 +170,7 @@ export function initQuickOrderTray() {
     }
 
     if (waLink) {
+      const hasItems = state.items.length > 0;
       const summary = state.items
         .map((/** @type {any} */ i) => {
           const sz = i.size ? ` ${i.size}` : '';
@@ -174,6 +180,8 @@ export function initQuickOrderTray() {
       const header = isEs ? '[SMAT-DGO] Requisición B2B' : '[SMAT-DGO] B2B Requisition';
       const msg = `${header} | ${formatCheckoutLaneHuman(selectedLane, lang)} | ${summary || (isEs ? 'Consulta directa' : 'Direct inquiry')}`;
       waLink.href = `https://wa.me/526183670664?text=${encodeURIComponent(msg)}`;
+      waLink.classList.toggle('hidden', !hasItems);
+      waLink.hidden = !hasItems;
     }
 
     if (pdfLink) {

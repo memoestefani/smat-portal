@@ -61,7 +61,7 @@ const defaultTribVm = buildTribologyAssemblyViewModel(
 >
   <span class="badge badge-copper">
     {isLiners
-      ? (isEs ? 'SIMULADOR EN VIVO · CARCASA MONOLÍTICA VS BIPARTIDA & RAMA D HÍBRIDA' : 'LIVE SIMULATOR · MONOLITHIC VS SPLIT CASING & HYBRID BRANCH D')
+      ? (isEs ? 'SIMULADOR EN VIVO · CARCASA MONOLÍTICA VS BIPARTIDA & HÍBRIDO A05 + R55' : 'LIVE SIMULATOR · MONOLITHIC VS SPLIT CASING & HYBRID A05 + R55')
       : (isEs ? 'SIMULADOR TRIBOLÓGICO EN VIVO · FINNIE-HUTCHINGS & TENACIDAD K_Ic' : 'LIVE TRIBOLOGY SIMULATOR · FINNIE-HUTCHINGS & K_Ic TOUGHNESS')}
   </span>
   <h2 class="smat-trib-sim-title">
@@ -85,7 +85,7 @@ const defaultTribVm = buildTribologyAssemblyViewModel(
         <strong>{isLiners ? (isEs ? 'Configuración Activa:' : 'Active Configuration:') : (isEs ? 'Material Recomendado:' : 'Recommended Material:')}</strong>{' '}
         <span id="trib-mat-out" data-schema-output="tribology.recommendedMaterial">
           {isLiners
-            ? (isEs ? 'Rama D Híbrida: Impulsor A05 + Forros R55' : 'Hybrid Branch D: A05 Impeller + R55 Liners')
+            ? (isEs ? 'Híbrido Impulsor A05 + Forros R55' : 'Hybrid A05 Impeller + R55 Liners')
             : (isEs ? 'Alto Cromo 27% (A05)' : '27% High Chrome (A05)')}
         </span>
       </div>
@@ -120,7 +120,7 @@ const defaultTribVm = buildTribologyAssemblyViewModel(
       <span>{isLiners ? (isEs ? 'Arquitectura Lote 5-5-4:' : '5-5-4 Lot Architecture:') : (isEs ? 'Material en Contacto Húmedo:' : 'Wet-End Wear Material:')}</span>
       <select id="trib-mat-select" name="pump_material" data-schema-input="tribology.tribologyMaterial" class="wb-select smat-trib-ctrl">
         <option value="hybrid_a05_r55" selected={isLiners}>
-          {isEs ? 'Rama D Híbrida (Impulsor A05 + Forros R55)' : 'Hybrid Branch D (A05 Impeller + R55 Liners)'}
+          {isEs ? 'Híbrido Impulsor A05 + Forros R55' : 'Hybrid A05 Impeller + R55 Liners'}
         </option>
         <option value="alto_cromo_cr27" selected={!isLiners}>{isEs ? 'Alto Cromo 27% Cr (ASTM A532 ≥650 HB)' : '27% High Chrome (ASTM A532 ≥650 HB)'}</option>
         <option value="hule_natural">{isEs ? 'Hule Natural Antiabrasivo (R55 · 55–65 Shore A)' : 'Natural Rubber (R55 · 55–65 Shore A)'}</option>

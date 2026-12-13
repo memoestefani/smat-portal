@@ -12,7 +12,7 @@ function dataMetrologyFallback(d, met) {
   );
 }
 
-export function buildCanonicalEngineeringSnapshotImpl(d = {}) {
+function buildCanonicalEngineeringSnapshotImpl(d = {}) {
   const m = d.metrics || {};
   const tco = d.tco || {};
   const ps = d.part_specs || {};

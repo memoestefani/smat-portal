@@ -4,7 +4,7 @@ import '../styles/workbench.css';
 import CheckoutOrderSummary from './CheckoutOrderSummary.astro';
 import QuotePrivateListPanel from './QuotePrivateListPanel.astro';
 import { MINING_GROUPS_CATALOG, MINING_UNITS_COUNT } from '../scripts/wizardCatalogData.js';
-import { SMAT_WORKBENCH_EVENT } from '../scripts/workbenchBus.js';
+import { SMAT_WORKBENCH_EVENT } from '../scripts/ephemeralTelemetryStore.js';
 import { deriveCheckoutViewState } from '../scripts/quoteWizardController.js';
 import { SMAT_CART_LABELS } from '../scripts/i18nDomainLabels.js';
 
@@ -85,7 +85,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         <div id="qw-cart-items-host" class="req-tray-card hidden" hidden data-requisition-tray>
           <div class="req-tray-header">
             <h3 class="req-tray-title">{isEs ? 'Partidas en tu Requisición' : 'Requisition Line Items'}</h3>
-            <button type="button" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</button>
+            <a href="#clear-list" id="tray-clear-btn" class="req-tray-clear-btn">{isEs ? 'Vaciar lista' : 'Clear list'}</a>
           </div>
           <ul id="qw-cart-items-list" class="smat-qtray-items-list"></ul>
         </div>
@@ -141,8 +141,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         </div>
         <p id="gate-lead-status" class="qw-lead-status hidden" hidden aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
           {isEs
-            ? 'Capture empresa o unidad minera (52 unidades verificadas) y teléfono para validación prioritaria.'
-            : 'Enter your company or mine unit (52 verified sites) and phone for priority plant routing.'}
+            ? `Capture empresa o unidad minera (${MINING_UNITS_COUNT} unidades verificadas) y teléfono para validación prioritaria.`
+            : `Enter your company or mine unit (${MINING_UNITS_COUNT} verified sites) and phone for priority plant routing.`}
         </p>
 
         <details class="wb-progressive-drawer smat-mt-sm" id="qw-advanced-erp-drawer">
@@ -156,32 +156,6 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
               <option value="OC_SAP">{isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}</option>
               <option value="EXPORT_USD" selected={!isEs}>{isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}</option>
             </select>
-          </div>
-          <div class="form-row smat-mt-sm" id="fastlane-mine-controls">
-            <div class="form-group col-half">
-              <label for="wb-mining-group-select">
-                <strong>{isEs ? `Grupo Minero (${MINING_GROUPS_CATALOG.length}):` : `Mining Group (${MINING_GROUPS_CATALOG.length}):`}</strong>
-              </label>
-              <select id="wb-mining-group-select" class="wb-select">
-                <option value="">{isEs ? '— Grupo minero —' : '— Mining group —'}</option>
-                {MINING_GROUPS_CATALOG.map((grp) => (
-                  <option value={grp.id}>{grp.name}</option>
-                ))}
-              </select>
-            </div>
-            <div class="form-group col-half">
-              <label for="wb-mining-unit-select">
-                <strong>{isEs ? `Unidad Minera (${MINING_UNITS_COUNT}):` : `Mining Unit (${MINING_UNITS_COUNT}):`}</strong>
-              </label>
-              <select id="wb-mining-unit-select" class="wb-select">
-                <option value="">{isEs ? '— Elegir unidad —' : '— Select unit —'}</option>
-                {ALL_MINING_UNITS.map((unit) => (
-                  <option value={unit.name} data-group-id={unit.groupId} data-unit-name={unit.name}>
-                    {isEs ? unit.name : unit.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '')}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
           <div id="wb-step1-pulp-profile-badge" class="unit-pulp-profile-badge hidden qw-pulp-badge"></div>
           <div id="wb-mining-preset-telemetry" data-mining-preset-telemetry class="qw-mining-telemetry hidden"></div>
@@ -248,7 +222,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
 <script>
   import { initQuoteWizardController } from '../scripts/quoteWizardController.js';
   import { initQuoteOutboxController } from '../scripts/quoteOutboxDomBinder.js';
-  import { loadRfqSession, saveRfqSession } from '../scripts/rfqSessionStore.js';
+  import { loadRfqSession, saveRfqSession } from '../scripts/requisitionCartCore.js';
 
   initQuoteWizardController();
   initQuoteOutboxController();
@@ -283,6 +257,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
       .workbench-split[data-wb-has-items="0"],
       .workbench-split[data-wb-has-items="1"] { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1rem; align-items: start; }
       #qw-dossier-disclosure { position: sticky; top: 4.5rem; }
+      #qw-mobile-compact-toggle-wrap { display: none !important; }
     }
     .workbench-header-copy { flex: 1 1 auto; min-width: 0; }
     .console-bay-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; }
@@ -290,7 +265,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .qw-lane-select { min-height: 48px; width: auto; font-size: 0.78rem; font-weight: 700; padding: 0.35rem 0.65rem; }
     :global(.smat-qtray-items-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
     :global(.smat-qtray-item-row) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 0.55rem 0.65rem; border-radius: 8px; background: #f8fafc; border: 1px solid #cbd5e1; min-width: 0; }
-    :global(.smat-qtray-item-top) { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: start; gap: 0.5rem; min-width: 0; }
+    :global(.smat-qtray-item-top) { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 0.5rem; min-width: 0; }
     :global(.smat-cart-line-info) { min-width: 0; }
     :global(.smat-qtray-item-bottom) { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; flex-wrap: wrap; min-width: 0; }
     :global(.smat-qtray-item-name) { font-size: 0.82rem; font-weight: 700; color: #0f172a; line-height: 1.3; overflow-wrap: anywhere; }
@@ -302,7 +277,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .req-tray-card.hidden { display: none; }
     .req-tray-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
     .req-tray-title { margin: 0; font-size: 0.95rem; font-weight: 800; color: #0f172a; }
-    .req-tray-clear-btn { min-height: 48px; min-width: 48px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .req-tray-clear-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #0f172a; min-height: 48px; min-width: 48px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; padding: 0.35rem 0.7rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .qw-empty-state-card { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; border: 0; border-top: 1px solid #e2e8f0; background: transparent; padding: 0.55rem 0 0; margin-top: 0.35rem; margin-bottom: 0.75rem; }
     .qw-empty-state-hint { font-size: 0.84rem; color: #475569; font-weight: 600; }
     .qw-private-toggle-bar { margin: 0.75rem 0 0.5rem; }
@@ -328,6 +303,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     }
     @media (max-width: 959px) {
       #stage-diagnostic[data-mobile-compact="1"] #qw-cart-items-host { display: none; }
+      .workbench-container { padding-bottom: 5.75rem; }
     }
     @media (max-width: 768px) {
       .workbench-header .badge-emerald { display: none; }

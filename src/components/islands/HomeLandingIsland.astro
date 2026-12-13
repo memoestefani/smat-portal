@@ -5,7 +5,8 @@
  */
 import ProductStorefrontCard from '../ProductStorefrontCard.astro';
 import { SMAT_PLANT_AREAS_CANONICAL, SURFACE_CONTRACT, getCanonicalPlantAreaLabel } from '../../scripts/commercialSurfaceContract.js';
-import { getCatalogVisibilityCounts, getQuickProductsCatalog } from '../../scripts/quickProductsCatalog.js';
+import { resolveSlimCatalogSubset } from '../../scripts/catalogIndexSlim.js';
+import { getCatalogVisibilityCounts } from '../../scripts/quickProductsCatalog.js';
 
 interface Props {
   locale?: 'es' | 'en';
@@ -15,7 +16,6 @@ const { locale = 'es' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
 
-const quickCatalog = getQuickProductsCatalog();
 const visibilityCounts = getCatalogVisibilityCounts();
 const featuredIds = [
   'SMAT-PUMP-IMP-AH',
@@ -27,9 +27,7 @@ const featuredIds = [
   'SMAT-FILT-CLOTH-PLATE',
   'SMAT-LAB-MARCY-1000',
 ];
-const featuredSkus = featuredIds
-  .map((id) => quickCatalog.find((s) => s.id === id))
-  .filter(Boolean);
+const featuredSkus = resolveSlimCatalogSubset(featuredIds);
 
 const catalogPath = isEs ? '/catalogo/' : '/en/catalog/';
 const homeAreas = SMAT_PLANT_AREAS_CANONICAL
@@ -65,8 +63,8 @@ const warrantyCards = isEs
       </h1>
       <p class="smat-home-lead">
         {isEs
-          ? 'Ajuste exacto 1:1 · Factura CFDI 4.0 · Envío directo desde Durango'
-          : '1:1 dimensional interchangeability, domestic invoicing, and direct dispatch from Durango.'}
+          ? 'Equivalencia 1:1 verificada · Busca por código OEM (ej. E4147, F6145, C21), medida 6x4 o bomba AH · Factura CFDI 4.0 desde Durango.'
+          : 'Verified 1:1 interchangeability · Search by OEM part code (e.g. E4147, F6145, C21), 6x4 frame, or AH pump · Direct Durango dispatch.'}
       </p>
 
       <div class="hero-actions" data-home-two-lane="1">

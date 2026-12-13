@@ -17,7 +17,7 @@ import {
   bindDomainSchemaRoot,
   projectDomainOutputs,
   readAllCanonicalInputs,
-} from './schemaRuntimeBinder.js';
+} from './domainDomBinder.js';
 import { solveXdsmMultidisciplinaryDag } from './wizardXdsmDagSolver.js';
 
 /**
@@ -99,11 +99,14 @@ function runPumpingCoreDag(root, isEs) {
   if (npshBanner) npshBanner.classList.toggle('hidden', !alt.npshSafeMarginWarning);
   const sobolFill = /** @type {HTMLElement | null} */ (root.querySelector('#pumping-sobol-fill'));
   if (sobolFill) sobolFill.style.width = `${Math.max(8, Math.min(100, sobolSiPct))}%`;
-  const alertBox = root.querySelector('#trust-boundary-alert');
+  const alertBox = /** @type {HTMLElement | null} */ (root.querySelector('#trust-boundary-alert'));
   const alertTitle = root.querySelector('#trust-boundary-title');
   const alertReason = root.querySelector('#trust-boundary-reason');
   const hasBound = Boolean(dag.leadValidation?.activeTrustBoundaryId && dag.leadValidation.activeTrustBoundaryId !== 'NONE');
-  if (alertBox) alertBox.classList.toggle('hidden', !hasBound);
+  if (alertBox) {
+    alertBox.classList.toggle('hidden', !hasBound);
+    alertBox.hidden = !hasBound;
+  }
   if (hasBound && alertTitle) alertTitle.textContent = isEs ? (dag.leadValidation.activeTrustBoundaryTitleEs || '') : (dag.leadValidation.activeTrustBoundaryTitleEn || '');
   if (hasBound && alertReason) alertReason.textContent = isEs ? (dag.leadValidation.activeTrustBoundaryReasonEs || '') : (dag.leadValidation.activeTrustBoundaryReasonEn || '');
   /**
@@ -124,7 +127,8 @@ function runPumpingCoreDag(root, isEs) {
   const cta = /** @type {HTMLAnchorElement | null} */ (root.querySelector('#pumping-island-quote-cta'));
   if (cta) {
     const pdpBase = isEs ? '/productos/impulsor-bomba-lodos-serie-ah/' : '/en/products/ah-series-slurry-pump-impeller/';
-    cta.href = `${pdpBase}?serie=${encodeURIComponent(String(inputs.pipeSeries || '6x4'))}&mat=A05&qty=1`;
+    const recMat = String(res?.recommendedMaterialCode || 'A05').trim().toUpperCase();
+    cta.href = `${pdpBase}?serie=${encodeURIComponent(String(inputs.pipeSeries || '6x4'))}&mat=${encodeURIComponent(recMat)}&qty=1`;
   }
 }
 

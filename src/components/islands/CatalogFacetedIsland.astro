@@ -8,6 +8,7 @@ import CatalogAvenuesMatrix from '../CatalogAvenuesMatrix.astro';
 import CircuitNavigator from '../CircuitNavigator.astro';
 import rolesData from '../../../data/roles.json';
 import { buildCatalogFacetedViewModel } from '../../scripts/catalogFacetedViewModel.js';
+import { buildCatalogSlimIndex } from '../../scripts/catalogIndexSlim.js';
 import { SURFACE_CONTRACT } from '../../scripts/i18nDomainLabels.js';
 
 interface Props {
@@ -17,7 +18,7 @@ interface Props {
 const { locale = 'es' } = Astro.props;
 const isEs = locale === 'es';
 const lang = locale;
-const quoteBaseHref = isEs ? '/cotizar/#rfq' : '/en/quote/#rfq';
+const slimCatalogCount = buildCatalogSlimIndex().length;
 
 const {
   quickByAvenue,
@@ -35,11 +36,11 @@ const {
 >
   <header class="smat-flex-between catalog-compact-head smat-mb-sm no-print">
     <div>
-      <h1 class="verifier-title">{isEs ? `Catálogo SMAT Minerals (${Object.values(quickByAvenue).reduce((s, a) => s + a.length, 0)})` : `SMAT Minerals Catalog (${Object.values(quickByAvenue).reduce((s, a) => s + a.length, 0)})`}</h1>
+      <h1 class="verifier-title">{isEs ? `Catálogo SMAT Minerals (${slimCatalogCount})` : `SMAT Minerals Catalog (${slimCatalogCount})`}</h1>
       <p class="table-subtitle">
         {isEs
-          ? 'Refacciones, conjuntos de desgaste y equipos por área de planta.'
-          : 'Wear assemblies, spares and process equipment by plant area.'}
+          ? 'Equivalencia 1:1 verificada por medida, material y código de parte OEM en nuestra barra de búsqueda.'
+          : 'Verified 1:1 interchangeability by frame size, alloy grade, or OEM part code in the search bar.'}
       </p>
     </div>
     <div class="smat-chip-row">

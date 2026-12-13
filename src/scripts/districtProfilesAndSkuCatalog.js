@@ -435,4 +435,3 @@ export function formatNioshErgonomicStatus(specOrWeight = {}, lang = 'es') {
 
 
 export { parseUrlContextParams, generateSmatPartCode } from './urlContextAndPartCodeParser.js';
-export * from './sapAndLeadExportEngine.js';

@@ -275,30 +275,3 @@ function parseMarcyThreeCupUrlParams(input = {}) {
     ropingRisk
   };
 }
-
-/**
- * Construye un descriptor normalizado completo a partir de ctx (parseUrlContextParams) para checkUrlContext (D13-V36).
- * @param {Object} [ctx={}]
- */
-export function resolveUrlContextDescriptor(ctx = {}) {
-  const rawRole = ctx.rol || ctx.equipo || '';
-  const rawPieza = ctx.pieza || '';
-  const canonicalRole = resolveCanonicalRoleFromUrlParam(rawRole, rawPieza, ctx.circuito || '');
-  const normalizedFlotCondition = normalizeFlotationConditionKey(ctx.flot_condition || '');
-  const normalizedFiltCondition = normalizeFiltrationConditionKey(ctx.filt_condition || '');
-  const flotationDomChipKey = resolveFlotationDomChipKey(ctx.flot_condition || '');
-  const filtrationDomChipKey = resolveFiltrationDomChipKey(ctx.filt_condition || '');
-  const marcyThreeCup = parseMarcyThreeCupUrlParams(ctx);
-  const bomOverride = (rawPieza || ctx.peso_kg || ctx.estacion)
-    ? { pieza: rawPieza, peso_kg: ctx.peso_kg || '', estacion: ctx.estacion || '' }
-    : null;
-  return {
-    canonicalRole,
-    normalizedFlotCondition,
-    normalizedFiltCondition,
-    flotationDomChipKey,
-    filtrationDomChipKey,
-    marcyThreeCup,
-    bomOverride
-  };
-}

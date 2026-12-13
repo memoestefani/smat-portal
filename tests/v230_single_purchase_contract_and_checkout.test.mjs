@@ -14,7 +14,6 @@ import {
   buildAcuseSapAndTsvLines,
   enrichTrayItemsPreservingMetadata,
   formatAcuseTrayRowHtml,
-  resolvePrimaryJrpSkuForFolio,
 } from '../src/scripts/acuseProjectionHelpers.js';
 import { buildAcuseViewModel } from '../src/scripts/acuseSheetController.js';
 
@@ -124,14 +123,11 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
   const tsv = buildAcuseSapAndTsvLines(enriched, { lane: 'DIRECT_CFDI' }, 'es');
   assert.ok(tsv.includes('\tS/D\t'), 'TSV debe imprimir S/D cuando unitWeightKg es null');
 
-  const nonPumpJrp = resolvePrimaryJrpSkuForFolio([{ id: 'SMAT-CYC-VORTEX-20', circuit: 'clasificacion' }], { lang: 'es' });
-  assert.equal(nonPumpJrp.visible, false, 'Folio de ciclones no debe mostrar upsell JRP de impulsor bomba');
-
   const acuseHelpersSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseProjectionHelpers.js'), 'utf8');
   const acuseCtrlSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseSheetController.js'), 'utf8');
-  const acuseExportSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/acuseExportFormatters.js'), 'utf8');
-  assert.ok(acuseCtrlSrc.includes('./acuseExportFormatters.js') && acuseExportSrc.includes('buildAcuseSapPlaintextBlock'));
-  assert.ok(acuseAstroV26.includes('id="sap-plaintext-block"') && acuseAstroV26.includes('class="acuse-sap-pre no-print"'));
+  const reqFmtSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/requisitionFormatters.js'), 'utf8');
+  assert.ok(acuseCtrlSrc.includes('./requisitionFormatters.js') && reqFmtSrc.includes('buildAcuseSapPlaintextBlock'));
+  assert.ok(acuseAstroV26.includes('id="copy-sap-acuse-btn"') && acuseAstroV26.includes('id="download-tsv-acuse-btn"'));
   assert.equal(acuseAstroV26.includes('E4147'), false, 'V29-B01: AcuseSheetIsland SSR no debe hardcodear E4147');
   for (const forbidden of ['12.0', 'SMAT-PUMP-WETKIT-554', 'TODO', 'FIXME']) {
     assert.equal(acuseHelpersSrc.includes(forbidden), false, `acuseProjectionHelpers.js no debe contener ${forbidden}`);
@@ -155,9 +151,8 @@ test('V23-A06..A09: QuoteWizard Checkout Limpio & Acuse sin 12.0 kg / SMAT-PUMP-
 test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Zero Debris V23', () => {
   const buyBoxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
   const tradeInPanelSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/BuyBoxTradeInPanel.astro'), 'utf8');
-  const jrpCoreSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/cores/JrpReorderCore.astro'), 'utf8');
   assert.equal(buyBoxSrc.includes('smat-tradein-radio-group'), false, 'PDP BuyBox no debe duplicar selector Trade-In radio');
-  assert.ok(buyBoxSrc.includes('<BuyBoxTradeInPanel') && (tradeInPanelSrc.includes('<JrpReorderCore') || tradeInPanelSrc.includes('data-tradein-info-panel')), 'PDP BuyBox debe incluir BuyBoxTradeInPanel sin doble toggle competidor');
+  assert.ok(buyBoxSrc.includes('<BuyBoxTradeInPanel') && tradeInPanelSrc.includes('data-tradein-info-panel'), 'PDP BuyBox debe incluir BuyBoxTradeInPanel sin doble toggle competidor');
 
   const pdpIslandSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/ProductDetailIsland.astro'), 'utf8');
   assert.equal(pdpIslandSrc.includes('data-add-coupled-pair-btn'), false, 'PDP no debe usar listener acoplado legacy data-add-coupled-pair-btn');

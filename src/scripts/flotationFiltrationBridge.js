@@ -14,7 +14,7 @@ import {
 import {
   projectDomainOutputs,
   readAllCanonicalInputs,
-} from './schemaRuntimeBinder.js';
+} from './domainDomBinder.js';
 import { solveXdsmMultidisciplinaryDag } from './wizardXdsmDagSolver.js';
 import {
   hydrateVerticalInputsFromUnifiedState,

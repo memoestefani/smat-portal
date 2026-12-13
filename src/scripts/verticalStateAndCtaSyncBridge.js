@@ -10,11 +10,11 @@
  *     contamina `cyclone.feedPulpSgKgL` (densidad de pulpa kg/L, 1.02..3.5).
  */
 
-import { hasUserInteractedTelemetry, loadEphemeralStationTelemetry, saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
+import { EPHEMERAL_TELEMETRY_KEY, hasUserInteractedTelemetry, loadEngineeringContextSnapshot, loadEphemeralStationTelemetry, saveEngineeringContextSnapshot, saveEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
 import { addToRequisition } from './requisitionCartDispatcher.js';
 import { buildVariantUrl, normalizeUnitWeightKg } from './cartLineResolver.js';
 import { getAddedKitConfirmationLabel, readVerticalTelemetryFromDom, resolveCalculatedKitFromState, syncVerticalKitButtonLabels } from './verticalCalculatedKitResolver.js';
-import { RFQ_SESSION_STORAGE_KEY, SMAT_ENGINEERING_CONTEXT_KEY, commitEphemeralTelemetryToRfq, loadEngineeringContextSnapshot, loadRfqSession, saveEngineeringContextSnapshot, saveRfqSession } from './rfqSessionStore.js';
+import { RFQ_SESSION_STORAGE_KEY, loadRfqSession, saveRfqSession } from './requisitionCartCore.js';
 
 /**
  * Mapea una instantánea parcial de una vertical hacia las llaves planas compatibles
@@ -125,11 +125,14 @@ export function commitVerticalSimulation(vertical = 'bombeo', payload = {}, opti
   let wbNext = {};
   if (!skipWrite) {
     if (explicitCommit) {
-      if (hasUserInteractedTelemetry()) commitEphemeralTelemetryToRfq(vertical);
-      mergedCtx = saveEngineeringContextSnapshot(vertical, payload, { explicitCommit: true });
-      const sess = loadRfqSession();
-      wbNext = projectVerticalPayloadToWorkbenchPatch(vertical, payload, sess.plantContext || {});
-      saveRfqSession({ plantContext: { ...sess.plantContext, circuit: vertical, activeCircuit: vertical } });
+      const prevSess = loadRfqSession();
+      const ephSnaps = hasUserInteractedTelemetry() ? (loadEphemeralStationTelemetry().stationSnapshots || {}) : {};
+      mergedCtx = saveEngineeringContextSnapshot(vertical, payload, { userInteracted: true });
+      wbNext = projectVerticalPayloadToWorkbenchPatch(vertical, payload, prevSess.plantContext || {});
+      saveRfqSession({
+        stationSnapshots: { ...(prevSess.stationSnapshots || {}), ...ephSnaps, [vertical]: { ...payload, committed: true } },
+        plantContext: { ...prevSess.plantContext, circuit: vertical, activeCircuit: vertical },
+      });
     } else {
       const eph = saveEphemeralStationTelemetry(vertical, payload, { userInteracted: Boolean(options?.userInteracted), circuit: vertical });
       mergedCtx = eph.stationSnapshots;
@@ -281,7 +284,7 @@ export function loadUnifiedEngineeringAndWorkbenchState(searchStr = '') {
     processControl: pc,
     storageKeys: {
       sessionStorageKey: RFQ_SESSION_STORAGE_KEY,
-      engineeringContextKey: SMAT_ENGINEERING_CONTEXT_KEY,
+      engineeringContextKey: EPHEMERAL_TELEMETRY_KEY,
     },
   };
 }

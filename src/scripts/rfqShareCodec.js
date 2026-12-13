@@ -1,12 +1,12 @@
 /**
  * rfqShareCodec.js
  * ---------------------------------------------------------------------------
- * Codec URL-safe determinista y compacto (?rfq_v3=...) para transferir una
- * requisicion completa de Ingeniero a Compras en 1 clic sin servidor (cero costo de nube).
- * Inspirado en `afeiship/url-state-codec` y `bepalo/rjson` (D3-V55).
+ * Codec URL-safe determinista, compacto y lossless (?rfq_v4=..., compatible ?rfq_v3=...)
+ * para transferir una requisición completa de Ingeniero a Compras en 1 clic en URL local.
+ * Preserva size, material, tradeInMode y privatePartList (`ARB-SMAT-98` / `adrienverhaert/compact`).
  */
 
-export const RFQ_SHARE_QUERY_PARAM = 'rfq_v3';
+export const RFQ_SHARE_QUERY_PARAM = 'rfq_v4';
 export const RFQ_SHARE_MAX_CHARS = 1800;
 
 function toBase64UrlUtf8(str) {
@@ -49,7 +49,8 @@ function sanitizeShareStationSnapshot(snap = {}) {
 }
 
 /**
- * Codifica el estado compartido de requisicion B2B dentro del limite URL-safe.
+ * Codifica el estado compartido de requisición B2B (v4 lossless) dentro del límite URL-safe.
+ * Tupla de ítem v4: [skuId, qty, crit, size, material, tradeInFlag]
  * @param {Record<string, any>} session
  * @returns {string}
  */
@@ -62,8 +63,15 @@ export function encodeRfqSharePayload(session = {}) {
       String(it.skuId || it.id || '').trim().toUpperCase().slice(0, 48),
       Math.max(1, Math.min(999, Math.round(Number(it.qty) || 1))),
       it.criticalityMode === 'STOCK_SS' ? 'S' : 'P',
+      String(it.size || '').trim().slice(0, 24),
+      String(it.material || '').trim().toUpperCase().slice(0, 24),
+      Boolean(it.tradeInMode || session.coreReturnEnabled) ? 1 : 0,
     ])
     .filter(([id]) => Boolean(id));
+
+  const privatePartList = Array.isArray(session.privatePartList)
+    ? session.privatePartList.map((x) => String(x || '').trim().slice(0, 80)).filter(Boolean).slice(0, 20)
+    : [];
 
   const stations = {};
   const rawSnaps = session.stationSnapshots || {};
@@ -73,7 +81,7 @@ export function encodeRfqSharePayload(session = {}) {
   }
 
   const compact = {
-    v: 3,
+    v: 4,
     p: {
       g: String(ctx.miningGroupId || '').slice(0, 40),
       u: String(ctx.miningUnitName || '').slice(0, 80),
@@ -82,24 +90,24 @@ export function encodeRfqSharePayload(session = {}) {
       r: ctx.urgency === 'STOCK_SS' ? 'S' : 'P',
     },
     i: compactItems,
+    ...(privatePartList.length > 0 ? { pl: privatePartList } : {}),
     s: stations,
   };
 
   let token = toBase64UrlUtf8(JSON.stringify(compact));
   if (token.length > RFQ_SHARE_MAX_CHARS) {
-    // Recorta memorias secundarias si excede presupuesto de enlace WhatsApp/Outlook
     compact.s = {};
     token = toBase64UrlUtf8(JSON.stringify(compact));
   }
   if (token.length > RFQ_SHARE_MAX_CHARS) {
-    compact.i = compact.i.slice(0, 10);
+    compact.i = compact.i.slice(0, 12);
     token = toBase64UrlUtf8(JSON.stringify(compact));
   }
   return token.slice(0, RFQ_SHARE_MAX_CHARS);
 }
 
 /**
- * Decodifica un token `?rfq_v3=...` de forma segura devolviendo `null` si es invalido.
+ * Decodifica tokens `?rfq_v4=...` o `?rfq_v3=...` devolviendo `null` si es inválido.
  * @param {string} rawToken
  * @returns {Record<string, any> | null}
  */
@@ -109,17 +117,29 @@ export function decodeRfqSharePayload(rawToken = '') {
   if (!/^[A-Za-z0-9\-_]+$/.test(clean)) return null;
   try {
     const parsed = JSON.parse(fromBase64UrlUtf8(clean));
-    if (!parsed || typeof parsed !== 'object' || parsed.v !== 3) return null;
+    if (!parsed || typeof parsed !== 'object' || (parsed.v !== 3 && parsed.v !== 4)) return null;
     const p = parsed.p && typeof parsed.p === 'object' ? parsed.p : {};
     const items = Array.isArray(parsed.i)
       ? parsed.i
           .filter((row) => Array.isArray(row) && typeof row[0] === 'string' && row[0].trim())
-          .map((row) => ({
-            id: String(row[0]).trim().toUpperCase(),
-            skuId: String(row[0]).trim().toUpperCase(),
-            qty: Math.max(1, Math.min(999, Math.round(Number(row[1]) || 1))),
-            criticalityMode: row[2] === 'S' ? 'STOCK_SS' : 'PARO_DE_LINEA',
-          }))
+          .map((row) => {
+            const sku = String(row[0]).trim().toUpperCase();
+            const size = typeof row[3] === 'string' ? row[3].trim() : '';
+            const material = typeof row[4] === 'string' ? row[4].trim().toUpperCase() : '';
+            const tradeInMode = Boolean(row[5]);
+            return {
+              id: sku,
+              skuId: sku,
+              qty: Math.max(1, Math.min(999, Math.round(Number(row[1]) || 1))),
+              criticalityMode: row[2] === 'S' ? 'STOCK_SS' : 'PARO_DE_LINEA',
+              ...(size ? { size } : {}),
+              ...(material ? { material } : {}),
+              ...(row.length > 5 ? { tradeInMode } : {}),
+            };
+          })
+      : [];
+    const privatePartList = Array.isArray(parsed.pl)
+      ? parsed.pl.map((x) => String(x || '').trim()).filter(Boolean)
       : [];
     const stationSnapshots = {};
     if (parsed.s && typeof parsed.s === 'object') {
@@ -129,7 +149,7 @@ export function decodeRfqSharePayload(rawToken = '') {
       }
     }
     return {
-      version: 3,
+      version: parsed.v,
       plantContext: {
         miningGroupId: String(p.g || ''),
         miningUnitName: String(p.u || ''),
@@ -138,6 +158,7 @@ export function decodeRfqSharePayload(rawToken = '') {
         urgency: p.r === 'S' ? 'STOCK_SS' : 'PARO_DE_LINEA',
       },
       items,
+      privatePartList,
       stationSnapshots,
     };
   } catch (_e) {

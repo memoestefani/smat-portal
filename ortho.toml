@@ -16,7 +16,7 @@ max_cognitive_complexity = 25
 
 [surface]
 dom = "src/pages/index.astro"
-client = "src/scripts/workbenchBus.js"
+client = "src/scripts/requisitionCartCore.js"
 css = "src/styles/global.css"
 entry_points = [
     "src/pages/index.astro",
@@ -66,15 +66,18 @@ entry_points = [
     "src/scripts/cartLineResolver.js",
     "src/scripts/requisitionCartDispatcher.js",
     "src/scripts/cartLineItemsRenderer.js",
+    "src/scripts/requisitionCartCore.js",
+    "src/scripts/ephemeralTelemetryStore.js",
+    "src/scripts/requisitionFormatters.js",
+    "src/scripts/domainDomBinder.js",
+    "src/scripts/catalogIndexSlim.js",
     "src/scripts/quickOrderTrayController.js",
     "src/scripts/quoteWizardController.js",
     "src/scripts/acuseProjectionHelpers.js",
-    "src/scripts/acuseExportFormatters.js",
     "src/scripts/verticalCalculatedKitResolver.js",
     "src/scripts/verticalStateAndCtaSyncBridge.js",
     "src/scripts/variantConstraintEngine.js",
     "src/scripts/catalogOmniboxSearch.js",
-    "src/scripts/sapExportFormatter.js",
     "src/scripts/leadPayloadSerializer.js",
     "src/components/cores/PumpingHydraulicsCore.astro",
     "src/components/cores/TribologyAlloyCore.astro",
@@ -83,8 +86,6 @@ entry_points = [
     "src/components/cores/FiltrationCore.astro",
     "src/components/cores/CycloneScreenCore.astro",
     "src/components/cores/MetrologyLabCore.astro",
-    "src/components/cores/JrpReorderCore.astro",
-    "src/scripts/schemaRuntimeBinder.js",
     "src/scripts/commercialSurfaceContract.js",
     "src/scripts/i18nDomainLabels.js",
     "src/scripts/urlContextAndPartCodeParser.js",

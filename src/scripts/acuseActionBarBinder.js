@@ -11,7 +11,7 @@
 import {
   buildAcuseSapTsvExport,
   buildAcuseVendorPassportJson,
-} from './acuseExportFormatters.js';
+} from './requisitionFormatters.js';
 import {
   bindVendorPassportDownloadButtons,
   buildSmatVendorVcardString,
@@ -132,45 +132,6 @@ export function bindAcuseActionBar(ctx) {
   }
 
   bindVendorPassportDownloadButtons(doc, uiLang);
-
-  const vcardBtn = doc.getElementById('download-vendor-vcard-btn');
-  if (vcardBtn) {
-    vcardBtn.onclick = () => {
-      const vcf = buildSmatVendorVcardString();
-      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = doc.createElement('a');
-      a.href = url;
-      a.download = 'SMAT_Minerals_Vendor_Passport.vcf';
-      doc.body.appendChild(a);
-      a.click();
-      doc.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    };
-  }
-
-  const jsonBtn = doc.getElementById('download-vendor-json-btn');
-  if (jsonBtn) {
-    jsonBtn.onclick = () => {
-      const payload = buildAcuseVendorPassportJson({
-        isEn,
-        uiLang,
-        selectedLaneParam,
-        activeCircuit,
-        codigo,
-        leadItem,
-      });
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = doc.createElement('a');
-      a.href = url;
-      a.download = 'SMAT_Minerals_Vendor_Passport.json';
-      doc.body.appendChild(a);
-      a.click();
-      doc.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    };
-  }
 
   const reorderLink = doc.getElementById('reorder-ss-link');
   if (reorderLink && Array.isArray(trayState?.items) && trayState.items.length > 0) {

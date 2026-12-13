@@ -36,7 +36,7 @@ const defaultKin = calculateDriveAndBearingKinematics({
       {isEs ? 'Estación 01–02 • Sellado 02A/02B, V-Belt & ISO 281 L₁₀ₘₕ' : 'Station 01–02 • 02A/02B Seal, V-Belt & ISO 281 L₁₀ₘₕ'}
     </span>
     <span data-sdb-hybrid-breakdown class="font-mono-tech smat-sdb-embed-meta">
-      {isEs ? 'Rama D Híbrida: A05 + R55' : 'Hybrid Branch D: A05 + R55'}
+      {isEs ? 'Híbrido A05 + R55' : 'Hybrid A05 + R55'}
     </span>
   </div>
 
@@ -152,7 +152,7 @@ const defaultKin = calculateDriveAndBearingKinematics({
       </div>
       <div class="kin-metric-card">
         <span class="kin-metric-card__kicker">{isEs ? 'INMUNIDAD SUMIDERO' : 'SUMP FLOOD IMMUNITY'}</span>
-        <strong id="wb-kin-flood-out" class="kin-metric-card__val" data-schema-output="sealDrive.sumpFloodImmunityEn">{defaultKin.sumpFloodImmunityEn}</strong>
+        <strong id="wb-kin-flood-out" class="kin-metric-card__val" data-schema-output="sealDrive.sumpFloodImmunityEn">{isEs ? (defaultKin.sumpFloodImmunityEs || 'Motor elevado sobre sumidero (inmune a salpicadura)') : defaultKin.sumpFloodImmunityEn}</strong>
         <span class="kin-metric-card__sub">{isEs ? 'Elevación de motor sobre salpicadura' : 'Motor splash-immunity elevation'}</span>
       </div>
       <div class="kin-metric-card">

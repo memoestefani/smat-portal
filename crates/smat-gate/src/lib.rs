@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+pub mod backend_contracts;
 pub mod physics_and_schema;
 pub mod security_and_leaks;
 pub mod seo_and_i18n;
@@ -118,6 +119,11 @@ pub fn run_all_checks(site_root: &Path) -> Vec<GateReport> {
             v20_seo_serp_and_pdf_gates::verify_v20_seo_serp_and_pdf_gates(site_root),
             "OK: <title><=65, <meta><=160, 0 fugas BOM/Almacen en <head>, 0 smatTrack y 46 PDFs <=16 KB.",
         ),
+        make_gate_report(
+            "15. Contratos Edge/Backend (/api/rfq <-> Code.gs, KV, ?rfq_v4= lossless, 0 Ghost IDs)",
+            backend_contracts::verify_backend_and_dom_contracts(site_root),
+            "OK: Telemetry aislada, Code.gs HMAC+items[], ?rfq_v4= lossless y 0 ghost selectors.",
+        ),
     ]
 }
 
@@ -158,5 +164,6 @@ mod tests {
         assert!(ux_and_css_layers::verify_task_first_checkout_hygiene(&root).is_ok());
         assert!(storefront_reachability_and_a11y::verify_storefront_reachability_and_a11y(&root).is_ok());
         assert!(v20_seo_serp_and_pdf_gates::verify_v20_seo_serp_and_pdf_gates(&root).is_ok());
+        assert!(backend_contracts::verify_backend_and_dom_contracts(&root).is_ok());
     }
 }

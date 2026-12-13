@@ -12,10 +12,8 @@
  * 4. Compresión de fotografías de placa en memoria (Canvas -> JPEG Blob) sin servidor.
  */
 
-import {
-  generateSmatPartCode,
-  resolveMiningDistrictPreset
-} from './workbenchBus.js';
+import { generateSmatPartCode } from './urlContextAndPartCodeParser.js';
+import { resolveMiningDistrictPreset } from './ephemeralTelemetryStore.js';
 import { validatePlantLeadInput } from './slurryEngine.js';
 import { MINING_GROUPS_CATALOG } from './wizardCatalogData.js';
 
@@ -149,30 +147,17 @@ export function renderMiningPresetTelemetry(
  */
 export function initMiningPresetTelemetryBridge(root = typeof document !== 'undefined' ? document : null) {
   if (!root || typeof root.getElementById !== 'function') return null;
+  const companyInputEl = /** @type {HTMLInputElement | null} */ (root.getElementById('wb-company'));
   const syncFromControls = () => {
-    const groupSelect = /** @type {HTMLSelectElement | null} */ (root.getElementById('wb-mining-group-select'));
-    const unitSelect = /** @type {HTMLSelectElement | null} */ (root.getElementById('wb-mining-unit-select'));
     const lang = root.documentElement?.lang?.toLowerCase().startsWith('en') ? 'en' : 'es';
-    let query = '';
-    if (unitSelect && unitSelect.value) {
-      const selectedOpt = unitSelect.options?.[unitSelect.selectedIndex];
-      query = selectedOpt?.dataset?.unitName
-        || String(unitSelect.value).split('::')[1]
-        || String(unitSelect.value).split('::')[0]
-        || '';
-    } else if (groupSelect && groupSelect.value) {
-      query = groupSelect.value;
-    }
+    const query = String(companyInputEl?.value || '').trim();
     return renderMiningPresetTelemetry(root, query, lang);
   };
-  const groupSelectEl = root.getElementById('wb-mining-group-select');
-  const unitSelectEl = root.getElementById('wb-mining-unit-select');
   const telemetryBox = root.querySelector('#wb-mining-preset-telemetry, [data-mining-preset-telemetry]');
-  const anchorEl = groupSelectEl || unitSelectEl;
-  if (anchorEl && anchorEl.dataset?.smatPresetTelemetryInit !== '1') {
-    if (anchorEl.dataset) anchorEl.dataset.smatPresetTelemetryInit = '1';
-    groupSelectEl?.addEventListener('change', syncFromControls);
-    unitSelectEl?.addEventListener('change', syncFromControls);
+  if (companyInputEl && companyInputEl.dataset?.smatPresetTelemetryInit !== '1') {
+    if (companyInputEl.dataset) companyInputEl.dataset.smatPresetTelemetryInit = '1';
+    companyInputEl.addEventListener('change', syncFromControls);
+    companyInputEl.addEventListener('input', syncFromControls);
   }
   if (telemetryBox && !telemetryBox.dataset?.smatPresetEditBound) {
     if (telemetryBox.dataset) telemetryBox.dataset.smatPresetEditBound = '1';
@@ -288,16 +273,16 @@ export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'unde
     }
 
     if (feedback.matchedUnit) {
-      const grpSel = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
-      const unitSel = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-unit-select'));
-      if (grpSel && grpSel.value !== feedback.matchedUnit.groupId) {
-        grpSel.value = feedback.matchedUnit.groupId;
-        grpSel.dispatchEvent(new Event('change', { bubbles: true }));
+      const matchedHit = feedback.matchedUnit;
+      const grpObj = MINING_GROUPS_CATALOG.find((g) => g.id === matchedHit.groupId);
+      const unitObj = /** @type {any} */ (grpObj?.units?.find((u) => u.name === matchedHit.unitName));
+      const preset = resolveMiningUnitPulpPreset(grpObj, unitObj, unitObj?.altitudeM || 2200);
+      const badgeEl = doc.getElementById('wb-step1-pulp-profile-badge');
+      if (badgeEl && preset?.profileText) {
+        badgeEl.textContent = `${preset.companyLabel} — ${preset.profileText}`;
+        badgeEl.classList.remove('hidden');
       }
-      if (unitSel && unitSel.value !== feedback.matchedUnit.unitName) {
-        unitSel.value = feedback.matchedUnit.unitName;
-        unitSel.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      renderMiningPresetTelemetry(doc, matchedHit.unitName, lang);
     }
     return feedback;
   };
@@ -324,8 +309,6 @@ export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'unde
         statusEl.classList.add('hidden');
       }
     });
-    doc.getElementById('wb-mining-unit-select')?.addEventListener('change', revealLeadStatus);
-    doc.getElementById('wb-mining-group-select')?.addEventListener('change', revealLeadStatus);
   }
   return syncLeadGate();
 }

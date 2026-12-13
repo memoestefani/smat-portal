@@ -179,19 +179,6 @@ const defaultAltData = calculateAltitudeCorrection(2400);
         </span>
         {' '}(<span id="pumping-npsh-warning-flag" data-schema-output="pumping.npshSafeMarginWarning">{(defaultAltData as any).npshSafeMarginWarning ? (isEs ? 'Sí' : 'Yes') : 'No'}</span>)
       </div>
-      <div class="pumping-sobol-bar smat-mt-sm">
-        <div class="smat-flex-between font-mono-tech">
-          <strong>{isEs ? 'Sensibilidad Sobol S₁ Dominante:' : 'Dominant Sobol S₁ Sensitivity:'}</strong>
-          <span>
-            <strong id="metric-sobol-si" data-schema-output="pumping.sobolDominantSi">42.0%</strong>
-            {' · '}σ² <span id="metric-sobol-var" data-schema-output="pumping.totalVariance">0</span>
-            {' · '}Int <span id="metric-sobol-res" data-schema-output="pumping.interactionResidual">5.0%</span>
-          </span>
-        </div>
-        <div class="pumping-sobol-track" aria-hidden="true">
-          <div id="pumping-sobol-fill" class="pumping-sobol-fill"></div>
-        </div>
-      </div>
     </div>
   </div>
 

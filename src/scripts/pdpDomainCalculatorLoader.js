@@ -20,29 +20,6 @@ export function isFixedUnitPdpSku(skuOrId, sizeCount = 1) {
   return LEGACY_FIXED_UNIT_SKU_IDS.includes(String(skuOrId || ''));
 }
 
-/** @param {Record<string, any>} [params] */
-export function evaluateDomainCalcRecommendation(params = {}) {
-  const { vertical = 'bombeo', flowM3H = 180, cwPct = 45, d80Um = 250, pH = 7.5, pressureBar = 8, sg = 2.7, currentMat = '', firstSize = '', lang = 'es' } = params;
-  const isEn = lang === 'en';
-  if (vertical === 'filtracion') {
-    const recMat = pH < 4.5 || pH > 11 ? 'PP' : (currentMat && currentMat !== 'A49' ? currentMat : 'PP');
-    return { series: firstSize, material: recMat, text: isEn ? `Filter press (${pressureBar} bar, pH ${pH}): ${recMat}.` : `Prensa (${pressureBar} bar, pH ${pH}): ${recMat}.` };
-  }
-  if (vertical === 'flotacion') {
-    const recMat = d80Um > 200 ? 'U01' : (currentMat || 'R55');
-    return { series: firstSize, material: recMat, text: isEn ? `Flotation (${flowM3H} m³/h, d80 ${d80Um} µm): ${recMat}.` : `Flotación (${flowM3H} m³/h, d80 ${d80Um} µm): ${recMat}.` };
-  }
-  if (vertical === 'clasificacion') {
-    const recMat = currentMat === 'SiC' || (cwPct >= 50 && d80Um <= 106) ? (currentMat || 'U01') : 'U01';
-    return { series: firstSize, material: recMat, text: isEn ? `Classification (${d80Um} µm, ${cwPct}% Cw, SG ${sg}): ${recMat}.` : `Clasificación (${d80Um} µm, ${cwPct}% Cw, SG ${sg}): ${recMat}.` };
-  }
-  if (vertical === 'control') {
-    const recMat = currentMat || 'SS304';
-    return { series: firstSize, material: recMat, text: isEn ? `Metrology (${d80Um} µm): ${recMat}.` : `Metrología (${d80Um} µm): ${recMat}.` };
-  }
-  return { series: firstSize || '6x4', material: currentMat || 'A05', text: '' };
-}
-
 /**
  * Binds PDP modal sizing calculator for configurable SKUs without leaving the buy box.
  * @param {{ root: HTMLElement, sizeSelect: HTMLSelectElement | null, matSelect: HTMLSelectElement | HTMLInputElement | null, syncControls: () => void, lang: 'es' | 'en', vertical: string, skuId: string, purchaseMode?: string }} opts

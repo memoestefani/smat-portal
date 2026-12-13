@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * seoStructuredData.js — Modulo puro LCOM4=1 para Schema.org Product/TechArticle/WebSite/FAQPage
+ * seoStructuredData.js — Modulo puro LCOM4=1 para Schema.org ProductModel/TechArticle/WebSite/FAQPage
  * y titulos/descripciones/FAQs B2B con presupuesto SERP estricto (V20.0).
  * Sin I/O de disco, sin precios numericos ficticios y sin node Offer incompleto.
  */
@@ -22,7 +22,7 @@ function toAbsoluteAssetUrl(imagePath, fallbackPath = '/images/og-card.jpg') {
 }
 
 /**
- * Genera nodo JSON-LD Schema.org Product B2B valido sin Offer sin precio (evita error critico GSC Rich Results).
+ * Genera nodo JSON-LD Schema.org ProductModel B2B valido sin Offer sin precio (evita error critico GSC Product Snippets).
  * Expone especificaciones tecnicas reales (mpn/sku/material/weight/additionalProperty) y QuoteAction.
  * @param {{ sku?: any, lang?: string, canonicalPath?: string, imagePath?: string }} params
  * @returns {Record<string, any>}
@@ -62,7 +62,7 @@ export function buildProductSchemaNode({ sku, lang = 'es', canonicalPath = '/', 
 
   /** @type {Record<string, any>} */
   const node = {
-    '@type': 'Product',
+    '@type': 'ProductModel',
     '@id': `${absUrl}#product`,
     name: baseName,
     description,

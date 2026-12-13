@@ -1,7 +1,7 @@
 /**
- * SMAT MINERALS - Google Apps Script Lead Intake Webhook (`SLICE-V15A-14`)
+ * SMAT MINERALS - Google Apps Script Lead Intake Webhook (`v4.1 - ARB-SMAT-98`)
  * Archivo: tools/google_apps_script/Code.gs
- * Versión: 4.0 (Rate Limit CacheService 4 cubetas + Deduplicación idempotency_key 600s + lista_partidas_privada + JSON code === 200)
+ * Versión: 4.1 (Guarda telemetry + Verificación HMAC cuerpo JSON tiempo constante + Idempotencia + Columnas append-only items_json/summary/mass)
  */
 
 var RATE_LIMIT_BUCKETS = [
@@ -10,6 +10,88 @@ var RATE_LIMIT_BUCKETS = [
   { key: "rl_1h", ttlSec: 3600, maxHits: 180 },
   { key: "rl_24h", ttlSec: 86400, maxHits: 1200 }
 ];
+
+function constantTimeEqualsHex(a, b) {
+  var sa = String(a || "").toLowerCase();
+  var sb = String(b || "").toLowerCase();
+  if (!sa || sa.length !== sb.length) return false;
+  var diff = 0;
+  for (var i = 0; i < sa.length; i++) {
+    diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function bytesToLowerHex(bytes) {
+  var hex = "";
+  for (var i = 0; i < bytes.length; i++) {
+    var b = (bytes[i] & 0xff).toString(16);
+    hex += (b.length === 1 ? "0" + b : b);
+  }
+  return hex;
+}
+
+function verifyBodyHmacConstantTime(data) {
+  var props = (typeof PropertiesService !== "undefined" && PropertiesService.getScriptProperties)
+    ? PropertiesService.getScriptProperties()
+    : null;
+  var secret = props ? String(props.getProperty("RFQ_HMAC_SECRET") || "").trim() : "";
+  if (!secret) {
+    return { ok: true, mode: "unconfigured_secret" };
+  }
+  var sig = String(data._sig || "").trim();
+  var ts = Number(data._ts || 0);
+  if (!sig || !ts) {
+    return { ok: false, error: "missing_body_hmac" };
+  }
+  if (Math.abs(Date.now() - ts) > 600000) {
+    return { ok: false, error: "expired_hmac_timestamp" };
+  }
+  var clone = {};
+  var keys = Object.keys(data).sort();
+  for (var k = 0; k < keys.length; k++) {
+    var key = keys[k];
+    if (key === "_sig") continue;
+    clone[key] = data[key];
+  }
+  var canonical = JSON.stringify(clone);
+  var rawBytes = Utilities.computeHmacSha256Signature(canonical, secret);
+  var expected = bytesToLowerHex(rawBytes);
+  if (!constantTimeEqualsHex(expected, sig)) {
+    return { ok: false, error: "invalid_body_hmac" };
+  }
+  return { ok: true, mode: "verified" };
+}
+
+function formatStructuredItemsSummary(items) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { itemsJson: "[]", itemsSummaryText: "", totalMassKg: "" };
+  }
+  var lines = [];
+  var sumKg = 0;
+  var hasMass = false;
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i] || {};
+    var sku = String(it.skuId || it.id || "").trim();
+    var size = String(it.size || "").trim();
+    var mat = String(it.material || "").trim();
+    var qty = Number(it.qty) || 1;
+    var unitKg = (it.unitWeightKg !== null && it.unitWeightKg !== undefined && Number.isFinite(Number(it.unitWeightKg)))
+      ? Number(it.unitWeightKg)
+      : null;
+    if (unitKg !== null) {
+      sumKg += unitKg * qty;
+      hasMass = true;
+    }
+    var variantLabel = [size, mat].filter(Boolean).join(" ");
+    lines.push((i + 1) + ". " + sku + (variantLabel ? " (" + variantLabel + ")" : "") + " x" + qty + (unitKg !== null ? " [" + (unitKg * qty).toFixed(1) + " kg]" : ""));
+  }
+  return {
+    itemsJson: JSON.stringify(items),
+    itemsSummaryText: lines.join(" | "),
+    totalMassKg: hasMass ? sumKg.toFixed(1) : ""
+  };
+}
 
 function checkRateLimitBuckets(cache) {
   if (!cache) return { allowed: true };
@@ -46,7 +128,16 @@ function doPost(e) {
     } else {
       params = e.parameter || {};
     }
-    var data = params;
+    var data = params || {};
+
+    // 0. Guarda temprana: telemetria nunca debe escribir filas en LEADS ni enviar correos
+    if (String(data.event_type || "").toLowerCase() === "telemetry") {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "ignored",
+        code: 200,
+        message: "telemetry_edge_only"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
 
     // 1. Trampa honeypot anti-spam
     if (data.website && String(data.website).trim().length > 0) {
@@ -57,10 +148,22 @@ function doPost(e) {
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
+    // 2. Verificacion HMAC-SHA256 en cuerpo JSON (_sig / _ts) si RFQ_HMAC_SECRET esta configurado
+    var hmacRes = verifyBodyHmacConstantTime(data);
+    if (!hmacRes.ok) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "unauthorized",
+        code: 401,
+        error: hmacRes.error,
+        message: "Invalid webhook signature"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     var cache = CacheService.getScriptCache();
 
-    // 2. Deduplicacion idempotente por huella SHA-256 (`TTL 600 s`)
-    var idempotencyKey = String(data.idempotency_key || "").trim();
+    // 3. Deduplicacion idempotente por idempotency_key o folio (TTL 600 s)
+    var idempotencyKey = String(data.idempotency_key || data.request_id || data.folio || "").trim();
+    var incomingFolio = String(data.folio || "").trim();
     if (cache && idempotencyKey) {
       var cachedFolio = cache.get("idem_" + idempotencyKey);
       if (cachedFolio) {
@@ -74,7 +177,7 @@ function doPost(e) {
       }
     }
 
-    // 3. Rate limiting por 4 cubetas temporales en CacheService
+    // 4. Rate limiting por 4 cubetas temporales en CacheService
     var rateCheck = checkRateLimitBuckets(cache);
     if (!rateCheck.allowed) {
       return ContentService.createTextOutput(JSON.stringify({
@@ -102,7 +205,8 @@ function doPost(e) {
         'perdida_npsh_altitud_m', 'derating_motor_iec', 'multiplicador_motor_altitud', 'perdida_margen_vc_pct',
         'clasificacion_compuerta', 'memoria_metrologica', 'detalles_pulpa', 'destino_entrega',
         'modalidad_compra', 'grupo_minero', 'unidad_minera', 'intencion_solicitud', 'modalidad_entrega', 'confirmacion_anticipo_g5', 'intercambio_casco',
-        'canal_origen', 'estatus'
+        'canal_origen', 'estatus',
+        'items_json', 'items_summary_text', 'total_mass_kg'
       ];
       sheet.appendRow(headers);
       sheet.setFrozenRows(1);
@@ -111,7 +215,7 @@ function doPost(e) {
 
     var now = new Date();
     var createdAt = Utilities.formatDate(now, "America/Monterrey", "yyyy-MM-dd HH:mm:ss");
-    var folio = data.folio || ("SMAT-" + now.getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
+    var folio = incomingFolio || ("SMAT-" + now.getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000));
     var urgencia = data.urgencia || "general";
     var puertaInterna = data.puerta_interna || "OPERACION_SPARE_PARTS";
     var nombre = data.nombre || data.contact_name || "";
@@ -156,6 +260,7 @@ function doPost(e) {
     var intercambioCasco = (data.core_return_enabled === true || String(data.core_return_enabled || "").toLowerCase() === "true") ? "SI" : "NO";
     var canal = data.canal || "web_quote_wizard";
     var estatus = "NUEVO_SIN_CONTACTAR";
+    var structured = formatStructuredItemsSummary(data.items);
 
     sheet.appendRow([
       createdAt, folio, idempotencyKey, urgencia, puertaInterna,
@@ -168,7 +273,8 @@ function doPost(e) {
       perdidaNpshAltitudM, deratingMotorIec, multiplicadorMotorAlt, perdidaMargenVcPct,
       clasificacionCompuerta, cedulaMetrologia, detalles, destino,
       modalidadCompra, grupoMinero, unidadMinera, intencionSolicitud, modalidadEntrega, confirmacionAnticipoG5, intercambioCasco,
-      canal, estatus
+      canal, estatus,
+      structured.itemsJson, structured.itemsSummaryText, structured.totalMassKg
     ]);
 
     if (cache && idempotencyKey) {
@@ -185,6 +291,7 @@ function doPost(e) {
       "Folio Formal: " + folio + "\n" +
       "Puerta Comercial: " + puertaInterna + "\n" +
       "Familia SMAT: " + codigoSmat + "\n" +
+      (structured.itemsSummaryText ? "Partidas del Carrito: " + structured.itemsSummaryText + (structured.totalMassKg ? " (Masa Total: " + structured.totalMassKg + " kg)" : "") + "\n" : "") +
       (listaPartidasPrivada ? "Lista Privada de Partidas (Excel/Cliente): " + listaPartidasPrivada + "\n" : "") +
       "Nombre: " + nombre + "\n" +
       "Mina / Empresa: " + empresa + "\n" +

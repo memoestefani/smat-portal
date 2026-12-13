@@ -212,7 +212,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     }
 
     const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
-    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}'));
+    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-vertical-handoff-strip={areaId}'));
     const cartRenderer = readSiteFile('src/scripts/cartLineItemsRenderer.js');
     assert.ok(cartRenderer.includes('smat-qtray-item-top') && cartRenderer.includes('smat-qtray-item-bottom'));
     const outboxBinder = readSiteFile('src/scripts/quoteOutboxDomBinder.js');
@@ -254,7 +254,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
       assert.ok(content.includes('SURFACE_CONTRACT.pasteList'), `${rel} debe consumir SURFACE_CONTRACT.pasteList`);
     }
 
-    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('getVerticalCatalogSubset'), 'VerticalDepartmentShell debe enlazar subset dinámico a Buy Box');
+    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes('getVerticalCatalogSubset'), 'VerticalDepartmentShell debe renderizar catalog-first (N>=2) con getVerticalCatalogSubset');
 
     const catalogJson = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const ahSku = (Array.isArray(catalogJson) ? catalogJson : (catalogJson.products || [])).find((p) => p.id === 'SMAT-PUMP-IMP-AH');
@@ -332,7 +332,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(qwSrc.includes('id="gate-lead-status" class="qw-lead-status hidden" hidden'));
     assert.ok(decoderSrc.includes('revealLeadStatus') && decoderSrc.includes("addEventListener('focus'"));
     assert.ok(!qwSrc.includes('id="cos-primary-submit-btn"') && !qwSrc.includes('id="qw-mobile-submit-btn"'));
-    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"') && cosSrc.includes('order: -1') && cosSrc.includes('max-width: 959px'));
+    assert.ok(cosSrc.includes('id="cos-primary-submit-btn"') && cosSrc.includes('position: sticky') && cosSrc.includes('max-width: 959px'));
 
     const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
     assert.equal(cardSrc.includes('data-add-tray-sku'), false, 'ProductStorefrontCard no debe usar data-add-tray-sku duplicado');

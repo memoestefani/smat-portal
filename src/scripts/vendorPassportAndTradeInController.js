@@ -8,7 +8,7 @@
  *    de todo payload expuesto al navegador y calcula la Ventana Preventiva de Reabastecimiento
  *    del Cliente (`clientReorderWindowDays`, `90 / 150 / 180` días).
  * 2. Generador RFC 6350 vCard 4.0 (`buildSmatVendorVcardString`) + Pasaporte ERP (`.json` SAP/Coupa)
- *    y Línea Fiscal Anexo 22 / TIGIE (`buildSapAnexo22ComplianceSummary`) para Compras y Acuse (`/acuse/`).
+ *    para Compras y Acuse (`/acuse/`).
  * 3. Widget Interactivo *SMAT Core Trade-In (-22%)* (`initCoreTradeInWidgets`) para las 4 superficies
  *    del Cartucho de Rodamientos `DAM005` (`SMAT-PUMP-BRG-005M`).
  */
@@ -17,15 +17,17 @@ import {
   getTrayState,
   saveTrayState,
   addTrayItem,
-  buildSmatVendorPassportPayload,
-  calculateCoupledReorderWindowDays,
-  evaluateBearingCartridgeCoreTradeIn
-} from './requisitionTrayBus.js';
-export { evaluateBearingCartridgeCoreTradeIn };
+} from './requisitionCartCore.js';
 import {
-  formatSatTigieInvoiceLine,
-  formatDualCheckoutPayload
-} from './workbenchExportFormatters.js';
+  calculateCoupledReorderWindowDays,
+  evaluateBearingCartridgeCoreTradeIn as evaluateBearingCartridgeCoreTradeInPure,
+} from './requisitionPriorityAndJrpEngine.js';
+import {
+  buildSmatVendorPassportPayload,
+} from './requisitionFormatters.js';
+
+export const evaluateBearingCartridgeCoreTradeIn = (trayState = null, override = null) =>
+  evaluateBearingCartridgeCoreTradeInPure(trayState ? getTrayState(trayState) : getTrayState(), override);
 
 /**
  * Sanitiza una ficha o colección de piezas atómicas para eliminar al 100% cualquier
@@ -133,43 +135,6 @@ export function buildSmatVendorVcardString(companyMeta = {}) {
     'END:VCARD'
   ];
   return lines.join('\r\n');
-}
-
-/**
- * Construye el dictamen fiscal dinámico SAT CFDI 4.0 / Anexo 22 + Doble Carril de Compra
- * para proyectar en el Acuse formal A4 (`AcuseSheetIsland.astro`) y descargas ERP (`D9-V39`).
- *
- * @param {any} [params={}]
- * @returns {any}
- */
-export function buildSapAnexo22ComplianceSummary(params = {}) {
-  const circuit = String(params.circuit || 'bombeo').toLowerCase();
-  const skuId = String(params.skuId || params.smatCode || 'SMAT-PUMP-6X4-WETKIT').toUpperCase();
-  const stockRegime = String(params.stockRegime || 'hay').toLowerCase();
-  const estimatedMxn = Number(params.estimatedMxn ?? 18500);
-  const isEs = params.lang !== 'en';
-
-  const satTigieLine = formatSatTigieInvoiceLine({
-    vertical: circuit === 'control_procesos' ? 'control' : circuit,
-    skuId
-  });
-  const dualCheckout = formatDualCheckoutPayload({
-    estimatedMxn,
-    stockRegime
-  });
-  const passport = buildSmatVendorPassportPayload(params.companyMeta || {});
-
-  const laneLabel = isEs
-    ? (dualCheckout.laneLabelEs || 'Compra Directa (CFDI 4.0)')
-    : (dualCheckout.laneLabelEn || 'Direct Purchase (CFDI 4.0)');
-
-  return {
-    satTigieLine,
-    dualCheckout,
-    passport,
-    laneLabel,
-    summaryText: `${satTigieLine} • ${laneLabel} • ${passport.rfcStatus || 'SAT 32-D Positiva'} (CP ${passport.jsonMetadata?.postalCode || '34166'})`
-  };
 }
 
 /**

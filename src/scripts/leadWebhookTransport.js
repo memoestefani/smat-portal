@@ -6,8 +6,8 @@
 
 import { DEFAULT_SMAT_LEAD_WEBHOOK_URL } from './districtProfilesAndSkuCatalog.js';
 import { isPlaceholderWebhookUrl } from './leadOutboxStateMachine.js';
-import { loadRfqSession } from './rfqSessionStore.js';
-import { buildLeadWebhookPayload } from './sapAndLeadExportEngine.js';
+import { loadRfqSession } from './requisitionCartCore.js';
+import { buildLeadWebhookPayload } from './leadPayloadSerializer.js';
 
 const _dispatchInFlight = new Set();
 

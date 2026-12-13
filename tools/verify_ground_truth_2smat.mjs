@@ -68,7 +68,7 @@ function parseCsvRows(rawText) {
 }
 
 /**
- * Referencias cruzadas confirmadas contra `2_smat/ideas/catalogo/Warman_Parts_2000_completo.csv`
+ * Referencias cruzadas confirmadas contra `2_smat/productos/catalogo/Warman_Parts_2000_completo.csv`
  * y embarques CFDI reales.
  */
 const HISTORICAL_PART_REFERENCES = Object.freeze({
@@ -172,7 +172,7 @@ export function verifyGroundTruthCatalog(opts = {}) {
   }
 
   // 3. Contraste directo opcional contra 2_smat CSV cuando está presente en entorno local
-  const csvPath = path.resolve(siteRoot, '../../2_smat/ideas/catalogo/Warman_Parts_2000_completo.csv');
+  const csvPath = path.resolve(siteRoot, '../../2_smat/productos/catalogo/Warman_Parts_2000_completo.csv');
   let verifiedAgainstCsv = false;
   let checkedCodes = 0;
   if (fs.existsSync(csvPath)) {

@@ -117,7 +117,7 @@ describe('v19.0 Fase 2 — Schema Product Valido sin Offer Roto, FAQPage Visible
       canonicalPath: `/productos/${quickSkus[1].slug_es}/`,
       imagePath: `/images/productos/${quickSkus[1].slug_es}.webp`,
     });
-    assert.equal(skuNode['@type'], 'Product');
+    assert.equal(skuNode['@type'], 'ProductModel');
     assert.equal(skuNode.offers, undefined, 'V19: no emitir Offer incompleto sin price');
     assert.equal(skuNode.potentialAction?.['@type'], 'QuoteAction');
     assert.ok(skuNode.mpn);
@@ -212,7 +212,7 @@ describe('v19.0 Fase 4 — Auditoria Estática y Compilado dist/ (0-404, Hreflan
       assert.equal(avisoHtml.includes('"@type":"FAQPage"'), false, '/aviso/ no debe emitir FAQPage');
 
       const pdpHtml = fs.readFileSync(path.join(SITE_ROOT, 'dist/productos/impulsor-bomba-lodos-serie-ah/index.html'), 'utf8');
-      assert.ok(pdpHtml.includes('"@type":"Product"') && pdpHtml.includes('"@type":"QuoteAction"'));
+      assert.ok(pdpHtml.includes('"@type":"ProductModel"') && pdpHtml.includes('"@type":"QuoteAction"'));
       assert.ok(pdpHtml.includes('"@type":"FAQPage"') && pdpHtml.includes('pdp-seo-knowledge-heading'));
       assert.equal(pdpHtml.includes('"@type":"Offer"'), false, 'PDP no debe emitir Offer sin precio');
       assert.ok(pdpHtml.includes('https://smatminerals.com/images/og-card.jpg'));

@@ -227,8 +227,8 @@ const TRIBOLOGY_BRANCH_OVERRIDE_MAP = {
   polyurethane: { branch: 'polyurethane', key: 'poliuretano', es: 'Poliuretano (U01)', en: 'Polyurethane (U01)' },
   poliuretano: { branch: 'polyurethane', key: 'poliuretano', es: 'Poliuretano (U01)', en: 'Polyurethane (U01)' },
   ceramica_sic: { branch: 'ceramica_sic', key: 'ceramica_sic', es: 'Cerámica SiC (≥2200 HV)', en: 'SiC Ceramic (≥2200 HV)' },
-  hibrido_a05_r55: { branch: 'hibrido_a05_r55', key: 'hybrid_a05_r55', es: 'Rama D Híbrida: Impulsor A05 + Forros R55', en: 'Hybrid Branch D: A05 Impeller + R55 Liners' },
-  hybrid_a05_r55: { branch: 'hibrido_a05_r55', key: 'hybrid_a05_r55', es: 'Rama D Híbrida: Impulsor A05 + Forros R55', en: 'Hybrid Branch D: A05 Impeller + R55 Liners' },
+  hibrido_a05_r55: { branch: 'hibrido_a05_r55', key: 'hybrid_a05_r55', es: 'Híbrido Impulsor A05 + Forros R55', en: 'Hybrid A05 Impeller + R55 Liners' },
+  hybrid_a05_r55: { branch: 'hibrido_a05_r55', key: 'hybrid_a05_r55', es: 'Híbrido Impulsor A05 + Forros R55', en: 'Hybrid A05 Impeller + R55 Liners' },
 };
 
 export function bindCanonicalTribologySelector(root, lang = 'es') {

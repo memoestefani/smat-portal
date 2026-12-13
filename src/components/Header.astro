@@ -42,11 +42,11 @@ const AREA_DROPDOWN_SUBS: Record<string, { es: string; en: string }> = {
 };
 
 const AREA_SIZER_LABELS: Record<string, { es: string; en: string }> = {
-  bombeo: { es: 'Asistente: Bombeo y Curva TdH', en: 'Sizer: Pump & TDH Curve' },
-  clasificacion: { es: 'Asistente: Hidrociclones y Cribas', en: 'Sizer: Cyclones & Screens' },
-  flotacion: { es: 'Asistente: Flotación y Aireación', en: 'Sizer: Flotation & Aeration' },
-  filtracion: { es: 'Asistente: Filtro Prensa y Lonas', en: 'Sizer: Filter Press & Cloth' },
-  control: { es: 'Asistente: Balanza Marcy y Tamices', en: 'Sizer: Marcy Scale & Sieves' },
+  bombeo: { es: 'Área: Bombas para Lodos', en: 'Area: Slurry Pumps' },
+  clasificacion: { es: 'Área: Trituración, Molienda y Ciclones', en: 'Area: Crushing, Grinding & Cyclones' },
+  flotacion: { es: 'Área: Flotación', en: 'Area: Flotation' },
+  filtracion: { es: 'Área: Filtración', en: 'Area: Filtration' },
+  control: { es: 'Área: Control y Laboratorio', en: 'Area: Process Control & Lab' },
 };
 
 const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
@@ -68,21 +68,9 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
         </a>
         <a
           href={alternatePath}
-          class="lang-btn lang-switch lang-switch-single checkout-lang-desktop"
+          class="lang-btn lang-switch lang-switch-single"
           data-lang={isEs ? 'en' : 'es'}
           data-lang-switch="header"
-          hreflang={isEs ? 'en-US' : 'es-MX'}
-          lang={isEs ? 'en' : 'es'}
-          title={isEs ? 'Switch to English' : 'Cambiar a Español'}
-          aria-label={isEs ? 'Switch to English (EN)' : 'Cambiar a Español (ES)'}
-        >
-          {isEs ? 'EN' : 'ES'}
-        </a>
-        <a
-          href={alternatePath}
-          class="lang-btn lang-switch lang-switch-single checkout-lang-mobile"
-          data-lang={isEs ? 'en' : 'es'}
-          data-lang-switch="mobile"
           hreflang={isEs ? 'en-US' : 'es-MX'}
           lang={isEs ? 'en' : 'es'}
           title={isEs ? 'Switch to English' : 'Cambiar a Español'}
@@ -127,7 +115,7 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
             class="nav-item nav-dropdown-trigger has-dropdown"
             aria-expanded="false"
             aria-controls="header-areas-menu"
-            title={isEs ? 'Asistentes de Selección Técnica por Circuito' : 'Engineering Sizing Assistants by Circuit'}
+            title={isEs ? 'Explorar catálogo y selecciones técnicas por área de planta' : 'Explore catalog & engineering specs by plant area'}
           >
             {isEs ? SURFACE_CONTRACT.lanes.areas.es : SURFACE_CONTRACT.lanes.areas.en}
             <span class="dropdown-arrow" aria-hidden="true">▾</span>
@@ -257,7 +245,7 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
 </header>
 
 <script>
-  import { loadRfqSession } from '../scripts/rfqSessionStore.js';
+  import { loadRfqSession } from '../scripts/requisitionCartCore.js';
   import { isPendingOutboxStatus } from '../scripts/leadOutboxStateMachine.js';
   import { initHeaderOmniboxSearch } from '../scripts/catalogOmniboxSearch.js';
 
@@ -419,12 +407,6 @@ const productCategories = SMAT_PLANT_AREAS_CANONICAL.map((area) => ({
     :global(.home-omnibox-thumb) { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f8fafc; }
     .checkout-nav-bar { min-height: 54px; padding-top: 0.3rem; padding-bottom: 0.3rem; }
     .checkout-shell-actions { display: flex; align-items: center; gap: 0.65rem; margin-left: auto; }
-    .checkout-lang-desktop { display: none; }
-    .checkout-lang-mobile { display: inline-flex; }
-    @media (min-width: 768px) {
-      .checkout-lang-desktop { display: inline-flex; }
-      .checkout-lang-mobile { display: none; }
-    }
     .checkout-back-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 0.7rem; border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: #0f172a; text-decoration: none; border: 1px solid #cbd5e1; background: #f8fafc; white-space: nowrap; }
     .checkout-back-link:hover { border-color: #7c2d12; color: #7c2d12; }
     @media (max-width: 960px) { .desktop-nav { display: none; } }

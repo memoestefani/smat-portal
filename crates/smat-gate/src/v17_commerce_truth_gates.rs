@@ -158,27 +158,26 @@ pub fn verify_v17_commerce_truth_gates(site_root: &Path) -> Result<(), String> {
         }
     }
 
-    // 3. Verticales Asistentes sin mini-tienda clonada: modo assistant-first y puente directo a Buy Box sin .smat-vertical-anchor-bar
+    // 3. Verticales adaptativas por cardinalidad N_area ([ARB-SMAT-96/98]):
+    // N_area=1 (/flotacion/) usa split-hero; N_area>=2 (/bombeo/, etc.) usa catalog-first sin clonar cabecera circular.
     let flot_html_path = dist_dir.join("flotacion/index.html");
     if flot_html_path.exists() {
         let flot_html = fs::read_to_string(&flot_html_path).unwrap_or_default();
         if flot_html.contains("smat-vertical-anchor-bar")
-            || !flot_html.contains("data-dept-mode=\"assistant-first\"")
-            || !flot_html.contains("data-vertical-handoff-strip=\"flotacion\"")
+            || (!flot_html.contains("data-dept-mode=\"split-hero\"") && !flot_html.contains("data-dept-mode=\"catalog-first\""))
             || flot_html.contains("data-vertical-catalog-link=\"flotacion\"")
         {
-            return Err("RC-3: dist/flotacion/index.html debe usar data-dept-mode=\"assistant-first\" con puente [data-vertical-handoff-strip=\"flotacion\"] sin .smat-vertical-anchor-bar".to_string());
+            return Err("RC-3/D10-C+: dist/flotacion/index.html debe usar data-dept-mode=\"split-hero\" (o catalog-first) sin .smat-vertical-anchor-bar".to_string());
         }
     }
     let bomb_html_path = dist_dir.join("bombeo/index.html");
     if bomb_html_path.exists() {
         let bomb_html = fs::read_to_string(&bomb_html_path).unwrap_or_default();
         if bomb_html.contains("smat-vertical-anchor-bar")
-            || !bomb_html.contains("data-dept-mode=\"assistant-first\"")
-            || !bomb_html.contains("data-vertical-handoff-strip=\"bombeo\"")
+            || !bomb_html.contains("data-dept-mode=\"catalog-first\"")
             || bomb_html.contains("data-vertical-catalog-link")
         {
-            return Err("RC-3: dist/bombeo/index.html debe usar data-dept-mode=\"assistant-first\" con puente [data-vertical-handoff-strip=\"bombeo\"] sin cabecera circular".to_string());
+            return Err("RC-3/D10-C+: dist/bombeo/index.html debe usar data-dept-mode=\"catalog-first\" sin cabecera circular".to_string());
         }
     }
     // Blindaje Anti-Luis (INV-SMAT-SCI-34): prohibido exponer tablas OEM en texto plano dentro de public/data/

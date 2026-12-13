@@ -11,7 +11,7 @@ import {
   calculateThreeCupMarcyCycloneBalance,
   calculateUrethaneScreenPartitionWeibull,
 } from './slurryEngine.js';
-import { projectDomainOutputs } from './schemaRuntimeBinder.js';
+import { projectDomainOutputs } from './domainDomBinder.js';
 import {
   hydrateVerticalInputsFromUnifiedState,
   syncReactiveTraySkuButton,

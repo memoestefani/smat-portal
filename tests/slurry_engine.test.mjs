@@ -480,12 +480,9 @@ test('Sección 2.1 (Tests 227-231): Paridad Total Backend — SiC, ISO 281 L10mh
     calculateDriveAndBearingKinematics,
     validatePlantLeadInput
   } = await import('../src/scripts/slurryEngine.js');
-  const {
-    getAtomicPartSpecs,
-    normalizeMaterialKey,
-    normalizeCircuitSerie,
-    parseUrlContextParams
-  } = await import('../src/scripts/workbenchBus.js');
+  const { getAtomicPartSpecs } = await import('../src/scripts/districtProfilesAndSkuCatalog.js');
+  const { normalizeMaterialKey, normalizeCircuitSerie } = await import('../src/scripts/ephemeralTelemetryStore.js');
+  const { parseUrlContextParams } = await import('../src/scripts/urlContextAndPartCodeParser.js');
 
   // Test 227: Matriz de 4 materiales con K_Ic (fractureToughnessMpaSqrtM) y wearMultiplierVsCr27
   assert.equal(WET_END_MATERIAL_MATRIX.ceramica_sic.fractureToughnessMpaSqrtM, 4.1);

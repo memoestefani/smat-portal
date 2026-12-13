@@ -2,7 +2,7 @@
 // src/pages/cumplimiento.astro
 // Pasaporte de Alta de Proveedor B2B (SAT CFDI 4.0, UNSPSC, Incoterms EXW/DAP Durango, ASTM A532)
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { buildSmatVendorPassportPayload } from '../scripts/requisitionTrayBus.js';
+import { buildSmatVendorPassportPayload } from '../scripts/requisitionFormatters.js';
 
 const passport = buildSmatVendorPassportPayload();
 ---
@@ -110,7 +110,7 @@ const passport = buildSmatVendorPassportPayload();
 </BaseLayout>
 
 <script>
-  import { buildSmatVendorPassportPayload } from '../scripts/requisitionTrayBus.js';
+  import { buildSmatVendorPassportPayload } from '../scripts/requisitionFormatters.js';
 
   const vcfBtn = document.getElementById('btn-download-vendor-vcf');
   const jsonBtn = document.getElementById('btn-copy-vendor-json');

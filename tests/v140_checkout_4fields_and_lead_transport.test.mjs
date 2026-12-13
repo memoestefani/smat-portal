@@ -176,6 +176,7 @@ test('V15-A13..A14: Canonicalización SHA-256 idempotente, lista_partidas_privad
   const transportSrc = readSiteFile('src/scripts/leadWebhookTransport.js');
   assert.ok(transportSrc.includes('PUBLIC_LEAD_INTAKE_URL'), 'Transporte debe resolver PUBLIC_LEAD_INTAKE_URL con prioridad');
   assert.ok(gsSrc.includes('modalidad_compra') && csvHeader.includes('modalidad_compra') && csvHeader.includes('confirmacion_anticipo_g5'));
+  assert.ok(gsSrc.includes("event_type") && gsSrc.includes("telemetry") && gsSrc.includes("items_json") && gsSrc.includes("_sig"));
   assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="qw-wa-fallback-link"'));
   assert.ok(readSiteFile('src/components/QuoteWizard.astro').includes('id="qw-checkout-form"') && readSiteFile('src/components/QuoteWizard.astro').includes('novalidate'));
   assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('id="live-folio"'));
@@ -233,6 +234,7 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.equal(forwardedHeaders['X-SMAT-Idempotency-Key'], 'smat-idem-test123');
   assert.ok(forwardedHeaders['X-SMAT-Signature'].startsWith('sha256='));
   assert.ok(forwardedPayload.subject.startsWith('[SMAT-DGO]'));
+  assert.ok(typeof forwardedPayload._ts === 'number' && typeof forwardedPayload._sig === 'string' && /^[a-f0-9]{64}$/.test(forwardedPayload._sig));
 
   const upstreamErr = await processRfqEdgeRelay({
     method: 'POST',
@@ -250,19 +252,23 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
 
   const unknownTelemetryRes = await processRfqEdgeRelay({
     method: 'POST',
-    body: { event_type: 'telemetry', event_name: 'commerce_surface_view', route_path: '/bombeo/' },
+    body: { event_type: 'telemetry', event_name: 'nonexistent_telemetry_event', route_path: '/bombeo/' },
     env: {},
   });
   assert.equal(unknownTelemetryRes.status, 400);
   assert.equal(unknownTelemetryRes.payload.status, 'invalid_telemetry_event');
 
-  const unconfiguredTelemetryRes = await processRfqEdgeRelay({
+  // commerce_surface_view debe aceptarse (202 ephemeral sin KV, 200 con KV) y jamas caer a GSHEET_WEBHOOK_URL
+  let gasCalledForTelemetry = false;
+  const ephemeralSurfaceRes = await processRfqEdgeRelay({
     method: 'POST',
-    body: { event_type: 'telemetry', event_name: 'rfq_submit_ok', route_path: '/cotizar/' },
-    env: {},
+    body: { event_type: 'telemetry', event_name: 'commerce_surface_view', route_path: '/bombeo/' },
+    env: { GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/SHOULD_NOT_CALL/exec' },
+    fetchImpl: async () => { gasCalledForTelemetry = true; return { ok: true, status: 200 }; },
   });
-  assert.equal(unconfiguredTelemetryRes.status, 503);
-  assert.equal(unconfiguredTelemetryRes.payload.status, 'telemetry_unconfigured');
+  assert.equal(gasCalledForTelemetry, false, 'Telemetry nunca debe caer a GSHEET_WEBHOOK_URL');
+  assert.equal(ephemeralSurfaceRes.status, 202);
+  assert.equal(ephemeralSurfaceRes.payload.status, 'telemetry_accepted_ephemeral');
 
   const kvStore = new Map();
   const persistedTelemetryRes = await processRfqEdgeRelay({

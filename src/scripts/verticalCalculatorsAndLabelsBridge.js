@@ -41,7 +41,7 @@ const BRIDGE_RUNTIME_REGISTRY = {
     R55: { es: 'Elastómero Natural Anti-Abrasivo (R55 · Shore A 52–58)', en: 'Anti-Abrasive Natural Rubber (R55 · Shore A 52–58)' },
     ceramica_sic: { es: 'Carburo de Silicio Sinterizado (SiC · ≥2200 HV)', en: 'Sintered Silicon Carbide (SiC · ≥2200 HV)' },
     SiC: { es: 'Carburo de Silicio Sinterizado (SiC · ≥2200 HV)', en: 'Sintered Silicon Carbide (SiC · ≥2200 HV)' },
-    hybrid_a05_r55: { es: 'Híbrido Impulsor A05 + Forros R55 (Rama D)', en: 'Hybrid A05 Impeller + R55 Liners (Branch D)' },
+    hybrid_a05_r55: { es: 'Híbrido Impulsor A05 + Forros R55', en: 'Hybrid A05 Impeller + R55 Liners' },
   },
   /** @type {Record<string, { es: string, en: string }>} */
   stationMap: {

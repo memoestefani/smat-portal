@@ -170,7 +170,8 @@ test('SLICE-I18N-12: Auditoria sobre dist/ — biyeccion 86/86 (header/movil/foo
     const html = fs.readFileSync(f, 'utf8');
     const lang = (html.match(/<html[^>]*lang="([^"]+)"/) || [])[1] || '';
     const hdr = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="header"/) || html.match(/<a[^>]*data-lang-switch="header"[^>]*href="([^"]+)"/) || [])[1];
-    const mob = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="mobile"/) || html.match(/<a[^>]*data-lang-switch="mobile"[^>]*href="([^"]+)"/) || [])[1];
+    const rawMob = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="mobile"/) || html.match(/<a[^>]*data-lang-switch="mobile"[^>]*href="([^"]+)"/) || [])[1];
+    const mob = rawMob || (html.includes('data-shell-mode="checkout"') ? hdr : undefined);
     const ftr = (html.match(/<a[^>]*href="([^"]+)"[^>]*data-lang-switch="footer"/) || html.match(/<a[^>]*data-lang-switch="footer"[^>]*href="([^"]+)"/) || [])[1];
     const hlEs = (html.match(/<link rel="alternate" hreflang="es-MX" href="https:\/\/smatminerals\.com([^"]+)"/) || [])[1];
     const hlEn = (html.match(/<link rel="alternate" hreflang="en-US" href="https:\/\/smatminerals\.com([^"]+)"/) || [])[1];

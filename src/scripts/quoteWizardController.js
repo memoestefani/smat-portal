@@ -7,7 +7,20 @@
  * e hidrata `?distrito=` y convivencia aditiva Carrito + Lista Privada.
  */
 
-import { clearTray, getTrayState, removeTrayItem, updateTrayItemQty } from './requisitionTrayBus.js';
+import {
+  clearRfqSession,
+  clearTray,
+  getTrayState,
+  removeTrayItem,
+  updateTrayItemQty,
+  RFQ_SESSION_STORAGE_KEY,
+  RFQ_SESSION_UPDATE_EVENT,
+  generateDeterministicFolio,
+  hydrateRfqSessionFromUrl,
+  loadRfqSession,
+  resolveEmptyRequisitionViewState,
+  saveRfqSession,
+} from './requisitionCartCore.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
 import {
@@ -18,24 +31,12 @@ import {
   summarizeCartMassAndFreight,
 } from './cartLineResolver.js';
 import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
-import {
-  RFQ_SESSION_STORAGE_KEY,
-  RFQ_SESSION_UPDATE_EVENT,
-  generateDeterministicFolio,
-  hydrateRfqSessionFromUrl,
-  loadRfqSession,
-  resolveEmptyRequisitionViewState,
-  saveRfqSession,
-} from './rfqSessionStore.js';
-import { getDomainRouteMode } from './schemaRuntimeBinder.js';
-import { PIPE_SERIES_DIAMETER_MM } from './slurryEngine.js';
+import { getDomainRouteMode } from './domainDomBinder.js';
 import { bindVendorPassportDownloadButtons, initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
 import { bindAllWizardEventListeners, collectWizardDomRefs } from './wizardEventBindings.js';
 import { bindCompanyDatalistAndLeadGate, initMiningPresetTelemetryBridge } from './wizardMiningAndCodeDecoder.js';
 export { bindCompanyDatalistAndLeadGate, buildLeadGateFeedback, matchMiningUnitFromCatalog } from './wizardMiningAndCodeDecoder.js';
-import { normalizeLegacyCheckoutQuery } from './urlContextAndPartCodeParser.js';
-import { resolveUrlContextDescriptor } from './wizardUrlAndPresetRouter.js';
-import { generateSmatPartCode, getAtomicPartSpecs, parseUrlContextParams, resolveInternalBudgetCategory } from './workbenchBus.js';
+import { normalizeLegacyCheckoutQuery, parseUrlContextParams } from './urlContextAndPartCodeParser.js';
 const CHECKOUT_LANE_STORAGE_KEY = 'smat_checkout_lane_v1';
 export function deriveCheckoutViewState(rfqState = {}) {
   const items = Array.isArray(rfqState?.items) ? rfqState.items : [];
@@ -48,59 +49,10 @@ export function deriveCheckoutViewState(rfqState = {}) {
 }
 
 /**
- * Resuelve vista canónica determinista de checkout sin efectos laterales DOM.
- * @param {Record<string, any>} [state={}]
- * @param {Record<string, any>|string} [urlParams={}]
- */
-export function computeWizardViewState(state = {}, urlParams = {}) {
-  const ctx = typeof urlParams === 'string' ? parseUrlContextParams(urlParams) : (urlParams || {});
-  const desc = resolveUrlContextDescriptor(ctx);
-  const rawCircuitInput = ctx.circuito || state.circuit || 'bombeo';
-  const circuit = rawCircuitInput === 'control' || rawCircuitInput === 'lab'
-    ? 'control_procesos'
-    : (rawCircuitInput === 'clasificacion' ? 'bombeo' : rawCircuitInput);
-
-  let pipeSize = state.pipeSize || '6x4';
-  if (ctx.serie) {
-    const sNorm = String(ctx.serie).toLowerCase().trim();
-    if (PIPE_SERIES_DIAMETER_MM[sNorm]) pipeSize = sNorm;
-    else {
-      const hit = ['14x12', '12x10', '10x8', '8x6', '6x4', '4x3', '3x2', '2x1.5', '1.5x1'].find((k) => sNorm.includes(k));
-      if (hit) pipeSize = hit;
-    }
-  }
-
-  const smatCode = generateSmatPartCode({
-    circuit,
-    role_id: desc.canonicalRole,
-    pipe_size: circuit === 'bombeo' ? pipeSize : '',
-    size_val: pipeSize,
-  });
-
-  return {
-    circuit,
-    roleId: desc.canonicalRole,
-    sku: ctx.sku || state.sku || null,
-    selectedMaterial: ctx.material || state.material || 'A05',
-    coupledClassificationActive: rawCircuitInput === 'clasificacion' || desc.canonicalRole === 'hidrociclon_apex_vortex',
-    flotCondition: desc.normalizedFlotCondition,
-    filtCondition: desc.normalizedFiltCondition,
-    cycloneCircuit: desc.marcyThreeCup,
-    pipeSize,
-    smatCode,
-    partSpecs: getAtomicPartSpecs(ctx.codigo || ctx.pieza || state.atomicCode || desc.canonicalRole, pipeSize),
-    budgetCategory: resolveInternalBudgetCategory({ circuit, role_id: desc.canonicalRole, smat_code: smatCode }),
-    drawers: {
-      dispatchOpen: Boolean(ctx.mina || state.step3Open),
-    },
-  };
-}
-
-/**
  * Proyecta únicamente el resumen ligero en `CheckoutOrderSummary.astro` (sin dossier pesado).
  * @param {{ doc: Document, isEs: boolean, lane: string }} opts
  */
-export function projectCheckoutOrderSummary({ doc, isEs, lane }) {
+function projectCheckoutOrderSummary({ doc, isEs, lane }) {
   if (!doc) return null;
   const sess = loadRfqSession();
   const items = Array.isArray(sess?.items) ? sess.items : [];
@@ -150,27 +102,6 @@ export function projectCheckoutOrderSummary({ doc, isEs, lane }) {
     const band = classifyFreightBand(massStats.totalKnownMassKg, massStats.hasUnknownMass);
     if (massEl.dataset) massEl.dataset.freightBand = band;
     massEl.textContent = formatMassFreightStatusText(items, { isEs, mode: 'checkout' });
-  }
-
-  const linesEl = doc.getElementById('checkout-summary-lines');
-  if (linesEl) {
-    const lineNodes = [];
-    for (const it of items.slice(0, 6)) {
-      const li = doc.createElement('li');
-      const spec = [it.size, it.material].filter(Boolean).join(' · ');
-      const wt = it.unitWeightKg ? ` (${it.unitWeightKg} kg)` : '';
-      li.textContent = `${it.qty || 1}x ${isEs ? it.nameEs : it.nameEn}${spec ? ` [${spec}]` : ''}${wt}`;
-      lineNodes.push(li);
-    }
-    for (const row of priv.slice(0, 4)) {
-      const li = doc.createElement('li');
-      li.textContent = `${isEs ? 'Lista privada' : 'Private code'}: ${row}`;
-      lineNodes.push(li);
-    }
-    linesEl.replaceChildren(...lineNodes);
-    const showLines = lineNodes.length > 0;
-    linesEl.classList.toggle('hidden', !showLines);
-    showLines ? linesEl.removeAttribute('hidden') : linesEl.setAttribute('hidden', '');
   }
 
   return { itemsCount: items.length, privateCount: priv.length, folio: folioEl?.textContent || '' };
@@ -243,7 +174,11 @@ export function initQuoteWizardController() {
   const trayClearBtn = document.getElementById('tray-clear-btn');
   if (trayClearBtn && trayClearBtn.dataset.bound !== '1') {
     trayClearBtn.dataset.bound = '1';
-    trayClearBtn.addEventListener('click', () => clearTray());
+    trayClearBtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      clearTray();
+      clearRfqSession();
+    });
   }
 
   const syncFabricacionTerms = () => {

@@ -202,7 +202,7 @@ function mapNodeRfqHref(circuitId: string, roleId: string, en: boolean) {
 </style>
 
 <script>
-  import { publishWorkbenchUpdate, subscribeWorkbenchUpdate, loadWorkbenchState } from '../scripts/workbenchBus.js';
+  import { publishWorkbenchUpdate, subscribeWorkbenchUpdate, loadWorkbenchState } from '../scripts/ephemeralTelemetryStore.js';
 
   function mapShortCircuitToNavigatorId(shortCircuit: string): string {
     if (shortCircuit === 'flotacion' || shortCircuit === 'flotacion_polimetalica') return 'flotacion_polimetalica';

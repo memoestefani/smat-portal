@@ -24,9 +24,9 @@ const CATALOG_PATH = path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json');
 const GALLERY_SPEC_PATH = path.join(SITE_ROOT, 'data/media_gallery_spec.json');
 const OUTPUT_DIR = path.join(SITE_ROOT, 'public/images/productos');
 const ALMACEN_DIR = path.join(SITE_ROOT, 'public/images/almacen');
-const MEMO_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/PAGINA SMAT MEMO');
-const FOTOS_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/fotos_sitio');
-const CURADA_ROOT = path.resolve(SITE_ROOT, '../../2_smat/ideas/fototeca_curada_smat/01_APROBADAS_LIMPIAS');
+const MEMO_ROOT = path.resolve(SITE_ROOT, '../../2_smat/comercial/PAGINA SMAT MEMO');
+const FOTOS_ROOT = path.resolve(SITE_ROOT, '../../2_smat/r_d/ideas/fotos_sitio');
+const CURADA_ROOT = path.resolve(SITE_ROOT, '../../2_smat/comercial/fototeca_curada_smat/01_APROBADAS_LIMPIAS');
 
 const MAX_WEBP_BYTES = 45 * 1024; // 46080 bytes (estricto <= 45 KB)
 const MAX_HD_WEBP_BYTES = 120 * 1024; // 122880 bytes (estricto <= 120 KB para Lightbox HD lazy)

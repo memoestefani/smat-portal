@@ -18,7 +18,7 @@ import {
   evaluateHybridWetEndConfiguration,
 } from './pumpAssemblyAndDriveEngine.js';
 import { computeSelectionOrderCodeHash } from './slurryEngine.js';
-import { saveWorkbenchState, loadWorkbenchState } from './workbenchBus.js';
+import { saveWorkbenchState, loadWorkbenchState } from './ephemeralTelemetryStore.js';
 import { commitVerticalSimulation } from './verticalStateAndCtaSyncBridge.js';
 
 /**

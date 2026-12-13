@@ -83,19 +83,13 @@ export function renderCartLineItems(container, items = [], options = {}) {
       const qty = Math.max(1, Number(item.qty || 1));
 
       return `
-        <li class="smat-qtray-item-row" data-checkout-item-row="1" data-qtray-line-key="${esc(lineKey)}">
+        <li class="smat-qtray-item-row" data-checkout-item-row="1" data-ergos-homogeneous-card="1" data-qtray-line-key="${esc(lineKey)}">
           <div class="smat-qtray-item-top">
             ${buildLineThumbHtml(sku, title)}
             <div class="smat-cart-line-info">
               <div class="smat-qtray-item-name">${esc(title)}</div>
               <div class="smat-qtray-item-variant">${esc(specMeta)}</div>
             </div>
-            <button
-              type="button"
-              data-qtray-remove="${esc(lineKey)}"
-              class="smat-qtray-remove-btn smat-qtray-qty-btn"
-              aria-label="${isEs ? 'Eliminar partida' : 'Remove item'}"
-            >×</button>
           </div>
           <div class="smat-qtray-item-bottom">
             <div class="smat-qtray-item-controls">
@@ -105,9 +99,9 @@ export function renderCartLineItems(container, items = [], options = {}) {
                 data-qtray-qty-delta="-1"
                 data-tray-item-id="${esc(lineKey)}"
                 data-qtray-current-qty="${qty}"
-                class="smat-qtray-qty-btn"
-                aria-label="${isEs ? 'Disminuir cantidad' : 'Decrease quantity'}"
-              >−</button>
+                class="smat-qtray-qty-btn${qty <= 1 ? ' smat-qtray-remove-btn' : ''}"
+                aria-label="${qty <= 1 ? (isEs ? 'Eliminar partida' : 'Remove item') : (isEs ? 'Disminuir cantidad' : 'Decrease quantity')}"
+              >${qty <= 1 ? '×' : '−'}</button>
               <span class="smat-cart-qty-readout" aria-live="polite">${qty}</span>
               <button
                 type="button"
@@ -130,17 +124,11 @@ export function renderCartLineItems(container, items = [], options = {}) {
       const targetKey = btn.getAttribute('data-tray-item-id') || '';
       const delta = Number(btn.getAttribute('data-tray-qty-delta') || 0);
       const curr = Number(btn.getAttribute('data-qtray-current-qty') || 1);
-      if (typeof options.onDelta === 'function') {
-        options.onDelta(targetKey, Math.max(0, curr + delta));
-      }
-    });
-  });
-
-  container.querySelectorAll('[data-qtray-remove]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetKey = btn.getAttribute('data-qtray-remove') || '';
-      if (typeof options.onRemove === 'function') {
+      const nextQty = Math.max(0, curr + delta);
+      if (nextQty === 0 && typeof options.onRemove === 'function') {
         options.onRemove(targetKey);
+      } else if (typeof options.onDelta === 'function') {
+        options.onDelta(targetKey, nextQty);
       }
     });
   });

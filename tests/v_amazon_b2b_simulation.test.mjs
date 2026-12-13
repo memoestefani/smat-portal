@@ -17,14 +17,16 @@ import {
 import { resolveVariantProjection, validateCoupledSkuForVariant } from '../src/scripts/variantConstraintEngine.js';
 import { resolveCalculatedKitFromState } from '../src/scripts/verticalCalculatedKitResolver.js';
 import {
+  addTrayItem,
   buildShareableRfqUrl,
   clearRfqSession,
+  clearTray,
+  getTrayState,
   loadRfqSession,
   mergeCartLineItemsMonotonic,
   resolveEmptyRequisitionViewState,
   saveRfqSession,
-} from '../src/scripts/rfqSessionStore.js';
-import { addTrayItem, clearTray, getTrayState } from '../src/scripts/requisitionTrayBus.js';
+} from '../src/scripts/requisitionCartCore.js';
 import { normalizeLegacyCheckoutQuery } from '../src/scripts/urlContextAndPartCodeParser.js';
 import { buildAcuseViewModel, formatAcuseTrayRowHtml } from '../src/scripts/acuseProjectionHelpers.js';
 import { dispatchLeadWebhookAsync } from '../src/scripts/leadWebhookTransport.js';
@@ -210,13 +212,13 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(vmEn.folio, 'SMAT-EN-1');
   });
 
-  it('P5-S13: Shareable RFQ URL codifica sesion v3 y las 5 verticales A+ mantienen vitrina 4 SKUs antes del calculador', () => {
+  it('P5-S13: Shareable RFQ URL codifica sesion v4 y las 5 verticales adaptan vitrina/split-hero sin slice()', () => {
     addTrayItem({ skuId: 'SMAT-FLOT-MECH-18SP', size: '100ft', material: 'PU', unitWeightKg: 195, qty: 1 });
     const shareUrl = buildShareableRfqUrl({ lang: 'en' });
     assert.ok(shareUrl.includes('/en/quote/'));
-    assert.ok(shareUrl.includes('rfq_v3='));
+    assert.ok(shareUrl.includes('rfq_v4='));
     const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
-    assert.ok(vShell.includes('data-dept-mode="assistant-first"') && vShell.includes('data-vertical-handoff-strip={areaId}') && !vShell.includes('.slice('), 'VerticalDepartmentShell debe enlazar subset dinámico a Buy Box sin slice()');
+    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-vertical-handoff-strip={areaId}') && !vShell.includes('.slice('), 'VerticalDepartmentShell debe renderizar subset dinámico sin slice()');
     for (const [rel, areaId] of [
       ['src/components/islands/PumpingHubIsland.astro', 'bombeo'],
       ['src/components/islands/CycloneScreenIsland.astro', 'clasificacion'],

@@ -12,7 +12,7 @@ import {
   addTrayItem,
   getTrayState,
   SMAT_TRAY_UPDATE_EVENT,
-} from './requisitionTrayBus.js';
+} from './requisitionCartCore.js';
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import { normalizeCartLineItem, normalizeUnitWeightKg, resolveCatalogMassKg } from './cartLineResolver.js';
 import { emitFunnelTelemetryEvent } from './quoteOutboxDomBinder.js';

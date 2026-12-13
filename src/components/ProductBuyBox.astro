@@ -49,7 +49,8 @@ const massLabel = hasNumericMass
   ? formatSkuMassLabel(sku, lang)
   : (isEs ? 'Confirmado en cotización según diámetro' : 'Confirmed on quote by diameter');
 const niosh = formatNioshErgonomicStatus(hasNumericMass ? Number(displayMass) : null, lang);
-const showNioshBadge = hasNumericMass && Number(displayMass) <= 150;
+const showNioshBadge = hasNumericMass && Number(displayMass) >= 23 && Number(displayMass) <= 150;
+const showHeavyCraneLine = hasNumericMass && Number(displayMass) > 150;
 const isQuoteOnlyMedia = sku.catalog_visibility === 'quote_only' || sku.media_status === 'pending_durango_shoot';
 const primaryCtaText = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
@@ -240,6 +241,14 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
       data-pdp-niosh-badge
       data-niosh-tone={niosh.cssTone}
       hidden={!showNioshBadge}
+    >
+      • {niosh.badgeText}
+    </p>
+    <p
+      class={`smat-slug-ergo-note${showHeavyCraneLine ? '' : ' hidden'}`}
+      data-pdp-crane-badge="DEDICADO-GRUA"
+      data-niosh-tone="neutral"
+      hidden={!showHeavyCraneLine}
     >
       • {niosh.badgeText}
     </p>

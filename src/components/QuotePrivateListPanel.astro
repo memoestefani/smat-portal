@@ -8,21 +8,15 @@ const isEs = lang === 'es';
 ---
 
 <div id="qw-private-parts-wrap" class="wb-private-parts-card hidden" hidden>
-  <div id="qw-private-mode-banner" class="qw-private-mode-banner hidden" hidden>
-    <strong>{isEs ? 'Excel / SAP → auto-detectado:' : 'Excel / SAP auto-parser:'}</strong>
-    <span>
-      {isEs
-        ? 'códigos y medidas pasan directo al carrito para ingeniería Durango.'
-        : 'codes & measurements inject directly into your Durango quote.'}
-    </span>
-  </div>
-
   <label for="qw-private-parts-input" class="wb-private-parts-label">
     <strong>
       {isEs
-        ? 'Pegue su lista privada (1 código, fila Excel/SAP o medida por línea):'
-        : 'Paste your private list (1 code, Excel/SAP line or dimension per row):'}
+        ? 'Lista Excel / SAP o códigos internos (1 código, fila o medida por línea):'
+        : 'Excel / SAP paste or internal part codes (1 code, line or dimension per row):'}
     </strong>
+    <span id="qw-private-mode-banner" class="qw-private-mode-pill hidden" hidden>
+      {isEs ? 'Auto-detección 1:1 activa' : '1:1 auto-parser active'}
+    </span>
   </label>
 
   <textarea
@@ -63,23 +57,21 @@ const isEs = lang === 'es';
       margin-bottom: 0.4rem;
     }
     .wb-private-parts-card.hidden,
-    .qw-private-mode-banner.hidden,
+    .qw-private-mode-pill.hidden,
     .qw-private-parts-preview.hidden {
       display: none;
     }
-    .qw-private-mode-banner {
+    .qw-private-mode-pill {
+      display: inline-flex;
+      align-items: center;
       background: #7c2d12;
       color: #ffffff;
-      padding: 0.28rem 0.55rem;
-      border-radius: 6px;
-      margin-bottom: 0.3rem;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.28rem;
-      font-size: 0.74rem;
-      line-height: 1.25;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      vertical-align: middle;
     }
     .wb-private-parts-label {
       display: block;
@@ -131,7 +123,7 @@ const isEs = lang === 'es';
   import { buildFullQuoteOutboxPayload, buildWhatsappOrderUrl, emitFunnelTelemetryEvent } from '../scripts/quoteOutboxDomBinder.js';
   import { parseBomPasteInput } from '../scripts/bomPasteParser.js';
   import { loadOemHashIndex } from '../scripts/dropInEquivalenceGuard.js';
-  import { applyPrivatePasteBatch, hydrateRfqSessionFromUrl, loadRfqSession } from '../scripts/rfqSessionStore.js';
+  import { applyPrivatePasteBatch, hydrateRfqSessionFromUrl, loadRfqSession } from '../scripts/requisitionCartCore.js';
 
   function initPrivatePartListCapture() {
     const inputEl = document.getElementById('qw-private-parts-input') as HTMLTextAreaElement | null;

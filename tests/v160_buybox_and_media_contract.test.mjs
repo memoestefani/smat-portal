@@ -8,7 +8,7 @@ import {
   assertEntryHygiene,
   validateMediaGallerySpec
 } from '../tools/media_hygiene_guard.mjs';
-import { evaluateDomainCalcRecommendation, isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
+import { isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
 import { evaluatePdpDomainCalculationAsync } from '../src/scripts/pdpDomainCalculators.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -59,8 +59,6 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-LAB-FILTRO-BATCH', purchase_mode: 'fixed_unit' }), true);
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-CRUSH-JAW-CONE', purchase_mode: 'engineering_rfq' }), true);
     assert.equal(isFixedUnitPdpSku({ id: 'SMAT-PUMP-IMP-AH', purchase_mode: 'configurable' }, 5), false);
-    const filtRec = evaluateDomainCalcRecommendation({ vertical: 'filtracion', pH: 3.0, pressureBar: 10, lang: 'es' });
-    assert.notEqual(filtRec.material, 'A49', 'Filtración con pH ácido nunca debe recomendar hierro blanco A49');
     assert.equal(calcLoader.includes('SMAT-LAB-MARCY-1000'), true, 'SKUs de unidad fija omiten diálogo global');
   });
 
@@ -80,6 +78,7 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.ok(pumpRec.summary.includes('HR ') && pumpRec.summary.includes('ηr '), 'V29-A12: Calculador de bombeo debe mostrar HR y ηr en resumen');
     const filtAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'filtracion', pressureBar: 14, pH: 3.2, availableMaterials: ['PP', 'PVDF'] });
     assert.equal(filtAsync.material, 'PP');
+    assert.notEqual(filtAsync.material, 'A49', 'Filtración con pH ácido nunca debe recomendar hierro blanco A49');
     const flotAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'flotacion', flowM3H: 180, d80Um: 240, availableMaterials: ['U01', 'R55'] });
     assert.equal(flotAsync.material, 'U01');
     const classAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'clasificacion', d80Um: 106, cwPct: 50, sg: 2.7, availableMaterials: ['U01', 'A05'] });

@@ -146,12 +146,12 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
     const vShellSrc = readSiteFile('src/components/VerticalDepartmentShell.astro');
     assert.ok(!flotSrc.includes('<VerticalStorefrontSection'), 'Verticales no deben clonar rejilla de tienda');
-    assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.includes('flot-sim-accordion'), 'RC-3: VerticalDepartmentShell monta asistente directo en Flotación');
-    assert.ok(vShellSrc.includes('data-dept-mode="assistant-first"') && vShellSrc.includes('data-vertical-handoff-strip={areaId}'));
+    assert.ok(flotSrc.includes('<VerticalDepartmentShell') && flotSrc.includes('flot-sim-accordion'), 'RC-3: VerticalDepartmentShell monta FlotationCore para Flotación');
+    assert.ok(vShellSrc.includes('data-dept-mode="catalog-first"') && vShellSrc.includes('data-dept-mode="split-hero"') && vShellSrc.includes('data-vertical-handoff-strip={areaId}'));
     assert.equal(readSiteFile('src/components/islands/PumpingAssistantStratum2.astro').includes('<details class="wb-progressive-drawer smat-sim-accordion" id="bombeo-calculator-accordion"'), false);
 
     const testFiles = fs.readdirSync(path.join(SITE_ROOT, 'tests')).filter((f) => f.endsWith('.test.mjs'));
-    assert.ok(testFiles.length >= 14, `Suite mínima >= 14 archivos vigentes tras depurar v221, actual: ${testFiles.length}`);
+    assert.ok(testFiles.length >= 12, `Suite mínima >= 12 archivos vigentes tras consolidar MA26 (v50/v51/v59), actual: ${testFiles.length}`);
   });
 
   it('V26 A15/A17: Copy libre de jerga interna y cero debris photo_signoff en .cache o tools', () => {

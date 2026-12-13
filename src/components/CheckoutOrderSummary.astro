@@ -40,8 +40,6 @@ const isEs = lang === 'es';
     </div>
   </div>
 
-  <ul id="checkout-summary-lines" class="cos-lines-list hidden" hidden></ul>
-
   <div class="cos-actions cos-actions--primary" id="cos-sticky-actions">
     <button
       type="submit"
@@ -84,7 +82,7 @@ const isEs = lang === 'es';
 </aside>
 
 <script>
-  import { loadRfqSession, RFQ_SESSION_UPDATE_EVENT } from '../scripts/rfqSessionStore.js';
+  import { loadRfqSession, RFQ_SESSION_UPDATE_EVENT } from '../scripts/requisitionCartCore.js';
 
   function syncCheckoutShareButtonState() {
     const shareBtn = document.getElementById('btn-share-purchasing-link') as HTMLButtonElement | null;
@@ -170,15 +168,6 @@ const isEs = lang === 'es';
       color: #0f172a;
       text-align: right;
     }
-    .cos-lines-list {
-      margin: 0;
-      padding: 0 0 0 1.1rem;
-      font-size: 0.82rem;
-      color: #1e293b;
-      display: grid;
-      gap: 0.25rem;
-    }
-    .cos-lines-list.hidden,
     .cos-share-feedback.hidden,
     .cos-toast.hidden {
       display: none;
@@ -218,15 +207,15 @@ const isEs = lang === 'es';
     }
     @media (max-width: 959px) {
       .cos-actions--primary {
-        order: -1;
         position: sticky;
         bottom: 0;
-        z-index: 20;
+        z-index: 45;
         grid-template-columns: 1.2fr 1fr;
         gap: 0.4rem;
-        padding: 0.45rem 0.55rem;
-        background: rgba(255, 255, 255, 0.97);
+        padding: 0.45rem 0.65rem;
+        background: rgba(255, 255, 255, 0.98);
         border-top: 1px solid #cbd5e1;
+        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.12);
       }
       .cos-actions--primary .cos-submit-btn,
       .cos-actions--primary .qw-wa-fallback-link {
