@@ -128,8 +128,8 @@ export function resolveDomainMaterialSpec(input = {}) {
     const linCode = String(input.linerMaterialCode || 'R55');
     return {
       badge: isEs
-        ? `Rama D Híbrida: Impulsor ${impCode} + Forros ${linCode}`
-        : `Hybrid Branch D: ${impCode} Impeller + ${linCode} Liners`,
+        ? `Configuración Híbrida: Impulsor ${impCode} + Forros ${linCode}`
+        : `Hybrid Configuration: ${impCode} Impeller + ${linCode} Liners`,
       hardnessSpec: isEs
         ? `≥ 650 HB (${impCode}) + 55–65 Shore A (${linCode})`
         : `≥ 650 HB (${impCode}) + 55–65 Shore A (${linCode})`,

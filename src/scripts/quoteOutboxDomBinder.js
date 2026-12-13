@@ -256,8 +256,6 @@ function clearCheckoutValidationError(doc) {
 
 function readCheckoutFieldContext(doc, isEn) {
   const laneEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('qw-lane-select'));
-  const groupEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-group-select'));
-  const unitEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-mining-unit-select'));
   const intentEl = /** @type {HTMLInputElement | null} */ (doc.querySelector('input[name="intent"]:checked'));
   const destModeEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-destination'));
   const erpDestEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-erp-destination'));
@@ -266,8 +264,8 @@ function readCheckoutFieldContext(doc, isEn) {
   const sessNow = loadRfqSession();
   return {
     lane: laneEl ? String(laneEl.value || '').trim() : String(sessNow.procurementLane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40')),
-    miningGroup: groupEl ? String(groupEl.value || '').trim() : String(sessNow.miningGroup || ''),
-    miningUnit: unitEl ? String(unitEl.value || '').trim() : String(sessNow.miningUnit || ''),
+    miningGroup: String(sessNow.miningGroup || ''),
+    miningUnit: String(sessNow.miningUnit || ''),
     intent: intentEl ? String(intentEl.value || '').trim() : String(sessNow.requestIntent || 'opex_paro'),
     deliveryMode: destModeEl ? String(destModeEl.value || '').trim() : String(sessNow.deliveryMode || ''),
     erpDestination: erpDestEl ? String(erpDestEl.value || '').trim() : String(sessNow.contact?.destination || 'Durango'),

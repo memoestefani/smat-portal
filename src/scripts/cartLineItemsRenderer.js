@@ -8,14 +8,33 @@
  */
 
 import { formatAvailabilityBadgeHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
-import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 
-const CATALOG_THUMB_MAP = new Map(
-  getQuickProductsCatalog().map((sku) => [
-    String(sku.id || '').trim().toUpperCase(),
-    String(sku.photo_webp || `/images/productos/${sku.slug_es}.webp`),
-  ])
-);
+/** @type {Record<string, string>} */
+const SKU_PHOTO_WEBP_MAP = Object.freeze({
+  'SMAT-PUMP-WETKIT-554': '/images/productos/lote-humedo-554-bomba-ah.webp',
+  'SMAT-PUMP-IMP-AH': '/images/productos/impulsor-bomba-lodos-serie-ah.webp',
+  'SMAT-PUMP-LINERS-AH': '/images/productos/lainas-succion-y-platos-ah.webp',
+  'SMAT-PUMP-EXPELLER-KIT': '/images/productos/kit-sellado-seco-expeller-ah.webp',
+  'SMAT-PUMP-BRG-005M': '/images/productos/cartucho-rodamientos-005m.webp',
+  'SMAT-COUPLED-PUMP-CYC': '/images/productos/paquete-casado-bomba-hidrociclon.webp',
+  'SMAT-CYC-D6-D20': '/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp',
+  'SMAT-SCR-TH48-30': '/images/productos/mallas-finas-uretano-th48-30.webp',
+  'SMAT-SCR-MOD-1X1': '/images/productos/modulos-poliuretano-1x1-pin-camisa.webp',
+  'SMAT-FILT-CLOTH-PLATE': '/images/productos/lonas-y-placas-filtro-prensa-16bar.webp',
+  'SMAT-FILT-SHIFTER-CHAIN': '/images/productos/mecanismo-plate-shifter-y-cadenas.webp',
+  'SMAT-FLOT-MECH-18SP': '/images/productos/mecanismo-suspendido-flotacion-18sp.webp',
+  'SMAT-LAB-MARCY-1000': '/images/productos/balanza-marcy.webp',
+  'SMAT-LAB-VASO-1000': '/images/productos/vaso-balanza-marcy-1000ml.webp',
+  'SMAT-LAB-TAMIZ-E11': '/images/productos/tamices-certificados-astm-e11.webp',
+  'SMAT-LAB-ROTAP-MECH': '/images/productos/tamizador-mecanico-laboratorio.webp',
+  'SMAT-LAB-PLATO-TENT': '/images/productos/plato-tentadura-metalurgico.webp',
+  'SMAT-LAB-PULV-DISC': '/images/productos/pulverizador-discos-laboratorio.webp',
+  'SMAT-LAB-FILTRO-BATCH': '/images/productos/filtro-prensa-batch-laboratorio.webp',
+  'SMAT-CRUSH-JAW-CONE': '/images/productos/trituradora-quijada-cono-mn18.webp',
+  'SMAT-MILL-BALL-LINER': '/images/productos/molino-bolas-forros-crmo.webp',
+  'SMAT-THICK-MECH': '/images/productos/mecanismo-espesador-puente-rastras.webp',
+  'SMAT-PUMP-VERT-SP': '/images/productos/bomba-vertical-lodos-sumidero-sp.webp',
+});
 
 /**
  * Escapa texto para inserción segura en HTML.
@@ -30,8 +49,8 @@ function esc(raw) {
     .replace(/"/g, '&quot;');
 }
 
-function buildLineThumbHtml(sku, title) {
-  const thumbSrc = CATALOG_THUMB_MAP.get(String(sku || '').trim().toUpperCase()) || '';
+function buildLineThumbHtml(sku, title, fallbackPhoto = '') {
+  const thumbSrc = fallbackPhoto || SKU_PHOTO_WEBP_MAP[String(sku || '').trim().toUpperCase()] || '';
   if (thumbSrc) {
     return `<img src="${esc(thumbSrc)}" alt="${esc(title)}" width="48" height="48" loading="lazy" decoding="async" class="smat-cart-line-thumb" />`;
   }
@@ -85,7 +104,7 @@ export function renderCartLineItems(container, items = [], options = {}) {
       return `
         <li class="smat-qtray-item-row" data-checkout-item-row="1" data-ergos-homogeneous-card="1" data-qtray-line-key="${esc(lineKey)}">
           <div class="smat-qtray-item-top">
-            ${buildLineThumbHtml(sku, title)}
+            ${buildLineThumbHtml(sku, title, String(item.photoWebp || item.photo_webp || ''))}
             <div class="smat-cart-line-info">
               <div class="smat-qtray-item-name">${esc(title)}</div>
               <div class="smat-qtray-item-variant">${esc(specMeta)}</div>

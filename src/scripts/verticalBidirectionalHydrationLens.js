@@ -431,7 +431,11 @@ export function initSkidKinematicsInspector(root = typeof document !== 'undefine
     const rubSafeOut = panel.querySelector('#wb-kin-rubber-safe-out');
     const sicOverOut = panel.querySelector('#wb-kin-sic-over-out');
     const recMatU2Out = panel.querySelector('#wb-kin-rec-mat-u2-out');
-    if (floodOut) floodOut.textContent = res.sumpFloodImmunityEn || (res.sumpFloodImmunity ? 'Elevated Motor (Splash Immune)' : 'Baseplate Level');
+    if (floodOut) {
+      floodOut.textContent = isEn
+        ? (res.sumpFloodImmunityEn || (res.sumpFloodImmunity ? 'Elevated Motor (Splash Immune)' : 'Baseplate Level'))
+        : (res.sumpFloodImmunityEs || (res.sumpFloodImmunity ? 'Motor elevado sobre sumidero (inmune a salpicadura)' : 'Nivel de base (requiere guarda de salpicadura)'));
+    }
     if (rubSafeOut) rubSafeOut.textContent = res.rubberSafeTipSpeed ? (isEn ? 'Yes (≤24.5 m/s)' : 'Sí (≤24.5 m/s)') : (isEn ? 'No (>24.5 m/s)' : 'No (>24.5 m/s)');
     if (sicOverOut) sicOverOut.textContent = res.ceramicSpallingSpeedExceeded ? (isEn ? 'Exceeded (>28.0 m/s)' : 'Excedido (>28.0 m/s)') : (isEn ? 'Safe (≤28.0 m/s)' : 'Seguro (≤28.0 m/s)');
     if (recMatU2Out) recMatU2Out.textContent = humanRecU2;

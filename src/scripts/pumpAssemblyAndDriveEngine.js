@@ -556,6 +556,9 @@ export function calculateDriveAndBearingKinematics(params = {}) {
     arrangementNameEs: arrangementInfo.nameEs,
     arrangementNameEn: arrangementInfo.nameEn,
     sumpFloodImmunity: arrangementInfo.sumpFloodImmunity,
+    sumpFloodImmunityEs: arrangementInfo.sumpFloodImmunity
+      ? 'Motor elevado sobre sumidero (inmune a salpicadura)'
+      : 'Nivel de base (requiere guarda de salpicadura)',
     sumpFloodImmunityEn: arrangementInfo.sumpFloodImmunity ? 'Elevated Motor (Splash Immune)' : 'Baseplate Level',
     footprintFactor: arrangementInfo.footprintFactor,
     motorRpm,

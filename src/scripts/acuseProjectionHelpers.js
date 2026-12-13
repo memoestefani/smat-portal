@@ -172,13 +172,20 @@ export function formatAcuseTrayRowHtml(it = {}, itemJrp = {}, laneLabel = '', is
   const safeName = String((isEn ? (it?.nameEn || it?.nameEs) : (it?.nameEs || it?.nameEn)) || safeId).trim();
   const safeSat = String(it?.satLine || `CFDI 4.0 · ${safeId}`).trim();
   const safeQty = Math.max(1, Number(it?.qty || 1) || 1);
+  const unitKg = typeof it?.unitWeightKg === 'number' && Number.isFinite(it.unitWeightKg) ? it.unitWeightKg : 0;
+  const lineKg = unitKg > 0 ? unitKg * safeQty : 0;
+  const nioshTag = lineKg > 150
+    ? (isEn ? ` · ⚠ Crane / flatbed (${lineKg.toFixed(0)} kg >150 kg)` : ` · ⚠ Grúa / plataforma (${lineKg.toFixed(0)} kg >150 kg)`)
+    : (lineKg >= 23
+      ? (isEn ? ` · ⚠ Hoist required (${lineKg.toFixed(0)} kg ≥23 kg NIOSH)` : ` · ⚠ Polipasto requerido (${lineKg.toFixed(0)} kg ≥23 kg NIOSH)`)
+      : '');
   const coupled = String(it?.coupledPairSku || '').trim();
   const coupledPrefix = coupled ? `${coupled} · ` : '';
   const cycleText = `${coupledPrefix}${isEn ? 'Cycle' : 'Ciclo'}: T10=${itemJrp.t10InspectionDays ?? 30}d / T50=${itemJrp.t50ReorderTriggerDays ?? 90}d / T80=${itemJrp.t80CriticalChangeoutDays ?? 120}d · ${isEn ? (itemJrp.dispatchModeLabelEn || 'Direct') : (itemJrp.dispatchModeLabelEs || 'Directo')} · ${laneLabel || 'Direct'}`;
   return `
     <tr>
       <td class="acuse-cell-sku" data-label="SKU">${safeId}<br/><small>${safeMat}</small></td>
-      <td data-label="${isEn ? 'Description' : 'Descripción'}"><strong>${safeName}</strong><br/><small class="acuse-cell-sat">${safeSat}</small></td>
+      <td data-label="${isEn ? 'Description' : 'Descripción'}"><strong>${safeName}</strong><br/><small class="acuse-cell-sat">${safeSat}${nioshTag}</small></td>
       <td class="acuse-cell-qty" data-label="${isEn ? 'Qty' : 'Cantidad'}">${safeQty}</td>
       <td class="acuse-cell-jrp" data-label="${isEn ? 'Availability' : 'Disponibilidad'}">${cycleText}</td>
     </tr>`;

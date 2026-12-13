@@ -32,7 +32,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
         </div>
         <p class="brand-desc">
           {isEs
-            ? `${companyData.heritage_years} años de servicio en ${companyData.founding_location}. Surtimos bombas de lodo, ciclones, celdas y filtros.`
+            ? `${companyData.heritage_years} años en ${companyData.founding_location}. Surtimos bombas, ciclones, celdas y filtros.`
             : `${companyData.heritage_years} years of engineering in ${companyData.founding_location}. We supply slurry pumps, hydrocyclones, flotation cells, and filter presses.`}
         </p>
         <div class="nap-box">
@@ -54,7 +54,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
 
       <!-- Columna 2: Asistentes Técnicos y Cotización Directa -->
       <div class="footer-col">
-        <h4 class="col-heading">{isEs ? 'Asistentes Técnicos y Compra' : 'Sizing Assistants & Checkout'}</h4>
+        <h4 class="col-heading">{isEs ? 'Áreas de Planta y Compra' : 'Plant Areas & Checkout'}</h4>
         <ul class="footer-links">
           {SMAT_PLANT_AREAS_CANONICAL.map((area) => (
             <li><a href={isEs ? area.stationEs : area.stationEn}><strong>{isEs ? area.labelEs : area.labelEn}</strong></a></li>
@@ -82,7 +82,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
           </div>
           <p class="logistics-text">
             {isEs
-              ? `${companyData.logistics.maneuvers_access}. ${companyData.logistics.client_inspection_protocol}.`
+              ? 'Patio listo para rabón, torton y tráiler. Puedes ver la medida 1:1 y la dureza antes de cargar.'
               : 'Durango yard engineered for rigid trucks, tandem heavy haulers, and flatbeds. 1:1 dimensional verification prior to loading.'}
           </p>
         </div>

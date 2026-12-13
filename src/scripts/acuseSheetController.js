@@ -443,7 +443,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const matLabel = isEmptyRequisition
       ? `${acuseVm.matSpec.badge} (${acuseVm.matSpec.hardnessSpec})`
       : (material === 'hybrid_a05_r55' || material === 'hibrido_a05_r55'
-        ? (isEn ? 'Branch D Hybrid Wet-End: Cr27% A05 Impeller + R55 Natural Rubber Liners' : 'Rama D Híbrida de Extremo Húmedo: Impulsor Alto Cromo Cr27% A05 + Forros Hule R55')
+        ? (isEn ? 'Hybrid Wet-End Configuration: Cr27% A05 Impeller + R55 Natural Rubber Liners' : 'Configuración Híbrida de Extremo Húmedo: Impulsor Alto Cromo Cr27% A05 + Forros Hule R55')
         : (material === 'hule_natural' || material === 'R55'
           ? (isEn ? 'Anti-Abrasion Natural Rubber R55 (55–65 Shore A)' : 'Hule Natural Antiabrasivo R55 (55–65 Shore A)')
           : (material === 'poliuretano' || material === 'PU'

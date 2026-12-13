@@ -23,8 +23,45 @@ import {
   reduceOrderState,
   validateOrderForCheckout,
 } from './rfqOrderReducer.js';
-import { resolveCanonicalSkuId } from './quickProductsCatalog.js';
 import { clearEphemeralStationTelemetry } from './ephemeralTelemetryStore.js';
+
+/** @type {Record<string, string>} */
+const LEGACY_SKU_ALIAS_MAP = Object.freeze({
+  'SKU-QC-01': 'SMAT-PUMP-IMP-AH',
+  'SKU-QC-02': 'SMAT-LAB-VASO-1000',
+  'SKU-QC-03': 'SMAT-LAB-TAMIZ-E11',
+  'SKU-QC-04': 'SMAT-LAB-ROTAP-MECH',
+  'SKU-QC-05': 'SMAT-PUMP-EXPELLER-KIT',
+  'SKU-QC-06': 'SMAT-PUMP-BRG-005M',
+  'SKU-QC-07': 'SMAT-LAB-PLATO-TENT',
+  'SKU-QC-08': 'SMAT-PUMP-WETKIT-554',
+  'SKU-QC-09': 'SMAT-SCR-MOD-1X1',
+  'SKU-QC-10': 'SMAT-PUMP-LINERS-AH',
+  'SKU-QC-11': 'SMAT-CYC-D6-D20',
+  'SKU-QC-12': 'SMAT-COUPLED-PUMP-CYC',
+  'SKU-QC-13': 'SMAT-SCR-TH48-30',
+  'SKU-QC-14': 'SMAT-FLOT-MECH-18SP',
+  'SKU-QC-15': 'SMAT-LAB-PULV-DISC',
+  'SKU-QC-16': 'SMAT-LAB-FILTRO-BATCH',
+  'SKU-QC-17': 'SMAT-FILT-CLOTH-PLATE',
+  'SKU-QC-18': 'SMAT-FILT-SHIFTER-CHAIN',
+  'SKU-QC-19': 'SMAT-LAB-MARCY-1000',
+  'SMAT-PUMP-IMP-5V': 'SMAT-PUMP-IMP-AH',
+  'SMAT-PUMP-TB-LIN': 'SMAT-PUMP-LINERS-AH',
+  'SMAT-PUMP-EXP-RING': 'SMAT-PUMP-EXPELLER-KIT',
+  'SMAT-PUMP-FPL-INSERT': 'SMAT-PUMP-LINERS-AH',
+  'SMAT-CYC-VORTEX-SIC': 'SMAT-CYC-D6-D20',
+  'SMAT-CYC-APEX-SIC': 'SMAT-CYC-D6-D20',
+  'SMAT-CYC-CONE-PU': 'SMAT-CYC-D6-D20',
+});
+
+/** @param {string} idOrLegacy @returns {string} */
+function resolveCanonicalSkuIdLocal(idOrLegacy = '') {
+  if (!idOrLegacy || typeof idOrLegacy !== 'string') return '';
+  const trimmed = idOrLegacy.trim();
+  const upper = trimmed.toUpperCase();
+  return LEGACY_SKU_ALIAS_MAP[upper] || upper;
+}
 
 export { canonicalBatchFingerprint, generateDeterministicFolio, validateOrderForCheckout };
 
@@ -41,7 +78,7 @@ const PURGEABLE_LEGACY_KEYS = Object.freeze([
 
 /** @param {Record<string, any>} [raw] @returns {any} */
 function normalizeItem(raw = {}) {
-  const norm = normalizeCartLineItem(raw, resolveCanonicalSkuId);
+  const norm = normalizeCartLineItem(raw, resolveCanonicalSkuIdLocal);
   if (!norm) return null;
   return raw?.source === 'private_list' ? { ...norm, source: 'private_list' } : norm;
 }
@@ -318,7 +355,7 @@ export function removeTrayItem(skuOrLineKey = '', currentState = null) {
   const rawTarget = String(skuOrLineKey || '').trim().toUpperCase();
   if (!rawTarget) return state;
   const hasLineKey = state.items.some((/** @type {any} */ i) => i.lineKey === rawTarget);
-  const canonicalTarget = String(resolveCanonicalSkuId(rawTarget) || rawTarget).trim().toUpperCase();
+  const canonicalTarget = String(resolveCanonicalSkuIdLocal(rawTarget) || rawTarget).trim().toUpperCase();
   const nextItems = hasLineKey
     ? state.items.filter((/** @type {any} */ i) => i.lineKey !== rawTarget)
     : state.items.filter((/** @type {any} */ i) => i.id !== rawTarget && i.id !== canonicalTarget && i.skuId !== rawTarget && i.skuId !== canonicalTarget && i.atomicCode !== rawTarget);
@@ -330,7 +367,7 @@ export function updateTrayItemQty(skuOrLineKey = '', qty = 1, criticalityMode = 
   const state = getTrayState(currentState);
   const rawTarget = String(skuOrLineKey || '').trim().toUpperCase();
   const hasLineKey = state.items.some((/** @type {any} */ i) => i.lineKey === rawTarget);
-  const canonicalTarget = String(resolveCanonicalSkuId(rawTarget) || rawTarget).trim().toUpperCase();
+  const canonicalTarget = String(resolveCanonicalSkuIdLocal(rawTarget) || rawTarget).trim().toUpperCase();
   const safeQty = Math.max(0, Math.min(999, Math.round(Number(qty) || 0)));
   if (safeQty === 0) return removeTrayItem(hasLineKey ? rawTarget : canonicalTarget, state);
   const nextItems = state.items.map((/** @type {any} */ item) => {

@@ -253,23 +253,6 @@ const LEGACY_SLUG_TO_CANONICAL_SKU = Object.freeze({
   'cr27-dry-centrifugal-expeller-seal': 'SMAT-PUMP-EXPELLER-KIT'
 });
 
-export function resolveCanonicalSkuId(idOrLegacy) {
-  if (!idOrLegacy || typeof idOrLegacy !== 'string') return '';
-  const trimmed = idOrLegacy.trim();
-  const upper = trimmed.toUpperCase();
-  if (LEGACY_QC_TO_CANONICAL_SKU[upper]) {
-    return LEGACY_QC_TO_CANONICAL_SKU[upper];
-  }
-  const direct = CANONICAL_QUICK_SKUS.find(
-    (s) =>
-      String(s.id || s.sku_id || '').toUpperCase() === upper ||
-      String(s.legacy_sku_id || '').toUpperCase() === upper
-  );
-  if (direct) return direct.id || direct.sku_id;
-  const bySlug = getQuickProductBySlugOrAlias(trimmed);
-  return bySlug ? (bySlug.id || bySlug.sku_id) : trimmed;
-}
-
 /**
  * Devuelve las familias comprables enriquecidas con variantes (Tamaño × Material)
  * y etiquetas limpias sin códigos BOM ni inventarios.
