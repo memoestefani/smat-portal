@@ -281,6 +281,27 @@
           }
         }
       ]
+    },
+    {
+      "id": "clasificacion",
+      "name_es": "Conminución y Clasificación",
+      "name_en": "Comminution & Classification",
+      "slug_es": "/clasificacion/",
+      "slug_en": "/en/classification/",
+      "subtypes": [
+        {
+          "id": "trituracion_molienda",
+          "name_es": "Trituración y Molienda",
+          "name_en": "Crushing & Grinding"
+        },
+        {
+          "id": "hidrociclones_cribado",
+          "name_es": "Hidrociclones y Cribado",
+          "name_en": "Hydrocyclones & Screening"
+        }
+      ],
+      "capex": [],
+      "opex": []
     }
   ]
 }

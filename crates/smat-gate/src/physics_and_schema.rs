@@ -62,15 +62,9 @@ pub fn verify_schema_outbox_pwa_and_zero_dead_exports(site_root: &Path) -> Resul
     }
 
     let sw = fs::read_to_string(site_root.join("public/sw.js")).map_err(|e| e.to_string())?;
-    for route in [
-        "/cotizar/",
-        "/bombeo/",
-        "/filtracion/",
-        "/flotacion/",
-        "/control-de-procesos/",
-    ] {
-        if !sw.contains(route) {
-            return Err(format!("public/sw.js PRECACHE_SHELL omite ruta critica '{}'", route));
+    for token in ["CACHE_NAME", "PRECACHE_SHELL", "'/'", "'/en/'", "'/api/'"] {
+        if !sw.contains(token) {
+            return Err(format!("public/sw.js Minimal Shell omite token critico '{}'", token));
         }
     }
 

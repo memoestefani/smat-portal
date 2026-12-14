@@ -35,12 +35,7 @@ const areaSkus = getVerticalCatalogSubset(areaId);
 const resolvedProductCount = typeof productCount === 'number' && productCount >= 0
   ? productCount
   : areaSkus.length;
-const catalogAreaHref = isEs ? `/catalogo/?area=${areaId}` : `/en/catalog/?area=${areaId}`;
-const flagshipSku = areaSkus[0] || null;
-const flagshipSlug = flagshipSku ? String(isEs ? flagshipSku.slug_es : flagshipSku.slug_en || flagshipSku.slug_es) : '';
-const flagshipHref = flagshipSku ? (isEs ? `/productos/${flagshipSlug}/` : `/en/products/${flagshipSlug}/`) : catalogAreaHref;
-const flagshipTitle = flagshipSku ? String((isEs ? (flagshipSku.short_title_es || flagshipSku.title_es) : (flagshipSku.short_title_en || flagshipSku.title_en)) || flagshipSku.id) : title;
-const flagshipPhoto = flagshipSku ? String(flagshipSku.photo_webp || `/images/productos/${flagshipSku.slug_es}.webp`) : '';
+const catalogAreaHref = isEs ? `/catalogo/?vertical=${areaId}` : `/en/catalog/?vertical=${areaId}`;
 const deptMode = areaId === 'flotacion' || areaSkus.length <= 1 ? 'split-hero' : 'catalog-first';
 const sizingSummaryLabel = isEs
   ? (assistantTabLabelEs ? `${assistantTabLabelEs} — Validar dimensiones y parámetros` : 'Calculadora técnica y selección por parámetros')
@@ -60,22 +55,6 @@ const sizingSummaryLabel = isEs
           </a>
         </div>
       </div>
-      {flagshipPhoto && (
-        <a href={flagshipHref} class="smat-vheader-media-link" aria-label={flagshipTitle}>
-          <figure class="smat-vheader-media">
-            <img
-              src={flagshipPhoto}
-              alt={flagshipTitle}
-              width="120"
-              height="90"
-              loading="eager"
-              decoding="async"
-              class="smat-vheader-thumb"
-            />
-            <figcaption class="smat-vheader-media-caption">{flagshipTitle} →</figcaption>
-          </figure>
-        </a>
-      )}
     </div>
   </div>
 </section>
@@ -199,15 +178,6 @@ const sizingSummaryLabel = isEs
       border-color: #7c2d12;
       background: #fff7ed;
     }
-    .smat-vheader-media-link {
-      text-decoration: none;
-      display: inline-block;
-      border-radius: 10px;
-    }
-    .smat-vheader-media-link:hover .smat-vheader-media {
-      border-color: #7c2d12;
-      background: #fff7ed;
-    }
     .smat-dept-storefront-grid {
       margin-top: 0.25rem;
     }
@@ -222,30 +192,6 @@ const sizingSummaryLabel = isEs
       .smat-split-hero-2col {
         grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
       }
-    }
-    .smat-vheader-media {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin: 0;
-      padding: 0.35rem 0.65rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #ffffff;
-      color: #0f172a;
-      max-width: 340px;
-    }
-    .smat-vheader-thumb {
-      width: 96px;
-      height: 72px;
-      object-fit: contain;
-      flex-shrink: 0;
-    }
-    .smat-vheader-media-caption {
-      font-size: 0.76rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #7c2d12;
     }
     .smat-vertical-handoff {
       padding: 0.85rem 1rem;

@@ -44,18 +44,7 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
       </li>
     </ul>
 
-    <!-- Condicional: solo visible si hay cartucho de rodamientos GGG40 en la bandeja -->
-    <div id="smat-qtray-tradein-wrap" class="smat-qtray-tradein-box hidden" hidden data-smat-invariant="INV-SMAT-SCI-06">
-      <label class="smat-qtray-tradein-label">
-        <input type="checkbox" id="smat-qtray-core-tradein" data-core-tradein-toggle class="smat-qtray-checkbox" />
-        <span>
-          <strong>{isEs ? 'Intercambio de Casco GGG40 (-22%)' : 'GGG40 Core Trade-In (-22%)'}</strong>
-          <span id="smat-qtray-core-badge" class="smat-qtray-tradein-note">
-            {isEs ? 'Bonificación al retornar tambor en Durango' : 'Credit when returning housing in Durango'}
-          </span>
-        </span>
-      </label>
-    </div>
+    <!-- Modalidad de intercambio GGG40 se elige exclusivamente en ProductBuyBox (005M) -->
 
     <!-- Condicional: solo visible si hay partidas bajo fabricación -->
     <div id="smat-qtray-g5-wrap" class="smat-qtray-tradein-box hidden" hidden>

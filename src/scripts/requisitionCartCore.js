@@ -10,6 +10,12 @@
  */
 
 import {
+  COMMERCIAL_LINE_SCHEMA_VERSION,
+  LEGACY_WORKBENCH_STORAGE_KEYS,
+  migrateLegacyCartArray,
+  validateEngineeringMemo,
+} from './commercialLineContract.js';
+import {
   RFQ_SHARE_QUERY_PARAM,
   decodeRfqSharePayload,
   encodeRfqSharePayload,
@@ -63,7 +69,14 @@ function resolveCanonicalSkuIdLocal(idOrLegacy = '') {
   return LEGACY_SKU_ALIAS_MAP[upper] || upper;
 }
 
-export { canonicalBatchFingerprint, generateDeterministicFolio, validateOrderForCheckout };
+export {
+  COMMERCIAL_LINE_SCHEMA_VERSION,
+  canonicalBatchFingerprint,
+  generateDeterministicFolio,
+  migrateLegacyCartArray,
+  validateEngineeringMemo,
+  validateOrderForCheckout,
+};
 
 export const RFQ_SESSION_STORAGE_KEY = 'smat_rfq_session_v3';
 export const RFQ_SESSION_UPDATE_EVENT = 'smat:rfq-session-updated';
@@ -71,9 +84,8 @@ export const SMAT_TRAY_UPDATE_EVENT = 'smat:tray-updated';
 const RFQ_SESSION_MIGRATED_FLAG = 'smat_rfq_session_v3_migrated';
 
 const PURGEABLE_LEGACY_KEYS = Object.freeze([
-  'smat_requisition_tray_v3', 'smat_workbench_state_v2', 'smat_engineering_context_v1',
-  'smat_workbench_draft', 'smat_workbench_v1', 'smat_workbench_v2', 'smat_workbench_session',
-  'smat_catalog_selected', 'smat_atomic_parts_v1', 'smat_stock_units_v1', 'smat_rfq_session_v3_migrated',
+  ...LEGACY_WORKBENCH_STORAGE_KEYS,
+  'smat_rfq_session_v3_migrated',
 ]);
 
 /** @param {Record<string, any>} [raw] @returns {any} */
@@ -114,7 +126,7 @@ function normalizeSession(raw = {}) {
     email: String(cSrc.email ?? plant.email ?? ''), phone: String(cSrc.phone ?? plant.phone ?? ''),
     destination: normDest, clientRef: String(cSrc.clientRef ?? plant.clientRef ?? ''), details: String(cSrc.details ?? plant.details ?? ''),
   };
-  const items = (Array.isArray(src.items) ? src.items : []).map(normalizeItem).filter(Boolean);
+  const { items } = migrateLegacyCartArray(src.items, normalizeItem);
   const privatePartList = normalizePrivatePartList(src.privatePartList ?? plant.privatePartList ?? []);
   const dirtyFields = Array.isArray(src.dirtyFields) ? Array.from(new Set(src.dirtyFields.map((f) => String(f).trim()).filter(Boolean))) : [];
   const stationSnapshots = src.stationSnapshots && typeof src.stationSnapshots === 'object' ? { ...src.stationSnapshots } : {};
@@ -176,7 +188,20 @@ export function loadRfqSession() {
     if (!store) continue;
     try {
       const raw = store.getItem(RFQ_SESSION_STORAGE_KEY);
-      if (raw) { purgeLegacyKeys(ls, ss); return normalizeSession(JSON.parse(raw)); }
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const migratedCart = migrateLegacyCartArray(parsed?.items, normalizeItem);
+        const normalized = normalizeSession(parsed);
+        if (migratedCart.migrated || Number(parsed?.version || 0) < 3) {
+          const serialized = JSON.stringify(normalized);
+          try {
+            ls?.setItem(RFQ_SESSION_STORAGE_KEY, serialized);
+            ss?.setItem(RFQ_SESSION_STORAGE_KEY, serialized);
+          } catch (_err) {}
+        }
+        purgeLegacyKeys(ls, ss);
+        return normalized;
+      }
     } catch (_e) {}
   }
   purgeLegacyKeys(ls, ss);

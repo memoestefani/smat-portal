@@ -441,3 +441,21 @@ export function formatAvailabilityBadgeHuman(stockRegime = 'cotizacion_directa',
     leadTime: isEn ? 'Technical quote from Durango' : 'Cotización técnica desde Durango',
   };
 }
+
+/**
+ * Etiqueta de medida pendiente para partidas configurables sin talla confirmada (`D08-MA99`).
+ * @param {'es'|'en'} [lang='es']
+ * @returns {string}
+ */
+export function formatPendingSizeLabel(lang = 'es') {
+  return String(lang).toLowerCase() === 'en' ? 'Size: To be confirmed' : 'Medida: Por confirmar';
+}
+
+/**
+ * Etiqueta ciega aprobada para cruces de equivalencia sin revelar marcas ni códigos OEM.
+ * @param {'es'|'en'} [lang='es']
+ * @returns {string}
+ */
+export function formatVerifiedEquivalentBadge(lang = 'es') {
+  return String(lang).toLowerCase() === 'en' ? 'Verified equivalent' : 'Equivalente verificado';
+}

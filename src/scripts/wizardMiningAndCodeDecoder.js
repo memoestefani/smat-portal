@@ -272,17 +272,41 @@ export function bindCompanyDatalistAndLeadGate({ doc = typeof document !== 'unde
       revealLeadStatus();
     }
 
+    const confirmWrap = doc.getElementById('qw-mining-unit-confirm-wrap');
+    const confirmLabel = doc.getElementById('qw-mining-unit-confirm-label');
+    const confirmBtn = /** @type {HTMLButtonElement | null} */ (doc.getElementById('qw-mining-unit-confirm-btn'));
+
     if (feedback.matchedUnit) {
       const matchedHit = feedback.matchedUnit;
       const grpObj = MINING_GROUPS_CATALOG.find((g) => g.id === matchedHit.groupId);
       const unitObj = /** @type {any} */ (grpObj?.units?.find((u) => u.name === matchedHit.unitName));
-      const preset = resolveMiningUnitPulpPreset(grpObj, unitObj, unitObj?.altitudeM || 2200);
-      const badgeEl = doc.getElementById('wb-step1-pulp-profile-badge');
-      if (badgeEl && preset?.profileText) {
-        badgeEl.textContent = `${preset.companyLabel} — ${preset.profileText}`;
-        badgeEl.classList.remove('hidden');
+      const knownAlt = Number.isFinite(Number(unitObj?.altitudeM)) && Number(unitObj?.altitudeM) > 0
+        ? Number(unitObj.altitudeM)
+        : null;
+      const isEsLocale = String(lang || 'es').toLowerCase() !== 'en';
+      if (confirmWrap && confirmLabel && confirmBtn) {
+        confirmLabel.textContent = isEsLocale
+          ? `Unidad: ${matchedHit.unitName} (${grpObj?.name || matchedHit.groupName})${knownAlt ? ` · ${knownAlt} msnm` : ''}`
+          : `Site: ${matchedHit.unitName} (${grpObj?.name || matchedHit.groupName})${knownAlt ? ` · ${knownAlt} masl` : ''}`;
+        confirmWrap.classList.remove('hidden');
+        confirmWrap.hidden = false;
+        confirmBtn.onclick = () => {
+          const preset = resolveMiningUnitPulpPreset(grpObj, unitObj, knownAlt || 0);
+          const badgeEl = doc.getElementById('wb-step1-pulp-profile-badge');
+          if (badgeEl && preset?.profileText) {
+            badgeEl.textContent = `${preset.companyLabel} — ${preset.profileText}`;
+            badgeEl.classList.remove('hidden');
+          }
+          const destEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-erp-destination'));
+          if (destEl) destEl.value = matchedHit.unitName;
+          renderMiningPresetTelemetry(doc, matchedHit.unitName, lang);
+          confirmWrap.setAttribute('data-unit-confirmed', '1');
+        };
       }
-      renderMiningPresetTelemetry(doc, matchedHit.unitName, lang);
+    } else if (confirmWrap) {
+      confirmWrap.classList.add('hidden');
+      confirmWrap.hidden = true;
+      confirmWrap.removeAttribute('data-unit-confirmed');
     }
     return feedback;
   };

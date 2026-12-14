@@ -7,7 +7,12 @@
  * stepper >= 48x48 px (`data-tray-qty-delta`) y cero metadatos sintéticos (`Cr27`, `cvPct: 52`, `SLA <= X min`).
  */
 
-import { formatAvailabilityBadgeHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import {
+  formatAvailabilityBadgeHuman,
+  formatPendingSizeLabel,
+  formatVerifiedEquivalentBadge,
+  SMAT_CART_LABELS,
+} from './i18nDomainLabels.js';
 
 /** @type {Record<string, string>} */
 const SKU_PHOTO_WEBP_MAP = Object.freeze({
@@ -89,24 +94,34 @@ export function renderCartLineItems(container, items = [], options = {}) {
       const lineKey = String(item.lineKey || item.id || item.skuId || '').trim();
       const sku = String(item.skuId || item.id || '').trim();
       const title = isEs ? (item.nameEs || sku) : (item.nameEn || item.nameEs || sku);
-      const sizeStr = item.size && String(item.size).trim() ? String(item.size).trim() : '';
+      const rawSize = item.size && String(item.size).trim() ? String(item.size).trim() : '';
+      const needsSizeConfirm = Boolean(item.sizeConfirmationRequired) && !rawSize;
+      const sizeStr = rawSize || (needsSizeConfirm ? formatPendingSizeLabel(lang) : '');
       const matStr = item.material && String(item.material).trim() && item.material !== 'STD'
         ? String(item.material).trim()
         : '';
-      const hasMass = item.unitWeightKg !== null && item.unitWeightKg !== undefined && Number(item.unitWeightKg) > 0;
+      const hasMass = !needsSizeConfirm && item.unitWeightKg !== null && item.unitWeightKg !== undefined && Number(item.unitWeightKg) > 0;
       const weightLabel = hasMass
         ? `${item.unitWeightKg} kg c/u`
         : (isEs ? 'Peso a confirmar' : 'Weight TBD');
       const specMeta = [sku, sizeStr, matStr, weightLabel].filter(Boolean).join(' · ');
+      const extraBadges = [
+        item.oemMatchedBlind
+          ? `<span class="smat-cart-blind-badge">${esc(formatVerifiedEquivalentBadge(lang))}</span>`
+          : '',
+        item.attachedEngineeringMemo
+          ? `<span class="smat-cart-memo-badge">${esc(isEs ? 'Memoria técnica adjunta' : 'Engineering memo attached')}</span>`
+          : '',
+      ].filter(Boolean).join(' ');
       const regimeTag = formatAvailabilityBadgeHuman(item.supplyRegime || item.stockRegime, lang).label;
       const qty = Math.max(1, Number(item.qty || 1));
 
       return `
-        <li class="smat-qtray-item-row" data-checkout-item-row="1" data-ergos-homogeneous-card="1" data-qtray-line-key="${esc(lineKey)}">
+        <li class="smat-qtray-item-row" data-checkout-item-row="1" data-ergos-homogeneous-card="1" data-qtray-line-key="${esc(lineKey)}"${needsSizeConfirm ? ' data-size-confirm-required="1"' : ''}>
           <div class="smat-qtray-item-top">
             ${buildLineThumbHtml(sku, title, String(item.photoWebp || item.photo_webp || ''))}
             <div class="smat-cart-line-info">
-              <div class="smat-qtray-item-name">${esc(title)}</div>
+              <div class="smat-qtray-item-name">${esc(title)}${extraBadges ? ` ${extraBadges}` : ''}</div>
               <div class="smat-qtray-item-variant">${esc(specMeta)}</div>
             </div>
           </div>

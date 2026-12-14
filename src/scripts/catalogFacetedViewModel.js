@@ -170,7 +170,7 @@ export const CATALOG_PAGE_SIZE = 36;
 export const CATALOG_SUPPLY_CLASS_FILTERS = Object.freeze([
   { id: 'all', es: 'Clase: Todas', en: 'Class: All' },
   { id: 'wear_spare', es: 'Refacciones de Desgaste', en: 'Wear Spares' },
-  { id: 'lab_instrument', es: 'Control y Laboratorio', en: 'Lab & Control' },
+  { id: 'lab_instrument', es: 'Equipos de Laboratorio', en: 'Lab Instruments' },
   { id: 'capital_equipment', es: 'Equipos Bajo Plano', en: 'Made-to-Order Equipment' },
 ]);
 
@@ -272,9 +272,9 @@ export function computeCatalogBimodalPagination({ totalItems = 0, page = 1, page
  * @param {{ area?: string, q?: string, avail?: string, material?: string, serie?: string, supplyClass?: string, sort?: string, page?: number }} [params]
  * @returns {string}
  */
-export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all', material = 'all', serie = 'all', supplyClass = 'all', sort = 'relevance', page = 1 } = {}) {
+export function buildCanonicalCatalogQuery({ vertical = '', area = 'all', q = '', avail = 'all', material = 'all', serie = 'all', supplyClass = 'all', sort = 'relevance', page = 1 } = {}) {
   const sp = new URLSearchParams();
-  const cleanArea = String(area || 'all').trim().toLowerCase();
+  const cleanArea = String(vertical || area || 'all').trim().toLowerCase();
   const cleanQ = String(q || '').trim();
   const cleanAvail = String(avail || 'all').trim().toLowerCase();
   const cleanMaterial = String(material || 'all').trim();
@@ -283,7 +283,7 @@ export function buildCanonicalCatalogQuery({ area = 'all', q = '', avail = 'all'
   const cleanSort = String(sort || 'relevance').trim().toLowerCase();
   const cleanPage = Math.max(1, Math.floor(Number(page) || 1));
 
-  if (cleanArea && cleanArea !== 'all') sp.set('area', cleanArea);
+  if (cleanArea && cleanArea !== 'all') sp.set('vertical', cleanArea);
   if (cleanQ) sp.set('q', cleanQ);
   if (cleanAvail && cleanAvail !== 'all') sp.set('disponibilidad', cleanAvail);
   if (cleanMaterial && cleanMaterial.toLowerCase() !== 'all') sp.set('material', cleanMaterial);

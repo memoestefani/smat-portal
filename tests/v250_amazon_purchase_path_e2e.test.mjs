@@ -194,7 +194,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('id="catalog-material-select"'));
     assert.ok(readSiteFile('src/components/VerticalDepartmentShell.astro').includes('data-vertical-handoff-strip'));
     assert.ok(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('data-home-area-chip='));
-    assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v29'"));
+    assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v30'"));
   });
 
   it('Recorrido 8 (One Storefront / RC-3): 5 verticales en VerticalDepartmentShell assistant-first, Drawer 2 filas y WhatsApp Folio', () => {
@@ -351,5 +351,10 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.equal((compEs.match(/class="btn btn-primary/g) || []).length, 1);
     const acuseSrc = readSiteFile('src/components/islands/AcuseSheetIsland.astro');
     assert.equal(acuseSrc.includes('SURFACE_CONTRACT.pasteList'), false);
+
+    // SLICE-MA99-A10/A11: Verificacion default neutro 005M sin checkbox redundante en drawer
+    const pbbSrc = readSiteFile('src/components/ProductBuyBox.astro');
+    assert.ok(pbbSrc.includes('<option value="new" selected>'));
+    assert.equal(readSiteFile('src/components/QuickOrderTray.astro').includes('smat-qtray-core-tradein'), false);
   });
 });

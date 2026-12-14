@@ -368,6 +368,7 @@ export function bindCalculatedKitToTrayButtons(root = typeof document !== 'undef
         }
         kitItems.forEach((item, idx) => {
           const title = resolvedLang === 'en' ? (item.titleEn || item.titleEs || item.id) : (item.titleEs || item.titleEn || item.id);
+          const memoForLine = idx === 0 && kit.engineeringMemo ? kit.engineeringMemo : null;
           addToRequisition({
             id: item.id, skuId: item.id, atomicCode: item.code || item.id, code: item.code || item.id,
             nameEs: item.titleEs || title, nameEn: item.titleEn || title, title,
@@ -377,6 +378,7 @@ export function bindCalculatedKitToTrayButtons(root = typeof document !== 'undef
             size: item.size || kit.seriesLabel || '', series: item.size || kit.seriesLabel || '',
             unitWeightKg: normalizeUnitWeightKg(item.unitWeightKg), qty: item.qty || 1,
             stockRegime: item.stockRegime || 'cotizacion_directa', source: `vertical_calc_${kitKey}`,
+            ...(memoForLine ? { attachedEngineeringMemo: memoForLine } : {}),
           }, { openDrawer: idx === kitItems.length - 1 });
         });
         syncPdpVariantBridge(root, kitKey, { size: kitItems[0]?.size || kit.seriesLabel, material: kitItems[0]?.defaultMaterial || kit.materialCode || '', qty: kitItems[0]?.qty || 1 });

@@ -148,9 +148,11 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
   });
 
   it('Oráculo 5 (Telemetría Zero-Cookie Cerrada en /api/rfq)', () => {
+    const telemetryContract = readSiteFile('src/scripts/telemetryEventContract.js');
     const relay = readSiteFile('src/scripts/rfqEdgeRelayCore.js');
-    for (const evt of ['pdp_add', 'list_attach', 'rfq_submit_ok', 'whatsapp_click', 'unmatched_oem_query']) {
-      assert.ok(relay.includes(`'${evt}'`), `rfqEdgeRelayCore debe aceptar evento cerrado '${evt}'`);
+    assert.ok(relay.includes('telemetryEventContract.js'), 'rfqEdgeRelayCore debe importar allowlist SSOT de telemetryEventContract.js');
+    for (const evt of ['commerce_surface_view', 'pdp_add', 'list_attach', 'rfq_submit_ok', 'whatsapp_click', 'unmatched_oem_query']) {
+      assert.ok(telemetryContract.includes(`'${evt}'`), `telemetryEventContract debe aceptar evento cerrado '${evt}'`);
     }
   });
 
@@ -192,29 +194,39 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
 
     const buyBox = readSiteFile('src/components/ProductBuyBox.astro');
     assert.ok(buyBox.includes('smat-slug-cta-pair') && buyBox.includes('smat-slug-btn-wa'));
+    assert.ok(buyBox.includes("tradeInMode={is005mCartridge ? 'new' : 'none'}") || buyBox.includes('value="new"'), '005M debe iniciar en compra nueva neutra');
     assert.equal(readSiteFile('src/components/BuyBoxTradeInPanel.astro').includes('id="wb-core-tradein-toggle"'), false);
+    assert.equal(readSiteFile('src/components/QuickOrderTray.astro').includes('id="smat-qtray-core-tradein"'), false);
 
     const pdpIsland = readSiteFile('src/components/islands/ProductDetailIsland.astro');
     assert.ok(pdpIsland.includes('<ProductExtendedSpecsSection'));
     assert.ok(fs.existsSync(path.join(SITE_ROOT, 'src/components/ProductExtendedSpecsSection.astro')));
   });
 
-  it('Oráculo 8 (Tienda Única A4): 1 CTA por tarjeta, título clickable en compact, filtro supply_class y chips a /catalogo/?area=', () => {
+  it('Oráculo 8 (Tienda Única A4): 1 CTA por tarjeta, título clickable en compact, filtro supply_class y chips a /catalogo/?vertical=', () => {
     const sfCard = readSiteFile('src/components/ProductStorefrontCard.astro');
     assert.equal(sfCard.includes('smat-sf-btn-quickstd'), false, 'Sin 2do botón rápido ciego en tarjetas configurables');
     assert.ok(sfCard.includes('<a href={detailHref} class="smat-sf-title-link">{title}</a>') && !sfCard.includes('<span>{title}</span>'), 'Títulos siempre enlazables aunque compact={true}');
 
     const catMatrix = readSiteFile('src/components/CatalogAvenuesMatrix.astro');
-    assert.ok(catMatrix.includes('data-cat-supply-filter') && catMatrix.includes('matchesCatalogSupplyClassFilter'));
+    const catIsland = readSiteFile('src/components/islands/CatalogFacetedIsland.astro');
+    assert.ok(catMatrix.includes('data-cat-supply-filter') && (catMatrix + '\n' + catIsland).includes('matchesCatalogSupplyClassFilter'));
+    assert.ok(catIsland.includes("spUrl.has('area')") && catIsland.includes("'vertical'"), 'Catálogo debe canonicalizar ?area= y ?avenida= hacia ?vertical=');
+
+    const surfaceContract = readSiteFile('src/scripts/commercialSurfaceContract.js');
+    const facetedVm = readSiteFile('src/scripts/catalogFacetedViewModel.js');
+    assert.ok(surfaceContract.includes('Conminución y Clasificación') && surfaceContract.includes('Instrumentos de Laboratorio'));
+    assert.ok(facetedVm.includes('Equipos de Laboratorio'));
 
     const home = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.ok(home.includes('area.slugEs') && home.includes('smat-home-intro-prose'));
   });
 
-  it('Oráculo 9 (Verticales Adaptativas B1 / RC-3): Catalog-first (N>=2) + Split-hero (N=1), conteo dinámico y InstrumentShell unificado', () => {
+  it('Oráculo 9 (Verticales Adaptativas B1 / RC-3): Catalog-first (N>=2) + Split-hero (N=1), conteo dinámico y sin banner redundante en hero', () => {
     const vShell = readSiteFile('src/components/VerticalDepartmentShell.astro');
-    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes('data-dept-mode="split-hero"') && vShell.includes('data-vertical-handoff-strip={areaId}'), 'Verticales deben renderizar modo adaptable según N_area');
+    assert.ok(vShell.includes('data-dept-mode="catalog-first"') && vShell.includes("areaId === 'flotacion' || areaSkus.length <= 1 ? 'split-hero'") && vShell.includes('data-vertical-handoff-strip={areaId}'), 'Verticales deben renderizar modo adaptable según N_area (split-hero para N=1)');
     assert.equal(vShell.includes('data-vertical-catalog-link'), false, 'Sin enlace circular heredado');
+    assert.equal(vShell.includes('smat-vheader-media-link'), false, 'VerticalDepartmentShell sin enlace gráfico competidor');
     assert.equal(vShell.includes('<h2'), false, 'Sin doble <h2>');
 
     const flot = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
@@ -250,7 +262,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.ok(privPanel.includes('rows="2"') && privPanel.includes('min-height: 46px'));
 
     const cosSrc = readSiteFile('src/components/CheckoutOrderSummary.astro');
-    assert.ok((cosSrc.includes('position: fixed;') || cosSrc.includes('position: sticky;')) && cosSrc.includes('max-width: 959px') && cosSrc.includes('bottom: 0;'));
+    assert.ok(cosSrc.includes('position: sticky;') && !cosSrc.includes('position: fixed;') && cosSrc.includes('max-width: 959px') && cosSrc.includes('bottom: 0;'));
 
     const binderPath = path.join(SITE_ROOT, 'src/scripts/acuseActionBarBinder.js');
     assert.ok(fs.existsSync(binderPath), 'acuseActionBarBinder.js debe existir como módulo LCOM4=1');
@@ -289,7 +301,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
     assert.strictEqual(massBadgeCount, 1, 'massBadge.textContent debe asignarse una sola vez');
 
     const acuse = readSiteFile('src/components/islands/AcuseSheetIsland.astro');
-    assert.ok(!acuse.includes('download-vendor-vcard-btn') && !acuse.includes('download-vendor-json-btn'), 'Acuse no debe duplicar .vcf/.json de /cumplimiento/');
+    assert.ok(acuse.includes('id="btn-download-vendor-json"') && acuse.includes('id="btn-download-vendor-vcf"') && !acuse.includes('download-vendor-vcard-btn'), 'Acuse expone alta de proveedor única .json/.vcf (.no-print)');
 
     const privPanel = readSiteFile('src/components/QuotePrivateListPanel.astro');
     assert.ok(!privPanel.includes('scrollIntoView'), 'QuotePrivateListPanel no debe desplazar la vista con scrollIntoView');

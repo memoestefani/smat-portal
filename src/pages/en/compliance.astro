@@ -32,7 +32,7 @@ const passport = buildSmatVendorPassportPayload({ lang: 'en' });
             <h2>{passport.companyName}</h2>
             <p class="compliance-hub">{passport.industrialHub}</p>
           </div>
-          <div class="compliance-actions">
+          <div class="compliance-actions no-print">
             <button type="button" id="btn-download-vendor-vcf" class="btn btn-primary smat-tap-btn">
               Download Corporate Contact (.vcf)
             </button>
@@ -123,7 +123,7 @@ const passport = buildSmatVendorPassportPayload({ lang: 'en' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'SMAT_Minerals_Vendor_Durango.vcf';
+      a.download = 'SMAT_Minerals_Proveedor_Oficial.vcf';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

@@ -13,9 +13,17 @@ pub fn verify_backend_and_dom_contracts(site_root: &Path) -> Result<(), String> 
     let codec_js = fs::read_to_string(site_root.join("src/scripts/rfqShareCodec.js"))
         .map_err(|e| format!("Error leyendo rfqShareCodec.js: {}", e))?;
 
-    validate_telemetry_allowlist_parity(&attr_js, &relay_js)?;
+    let telemetry_contract_js = fs::read_to_string(site_root.join("src/scripts/telemetryEventContract.js"))
+        .unwrap_or_default();
+    let serializer_js = fs::read_to_string(site_root.join("src/scripts/leadPayloadSerializer.js"))
+        .unwrap_or_default();
+    let acuse_js = fs::read_to_string(site_root.join("src/scripts/acuseSheetController.js"))
+        .unwrap_or_default();
+
+    validate_telemetry_allowlist_parity(&attr_js, &format!("{}\n{}", telemetry_contract_js, relay_js))?;
     validate_code_gs_webhook_contract(&code_gs)?;
     validate_lossless_share_codec(&codec_js)?;
+    validate_no_synthetic_physics_defaults(&serializer_js, &acuse_js)?;
     validate_no_known_ghost_dom_selectors(site_root)?;
 
     Ok(())
@@ -63,6 +71,16 @@ pub fn validate_lossless_share_codec(codec_js: &str) -> Result<(), String> {
     Ok(())
 }
 
+pub fn validate_no_synthetic_physics_defaults(serializer_js: &str, acuse_js: &str) -> Result<(), String> {
+    if serializer_js.contains("?? 180") || serializer_js.contains("?? 2200") {
+        return Err("leadPayloadSerializer.js no debe inyectar defaults fisicos sinteticos (?? 180 / ?? 2200)".to_string());
+    }
+    if acuse_js.contains("|| 'ZVZ'") || acuse_js.contains("|| '38500'") {
+        return Err("acuseSheetController.js no debe imprimir fallbacks fisicos sinteticos ('ZVZ' / '38500') sin memoria verificada".to_string());
+    }
+    Ok(())
+}
+
 pub fn validate_no_known_ghost_dom_selectors(site_root: &Path) -> Result<(), String> {
     let scripts_dir = site_root.join("src/scripts");
     if !scripts_dir.is_dir() {
@@ -92,7 +110,7 @@ pub fn validate_no_known_ghost_dom_selectors(site_root: &Path) -> Result<(), Str
 mod tests {
     use super::{
         validate_code_gs_webhook_contract, validate_lossless_share_codec,
-        validate_telemetry_allowlist_parity,
+        validate_no_synthetic_physics_defaults, validate_telemetry_allowlist_parity,
     };
 
     #[test]
@@ -118,5 +136,12 @@ mod tests {
     fn enforces_lossless_rfq_share_codec_fields() {
         assert!(validate_lossless_share_codec("size material").is_err());
         assert!(validate_lossless_share_codec("size material tradeInMode privatePartList").is_ok());
+    }
+
+    #[test]
+    fn enforces_no_synthetic_physics_defaults() {
+        assert!(validate_no_synthetic_physics_defaults("const alt = x ?? 2200;", "").is_err());
+        assert!(validate_no_synthetic_physics_defaults("const alt = null;", "const drive = x || 'ZVZ';").is_err());
+        assert!(validate_no_synthetic_physics_defaults("const alt = null;", "const drive = verified ? x : '';").is_ok());
     }
 }

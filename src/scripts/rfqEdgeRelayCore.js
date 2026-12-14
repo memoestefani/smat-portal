@@ -6,122 +6,38 @@
  * orchestration for `/api/rfq` (Cloudflare Pages Worker + Node unit tests).
  */
 
-/**
- * Computes HMAC-SHA256 lowercase hex digest using Web Crypto SubtleCrypto.
- * Returns empty string if no secret is supplied.
- * @param {string} message
- * @param {string} [secret='']
- * @returns {Promise<string>}
- */
-export async function signLeadPayloadHmacSha256(message = '', secret = '') {
-  const cleanSecret = String(secret || '').trim();
-  if (!cleanSecret || !globalThis.crypto?.subtle || typeof TextEncoder === 'undefined') {
-    return '';
+import {
+  signLeadPayloadHmacSha256,
+  validateRfqSubmissionBody,
+} from '../server/rfqEdgeHelpers.js';
+import {
+  ALLOWED_FUNNEL_EVENTS,
+  sanitizeTelemetryEventPayload,
+} from './telemetryEventContract.js';
+
+export { ALLOWED_FUNNEL_EVENTS };
+
+const TELEMETRY_KV_TTL_SECONDS = 15552000; // 180 días
+
+function isProductionRuntime(env = {}, requestUrl = '') {
+  const explicitEnv = String(env?.ENVIRONMENT || env?.NODE_ENV || '').trim().toLowerCase();
+  if (explicitEnv === 'development' || explicitEnv === 'test' || explicitEnv === 'local') {
+    return false;
   }
-  const encoder = new TextEncoder();
-  const key = await globalThis.crypto.subtle.importKey(
-    'raw',
-    encoder.encode(cleanSecret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign']
-  );
-  const sig = await globalThis.crypto.subtle.sign('HMAC', key, encoder.encode(String(message || '')));
-  return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+  const url = String(requestUrl || '').trim();
+  if (/^https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?(?:\/|$)/i.test(url)) {
+    return false;
+  }
+  return String(env?.CF_PAGES || '') === '1' || explicitEnv === 'production';
 }
 
-/**
- * Validates incoming RFQ JSON payload before relaying upstream.
- * @param {Record<string, any> | null | undefined} body
- */
-export function validateRfqSubmissionBody(body) {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    return { ok: false, status: 400, error: 'invalid_json_body' };
-  }
-  const honeypot = String(body.website ?? body.website_honeypot ?? '').trim();
-  if (honeypot.length > 0) {
-    return { ok: false, status: 403, error: 'honeypot_blocked' };
-  }
-
-  const contactName = String(body.contact_name ?? body.nombre ?? body.name ?? '').trim();
-  const email = String(body.email_address ?? body.correo ?? body.email ?? '').trim();
-  const company = String(body.company_name ?? body.empresa ?? body.company ?? '').trim();
-  const phone = String(body.phone_number ?? body.telefono ?? body.phone ?? '').trim();
-
-  if (!contactName || !email || !email.includes('@')) {
-    return { ok: false, status: 400, error: 'missing_required_contact' };
-  }
-
-  const items = Array.isArray(body.items) ? body.items : [];
-  const rawPrivate = body.lista_partidas_privada ?? body.privatePartList ?? '';
-  const privateText = Array.isArray(rawPrivate)
-    ? rawPrivate.map((x) => String(x || '').trim()).filter(Boolean).join('\n')
-    : String(rawPrivate || '').trim();
-
-  if (items.length === 0 && privateText.length === 0 && !String(body.codigo_smat || body.codigo || '').trim()) {
-    return { ok: false, status: 400, error: 'empty_requisition' };
-  }
-
-  const rawSubject = String(body.subject || body.asunto || '').trim();
-  const subject = rawSubject.startsWith('[SMAT-DGO]')
-    ? rawSubject
-    : `[SMAT-DGO] ${rawSubject || `Requisición B2B ${String(body.folio || 'SMAT').trim()}`}`.trim();
-
-  const normalized = {
-    ...body,
-    folio: String(body.folio || '').trim(),
-    contact_name: contactName,
-    email_address: email,
-    company_name: company,
-    phone_number: phone,
-    lista_partidas_privada: privateText,
-    subject,
-    idempotency_key: String(body.idempotency_key || body.idempotencyKey || '').trim(),
-  };
-
-  return { ok: true, status: 200, normalized };
-}
-
-export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
-  'commerce_surface_view',
-  'pdp_add',
-  'list_attach',
-  'rfq_submit_ok',
-  'whatsapp_click',
-  'unmatched_oem_query',
-]);
-
-/**
- * Sanitiza un término libre evitando filtrar correos o teléfonos en telemetría 0-PII.
- * @param {unknown} raw
- * @param {number} maxLen
- * @returns {string}
- */
-function sanitizeTelemetryToken(raw, maxLen = 48) {
-  return String(raw || '')
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]')
-    .replace(/\b\d{7,}\b/g, '[num]')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
-
-/**
- * Persiste evento cerrado de telemetría (0 cookies, 0 PII) hacia KV o webhook real.
- * @param {Record<string, any>} body
- * @param {Record<string, any>} env
- * @param {typeof fetch | null} fetchImpl
- * @returns {Promise<{ status: number, payload: Record<string, any> }>}
- */
 async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fetch === 'function' ? fetch : null) {
   const honeypot = String(body.website ?? body.website_honeypot ?? '').trim();
   if (honeypot.length > 0) {
     return { status: 403, payload: { ok: false, status: 'honeypot_blocked', error: 'honeypot_blocked' } };
   }
-  const cleanEvent = String(body.event_name || body.event || '').trim();
-  if (!ALLOWED_FUNNEL_EVENTS.includes(cleanEvent)) {
+  const parsedEvent = sanitizeTelemetryEventPayload(body);
+  if (!parsedEvent.ok || !parsedEvent.payload) {
     return {
       status: 400,
       payload: {
@@ -132,10 +48,11 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
       },
     };
   }
-  const cleanRoute = String(body.route_path || body.route_origin || '/').split('?')[0].slice(0, 128) || '/';
-  const cleanSkuId = sanitizeTelemetryToken(body.sku_id, 48);
-  const cleanVariant = sanitizeTelemetryToken(body.variant, 48);
-  const cleanQueryTerm = sanitizeTelemetryToken(body.query_term, 64);
+  const cleanEvent = parsedEvent.cleanEvent;
+  const cleanRoute = parsedEvent.payload.route_path;
+  const cleanSkuId = parsedEvent.payload.sku_id || '';
+  const cleanVariant = parsedEvent.payload.variant || '';
+  const cleanQueryTerm = parsedEvent.payload.query_term || '';
   const dayUtc = new Date().toISOString().slice(0, 10);
 
   const kv = env?.SMAT_TELEMETRY_KV;
@@ -144,11 +61,18 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
       const kvKey = `funnel:${dayUtc}:${cleanEvent}`;
       const prev = Number(await kv.get(kvKey)) || 0;
       const nextCount = prev + 1;
-      await kv.put(kvKey, String(nextCount));
+      await kv.put(kvKey, String(nextCount), { expirationTtl: TELEMETRY_KV_TTL_SECONDS });
       if (cleanEvent === 'unmatched_oem_query' && cleanQueryTerm) {
         const qKey = `unmatched:${dayUtc}:${cleanQueryTerm}`;
         const prevQ = Number(await kv.get(qKey)) || 0;
-        await kv.put(qKey, String(prevQ + 1));
+        await kv.put(qKey, String(prevQ + 1), { expirationTtl: TELEMETRY_KV_TTL_SECONDS });
+        const queueKey = `unmatched_queue:${dayUtc}`;
+        const rawQueue = await kv.get(queueKey);
+        const queue = rawQueue ? JSON.parse(rawQueue) : [];
+        if (Array.isArray(queue) && !queue.includes(cleanQueryTerm)) {
+          const bounded = [cleanQueryTerm, ...queue].slice(0, 50);
+          await kv.put(queueKey, JSON.stringify(bounded), { expirationTtl: TELEMETRY_KV_TTL_SECONDS });
+        }
       }
       return {
         status: 200,
@@ -228,6 +152,7 @@ async function processFunnelTelemetryRelay(body, env = {}, fetchImpl = typeof fe
  * @param {string} [opts.method='POST']
  * @param {Record<string, any> | null} [opts.body=null]
  * @param {Record<string, any>} [opts.env={}]
+ * @param {string} [opts.requestUrl='']
  * @param {typeof fetch | null} [opts.fetchImpl]
  * @returns {Promise<{ status: number, payload: Record<string, any> }>}
  */
@@ -235,6 +160,7 @@ export async function processRfqEdgeRelay({
   method = 'POST',
   body = null,
   env = {},
+  requestUrl = '',
   fetchImpl = typeof fetch === 'function' ? fetch : null,
 } = {}) {
   if (String(method || '').toUpperCase() !== 'POST') {
@@ -284,6 +210,21 @@ export async function processRfqEdgeRelay({
     };
   }
 
+  const hmacSecret = String(env?.RFQ_HMAC_SECRET || '').trim();
+  const isProd = isProductionRuntime(env, requestUrl);
+  if (isProd && !hmacSecret) {
+    return {
+      status: 503,
+      payload: {
+        ok: false,
+        status: 'hmac_secret_unconfigured',
+        code: 503,
+        folio: normalized.folio,
+        error: 'hmac_secret_unconfigured',
+      },
+    };
+  }
+
   /** @type {Record<string, any>} */
   const signedPayload = { ...normalized, _ts: Date.now() };
   delete signedPayload._sig;
@@ -292,7 +233,7 @@ export async function processRfqEdgeRelay({
   const canonicalBody = {};
   for (const k of canonicalKeys) canonicalBody[k] = signedPayload[k];
   const canonicalMessage = JSON.stringify(canonicalBody);
-  const signature = await signLeadPayloadHmacSha256(canonicalMessage, String(env?.RFQ_HMAC_SECRET || ''));
+  const signature = hmacSecret ? await signLeadPayloadHmacSha256(canonicalMessage, hmacSecret) : '';
   if (signature) {
     signedPayload._sig = signature;
   }

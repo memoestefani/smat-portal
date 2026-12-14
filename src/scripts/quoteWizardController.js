@@ -8,6 +8,7 @@
  */
 
 import {
+  addTrayItem,
   clearRfqSession,
   clearTray,
   getTrayState,
@@ -28,8 +29,10 @@ import {
   formatMassFreightStatusText,
   isMadeToOrderRegime,
   normalizeCheckoutLane,
+  resolveCatalogMassKg,
   summarizeCartMassAndFreight,
 } from './cartLineResolver.js';
+import { getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { formatCheckoutLaneHuman } from './i18nDomainLabels.js';
 import { getDomainRouteMode } from './domainDomBinder.js';
 import { bindVendorPassportDownloadButtons, initCoreTradeInWidgets } from './vendorPassportAndTradeInController.js';
@@ -104,7 +107,80 @@ function projectCheckoutOrderSummary({ doc, isEs, lane }) {
     massEl.textContent = formatMassFreightStatusText(items, { isEs, mode: 'checkout' });
   }
 
-  return { itemsCount: items.length, privateCount: priv.length, folio: folioEl?.textContent || '' };
+  const submitBtn = /** @type {HTMLButtonElement | null} */ (doc.getElementById('cos-primary-submit-btn'));
+  const pendingSizeCount = items.filter((it) => Boolean(it?.sizeConfirmationRequired) && !String(it?.size || '').trim()).length;
+  if (submitBtn) {
+    const blocked = !hasOrderData || pendingSizeCount > 0;
+    submitBtn.disabled = blocked;
+    submitBtn.setAttribute('aria-disabled', blocked ? 'true' : 'false');
+    const outboxMsg = doc.getElementById('wb-outbox-status-msg');
+    if (outboxMsg) {
+      if (pendingSizeCount > 0) {
+        outboxMsg.textContent = isEs
+          ? `Confirma medida en ${pendingSizeCount} partida(s) antes de enviar.`
+          : `Confirm pending size on ${pendingSizeCount} line item(s) before submitting.`;
+      } else if (!hasOrderData) {
+        outboxMsg.textContent = isEs
+          ? 'Agrega partidas arriba o pega tu lista para activar envío.'
+          : 'Add spares or paste your list above to enable submission.';
+      } else {
+        outboxMsg.textContent = '';
+      }
+    }
+  }
+
+  return { itemsCount: items.length, privateCount: priv.length, folio: folioEl?.textContent || '', pendingSizeCount };
+}
+
+/**
+ * Renderiza selectores inline de medida en líneas marcadas `sizeConfirmationRequired` antes de envío (`SLICE-MA99-A15`).
+ * @param {HTMLElement | null} cartListEl
+ * @param {Array<Record<string, any>>} items
+ * @param {boolean} isEs
+ */
+function attachInlineSizeSelectors(cartListEl, items, isEs) {
+  if (!cartListEl || typeof document === 'undefined') return;
+  for (const item of items) {
+    if (!item?.sizeConfirmationRequired || String(item?.size || '').trim()) continue;
+    const rowEl = cartListEl.querySelector(`[data-qtray-line-key="${item.lineKey}"]`);
+    const infoEl = rowEl?.querySelector('.smat-cart-line-info');
+    if (!infoEl) continue;
+    const skuObj = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(item.skuId));
+    const sizes = Array.isArray(skuObj?.variant_matrix?.sizes) ? skuObj.variant_matrix.sizes : [];
+    if (!sizes.length) continue;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'qw-inline-size-confirm';
+    const sel = document.createElement('select');
+    sel.className = 'wb-select font-mono-tech qw-inline-size-select';
+    sel.setAttribute('data-qw-confirm-size', String(item.lineKey));
+    sel.setAttribute('aria-label', isEs ? `Confirmar medida para ${item.skuId}` : `Confirm size for ${item.skuId}`);
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = isEs ? 'Elegir medida...' : 'Select size...';
+    sel.appendChild(placeholder);
+    for (const sz of sizes) {
+      const opt = document.createElement('option');
+      opt.value = String(sz);
+      opt.textContent = String(sz);
+      sel.appendChild(opt);
+    }
+    sel.addEventListener('change', () => {
+      const chosen = String(sel.value || '').trim();
+      if (!chosen) return;
+      const massKg = resolveCatalogMassKg(null, skuObj, chosen);
+      removeTrayItem(String(item.lineKey));
+      addTrayItem({
+        ...item,
+        size: chosen,
+        sizeConfirmationRequired: false,
+        unitWeightKg: massKg,
+      });
+    });
+    wrap.appendChild(sel);
+    infoEl.appendChild(wrap);
+  }
 }
 
 /**
@@ -203,6 +279,7 @@ export function initQuoteWizardController() {
         onDelta: (lineKey, nextQty) => updateTrayItemQty(lineKey, nextQty),
         onRemove: (lineKey) => removeTrayItem(lineKey),
       });
+      attachInlineSizeSelectors(cartListEl, items, isEs);
     }
     toggleEl(cartHostEl, Array.isArray(items) && items.length > 0);
     toggleEl(document.getElementById('qw-empty-state-card'), view.showEmptyRecovery && items.length === 0 && !isPrivateQuery);

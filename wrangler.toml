@@ -1,6 +1,8 @@
 # Configuración Cloudflare Pages para SMAT Minerals
 # Binding requerido en Dashboard Cloudflare Pages (Settings -> Functions -> KV namespace bindings):
-#   Variable name: SMAT_TELEMETRY_KV -> KV namespace de telemetría zero-cookie
+#   Variable name: SMAT_TELEMETRY_KV -> KV namespace de telemetría zero-cookie (TTL 180 días)
+# En pruebas locales sobre dist/ ejecutar: wrangler pages dev dist --kv SMAT_TELEMETRY_KV
+# En producción se requiere además RFQ_HMAC_SECRET en Environment Variables (fail-closed).
 name = "smat-portal"
 pages_build_output_dir = "dist"
 compatibility_date = "2025-02-01"

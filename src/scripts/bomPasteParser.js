@@ -11,6 +11,67 @@ import { searchBilingualCatalogMatches } from './catalogOmniboxSearch.js';
 import { lookupOemHashSync, verifyDropInEquivalence } from './dropInEquivalenceGuard.js';
 import { getQuickProductBySlugOrAlias } from './quickProductsCatalog.js';
 import { parseUrlContextParams } from './urlContextAndPartCodeParser.js';
+import { buildLineKey, resolveCatalogMassKg } from './cartLineResolver.js';
+import { mergeCartLineItemsMonotonic } from './requisitionCartCore.js';
+
+function resolveVariantPolicyForSku(skuObj, rawHint = '', explicitSize = '', explicitMat = '') {
+  const hintTokens = String(rawHint || '').trim().split(/[\s,;]+/).filter(Boolean);
+  const matrixSizes = Array.isArray(skuObj?.variant_matrix?.sizes) ? skuObj.variant_matrix.sizes : [];
+  const materials = Array.isArray(skuObj?.available_materials) ? skuObj.available_materials : [];
+
+  let resolvedSize = String(explicitSize || '').trim();
+  if (!resolvedSize && matrixSizes.length > 0) {
+    for (const tok of hintTokens) {
+      const hit = matrixSizes.find((sz) => String(sz).toLowerCase() === tok.toLowerCase());
+      if (hit) {
+        resolvedSize = String(hit);
+        break;
+      }
+    }
+  }
+
+  let resolvedMaterial = String(explicitMat || '').trim().toUpperCase();
+  if (!resolvedMaterial && materials.length > 0) {
+    for (const tok of hintTokens) {
+      const hitMat = materials.find((m) => String(m).toUpperCase() === tok.toUpperCase());
+      if (hitMat) {
+        resolvedMaterial = String(hitMat).toUpperCase();
+        break;
+      }
+    }
+  }
+  if (!resolvedMaterial) {
+    resolvedMaterial = String(skuObj?.default_material || 'STD').trim().toUpperCase() || 'STD';
+  }
+
+  const isFixed = skuObj?.purchase_mode === 'fixed_unit' || matrixSizes.length <= 1;
+  if (!resolvedSize && isFixed && matrixSizes.length > 0) {
+    resolvedSize = String(skuObj.variant_matrix?.default_size || matrixSizes[0] || '').trim();
+  }
+
+  const sizeConfirmationRequired = Boolean(skuObj) && !isFixed && !resolvedSize;
+  const unitWeightKg = sizeConfirmationRequired
+    ? null
+    : resolveCatalogMassKg(null, skuObj, resolvedSize);
+
+  return {
+    size: resolvedSize,
+    material: resolvedMaterial,
+    sizeConfirmationRequired,
+    unitWeightKg,
+  };
+}
+
+function appendMergedMatch(matchedList, mapIdxByKey, candidate) {
+  const key = buildLineKey(candidate);
+  const existingIdx = mapIdxByKey.get(key);
+  if (existingIdx !== undefined) {
+    matchedList[existingIdx] = mergeCartLineItemsMonotonic(matchedList[existingIdx], candidate);
+  } else {
+    mapIdxByKey.set(key, matchedList.length);
+    matchedList.push(candidate);
+  }
+}
 
 function parseLineTokens(line) {
   const sep = line.includes('\t') ? /\t+/ : (line.includes(';') ? /;+/ : (line.includes(',') ? /,+|\s+/ : /\s+/));
@@ -68,6 +129,7 @@ export function parseBomPasteInput(rawText = '') {
   const cleaned = String(rawText || '').replace(/^\uFEFF/, '');
   const rawLines = cleaned.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const matched = [];
+  const matchedIdxByKey = new Map();
   const unmatched = [];
 
   for (const line of rawLines) {
@@ -76,15 +138,18 @@ export function parseBomPasteInput(rawText = '') {
 
     const directSku = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(parsed.codeToken));
     if (directSku) {
-      matched.push({
+      const policy = resolveVariantPolicyForSku(directSku, parsed.variantHint);
+      appendMergedMatch(matched, matchedIdxByKey, {
         skuId: directSku.id,
         qty: parsed.qty,
+        size: policy.size,
+        material: policy.material,
+        sizeConfirmationRequired: policy.sizeConfirmationRequired,
+        oemMatchedBlind: false,
         source: 'SKU_CANONICAL',
         nameEs: directSku.name_es || directSku.title_es || directSku.id,
         nameEn: directSku.name_en || directSku.title_en || directSku.id,
-        unitWeightKg: Number.isFinite(Number(directSku.mass_kg ?? directSku.weight_kg)) && Number(directSku.mass_kg ?? directSku.weight_kg) > 0
-          ? Number(directSku.mass_kg ?? directSku.weight_kg)
-          : null,
+        unitWeightKg: policy.unitWeightKg,
         circuit: directSku.circuit || directSku.vertical || 'bombeo',
       });
       continue;
@@ -95,17 +160,19 @@ export function parseBomPasteInput(rawText = '') {
     const dropInSkuId = dropIn?.canonicalSkuId || dropIn?.smatSkuId || '';
     if (dropIn?.matched && dropInSkuId) {
       const linked = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(dropInSkuId));
-      matched.push({
+      const policy = resolveVariantPolicyForSku(linked, parsed.variantHint, '', dropIn.alloyCode || '');
+      appendMergedMatch(matched, matchedIdxByKey, {
         skuId: linked?.id || dropInSkuId,
-        atomicCode: dropIn.atomicCode || parsed.codeToken.toUpperCase(),
-        material: dropIn.alloyCode || parsed.variantHint || linked?.default_material || 'A05',
+        atomicCode: dropIn.atomicCode || linked?.id || dropInSkuId,
+        size: policy.size,
+        material: policy.material,
+        sizeConfirmationRequired: policy.sizeConfirmationRequired,
+        oemMatchedBlind: true,
         qty: parsed.qty,
         source: 'DROP_IN_EQUIVALENCE',
         nameEs: linked?.name_es || linked?.title_es || dropIn.titleEs || dropInSkuId,
         nameEn: linked?.name_en || linked?.title_en || dropIn.titleEn || dropInSkuId,
-        unitWeightKg: Number.isFinite(Number(linked?.mass_kg ?? linked?.weight_kg)) && Number(linked?.mass_kg ?? linked?.weight_kg) > 0
-          ? Number(linked?.mass_kg ?? linked?.weight_kg)
-          : null,
+        unitWeightKg: policy.unitWeightKg,
         circuit: linked?.vertical || 'bombeo',
       });
       continue;
@@ -114,16 +181,24 @@ export function parseBomPasteInput(rawText = '') {
     const oemHashed = lookupOemHashSync(combinedToken) || lookupOemHashSync(parsed.codeToken);
     if (oemHashed && oemHashed.matched && oemHashed.skuId) {
       const linkedOem = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(oemHashed.skuId));
-      matched.push({
+      const policy = resolveVariantPolicyForSku(
+        linkedOem,
+        parsed.variantHint,
+        oemHashed.size || '',
+        oemHashed.material || ''
+      );
+      appendMergedMatch(matched, matchedIdxByKey, {
         skuId: linkedOem?.id || oemHashed.skuId,
-        atomicCode: parsed.codeToken.toUpperCase(),
-        material: oemHashed.material || parsed.variantHint || linkedOem?.default_material || 'A05',
-        size: oemHashed.size || '',
+        atomicCode: linkedOem?.id || oemHashed.skuId,
+        material: policy.material,
+        size: policy.size,
+        sizeConfirmationRequired: policy.sizeConfirmationRequired,
+        oemMatchedBlind: true,
         qty: parsed.qty,
         source: 'OEM_HASH_INDEX',
         nameEs: linkedOem?.name_es || linkedOem?.title_es || oemHashed.skuId,
         nameEn: linkedOem?.name_en || linkedOem?.title_en || oemHashed.skuId,
-        unitWeightKg: null,
+        unitWeightKg: policy.unitWeightKg,
         circuit: linkedOem?.vertical || 'bombeo',
       });
       continue;
@@ -131,14 +206,21 @@ export function parseBomPasteInput(rawText = '') {
 
     const smatDecoded = parseUrlContextParams(`?codigo=${encodeURIComponent(parsed.codeToken)}`);
     if (smatDecoded?.decodedPart) {
-      matched.push({
-        skuId: smatDecoded.decodedPart.recommendedSkuId || 'SMAT-PUMP-6X4-WETKIT',
+      const decodedSkuId = smatDecoded.decodedPart.recommendedSkuId || 'SMAT-PUMP-IMP-AH';
+      const linkedDecoded = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(decodedSkuId));
+      const policy = resolveVariantPolicyForSku(linkedDecoded, parsed.variantHint);
+      appendMergedMatch(matched, matchedIdxByKey, {
+        skuId: linkedDecoded?.id || decodedSkuId,
         atomicCode: smatDecoded.decodedPart.atomicCode || parsed.codeToken.toUpperCase(),
+        size: policy.size,
+        material: policy.material,
+        sizeConfirmationRequired: policy.sizeConfirmationRequired,
+        oemMatchedBlind: false,
         qty: parsed.qty,
         source: 'SMAT_PART_CODE',
         nameEs: smatDecoded.decodedPart.roleEs || parsed.codeToken,
         nameEn: smatDecoded.decodedPart.roleEn || parsed.codeToken,
-        unitWeightKg: null,
+        unitWeightKg: policy.unitWeightKg,
         circuit: smatDecoded.circuit || 'bombeo',
       });
       continue;
@@ -151,16 +233,23 @@ export function parseBomPasteInput(rawText = '') {
       (h) => h.code === parsed.codeToken.toUpperCase() || (cleanedDesc.length >= 4 && !/unknown|invalid/i.test(cleanedDesc))
     );
     if (bomExact) {
-      matched.push({
-        skuId: bomExact.kind === 'sku' ? bomExact.code : 'SMAT-PUMP-WETKIT-554',
+      const hitSkuId = bomExact.kind === 'sku' ? bomExact.code : 'SMAT-PUMP-WETKIT-554';
+      const linkedBiling = /** @type {Record<string, any> | null} */ (getQuickProductBySlugOrAlias(hitSkuId));
+      const policy = resolveVariantPolicyForSku(linkedBiling, parsed.variantHint);
+      appendMergedMatch(matched, matchedIdxByKey, {
+        skuId: linkedBiling?.id || hitSkuId,
         atomicCode: bomExact.kind === 'atomic' ? bomExact.code : undefined,
+        size: policy.size,
+        material: policy.material,
+        sizeConfirmationRequired: policy.sizeConfirmationRequired,
+        oemMatchedBlind: false,
         qty: parsed.qty,
         source: 'BOM_BILINGUAL_MATCH',
         nameEs: bomExact.titleEs || bomExact.title,
         nameEn: bomExact.titleEn || bomExact.title,
-        unitWeightKg: Number.isFinite(Number(bomExact.weightKg)) && Number(bomExact.weightKg) > 0
+        unitWeightKg: policy.unitWeightKg ?? (Number.isFinite(Number(bomExact.weightKg)) && Number(bomExact.weightKg) > 0
           ? Number(bomExact.weightKg)
-          : null,
+          : null),
         circuit: bomExact.circuit || 'bombeo',
       });
       continue;

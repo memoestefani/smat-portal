@@ -323,6 +323,12 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     assert.equal(pageClamped.endIndex, 250);
 
     assert.equal(buildCanonicalCatalogQuery({ area: 'all', q: '', avail: 'all', sort: 'relevance', page: 1 }), '');
-    assert.equal(buildCanonicalCatalogQuery({ area: 'bombeo', q: 'cr27', avail: 'all', sort: 'relevance', page: 3 }), '?area=bombeo&q=cr27&pagina=3');
+    assert.equal(buildCanonicalCatalogQuery({ area: 'bombeo', q: 'cr27', avail: 'all', sort: 'relevance', page: 3 }), '?vertical=bombeo&q=cr27&pagina=3');
+    assert.equal(buildCanonicalCatalogQuery({ vertical: 'clasificacion', q: 'd20', sort: 'relevance', page: 1 }), '?vertical=clasificacion&q=d20');
+
+    // SLICE-MA99-B01..B03: VerticalDepartmentShell sin foto duplicada smat-vheader-media-link y flotacion split-hero N=1
+    const vShellB03 = readSiteFile('src/components/VerticalDepartmentShell.astro');
+    assert.equal(vShellB03.includes('smat-vheader-media-link'), false);
+    assert.ok(vShellB03.includes("areaId === 'flotacion' || areaSkus.length <= 1 ? 'split-hero' : 'catalog-first'"));
   });
 });

@@ -6,6 +6,8 @@
  * escritor único de masa sin prefijo duplicado, enlace WhatsApp estructurado y telemetría.
  */
 
+import { dispatchZeroCookieTelemetryEvent } from './telemetryEventContract.js';
+
 const SMAT_WA_ENDPOINT = 'https://wa.me/526183670664';
 
 /**
@@ -64,31 +66,10 @@ export function buildStructuredPdpWhatsAppUrl(params = {}) {
  * @returns {boolean}
  */
 export function emitPdpWhatsAppTelemetry(meta = {}) {
-  const rawRoute = String(meta.routeOrigin || (typeof window !== 'undefined' ? window.location?.pathname || '/productos/' : '/productos/'));
-  const routePath = rawRoute.split('?')[0].slice(0, 128) || '/productos/';
-  const payload = JSON.stringify({
-    event_type: 'telemetry',
-    event_name: 'whatsapp_click',
-    route_path: routePath,
-    sku_id: String(meta.skuId || '').slice(0, 48),
-    variant: String(meta.variant || '').slice(0, 48),
+  return dispatchZeroCookieTelemetryEvent('whatsapp_click', {
+    endpoint: '/api/rfq',
+    routePath: String(meta.routeOrigin || (typeof window !== 'undefined' ? window.location?.pathname || '/productos/' : '/productos/')),
+    skuId: String(meta.skuId || ''),
+    variant: String(meta.variant || ''),
   });
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const blob = new Blob([payload], { type: 'application/json' });
-      return navigator.sendBeacon('/api/rfq', blob);
-    }
-    if (typeof fetch === 'function') {
-      fetch('/api/rfq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: payload,
-        keepalive: true,
-      }).catch(() => {});
-      return true;
-    }
-  } catch {
-    return false;
-  }
-  return false;
 }

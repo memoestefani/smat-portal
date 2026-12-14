@@ -2,7 +2,7 @@
 import BuyBoxTradeInPanel from './BuyBoxTradeInPanel.astro';
 import { formatAvailabilityBadgeHuman, formatCtaArrow } from '../scripts/i18nDomainLabels.js';
 import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
-import { formatSkuMassLabel, getSkuPrimaryCtaLabel } from '../scripts/quickProductsCatalog.js';
+import { formatSkuMassLabel, getSkuPrimaryCtaLabel, SUPPLY_REGIME_LABELS } from '../scripts/quickProductsCatalog.js';
 import { isFixedUnitPdpSku } from '../scripts/pdpDomainCalculatorLoader.js';
 
 interface ConfigOption {
@@ -56,6 +56,7 @@ const primaryCtaText = isQuoteOnlyMedia
   ? (isEs ? 'Cotizar bajo pedido' : 'Request quote')
   : getSkuPrimaryCtaLabel(sku, lang);
 const isProjectSku = String(sku.stock_regime || '') === 'ingenieria_proyecto' || String(sku.stock_regime || '') === 'bajo_proyecto';
+const regimeSla = SUPPLY_REGIME_LABELS[isProjectSku ? 'ingenieria_proyecto' : 'cotizacion_directa'];
 const sat = sku.sat_tuple || {
   clave_prod_serv: '40142000',
   clave_unidad: 'H87',
@@ -72,7 +73,7 @@ const hasMatPicker = configOptions.length > 1;
 const optionStepCount = (hasSizePicker ? 1 : 0) + (hasMatPicker ? 1 : 0);
 const nextStepPrefix = optionStepCount > 0 ? `${optionStepCount + 1}. ` : '';
 const econAnchor = showTradeIn
-  ? (isEs ? 'Ventaja por intercambio: -22% con casco GGG40 intacto o compra nueva' : 'Core exchange benefit: -22% with intact GGG40 core or new part')
+  ? (isEs ? 'Compra nueva directa o intercambio opcional -22% con casco GGG40 intacto.' : 'New direct part or optional -22% exchange with intact GGG40 core.')
   : (isEs ? 'Suministro y fabricación bajo plano desde Almacén Durango con trazabilidad de lote.' : 'Direct Durango warehouse dispatch with dimensional lot traceability.');
 const defaultMatOption = configOptions.find((o) => o.value === sku.default_material) || configOptions[0] || {
   value: sku.default_material || 'STD',
@@ -153,13 +154,14 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
           {nextStepPrefix}{isEs ? 'Modalidad (Pieza nueva vs Casco GGG40 -22%):' : 'Supply Condition:'}
         </label>
         <select id="slug-condition-select" data-pdp-condition-select class="wb-select smat-slug-mat-select">
-          <option value="exchange" selected>
-            {isEs ? 'A cambio de casco GGG40 intacto (-22%)' : 'Intact GGG40 core exchange (-22%)'}
-          </option>
-          <option value="new">
+          <option value="new" selected>
             {isEs ? 'Pieza nueva directa' : 'New direct part'}
           </option>
+          <option value="exchange">
+            {isEs ? 'A cambio de casco GGG40 intacto (-22%)' : 'Intact GGG40 core exchange (-22%)'}
+          </option>
         </select>
+        <p class="smat-slug-condition-rule">{econAnchor}</p>
       </div>
     )}
   </div>
@@ -178,7 +180,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
         data-sku-regime={sku.stock_regime || 'cotizacion_directa'}
         data-sku-mass={hasNumericMass ? String(displayMass) : ''}
         data-sku-qty="1"
-        data-sku-tradein={showTradeIn ? 'exchange' : 'none'}
+        data-sku-tradein={showTradeIn ? 'new' : 'none'}
         class="smat-slug-btn-primary smat-buy-cta"
       >
         {formatCtaArrow(primaryCtaText)}
@@ -203,10 +205,10 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     </div>
 
     <div class="smat-slug-secondary-links no-print">
-      <span class="smat-slug-regime-note font-mono-tech">
-        {isProjectSku
-          ? (isEs ? 'Fabricación bajo plano · Durango' : 'Made to drawing · Durango')
-          : (isEs ? 'Cotización directa · Durango' : 'Direct quote · Durango')}
+      <span class="smat-slug-regime-note font-mono-tech" data-pdp-sla-badge={regimeSla.code}>
+        {isEs
+          ? `${regimeSla.badgeEs} · ${regimeSla.leadTimeDaysRange[0]}–${regimeSla.leadTimeDaysRange[1]} días hábiles`
+          : `${regimeSla.badgeEn} · ${regimeSla.leadTimeDaysRange[0]}–${regimeSla.leadTimeDaysRange[1]} business days`}
       </span>
       <a
         href={isEs ? `/fichas/${sku.slug_es}.pdf` : `/fichas/${sku.slug_en}.pdf`}

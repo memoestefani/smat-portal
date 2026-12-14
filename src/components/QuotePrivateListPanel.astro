@@ -233,11 +233,13 @@ const isEs = lang === 'es';
       const rawValue = String(inputEl.value || '').trim();
       const parsed = rawValue ? parseBomPasteInput(rawValue) : { matched: [], unmatched: [], totalUnits: 0 };
 
-      const updated = applyPrivatePasteBatch({
+        const updated = applyPrivatePasteBatch({
         matched: parsed.matched.map((row) => ({
           skuId: row.skuId,
           size: row.size || '',
           material: row.material || '',
+          sizeConfirmationRequired: Boolean(row.sizeConfirmationRequired),
+          oemMatchedBlind: Boolean(row.oemMatchedBlind),
           atomicCode: row.atomicCode || '',
           nameEs: row.nameEs,
           nameEn: row.nameEn,
@@ -278,12 +280,7 @@ const isEs = lang === 'es';
         }
       }
       if (scrollToContact && previewEl && !previewEl.classList.contains('hidden')) {
-        requestAnimationFrame(() => {
-          const rect = previewEl.getBoundingClientRect();
-          if (rect.top < 12 || rect.top > 420) {
-            window.scrollTo(0, Math.max(0, window.scrollY + rect.top - 96));
-          }
-        });
+        previewEl.setAttribute('data-preview-ready', '1');
       }
     };
 

@@ -7,8 +7,8 @@
  *    `unit_replacement_value_mxn`, `warehouse_total_mxn`, `warehouse_total_units`, `boxes_breakdown`)
  *    de todo payload expuesto al navegador y calcula la Ventana Preventiva de Reabastecimiento
  *    del Cliente (`clientReorderWindowDays`, `90 / 150 / 180` días).
- * 2. Generador RFC 6350 vCard 4.0 (`buildSmatVendorVcardString`) + Pasaporte ERP (`.json` SAP/Coupa)
- *    para Compras y Acuse (`/acuse/`).
+ * 2. Generador único RFC 2426 vCard 3.0 (`buildSmatVendorVcardString`) + Pasaporte ERP (`.json` SAP/Coupa)
+ *    delegando directamente en `buildSmatVendorPassportPayload` (`D16-MA99`, `SLICE-MA99-B07`).
  * 3. Widget Interactivo *SMAT Core Trade-In (-22%)* (`initCoreTradeInWidgets`) para las 4 superficies
  *    del Cartucho de Rodamientos `DAM005` (`SMAT-PUMP-BRG-005M`).
  */
@@ -103,38 +103,12 @@ export function sanitizePublicAtomicPartSpecs(rawInput) {
 }
 
 /**
- * Genera una cadena RFC 6350 vCard 4.0 completa para alta inmediata de contacto industrial
- * e ingeniería SMAT Minerals en Apple Contacts, Outlook y directorios corporativos ERP (`D9-V39`).
- *
+ * Delega la generación vCard 3.0 directamente al SSOT `buildSmatVendorPassportPayload` (`SLICE-MA99-B07`).
  * @param {any} [companyMeta={}]
  * @returns {string}
  */
 export function buildSmatVendorVcardString(companyMeta = {}) {
-  const passport = buildSmatVendorPassportPayload(companyMeta);
-  const tradeName = passport.tradeName || 'SMAT Minerals';
-  const companyName = passport.companyName || 'SMAT Minerals';
-  const contactEmail = passport.contactEmail || 'ventas@smatminerals.com';
-  const cfdiVersion = passport.cfdiVersion || 'CFDI 4.0';
-  const rfcStatus = passport.rfcStatus || '32-D Positiva';
-  const claveUnidad = passport.defaultClaveUnidad || 'H87';
-  const claveProdServ = passport.defaultClaveProdServ || '40142000';
-  const unspscArr = Array.isArray(passport.unspscCodes) ? passport.unspscCodes : ['40151500'];
-  const corridorsArr = Array.isArray(passport.corridorsCovered) ? passport.corridorsCovered : ['Sierra Madre DGO', 'Zacatecas', 'Sonora'];
-  const lines = [
-    'BEGIN:VCARD',
-    'VERSION:4.0',
-    `FN:${tradeName} — Ingeniería y Suministro Minero`,
-    `ORG:${companyName};Ingeniería de Aplicaciones y Almacén Central Durango`,
-    'TITLE:Mesa de Ingeniería, Almacén y Atención a Compras B2B',
-    'TEL;TYPE=work,voice;VALUE=uri:tel:+52-618-810-4408',
-    'TEL;TYPE=cell,text;VALUE=uri:tel:+52-618-367-0664',
-    `EMAIL;TYPE=work:${contactEmail}`,
-    'ADR;TYPE=work:;;Mariano Salas #114\\, Col. Primer Presidente;Durango;Dgo.;34166;México',
-    'URL:https://smatminerals.com',
-    `NOTE:Cumplimiento Fiscal ${cfdiVersion} (${rfcStatus}) | Unidad SAT ${claveUnidad} (${claveProdServ}) | UNSPSC ${unspscArr.join('/')} | Cobertura: ${corridorsArr.join(', ')}`,
-    'END:VCARD'
-  ];
-  return lines.join('\r\n');
+  return buildSmatVendorPassportPayload(companyMeta).vcardText;
 }
 
 /**
@@ -215,8 +189,8 @@ export function bindVendorPassportDownloadButtons(
       const res = triggerVendorPassportDownload('vcf');
       if (statusEl) {
         statusEl.textContent = isEn
-          ? `${res.filename} downloaded (RFC 6350 vCard 4.0)`
-          : `${res.filename} descargado (RFC 6350 vCard 4.0)`;
+          ? `${res.filename} downloaded (RFC 2426 vCard 3.0)`
+          : `${res.filename} descargado (RFC 2426 vCard 3.0)`;
         statusEl.classList.remove('hidden');
       }
     });

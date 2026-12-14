@@ -10,6 +10,7 @@
 
 import { getQuickProductsCatalog } from './quickProductsCatalog.js';
 import { SMAT_CART_LABELS } from './i18nDomainLabels.js';
+import { validateEngineeringMemo } from './commercialLineContract.js';
 
 /**
  * Resuelve la masa unitaria real (kg) de un SKU desde el catalogo SSOT segun talla/serie.
@@ -150,7 +151,8 @@ function normalizeKitMaterialCode(rawMat, fallback = 'A05') {
  *     qty: number,
  *     unitWeightKg: number | null,
  *     stockRegime: string
- *   }>
+ *   }>,
+ *   engineeringMemo?: Record<string, any> | null
  * }}
  */
 export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, lang = 'es') {
@@ -209,9 +211,15 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     ]);
 
     const ctaLabel = isEn
-      ? `+ Add ${series} ${mat} Kit`
-      : `+ Agregar kit ${series} (${mat})`;
-    return { vertical: vKey, seriesLabel: series, materialCode: mat, ctaLabel, items };
+      ? `+ Add ${series} ${mat} Kit & Attach Engineering Memo`
+      : `+ Adjuntar memoria técnica al ítem (${series} ${mat})`;
+    const engineeringMemo = validateEngineeringMemo({
+      domain: 'bombeo',
+      engineId: 'pumpAssemblyAndDriveEngine',
+      physicsSimulated: true,
+      summary: { series, material: mat, flowM3H: flow, d80Microns: d80 },
+    });
+    return { vertical: vKey, seriesLabel: series, materialCode: mat, ctaLabel, engineeringMemo, items };
   }
 
   if (vKey === 'clasificacion') {
@@ -258,7 +266,13 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     const ctaLabel = isEn
       ? `+ Add ${dcLabel} ${mat} Classification Kit to Requisition`
       : `+ Agregar kit Clasificación ${dcLabel} (${mat}) a Tu Requisición`;
-    return { vertical: vKey, seriesLabel: dcLabel, materialCode: mat, ctaLabel, items };
+    const engineeringMemo = validateEngineeringMemo({
+      domain: 'clasificacion',
+      engineId: 'hydrocyclonePlittCutPoint',
+      physicsSimulated: true,
+      summary: { cycloneSeries: dcLabel, apertureMm: aperture, material: mat },
+    });
+    return { vertical: vKey, seriesLabel: dcLabel, materialCode: mat, ctaLabel, engineeringMemo, items };
   }
 
   if (vKey === 'flotacion') {
@@ -286,7 +300,13 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     const ctaLabel = isEn
       ? `+ Add ${cellSize} ${mat} Flotation Mechanism to Requisition`
       : `+ Agregar Mecanismo ${cellSize} (${mat}) a Tu Requisición`;
-    return { vertical: vKey, seriesLabel: cellSize, materialCode: mat, ctaLabel, items };
+    const engineeringMemo = validateEngineeringMemo({
+      domain: 'flotacion',
+      engineId: 'flotationHydrodynamics',
+      physicsSimulated: true,
+      summary: { cellSize, solidsCw, material: mat },
+    });
+    return { vertical: vKey, seriesLabel: cellSize, materialCode: mat, ctaLabel, engineeringMemo, items };
   }
 
   if (vKey === 'filtracion') {

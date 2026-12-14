@@ -113,54 +113,30 @@ export function buildWhatsappOrderUrl(payload = {}) {
   });
 }
 
-export const ALLOWED_FUNNEL_EVENTS = Object.freeze([
-  'pdp_add',
-  'list_attach',
-  'rfq_submit_ok',
-  'whatsapp_click',
-  'unmatched_oem_query',
-]);
+import { ALLOWED_FUNNEL_EVENTS, dispatchZeroCookieTelemetryEvent } from './telemetryEventContract.js';
+
+export { ALLOWED_FUNNEL_EVENTS };
 
 /**
  * Emite un evento cerrado del embudo B2B sin cookies ni PII hacia `/api/rfq`.
- * @param {'pdp_add' | 'list_attach' | 'rfq_submit_ok' | 'whatsapp_click' | 'unmatched_oem_query' | string} eventName
+ * @param {'commerce_surface_view' | 'pdp_add' | 'list_attach' | 'rfq_submit_ok' | 'whatsapp_click' | 'unmatched_oem_query' | string} eventName
  * @param {{ routePath?: string, skuId?: string, variant?: string, queryTerm?: string, endpointUrl?: string, doc?: Document | null, win?: Window | null }} [opts={}]
  * @returns {boolean}
  */
 export function emitFunnelTelemetryEvent(eventName, opts = {}) {
-  const cleanEvent = String(eventName || '').trim();
-  if (!ALLOWED_FUNNEL_EVENTS.includes(cleanEvent)) return false;
   const win = opts.win ?? (typeof window !== 'undefined' ? window : null);
   const doc = opts.doc ?? (typeof document !== 'undefined' ? document : null);
-  const routePath = String(opts.routePath || win?.location?.pathname || '/').split('?')[0].slice(0, 128) || '/';
-  const cleanSkuId = String(opts.skuId || '').trim().slice(0, 48);
-  const cleanVariant = String(opts.variant || '').trim().slice(0, 48);
-  const cleanQueryTerm = String(opts.queryTerm || '').trim().slice(0, 64);
   const endpoint = String(
     opts.endpointUrl || doc?.getElementById('rfq')?.getAttribute('data-lead-endpoint') || '/api/rfq'
   ).trim();
   if (!endpoint || isPlaceholderWebhookUrl(endpoint)) return false;
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
-  const body = JSON.stringify({
-    event_type: 'telemetry',
-    event_name: cleanEvent,
-    route_path: routePath,
-    ...(cleanSkuId ? { sku_id: cleanSkuId } : {}),
-    ...(cleanVariant ? { variant: cleanVariant } : {}),
-    ...(cleanQueryTerm ? { query_term: cleanQueryTerm } : {}),
+  return dispatchZeroCookieTelemetryEvent(eventName, {
+    endpoint,
+    routePath: String(opts.routePath || win?.location?.pathname || '/'),
+    skuId: opts.skuId,
+    variant: opts.variant,
+    queryTerm: opts.queryTerm,
   });
-  try {
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function' && typeof Blob === 'function') {
-      return Boolean(navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' })));
-    }
-    if (typeof fetch === 'function') {
-      void fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
-      return true;
-    }
-  } catch {
-    return false;
-  }
-  return false;
 }
 
 function readOutboxStorageQueue(win, storageKey) {
@@ -260,7 +236,6 @@ function readCheckoutFieldContext(doc, isEn) {
   const destModeEl = /** @type {HTMLSelectElement | null} */ (doc.getElementById('wb-destination'));
   const erpDestEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-erp-destination'));
   const g5El = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-g5-advance-confirm'));
-  const coreEl = /** @type {HTMLInputElement | null} */ (doc.getElementById('wb-core-tradein-toggle'));
   const sessNow = loadRfqSession();
   return {
     lane: laneEl ? String(laneEl.value || '').trim() : String(sessNow.procurementLane || (isEn ? 'EXPORT_USD' : 'CAJA_CHICA_CFDI40')),
@@ -270,7 +245,7 @@ function readCheckoutFieldContext(doc, isEn) {
     deliveryMode: destModeEl ? String(destModeEl.value || '').trim() : String(sessNow.deliveryMode || ''),
     erpDestination: erpDestEl ? String(erpDestEl.value || '').trim() : String(sessNow.contact?.destination || 'Durango'),
     g5AdvanceConfirmed: g5El ? Boolean(g5El.checked) : Boolean(sessNow.g5AdvanceConfirmed),
-    coreReturnEnabled: coreEl ? Boolean(coreEl.checked) : Boolean(sessNow.coreReturnEnabled),
+    coreReturnEnabled: Boolean(sessNow.coreReturnEnabled),
   };
 }
 

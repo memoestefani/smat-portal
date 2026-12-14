@@ -9,6 +9,11 @@
  * ni `SENT` sin verificación explícita de URL real configurada y `HTTP 200`.
  */
 
+import {
+  OUTBOX_TRANSITIONS,
+  normalizeOutboxStatus,
+} from '../server/rfqEdgeHelpers.js';
+
 export const WEBHOOK_OUTBOX_STATES = Object.freeze({
   DRAFT_LOCAL: 'BORRADOR_LOCAL',
   QUEUED_OFFLINE: 'EN_COLA_OFFLINE',
@@ -25,33 +30,6 @@ export const OUTBOX_STATUS = Object.freeze({
   DISPATCHED: 'DISPATCHED',
   FAILED: 'FAILED',
 });
-
-/**
- * Tabla inmutable de transiciones legales en la máquina de estados del outbox.
- */
-export const OUTBOX_TRANSITIONS = Object.freeze({
-  [OUTBOX_STATUS.QUEUED]: Object.freeze([OUTBOX_STATUS.SENDING, OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.FAILED]),
-  [OUTBOX_STATUS.SENDING]: Object.freeze([OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.DISPATCHED, OUTBOX_STATUS.FAILED]),
-  [OUTBOX_STATUS.FAILED]: Object.freeze([OUTBOX_STATUS.QUEUED, OUTBOX_STATUS.SENDING]),
-  [OUTBOX_STATUS.DISPATCHED]: Object.freeze([]),
-});
-
-/**
- * Normaliza aliases históricos (`pending`, `draft`, `sending`, `sent`) hacia `OUTBOX_STATUS`.
- * @param {unknown} rawStatus
- * @returns {'QUEUED' | 'SENDING' | 'DISPATCHED' | 'FAILED'}
- */
-export function normalizeOutboxStatus(rawStatus = '') {
-  const s = String(rawStatus || '').trim().toLowerCase();
-  if (s === 'sending') return OUTBOX_STATUS.SENDING;
-  if (s === 'sent' || s === 'dispatched' || s === 'confirmed_200' || s === 'confirmado_http_200') {
-    return OUTBOX_STATUS.DISPATCHED;
-  }
-  if (s === 'failed' || s === 'error' || s === 'error_http' || s === 'blocked') {
-    return OUTBOX_STATUS.FAILED;
-  }
-  return OUTBOX_STATUS.QUEUED;
-}
 
 /**
  * Verifica si una transición entre dos estados del outbox es legal.

@@ -103,12 +103,6 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     });
   });
 
-  const winEl = doc.getElementById('wb-jrp-window-days');
-  if (winEl && !winEl.dataset.sepAdded) {
-    winEl.dataset.sepAdded = '1';
-    winEl.insertAdjacentText('afterend', ' · ');
-  }
-
   const sizeSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-size-select]'));
   const matSelect = /** @type {HTMLSelectElement | null} */ (root.querySelector('[data-slug-mat-select]'));
   const qtyInput = /** @type {HTMLInputElement | null} */ (root.querySelector('#slug-qty-input'));
@@ -314,23 +308,12 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     qtyInput.addEventListener('input', syncControls);
     qtyInput.addEventListener('change', syncControls);
   }
-  const coreToggle = /** @type {HTMLInputElement | null} */ (root.querySelector('#wb-core-tradein-toggle'));
   if (conditionSelect && conditionSelect.dataset.condBound !== '1') {
     conditionSelect.dataset.condBound = '1';
     conditionSelect.addEventListener('change', () => {
       const isEx = conditionSelect.value === 'exchange';
       if (trayBtn) trayBtn.setAttribute('data-sku-tradein', isEx ? 'exchange' : 'none');
-      if (coreToggle && coreToggle.checked !== isEx) {
-        coreToggle.checked = isEx;
-        coreToggle.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    });
-  }
-  if (coreToggle && coreToggle.dataset.tradeinToggleBound !== '1') {
-    coreToggle.dataset.tradeinToggleBound = '1';
-    coreToggle.addEventListener('change', () => {
-      if (trayBtn) trayBtn.setAttribute('data-sku-tradein', coreToggle.checked ? 'exchange' : 'none');
-      if (conditionSelect) conditionSelect.value = coreToggle.checked ? 'exchange' : 'new';
+      syncControls();
     });
   }
 

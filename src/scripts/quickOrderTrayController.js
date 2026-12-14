@@ -21,12 +21,9 @@ import {
   loadRfqSession,
   saveRfqSession,
 } from './requisitionCartCore.js';
-import { evaluateBearingCartridgeCoreTradeIn as evaluateBearingCartridgeCoreTradeInPure } from './requisitionPriorityAndJrpEngine.js';
 import { formatCheckoutLaneHuman, SMAT_CART_LABELS } from './i18nDomainLabels.js';
 import { renderCartLineItems } from './cartLineItemsRenderer.js';
 import { initRequisitionCartDispatcher } from './requisitionCartDispatcher.js';
-
-const evaluateBearingCartridgeCoreTradeIn = (trayState = null, override = null) => evaluateBearingCartridgeCoreTradeInPure(trayState || getTrayState(), override);
 import {
   CHECKOUT_LANES,
   formatMassFreightStatusText,
@@ -58,8 +55,6 @@ export function initQuickOrderTray() {
   const waLink = /** @type {HTMLAnchorElement | null} */ (document.getElementById('smat-qtray-wa-link'));
   const pdfLink = /** @type {HTMLAnchorElement | null} */ (document.getElementById('smat-qtray-pdf-link'));
   const clearBtn = /** @type {HTMLButtonElement | null} */ (document.getElementById('smat-qtray-clear-btn'));
-  const coreWrap = document.getElementById('smat-qtray-tradein-wrap');
-  const coreToggle = /** @type {HTMLInputElement | null} */ (document.getElementById('smat-qtray-core-tradein'));
   const g5Wrap = document.getElementById('smat-qtray-g5-wrap');
   const g5Toggle = /** @type {HTMLInputElement | null} */ (document.getElementById('smat-qtray-g5-advance'));
   const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
@@ -127,22 +122,12 @@ export function initQuickOrderTray() {
       priorityBadgeEl.textContent = formatMassFreightStatusText(state.items, { isEs, mode: 'drawer' });
     }
 
-    const hasCoreSku = state.items.some(
-      (/** @type {any} */ i) => String(i.id || '').includes('005M') || String(i.id || '').includes('RODAMIENTOS')
-    );
-    if (coreWrap) {
-      coreWrap.classList.toggle('hidden', !hasCoreSku);
-      coreWrap.hidden = !hasCoreSku;
-    }
     const hasMtoSku = state.items.some((/** @type {any} */ i) => isMadeToOrderRegime(i));
     if (g5Wrap) {
       g5Wrap.classList.toggle('hidden', !hasMtoSku);
       g5Wrap.hidden = !hasMtoSku;
     }
     if (g5Toggle) g5Toggle.checked = Boolean(sess.g5AdvanceConfirmed);
-
-    const tradeIn = evaluateBearingCartridgeCoreTradeIn(state, coreToggle ? coreToggle.checked : state.coreReturnEnabled);
-    if (coreToggle) coreToggle.checked = Boolean(tradeIn.coreReturnEnabled);
 
     const shareBtnEl = /** @type {HTMLButtonElement | null} */ (shareBtn);
     const hasShareable = state.items.length > 0 || (Array.isArray(sess.privatePartList) && sess.privatePartList.length > 0);
@@ -202,10 +187,6 @@ export function initQuickOrderTray() {
     renderTray();
   });
 
-  coreToggle?.addEventListener('change', () => {
-    saveTrayState({ ...getTrayState(), coreReturnEnabled: Boolean(coreToggle.checked) });
-    renderTray();
-  });
   g5Toggle?.addEventListener('change', () => {
     saveRfqSession({ g5AdvanceConfirmed: Boolean(g5Toggle.checked) });
     renderTray();

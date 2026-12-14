@@ -37,7 +37,12 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
   const calcResult = /** @type {HTMLElement | null} */ (calcDialog.querySelector('[data-pdp-calc-result]'));
   const availableSizes = sizeSelect instanceof HTMLSelectElement ? Array.from(sizeSelect.options).map((o) => o.value) : [];
   const availableMaterials = matSelect instanceof HTMLSelectElement ? Array.from(matSelect.options).map((o) => o.value) : [];
-  let lastSuggestion = { series: sizeSelect?.value || availableSizes[0] || '', material: matSelect?.value || availableMaterials[0] || 'A05' };
+  let lastSuggestion = {
+    series: sizeSelect?.value || availableSizes[0] || '',
+    material: matSelect?.value || availableMaterials[0] || 'A05',
+    /** @type {Record<string, any> | null} */
+    engineeringMemo: null,
+  };
 
   const evaluate = async () => {
     if (!calcResult) return;
@@ -57,7 +62,7 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
       firstSize: availableSizes[0] || '',
       lang,
     });
-    lastSuggestion = { series: rec.series, material: rec.material };
+    lastSuggestion = { series: rec.series, material: rec.material, engineeringMemo: rec.engineeringMemo || null };
     calcResult.textContent = rec.summary;
   };
 
@@ -96,6 +101,9 @@ export function bindPdpDomainCalculator({ root, sizeSelect, matSelect, syncContr
     applyRecommendation();
     closeCalc();
     const addBtn = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-add-cta]'));
+    if (addBtn && lastSuggestion.engineeringMemo) {
+      addBtn.setAttribute('data-sku-engineering-memo', JSON.stringify(lastSuggestion.engineeringMemo));
+    }
     addBtn?.click();
   });
 }

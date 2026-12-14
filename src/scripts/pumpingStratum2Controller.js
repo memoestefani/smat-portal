@@ -97,8 +97,6 @@ function runPumpingCoreDag(root, isEs) {
   projectDomainOutputs(root, 'pumping', outPayload, isEs ? 'es' : 'en');
   const npshBanner = root.querySelector('#pumping-npsh-warning-banner');
   if (npshBanner) npshBanner.classList.toggle('hidden', !alt.npshSafeMarginWarning);
-  const sobolFill = /** @type {HTMLElement | null} */ (root.querySelector('#pumping-sobol-fill'));
-  if (sobolFill) sobolFill.style.width = `${Math.max(8, Math.min(100, sobolSiPct))}%`;
   const alertBox = /** @type {HTMLElement | null} */ (root.querySelector('#trust-boundary-alert'));
   const alertTitle = root.querySelector('#trust-boundary-title');
   const alertReason = root.querySelector('#trust-boundary-reason');

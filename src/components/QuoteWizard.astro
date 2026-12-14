@@ -43,8 +43,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
       <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'B2B Equipment & Spares Requisition'}</h1>
       <p class="workbench-subtitle">
         {isEs
-          ? 'Confirme sus partidas, capture sus 4 datos de contacto y envíe su cotización directa a Durango.'
-          : 'Confirm your line items, enter your 4 contact details, and submit your direct quote to Durango.'}
+          ? 'Revisa tus partidas y llena 4 datos de contacto. Envía tu cotización directa a Durango.'
+          : 'Review your line items and enter 4 contact fields. Send your direct quote to Durango.'}
       </p>
     </div>
   </section>
@@ -144,6 +144,12 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
             ? `Capture empresa o unidad minera (${MINING_UNITS_COUNT} unidades verificadas) y teléfono para validación prioritaria.`
             : `Enter your company or mine unit (${MINING_UNITS_COUNT} verified sites) and phone for priority plant routing.`}
         </p>
+        <div id="qw-mining-unit-confirm-wrap" class="qw-mining-suggest-pill hidden" hidden>
+          <span id="qw-mining-unit-confirm-label" class="qw-mining-suggest-text"></span>
+          <button type="button" id="qw-mining-unit-confirm-btn" class="btn btn-outline smat-tap-btn qw-mining-suggest-btn">
+            {isEs ? 'Aplicar distrito y altitud ✓' : 'Apply district & altitude ✓'}
+          </button>
+        </div>
 
         <details class="wb-progressive-drawer smat-mt-sm" id="qw-advanced-erp-drawer">
           <summary class="wb-progressive-summary">
@@ -248,7 +254,8 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
 
 <style>
   @layer components {
-    .workbench-header { padding-inline: clamp(0.75rem, 2vw, 1.5rem); }
+    .workbench-header { padding-top: 0.75rem; padding-inline: clamp(0.75rem, 2vw, 1.5rem); scroll-margin-top: 4.75rem; }
+    .workbench-title { scroll-margin-top: 4.75rem; }
     .workbench-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; }
     .qw-form-validation-msg { margin: 0 0 0.65rem; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid #b91c1c; background: #fef2f2; color: #7f1d1d; font-size: 0.84rem; font-weight: 700; }
     .qw-form-validation-msg.hidden { display: none; }
@@ -293,6 +300,9 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
     .qw-lead-status.hidden { display: none; }
     .qw-lead-status[data-status-tone="ok"] { border-color: #065f46; background: #ecfdf5; color: #065f46; }
     .qw-lead-status[data-status-tone="warn"] { border-color: #b45309; background: #fffbeb; color: #92400e; }
+    .qw-mining-suggest-pill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem; margin: 0.3rem 0 0.45rem; padding: 0.4rem 0.65rem; border-radius: 8px; border: 1px solid #0284c7; background: #f0f9ff; color: #0c4a6e; font-size: 0.78rem; font-weight: 700; }
+    .qw-mining-suggest-pill.hidden { display: none; }
+    .qw-mining-suggest-btn { min-height: 48px; padding: 0.28rem 0.7rem; font-size: 0.76rem; }
     .qw-step3-submit-wrap .cos-submit-btn { width: 100%; min-height: 48px; }
     .qw-inline-link, .qw-wa-fallback-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.45rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; color: #0f172a; font-weight: 700; text-decoration: none; }
     .qw-wa-fallback-link { width: 100%; margin-top: 0.5rem; border-color: #065f46; color: #065f46; }
@@ -306,7 +316,11 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
       .workbench-container { padding-bottom: 5.75rem; }
     }
     @media (max-width: 768px) {
-      .workbench-header .badge-emerald { display: none; }
+      .workbench-header { padding-top: 0.55rem; margin-bottom: 0.35rem; }
+      .workbench-header .badge-emerald,
+      .workbench-subtitle,
+      .console-bay-banner { display: none; }
+      .workbench-title { font-size: 1.18rem; line-height: 1.18; margin: 0.15rem 0 0; }
       .qw-empty-state-card { margin-bottom: 0.45rem; padding-top: 0.4rem; }
     }
   }

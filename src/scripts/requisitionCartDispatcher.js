@@ -123,6 +123,14 @@ function readButtonCartPayload(btn) {
   const unitWeightKg = resolveCatalogMassKg(btn.getAttribute('data-sku-mass'), catalogMatch, size);
   const tradeInMode = btn.getAttribute('data-sku-tradein') || 'none';
   const bundleMode = btn.getAttribute('data-sku-bundle') || 'single';
+  const memoRaw = btn.getAttribute('data-sku-engineering-memo');
+  let attachedEngineeringMemo = null;
+  if (memoRaw) {
+    try {
+      attachedEngineeringMemo = JSON.parse(memoRaw);
+    } catch { /* invalid memo json ignored */ }
+    btn.removeAttribute('data-sku-engineering-memo');
+  }
   return {
     id: skuId,
     skuId,
@@ -138,6 +146,7 @@ function readButtonCartPayload(btn) {
     circuit: btn.getAttribute('data-sku-circuit') || btn.getAttribute('data-tray-circuit') || catalogMatch?.circuit || 'bombeo',
     tradeInMode,
     bundleMode,
+    ...(attachedEngineeringMemo ? { attachedEngineeringMemo } : {}),
   };
 }
 

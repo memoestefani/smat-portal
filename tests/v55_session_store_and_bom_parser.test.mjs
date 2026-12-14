@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   RFQ_SESSION_STORAGE_KEY,
+  COMMERCIAL_LINE_SCHEMA_VERSION,
   addTrayItem,
   applyPrivatePasteBatch,
   buildShareableRfqUrl,
@@ -16,11 +17,13 @@ import {
   loadRfqSession,
   markFieldUserDirty,
   mergeCartLineItemsMonotonic,
+  migrateLegacyCartArray,
   removeTrayItem,
   resolveEmptyRequisitionViewState,
   saveRfqSession,
   shouldSuppressEmptyFolio,
   updateTrayItemQty,
+  validateEngineeringMemo,
 } from '../src/scripts/requisitionCartCore.js';
 import {
   EPHEMERAL_TELEMETRY_KEY,
@@ -37,9 +40,12 @@ import { loadOemHashIndex, lookupOemHashSync } from '../src/scripts/dropInEquiva
 import {
   MINING_GROUPS_CATALOG,
   MINING_UNITS_COUNT,
-  findMiningGroupById,
   findMiningUnitByName,
 } from '../src/scripts/wizardCatalogData.js';
+import {
+  findMiningGroupById,
+  normalizeOutboxStatus,
+} from '../src/server/rfqEdgeHelpers.js';
 import { ENGINE_SCHEMA_REGISTRY } from '../src/scripts/engineSchemaRegistry.js';
 import { getDomainRouteMode } from '../src/scripts/domainDomBinder.js';
 import { calculateThreeCupMarcyCycloneBalance } from '../src/scripts/slurryEngine.js';
@@ -57,7 +63,6 @@ import {
   OUTBOX_STATUS,
   canTransition,
   isPendingOutboxStatus,
-  normalizeOutboxStatus,
 } from '../src/scripts/leadOutboxStateMachine.js';
 import {
   generateDeterministicFolio,
@@ -348,4 +353,56 @@ test('SLICE-V28-A08..A10: dropInEquivalenceGuard FNV-1a cero-OEM y bomPasteParse
   });
   assert.equal(pureReduced.items.length, 2);
   await loadOemHashIndex(null);
+});
+
+test('SLICE-MA99-A07..A09: CommercialCartLine v2 migracion, D-08-A+ sin talla sintetica 6x4 ni leak OEM', () => {
+  installStorageStub();
+  clearRfqSession();
+
+  // Simular almacenamiento v1 legado en localStorage (GOLD-191) + clave pasiva residual
+  window.localStorage.setItem('smat_workbench_state_v2', JSON.stringify({ flowM3h: 180 }));
+  window.localStorage.setItem(
+    RFQ_SESSION_STORAGE_KEY,
+    JSON.stringify({
+      version: 2,
+      items: [{ skuId: 'SMAT-PUMP-IMP-AH', size: '6x4', material: 'A05', qty: 2, unitWeightKg: 68 }],
+    })
+  );
+  const migratedSession = loadRfqSession();
+  assert.equal(migratedSession.version, 3);
+  assert.equal(migratedSession.items.length, 1);
+  assert.equal(migratedSession.items[0].schemaVersion, COMMERCIAL_LINE_SCHEMA_VERSION);
+  assert.equal(migratedSession.items[0].unitWeightKg, 68);
+  assert.equal(window.localStorage.getItem('smat_workbench_state_v2'), null);
+
+  // D-08-A+: SKU configurable pegado sin medida NO imputa 6x4 ni masa, e impide EXPRESS-30KG
+  const ambiguous = parseBomPasteInput('SMAT-PUMP-IMP-AH x 2\nSMAT-PUMP-IMP-AH 6x4 A05 x 1\nSMAT-PUMP-IMP-AH 6x4 A05 x 3');
+  assert.equal(ambiguous.matched.length, 2, 'Sin talla (::STD) y talla explicita 6x4 no deben colisionar; duplicados 6x4 fusionan monotono');
+  const unconfirmed = ambiguous.matched.find((m) => m.sizeConfirmationRequired === true);
+  const confirmed = ambiguous.matched.find((m) => String(m.size).toLowerCase() === '6x4');
+  assert.ok(unconfirmed && unconfirmed.size === '' && unconfirmed.unitWeightKg === null);
+  assert.ok(confirmed && confirmed.qty === 4 && confirmed.unitWeightKg > 0);
+  const freightCheck = summarizeCartMassAndFreight([unconfirmed]);
+  assert.equal(freightCheck.freightBand, 'POR_CONFIRMAR');
+  assert.equal(freightCheck.showExpressFreightBadge, false);
+
+  // Round-trip ?rfq_v4= con EngineeringMemoSchema v1 + sizeConfirmationRequired
+  const memo = validateEngineeringMemo({
+    domain: 'bombeo',
+    engineId: 'pumpAssemblyAndDriveEngine',
+    summary: { qM3h: 210, tdhM: 38 },
+    physicsSimulated: true,
+  });
+  assert.ok(memo && memo.schemaVersion === 1);
+  const token = encodeRfqSharePayload({
+    items: [
+      { ...confirmed, attachedEngineeringMemo: memo },
+      { ...unconfirmed },
+    ],
+  });
+  const decoded = decodeRfqSharePayload(token);
+  assert.ok(decoded && decoded.items.length === 2);
+  assert.equal(decoded.items[0].attachedEngineeringMemo.engineId, 'pumpAssemblyAndDriveEngine');
+  assert.equal(decoded.items[1].sizeConfirmationRequired, true);
+  assert.equal(migrateLegacyCartArray([], null).items.length, 0);
 });

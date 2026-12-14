@@ -5,6 +5,8 @@
  * y notas de compras sin scripts de terceros ni stubs gtag zombis.
  */
 
+import { dispatchZeroCookieTelemetryEvent } from './telemetryEventContract.js';
+
 /**
  * Extrae el dominio de referencia limpio sin PII ni query strings.
  * @param {string} [referrerStr]
@@ -69,7 +71,7 @@ function enrichWhatsappHref(href, ctx = {}) {
  * @param {{ endpoint?: string, eventName?: string, pathname?: string, vertical?: string, navigatorRef?: any }} [opts]
  * @returns {boolean}
  */
-export function sendZeroCookieTelemetryBeacon(opts = {}) {
+function sendZeroCookieTelemetryBeacon(opts = {}) {
   const {
     endpoint = '/api/rfq',
     eventName = 'commerce_surface_view',
@@ -77,22 +79,12 @@ export function sendZeroCookieTelemetryBeacon(opts = {}) {
     vertical = '',
     navigatorRef = typeof navigator !== 'undefined' ? navigator : null,
   } = opts;
-  if (!navigatorRef || typeof navigatorRef.sendBeacon !== 'function') return false;
-  if (!String(endpoint || '').startsWith('/')) return false;
-  const cleanPath = String(pathname || '/').split('?')[0].split('#')[0] || '/';
-  const payload = JSON.stringify({
-    event_type: 'telemetry',
-    event_name: String(eventName || 'commerce_surface_view').slice(0, 64),
-    route_path: cleanPath.slice(0, 128),
-    vertical: String(vertical || '').slice(0, 32),
-    ts: Date.now(),
+  return dispatchZeroCookieTelemetryEvent(eventName, {
+    endpoint,
+    routePath: pathname,
+    vertical,
+    navigatorRef,
   });
-  try {
-    const body = typeof Blob !== 'undefined' ? new Blob([payload], { type: 'application/json' }) : payload;
-    return Boolean(navigatorRef.sendBeacon(endpoint, body));
-  } catch {
-    return false;
-  }
 }
 
 /**

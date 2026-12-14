@@ -12,6 +12,22 @@ function dataMetrologyFallback(d, met) {
   );
 }
 
+function hasVerifiedEngineeringSimulation(d = {}, m = {}) {
+  if (d.attachedEngineeringMemo || d.attached_engineering_memo || d.attached_engineering_memo_json) {
+    return true;
+  }
+  return Boolean(
+    m.flow_m3h !== undefined ||
+    d.flow_m3h !== undefined ||
+    m.slurry_sg !== undefined ||
+    d.slurry_sg !== undefined ||
+    d.hidraulica ||
+    d.durandFactorFL !== undefined ||
+    m.durand_fl !== undefined ||
+    d.fl !== undefined
+  );
+}
+
 function buildCanonicalEngineeringSnapshotImpl(d = {}) {
   const m = d.metrics || {};
   const tco = d.tco || {};
@@ -20,29 +36,45 @@ function buildCanonicalEngineeringSnapshotImpl(d = {}) {
   const kin = d.kinematics || {};
   const met = d.metrology || {};
   const gate = d.gate_eval || {};
+  const hasSim = hasVerifiedEngineeringSimulation(d, m);
+  const memoObj = d.attachedEngineeringMemo || d.attached_engineering_memo || null;
+  const memoJson = d.attached_engineering_memo_json
+    ? String(d.attached_engineering_memo_json)
+    : (memoObj ? JSON.stringify(memoObj) : '');
   const measures = (d.dim_outer_dia || d.dim_shaft_bore)
     ? `DE ~${d.dim_outer_dia || 'N/A'} mm | Barreno/Flecha ~${d.dim_shaft_bore || 'N/A'} mm`
     : (d.medidas || '');
-  const flowM3h = m.flow_m3h ?? d.flow_m3h ?? 180;
-  const solidsCw = m.solids_cw ?? d.solids_cw ?? 45;
-  const d80Um = m.d80_um ?? d.d80_um ?? 180;
-  const slurrySg = m.slurry_sg ?? d.slurry_sg ?? '1.40';
-  const solidsCv = d.cv ?? d.solidsVolumetricPercent ?? m.solids_cv ?? '23.3';
-  const critVel = m.critical_velocity_ms ?? d.critical_velocity_ms ?? '2.35';
-  const safeVel = d.v_rec ?? d.recommendedPipeVelocityMs ?? m.safe_velocity_ms ?? '2.82';
-  const durandFl = d.fl ?? d.durandFactorFL ?? m.durand_fl ?? '1.08';
-  const headRatio = m.head_ratio ?? d.headDeratingFactorHr ?? '0.88';
-  const effRatio = m.eff_ratio_er ?? m.eff_ratio_er ?? d.effDeratingFactorEr ?? '0.84';
-  const impellerLifeH = d.impeller_life_h ?? m.impeller_life_h ?? d.estimatedImpellerLifeHours ?? 1850;
-  const wearLifeRatio = d.wear_life_ratio ?? m.wear_life_ratio ?? d.wearLifeRatio ?? '3.8';
-  const altitudeMsnm = m.altitude_msnm ?? d.altitude_msnm ?? d.altitudeM ?? 2200;
-  const pAtmMca = d.p_atm_mca ?? m.p_atm_mca ?? d.pAtmHeadMca ?? Number(Math.max(5.0, 10.33 - (Number(altitudeMsnm) / 900)).toFixed(2));
-  const deltaNpshM = d.delta_npsh_m ?? m.delta_npsh_m ?? d.deltaNpshLossM ?? Number((10.33 - Number(pAtmMca)).toFixed(2));
-  const motorDeratingIec = d.motor_derating_iec ?? m.motor_derating_iec ?? d.motorDeratingFactor ?? (Number(altitudeMsnm) > 1000 ? Number(Math.max(0.70, 1.0 - ((Number(altitudeMsnm) - 1000) / 10000)).toFixed(3)) : 1.0);
-  const kMotorAlt = d.k_motor_alt ?? m.k_motor_alt ?? d.combinedMotorAltitudeMultiplier ?? Number((1.0 / Math.max(0.25, Number(effRatio) * Number(motorDeratingIec))).toFixed(3));
-  const recAlloy = m.recommended_alloy || d.recommended_alloy || 'High Chrome A05 (>650 HB)';
-  const hydraulicsStr = (m.flow_m3h !== undefined || m.slurry_sg !== undefined || d.hidraulica)
-    ? (d.hidraulica || `Q: ${flowM3h} m³/h | Cw: ${solidsCw}% (d80: ${d80Um} µm) | Sm: ${slurrySg} kg/L (${solidsCv}% Cv) | Vc: ${critVel} m/s | HR: ${headRatio} | ηr: ${effRatio} | Vida: ${impellerLifeH}h (${wearLifeRatio}x) | ${recAlloy}`)
+  const flowM3h = hasSim ? (m.flow_m3h ?? d.flow_m3h ?? null) : null;
+  const solidsCw = hasSim ? (m.solids_cw ?? d.solids_cw ?? null) : null;
+  const d80Um = hasSim ? (m.d80_um ?? d.d80_um ?? null) : null;
+  const slurrySg = hasSim ? (m.slurry_sg ?? d.slurry_sg ?? '') : '';
+  const solidsCv = hasSim ? (d.cv ?? d.solidsVolumetricPercent ?? m.solids_cv ?? '') : '';
+  const critVel = hasSim ? (m.critical_velocity_ms ?? d.critical_velocity_ms ?? '') : '';
+  const safeVel = hasSim ? (d.v_rec ?? d.recommendedPipeVelocityMs ?? m.safe_velocity_ms ?? '') : '';
+  const durandFl = hasSim ? (d.fl ?? d.durandFactorFL ?? m.durand_fl ?? '') : '';
+  const headRatio = hasSim ? (m.head_ratio ?? d.headDeratingFactorHr ?? '') : '';
+  const effRatio = hasSim ? (m.eff_ratio_er ?? d.effDeratingFactorEr ?? '') : '';
+  const impellerLifeH = hasSim ? (d.impeller_life_h ?? m.impeller_life_h ?? d.estimatedImpellerLifeHours ?? null) : null;
+  const wearLifeRatio = hasSim ? (d.wear_life_ratio ?? m.wear_life_ratio ?? d.wearLifeRatio ?? '') : '';
+  const rawAltitude = m.altitude_msnm ?? d.altitude_msnm ?? d.altitudeM ?? null;
+  const altitudeMsnm = (rawAltitude !== null && rawAltitude !== undefined && rawAltitude !== '') ? Number(rawAltitude) : null;
+  const pAtmMca = d.p_atm_mca ?? m.p_atm_mca ?? d.pAtmHeadMca ?? (altitudeMsnm !== null ? Number(Math.max(5.0, 10.33 - (altitudeMsnm / 900)).toFixed(2)) : '');
+  const deltaNpshM = d.delta_npsh_m ?? m.delta_npsh_m ?? d.deltaNpshLossM ?? (pAtmMca !== '' ? Number((10.33 - Number(pAtmMca)).toFixed(2)) : '');
+  const motorDeratingIec = d.motor_derating_iec ?? m.motor_derating_iec ?? d.motorDeratingFactor ?? (altitudeMsnm !== null ? (altitudeMsnm > 1000 ? Number(Math.max(0.70, 1.0 - ((altitudeMsnm - 1000) / 10000)).toFixed(3)) : 1.0) : '');
+  const kMotorAlt = d.k_motor_alt ?? m.k_motor_alt ?? d.combinedMotorAltitudeMultiplier ?? (effRatio !== '' && motorDeratingIec !== '' ? Number((1.0 / Math.max(0.25, Number(effRatio) * Number(motorDeratingIec))).toFixed(3)) : '');
+  const recAlloy = m.recommended_alloy || d.recommended_alloy || '';
+  const simSegments = [
+    flowM3h !== null ? `Q: ${flowM3h} m³/h` : '',
+    solidsCw !== null ? `Cw: ${solidsCw}%${d80Um !== null ? ` (d80: ${d80Um} µm)` : ''}` : '',
+    slurrySg !== '' ? `Sm: ${slurrySg} kg/L${solidsCv !== '' ? ` (${solidsCv}% Cv)` : ''}` : '',
+    critVel !== '' ? `Vc: ${critVel} m/s` : '',
+    headRatio !== '' ? `HR: ${headRatio}` : '',
+    effRatio !== '' ? `ηr: ${effRatio}` : '',
+    impellerLifeH !== null ? `Vida: ${impellerLifeH}h${wearLifeRatio !== '' ? ` (${wearLifeRatio}x)` : ''}` : '',
+    recAlloy,
+  ].filter(Boolean);
+  const hydraulicsStr = hasSim
+    ? (d.hidraulica || simSegments.join(' | '))
     : '';
   const tcoTons = tco.tco_tons_at_risk !== undefined ? tco.tco_tons_at_risk : m.tco_tons_at_risk;
   const tcoHrs = tco.tco_downtime_hrs !== undefined ? tco.tco_downtime_hrs : m.tco_downtime_hrs;
@@ -127,13 +159,16 @@ function buildCanonicalEngineeringSnapshotImpl(d = {}) {
     gy_err: met.relativeErrorSigma !== undefined ? Number(met.relativeErrorSigma) : (d.gy_err !== undefined ? Number(d.gy_err) : ''),
     rr_n: met.rosinRammlerSlopeN !== undefined ? Number(met.rosinRammlerSlopeN) : (d.rr_n !== undefined ? Number(d.rr_n) : ''),
     ret_p80: met.retainedPercentAtP80 !== undefined ? Number(met.retainedPercentAtP80) : (d.ret_p80 !== undefined ? Number(d.ret_p80) : ''),
-    eff_ratio_er: Number(effRatio),
-    impeller_life_h: Number(impellerLifeH),
-    wear_life_ratio: Number(wearLifeRatio),
-    p_atm_mca: Number(pAtmMca),
-    delta_npsh_m: Number(deltaNpshM),
-    motor_derating_iec: Number(motorDeratingIec),
-    k_motor_alt: Number(kMotorAlt),
+    eff_ratio_er: effRatio !== '' && effRatio !== null ? Number(effRatio) : '',
+    impeller_life_h: impellerLifeH !== null ? Number(impellerLifeH) : '',
+    wear_life_ratio: wearLifeRatio !== '' && wearLifeRatio !== null ? Number(wearLifeRatio) : '',
+    p_atm_mca: pAtmMca !== '' && pAtmMca !== null ? Number(pAtmMca) : '',
+    delta_npsh_m: deltaNpshM !== '' && deltaNpshM !== null ? Number(deltaNpshM) : '',
+    motor_derating_iec: motorDeratingIec !== '' && motorDeratingIec !== null ? Number(motorDeratingIec) : '',
+    k_motor_alt: kMotorAlt !== '' && kMotorAlt !== null ? Number(kMotorAlt) : '',
+    schema_version: 2,
+    physics_simulated: hasSim,
+    attached_engineering_memo_json: memoJson,
     gate_classification: String(gateClass),
     trust_boundary_id: String(trustBoundaryId),
     rho_f: d.rho_f ?? d.cyclone_circuit?.feedSg ?? '',
@@ -271,6 +306,9 @@ export function buildLeadWebhookPayload(d = {}, channelOrigin = 'web_quote_wizar
     mision: snap.mision,
     delivery_destination: snap.delivery_destination,
     canal: channelOrigin,
+    schema_version: snap.schema_version,
+    physics_simulated: snap.physics_simulated,
+    attached_engineering_memo_json: snap.attached_engineering_memo_json,
     website: honeypotVal
   };
 }

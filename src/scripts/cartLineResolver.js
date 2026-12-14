@@ -7,6 +7,12 @@
  * y resumen de masa/envío express para el carrito B2B de SMAT.
  */
 
+import {
+  COMMERCIAL_LINE_SCHEMA_VERSION,
+  resolveSizeConfirmationRequired,
+  validateEngineeringMemo,
+} from './commercialLineContract.js';
+
 /**
  * Umbrales logisticos calibrados (INV-SMAT-SCI-40, Kranenburg 2007 / NIOSH 1993):
  * <= 30 kg: Paqueteria Express; 30-150 kg: Tarima LTL; > 150 kg: Flete Dedicado con Grua.
@@ -211,7 +217,12 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
 
   const qtyRaw = Number(raw.qty ?? raw.quantity ?? 1);
   const qty = Number.isFinite(qtyRaw) ? Math.max(1, Math.min(999, Math.round(qtyRaw))) : 1;
-  const unitWeightKg = normalizeUnitWeightKg(raw.unitWeightKg ?? raw.weight_kg ?? raw.mass_kg);
+  const sizeConfirmationRequired = resolveSizeConfirmationRequired(raw, size);
+  const oemMatchedBlind = Boolean(raw.oemMatchedBlind);
+  const attachedEngineeringMemo = validateEngineeringMemo(raw.attachedEngineeringMemo ?? raw.engineeringMemo);
+  const unitWeightKg = sizeConfirmationRequired
+    ? null
+    : normalizeUnitWeightKg(raw.unitWeightKg ?? raw.weight_kg ?? raw.mass_kg);
   const stockRegime = String(raw.stockRegime || raw.stock_regime || 'cotizacion_directa').trim();
   const supplyRegime = normalizeSupplyRegime(raw.supplyRegime || stockRegime);
   const criticalityMode = String(raw.criticalityMode || '').toUpperCase() === 'STOCK_SS'
@@ -227,6 +238,7 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
     : 'single';
 
   return {
+    schemaVersion: COMMERCIAL_LINE_SCHEMA_VERSION,
     id: skuId,
     skuId,
     lineKey,
@@ -234,6 +246,9 @@ export function normalizeCartLineItem(raw = {}, resolveCanonicalId = null) {
     variantId,
     size,
     material,
+    sizeConfirmationRequired,
+    oemMatchedBlind,
+    attachedEngineeringMemo,
     nameEs: String(raw.nameEs || raw.name_es || `Familia ${skuId}`).trim(),
     nameEn: String(raw.nameEn || raw.name_en || `Family ${skuId}`).trim(),
     circuit: String(raw.circuit || 'bombeo').trim().toLowerCase(),
@@ -281,7 +296,8 @@ export function summarizeCartMassAndFreight(items = []) {
 
   for (const item of list) {
     const qty = Math.max(1, Math.min(999, Math.round(Number(item?.qty) || 1)));
-    const w = normalizeUnitWeightKg(item?.unitWeightKg ?? item?.weight_kg ?? item?.mass_kg);
+    const needsConfirm = Boolean(item?.sizeConfirmationRequired) && !String(item?.size || '').trim();
+    const w = needsConfirm ? null : normalizeUnitWeightKg(item?.unitWeightKg ?? item?.weight_kg ?? item?.mass_kg);
     if (w === null) {
       unknownCount += 1;
     } else {

@@ -24,7 +24,8 @@ import AcuseSheetIsland from '../components/islands/AcuseSheetIsland.astro';
 
 <style>
   @media print {
-    :global(#print-btn) {
+    :global(#print-btn),
+    :global(.no-print) {
       display: none !important;
     }
   }

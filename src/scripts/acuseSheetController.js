@@ -14,6 +14,7 @@ import {
   enrichTrayItemsPreservingMetadata as enrichTrayItemsHelper,
   formatAcuseTrayRowHtml,
   isNonPumpDomain as isNonPumpDomainHelper,
+  resolveAcuseVerifiedPhysicsState,
 } from './acuseProjectionHelpers.js';
 import {
   buildAcuseSapPlaintextBlock,
@@ -158,21 +159,24 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     }
 
     const isReorderOnly = urlParams.get('reorder') === '1' && Array.isArray(trayState.items) && trayState.items.length > 0;
-    const hasPumpItem = Array.isArray(trayState.items) && trayState.items.some(
-      (it) => !isNonPumpDomain(it.circuit, it.id, it.skuId)
-    );
     const leadItem = Array.isArray(trayState.items) && trayState.items.length > 0 ? trayState.items[0] : null;
     const activeCircuit = urlParams.get('circuito') || cached.circuito || wbV2.circuit || engCtx.activeCircuit || '';
     const codigo = urlParams.get('codigo') || cached.codigo_smat || wbV2.equipCode || (leadItem ? leadItem.id : '');
-    const isNonPumpRequisition = isNonPumpDomain(activeCircuit, urlParams.get('sku') || '', codigo) && !hasPumpItem;
-    const showPumpTechRows = hasPumpItem || Boolean(urlParams.get('hidraulica') || urlParams.get('metrologia') || wbV2.durandFactorFL);
-    ['row-field-hydraulics', 'row-field-material-drive', 'row-field-clearance-kinematics', 'row-field-metrology'].forEach((rowId) => {
-      const tr = document.getElementById(rowId);
-      if (!tr) return;
-      const shouldShow = showPumpTechRows && (!isNonPumpRequisition || rowId === 'row-field-metrology');
-      tr.classList.toggle('hidden', !shouldShow);
-      if (shouldShow) tr.removeAttribute('hidden');
-      else tr.setAttribute('hidden', '');
+    const isNonPumpRequisition = isNonPumpDomain(activeCircuit, urlParams.get('sku') || '', codigo);
+    const verifiedPhysics = resolveAcuseVerifiedPhysicsState({
+      items: trayState.items || [],
+      hidraulicaParam: urlParams.get('hidraulica') || cached.memoria_hidraulica_durand || '',
+      durandFlParam: urlParams.get('fl') || wbV2.durandFactorFL || '',
+      driveParam: urlParams.get('transmision') || urlParams.get('arreglo') || cached.arreglo_transmision || '',
+      clearanceParam: urlParams.get('claro_mm') || cached.claro_axial_mm || '',
+      u2Param: urlParams.get('u2_ms') || cached.velocidad_periferica_u2_ms || '',
+      l10hParam: urlParams.get('l10h') || cached.vida_rodamiento_l10h || '',
+      metrologiaParam: urlParams.get('metrologia') || cached.memoria_metrologica || '',
+      rhopParam: urlParams.get('rhop') || cached.densidad_mineral_rhop || '',
+      rhoFParam: urlParams.get('rho_f') || '',
+      rhoUParam: urlParams.get('rho_u') || '',
+      rsPctParam: urlParams.get('rs_pct') || '',
+      hasExplicitContextMemo: Boolean(engCtx.attachedEngineeringMemo),
     });
 
     const sessionNow = loadRfqSession();
@@ -207,6 +211,18 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       return;
     }
 
+    ['row-field-hydraulics', 'row-field-material-drive', 'row-field-clearance-kinematics', 'row-field-metrology'].forEach((rowId) => {
+      const tr = document.getElementById(rowId);
+      if (!tr) return;
+      const shouldShow =
+        rowId === 'row-field-hydraulics' ||
+        (verifiedPhysics.hasVerifiedHydraulics && !isNonPumpRequisition && (rowId === 'row-field-material-drive' || rowId === 'row-field-clearance-kinematics')) ||
+        (verifiedPhysics.hasVerifiedMetrology && rowId === 'row-field-metrology');
+      tr.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) tr.removeAttribute('hidden');
+      else tr.setAttribute('hidden', '');
+    });
+
     const defaultRoleTitle = leadItem
       ? (isEn ? leadItem.nameEn : leadItem.nameEs)
       : (isEmptyRequisition
@@ -225,31 +241,35 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const refCliente = urlParams.get('ref_cliente') || cached.referencia_cliente || wbV2.clientRef || (isEn ? 'No internal reference declared' : 'Sin referencia interna declarada');
     const medidas = urlParams.get('medidas') || cached.medidas_flexometro || (isEn ? '1:1 dimensional verification at Durango Warehouse' : 'Verificación dimensional 1:1 en Almacén Durango');
     const perfilPulpa = urlParams.get('perfil_pulpa') || cached.perfil_pulpa_mina || '';
-    const phVal = urlParams.get('ph') || cached.pulp_ph || wbV2.pulpPh || '7.5';
+    const phVal = urlParams.get('ph') || cached.pulp_ph || wbV2.pulpPh || '';
     const flVal = urlParams.get('fl') || cached.durand_fl || wbV2.durandFactorFL || '';
     const cvVal = urlParams.get('cv') || cached.solids_cv_pct || wbV2.solidsVolumetricPercent || '';
     const vRecVal = urlParams.get('v_rec') || cached.recommended_velocity_ms || wbV2.recommendedPipeVelocityMs || '';
-    const erVal = urlParams.get('eff_ratio_er') || cached.eff_ratio_er || wbV2.eff_ratio_er || '0.88';
-    const impLifeVal = urlParams.get('impeller_life_h') || cached.impeller_life_h || wbV2.impeller_life_h || '2800';
-    const wearRatioVal = urlParams.get('wear_life_ratio') || cached.wear_life_ratio || wbV2.wear_life_ratio || '3.8';
-    const pAtmMcaVal = urlParams.get('p_atm_mca') || cached.p_atm_mca || wbV2.p_atm_mca || '7.98';
-    const deltaNpshVal = urlParams.get('delta_npsh_m') || cached.delta_npsh_m || wbV2.delta_npsh_m || '2.35';
-    const motorDeratingVal = urlParams.get('motor_derating_iec') || cached.motor_derating_iec || wbV2.motor_derating_iec || '0.920';
-    const kMotorAltVal = urlParams.get('k_motor_alt') || cached.k_motor_alt || wbV2.k_motor_alt || '1.24';
-    const pipeVelLossVal = urlParams.get('pipe_vel_loss_pct') || cached.pipe_vel_loss_pct || wbV2.pipe_vel_loss_pct || '0.3';
+    const erVal = urlParams.get('eff_ratio_er') || cached.eff_ratio_er || wbV2.eff_ratio_er || '';
+    const impLifeVal = urlParams.get('impeller_life_h') || cached.impeller_life_h || wbV2.impeller_life_h || '';
+    const wearRatioVal = urlParams.get('wear_life_ratio') || cached.wear_life_ratio || wbV2.wear_life_ratio || '';
+    const pAtmMcaVal = urlParams.get('p_atm_mca') || cached.p_atm_mca || wbV2.p_atm_mca || '';
+    const deltaNpshVal = urlParams.get('delta_npsh_m') || cached.delta_npsh_m || wbV2.delta_npsh_m || '';
+    const motorDeratingVal = urlParams.get('motor_derating_iec') || cached.motor_derating_iec || wbV2.motor_derating_iec || '';
+    const kMotorAltVal = urlParams.get('k_motor_alt') || cached.k_motor_alt || wbV2.k_motor_alt || '';
+    const pipeVelLossVal = urlParams.get('pipe_vel_loss_pct') || cached.pipe_vel_loss_pct || wbV2.pipe_vel_loss_pct || '';
     const gateClassVal = isEmptyRequisition ? 'DRAFT' : (urlParams.get('gate_classification') || cached.gate_classification || wbV2.gate_classification || 'STANDARD_PROJECT');
-    const hidraulicaBase = urlParams.get('hidraulica') || cached.memoria_hidraulica_durand || (isEn ? 'Hydraulic calculation subject to plant flow rate and % solids confirmation.' : 'Cálculo hidráulico sujeto a confirmación de flujo y % de sólidos en planta.');
-    const hidraulicaExtras = [
-      `pH = ${phVal}`,
+    const hidraulicaBase = verifiedPhysics.hasVerifiedHydraulics
+      ? (urlParams.get('hidraulica') || cached.memoria_hidraulica_durand || (isEn ? 'Verified hydraulic memo attached.' : 'Memoria hidráulica verificada adjunta.'))
+      : (isEn ? 'No hydraulic calculation attached — direct replacement quote.' : 'Sin memoria hidráulica adjunta — cotización por reposición directa.');
+    const hidraulicaExtras = verifiedPhysics.hasVerifiedHydraulics ? [
+      phVal ? `pH = ${phVal}` : '',
       flVal ? `F_L = ${flVal}` : '',
       cvVal ? `C_v = ${cvVal}%` : '',
       vRecVal ? `v_rec = ${vRecVal} m/s` : '',
-      `η_r = ${erVal}`,
-      `${isEn ? 'Impeller Life' : 'Vida Impulsor'} = ${impLifeVal} h (${wearRatioVal}x)`,
-      `P_atm = ${pAtmMcaVal} mca (ΔNPSH = -${deltaNpshVal} m)`,
-      `f_IEC = ${motorDeratingVal} (K_motor,alt = ${kMotorAltVal}x)`
-    ].filter(Boolean).join(' | ');
-    const hidraulica = hidraulicaBase.includes('K_motor,alt') ? hidraulicaBase : `${hidraulicaBase} (${hidraulicaExtras})`;
+      erVal ? `η_r = ${erVal}` : '',
+      impLifeVal ? `${isEn ? 'Impeller Life' : 'Vida Impulsor'} = ${impLifeVal} h${wearRatioVal ? ` (${wearRatioVal}x)` : ''}` : '',
+      pAtmMcaVal ? `P_atm = ${pAtmMcaVal} mca${deltaNpshVal ? ` (ΔNPSH = -${deltaNpshVal} m)` : ''}` : '',
+      motorDeratingVal ? `f_IEC = ${motorDeratingVal}${kMotorAltVal ? ` (K_motor,alt = ${kMotorAltVal}x)` : ''}` : ''
+    ].filter(Boolean).join(' | ') : '';
+    const hidraulica = (!verifiedPhysics.hasVerifiedHydraulics || !hidraulicaExtras || hidraulicaBase.includes('K_motor,alt'))
+      ? hidraulicaBase
+      : `${hidraulicaBase} (${hidraulicaExtras})`;
     const tco = urlParams.get('tco') || cached.proyeccion_tco || '';
     const notasEspeciales = urlParams.get('notas_especiales') || cached.custom_notes || wbV2.custom_notes || '';
     const detallesBase = urlParams.get('detalles') || urlParams.get('specs') || cached.especificacion_tecnica || cached.details || wbV2.notes || wbV2.details || (isEn ? 'Technical requisition subject to Durango yard dimensional inspection.' : 'Requisición técnica sujeta a validación dimensional de patio Durango.');
@@ -257,22 +277,22 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const rawDestino = urlParams.get('destino') || cached.modalidad_logistica || wbV2.destination || sessionNow.contact?.destination || 'warehouse_durango_pickup';
     const destino = formatLogisticsDestinationHuman(rawDestino, isEn ? 'en' : 'es');
     const urgencia = acuseVm.urgencia;
-    const material = urlParams.get('material') || cached.material_bombeo || wbV2.pump_material || wbV2.selectedMaterial || (leadItem ? leadItem.material : (isEmptyRequisition ? '' : 'alto_cromo_cr27'));
-    const transmision = urlParams.get('transmision') || urlParams.get('arreglo') || cached.arreglo_transmision || wbV2.drive_arrangement || wbV2.driveArrangement || 'ZVZ';
-    const estacion = urlParams.get('estacion') || cached.estacion_armado || wbV2.stationCode || 'S4';
-    const sealBranch = urlParams.get('seal_branch') || cached.rama_sellado || wbV2.seal_branch || wbV2.sealBranch || 'expeller_dry';
+    const material = urlParams.get('material') || cached.material_bombeo || wbV2.pump_material || wbV2.selectedMaterial || (leadItem ? leadItem.material : '');
+    const transmision = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('transmision') || urlParams.get('arreglo') || cached.arreglo_transmision || wbV2.drive_arrangement || wbV2.driveArrangement || '') : '';
+    const estacion = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('estacion') || cached.estacion_armado || wbV2.stationCode || '') : '';
+    const sealBranch = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('seal_branch') || cached.rama_sellado || wbV2.seal_branch || wbV2.sealBranch || '') : '';
     const pesoKg = urlParams.get('peso_kg') || cached.peso_pieza_kg || wbV2.partMassKg || wbV2.weight_kg || (leadItem?.unitWeightKg != null ? String(leadItem.unitWeightKg) : '');
-    const claroMm = urlParams.get('claro_mm') || cached.claro_axial_mm || wbV2.clearance_mm || wbV2.clearanceMm || '0.75';
-    const b2Mm = urlParams.get('b2_mm') || cached.ancho_impulsor_b2_mm || wbV2.b2_mm || wbV2.impellerExitWidthMm || '48';
-    const capCKn = urlParams.get('cap_c_kn') || cached.capacidad_rodamiento_c_kn || wbV2.cap_c_kn || wbV2.dynamicCapacityCkN || '185';
+    const claroMm = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('claro_mm') || cached.claro_axial_mm || wbV2.clearance_mm || wbV2.clearanceMm || '') : '';
+    const b2Mm = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('b2_mm') || cached.ancho_impulsor_b2_mm || wbV2.b2_mm || wbV2.impellerExitWidthMm || '') : '';
+    const capCKn = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('cap_c_kn') || cached.capacidad_rodamiento_c_kn || wbV2.cap_c_kn || wbV2.dynamicCapacityCkN || '') : '';
     const trustBoundaryId = urlParams.get('trust_boundary_id') || cached.trust_boundary_id || wbV2.trust_boundary_id || 'NONE';
-    const deltaEtaV = urlParams.get('delta_eta_v') || cached.perdida_eficiencia_vol_pct || wbV2.volumetricEfficiencyDropPct || '0.3';
-    const u2Ms = urlParams.get('u2_ms') || cached.velocidad_periferica_u2_ms || wbV2.tipSpeedU2Ms || '22.4';
-    const n2Rpm = urlParams.get('n2_rpm') || cached.n2_rpm || (wbV2.kinematics && wbV2.kinematics.pumpRpm) || '1149';
-    const frKn = urlParams.get('fr_kn') || cached.fr_kn || (wbV2.kinematics && wbV2.kinematics.beltRadialLoadKn) || '5.20';
-    const floodImm = urlParams.get('inmunidad_sumidero') || cached.inmunidad_sumidero || (wbV2.kinematics && wbV2.kinematics.sumpFloodImmunity) || 'HIGH';
+    const deltaEtaV = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('delta_eta_v') || cached.perdida_eficiencia_vol_pct || wbV2.volumetricEfficiencyDropPct || '') : '';
+    const u2Ms = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('u2_ms') || cached.velocidad_periferica_u2_ms || wbV2.tipSpeedU2Ms || '') : '';
+    const n2Rpm = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('n2_rpm') || cached.n2_rpm || (wbV2.kinematics && wbV2.kinematics.pumpRpm) || '') : '';
+    const frKn = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('fr_kn') || cached.fr_kn || (wbV2.kinematics && wbV2.kinematics.beltRadialLoadKn) || '') : '';
+    const floodImm = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('inmunidad_sumidero') || cached.inmunidad_sumidero || (wbV2.kinematics && wbV2.kinematics.sumpFloodImmunity) || '') : '';
     const structReason = urlParams.get('razon_estructural') || cached.razon_estructural || (wbV2.clearance_eval && (isEn ? wbV2.clearance_eval.structuralReasonEn : wbV2.clearance_eval.structuralReasonEs)) || '';
-    const l10h = urlParams.get('l10h') || cached.vida_rodamiento_l10h || wbV2.l10hHours || '38500';
+    const l10h = verifiedPhysics.hasVerifiedHydraulics ? (urlParams.get('l10h') || cached.vida_rodamiento_l10h || wbV2.l10hHours || '') : '';
     const rhopVal = urlParams.get('rhop') || cached.densidad_mineral_rhop || wbV2.oreDensitySg || '';
     const libUmVal = urlParams.get('lib_um') || wbV2.lib_um || '';
     const gradeVal = urlParams.get('grade') || wbV2.grade || '';
@@ -472,9 +492,11 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     );
     setText(
       'field-clearance-kinematics',
-      isEn
-        ? `Axial Clearance δ = ${claroMm} mm (b₂ = ${b2Mm} mm, Δη_v = -${deltaEtaV}%, Δv_pipe = -${pipeVelLossVal}%) • n₂ = ${n2Rpm} RPM • u₂ = ${u2Ms} m/s • F_r = ${frKn} kN • C = ${capCKn} kN (ISO 281 Life L₁₀ₕ = ${Number(l10h).toLocaleString('en-US')} h)${structReason ? ' • ' + structReason : ''}`
-        : `Claro Axial δ = ${claroMm} mm (b₂ = ${b2Mm} mm, Δη_v = -${deltaEtaV}%, Δv_pipe = -${pipeVelLossVal}%) • n₂ = ${n2Rpm} RPM • u₂ = ${u2Ms} m/s • F_r = ${frKn} kN • C = ${capCKn} kN (Vida ISO 281 L₁₀ₕ = ${Number(l10h).toLocaleString('es-MX')} h)${structReason ? ' • ' + structReason : ''}`
+      verifiedPhysics.hasVerifiedHydraulics
+        ? (isEn
+          ? `Axial Clearance δ = ${claroMm || '—'} mm (b₂ = ${b2Mm || '—'} mm, Δη_v = -${deltaEtaV || '0'}%, Δv_pipe = -${pipeVelLossVal || '0'}%) • n₂ = ${n2Rpm || '—'} RPM • u₂ = ${u2Ms || '—'} m/s • F_r = ${frKn || '—'} kN • C = ${capCKn || '—'} kN${l10h ? ` (ISO 281 Life L₁₀ₕ = ${Number(l10h).toLocaleString('en-US')} h)` : ''}${structReason ? ' • ' + structReason : ''}`
+          : `Claro Axial δ = ${claroMm || '—'} mm (b₂ = ${b2Mm || '—'} mm, Δη_v = -${deltaEtaV || '0'}%, Δv_pipe = -${pipeVelLossVal || '0'}%) • n₂ = ${n2Rpm || '—'} RPM • u₂ = ${u2Ms || '—'} m/s • F_r = ${frKn || '—'} kN • C = ${capCKn || '—'} kN${l10h ? ` (Vida ISO 281 L₁₀ₕ = ${Number(l10h).toLocaleString('es-MX')} h)` : ''}${structReason ? ' • ' + structReason : ''}`)
+        : ''
     );
     setText('field-metrology', metrologia);
     setText('field-tco', fullTcoAndProfile);

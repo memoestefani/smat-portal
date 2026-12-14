@@ -10,7 +10,7 @@
 
 import {
   buildAcuseSapTsvExport,
-  buildAcuseVendorPassportJson,
+  buildSmatVendorPassportPayload,
 } from './requisitionFormatters.js';
 import {
   bindVendorPassportDownloadButtons,

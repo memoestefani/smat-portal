@@ -17,7 +17,7 @@ export const MINING_UNITS_COUNT = MINING_GROUPS_CATALOG.reduce(
   0
 );
 
-export function findMiningGroupById(groupId = '') {
+function findMiningGroupById(groupId = '') {
   const id = String(groupId || '').trim().toLowerCase();
   if (!id) return null;
   return MINING_GROUPS_CATALOG.find((g) => String(g.id || '').toLowerCase() === id) || null;

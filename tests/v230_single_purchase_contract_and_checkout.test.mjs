@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 
 import { CHECKOUT_LANES, EXPRESS_FREIGHT_LIMIT_KG, buildLineKey, normalizeCheckoutLane, normalizeUnitWeightKg } from '../src/scripts/cartLineResolver.js';
 import { renderCartLineItems } from '../src/scripts/cartLineItemsRenderer.js';
+import * as requisitionFormatters from '../src/scripts/requisitionFormatters.js';
+import { buildSmatVendorVcardString } from '../src/scripts/vendorPassportAndTradeInController.js';
 import {
   buildAcuseSapAndTsvLines,
   enrichTrayItemsPreservingMetadata,
@@ -204,4 +206,33 @@ test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Z
   };
   for (const dir of scanDirs) walk(dir);
   assert.deepEqual(badFiles, [], `Debris residual prohibido encontrado en src/: ${badFiles.join(', ')}`);
+
+  // SLICE-MA99-A09/A10: 005M default neutro compra nueva + cero checkbox duplicado en tray + etiquetas ciegas/confirmar
+  const buyBoxNeutral = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductBuyBox.astro'), 'utf8');
+  assert.ok(buyBoxNeutral.includes('<option value="new" selected>'), '005M debe iniciar en Compra nueva directa por defecto');
+  assert.ok(buyBoxNeutral.includes("showTradeIn ? 'new' : 'none'"), 'CTA inicial de BuyBox debe emitir new por defecto');
+  const qtClean = fs.readFileSync(path.join(SITE_ROOT, 'src/components/QuickOrderTray.astro'), 'utf8');
+  assert.equal(qtClean.includes('smat-qtray-core-tradein'), false, 'QuickOrderTray no debe duplicar checkbox Core Trade-In');
+
+  const lineList = { innerHTML: '', querySelectorAll() { return []; } };
+  renderCartLineItems(lineList, [{
+    id: 'SMAT-PUMP-IMP-AH',
+    skuId: 'SMAT-PUMP-IMP-AH',
+    qty: 2,
+    size: '',
+    sizeConfirmationRequired: true,
+    oemMatchedBlind: true,
+    unitWeightKg: null,
+  }], { lang: 'es', mode: 'drawer' });
+  assert.ok(lineList.innerHTML.includes('Medida: Por confirmar'));
+  assert.ok(lineList.innerHTML.includes('Equivalente verificado'));
+
+  // SLICE-MA99-B07..B10: vCard 3.0 único sin VERSION:4.0 ni buildAcuseVendorPassportJson huérfano, SLA real
+  const vcfStr = buildSmatVendorVcardString({ lang: 'es' });
+  assert.ok(vcfStr.includes('BEGIN:VCARD\r\nVERSION:3.0'), 'vCard unificado debe emitir VERSION:3.0');
+  assert.equal(vcfStr.includes('VERSION:4.0'), false, 'Sin generador divergente VERSION:4.0');
+  assert.equal(typeof requisitionFormatters.buildAcuseVendorPassportJson, 'undefined', 'ERG-SMAT-007 cerrado');
+  assert.ok(fs.readFileSync(path.join(SITE_ROOT, 'src/components/islands/AcuseSheetIsland.astro'), 'utf8').includes('btn-download-vendor-json'));
+  const cosSrcB10 = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CheckoutOrderSummary.astro'), 'utf8');
+  assert.ok(buyBoxNeutral.includes('SUPPLY_REGIME_LABELS') && cosSrcB10.includes('SUPPLY_REGIME_LABELS'));
 });

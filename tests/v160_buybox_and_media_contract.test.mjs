@@ -76,6 +76,7 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
     assert.equal(pumpRec.series, '6x4');
     assert.ok(['A05', 'R55', 'A49'].includes(pumpRec.material));
     assert.ok(pumpRec.summary.includes('HR ') && pumpRec.summary.includes('ηr '), 'V29-A12: Calculador de bombeo debe mostrar HR y ηr en resumen');
+    assert.ok(pumpRec.engineeringMemo && pumpRec.engineeringMemo.engineId === 'pumpAssemblyAndDriveEngine', 'SLICE-MA99-B04: Calculadora retorna EngineeringMemoSchema v1');
     const filtAsync = await evaluatePdpDomainCalculationAsync({ vertical: 'filtracion', pressureBar: 14, pH: 3.2, availableMaterials: ['PP', 'PVDF'] });
     assert.equal(filtAsync.material, 'PP');
     assert.notEqual(filtAsync.material, 'A49', 'Filtración con pH ácido nunca debe recomendar hierro blanco A49');

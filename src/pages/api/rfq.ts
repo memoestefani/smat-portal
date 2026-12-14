@@ -25,6 +25,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     method: request.method,
     body,
     env: runtimeEnv,
+    requestUrl: request.url,
   });
 
   return new Response(JSON.stringify(result.payload), {

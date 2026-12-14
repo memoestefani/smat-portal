@@ -18,6 +18,7 @@ import {
   normalizeUnitWeightKg,
   summarizeCartMassAndFreight,
 } from './cartLineResolver.js';
+import { validateEngineeringMemo } from './commercialLineContract.js';
 
 /**
  * Normaliza un arreglo o bloque multilínea de códigos/partidas privadas Excel/SAP.
@@ -103,15 +104,27 @@ export function mergeMassMonotonic(prev = {}, incoming = {}) {
     incoming?.bundleMode === 'lot_554' || prev?.bundleMode === 'lot_554'
       ? 'lot_554'
       : 'single';
+  const resolvedSize = String(incoming?.size || prev?.size || '').trim();
+  const sizeConfirmationRequired = resolvedSize
+    ? false
+    : Boolean(incoming?.sizeConfirmationRequired || prev?.sizeConfirmationRequired);
+  const oemMatchedBlind = Boolean(incoming?.oemMatchedBlind || prev?.oemMatchedBlind);
+  const attachedEngineeringMemo =
+    validateEngineeringMemo(incoming?.attachedEngineeringMemo ?? incoming?.engineeringMemo) ||
+    validateEngineeringMemo(prev?.attachedEngineeringMemo ?? prev?.engineeringMemo) ||
+    null;
   const normalized = normalizeCartLineItem({
     ...prev,
     ...incoming,
-    size: String(incoming?.size || prev?.size || '').trim(),
+    size: resolvedSize,
     material: String(incoming?.material || prev?.material || 'STD').trim() || 'STD',
     variantId: String(incoming?.variantId || prev?.variantId || '').trim(),
+    sizeConfirmationRequired,
+    oemMatchedBlind,
+    attachedEngineeringMemo,
     tradeInMode,
     bundleMode,
-    unitWeightKg: mergedWeight,
+    unitWeightKg: sizeConfirmationRequired ? null : mergedWeight,
     qty: Math.min(999, prevQty + incQty),
   }) || incoming;
   const source = incoming?.source === 'private_list' || prev?.source === 'private_list'

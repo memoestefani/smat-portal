@@ -296,3 +296,14 @@ El sitio web de **SMAT Minerals (`smatminerals.com`)** está concebido como una 
   - `src/components/ProductExtendedSpecsSection.astro` + `ProductDetailIsland.astro`: soporte extensible below-the-fold (`extended_specs_table`, `subcomponents_list`, `operating_limits`, `mounting_notes`, `compatible_oems_summary`).
   - `src/scripts/acuseActionBarBinder.js` + `AcuseSheetIsland.astro` + `QuoteWizard.astro` + `QuotePrivateListPanel.astro`: flujo Excel/SAP aditivo sin `[data-private-hide="1"]` sobre `#qw-cart-items-host`, barra móvil sticky `< 960 px` en `CheckoutOrderSummary.astro`, y acuse con 2 acciones primarias (PDF A4 + WhatsApp con folio).
 - **Verticales Adaptativas $N_{\text{area}}$, Satélites y Telemetría Zero-Cookie `/api/rfq`:** `VerticalStorefrontSection.astro` con conteo dinámico real y 0 enlaces circulares; `/flotacion/` ($N=1$) sin foto/botones competidores; puentes directos a SKU/WhatsApp/?distrito= en `/guias/[slug]/`, `/cobertura/`, `/nosotros/`, `/en/about/` y `/contacto/`; lista cerrada de 5 eventos cero-PII en `rfqEdgeRelayCore.js` (`pdp_add`, `list_attach`, `rfq_submit_ok`, `whatsapp_click`, `unmatched_oem_query`).
+
+---
+
+## Arquitectura `V33 (MA99)` — Flujo Purchase-First, *Verified Engineering Memo* Opt-In y Telemetría/Seguridad Endurecida (`SLICE-MA99-A01..A16` + `B01..B17`)
+
+- **Contratos Puros Compartidos (`commercialLineContract.js` + `telemetryEventContract.js` + `src/server/rfqEdgeHelpers.js`):**
+  - `CommercialCartLine v2` unifica partidas de carrito, `EngineeringMemoSchema v1` adjunto explícitamente al calcular en PDP o verticales (`data-sku-engineering-memo` -> `attachedEngineeringMemo`), fusión monótona `mergeCartLineItemsMonotonic` en `bomPasteParser.js` y confirmación inline de talla antes de enviar configurables sin talla (`sizeConfirmationRequired`).
+  - `telemetryEventContract.js` fija 6 eventos cerrados sin PII con persistencia KV 180 días en `rfqEdgeRelayCore.js`, mientras `rfq.ts` exige firma HMAC fail-closed (`503 hmac_secret_unconfigured`) en producción.
+  - `src/server/rfqEdgeHelpers.js` segrega helpers de servidor y pruebas (`signLeadPayloadHmacSha256`, `validateRfqSubmissionBody`, `OUTBOX_TRANSITIONS`, `normalizeOutboxStatus`, `findMiningGroupById`, `sendZeroCookieTelemetryBeacon`) eliminando exports muertos en módulos cliente.
+- **UX Purchase-First Sin Fricción ni Valores Inventados (`sw.js v30`, `/catalogo/?vertical=`, `/cotizar/`, `/acuse/`):**
+  - Eliminación de autocompletado físico ciego (`180`/`2200`/`6x4`), altitud de unidad minera opt-in (`#qw-mining-unit-confirm-wrap`), `005M` en compra nueva neutra por defecto, barra de envío sticky `#cos-sticky-actions` fuera de `<aside>`, filtros de catálogo compactos en un solo renglón + drawer móvil y `vCard 3.0` + `.json` unificados en `/acuse/` (`.no-print`).

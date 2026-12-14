@@ -7,7 +7,43 @@
  * `mechanicalAndSeparationEngine.js` constrained by `INV-SMAT-SCI-02..53`.
  */
 
+import { validateEngineeringMemo } from './commercialLineContract.js';
+
+const DOMAIN_ENGINE_ROUTING = Object.freeze({
+  bombeo: { engineId: 'pumpAssemblyAndDriveEngine', module: './slurryEngine.js' },
+  filtracion: { engineId: 'filterPressDeWatering', module: './mechanicalAndSeparationEngine.js' },
+  flotacion: { engineId: 'flotationHydrodynamics', module: './mechanicalAndSeparationEngine.js' },
+  clasificacion: { engineId: 'hydrocyclonePlittCutPoint', module: './mechanicalAndSeparationEngine.js' },
+  control: { engineId: 'astmSieveMetrology', module: './tribologyAndCompatibilityEngine.js' },
+});
+
 const VALID_PIPE_SERIES = Object.freeze(['1.5x1', '2x1.5', '3x2', '4x3', '6x4', '8x6', '10x8', '12x10', '14x12']);
+
+/**
+ * Selecciona la serie de tubería por velocidad física real desde PIPE_SERIES_DIAMETER_MM (sin heurísticas aisladas).
+ * @param {number} flowM3H
+ * @param {Record<string, number>} pipeSeriesDiaMm
+ * @param {string[]} availableSizes
+ * @param {string} fallback
+ */
+function resolvePipeSeriesFromPhysics(flowM3H, pipeSeriesDiaMm, availableSizes, fallback) {
+  const candidates = (availableSizes.length ? availableSizes : [...VALID_PIPE_SERIES])
+    .filter((sz) => pipeSeriesDiaMm[sz] !== undefined);
+  if (!candidates.length) return fallback;
+  const qM3s = flowM3H / 3600;
+  let best = candidates[0];
+  let bestDelta = Infinity;
+  for (const sz of candidates) {
+    const dM = pipeSeriesDiaMm[sz] / 1000;
+    const vMs = qM3s / (Math.PI * Math.pow(dM / 2, 2));
+    const delta = Math.abs(vMs - 2.8);
+    if (vMs >= 1.5 && vMs <= 4.5 && delta < bestDelta) {
+      bestDelta = delta;
+      best = sz;
+    }
+  }
+  return best;
+}
 
 /**
  * Selects closest catalog series option available for the current SKU.
@@ -79,6 +115,12 @@ export async function evaluatePdpDomainCalculationAsync({
     return {
       series: recSize,
       material: recMat,
+      engineeringMemo: validateEngineeringMemo({
+        domain: 'filtracion',
+        engineId: DOMAIN_ENGINE_ROUTING.filtracion.engineId,
+        physicsSimulated: true,
+        summary: { pressureBar: safePress, ph: safePh, cyclesPerDay: pressRes.cyclesPerDay },
+      }),
       summary: isEn
         ? `Filter press (${safePress} bar, pH ${safePh}): ${recMat} plate/cloth · ~${pressRes.cyclesPerDay} cycles/day, ${pressRes.cakeMoistureTargetPct}% moisture.`
         : `Prensa (${safePress} bar, pH ${safePh}): ${recMat} · ~${pressRes.cyclesPerDay} ciclos/día, humedad ${pressRes.cakeMoistureTargetPct}%.`,
@@ -97,6 +139,12 @@ export async function evaluatePdpDomainCalculationAsync({
     return {
       series: recSize,
       material: recMat,
+      engineeringMemo: validateEngineeringMemo({
+        domain: 'flotacion',
+        engineId: DOMAIN_ENGINE_ROUTING.flotacion.engineId,
+        physicsSimulated: true,
+        summary: { flowM3H: safeFlow, d80Um: safeD80, nJsRpm: flotRes.zwieteringNjsRpm },
+      }),
       summary: isEn
         ? `Flotation (${safeFlow} m³/h, d80 ${safeD80} µm): ${recMat} wear elastomer · N_js ${flotRes.zwieteringNjsRpm} RPM, Sb ${flotRes.sbInverseSeconds} s⁻¹.`
         : `Flotación (${safeFlow} m³/h, d80 ${safeD80} µm): elastómero ${recMat} · N_js ${flotRes.zwieteringNjsRpm} RPM, Sb ${flotRes.sbInverseSeconds} s⁻¹.`,
@@ -115,6 +163,12 @@ export async function evaluatePdpDomainCalculationAsync({
     return {
       series: recSize,
       material: recMat,
+      engineeringMemo: validateEngineeringMemo({
+        domain: 'clasificacion',
+        engineId: DOMAIN_ENGINE_ROUTING.clasificacion.engineId,
+        physicsSimulated: true,
+        summary: { d80Um: safeD80, d50cUm: cycRes.cutPointD50cUm, sg: safeSg },
+      }),
       summary: isEn
         ? `Classification (d80 ${safeD80} µm, ${safeCw}% Cw, SG ${safeSg}): ${recMat} compound · d50c ~${cycRes.cutPointD50cUm} µm, α=${cycRes.sharpnessAlpha}.`
         : `Clasificación (${safeD80} µm, ${safeCw}% Cw, SG ${safeSg}): compuesto ${recMat} · corte d50c ~${cycRes.cutPointD50cUm} µm, α=${cycRes.sharpnessAlpha}.`,
@@ -130,17 +184,23 @@ export async function evaluatePdpDomainCalculationAsync({
     return {
       series: recSize,
       material: recMat,
+      engineeringMemo: validateEngineeringMemo({
+        domain: 'control',
+        engineId: DOMAIN_ENGINE_ROUTING.control.engineId,
+        physicsSimulated: true,
+        summary: { d80Um: safeD80, cwPct: safeCw },
+      }),
       summary: isEn
         ? `Process metrology (${safeD80} µm, ${safeCw}% Cw): ${recMat}${meshNote}.`
         : `Metrología (${safeD80} µm, ${safeCw}% Cw): especificación ${recMat}${meshNote}.`,
     };
   }
 
-  const [{ calculateSlurryMetrics }, { selectOptimalMaterial }] = await Promise.all([
+  const [{ calculateSlurryMetrics, PIPE_SERIES_DIAMETER_MM }, { selectOptimalMaterial }] = await Promise.all([
     import('./slurryEngine.js'),
     import('./tribologyAndCompatibilityEngine.js'),
   ]);
-  const preferredSeries = safeFlow > 320 ? '8x6' : (safeFlow > 140 ? '6x4' : (safeFlow > 70 ? '4x3' : '3x2'));
+  const preferredSeries = resolvePipeSeriesFromPhysics(safeFlow, PIPE_SERIES_DIAMETER_MM, availableSizes, firstSize || '6x4');
   const targetSeries = pickCompatibleSeries(
     preferredSeries,
     availableSizes.length ? availableSizes : [...VALID_PIPE_SERIES],
@@ -162,6 +222,17 @@ export async function evaluatePdpDomainCalculationAsync({
     material: recMat,
     headRatio: metrics.headDeratingFactorHr,
     efficiencyRatio: metrics.effDeratingFactorEr,
+    engineeringMemo: validateEngineeringMemo({
+      domain: 'bombeo',
+      engineId: DOMAIN_ENGINE_ROUTING.bombeo.engineId,
+      physicsSimulated: true,
+      summary: {
+        series: targetSeries,
+        flowM3H: safeFlow,
+        velocityMs: Number(metrics.actualPipeVelocityMs.toFixed(2)),
+        headRatio: Number(metrics.headDeratingFactorHr.toFixed(3)),
+      },
+    }),
     summary: isEn
       ? `Recommended: Series ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, v ${metrics.actualPipeVelocityMs.toFixed(2)} m/s · HR ${metrics.headDeratingFactorHr.toFixed(3)} / ηr ${metrics.effDeratingFactorEr.toFixed(3)}).`
       : `Recomendado: Serie ${targetSeries} · ${recMat} (SG ${metrics.slurrySpecificGravity.toFixed(2)}, v ${metrics.actualPipeVelocityMs.toFixed(2)} m/s · HR ${metrics.headDeratingFactorHr.toFixed(3)} / ηr ${metrics.effDeratingFactorEr.toFixed(3)}).`,

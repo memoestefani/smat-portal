@@ -13,6 +13,8 @@ import { SUPPLY_CLASS_CANONICAL, getSupplyClassLabel } from './commercialSurface
 
 const VALID_SUPPLY_CLASSES = new Set(SUPPLY_CLASS_CANONICAL.map((c) => c.key));
 
+export const CATALOG_PAGE_SIZE = 36;
+
 export function getSupplyClassForSku(sku) {
   const explicit = String(sku?.supply_class || '').trim().toLowerCase();
   if (VALID_SUPPLY_CLASSES.has(explicit)) return explicit;
@@ -115,7 +117,7 @@ const AVENUE_METADATA = Object.freeze({
   }
 });
 
-const SUPPLY_REGIME_LABELS = Object.freeze({
+export const SUPPLY_REGIME_LABELS = Object.freeze({
   cotizacion_directa: {
     code: 'cotizacion_directa',
     badgeEs: 'Cotización directa · Durango',

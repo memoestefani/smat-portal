@@ -20,9 +20,11 @@ import {
 } from '../src/scripts/quoteWizardController.js';
 import {
   processRfqEdgeRelay,
+} from '../src/scripts/rfqEdgeRelayCore.js';
+import {
   signLeadPayloadHmacSha256,
   validateRfqSubmissionBody,
-} from '../src/scripts/rfqEdgeRelayCore.js';
+} from '../src/server/rfqEdgeHelpers.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -258,19 +260,40 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.equal(unknownTelemetryRes.status, 400);
   assert.equal(unknownTelemetryRes.payload.status, 'invalid_telemetry_event');
 
-  // commerce_surface_view debe aceptarse (202 ephemeral sin KV, 200 con KV) y jamas caer a GSHEET_WEBHOOK_URL
+  // SLICE-MA99-A02/B15: KV sink activo para telemetry, cero fallback GSHEET_WEBHOOK_URL, y HMAC fail-closed en produccion
   let gasCalledForTelemetry = false;
-  const ephemeralSurfaceRes = await processRfqEdgeRelay({
+  const prodMissingSecret = await processRfqEdgeRelay({
+    method: 'POST',
+    body: {
+      folio: 'SMAT-2026-5052',
+      contact_name: 'Ing. Mendoza',
+      email_address: 'mendoza@mina.mx',
+      items: [{ skuId: 'SMAT-PUMP-IMP-AH', qty: 1 }],
+    },
+    env: { CF_PAGES: '1', GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/LIVE_OK/exec' },
+    requestUrl: 'https://smatminerals.com/api/rfq',
+  });
+  assert.equal(prodMissingSecret.status, 503);
+  assert.equal(prodMissingSecret.payload.status, 'hmac_secret_unconfigured');
+
+  const kvStore = new Map();
+  const persistedSurfaceTelemetry = await processRfqEdgeRelay({
     method: 'POST',
     body: { event_type: 'telemetry', event_name: 'commerce_surface_view', route_path: '/bombeo/' },
-    env: { GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/SHOULD_NOT_CALL/exec' },
+    env: {
+      GSHEET_WEBHOOK_URL: 'https://script.google.com/macros/s/SHOULD_NOT_CALL/exec',
+      SMAT_TELEMETRY_KV: {
+        get: async (k) => kvStore.get(k) ?? null,
+        put: async (k, v) => { kvStore.set(k, v); },
+      },
+    },
     fetchImpl: async () => { gasCalledForTelemetry = true; return { ok: true, status: 200 }; },
   });
   assert.equal(gasCalledForTelemetry, false, 'Telemetry nunca debe caer a GSHEET_WEBHOOK_URL');
-  assert.equal(ephemeralSurfaceRes.status, 202);
-  assert.equal(ephemeralSurfaceRes.payload.status, 'telemetry_accepted_ephemeral');
+  assert.equal(persistedSurfaceTelemetry.status, 200);
+  assert.equal(persistedSurfaceTelemetry.payload.status, 'telemetry_persisted');
+  assert.equal(persistedSurfaceTelemetry.payload.sink, 'kv');
 
-  const kvStore = new Map();
   const persistedTelemetryRes = await processRfqEdgeRelay({
     method: 'POST',
     body: { event_type: 'telemetry', event_name: 'list_attach', route_path: '/cotizar/' },
@@ -330,4 +353,10 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.ok(omniboxSrc.includes("emitFunnelTelemetryEvent('unmatched_oem_query'"));
   const dispatcherSrc = readSiteFile('src/scripts/requisitionCartDispatcher.js');
   assert.ok(dispatcherSrc.includes('wa.me/526183670664') && dispatcherSrc.includes("emitFunnelTelemetryEvent('whatsapp_click'"));
+
+  // SLICE-MA99-B06: Confirmacion explicita de unidad minera sin autocompletado ciego
+  const wizardB06 = readSiteFile('src/components/QuoteWizard.astro');
+  assert.ok(wizardB06.includes('id="qw-mining-unit-confirm-wrap"') && wizardB06.includes('id="qw-mining-unit-confirm-btn"'));
+  const decoderSrc = readSiteFile('src/scripts/wizardMiningAndCodeDecoder.js');
+  assert.ok(decoderSrc.includes('confirmBtn.onclick = () =>') && !decoderSrc.includes('altitudeM || 2200'));
 });

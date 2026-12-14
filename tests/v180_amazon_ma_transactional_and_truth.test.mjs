@@ -184,6 +184,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
     assert.ok(readSiteFile('src/components/CheckoutOrderSummary.astro').includes('data-cos-trust-proofs="1"'));
     const homeSrcV29 = readSiteFile('src/components/islands/HomeLandingIsland.astro');
     assert.ok(homeSrcV29.includes('data-home-area-chip=') && homeSrcV29.includes('aspect-ratio: 16 / 10'));
-    assert.ok(readSiteFile('src/scripts/zeroCookieAttribution.js').includes('sendZeroCookieTelemetryBeacon'));
+    assert.ok(readSiteFile('src/server/rfqEdgeHelpers.js').includes('sendZeroCookieTelemetryBeacon'));
+    assert.ok(readSiteFile('src/scripts/telemetryEventContract.js').includes('ALLOWED_FUNNEL_EVENTS'));
   });
 });

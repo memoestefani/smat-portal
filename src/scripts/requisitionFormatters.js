@@ -81,6 +81,7 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     'NOTE:UNSPSC 40151500 / 20121500 / 40161500 / 41111500 | Incoterms EXW/DAP Durango | ASTM A532 Cr27 >= 650 HB',
     'END:VCARD',
   ];
+  const rawMeta = /** @type {Record<string, any>} */ (companyMeta || {});
   const jsonMetadata = {
     schema: 'smat.vendor.passport.v3', companyName, rfcStatus, cfdiVersion: '4.0',
     satRegimeCode: isEn ? '601 - Mexican General Corporate Regime' : '601 - General de Ley Personas Morales',
@@ -88,6 +89,7 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     postalCode: '34166', currencySupport: ['MXN', 'USD'], industrialHub,
     contact: { salesEmail: 'ventas@smatminerals.com', engineeringEmail: 'contacto@smatminerals.com', phoneOffice: '+52 618 810 4408', phoneWhatsapp: '+52 618 367 0664' },
     incoterms, unspscCodes, metallurgyCert,
+    ...(rawMeta.skuId ? { satTigieLine: formatSatTigieInvoiceLine({ vertical: String(rawMeta.circuit || 'bombeo'), skuId: String(rawMeta.skuId) }) } : {}),
   };
   return { companyName, rfcStatus, industrialHub, incoterms, unspscCodes, metallurgyCert, vcardText: vcardLines.join('\r\n'), jsonMetadata };
 }
@@ -139,26 +141,6 @@ export function buildAcuseSapTsvExport(opts = {}) {
   const multiTsv = Array.isArray(trayItems) && trayItems.length > 1 ? `\n${buildAcuseSapAndTsvLines(trayItems, { lane: selectedLaneParam }, uiLang)}\n` : '';
   const sanitizedRow = rowValues.map((v) => String(v || '').replace(/[\t\r\n]+/g, ' '));
   return `${headers.join('\t')}\n${sanitizedRow.join('\t')}\n${multiTsv}`;
-}
-
-export function buildAcuseVendorPassportJson(opts = {}) {
-  const { isEn = false, uiLang = 'es', selectedLaneParam = 'DIRECT_CFDI', activeCircuit = 'bombeo', codigo = '', leadItem = null } = opts;
-  const vertical = activeCircuit === 'control_procesos' ? 'control' : (activeCircuit || leadItem?.circuit || 'bombeo');
-  const skuId = String(codigo || leadItem?.id || 'SMAT-PUMP-6X4-WETKIT').toUpperCase();
-  const satTigieLine = formatSatTigieInvoiceLine({ vertical, skuId });
-  const dualCheckout = formatDualCheckoutPayload({
-    estimatedMxn: normalizeCheckoutLane(selectedLaneParam, isEn ? 'en' : 'es') === 'OC_SAP' ? 65000 : 18500,
-    stockRegime: leadItem?.stockRegime || 'hay',
-  });
-  const passport = buildSmatVendorPassportPayload({ lang: uiLang });
-  return {
-    schema: 'smat.vendor.passport.v3', companyName: 'SMAT Minerals S.A. de C.V.',
-    industrialHub: 'Mariano Salas #114, Col. Primer Presidente, Durango, DGO, C.P. 34166, México',
-    postalCode: '34166', incoterms: ['EXW Durango', isEn ? 'DAP Mine Site' : 'DAP Unidad Minera'],
-    unspscCodes: ['40151500', '20121500', '40161500', '41111500'],
-    metallurgyCert: 'ASTM A532 Clase III Tipo A Cr27 >= 650 HB / HRC >= 58',
-    anexo22Compliance: { satTigieLine, dualCheckout, passport, laneLabel: isEn ? dualCheckout.laneLabelEn : dualCheckout.laneLabelEs },
-  };
 }
 
 export function buildAcuseWhatsAppOrderUrl(opts = {}) {

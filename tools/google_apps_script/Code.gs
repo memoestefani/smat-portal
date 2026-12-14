@@ -1,7 +1,7 @@
 /**
- * SMAT MINERALS - Google Apps Script Lead Intake Webhook (`v4.1 - ARB-SMAT-98`)
+ * SMAT MINERALS - Google Apps Script Lead Intake Webhook (`v4.2 - MA99-A02`)
  * Archivo: tools/google_apps_script/Code.gs
- * Versión: 4.1 (Guarda telemetry + Verificación HMAC cuerpo JSON tiempo constante + Idempotencia + Columnas append-only items_json/summary/mass)
+ * Versión: 4.2 (Esquema aditivo v2 compatible con 50 cols, guarda telemetry, HMAC JSON tiempo constante y engineering_memo_json)
  */
 
 var RATE_LIMIT_BUCKETS = [
@@ -206,7 +206,7 @@ function doPost(e) {
         'clasificacion_compuerta', 'memoria_metrologica', 'detalles_pulpa', 'destino_entrega',
         'modalidad_compra', 'grupo_minero', 'unidad_minera', 'intencion_solicitud', 'modalidad_entrega', 'confirmacion_anticipo_g5', 'intercambio_casco',
         'canal_origen', 'estatus',
-        'items_json', 'items_summary_text', 'total_mass_kg'
+        'items_json', 'items_summary_text', 'total_mass_kg', 'schema_version', 'engineering_memo_json'
       ];
       sheet.appendRow(headers);
       sheet.setFrozenRows(1);
@@ -228,25 +228,29 @@ function doPost(e) {
     var refCliente = data.referencia_cliente || data.client_reference || "";
     var medidasFlex = data.medidas_flexometro || data.medidas || "";
     var perfilPulpa = data.perfil_pulpa_mina || data.perfil_pulpa || data.pulp_profile || "";
-    var memoriaHidraulica = data.memoria_hidraulica_durand || data.memoria_hidraulica || data.hidraulica || "";
+    var schemaVersion = Number(data.schema_version || 1) || 1;
+    var physicsSimulated = !(data.physics_simulated === false || String(data.physics_simulated || "").toLowerCase() === "false");
+    var attachedMemoJson = String(data.attached_engineering_memo_json || data.engineering_memo_json || "").trim();
+    var memoriaHidraulicaRaw = data.memoria_hidraulica_durand || data.memoria_hidraulica || data.hidraulica || "";
+    var memoriaHidraulica = memoriaHidraulicaRaw || (physicsSimulated ? "" : "No simulado");
     var tcoResumen = data.proyeccion_tco || data.tco_resumen || data.tco || "";
     var materialWetEnd = data.material_bombeo || data.material_wet_end || data.material || "";
-    var arregloTransmision = data.arreglo_transmision || data.transmision || "";
+    var arregloTransmision = physicsSimulated ? (data.arreglo_transmision || data.transmision || "") : "";
     var pesoPiezaKg = data.peso_pieza_kg || data.peso_kg || "";
-    var claroAxialMm = data.claro_axial_mm || data.claro_mm || "";
-    var perdidaEficienciaVolPct = data.perdida_eficiencia_vol_pct || data.delta_eta_v || "";
-    var velocidadPuntaU2 = data.velocidad_periferica_u2_ms || data.velocidad_punta_u2_ms || data.u2_ms || "";
-    var rpmBombaN2 = data.rpm_bomba_n2 || data.n2_rpm || "";
-    var cargaRadialFrKn = data.carga_radial_fr_kn || data.fr_kn || "";
-    var inmunidadSumidero = data.inmunidad_sumidero || "";
-    var dictamenEstructural = data.dictamen_estructural || data.razon_estructural || "";
-    var vidaRodamientoL10h = data.vida_rodamiento_l10h || data.l10h || "";
-    var deratingEficienciaEr = data.derating_eficiencia_er || data.eff_ratio_er || "";
-    var vidaEstimadaImpulsorH = data.vida_estimada_impulsor_h || data.impeller_life_h || "";
-    var perdidaNpshAltitudM = data.perdida_npsh_altitud_m || data.delta_npsh_m || "";
-    var deratingMotorIec = data.derating_motor_iec || data.motor_derating_iec || "";
-    var multiplicadorMotorAlt = data.multiplicador_motor_altitud || data.k_motor_alt || "";
-    var perdidaMargenVcPct = data.perdida_margen_vc_pct || data.pipe_vel_loss_pct || "";
+    var claroAxialMm = physicsSimulated ? (data.claro_axial_mm || data.claro_mm || "") : "";
+    var perdidaEficienciaVolPct = physicsSimulated ? (data.perdida_eficiencia_vol_pct || data.delta_eta_v || "") : "";
+    var velocidadPuntaU2 = physicsSimulated ? (data.velocidad_periferica_u2_ms || data.velocidad_punta_u2_ms || data.u2_ms || "") : "";
+    var rpmBombaN2 = physicsSimulated ? (data.rpm_bomba_n2 || data.n2_rpm || "") : "";
+    var cargaRadialFrKn = physicsSimulated ? (data.carga_radial_fr_kn || data.fr_kn || "") : "";
+    var inmunidadSumidero = physicsSimulated ? (data.inmunidad_sumidero || "") : "";
+    var dictamenEstructural = physicsSimulated ? (data.dictamen_estructural || data.razon_estructural || "") : "";
+    var vidaRodamientoL10h = physicsSimulated ? (data.vida_rodamiento_l10h || data.l10h || "") : "";
+    var deratingEficienciaEr = physicsSimulated ? (data.derating_eficiencia_er || data.eff_ratio_er || "") : "";
+    var vidaEstimadaImpulsorH = physicsSimulated ? (data.vida_estimada_impulsor_h || data.impeller_life_h || "") : "";
+    var perdidaNpshAltitudM = physicsSimulated ? (data.perdida_npsh_altitud_m || data.delta_npsh_m || "") : "";
+    var deratingMotorIec = physicsSimulated ? (data.derating_motor_iec || data.motor_derating_iec || "") : "";
+    var multiplicadorMotorAlt = physicsSimulated ? (data.multiplicador_motor_altitud || data.k_motor_alt || "") : "";
+    var perdidaMargenVcPct = physicsSimulated ? (data.perdida_margen_vc_pct || data.pipe_vel_loss_pct || "") : "";
     var clasificacionCompuerta = data.clasificacion_compuerta || data.gate_classification || "";
     var cedulaMetrologia = data.memoria_metrologica || data.cedula_metrologia || data.metrologia || "";
     var detalles = data.detalles || data.especificacion_tecnica || data.spec_details || "";
@@ -274,7 +278,8 @@ function doPost(e) {
       clasificacionCompuerta, cedulaMetrologia, detalles, destino,
       modalidadCompra, grupoMinero, unidadMinera, intencionSolicitud, modalidadEntrega, confirmacionAnticipoG5, intercambioCasco,
       canal, estatus,
-      structured.itemsJson, structured.itemsSummaryText, structured.totalMassKg
+      structured.itemsJson, structured.itemsSummaryText, structured.totalMassKg,
+      schemaVersion, attachedMemoJson
     ]);
 
     if (cache && idempotencyKey) {
@@ -298,6 +303,8 @@ function doPost(e) {
       "Teléfono / WhatsApp: " + telefono + "\n" +
       "Correo: " + correo + "\n" +
       "Destino: " + destino + "\n" +
+      "Modo Ingeniería: " + (physicsSimulated ? "Simulación adjunta" : "Cotización directa (sin simulación hidráulica)") + "\n" +
+      (attachedMemoJson ? "Memoria Técnica Adjunta (JSON): " + attachedMemoJson.slice(0, 600) + "\n" : "") +
       "Detalles: " + detalles + "\n" +
       "Ver Fila: " + sheetUrl + "\n";
 

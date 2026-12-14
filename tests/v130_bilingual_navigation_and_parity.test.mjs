@@ -106,18 +106,17 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(globalCss.includes('@media (min-width: 961px) and (max-width: 1180px)'), 'Debe existir holgura responsive para laptops 961-1180px (1092px)');
 });
 
-test('SLICE-I18N-05/06/07: SW smat-pwa-v29 NetworkOnly /api, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
+test('SLICE-MA99-A12: SW smat-pwa-v30 Minimal Shell (4 activos), NetworkOnly /api, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
   const routesDoc = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/i18n_routes.json'), 'utf8'));
   assert.equal(routesDoc.bom_code_route_template, undefined, 'Zero BOM: i18n_routes.json no debe exponer bom_code_route_template');
   const swSrc = fs.readFileSync(path.join(SITE_ROOT, 'public/sw.js'), 'utf8');
-  assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v29'"));
+  assert.ok(swSrc.includes("const CACHE_NAME = 'smat-pwa-v30'"));
   assert.ok(swSrc.includes("url.pathname.startsWith('/api/')"), 'SW debe eximir /api/* de caché (NetworkOnly)');
-  for (const pair of routesDoc.static_pairs) {
-    if (pair.precache !== false) {
-      assert.ok(swSrc.includes(`'${pair.es}'`), `PRECACHE_SHELL omite ${pair.es}`);
-      assert.ok(swSrc.includes(`'${pair.en}'`), `PRECACHE_SHELL omite ${pair.en}`);
-    }
-  }
+  const shellMatches = swSrc.match(/const PRECACHE_SHELL = \[([\s\S]*?)\];/);
+  assert.ok(shellMatches, 'PRECACHE_SHELL requerido');
+  const shellEntries = shellMatches[1].match(/'[^']+'/g) || [];
+  assert.ok(shellEntries.length >= 3 && shellEntries.length <= 5, `Minimal Shell debe ser 3-5 activos (actual: ${shellEntries.length})`);
+  assert.ok(swSrc.includes("'/'") && swSrc.includes("'/en/'") && swSrc.includes("'/images/logo-smat.webp'"));
 
   const redirects = fs.readFileSync(path.join(SITE_ROOT, 'public/_redirects'), 'utf8');
   for (const mixed of ['/en/catalogo/', '/en/bombeo/', '/en/cotizar/', '/en/garantia/', '/en/cobertura/']) {

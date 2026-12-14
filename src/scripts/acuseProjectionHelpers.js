@@ -216,3 +216,30 @@ export function buildAcuseSapAndTsvLines(items = [], meta = {}, lang = 'es') {
   });
   return [header, ...rows].join('\n');
 }
+
+/**
+ * Resuelve de forma pura si el Acuse posee una simulación hidráulica/metrológica real verificada
+ * (evitando sintetizar valores ZVZ/S4/38500h/0.75mm en compras por reposición directa).
+ * @param {Record<string, any>} [opts={}]
+ */
+export function resolveAcuseVerifiedPhysicsState(opts = {}) {
+  const items = Array.isArray(opts.items) ? opts.items : [];
+  const hasItemMemo = items.some((it) => Boolean(it?.attachedEngineeringMemo));
+  const hasUrlHydraulics = Boolean(
+    opts.hidraulicaParam ||
+    opts.durandFlParam ||
+    opts.driveParam ||
+    opts.clearanceParam ||
+    opts.u2Param ||
+    opts.l10hParam
+  );
+  const hasUrlMetrology = Boolean(opts.metrologiaParam || opts.rhopParam || opts.rhoFParam || opts.rhoUParam || opts.rsPctParam);
+  const hasContextMemo = Boolean(opts.hasExplicitContextMemo);
+  const hasVerifiedHydraulics = hasItemMemo || hasUrlHydraulics || hasContextMemo;
+  const hasVerifiedMetrology = hasItemMemo || hasUrlMetrology || hasContextMemo;
+  return {
+    hasVerifiedHydraulics,
+    hasVerifiedMetrology,
+    showTechnicalSubRows: hasVerifiedHydraulics || hasVerifiedMetrology,
+  };
+}

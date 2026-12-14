@@ -1,10 +1,13 @@
 ---
+import { SUPPLY_REGIME_LABELS } from '../scripts/quickProductsCatalog.js';
+
 interface Props {
   lang?: 'es' | 'en';
 }
 
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
+const directSla = SUPPLY_REGIME_LABELS.cotizacion_directa;
 ---
 
 <aside class="checkout-order-summary" id="checkout-order-summary" aria-label={isEs ? 'Resumen de orden B2B' : 'B2B Order Summary'}>
@@ -38,35 +41,15 @@ const isEs = lang === 'es';
       <span>{isEs ? 'Condiciones aplicables:' : 'Applicable terms:'}</span>
       <strong id="checkout-summary-terms">{isEs ? 'Verificación dimensional 1:1 en Durango' : 'Durango 1:1 dimensional verification'}</strong>
     </div>
+    <div class="cos-metric-row">
+      <span>{isEs ? 'SLA respuesta técnica:' : 'Technical quote SLA:'}</span>
+      <strong id="checkout-summary-sla" data-cos-sla-code={directSla.code}>
+        {isEs
+          ? `${directSla.badgeEs} · ${directSla.leadTimeDaysRange[0]}–${directSla.leadTimeDaysRange[1]} días`
+          : `${directSla.badgeEn} · ${directSla.leadTimeDaysRange[0]}–${directSla.leadTimeDaysRange[1]} days`}
+      </strong>
+    </div>
   </div>
-
-  <div class="cos-actions cos-actions--primary" id="cos-sticky-actions">
-    <button
-      type="submit"
-      form="qw-checkout-form"
-      id="cos-primary-submit-btn"
-      class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
-    >
-      {isEs ? 'Enviar solicitud y generar Folio A4 →' : 'Submit request & generate A4 Folio →'}
-    </button>
-    <a
-      id="qw-wa-fallback-link"
-      data-wa-folio-link="1"
-      href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="qw-wa-fallback-link smat-tap-btn"
-    >
-      {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send this requisition via WhatsApp →'}
-    </a>
-    <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
-    <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>
-  </div>
-
-  <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
-    {isEs ? 'Compartir enlace a Compras' : 'Share link with Purchasing'}
-  </button>
-  <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
 
   <p class="cos-guarantee-note" id="qw-order-freight-summary">
     {isEs
@@ -80,6 +63,35 @@ const isEs = lang === 'es';
     <li>{isEs ? 'Trazabilidad por lote y certificado ASTM A532 Cr27' : 'Lot traceability & ASTM A532 Cr27 certification'}</li>
   </ul>
 </aside>
+
+<div class="cos-actions cos-actions--primary" id="cos-sticky-actions">
+  <button
+    type="submit"
+    form="qw-checkout-form"
+    id="cos-primary-submit-btn"
+    class="btn btn-primary smat-buy-cta cos-submit-btn smat-tap-btn"
+    disabled
+    aria-disabled="true"
+  >
+    {isEs ? 'Enviar solicitud y generar Folio A4 →' : 'Submit request & generate A4 Folio →'}
+  </button>
+  <a
+    id="qw-wa-fallback-link"
+    data-wa-folio-link="1"
+    href="https://wa.me/526183670664?text=Hola%20SMAT%2C%20solicito%20cotizaci%C3%B3n%20B2B%20directa."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="qw-wa-fallback-link smat-tap-btn"
+  >
+    {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send this requisition via WhatsApp →'}
+  </a>
+  <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
+  <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>
+  <button type="button" id="btn-share-purchasing-link" class="btn btn-outline cos-share-btn smat-tap-btn hidden" hidden disabled aria-disabled="true">
+    {isEs ? 'Compartir enlace SAP para Compras' : 'Share SAP link with Purchasing'}
+  </button>
+  <p id="share-purchasing-feedback" class="cos-share-feedback hidden" role="status" aria-live="polite"></p>
+</div>
 
 <script>
   import { loadRfqSession, RFQ_SESSION_UPDATE_EVENT } from '../scripts/requisitionCartCore.js';
@@ -205,17 +217,23 @@ const isEs = lang === 'es';
       display: grid;
       gap: 0.45rem;
     }
+    .cos-actions--primary {
+      position: sticky;
+      bottom: 0;
+      margin-top: 0.65rem;
+    }
     @media (max-width: 959px) {
       .cos-actions--primary {
         position: sticky;
         bottom: 0;
         z-index: 45;
+        margin-top: 0.5rem;
         grid-template-columns: 1.2fr 1fr;
         gap: 0.4rem;
         padding: 0.45rem 0.65rem;
         background: rgba(255, 255, 255, 0.98);
         border-top: 1px solid #cbd5e1;
-        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.14);
       }
       .cos-actions--primary .cos-submit-btn,
       .cos-actions--primary .qw-wa-fallback-link {
@@ -224,8 +242,13 @@ const isEs = lang === 'es';
         font-size: 0.8rem;
         padding: 0.4rem 0.55rem;
       }
+      .cos-actions--primary .cos-share-btn {
+        grid-column: 1 / -1;
+        min-height: 48px;
+      }
       #wb-outbox-status-msg,
-      #wb-toast {
+      #wb-toast,
+      #share-purchasing-feedback {
         grid-column: 1 / -1;
         margin: 0;
         font-size: 0.72rem;
@@ -242,15 +265,19 @@ const isEs = lang === 'es';
       justify-content: center;
       font-weight: 800;
     }
+    .cos-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .cos-share-btn {
       width: 100%;
       min-height: 48px;
       justify-content: center;
-      font-weight: 600;
-      font-size: 0.76rem;
-      color: #475569;
-      background: #f8fafc;
-      border-color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: #0f172a;
+      background: #f1f5f9;
+      border: 1.5px solid #475569;
     }
     .cos-share-feedback,
     .cos-toast {
