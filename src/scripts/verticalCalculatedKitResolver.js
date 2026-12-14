@@ -342,9 +342,15 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
       });
     }
     const ctaLabel = isEn
-      ? `+ Add ${sizeLabel} Filter Pack (${items.length} line${items.length > 1 ? 's' : ''}) to Requisition`
-      : `+ Agregar paquete Filtración ${sizeLabel} a Tu Requisición`;
-    return { vertical: vKey, seriesLabel: sizeLabel, materialCode: 'PP', ctaLabel, items: attachCatalogWeights(items) };
+      ? `+ Add ${sizeLabel} Filter Pack & Attach Engineering Memo`
+      : `+ Adjuntar memoria técnica al ítem (${sizeLabel})`;
+    const engineeringMemo = validateEngineeringMemo({
+      domain: 'filtracion',
+      engineId: 'filterPressDeWatering',
+      physicsSimulated: true,
+      summary: { plateWidthMm: plateWidth, pressureBar, cloggedPorts: clogged },
+    });
+    return { vertical: vKey, seriesLabel: sizeLabel, materialCode: 'PP', ctaLabel, engineeringMemo, items: attachCatalogWeights(items) };
   }
 
   // Control de procesos / laboratorio metalúrgico
@@ -391,9 +397,15 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
     );
   }
   const ctaLabel = isEn
-    ? `+ Add Lab & Sieve Kit (${frameIn}, P80 ${targetP80} µm) to Requisition`
-    : `+ Agregar kit Lab y Tamices ${frameIn} (P80 ${targetP80} µm) a Tu Requisición`;
-  return { vertical: vKey, seriesLabel: frameIn, materialCode: 'SS304', ctaLabel, items: attachCatalogWeights(items) };
+    ? `+ Add Lab & Sieve Kit (${frameIn}, P80 ${targetP80} µm) & Attach Engineering Memo`
+    : `+ Adjuntar memoria técnica al ítem (${frameIn}, P80 ${targetP80} µm)`;
+  const engineeringMemo = validateEngineeringMemo({
+    domain: 'control',
+    engineId: 'astmSieveMetrology',
+    physicsSimulated: true,
+    summary: { frameIn, targetP80Microns: targetP80 },
+  });
+  return { vertical: vKey, seriesLabel: frameIn, materialCode: 'SS304', ctaLabel, engineeringMemo, items: attachCatalogWeights(items) };
 }
 
 /**

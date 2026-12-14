@@ -330,5 +330,16 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
     const vShellB03 = readSiteFile('src/components/VerticalDepartmentShell.astro');
     assert.equal(vShellB03.includes('smat-vheader-media-link'), false);
     assert.ok(vShellB03.includes("areaId === 'flotacion' || areaSkus.length <= 1 ? 'split-hero' : 'catalog-first'"));
+
+    // SLICE-MA99-FULL: Filtracion + Control engineeringMemo, emisor unico en Acuse, cero sendBeacon directo y cero 1.40/150/0.25 sinteticos
+    const filtKit = resolveCalculatedKitFromState('filtracion', { plateWidthMm: 1500, feedPressureBar: 16 }, 'es');
+    assert.ok(filtKit.engineeringMemo && filtKit.engineeringMemo.domain === 'filtracion' && filtKit.engineeringMemo.physicsSimulated === true);
+    const ctrlKit = resolveCalculatedKitFromState('control', { targetP80Microns: 106, frameDiameterInches: 8 }, 'en');
+    assert.ok(ctrlKit.engineeringMemo && ctrlKit.engineeringMemo.domain === 'control' && ctrlKit.engineeringMemo.physicsSimulated === true);
+
+    const acuseBinderSrc = readSiteFile('src/scripts/acuseActionBarBinder.js');
+    assert.ok(acuseBinderSrc.includes('dispatchZeroCookieTelemetryEvent') && !acuseBinderSrc.includes('navigator.sendBeacon'));
+    const serializerSrc = readSiteFile('src/scripts/leadPayloadSerializer.js');
+    assert.ok(!serializerSrc.includes('?? 1.40') && !serializerSrc.includes('?? 0.25'));
   });
 });

@@ -214,8 +214,7 @@ export async function evaluatePdpDomainCalculationAsync({
     pH: safePh,
   });
   const tribMat = selectOptimalMaterial(safeD80, safeCw, safePh);
-  const rawMat = safePh < 4.5 ? 'A49' : (tribMat.code === 'U01' && safeD80 >= 150 ? 'A05' : tribMat.code);
-  const recMat = chooseMaterial(rawMat);
+  const recMat = chooseMaterial(tribMat.code);
 
   return {
     series: targetSeries,

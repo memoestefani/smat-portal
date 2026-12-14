@@ -51,7 +51,6 @@ export function collectWizardDomRefs(doc) {
     inputEmail: byId('wb-email'),
     inputDest: byId('wb-destination'),
     erpDestination: byId('wb-erp-destination'),
-    coreTradeInToggle: byId('wb-core-tradein-toggle'),
     pulpProfileBadge: byId('wb-step1-pulp-profile-badge'),
     miningTelemetryBox: byId('wb-mining-preset-telemetry'),
     btnShareLink: byId('btn-share-purchasing-link'),

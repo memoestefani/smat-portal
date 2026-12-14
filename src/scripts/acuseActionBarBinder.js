@@ -16,39 +16,21 @@ import {
   bindVendorPassportDownloadButtons,
   buildSmatVendorVcardString,
 } from './vendorPassportAndTradeInController.js';
+import { dispatchZeroCookieTelemetryEvent } from './telemetryEventContract.js';
 
 /**
- * Envía evento no bloqueante hacia `/api/rfq` respetando el contrato cerrado.
+ * Envía evento no bloqueante hacia `/api/rfq` vía contrato único zero-cookie.
  * @param {string} folio
- * @param {string} waHref
+ * @param {string} [_waHref]
  */
-function emitAcuseWhatsappClick(folio, waHref) {
+function emitAcuseWhatsappClick(folio, _waHref = '') {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  try {
-    const lang = document.documentElement?.lang === 'en' ? 'en' : 'es';
-    const routePath = String(window.location?.pathname || '/acuse/').split('?')[0].slice(0, 128);
-    const body = JSON.stringify({
-      event_type: 'telemetry',
-      event_name: 'whatsapp_click',
-      route_path: routePath,
-      sku_id: String(folio || 'SMAT-ACUSE').slice(0, 48),
-      variant: 'acuse_folio',
-      lang,
-      target: waHref ? 'wa.me/526183670664' : '',
-    });
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
-      const ok = navigator.sendBeacon('/api/rfq', new Blob([body], { type: 'application/json' }));
-      if (ok) return;
-    }
-    if (typeof fetch === 'function') {
-      void fetch('/api/rfq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body,
-        keepalive: true,
-      }).catch(() => {});
-    }
-  } catch { /* silent non-blocking telemetry */ }
+  const routePath = String(window.location?.pathname || '/acuse/').split('?')[0].slice(0, 128);
+  dispatchZeroCookieTelemetryEvent('whatsapp_click', {
+    routePath,
+    skuId: String(folio || 'SMAT-ACUSE').slice(0, 48),
+    variant: 'acuse_folio',
+  });
 }
 
 /**

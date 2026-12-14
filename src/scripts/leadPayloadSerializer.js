@@ -5,11 +5,19 @@
 import { generateSmatPartCode } from './districtProfilesAndSkuCatalog.js';
 
 function dataMetrologyFallback(d, met) {
-  return d.metrology_summary || met.summary || met.raw || (
-    (met.cw !== undefined || met.solidsPctCw !== undefined)
-      ? `Cw=${met.cw ?? met.solidsPctCw}% | Sm=${met.sm ?? met.pulpDensityKgL ?? 1.40} kg/L | P80=${met.p80 ?? met.targetP80Microns ?? 150} µm | Gy=${met.dryMassKg ?? met.gySampleMassKg ?? 0.25} kg`
-      : ''
-  );
+  if (d.metrology_summary || met.summary || met.raw) {
+    return d.metrology_summary || met.summary || met.raw;
+  }
+  const parts = [];
+  const cw = met.cw ?? met.solidsPctCw;
+  if (cw !== undefined && cw !== null && cw !== '') parts.push(`Cw=${cw}%`);
+  const sm = met.sm ?? met.pulpDensityKgL;
+  if (sm !== undefined && sm !== null && sm !== '') parts.push(`Sm=${sm} kg/L`);
+  const p80 = met.p80 ?? met.targetP80Microns;
+  if (p80 !== undefined && p80 !== null && p80 !== '') parts.push(`P80=${p80} µm`);
+  const gy = met.dryMassKg ?? met.gySampleMassKg;
+  if (gy !== undefined && gy !== null && gy !== '') parts.push(`Gy=${gy} kg`);
+  return parts.join(' | ');
 }
 
 function hasVerifiedEngineeringSimulation(d = {}, m = {}) {
