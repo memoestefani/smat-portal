@@ -50,8 +50,12 @@
         "type": "sales_rfq"
       },
       {
-        "address": "contacto@smatminerals.com",
-        "type": "general_inquiry"
+        "address": "sales@smatminerals.com",
+        "type": "international_sales_rfq"
+      },
+      {
+        "address": "memo@smatminerals.com",
+        "type": "application_engineering"
       }
     ]
   },

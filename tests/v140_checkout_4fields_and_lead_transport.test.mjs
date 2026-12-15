@@ -377,4 +377,16 @@ test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Enginee
   assert.ok(esContact.includes('Guillermo Estefani') && esContact.includes('memo@smatminerals.com'));
   assert.ok(enContact.includes('Guillermo Estefani') && enContact.includes('memo@smatminerals.com'));
   assert.ok(esContact.includes('ventas@smatminerals.com') && enContact.includes('ventas@smatminerals.com'));
+  assert.ok(esContact.includes('sales@smatminerals.com') && enContact.includes('sales@smatminerals.com'));
+
+  for (const rel of [
+    'src/pages/contacto.astro',
+    'src/pages/en/contact.astro',
+    'src/pages/aviso.astro',
+    'src/pages/en/privacy.astro',
+    'src/scripts/requisitionFormatters.js',
+    'data/company.json',
+  ]) {
+    assert.equal(readSiteFile(rel).includes('contacto@smatminerals.com'), false, `${rel} no debe incluir el correo inexistente contacto@smatminerals.com`);
+  }
 });

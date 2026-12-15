@@ -75,7 +75,7 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     isEn ? `ORG:${companyName};Application Engineering & Mining Supply` : `ORG:${companyName};Ingeniería de Aplicación y Suministro Minero`,
     isEn ? 'TITLE:B2B Industrial Supplier • Slurry Pumps, Hydrocyclones, Flotation & Filtration' : 'TITLE:Proveedor Industrial B2B • Bombas de Lodos, Hidrociclones, Flotación y Filtración',
     'TEL;TYPE=WORK,VOICE:+52-618-810-4408', 'TEL;TYPE=CELL,VOICE:+52-618-367-0664',
-    'EMAIL;TYPE=PREF,INTERNET:ventas@smatminerals.com', 'EMAIL;TYPE=INTERNET:contacto@smatminerals.com',
+    'EMAIL;TYPE=PREF,INTERNET:ventas@smatminerals.com', 'EMAIL;TYPE=INTERNET:sales@smatminerals.com',
     isEn ? 'ADR;TYPE=WORK:;;Mariano Salas #114, Col. Primer Presidente;Durango;DGO;34166;Mexico' : 'ADR;TYPE=WORK:;;Mariano Salas #114, Col. Primer Presidente;Durango;DGO;34166;México',
     'URL:https://smatminerals.com',
     'NOTE:UNSPSC 40151500 / 20121500 / 40161500 / 41111500 | Incoterms EXW/DAP Durango | ASTM A532 Cr27 >= 650 HB',
@@ -87,7 +87,7 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     satRegimeCode: isEn ? '601 - Mexican General Corporate Regime' : '601 - General de Ley Personas Morales',
     defaultCfdiUse: isEn ? 'G01 / G03 / I08' : 'G01 (Mercancías) / G03 (Gastos en general) / I08 (Maquinaria industrial)',
     postalCode: '34166', currencySupport: ['MXN', 'USD'], industrialHub,
-    contact: { salesEmail: 'ventas@smatminerals.com', engineeringEmail: 'contacto@smatminerals.com', phoneOffice: '+52 618 810 4408', phoneWhatsapp: '+52 618 367 0664' },
+    contact: { salesEmail: isEn ? 'sales@smatminerals.com' : 'ventas@smatminerals.com', internationalSalesEmail: 'sales@smatminerals.com', engineeringEmail: 'memo@smatminerals.com', phoneOffice: '+52 618 810 4408', phoneWhatsapp: '+52 618 367 0664' },
     incoterms, unspscCodes, metallurgyCert,
     ...(rawMeta.skuId ? { satTigieLine: formatSatTigieInvoiceLine({ vertical: String(rawMeta.circuit || 'bombeo'), skuId: String(rawMeta.skuId) }) } : {}),
   };

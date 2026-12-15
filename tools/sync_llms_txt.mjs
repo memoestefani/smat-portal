@@ -16,7 +16,7 @@ function safeReadJson(filePath, fallback = null) {
 
 export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
   const emailSales = company?.contact?.emails?.[0]?.address || 'ventas@smatminerals.com';
-  const emailGeneral = company?.contact?.emails?.[1]?.address || 'contacto@smatminerals.com';
+  const emailGeneral = company?.contact?.emails?.[1]?.address || 'sales@smatminerals.com';
   const street = company?.address?.street || 'Mariano Salas #114';
   const colonia = company?.address?.colonia || 'Col. Primer Presidente';
   const cp = company?.address?.postal_code || '34166';
