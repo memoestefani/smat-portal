@@ -10,6 +10,10 @@ import {
   dispatchLeadWebhookAsync,
 } from '../src/scripts/leadWebhookTransport.js';
 import {
+  buildSmatVendorPassportPayload,
+  formatDualCheckoutPayload,
+} from '../src/scripts/requisitionFormatters.js';
+import {
   buildFullQuoteOutboxPayload,
   buildWhatsappOrderUrl,
 } from '../src/scripts/quoteOutboxDomBinder.js';
@@ -359,4 +363,18 @@ test('V27-A09/A10: Edge /api/rfq relay (POST/405, honeypot, HMAC-SHA256, [SMAT-D
   assert.ok(wizardB06.includes('id="qw-mining-unit-confirm-wrap"') && wizardB06.includes('id="qw-mining-unit-confirm-btn"'));
   const decoderSrc = readSiteFile('src/scripts/wizardMiningAndCodeDecoder.js');
   assert.ok(decoderSrc.includes('confirmBtn.onclick = () =>') && !decoderSrc.includes('altitudeM || 2200'));
+});
+
+test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Engineering contact in /contacto/ and /en/contact/', () => {
+  const dual = formatDualCheckoutPayload({ estimatedMxn: 18500, stockRegime: 'hay' });
+  assert.ok(dual.hubLocation.includes('34166'), `hubLocation debe usar C.P. 34166, obtuvo: ${dual.hubLocation}`);
+  assert.equal(dual.hubLocation.includes('34080'), false, 'hubLocation no debe conservar el C.P. obsoleto 34080');
+  const passport = buildSmatVendorPassportPayload({ lang: 'es' });
+  assert.equal(passport.jsonMetadata.postalCode, '34166');
+
+  const esContact = readSiteFile('src/pages/contacto.astro');
+  const enContact = readSiteFile('src/pages/en/contact.astro');
+  assert.ok(esContact.includes('Guillermo Estefani') && esContact.includes('memo@smatminerals.com'));
+  assert.ok(enContact.includes('Guillermo Estefani') && enContact.includes('memo@smatminerals.com'));
+  assert.ok(esContact.includes('ventas@smatminerals.com') && enContact.includes('ventas@smatminerals.com'));
 });

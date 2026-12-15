@@ -45,7 +45,7 @@ export function formatDualCheckoutPayload(params = {}) {
     stockRegime,
     requiresAdvancePct: stockRegime === 'se_fabrica' ? 50 : stockRegime === 'se_pide' ? 30 : 0,
     cfdiVersion: '4.0',
-    hubLocation: 'Durango, DGO, MX (C.P. 34080)',
+    hubLocation: 'Durango, DGO, MX (C.P. 34166)',
   };
 }
 
