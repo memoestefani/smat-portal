@@ -91,7 +91,7 @@ function projectCheckoutOrderSummary({ doc, isEs, lane }) {
     const hasMto = items.some((it) => isMadeToOrderRegime(it));
     const hasTradeIn = items.some((it) => it?.tradeInMode === 'exchange');
     if (hasMto) {
-      termsEl.textContent = isEs ? '50% anticipo fundición / 50% embarque' : '50% casting advance / 50% ship';
+      termsEl.textContent = isEs ? '50% anticipo pedido / 50% embarque' : '50% order advance / 50% ship';
     } else if (hasTradeIn) {
       termsEl.textContent = isEs ? 'Intercambio casco GGG40 (-22%) aplicable' : 'GGG40 Core Exchange (-22%) eligible';
     } else {

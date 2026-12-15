@@ -74,7 +74,7 @@ const optionStepCount = (hasSizePicker ? 1 : 0) + (hasMatPicker ? 1 : 0);
 const nextStepPrefix = optionStepCount > 0 ? `${optionStepCount + 1}. ` : '';
 const econAnchor = showTradeIn
   ? (isEs ? 'Compra nueva directa o intercambio opcional -22% con casco GGG40 intacto.' : 'New direct part or optional -22% exchange with intact GGG40 core.')
-  : (isEs ? 'Suministro y fabricación bajo plano desde Almacén Durango con trazabilidad de lote.' : 'Direct Durango warehouse dispatch with dimensional lot traceability.');
+  : (isEs ? 'Suministro técnico directo desde Almacén Durango con trazabilidad de lote.' : 'Direct Durango warehouse supply with lot traceability.');
 const defaultMatOption = configOptions.find((o) => o.value === sku.default_material) || configOptions[0] || {
   value: sku.default_material || 'STD',
   label: displayHardness,
@@ -199,7 +199,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
         class="smat-slug-btn-wa no-print"
       >
         {isProjectSku
-          ? (isEs ? 'WhatsApp · Fabricación →' : 'WhatsApp · Custom Quote →')
+          ? (isEs ? 'WhatsApp · Bajo Pedido →' : 'WhatsApp · Special Order →')
           : (isEs ? 'Cotizar por WhatsApp →' : 'Quote via WhatsApp →')}
       </a>
     </div>

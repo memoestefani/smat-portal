@@ -74,9 +74,6 @@ export function buildProductSchemaNode({ sku, lang = 'es', canonicalPath = '/', 
       '@type': 'Brand',
       name: 'SMAT Minerals',
     },
-    manufacturer: {
-      '@id': `${SITE_URL}/#organization`,
-    },
     potentialAction: {
       '@type': 'QuoteAction',
       target: {
@@ -133,8 +130,8 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
         answer: `Available frames/sizes: ${sizes}. Supplied materials include ${mats} (${hardness}). ${compat ? `Application: ${compat}.` : ''}`.trim(),
       },
       {
-        question: `How does SMAT verify dimensional fit before shipping ${title}?`,
-        answer: `Every lot undergoes master-template bolt and face dimensional inspection in Durango, Mexico plus Brinell or Shore hardness check prior to dispatch. ${massTextEn}`,
+        question: `How does SMAT verify fit and traceability before shipping ${title}?`,
+        answer: `Every shipment is reviewed against order specifications in Durango, Mexico and backed by batch foundry heat certificates prior to dispatch. ${massTextEn}`,
       },
       {
         question: `How can mine procurement request pricing, lead time and CFDI 4.0 invoicing?`,
@@ -149,8 +146,8 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
       answer: `Medidas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
     },
     {
-      question: `¿Cómo verifican las especificaciones dimensionales antes de embarcar desde Durango?`,
-      answer: `Cada partida se verifica contra especificación dimensional estándar, plano acordado y dureza Brinell o Shore en nuestro almacén de Durango. ${massTextEs}`,
+      question: `¿Cómo verifican las especificaciones y trazabilidad antes de embarcar desde Durango?`,
+      answer: `Cada partida se revisa contra la especificación del pedido en nuestro almacén de Durango y cuenta con respaldo de certificado metalúrgico de colada por lote. ${massTextEs}`,
     },
     {
       question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,

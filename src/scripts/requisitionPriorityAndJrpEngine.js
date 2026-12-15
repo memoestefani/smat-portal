@@ -80,8 +80,8 @@ export function computeCmuPriorityDescriptor(params = {}) {
   }
 
   if (stockRegime === 'se_fabrica') {
-    const labelEs = 'P3 · FABRICACIÓN BAJO PLANO (50% Anticipo + OC)';
-    const labelEn = 'P3 · CUSTOM FABRICATION (50% Advance + PO)';
+    const labelEs = 'P3 · SUMINISTRO BAJO PEDIDO (50% Anticipo + OC)';
+    const labelEn = 'P3 · SPECIAL ORDER SUPPLY (50% Advance + PO)';
     return {
       priorityCode: 'P3-PROYECTO-50%-ANTICIPO',
       cmuScore: 62.0,

@@ -1,6 +1,6 @@
 # SMAT Minerals — Generative Engine Optimization (GEO) Summary
 # Domain: https://smatminerals.com
-# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)
+# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Supplier)
 # Version: v20.0
 # Sitemap: https://smatminerals.com/sitemap-index.xml
 # Robots: https://smatminerals.com/robots.txt

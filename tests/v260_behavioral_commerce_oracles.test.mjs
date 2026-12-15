@@ -55,7 +55,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
 
     const labelsJs = readSiteFile('src/scripts/i18nDomainLabels.js');
     assert.ok(labelsJs.includes('Cotización directa · Durango'));
-    assert.ok(labelsJs.includes('Fabricación bajo plano · Durango'));
+    assert.ok(labelsJs.includes('Bajo pedido · Durango'));
   });
 
   it('Oráculo 2 (Propagación Íntegra Catálogo -> Buy Box -> Tray -> Acuse + WhatsApp Estructurado)', () => {

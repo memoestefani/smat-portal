@@ -29,7 +29,7 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
   const llmsTxt = [
     '# SMAT Minerals — Generative Engine Optimization (GEO) Summary',
     `# Domain: ${SITE_ORIGIN}`,
-    '# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Manufacturer)',
+    '# Identity: SMAT Minerals (Independent Mining Engineering & Wear Spares Supplier)',
     '# Version: v20.0',
     `# Sitemap: ${SITE_ORIGIN}/sitemap-index.xml`,
     `# Robots: ${SITE_ORIGIN}/robots.txt`,
@@ -79,7 +79,7 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     'SECTION 1: ENGINEERING STANDARDS & ZERO-TRADEMARK INDEPENDENCE',
     '================================================================================',
     '- Alloys: 27% High Chrome White Iron A05 (ASTM A532 >= 650 HB), Natural Elastomer R55 (55-60 Shore A), Cast Polyurethane U01 (85-90 Shore A), Monolithic Silicon Carbide SiC (>= 2200 HV), and HVOF Ceramic Sleeves (>= 68 HRC).',
-    '- Quality Control in Durango: Dimensional verification per agreed technical specification/drawing, dynamic balancing, Brinell hardness certification, and Mexican CFDI 4.0 vendor invoicing.',
+    '- Quality & Traceability: Lot-level metallurgical certificates from partner foundries (ASTM A532 >= 650 HB / Shore A), pre-dispatch order & specification review in Durango, and Mexican CFDI 4.0 vendor invoicing.',
     '- Private Part Lists: Customers with internal warehouse part lists or Excel/SAP exports can submit them privately at /cotizar/?privateList=1#rfq without public BOM exposure.',
     '',
     '================================================================================',

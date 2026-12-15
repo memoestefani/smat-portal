@@ -599,8 +599,8 @@
         "hd_bytes": 98446,
         "image_origin": "durango_real",
         "object_verified": true,
-        "captionEs": "Verificación metalúrgica XRF (27.209% Cr · ≥650 HB) sobre impulsor A05",
-        "captionEn": "XRF metallurgical verification (27.209% Cr · >=650 HB) on A05 impeller"
+        "captionEs": "Reporte metalúrgico XRF de lote (27.209% Cr · ≥650 HB) sobre impulsor A05",
+        "captionEn": "Batch XRF metallurgical report (27.209% Cr · >=650 HB) on A05 impeller"
       },
       {
         "slot": "r55",

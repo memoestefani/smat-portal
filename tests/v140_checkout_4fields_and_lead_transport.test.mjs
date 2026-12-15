@@ -405,4 +405,22 @@ test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Enginee
   ]) {
     assert.equal(forbiddenPromisesRe.test(readSiteFile(rel)), false, `${rel} no debe prometer mismo dia, 24h ni cotejo 1:1`);
   }
+
+  const forbiddenFoundryOrOriginRe = /Durango\s+Foundry|Durango-Manufactured|Wear\s+Spares\s+Manufacturer|master-template|anticipo\s+para\s+fundici[oó]n|casting\s+advance|XRF\s+en\s+SMAT\s+Durango|dur[oó]metro\s+Brinell|\bchina\b|\bchinos\b/i;
+  for (const rel of [
+    'src/components/Header.astro',
+    'src/pages/nosotros.astro',
+    'src/pages/en/about.astro',
+    'src/pages/garantia.astro',
+    'src/pages/en/warranty.astro',
+    'src/components/QuoteWizard.astro',
+    'src/scripts/quoteWizardController.js',
+    'src/scripts/seoSerpBudget.js',
+    'src/scripts/seoStructuredData.js',
+    'tools/build_product_pdfs.mjs',
+    'public/llms.txt',
+    'public/llms-full.txt',
+  ]) {
+    assert.equal(forbiddenFoundryOrOriginRe.test(readSiteFile(rel)), false, `${rel} no debe afirmar fundicion propia, laboratorio en bodega ni origen extranjero`);
+  }
 });

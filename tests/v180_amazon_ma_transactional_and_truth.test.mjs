@@ -141,7 +141,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
 
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('con fotos'), false);
     assert.equal(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('photo catalog'), false);
-    assert.ok(readSiteFile('src/scripts/i18nDomainLabels.js').toLowerCase().includes('bajo plano'));
+    assert.ok(readSiteFile('src/scripts/i18nDomainLabels.js').toLowerCase().includes('bajo pedido'));
     assert.equal(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('catalog-availability-select'), false);
     const flotSrc = readSiteFile('src/components/islands/FlotationCalculatorIsland.astro');
     const vShellSrc = readSiteFile('src/components/VerticalDepartmentShell.astro');

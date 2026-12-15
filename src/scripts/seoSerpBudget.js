@@ -200,12 +200,12 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/garantia/': {
     title: 'Garantía Dimensional, Cr27 >=650 HB y Trazabilidad | SMAT',
     description:
-      'Revisión dimensional bajo especificación de barrenos/caras, reporte espectrométrico Cr27 y dureza Brinell/Shore previo al embarque en Durango.',
+      'Garantía contra especificación, reporte metalúrgico de colada Cr27 por lote y soporte desde Almacén Durango.',
   },
   '/en/warranty/': {
     title: 'Dimensional Fit Warranty, Cr27 & Traceability | SMAT',
     description:
-      'Master-template bolt and face dimensional inspection, Cr27 spectroscopy and Brinell hardness verification prior to dispatch from Durango.',
+      'Dimensional fit warranty per specification, batch Cr27 heat chemistry reports and Durango warehouse support.',
   },
   '/contacto/': {
     title: 'Contacto Directo y Logística Durango | SMAT Minerals',
@@ -248,14 +248,14 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Inspect real slurry cavitation, Cr27 abrasion, filter cloth blinding and cyclone roping failures to specify the exact replacement part.',
   },
   '/nosotros/': {
-    title: 'Ingeniería, Cr27 y Almacén Durango | SMAT',
+    title: 'Ingeniería, Suministro y Almacén Durango | SMAT',
     description:
-      'Almacén SMAT Minerals en Durango, México: fabricación bajo plano, Cr27 27% A05, elastómeros R55/PU, control dimensional y embarques.',
+      'Almacén SMAT Minerals en Durango, México: suministro especializado en Cr27 A05, elastómeros R55/PU, trazabilidad y embarques.',
   },
   '/en/about/': {
-    title: 'Durango Foundry, Fabrication & Warehouse | SMAT',
+    title: 'Durango Mining Supply & Warehouse | SMAT',
     description:
-      'SMAT Minerals Warehouse in Durango, Mexico: custom fabrication, 27% High Chrome A05, R55/PU elastomers, dimensional QA and national dispatch.',
+      'SMAT Minerals Warehouse in Durango, Mexico: 27% High Chrome A05, R55/PU elastomers, batch traceability and dispatch.',
   },
   '/aviso/': {
     title: 'Aviso Legal y Política de Privacidad Zero-Cookie | SMAT',

@@ -46,14 +46,14 @@ const cartLabels = isEs ? SMAT_CART_LABELS.es : SMAT_CART_LABELS.en;
 
     <!-- Modalidad de intercambio GGG40 se elige exclusivamente en ProductBuyBox (005M) -->
 
-    <!-- Condicional: solo visible si hay partidas bajo fabricación -->
+    <!-- Condicional: solo visible si hay partidas bajo pedido -->
     <div id="smat-qtray-g5-wrap" class="smat-qtray-tradein-box hidden" hidden>
       <label class="smat-qtray-tradein-label">
         <input type="checkbox" id="smat-qtray-g5-advance" data-g5-advance-confirm class="smat-qtray-checkbox" />
         <span>
-          <strong>{isEs ? 'Programación bajo plano (50% / 50%)' : 'Made-to-Order Terms (50% / 50%)'}</strong>
+          <strong>{isEs ? 'Condición bajo pedido (50% / 50%)' : 'Special-Order Terms (50% / 50%)'}</strong>
           <span id="smat-qtray-g5-badge" class="smat-qtray-tradein-note">
-            {isEs ? 'Aplica a placas 16 bar, celdas o fabricación especial' : 'Applies to 16-bar plates, cells or custom items'}
+            {isEs ? 'Aplica a placas 16 bar, celdas o equipos bajo pedido' : 'Applies to 16-bar plates, cells or special-order items'}
           </span>
         </span>
       </label>
