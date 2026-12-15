@@ -34,7 +34,7 @@ const caseRouteMap: Record<string, { circuitPathEs: string; circuitPathEn: strin
   <div class="cases-container">
     <div class="cases-header">
       <span class="evidence-badge">
-        {isEn ? "SHIFT LOGS & HARD OPERATIONAL DATA" : "REGISTROS DE TURNO Y DATOS DUROS EN MINA"}
+        {isEn ? "TECHNICAL APPLICATION & SELECTION PROFILES" : "ESCENARIOS DE APLICACIÓN Y SELECCIÓN TÉCNICA"}
       </span>
       <h2 class="cases-title">{isEn ? title_en : title_es}</h2>
       <p class="cases-lead">{isEn ? subtitle_en : subtitle_es}</p>
@@ -54,12 +54,12 @@ const caseRouteMap: Record<string, { circuitPathEs: string; circuitPathEn: strin
           </div>
 
           <div class="case-block">
-            <span class="case-label">{isEn ? "WEAR PART INSTALLED & SHOP FIT:" : "REFACCIÓN INSTALADA Y AJUSTE:"}</span>
+            <span class="case-label">{isEn ? "APPLICABLE SMAT CONFIGURATION:" : "CONFIGURACIÓN SMAT APLICABLE:"}</span>
             <p class="case-text">{isEn ? item.solution_en : item.solution_es}</p>
           </div>
 
           <div class="case-result-box">
-            <span class="result-label">{isEn ? "MEASURED GAINS & DOWNTIME AVOIDED:" : "DÍAS GANADOS Y PAROS EVITADOS:"}</span>
+            <span class="result-label">{isEn ? "CIRCUIT OPERATING OBJECTIVE:" : "OBJETIVO OPERATIVO EN CIRCUITO:"}</span>
             <p class="result-text">{isEn ? item.result_en : item.result_es}</p>
           </div>
 

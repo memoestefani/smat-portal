@@ -423,4 +423,9 @@ test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Enginee
   ]) {
     assert.equal(forbiddenFoundryOrOriginRe.test(readSiteFile(rel)), false, `${rel} no debe afirmar fundicion propia, laboratorio en bodega ni origen extranjero`);
   }
+
+  const unsourcedCaseMetricsRe = /54\s+d[ií]as|12\.8%|140\s+m|\+1\.4%|2\.5\s+paros|665\s+HB|REGISTROS\s+DE\s+TURNO/i;
+  for (const rel of ['data/cases.json', 'src/components/CaseCards.astro']) {
+    assert.equal(unsourcedCaseMetricsRe.test(readSiteFile(rel)), false, `${rel} no debe contener metricas ilustrativas sin fuente verificada`);
+  }
 });
