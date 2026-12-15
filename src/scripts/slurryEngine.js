@@ -25,7 +25,7 @@ export const MECHANICAL_DIAGNOSTICS = {
     id: 'bearing_vibration',
     symptomEs: 'Vibración armónica excesiva y calentamiento en soporte de rodamientos', symptomEn: 'Harmonic vibration and bearing cartridge overheating',
     causeEs: 'Desbalance dinámico por desgaste asimétrico del impulsor o fatiga de rodamientos.', causeEn: 'Dynamic unbalance from uneven impeller erosion or bearing fatigue.',
-    actionEs: 'Despacho de ensamble de rodamientos con Garantía de Ajuste Dimensional Drop-In 1:1 y Trazabilidad de Lote en Almacén Durango.', actionEn: 'Dispatch bearing cartridge assembly with 1:1 Drop-In Dimensional Fit Guarantee and Batch Traceability in Durango Warehouse.', threshold: 'L10h < 15,000 h o Fr > 18 kN (Tensión V-Belt)', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
+    actionEs: 'Despacho de ensamble de rodamientos con Ajuste Dimensional Estándar (Drop-In) y Trazabilidad de Lote en Almacén Durango.', actionEn: 'Dispatch bearing cartridge assembly with Standard Drop-In Dimensional Fit and Batch Traceability in Durango Warehouse.', threshold: 'L10h < 15,000 h o Fr > 18 kN (Tensión V-Belt)', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
   },
   seal_stuffing_box: {
     id: 'seal_stuffing_box',
@@ -253,15 +253,15 @@ export function validatePlantLeadInput(params = {}) {
     activeTrustBoundaryId = 'bound-blind-quote';
     activeTrustBoundaryTitleEs = 'Límite Técnico: Cotización a Ciegas Sin Datos Mínimos';
     activeTrustBoundaryTitleEn = 'Technical Limit: Blind Quote Without Minimum Part Data';
-    activeTrustBoundaryReasonEs = 'Para garantizar intercambiabilidad 1:1 sin retrabajos en paro de planta, indique serie de bomba, código de pieza o medidas básicas con flexómetro.';
-    activeTrustBoundaryReasonEn = 'To ensure 1:1 drop-in fit without plant downtime rework, enter pump series, part code, or tape-measure dimensions.';
+    activeTrustBoundaryReasonEs = 'Para validar compatibilidad dimensional sin retrabajos en paro de planta, indique serie de bomba, código de pieza o medidas básicas con flexómetro.';
+    activeTrustBoundaryReasonEn = 'To ensure dimensional drop-in compatibility without plant downtime rework, enter pump series, part code, or tape-measure dimensions.';
   }
   const plausible = warnings.length === 0 && activeTrustBoundaryId === null;
   const isIdentifiedPlant = companyRaw.length >= 2 && !companyRaw.toLowerCase().includes('no especificado');
   let classification = 'GENERAL_INQUIRY';
   let badgeLabelEs = 'PARÁMETROS FÍSICAMENTE PLAUSIBLES • REVISIÓN INGENIERÍA';
   let badgeLabelEn = 'PHYSICALLY PLAUSIBLE PARAMETERS • ENGINEERING REVIEW';
-  let slaCommitmentEs = 'Atención Mismo Día Hábil • Validación dimensional 1:1 en Almacén Durango';
+  let slaCommitmentEs = 'Atención Técnica Directa • Validación dimensional estándar en Almacén Durango';
   if (!plausible) {
     classification = 'OUT_OF_DOMAIN_WARNING';
     badgeLabelEs = 'ALERTA DE FRONTERA TÉCNICA • REQUIERE AJUSTE DE INGENIERÍA';
@@ -271,7 +271,7 @@ export function validatePlantLeadInput(params = {}) {
     classification = 'PRIORITY_MINING_PLANT';
     badgeLabelEs = 'PLANTA MINERA VERIFICADA • PARÁMETROS PLAUSIBLES (ATENCIÓN PRIORITARIA)';
     badgeLabelEn = 'VERIFIED MINING PLANT • PLAUSIBLE PARAMETERS (PRIORITY DESK)';
-    slaCommitmentEs = 'Atención Prioritaria Paro de Planta • Garantía de Ajuste Dimensional Drop-In 1:1 y Trazabilidad de Lote en Durango';
+    slaCommitmentEs = 'Atención Prioritaria Paro de Planta • Ajuste Dimensional Estándar (Drop-In) y Trazabilidad de Lote en Durango';
   }
   const strictBlindCheck = Boolean(params.strictBlindCheck ?? params.strict_blind_check);
   return { plausible, classification, badgeLabelEs, badgeLabelEn, slaCommitmentEs, activeTrustBoundaryId, activeTrustBoundaryTitleEs, activeTrustBoundaryTitleEn, activeTrustBoundaryReasonEs, activeTrustBoundaryReasonEn, warnings, tempC, strictBlindCheck };

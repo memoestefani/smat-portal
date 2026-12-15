@@ -12,7 +12,7 @@
 SECTION 1: ENGINEERING STANDARDS & ZERO-TRADEMARK INDEPENDENCE
 ================================================================================
 - Alloys: 27% High Chrome White Iron A05 (ASTM A532 >= 650 HB), Natural Elastomer R55 (55-60 Shore A), Cast Polyurethane U01 (85-90 Shore A), Monolithic Silicon Carbide SiC (>= 2200 HV), and HVOF Ceramic Sleeves (>= 68 HRC).
-- Quality Control in Durango: 1:1 physical pattern metrology check (ISO 2768-m), dynamic balancing, Brinell hardness certification, and Mexican CFDI 4.0 vendor invoicing.
+- Quality Control in Durango: Dimensional verification per agreed technical specification/drawing, dynamic balancing, Brinell hardness certification, and Mexican CFDI 4.0 vendor invoicing.
 - Private Part Lists: Customers with internal warehouse part lists or Excel/SAP exports can submit them privately at /cotizar/?privateList=1#rfq without public BOM exposure.
 
 ================================================================================

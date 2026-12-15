@@ -23,7 +23,7 @@ function buildSkuPdfBuffer({ sku, company, lang }) {
   const hardness = isEs ? sku.hardness_spec : (sku.hardness_spec_en || sku.hardness_spec);
   const sizes = Array.isArray(sku?.variant_matrix?.sizes) && sku.variant_matrix.sizes.length > 0
     ? sku.variant_matrix.sizes.join(', ')
-    : (Array.isArray(sku.available_series) && sku.available_series.length > 0 ? sku.available_series.join(', ') : 'Estandar 1:1');
+    : (Array.isArray(sku.available_series) && sku.available_series.length > 0 ? sku.available_series.join(', ') : 'Estandar');
   const mats = Array.isArray(sku.available_materials) && sku.available_materials.length > 0
     ? sku.available_materials.join(', ')
     : (sku.default_material || 'A05');
@@ -48,7 +48,7 @@ function buildSkuPdfBuffer({ sku, company, lang }) {
     subtitle: `${summary}`,
     sections: [
       {
-        heading: isEs ? '1. ESPECIFICACION DIMENSIONAL Y METALURGICA (COTEJO 1:1)' : '1. DIMENSIONAL & METALLURGICAL SPECIFICATION (1:1 FIT)',
+        heading: isEs ? '1. ESPECIFICACION DIMENSIONAL Y METALURGICA' : '1. DIMENSIONAL & METALLURGICAL SPECIFICATION',
         lines: [
           `• ${isEs ? 'Aplicación en planta' : 'Mill application'}: ${compat || title}`,
           `• ${isEs ? 'Medidas / Series disponibles' : 'Available frames / sizes'}: ${sizes}`,
@@ -64,7 +64,7 @@ function buildSkuPdfBuffer({ sku, company, lang }) {
         lines: [
           `• SAT ProdServ: ${sat.clave_prod_serv} | Unidad: ${sat.clave_unidad} | TIGIE: ${sat.fraccion_arancelaria}`,
           `• ${isEs ? 'Esquema' : 'Billing'}: ${isEs ? 'Compra directa CFDI 4.0 u Orden de Compra SAP/ERP' : 'Direct CFDI 4.0 invoice or SAP/ERP Purchase Order'}`,
-          `• ${isEs ? 'Control de calidad en Durango' : 'Durango QA check'}: ${isEs ? 'Plantilla maestra de barrenos/caras + durómetro Brinell/Shore previo al embarque' : 'Master template dimensional check + Brinell/Shore hardness prior to dispatch'}`,
+          `• ${isEs ? 'Control de calidad en Durango' : 'Durango QA check'}: ${isEs ? 'Revision de medidas contra especificacion y plano + durometro Brinell/Shore previo al embarque' : 'Dimensional check per agreed drawing/spec + Brinell/Shore hardness prior to dispatch'}`,
         ],
       },
       {

@@ -133,7 +133,7 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
         answer: `Available frames/sizes: ${sizes}. Supplied materials include ${mats} (${hardness}). ${compat ? `Application: ${compat}.` : ''}`.trim(),
       },
       {
-        question: `How does SMAT guarantee 1:1 dimensional fit before shipping ${title}?`,
+        question: `How does SMAT verify dimensional fit before shipping ${title}?`,
         answer: `Every lot undergoes master-template bolt and face dimensional inspection in Durango, Mexico plus Brinell or Shore hardness check prior to dispatch. ${massTextEn}`,
       },
       {
@@ -149,8 +149,8 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
       answer: `Medidas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
     },
     {
-      question: `¿Cómo verifican el ajuste dimensional 1:1 antes de embarcar desde Durango?`,
-      answer: `Cada partida pasa por cotejo físico con plantilla maestra de barrenos/caras y medición de dureza Brinell o Shore en nuestro almacén de Durango. ${massTextEs}`,
+      question: `¿Cómo verifican las especificaciones dimensionales antes de embarcar desde Durango?`,
+      answer: `Cada partida se verifica contra especificación dimensional estándar, plano acordado y dureza Brinell o Shore en nuestro almacén de Durango. ${massTextEs}`,
     },
     {
       question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,

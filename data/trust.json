@@ -3,20 +3,20 @@
   "title_en": "Commercial Trust & Engineering Warranty Charter",
   "subtitle_es": "Respaldo directo en Almacén Durango. Revisa nuestra garantía de ajuste y los límites claros de cada pieza.",
   "subtitle_en": "Operational assurance at our Durango Central Warehouse. Clear clarity on assembly warranty, dimensional interchangeability, and technical application boundaries.",
-  "protocol_policy_es": "Medimos cada pieza contra patrón 1:1 en Durango. Probamos el giro y la dureza antes de enviar.",
-  "protocol_policy_en": "Components undergo 1:1 dimensional verification against standard casings, shaft rotation testing, and Brinell hardness inspection at our Durango warehouse prior to shipment.",
+  "protocol_policy_es": "Verificamos especificaciones dimensionales, geometría estándar y dureza de material previo al embarque desde Durango.",
+  "protocol_policy_en": "Components undergo dimensional specification verification against standard geometries and hardness inspection prior to shipment from Durango.",
   "pillars": [
     {
       "id": "planta_durango",
       "title_es": "1. Revisión física en Almacén Durango",
       "title_en": "1. Dimensional Inspection & Fit Verification at Durango Warehouse",
-      "description_es": "Medimos cada pieza en Durango antes del envío. Aseguramos ajuste exacto con tu equipo sin recortes ni soplete en la mina.",
-      "description_en": "Every component and assembly undergoes metrological dimensional verification at our Durango facilities prior to dispatch. We guarantee 100% interchangeable fit with standard frames without field torch adaptations."
+      "description_es": "Revisamos medidas y especificación en Durango antes del envío para asegurar compatibilidad con tu equipo sin adaptaciones en mina.",
+      "description_en": "Every component and assembly undergoes dimensional specification review at our Durango facilities prior to dispatch for interchangeable fit with standard frames."
     },
     {
       "id": "balanceo_dinamico",
-      "title_es": "2. Giro de eje y ajuste 1:1",
-      "title_en": "2. Shaft Concentricity & 1:1 Drop-In Dimensional Fit",
+      "title_es": "2. Giro de eje y ajuste dimensional estándar",
+      "title_en": "2. Shaft Concentricity & Standard Dimensional Fit",
       "description_es": "Revisamos el cono, el giro y el ajuste de impulsores, camisas y cartuchos en Durango antes de cargar.",
       "description_en": "Impellers, shaft sleeves, and bearing cartridges undergo metrological concentricity and tapered seat verification at our Durango warehouse prior to dispatch."
     },
@@ -29,8 +29,8 @@
     },
     {
       "id": "patio_entrega",
-      "title_es": "4. Carga rápida en patio Durango",
-      "title_en": "4. Warehouse Logistics & Immediate Dispatch (Torton & Flatbed Access)",
+      "title_es": "4. Carga programada en patio Durango",
+      "title_en": "4. Warehouse Logistics & Scheduled Dispatch (Torton & Flatbed Access)",
       "description_es": "Nuestro patio en Durango cuenta con montacargas para rabón, torton o tráiler. Enviamos directo a cualquier zona minera del país.",
       "description_en": "Durango Warehouse facilities equipped with forklift maneuvering for loading onto rigid trucks, torton, or flatbed trailers with direct freight across Mexico."
     }
@@ -39,8 +39,8 @@
     {
       "scope_es": "Compatibilidad dimensional y ajuste mecánico",
       "scope_en": "Dimensional fit & mechanical compatibility",
-      "smat_covers_es": "Garantía total de intercambio 1:1 con geometrías 1.5x1\" a 10x8\" y celdas 50-300 ft³.",
-      "smat_covers_en": "100% replacement guarantee for dimensional interchange with 1.5x1\" to 10x8\" geometries.",
+      "smat_covers_es": "Compatibilidad dimensional con geometrías estándar de 1.5x1\" a 10x8\" y celdas 50-300 ft³ bajo especificación.",
+      "smat_covers_en": "Dimensional compatibility across 1.5x1\" to 10x8\" standard geometries per agreed specification.",
       "manufacturer_covers_es": "Planos certificados y matrices de fundición normalizadas.",
       "manufacturer_covers_en": "Certified manufacturing drawings and standardized casting tooling."
     },

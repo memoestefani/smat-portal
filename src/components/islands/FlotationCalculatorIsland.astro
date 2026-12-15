@@ -69,14 +69,14 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
             ? 'Repuestos en poliuretano y hule para celdas de flotación y acondicionadores (50 a 300 ft³).'
             : 'Polyurethane and molded rubber replacement rotors, diffusers, and coated shafts for 50 to 300 ft³ cells.')
         : (isEs
-            ? 'Mecanismos suspendidos, rotores y estatores con acople 1:1 para celdas y acondicionadores sin obra civil.'
-            : 'Suspended flotation mechanisms, rotors, and stators with 1:1 drop-in fit for cells and conditioners without structural rework.')}
+            ? 'Mecanismos suspendidos, rotores y estatores con acople estándar para celdas y acondicionadores sin obra civil.'
+            : 'Suspended flotation mechanisms, rotors, and stators with standard drop-in fit for cells and conditioners without structural rework.')}
     >
       <div slot="assistant" class={`${variant !== 'hub' ? 'card detail-card ' : ''}smat-mb-md`}>
         <div class="flotation-5zone-box" id={stratumId} data-cell-dropin-matrix="gorain-1997">
           <div class="wb-progressive-drawer smat-sim-accordion" id="flot-sim-accordion" role="region" aria-label={isEs ? 'Calculadora técnica de flotación' : 'Technical flotation calculator'}>
             <h2 class="smat-sim-heading-clean">
-              {isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople 1:1)' : 'Technical Flotation Calculator (Air Dispersion Jg & 1:1 Drop-In Fit)'}
+              {isEs ? 'Calculadora técnica de Flotación (Dispersión de Aire Jg y Acople Estándar)' : 'Technical Flotation Calculator (Air Dispersion Jg & Standard Drop-In Fit)'}
             </h2>
             <div class="smat-dual-entry-body smat-mt-sm">
             {variant === 'hub' ? (
@@ -89,12 +89,12 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                       ? (isEs ? 'Configuración de Repuestos Rotor-Estator (#18 SP a #30)' : 'Rotor-Stator Spares Configuration (#18 SP to #30)')
                       : (isEs ? 'Ficha Técnica de Celdas y Mecanismos (50–300 ft³)' : 'Flotation Cells & Mechanisms Application Sheet (50–300 ft³)')}
                   </strong>
-                  <span class="embedded-badge">{isEs ? 'Acople 1:1 #18 SP / #24 / #30' : 'Drop-In #18 SP / #24 / #30'}</span>
+                  <span class="embedded-badge">{isEs ? 'Acople Estándar #18 SP / #24 / #30' : 'Drop-In #18 SP / #24 / #30'}</span>
                 </div>
                 <p class="smat-hero-sub smat-mt-sm">
                   {variant === 'mechanisms'
                     ? (isEs
-                        ? 'Rotores, estatores y ejes en poliuretano 90A o hule R55 con acople 1:1.'
+                        ? 'Rotores, estatores y ejes en poliuretano 90A o hule R55 con acople estándar.'
                         : 'Rotors, stators, and coated shafts in 90A polyurethane or R55 rubber.')
                     : (isEs
                         ? 'Celdas y mecanismos precalibrados sin obra civil.'
@@ -148,13 +148,13 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
 
               <div class="card dropin-matrix-card smat-mt-sm" id="flotation-dropin-matrix">
                 <span class="badge badge-copper" data-smat-decision="D8">
-                  {isEs ? 'INTERCAMBIABILIDAD HIDRODINÁMICA 1:1' : '1:1 HYDRODYNAMIC DROP-IN FIT'}
+                  {isEs ? 'INTERCAMBIABILIDAD HIDRODINÁMICA ESTÁNDAR' : 'STANDARD HYDRODYNAMIC DROP-IN FIT'}
                 </span>
                 <h2>{isEs ? 'Matriz de Compatibilidad Geométrica Drop-In (Rotor-Estator y Cabezales)' : 'Drop-In Dimensional Compatibility Matrix'}</h2>
                 <p class="matrix-sub">
                   {isEs
-                    ? 'Sustitución 1:1 sin modificar bridas ni pernos. Conserva u₂ y dispersión Jg.'
-                    : 'Direct 1:1 drop-in fit without flange changes, keeping u₂ and gas flux Jg.'}
+                    ? 'Sustitución directa sin modificar bridas ni pernos. Conserva u₂ y dispersión Jg.'
+                    : 'Direct drop-in fit without flange changes, keeping u₂ and gas flux Jg.'}
                 </p>
                 <div class="table-scroll">
                   <table class="spec-table">
@@ -230,7 +230,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                     <td>50 ft³ (1.4 m³), 100 ft³ (2.8 m³), 200 ft³ (5.6 m³), 300 ft³ (8.5 m³)</td>
                   </tr>
                   <tr>
-                    <td>{isEs ? 'Despiece en 5 Zonas Acople 1:1' : '5-Zone Drop-In Retrofit'}</td>
+                    <td>{isEs ? 'Despiece en 5 Zonas Acople Estándar' : '5-Zone Drop-In Retrofit'}</td>
                     <td>{isEs ? 'Cabezal, Eje Hueco, Tubo de Tiro, Rotor Estrella y Difusor/Estator (#18 SP, #24, #30)' : 'Pedestal, Hollow Shaft, Draft Tube, Star Rotor & Stator (#18 SP, #24, #30)'}</td>
                   </tr>
                   <tr>

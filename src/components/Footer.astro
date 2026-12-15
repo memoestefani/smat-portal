@@ -69,7 +69,7 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
         <ul class="footer-links smat-footer-links-spaced">
           <li><a href={isEs ? catalogSurface.pathEs : catalogSurface.pathEn}><strong>{isEs ? `Catálogo completo (${catalogCount} familias)` : `Full Catalog (${catalogCount} families)`}</strong></a></li>
           <li><a href={isEs ? '/diagnostico/' : '/en/diagnostics/'}>{isEs ? 'Diagnóstico de Fallas en Planta' : 'Plant Equipment Failure Diagnostics'}</a></li>
-          <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional 1:1' : '1:1 Dimensional Fit Warranty'}</a></li>
+          <li><a href={isEs ? '/garantia/' : '/en/warranty/'}>{isEs ? 'Garantía de Ajuste Dimensional' : 'Dimensional Fit Warranty'}</a></li>
           <li><a href={isEs ? '/cumplimiento/' : '/en/compliance/'}>{isEs ? 'Alta de Proveedor SAT / CFDI 4.0' : 'Supplier Registration & CFDI 4.0'}</a></li>
           <li><a href={isEs ? '/nosotros/' : '/en/about/'}>{isEs ? 'Almacén Durango' : 'Durango Warehouse'}</a> · <a href={isEs ? '/cobertura/' : '/en/coverage/'}>{isEs ? 'Cobertura' : 'Coverage'}</a> · <a href={isEs ? '/cobertura/#guides-heading' : '/en/coverage/#guides-heading'}>{isEs ? 'Guías' : 'Guides'}</a> · <a href={isEs ? '/contacto/' : '/en/contact/'}>{isEs ? 'Contacto' : 'Contact'}</a></li>
         </ul>
@@ -82,8 +82,8 @@ const checkoutSurface = CANONICAL_FOUR_SURFACES.find((s) => s.id === 'checkout')
           </div>
           <p class="logistics-text">
             {isEs
-              ? 'Patio listo para rabón, torton y tráiler. Puedes ver la medida 1:1 y la dureza antes de cargar.'
-              : 'Durango yard engineered for rigid trucks, tandem heavy haulers, and flatbeds. 1:1 dimensional verification prior to loading.'}
+              ? 'Patio listo para rabón, torton y tráiler. Coordinamos carga y revisión de especificación previa al embarque.'
+              : 'Durango yard engineered for rigid trucks, tandem heavy haulers, and flatbeds. Technical spec review prior to loading.'}
           </p>
         </div>
       </div>

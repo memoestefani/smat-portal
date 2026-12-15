@@ -131,7 +131,7 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
               <th>{isEs ? 'Referencia Interna / Tag:' : 'Internal Reference / Tag:'}</th>
               <td id="field-client-ref">{isEs ? 'Sin referencia de placa declarada' : 'No nameplate reference declared'}</td>
               <th>{isEs ? 'Medidas de Campo (Flexómetro):' : 'Field Dimensions (Tape Measure):'}</th>
-              <td id="field-dimensions">{isEs ? 'Verificación con patrón 1:1 en Durango' : '1:1 pattern check in Durango'}</td>
+              <td id="field-dimensions">{isEs ? 'Especificación dimensional estándar en Durango' : 'Standard dimensional spec in Durango'}</td>
             </tr>
             <tr>
               <th>{isEs ? 'Condiciones y Notas:' : 'Process Slurry Notes:'}</th>
@@ -172,8 +172,8 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
             <tr>
               <th>{isEs ? 'Tipo de Solicitud:' : 'Requisition Type:'}</th>
               <td id="field-type">{isEs ? 'Refacción de Desgaste / Continuidad Operativa' : 'Wear Spare Part / Operational Continuity'}</td>
-              <th>{isEs ? 'Cotejo Metrológico:' : 'Dimensional Check:'}</th>
-              <td>{isEs ? 'Verificación 1:1 en Durango (ISO 2768-m)' : 'Durango 1:1 Verification (ISO 2768-m)'}</td>
+              <th>{isEs ? 'Control Dimensional:' : 'Dimensional Check:'}</th>
+              <td>{isEs ? 'Tolerancias estándar en Durango (ISO 2768-m)' : 'Durango Standard Tolerances (ISO 2768-m)'}</td>
             </tr>
           </tbody>
         </table>
@@ -202,8 +202,8 @@ const ssrEmptyVm = buildAcuseViewModel({ lifecycleState: 'EMPTY', items: [], loc
         </h2>
         <p class="terms-text">
           {isEs
-            ? 'Este acuse confirma su solicitud con folio único. Cada impulsor, voluta o conjunto incluye colada certificada Alto Cromo 27% (>650 HB) y cotejo dimensional 1:1 ISO 2768-m en SMAT Durango (Mariano Salas #114).'
-            : 'This document confirms formal intake under an institutional folio. Pump impellers, volutes, and assemblies include certified 27% High Chrome metallurgy (>650 HB) and ISO 2768-m 1:1 dimensional verification at SMAT Durango (Mariano Salas #114).'}
+            ? 'Este acuse confirma su solicitud con folio único. Cada impulsor, voluta o conjunto incluye colada certificada Alto Cromo 27% (>650 HB) y tolerancia ISO 2768-m en SMAT Durango (Mariano Salas #114).'
+            : 'This document confirms formal intake under an institutional folio. Pump impellers, volutes, and assemblies include certified 27% High Chrome metallurgy (>650 HB) and ISO 2768-m tolerances at SMAT Durango (Mariano Salas #114).'}
         </p>
         <div class="coyote-seal-notice facility-guarantee-notice" id="vendor-passport-section">
           <strong>{isEs ? 'Validez Técnica y Pasaporte de Proveedor B2B:' : 'Technical Validity & B2B Vendor Passport:'}</strong>{' '}

@@ -66,8 +66,8 @@
     "local_pickup_badge_en": "Direct pickup at Durango Central Warehouse (Scheduled with formal folio)",
     "maneuvers_access": "Patio apto para rabón, torton y tráiler con plataforma",
     "maneuvers_access_en": "Heavy freight yard access: rigid trucks, tandem haulers, and articulated flatbeds",
-    "client_inspection_protocol": "Puedes ver la revisión 1:1 y prueba de dureza antes de cargar tu equipo",
-    "client_inspection_protocol_en": "On-site 1:1 dimensional verification with master template and hardness check prior to cargo tie-down"
+    "client_inspection_protocol": "Revisión de especificaciones técnicas y medidas confirmadas previo al embarque",
+    "client_inspection_protocol_en": "Technical specification and dimensional review confirmed prior to dispatch"
   },
   "same_as": [
     "https://www.linkedin.com/company/smat-minerals/",

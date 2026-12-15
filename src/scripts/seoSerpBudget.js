@@ -140,12 +140,12 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/bombeo/': {
     title: 'Bombas para Lodos y Lotes Húmedos 5:5:4 Cr27/R55 | SMAT',
     description:
-      'Impulsores, volutas, cuellos de succión, expulsores en seco y cartuchos SAE 4140 1:1 para bombeo de pulpa abrasiva en minería mexicana.',
+      'Impulsores, volutas, cuellos de succión, expulsores en seco y cartuchos SAE 4140 para bombeo de pulpa abrasiva en minería mexicana.',
   },
   '/en/pumping/': {
     title: 'Abrasive Slurry Pumps & Wet-End Spares Cr27 | SMAT',
     description:
-      '1:1 drop-in Cr27/R55 impellers, volute liners, stuffing box & expeller ring dry seals, and SAE 4140 bearing cartridges from Durango.',
+      'Drop-in Cr27/R55 impellers, volute liners, stuffing box & expeller ring dry seals, and SAE 4140 bearing cartridges from Durango.',
   },
   '/clasificacion/': {
     title: 'Trituración, Molienda, Hidrociclones SiC y Cribas | SMAT',
@@ -198,12 +198,12 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Overland spares dispatch coordinated from Durango to 22 mining states across Mexico including Sonora, Zacatecas, Chihuahua, Sinaloa and SLP.',
   },
   '/garantia/': {
-    title: 'Garantía 1:1, Dureza Cr27 >=650 HB y Trazabilidad | SMAT',
+    title: 'Garantía Dimensional, Cr27 >=650 HB y Trazabilidad | SMAT',
     description:
-      'Verificación física con plantilla maestra de barrenos/caras, reporte espectrométrico Cr27 y dureza Brinell/Shore antes de embarcar en Durango.',
+      'Revisión dimensional bajo especificación de barrenos/caras, reporte espectrométrico Cr27 y dureza Brinell/Shore previo al embarque en Durango.',
   },
   '/en/warranty/': {
-    title: '1:1 Fit Warranty, Cr27 Hardness & Traceability | SMAT',
+    title: 'Dimensional Fit Warranty, Cr27 & Traceability | SMAT',
     description:
       'Master-template bolt and face dimensional inspection, Cr27 spectroscopy and Brinell hardness verification prior to dispatch from Durango.',
   },
@@ -235,27 +235,27 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/en/quote/': {
     title: 'B2B Quote Console & Private Part List | SMAT',
     description:
-      'Submit your mining spares RFQ with CFDI 4.0 or SAP PO support. Paste private OEM codes or Excel lists for 1:1 dimensional verification.',
+      'Submit your mining spares RFQ with CFDI 4.0 or SAP PO support. Paste private OEM codes or Excel lists for dimensional verification.',
   },
   '/diagnostico/': {
     title: 'Diagnóstico Visual de Desgaste en Planta | SMAT',
     description:
-      'Identifica fallas reales de cavitación, erosión Cr27, rotura de lonas o acordonamiento en campo y selecciona la refacción exacta 1:1.',
+      'Identifica fallas reales de cavitación, erosión Cr27, rotura de lonas o acordonamiento en campo y selecciona la refacción técnica adecuada.',
   },
   '/en/diagnostics/': {
     title: 'Visual Plant Wear & Failure Diagnostics | SMAT',
     description:
-      'Inspect real slurry cavitation, Cr27 abrasion, filter cloth blinding and cyclone roping failures to specify the exact 1:1 replacement.',
+      'Inspect real slurry cavitation, Cr27 abrasion, filter cloth blinding and cyclone roping failures to specify the exact replacement part.',
   },
   '/nosotros/': {
     title: 'Ingeniería, Cr27 y Almacén Durango | SMAT',
     description:
-      'Almacén SMAT Minerals en Durango, México: fabricación bajo plano, Cr27 27% A05, elastómeros R55/PU, metrología 1:1 y embarques nacionales.',
+      'Almacén SMAT Minerals en Durango, México: fabricación bajo plano, Cr27 27% A05, elastómeros R55/PU, control dimensional y embarques.',
   },
   '/en/about/': {
     title: 'Durango Foundry, Fabrication & Warehouse | SMAT',
     description:
-      'SMAT Minerals Warehouse in Durango, Mexico: custom fabrication, 27% High Chrome A05, R55/PU elastomers, 1:1 metrology and national dispatch.',
+      'SMAT Minerals Warehouse in Durango, Mexico: custom fabrication, 27% High Chrome A05, R55/PU elastomers, dimensional QA and national dispatch.',
   },
   '/aviso/': {
     title: 'Aviso Legal y Política de Privacidad Zero-Cookie | SMAT',
@@ -290,7 +290,7 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/en/products/ah-series-slurry-pump-impeller/': {
     title: 'Slurry Pump Impeller 27% High Chrome A05/R55 | SMAT',
     description:
-      '1:1 drop-in 5-vane closed abrasive slurry pump impellers in Cr27 (A05) and R55 rubber with rear pump-out vanes for stuffing box relief.',
+      'Drop-in 5-vane closed abrasive slurry pump impellers in Cr27 (A05) and R55 rubber with rear pump-out vanes for stuffing box relief.',
   },
   '/en/products/suspended-flotation-mechanism-18sp/': {
     title: 'Flotation Tank Rotor-Stator & Mechanism | SMAT',
@@ -325,8 +325,8 @@ export function resolveRouteSeoMeta({ canonicalPath = '/', lang = 'es', title = 
     text: description,
     fallback:
       lang === 'en'
-        ? '1:1 mining spares & process equipment supplied from Durango, Mexico.'
-        : 'Refacciones mineras 1:1 y equipos de proceso desde Durango, México.',
+        ? 'Standard-fit mining spares & process equipment supplied from Durango, Mexico.'
+        : 'Refacciones mineras y equipos de proceso desde Durango, México.',
     maxChars: 155,
   });
   return {

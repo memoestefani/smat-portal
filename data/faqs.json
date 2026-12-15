@@ -11,15 +11,15 @@
       "id": "faq_balanceo_dinamico",
       "question_es": "¿Qué verificación dimensional y de concentricidad realizan a los impulsores de lodos abrasivos?",
       "question_en": "What dimensional and concentricity inspections are performed on slurry pump impellers?",
-      "answer_es": "Todos los impulsores y mecanismos rotatorios pasan por inspección metrológica 1:1 de rosca, cono de flecha, tripleta geométrica (A, B, C) y concentricidad en nuestro Almacén Central Durango antes del despacho para proteger los ensambles de rodamientos de su planta.",
-      "answer_en": "All slurry impellers and rotating components undergo 1:1 metrological inspection of shaft thread, taper, geometric triplet (A, B, C), and concentricity at our Durango Central Warehouse prior to dispatch to protect your plant bearing assemblies."
+      "answer_es": "Todos los impulsores y mecanismos rotatorios cuentan con revisión dimensional de rosca, cono de flecha, tripleta geométrica (A, B, C) y concentricidad conforme a especificación en nuestro Almacén Central Durango antes del despacho.",
+      "answer_en": "All slurry impellers and rotating components undergo dimensional review of shaft thread, taper, geometric triplet (A, B, C), and concentricity per technical specification at our Durango Central Warehouse prior to dispatch."
     },
     {
       "id": "faq_compatibilidad_marcos",
       "question_es": "¿Sus repuestos son intercambiables con bombas existentes en plantas de beneficio?",
       "question_en": "Are your replacement spare parts 100% interchangeable with existing plant pumps?",
-      "answer_es": "Sí. Nuestros componentes cuentan con verificación dimensional milimétrica para intercambio directo 1:1 con bombas estándar de la industria (geometrías 1.5x1\" hasta 10x8\" Succión × Descarga), respetando el patrón de pernos, conos de flecha y claros de succión sin necesidad de adaptaciones de soldadura en planta.",
-      "answer_en": "Yes. Our replacement parts undergo tight metrological verification for 1:1 direct interchangeability with industry-standard slurry pumps (1.5x1\" through 10x8\" Suction × Discharge geometries), matching bolt circles, shaft tapers, and suction clearances without field torch modifications."
+      "answer_es": "Sí. Nuestros componentes se fabrican bajo tolerancias estándar de la industria (geometrías 1.5x1\" hasta 10x8\" Succión × Descarga), respetando el patrón de pernos, conos de flecha y claros de succión conforme a la ficha confirmada en cotización.",
+      "answer_en": "Yes. Our replacement parts follow industry-standard slurry pump dimensions (1.5x1\" through 10x8\" Suction × Discharge geometries), matching bolt circles, shaft tapers, and suction clearances per the confirmed specification sheet."
     },
     {
       "id": "faq_garantia_metalurgia",
@@ -32,8 +32,8 @@
       "id": "faq_cotizacion_sla",
       "question_es": "¿Cuál es el tiempo de respuesta para una requisición formal o solicitud de cotización?",
       "question_en": "What is the turnaround time for a formal commercial RFQ or quote requisition?",
-      "answer_es": "Nuestro equipo de ingeniería atiende requisiciones y solicitudes de cotización en el mismo día hábil. Para proyectos de celdas de flotación o filtros prensa de jales secos, estructuramos la propuesta técnico-económica preliminar con tiempos claros de entrega y despacho directo desde Durango.",
-      "answer_en": "Our engineering team responds to formal quote requisitions within the same business day. For flotation cell projects or dry tailings filter press packages, we formulate preliminary technical-commercial proposals with clear delivery timelines dispatched from Durango."
+      "answer_es": "Nuestro equipo de ingeniería atiende requisiciones y solicitudes de cotización con agilidad en horario hábil (L–V 08:00–18:00 CST), confirmando disponibilidad y plazos reales de entrega desde Durango. Para proyectos de celdas de flotación o filtros prensa de jales secos, estructuramos la propuesta técnico-económica con tiempos claros.",
+      "answer_en": "Our engineering team responds promptly to formal quote requisitions during business hours (Mon–Fri 08:00–18:00 CST), confirming real availability and delivery lead times from Durango. For flotation cell or dry tailings filter press packages, we prepare preliminary technical-commercial proposals with clear schedules."
     }
   ]
 }

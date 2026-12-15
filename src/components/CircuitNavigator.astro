@@ -68,8 +68,8 @@ function mapNodeRfqHref(circuitId: string, roleId: string, en: boolean) {
       </h2>
       <p class="circuit-lead">
         {isEn
-          ? "Map your grinding classification, flotation, or filtration wear parts with 1:1 dimensional verification in Durango."
-          : "Identifique los equipos y refacciones de su circuito de molienda, flotación o filtración con acople dimensional 1:1."}
+          ? "Map your grinding classification, flotation, or filtration wear parts with verified dimensional fit from Durango."
+          : "Identifique los equipos y refacciones de su circuito de molienda, flotación o filtración bajo especificación dimensional estándar."}
       </p>
 
       <div class="circuit-tabs" role="tablist">
@@ -137,7 +137,7 @@ function mapNodeRfqHref(circuitId: string, roleId: string, en: boolean) {
                     <div class="node-footer">
                       <span class="fit-badge">
                         <span class="fit-dot"></span>
-                        {isEn ? "1:1 Fit · Direct Quote" : "Acople 1:1 · Cotización directa"}
+                        {isEn ? "Standard Fit · Direct Quote" : "Acople Estándar · Cotización directa"}
                       </span>
                       <div class="node-actions-group">
                         <a href={isEn ? node.link_en : node.link_es} class="node-cta node-cta-sheet" aria-label={isEn ? `View ${nodeTitle}` : `Ver ${nodeTitle}`}>

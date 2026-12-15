@@ -417,8 +417,8 @@
       "en": "Set front axial clearance between 0.5 mm and 1.0 mm against the throatbush after shaft torque lockup."
     },
     "compatible_oems_summary": {
-      "es": "Intercambiable dimensional 1:1 en bastidores horizontales serie AH 3x2, 4x3, 6x4, 8x6 y 10x8.",
-      "en": "1:1 dimensional drop-in fit across horizontal AH frames 3x2, 4x3, 6x4, 8x6, and 10x8."
+      "es": "Intercambiable bajo especificación estándar en bastidores horizontales serie AH 3x2, 4x3, 6x4, 8x6 y 10x8.",
+      "en": "Standard dimensional drop-in fit across horizontal AH frames 3x2, 4x3, 6x4, 8x6, and 10x8."
     }
   },
   {
@@ -1012,8 +1012,8 @@
       "en": "Verify 0.08–0.13 mm cold axial end-play prior to belt sheave or direct coupling installation."
     },
     "compatible_oems_summary": {
-      "es": "Cartucho armable 1:1 para reemplazo directo en planta sin retrabajo de base ni placa motor.",
-      "en": "1:1 drop-in cartridge assembly requiring zero baseplate or motor pedestal modification."
+      "es": "Cartucho armable estándar para reemplazo directo en planta sin retrabajo de base ni placa motor.",
+      "en": "Standard drop-in cartridge assembly requiring zero baseplate or motor pedestal modification."
     }
   },
   {
@@ -2273,7 +2273,7 @@
         "slot": "v3",
         "src": "/images/productos/balanza-marcy-v3.webp",
         "caption_es": "Equipo calibrado en mostrador listo para despacho",
-        "caption_en": "Bench-calibrated unit ready for immediate dispatch"
+        "caption_en": "Bench-calibrated unit inspected for dispatch quote"
       }
     ],
     "short_title_es": "Balanza Marcy de Densidad de Pulpa + Vaso 1000 mL",

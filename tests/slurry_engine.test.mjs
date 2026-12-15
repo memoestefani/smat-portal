@@ -83,7 +83,7 @@ test('6. Verificación de Diagnósticos de Fallas Mecánicas (Decisión 1-A)', (
   assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration, 'Diagnóstico de vibración presente');
   assert.ok(MECHANICAL_DIAGNOSTICS.packing_leak, 'Diagnóstico de fuga de empaque presente');
   
-  assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration.actionEs.includes('Drop-In 1:1'), 'Debe incluir directiva de ajuste dimensional Drop-In 1:1');
+  assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration.actionEs.includes('Drop-In'), 'Debe incluir directiva de ajuste dimensional Drop-In');
 });
 
 test('7. Corrección por Altitud Minera y Derating de Motor (Decisión 5-A)', async () => {

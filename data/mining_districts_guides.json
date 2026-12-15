@@ -10,8 +10,8 @@
       "region_en": "Durango & La Laguna Mining Belt",
       "hubs_es": "San Dimas, Guanaceví, La Ciénega, Velardeña, Cuencamé, Topia, Indé",
       "hubs_en": "San Dimas, Guanacevi, La Cienega, Velardena, Cuencame, Topia, Inde",
-      "transit_es": "Mismo día a 24 horas",
-      "transit_en": "Same day to 24 hours",
+      "transit_es": "Coordinación terrestre directa desde Durango (plazo según cotización)",
+      "transit_en": "Direct overland coordination from Durango (lead time confirmed per quote)",
       "freight_es": "Recolección directa en patio Durango, camioneta 3.5 t o camión rabón.",
       "freight_en": "Direct Durango yard pickup, 3.5t carrier or rigid truck."
     },
@@ -21,8 +21,8 @@
       "region_en": "Zacatecas — Highway 45 Corridor",
       "hubs_es": "Fresnillo, Sombrerete, Mazapil, Concepción del Oro, Morelos, Chalchihuites",
       "hubs_en": "Fresnillo, Sombrerete, Mazapil, Concepcion del Oro, Morelos, Chalchihuites",
-      "transit_es": "24 horas terrestres",
-      "transit_en": "24 hours overland",
+      "transit_es": "Flete terrestre programado vía Carretera 45 (plazo según cotización)",
+      "transit_en": "Scheduled overland freight via Highway 45 (lead time per quote)",
       "freight_es": "Consolidado diario o torton directo con factura CFDI 4.0.",
       "freight_en": "Daily consolidated LTL or direct flatbed with CFDI 4.0 invoicing."
     },
@@ -80,8 +80,8 @@
       "failure_mechanism_en": "Cutting erosion and front-shroud recirculation between the impeller and suction throatbush once axial clearance exceeds 2.0 mm, compounded by lower barometric NPSHa.",
       "alloy_recommendation_es": "Alto Cromo A05 (27% Cr, ASTM A532 Clase III Tipo A, ≥650 HB) en descarga de molino gruesa; combinación híbrida con plato trasero en Hule R55 para alimentación a ciclones.",
       "alloy_recommendation_en": "High Chrome A05 (27% Cr, ASTM A532 Class III Type A, >=650 HB) on primary mill discharge; hybrid R55 rubber rear liner configuration on cyclone feed.",
-      "transit_es": "Despacho desde Durango en 12 a 24 horas hacia Fresnillo, Sombrerete, San Dimas y Velardeña.",
-      "transit_en": "Dispatched from Durango within 12 to 24 hours to Fresnillo, Sombrerete, San Dimas, and Velardena.",
+      "transit_es": "Despacho terrestre coordinado desde Durango hacia Fresnillo, Sombrerete, San Dimas y Velardeña (plazo según cotización).",
+      "transit_en": "Coordinated overland dispatch from Durango to Fresnillo, Sombrerete, San Dimas, and Velardena (lead time confirmed per quote).",
       "rows": [
         {
           "param_es": "Dureza requerida en descarga de molino",

@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 3177 >>
+<< /Length 3173 >>
 stream
 0.059 0.090 0.165 rg
 0 726 612 66 re f
@@ -32,7 +32,7 @@ BT /F1 9.5 Tf 40 660 Td (Hidrocicl\363n completo D6 a D20 con boquillas en Carbu
 BT /F1 9.5 Tf 40 647 Td (clasificaci\363n de finos y gruesos.) Tj ET
 0.796 0.835 0.882 RG 0.8 w 40 628 m 572 628 l S
 0.047 0.290 0.431 rg
-BT /F2 10.5 Tf 40 608 Td (1. ESPECIFICACION DIMENSIONAL Y METALURGICA \(COTEJO 1:1\)) Tj ET
+BT /F2 10.5 Tf 40 608 Td (1. ESPECIFICACION DIMENSIONAL Y METALURGICA) Tj ET
 0.059 0.090 0.165 rg
 BT /F1 9.5 Tf 46 594 Td (\225 Aplicaci\363n en planta: Hidrociclones D6, D10, D15 y D20 \267 Boquillas SiC / PU) Tj ET
 BT /F1 9.5 Tf 46 581.5 Td (\225 Medidas / Series disponibles: D6, D10, D15, D20) Tj ET
@@ -49,8 +49,8 @@ BT /F2 10.5 Tf 40 461 Td (2. CUMPLIMIENTO FISCAL CFDI 4.0 Y ADQUISICIONES B2B) T
 0.059 0.090 0.165 rg
 BT /F1 9.5 Tf 46 447 Td (\225 SAT ProdServ: 20122000 | Unidad: H87 | TIGIE: 8474.10.99.00) Tj ET
 BT /F1 9.5 Tf 46 434.5 Td (\225 Esquema: Compra directa CFDI 4.0 u Orden de Compra SAP/ERP) Tj ET
-BT /F1 9.5 Tf 46 422 Td (\225 Control de calidad en Durango: Plantilla maestra de barrenos/caras + dur\363metro) Tj ET
-BT /F1 9.5 Tf 46 409.5 Td (Brinell/Shore previo al embarque) Tj ET
+BT /F1 9.5 Tf 46 422 Td (\225 Control de calidad en Durango: Revision de medidas contra especificacion y plano +) Tj ET
+BT /F1 9.5 Tf 46 409.5 Td (durometro Brinell/Shore previo al embarque) Tj ET
 0.047 0.290 0.431 rg
 BT /F2 10.5 Tf 40 389 Td (3. CONFIGURADOR WEB Y COTIZACION PRIVADA DE PARTES) Tj ET
 0.059 0.090 0.165 rg
@@ -76,9 +76,9 @@ xref
 0000000251 00000 n 
 0000000348 00000 n 
 0000000450 00000 n 
-0000003678 00000 n 
+0000003674 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-4009
+4005
 %%EOF

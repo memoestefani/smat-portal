@@ -177,7 +177,7 @@ export function verifyDropInEquivalence(rawInput) {
       query: rawInput,
       normalizedRoot: stage.baseRoot,
       fnv1aHash: stage.fnv1aHash,
-      reasonEs: `Código ${stage.cleaned} listo para cotejo dimensional 3 pasos en Durango (Envía foto de placa o mide A, B, C).`,
+      reasonEs: `Código ${stage.cleaned} listo para revisión dimensional técnica en Durango (Envía foto de placa o mide A, B, C).`,
       reasonEn: `Code ${stage.cleaned} ready for 3-step dimensional match in Durango (Send tag photo or measure A, B, C).`
     };
   }

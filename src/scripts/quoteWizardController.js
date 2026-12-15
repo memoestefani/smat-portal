@@ -95,7 +95,7 @@ function projectCheckoutOrderSummary({ doc, isEs, lane }) {
     } else if (hasTradeIn) {
       termsEl.textContent = isEs ? 'Intercambio casco GGG40 (-22%) aplicable' : 'GGG40 Core Exchange (-22%) eligible';
     } else {
-      termsEl.textContent = isEs ? 'Verificación dimensional 1:1 en Durango' : 'Durango 1:1 dimensional verification';
+      termsEl.textContent = isEs ? 'Especificación técnica verificada en Durango' : 'Durango technical specification verification';
     }
   }
 

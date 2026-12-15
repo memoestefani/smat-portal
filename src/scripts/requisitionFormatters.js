@@ -59,8 +59,8 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     ? 'Mexican Corporate Entity (General Regime 601) • Active Positive SAT 32-D Tax Opinion • REPSE & Mining Registry'
     : 'Persona Moral Régimen General de Ley • Opinión de Cumplimiento SAT 32-D Positiva Vigente • REPSE / Padrón Minero';
   const incoterms = isEn
-    ? ['EXW Durango Central Warehouse (1:1 Master Gauge Match in Yard)', 'DAP Mining Unit (Direct Overland Freight Under Technical Folio)']
-    : ['EXW Almacén Central Durango (Cotejo Dimensional 1:1 en Patio)', 'DAP Unidad Minera (Coordinación Directa con Folio Técnico)'];
+    ? ['EXW Durango Central Warehouse (Technical Spec Verified)', 'DAP Mining Unit (Direct Overland Freight Under Technical Folio)']
+    : ['EXW Almacén Central Durango (Especificación Técnica Confirmada)', 'DAP Unidad Minera (Coordinación Directa con Folio Técnico)'];
   const unspscCodes = [
     { code: '40151500', descriptionEs: 'Bombas centrífugas para lodos abrasivos y repuestos de extremo húmedo', descriptionEn: 'Centrifugal slurry pumps and wet-end wear parts' },
     { code: '20121500', descriptionEs: 'Equipos de molienda, clasificación por hidrociclones y celdas de flotación', descriptionEn: 'Milling, hydrocyclone classification, and flotation cell equipment' },
@@ -103,7 +103,7 @@ export function formatSapTsv(data = {}) {
     cleanTab(data.smat_code || generateSmatPartCode(data)),
     Math.max(1, Math.round(Number(data.quantity ?? data.cantidad ?? 1))),
     cleanTab(data.metrics?.recommended_alloy, 'Dureza Metalúrgica Certificada'),
-    cleanTab(data.client_reference || data.placa_ref, 'CONFIDENCIAL-1:1'),
+    cleanTab(data.client_reference || data.placa_ref, 'CONFIDENCIAL-STD'),
     cleanTab(data.destination, 'Retiro en Almacén Central Durango'),
     cleanTab(data.contact_name || data.name, 'Ingeniería'),
     cleanTab(data.company_name || data.company, 'Unidad Minera'),

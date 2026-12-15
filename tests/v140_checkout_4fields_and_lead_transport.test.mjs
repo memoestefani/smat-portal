@@ -389,4 +389,20 @@ test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Enginee
   ]) {
     assert.equal(readSiteFile(rel).includes('contacto@smatminerals.com'), false, `${rel} no debe incluir el correo inexistente contacto@smatminerals.com`);
   }
+
+  const forbiddenPromisesRe = /mismo\s+d[ií]a|same[- ]day|cotejo\s+(?:f[ií]sico|dimensional)\s+1:1|plantilla\s+maestra|master\s+gauge|master\s+template|witness\s+inspection|12\s+a\s+24\s+horas|mismo\s+d[ií]a\s+a\s+24/i;
+  for (const rel of [
+    'src/pages/contacto.astro',
+    'src/pages/en/contact.astro',
+    'src/pages/garantia.astro',
+    'src/pages/en/warranty.astro',
+    'src/scripts/requisitionFormatters.js',
+    'src/scripts/emergencySpareHelper.js',
+    'data/company.json',
+    'data/trust.json',
+    'data/mining_districts_guides.json',
+    'public/llms.txt',
+  ]) {
+    assert.equal(forbiddenPromisesRe.test(readSiteFile(rel)), false, `${rel} no debe prometer mismo dia, 24h ni cotejo 1:1`);
+  }
 });

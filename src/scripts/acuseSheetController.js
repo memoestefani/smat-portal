@@ -239,7 +239,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     const equipo = urlParams.get('equipo') || urlParams.get('role') || cached.equipo || wbV2.equipTitle || defaultRoleTitle;
     const pieza = urlParams.get('pieza') || cached.codigo_pieza_atomica || wbV2.atomicPartCode || '';
     const refCliente = urlParams.get('ref_cliente') || cached.referencia_cliente || wbV2.clientRef || (isEn ? 'No internal reference declared' : 'Sin referencia interna declarada');
-    const medidas = urlParams.get('medidas') || cached.medidas_flexometro || (isEn ? '1:1 dimensional verification at Durango Warehouse' : 'Verificación dimensional 1:1 en Almacén Durango');
+    const medidas = urlParams.get('medidas') || cached.medidas_flexometro || (isEn ? 'Dimensional specification review in Durango' : 'Revisión dimensional técnica en Durango');
     const perfilPulpa = urlParams.get('perfil_pulpa') || cached.perfil_pulpa_mina || '';
     const phVal = urlParams.get('ph') || cached.pulp_ph || wbV2.pulpPh || '';
     const flVal = urlParams.get('fl') || cached.durand_fl || wbV2.durandFactorFL || '';
@@ -438,7 +438,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       if (el) el.textContent = val;
     };
 
-    const fullCode = [codigo, pieza ? `[${isEn ? 'Part' : 'Pieza'}: ${pieza}]` : '', traySummary ? `[${isEn ? 'Tray' : 'Bandeja'}: ${traySummary}]` : ''].filter(Boolean).join(' ') || (isEmptyRequisition ? acuseVm.folio : (isEn ? 'SMAT-STD (1:1 Fit)' : 'SMAT-STD (Cotejo 1:1)'));
+    const fullCode = [codigo, pieza ? `[${isEn ? 'Part' : 'Pieza'}: ${pieza}]` : '', traySummary ? `[${isEn ? 'Tray' : 'Bandeja'}: ${traySummary}]` : ''].filter(Boolean).join(' ') || (isEmptyRequisition ? acuseVm.folio : (isEn ? 'SMAT-STD (Spec Fit)' : 'SMAT-STD (Ajuste Estándar)'));
     const orderHashCode = isEmptyRequisition ? acuseVm.folio : computeFnv1aOrderHash(`${fullCode}|${material}|${transmision}|${estacion}`);
     setText(
       'dossier-order-code',
