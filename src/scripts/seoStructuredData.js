@@ -207,12 +207,27 @@ export function buildProductSeoDescription({ sku, lang = 'es' }) {
   const hardness = String((isEs ? sku?.hardness_spec : (sku?.hardness_spec_en || sku?.hardness_spec)) || '').trim();
   const sizes = Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes.filter(Boolean) : [];
   const sizeHint = sizes.length > 1 ? `${sizes[0]}–${sizes[sizes.length - 1]}` : sizes[0] || '';
-  const suffix = isEs
-    ? `${sizeHint ? `Medidas ${sizeHint}. ` : ''}${hardness ? `${hardness}. ` : ''}Envío desde Durango con CFDI 4.0.`
-    : `${sizeHint ? `Sizes ${sizeHint}. ` : ''}${hardness ? `${hardness}. ` : ''}Dispatched from Durango, Mexico.`;
-  const firstSentence = summary.split(/\.(\s|$)/)[0]?.trim() || summary;
-  const combined = `${firstSentence}. ${suffix}`.trim();
-  return buildSeoDescription({ text: combined, fallback: summary, maxChars: 155 });
+  const firstSentence = (summary.split(/\.(\s|$)/)[0]?.trim() || summary).replace(/\.+$/, '');
+  const tailCta = isEs ? 'Envío desde Durango con CFDI 4.0.' : 'Dispatched from Durango, Mexico.';
+  const parts = [
+    firstSentence ? `${firstSentence}.` : '',
+    sizeHint ? (isEs ? `Medidas ${sizeHint}.` : `Sizes ${sizeHint}.`) : '',
+    hardness ? `${hardness.replace(/\.+$/, '')}.` : '',
+  ].filter(Boolean);
+  let combined = parts.join(' ');
+  if (combined.length + 1 + tailCta.length <= 155) {
+    combined = `${combined} ${tailCta}`.trim();
+  } else if (!combined || combined.length > 155) {
+    const compactParts = [
+      firstSentence ? `${firstSentence}.` : '',
+      sizeHint ? (isEs ? `Medidas ${sizeHint}.` : `Sizes ${sizeHint}.`) : '',
+    ].filter(Boolean);
+    const compact = compactParts.join(' ');
+    if (compact.length >= 65 && compact.length <= 155) {
+      combined = compact.length + 1 + tailCta.length <= 155 ? `${compact} ${tailCta}` : compact;
+    }
+  }
+  return buildSeoDescription({ text: combined || summary, fallback: summary, maxChars: 155 });
 }
 
 /**

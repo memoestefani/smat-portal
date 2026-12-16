@@ -65,7 +65,7 @@ function sanitizeHeadCopy(text) {
  * @returns {string}
  */
 function trimAtWordBoundary(text, maxChars, maxPx = 9999, fontSizePx = 20) {
-  const clean = sanitizeHeadCopy(text).replace(/[&"]/g, (m) => (m === '&' ? 'y' : 'in'));
+  const clean = sanitizeHeadCopy(text).replace(/"/g, '');
   if (clean.length <= maxChars && estimateSerpPixelWidth(clean, fontSizePx) <= maxPx) {
     return clean;
   }
@@ -76,7 +76,23 @@ function trimAtWordBoundary(text, maxChars, maxPx = 9999, fontSizePx = 20) {
     if (candidate.length > maxChars || estimateSerpPixelWidth(candidate, fontSizePx) > maxPx) break;
     acc = candidate;
   }
-  const result = (acc || clean.slice(0, maxChars)).replace(/[\s\-·|,:(]+$/g, '').trim();
+  let result = acc || clean.slice(0, maxChars);
+  const openParens = (result.match(/\(/g) || []).length;
+  const closeParens = (result.match(/\)/g) || []).length;
+  if (openParens > closeParens) {
+    const lastOpen = result.lastIndexOf('(');
+    if (lastOpen > 8) result = result.slice(0, lastOpen);
+  }
+  const DANGLING_TAIL_RE =
+    /(?:\s+(?:con|de|del|en|para|por|y|o|u|al|el|la|los|las|un|una|su|sus|env[ií]o|desde|sin|sobre|for|of|in|to|and|or|with|from|the|an|by|on|at|featuring|paired)|\s+a)$/i;
+  let prev;
+  do {
+    prev = result;
+    result = result.replace(/[\s\-·|,:(+/&—]+$/g, '').trim();
+    if (DANGLING_TAIL_RE.test(result) && !/\b(?:Tipo|Clase|Serie|Grade|Class|Shore)\s+A$/i.test(result)) {
+      result = result.replace(DANGLING_TAIL_RE, '').trim();
+    }
+  } while (result !== prev && result.length > 0);
   return result || clean.slice(0, maxChars).trim();
 }
 
@@ -90,7 +106,6 @@ export function buildSeoTitle({ primary = '', brand = 'SMAT', maxChars = 60, max
   const cleanPrimary = sanitizeHeadCopy(primary)
     .replace(/\s*[|—-]\s*SMAT Minerals.*$/i, '')
     .replace(/\s*[|—-]\s*SMAT\s*$/i, '')
-    .replace(/\s+&\s+/g, ' y ')
     .replace(/["']/g, '')
     .trim();
   const hasBrand = /\bSMAT\b/i.test(cleanPrimary);
@@ -107,9 +122,21 @@ export function buildSeoTitle({ primary = '', brand = 'SMAT', maxChars = 60, max
  * @returns {string}
  */
 export function buildSeoDescription({ text = '', fallback = '', maxChars = 155, maxPx = 1040 }) {
-  const normalized = sanitizeHeadCopy(text || fallback).replace(/\s+&\s+/g, ' / ');
+  const normalized = sanitizeHeadCopy(text || fallback);
   if (normalized.length <= maxChars && estimateSerpPixelWidth(normalized, 14) <= maxPx) {
     return normalized;
+  }
+  const sentences = normalized.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (sentences.length > 1) {
+    let sentenceAcc = '';
+    for (const s of sentences) {
+      const candidate = sentenceAcc ? `${sentenceAcc} ${s}` : s;
+      if (candidate.length > maxChars || estimateSerpPixelWidth(candidate, 14) > maxPx) break;
+      sentenceAcc = candidate;
+    }
+    if (sentenceAcc.length >= 65) {
+      return sentenceAcc;
+    }
   }
   const trimmed = trimAtWordBoundary(normalized, maxChars - 1, maxPx - 8, 14).replace(/[.]+$/, '');
   return `${trimmed}.`;
@@ -280,7 +307,7 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/productos/balanza-marcy/': {
     title: 'Balanza Marcy de Pulpa con Vaso 1000 mL | SMAT',
     description:
-      'Balanza Marcy metalúrgica con vaso inox 1000 mL para lectura directa de gravedad específica y % sólidos. Cotización CFDI 4.0.',
+      'Balanza o báscula Marcy metalúrgica con vaso inox 1000 mL para lectura directa de gravedad específica y % sólidos. Cotización CFDI 4.0.',
   },
   '/en/products/expeller-centrifugal-dry-seal-kit/': {
     title: 'Slurry Pump Stuffing Box & Expeller Ring Kit | SMAT',

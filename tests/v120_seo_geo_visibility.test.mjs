@@ -281,6 +281,48 @@ describe('v20.0 — Presupuesto SERP <=60/<=155, 46 PDFs Deterministas, Atribuci
     assert.equal(health.pdfCount, 46);
   });
 
+  test('SLICE-SEO-HYGIENE: titulos y descripciones SERP sin cortes rotos, parentesis sin cerrar ni preposiciones huerfanas', () => {
+    const tParen = buildSeoTitle({ primary: 'Complete 5:5:4 Wet-End Lot Cr27 / R55 Rubber (AH Series)', maxChars: 60 });
+    assert.equal((tParen.match(/\(/g) || []).length, (tParen.match(/\)/g) || []).length, `Parentesis desbalanceado en ${tParen}`);
+    assert.equal(/\+\s*\|/.test(tParen), false);
+
+    const dStop = buildSeoDescription({
+      text: 'Impulsor cerrado de 5 álabes con alivio trasero para sello. Medidas 3x2–10x8. ≥ 650 HB (58–62 HRC, ASTM A532 Clase III Tipo A). Envío desde Durango con CFDI 4.0.',
+      maxChars: 155,
+    });
+    assert.equal(/\b(con|de|del|en|para|por|y|o|env[ií]o|desde|for|of|in|to|and|or|with|from)\.$/.test(dStop), false, `Descripcion truncada en palabra suelta: ${dStop}`);
+
+    const marcyMeta = resolveRouteSeoMeta({ canonicalPath: '/productos/balanza-marcy/', lang: 'es', title: '', description: '' });
+    assert.ok(marcyMeta.description.toLowerCase().includes('báscula marcy'));
+
+    const distDir = path.join(SITE_ROOT, 'dist');
+    if (fs.existsSync(path.join(distDir, 'index.html')) && fs.statSync(path.join(distDir, 'index.html')).mtimeMs >= fs.statSync(path.join(SITE_ROOT, 'src/scripts/seoSerpBudget.js')).mtimeMs) {
+      const htmlFiles = [];
+      const walk = (dir) => {
+        for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, ent.name);
+          if (ent.isDirectory()) walk(full);
+          else if (ent.name.endsWith('.html')) htmlFiles.push(full);
+        }
+      };
+      walk(distDir);
+      for (const file of htmlFiles) {
+        const html = fs.readFileSync(file, 'utf8');
+        const tMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
+        const dMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i);
+        if (tMatch) {
+          const title = tMatch[1].replace(/&amp;/g, '&').trim();
+          assert.equal((title.match(/\(/g) || []).length, (title.match(/\)/g) || []).length, `Title con parentesis roto en ${file}: ${title}`);
+          assert.equal(/\+\s*\|/.test(title), false, `Title con '+' huerfano en ${file}: ${title}`);
+        }
+        if (dMatch) {
+          const desc = dMatch[1].replace(/&amp;/g, '&').trim();
+          assert.equal(/\b(con|de|del|en|para|por|y|o|env[ií]o|desde|for|of|in|to|and|or|with|from)\.$/.test(desc), false, `Meta desc truncada en ${file}: ${desc}`);
+        }
+      }
+    }
+  });
+
   test('SLICE-V20-09: zeroCookieAttribution enriquece WhatsApp sin cookies ni smatTrack zombi', () => {
     let href = 'https://wa.me/526183670664?text=Hola%20SMAT';
     const mockLink = {
