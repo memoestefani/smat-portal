@@ -18,7 +18,7 @@ export const PUMPING_TCO_ROWS = Object.freeze([
     smatEn: 'Scheduled lot supply (Domestic tax invoice)',
   },
   {
-    metricEs: 'Configuración de Lote Húmedo',
+    metricEs: 'Configuración de Juego de Desgaste',
     metricEn: 'Wet-End Lot Configuration',
     oemEs: 'Paquetes rígidos con refacciones de baja rotación',
     oemEn: 'Rigid bundles with slow-moving items',

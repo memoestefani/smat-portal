@@ -103,7 +103,7 @@
         }
       ],
       "linked_products": [
-        { "href_es": "/productos/lote-humedo-554-bomba-ah/", "href_en": "/en/products/slurry-pump-554-wet-end-lot/", "label_es": "Lote Húmedo 5-5-4 Serie AH", "label_en": "5-5-4 Wet-End Wear Lot" },
+        { "href_es": "/productos/lote-humedo-554-bomba-ah/", "href_en": "/en/products/slurry-pump-554-wet-end-lot/", "label_es": "Juego de Desgaste 5-5-4 Serie AH", "label_en": "5-5-4 Wet-End Wear Lot" },
         { "href_es": "/productos/impulsor-bomba-lodos-serie-ah/", "href_en": "/en/products/slurry-pump-impeller-ah/", "label_es": "Impulsor 5 Álabes (Alto Cromo / R55)", "label_en": "5-Vane Slurry Impeller (A05 / R55)" },
         { "href_es": "/productos/lainas-succion-y-platos-ah/", "href_en": "/en/products/slurry-pump-throatbush-liners/", "label_es": "Cuello de Succión y Volutas", "label_en": "Throatbush & Volute Liners" },
         { "href_es": "/cotizar/", "href_en": "/en/quote/", "label_es": "Cotizar código específico en privado", "label_en": "Quote specific part number privately" }
@@ -199,7 +199,7 @@
         }
       ],
       "linked_products": [
-        { "href_es": "/productos/bomba-vertical-lodos-sumidero-sp/", "href_en": "/en/products/vertical-cantilever-sump-slurry-pump/", "label_es": "Bomba Vertical Sumidero SP", "label_en": "Vertical Sump Pump SP" },
+        { "href_es": "/productos/bomba-vertical-lodos-sumidero-sp/", "href_en": "/en/products/vertical-cantilever-sump-slurry-pump/", "label_es": "Bomba Vertical de Cárcamo SP", "label_en": "Vertical Sump Pump SP" },
         { "href_es": "/productos/kit-sellado-seco-expeller-ah/", "href_en": "/en/products/expeller-centrifugal-dry-seal-kit/", "label_es": "Kit Sellado Seco Expulsor + Camisa", "label_en": "Centrifugal Dry Expeller & Sleeve Kit" },
         { "href_es": "/productos/mecanismo-suspendido-flotacion-18sp/", "href_en": "/en/products/suspended-flotation-mechanism-18sp/", "label_es": "Mecanismo Flotación #18 SP", "label_en": "#18 SP Flotation Mechanism" },
         { "href_es": "/cotizar/", "href_en": "/en/quote/", "label_es": "Cotizar código específico en privado", "label_en": "Quote specific part number privately" }

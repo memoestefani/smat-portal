@@ -43,7 +43,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
       <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'B2B Equipment & Spares Requisition'}</h1>
       <p class="workbench-subtitle">
         {isEs
-          ? 'Revisa tus partidas y llena 4 datos de contacto. Envía tu cotización directa a Durango.'
+          ? 'Revisa tus partidas y llena 4 datos. Envía tu cotización directa a Durango.'
           : 'Review your line items and enter 4 contact fields. Send your direct quote to Durango.'}
       </p>
     </div>
@@ -141,7 +141,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         </div>
         <p id="gate-lead-status" class="qw-lead-status hidden" hidden aria-live="polite" data-lead-classification="GENERAL_INQUIRY" data-status-tone="idle">
           {isEs
-            ? `Capture empresa o unidad minera (${MINING_UNITS_COUNT} unidades verificadas) y teléfono para validación prioritaria.`
+            ? 'Captura empresa o mina y teléfono para cotizar rápido.'
             : `Enter your company or mine unit (${MINING_UNITS_COUNT} verified sites) and phone for priority plant routing.`}
         </p>
         <div id="qw-mining-unit-confirm-wrap" class="qw-mining-suggest-pill hidden" hidden>
@@ -169,7 +169,7 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
           <div class="intent-selector smat-mt-sm">
             <label class="intent-btn selected" id="btn-intent-opex">
               <input type="radio" name="intent" value="opex_paro" checked />
-              <div class="intent-info"><strong>{isEs ? 'Refacciones de Desgaste / Paro' : 'Wear Spares / Shutdown'}</strong><small>{isEs ? 'Surtido prioritario de repuestos' : 'Priority spare parts fulfillment'}</small></div>
+              <div class="intent-info"><strong>{isEs ? 'Refacciones de Desgaste / Paro' : 'Wear Spares / Shutdown'}</strong><small>{isEs ? 'Surtido directo de refacciones' : 'Priority spare parts fulfillment'}</small></div>
             </label>
             <label class="intent-btn" id="btn-intent-capex">
               <input type="radio" name="intent" value="capex_proyecto" />

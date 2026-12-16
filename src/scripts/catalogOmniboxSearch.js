@@ -43,15 +43,16 @@ const BANNED_OEM_TOKENS = Object.freeze(['warman', 'denver', 'metso', 'outotec']
 const OC_SYNONYM_GROUPS = normalizeAndValidateSynonymGroups([
   ['throatbush', ['throat bush', 'throatbush', 'throat bushing', 'cuello de succion', '083', 'e4083']],
   ['coverplateliner', ['cover plate liner', 'cover liner', 'cpl', 'forro tapa succion', 'forro de tapa', '017', '018', 'enlainado']],
-  ['frameplateliner', ['frame plate liner', 'frame liner', 'fpl', 'fpli', 'forro plato posterior', 'inserto plato', '036', '041', 'enlainado']],
-  ['frameplate', ['frame plate', 'plato armazon', 'plato posterior', '032']],
+  ['frameplateliner', ['frame plate liner', 'frame liner', 'fpl', 'fpli', 'forro plato posterior', 'forro plato trasero', 'inserto plato', '036', '041', 'enlainado']],
+  ['frameplate', ['frame plate', 'plato armazon', 'plato posterior', 'plato trasero', '032']],
   ['volute', ['volute', 'voluta', 'volute liner', 'carcasa interior', '110']],
   ['impeller', ['impeller', 'impulsor', 'impeller 5 vane', '5 alabes', '147']],
   ['expellerring', ['expeller ring', 'expeller', 'anillo expulsor', 'expulsor', '028', '029', 'e4147', 'd4147', '4147', 'sello seco']],
   ['shaftsleeve', ['shaft sleeve', 'camisa de flecha', 'camisa flecha', 'casquillo', '075']],
   ['bearing', ['bearing', 'bearings', 'bearing assembly', 'balero', 'baleros', 'rodamiento', 'rodamientos', '005', '005m', '009', 'ggg40', 'cartucho']],
-  ['wetkit', ['5 5 4', '554', 'lote humedo', 'cr27', 'a05', 'r55']],
-  ['slurrypump', ['slurry pump', 'bomba de lodos', 'bombas para lodos', 'refacciones bombas para lodos', 'ah']],
+  ['wetkit', ['5 5 4', '554', 'lote humedo', 'juego de desgaste', 'juego desgaste', 'cr27', 'a05', 'r55']],
+  ['slurrypump', ['slurry pump', 'bomba de lodos', 'bombas para lodos', 'refacciones bombas para lodos', 'bomba carcamo', 'carcamo', 'jales', 'ah']],
+  ['marcy', ['marcy', 'balanza marcy', 'bascula marcy', 'densidad de pulpa']],
 ]);
 
 /**

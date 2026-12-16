@@ -151,8 +151,8 @@ const defaultKin = calculateDriveAndBearingKinematics({
         <span class="kin-metric-card__sub" data-kin-l10mh>{isEs ? `Cartucho ${defaultKin.bearingCartridgeCode} lubricado por baño` : `${defaultKin.bearingCartridgeCode} bath-lubricated cartridge`}</span>
       </div>
       <div class="kin-metric-card">
-        <span class="kin-metric-card__kicker">{isEs ? 'INMUNIDAD SUMIDERO' : 'SUMP FLOOD IMMUNITY'}</span>
-        <strong id="wb-kin-flood-out" class="kin-metric-card__val" data-schema-output="sealDrive.sumpFloodImmunityEn">{isEs ? (defaultKin.sumpFloodImmunityEs || 'Motor elevado sobre sumidero (inmune a salpicadura)') : defaultKin.sumpFloodImmunityEn}</strong>
+        <span class="kin-metric-card__kicker">{isEs ? 'PROTECCIÓN EN CÁRCAMO' : 'SUMP FLOOD IMMUNITY'}</span>
+        <strong id="wb-kin-flood-out" class="kin-metric-card__val" data-schema-output="sealDrive.sumpFloodImmunityEn">{isEs ? (defaultKin.sumpFloodImmunityEs || 'Motor elevado sobre cárcamo (protegido contra salpicadura)') : defaultKin.sumpFloodImmunityEn}</strong>
         <span class="kin-metric-card__sub">{isEs ? 'Elevación de motor sobre salpicadura' : 'Motor splash-immunity elevation'}</span>
       </div>
       <div class="kin-metric-card">

@@ -19,7 +19,7 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G2",
-    "title_es": "Lote de Extremo Húmedo Sincronizado 5:5:4 (Impulsor + Voluta + Cuello de Succión + Platos)",
+    "title_es": "Juego Completo de Desgaste 5:5:4 (Impulsor, Voluta, Cuello de Succión y Platos)",
     "title_en": "Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)",
     "coupled_pair_sku": "SMAT-COUPLED-PUMP-CYC",
     "reorder_window_days": 90,
@@ -73,7 +73,7 @@
       {
         "slot": "primary",
         "src": "/images/productos/lote-humedo-554-bomba-ah.webp",
-        "caption_es": "Voluta A05 de extremo húmedo 5-5-4 maquinada",
+        "caption_es": "Voluta A05 de juego de desgaste 5-5-4 maquinada",
         "caption_en": "Machined A05 5-5-4 wet-end volute casing"
       },
       {
@@ -85,11 +85,11 @@
       {
         "slot": "v3",
         "src": "/images/productos/lote-humedo-554-bomba-ah-v3.webp",
-        "caption_es": "Juego de forros frontal/posterior e impulsor elastomérico 5-5-4",
+        "caption_es": "Juego de forros delantero y trasero e impulsor de hule 5-5-4",
         "caption_en": "Matched 5-5-4 cover plate liner, FPL & elastomer impeller set"
       }
     ],
-    "short_title_es": "Lote Húmedo 5:5:4 Completo Cr27 / Hule R55 (Series AH)",
+    "short_title_es": "Juego de Desgaste 5:5:4 Cr27 / Hule R55 (Series AH)",
     "short_title_en": "Complete 5:5:4 Wet-End Lot Cr27 / R55 Rubber (AH Series)",
     "compat_short_es": "Series 3x2, 4x3, 6x4, 8x6 y 10x8 · Ajuste directo",
     "compat_short_en": "3x2, 4x3, 6x4, 8x6 & 10x8 Frames · Direct Fit",
@@ -155,7 +155,7 @@
           "en": "Hybrid Lot: A05 Impeller + R55 Natural Rubber Liners (55 Shore A)"
         },
         "A49": {
-          "es": "Extremo húmedo resistente a corrosión ácida en Aleación A49",
+          "es": "Piezas de desgaste resistentes a corrosión ácida en Aleación A49",
           "en": "Acid-Corrosion Resistant A49 High-Chrome Wet-End Lot"
         },
         "PU": {
@@ -250,7 +250,7 @@
         4200
       ]
     },
-    "summary_es": "Impulsor cerrado de 5 álabes con alivio posterior para sello. Disponible en Alto Cromo 27% o Hule Natural.",
+    "summary_es": "Impulsor cerrado de 5 álabes con alivio trasero para sello. Disponible en Alto Cromo 27% o Hule Natural.",
     "summary_en": "Closed 5-vane centrifugal slurry impeller with rear pump-out vanes to relieve stuffing box pressure and minimize abrasive recirculation in mill discharge and cyclone feed duty.",
     "gallery_webp": [
       {
@@ -274,7 +274,7 @@
       {
         "slot": "v2",
         "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp",
-        "caption_es": "Acabado con pintura anticorrosiva azul de embarque · Geometría de ojo y álabes expulsadores posteriores",
+        "caption_es": "Acabado con pintura anticorrosiva azul de embarque · Geometría de ojo y álabes expulsadores traseros",
         "caption_en": "Blue anti-corrosion transit coat · Suction eye geometry and rear pump-out vanes"
       }
     ],
@@ -1052,7 +1052,7 @@
       "R55"
     ],
     "mass_kg": 228,
-    "hardness_spec": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+    "hardness_spec": "Juego de Desgaste Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 152.4,
@@ -1149,15 +1149,15 @@
       },
       "metallurgy_by_material": {
         "A05": {
-          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "es": "Juego de Desgaste Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
           "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
         },
         "SiC": {
-          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "es": "Juego de Desgaste Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
           "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
         },
         "R55": {
-          "es": "Extremo Húmedo Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
+          "es": "Juego de Desgaste Cr27 A05 (≥ 650 HB) + Inserto Ápex Carburo de Silicio (≥ 2200 HV)",
           "en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)"
         }
       },
@@ -1679,7 +1679,7 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G5",
-    "title_es": "Lonas Filtrantes Calandradas y Placas Recesadas / Membrana en Polipropileno (16 bar)",
+    "title_es": "Lonas Filtrantes y Placas de Polipropileno para Filtro Prensa (16 bar)",
     "title_en": "Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)",
     "coupled_pair_sku": "SMAT-FILT-SHIFTER-CHAIN",
     "reorder_window_days": 90,
@@ -1713,7 +1713,7 @@
       }
     ],
     "mass_kg": 48,
-    "hardness_spec": "Polipropileno Isostático Prensado (σ_adm ≥ 18 MPa, Timoshenko) + Lona Monofilamento Calandrada",
+    "hardness_spec": "Polipropileno de alta resistencia (16 bar) + Lona monofilamento calandrada",
     "niosh_mode": "HOIST_REQUIRED",
     "geometric_triplet_mm": {
       "a_id_mm": 1200,
@@ -1745,7 +1745,7 @@
         10000
       ]
     },
-    "summary_es": "Placas de polipropileno para 16 bar y lonas filtrantes calandradas. Reducen humedad de torta debajo de 14%.",
+    "summary_es": "Placas de polipropileno para 16 bar y lonas filtrantes calandradas para desaguar concentrado y jales.",
     "summary_en": "Virgin polypropylene recessed chamber and membrane plates engineered against asymmetric flexural cracking (Timoshenko ΔP > 3.5 bar) paired with reinforced-neck calendered cloths for < 14% cake moisture.",
     "gallery_webp": [
       {
@@ -2254,7 +2254,7 @@
         20000
       ]
     },
-    "summary_es": "Báscula metalúrgica con vaso de 1000 mL en acero inox. Lee gravedad específica y porcentaje de sólidos al instante.",
+    "summary_es": "Balanza Marcy con vaso de 1000 mL en acero inox. Lee gravedad específica y porcentaje de sólidos al instante.",
     "summary_en": "Hanging metallurgical pulp scale for direct reading of slurry specific gravity (Sf, Su, So) and percent solids by weight (%Cw) without external charts across grinding and hydrocyclone circuits.",
     "gallery_webp": [
       {
@@ -3725,11 +3725,11 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G1",
-    "short_title_es": "Bomba Vertical de Sumidero (SP/SPR) Libre de Sellos",
+    "short_title_es": "Bomba Vertical de Cárcamo (SP/SPR) Libre de Sellos",
     "short_title_en": "Cantilever Vertical Sump Slurry Pump (Seal-Less SP)",
     "compat_short_es": "Modelos 65QV-SP/SPR (48\"), 100RV y 150SV · Cantilever sin sello sumergido",
     "compat_short_en": "Models 65QV-SP/SPR (48\"), 100RV & 150SV · Cantilever Sump Pump",
-    "title_es": "Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos",
+    "title_es": "Bomba Vertical Cantilever para Cárcamo de Lodos (Serie SP / SPR) Libre de Sellos Sumergidos",
     "title_en": "Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals",
     "coupled_pair_sku": "SMAT-PUMP-IMP-AH",
     "reorder_window_days": 150,
@@ -3745,7 +3745,7 @@
     "config_options_es": [
       {
         "value": "A05",
-        "label": "SP-A05-CR27 — Extremo Húmedo Sumergido en Alto Cromo 27% (≥650 HB) · Columna Cantilever"
+        "label": "SP-A05-CR27 — Juego de Desgaste Sumergido en Alto Cromo 27% (≥650 HB) · Columna Cantilever"
       },
       {
         "value": "R55",
@@ -3795,13 +3795,13 @@
         5200
       ]
     },
-    "summary_es": "Bomba vertical cantilever para cárcamos y sumideros de lodos. Opera sin sellos ni rodamientos sumergidos.",
+    "summary_es": "Bomba vertical cantilever para cárcamos de lodos. Opera sin sellos ni rodamientos sumergidos.",
     "summary_en": "Vertical cantilever sump slurry pumps engineered for floor cleanup, spillage sumps, and intermittent froth pumping without submerged seals or bearings.",
     "gallery_webp": [
       {
         "slot": "primary",
         "src": "/images/productos/bomba-vertical-lodos-sumidero-sp.webp",
-        "caption_es": "Bombas verticales cantilever de sumidero listas para embarque",
+        "caption_es": "Bombas verticales cantilever de cárcamo listas para embarque",
         "caption_en": "Cantilever vertical sump pumps staged for shipment"
       },
       {

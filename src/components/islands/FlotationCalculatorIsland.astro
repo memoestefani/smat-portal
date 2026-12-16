@@ -59,7 +59,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
       kicker={variant === 'mechanisms'
         ? (isEs ? 'REFACCIONES DE FLOTACIÓN • POLIURETANO Y HULE' : 'FLOTATION WEAR PARTS • POLYURETHANE & RUBBER')
         : variant === 'cells'
-          ? (isEs ? 'MECANISMOS SUSPENDIDOS Y RETROFIT DROP-IN • 50 A 300 FT³' : 'SUSPENDED MECHANISMS & DROP-IN RETROFIT • 50 TO 300 FT³')
+          ? (isEs ? 'MECANISMOS SUSPENDIDOS DE AJUSTE DIRECTO • 50 A 300 FT³' : 'SUSPENDED MECHANISMS & DROP-IN RETROFIT • 50 TO 300 FT³')
           : (isEs ? 'FLOTACIÓN Y ACONDICIONAMIENTO' : 'FLOTATION & CONDITIONING')}
       title={variant === 'mechanisms'
         ? (isEs ? 'Impulsores y Difusores de Flotación' : 'Flotation Impellers, Diffusers & Spares')
@@ -142,7 +142,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
           {variant === 'hub' ? (
             <details class="wb-progressive-drawer smat-mb-md" id="flot-catalog-matrix-drawer">
               <summary class="wb-progressive-summary">
-                <span>{isEs ? 'Ver matriz geométrica drop-in (Celdas 50–300 ft³ / Rotores)' : 'View Drop-In Dimensional Compatibility Matrix (50–300 ft³ Cells)'}</span>
+                <span>{isEs ? 'Ver matriz de ajuste directo (Celdas 50–300 ft³ / Rotores)' : 'View Drop-In Dimensional Compatibility Matrix (50–300 ft³ Cells)'}</span>
                 <span>▾</span>
               </summary>
 
@@ -150,7 +150,7 @@ const quoteEquipo = variant === 'mechanisms' ? 'rotor_estator' : 'celda_flotacio
                 <span class="badge badge-copper" data-smat-decision="D8">
                   {isEs ? 'INTERCAMBIABILIDAD HIDRODINÁMICA ESTÁNDAR' : 'STANDARD HYDRODYNAMIC DROP-IN FIT'}
                 </span>
-                <h2>{isEs ? 'Matriz de Compatibilidad Geométrica Drop-In (Rotor-Estator y Cabezales)' : 'Drop-In Dimensional Compatibility Matrix'}</h2>
+                <h2>{isEs ? 'Matriz de Ajuste Directo (Rotor-Estator y Cabezales)' : 'Drop-In Dimensional Compatibility Matrix'}</h2>
                 <p class="matrix-sub">
                   {isEs
                     ? 'Sustitución directa sin modificar bridas ni pernos. Conserva u₂ y dispersión Jg.'

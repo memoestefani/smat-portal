@@ -120,7 +120,7 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/': {
     title: 'SMAT Minerals | Bombas de Lodos y Equipos Mineros México',
     description:
-      'Bombas de lodos, lotes húmedos Cr27 y R55, hidrociclones SiC, flotación, filtros prensa 16 bar y control Marcy en Durango con CFDI 4.0.',
+      'Bombas de lodos, juegos de desgaste Cr27 y R55, hidrociclones SiC, flotación, filtros prensa 16 bar y balanza Marcy en Durango con CFDI 4.0.',
   },
   '/en/': {
     title: 'SMAT Minerals Mexico | Slurry Pumps & Mill Spares',
@@ -138,7 +138,7 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
       'Browse 23 product families across slurry pumping, SiC cyclones, flotation mechanisms, 16-bar filter presses, and ASTM E11 lab equipment from Durango.',
   },
   '/bombeo/': {
-    title: 'Bombas para Lodos y Lotes Húmedos 5:5:4 Cr27/R55 | SMAT',
+    title: 'Bombas para Lodos y Juegos de Desgaste 5:5:4 | SMAT',
     description:
       'Impulsores, volutas, cuellos de succión, expulsores en seco y cartuchos SAE 4140 para bombeo de pulpa abrasiva en minería mexicana.',
   },
@@ -280,7 +280,7 @@ const STATIC_ROUTE_SERP_OVERRIDES = {
   '/productos/balanza-marcy/': {
     title: 'Balanza Marcy de Pulpa con Vaso 1000 mL | SMAT',
     description:
-      'Báscula y balanza Marcy metalúrgica con vaso inox 1000 mL para lectura directa de gravedad específica y % sólidos. Cotización CFDI 4.0.',
+      'Balanza Marcy metalúrgica con vaso inox 1000 mL para lectura directa de gravedad específica y % sólidos. Cotización CFDI 4.0.',
   },
   '/en/products/expeller-centrifugal-dry-seal-kit/': {
     title: 'Slurry Pump Stuffing Box & Expeller Ring Kit | SMAT',

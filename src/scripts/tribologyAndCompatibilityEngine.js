@@ -56,7 +56,7 @@ export function selectOptimalMaterial(d80Microns = 180, cwPercent = 45, pulpPh =
       wearMultiplierVsCr27: 0.85,
       isCorrosiveAcidic: true,
       spallingRiskDetected: false,
-      nameEs: 'Caucho Natural Vulcanizado Resistente a Acidez (R55)',
+      nameEs: 'Hule Natural Vulcanizado Resistente a Acidez (R55)',
       nameEn: 'Acid-Resistant Vulcanized Natural Rubber (R55)'
     };
   }
@@ -367,7 +367,7 @@ export const WET_END_MATERIAL_MATRIX = {
     wearRatio554: '5:5:4',
     recommendedClearanceMm: 0.75,
     wetEndArchitecture: 'monolithic_volute_plus_fpl_insert',
-    partsIncludedEs: ['Impulsor Cerrado 5 Álabes', 'Voluta Monolítica (1 pieza)', 'Cuello de Succión (Throatbush)', 'Plato Posterior (FPL Insert)'],
+    partsIncludedEs: ['Impulsor Cerrado 5 Álabes', 'Voluta Monolítica (1 pieza)', 'Cuello de Succión (Throatbush)', 'Plato Trasero (FPL)'],
     partsIncludedEn: ['Closed 5-Vane Impeller', 'Monolithic Volute (1-piece)', 'Suction Throatbush', 'Frame Plate Liner Insert (FPL Insert)'],
     dutyApplicationEs: 'Descarga de molino SAG/bolas, alimentación primaria a hidrociclones y partículas gruesas con bordes cortantes.',
     dutyApplicationEn: 'SAG/ball mill discharge, primary hydrocyclone feed, and coarse sharp-edged ore particles.',
@@ -393,7 +393,7 @@ export const WET_END_MATERIAL_MATRIX = {
     wearRatio554: '5:5:4',
     recommendedClearanceMm: 0.75,
     wetEndArchitecture: 'monolithic_volute_plus_fpl_insert',
-    partsIncludedEs: ['Impulsor Cerrado 5 Álabes', 'Voluta Monolítica (1 pieza)', 'Cuello de Succión (Throatbush)', 'Plato Posterior (FPL Insert)'],
+    partsIncludedEs: ['Impulsor Cerrado 5 Álabes', 'Voluta Monolítica (1 pieza)', 'Cuello de Succión (Throatbush)', 'Plato Trasero (FPL)'],
     partsIncludedEn: ['Closed 5-Vane Impeller', 'Monolithic Volute (1-piece)', 'Suction Throatbush', 'Frame Plate Liner Insert (FPL Insert)'],
     dutyApplicationEs: 'Descarga de molino SAG/bolas, alimentación primaria a hidrociclones y partículas gruesas con bordes cortantes.',
     dutyApplicationEn: 'SAG/ball mill discharge, primary hydrocyclone feed, and coarse sharp-edged ore particles.',

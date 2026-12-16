@@ -54,7 +54,7 @@ const coverageHref = isEs ? '/cobertura/' : '/en/coverage/';
       {aliasChips.length > 0 && (
         <p class="smat-pdp-knowledge-line">
           <strong>{isEs ? 'Nombres en planta / almacén:' : 'Common mill & warehouse terms:'}</strong>{' '}
-          {aliasChips.join(' · ')}
+          {aliasChips.map((slug) => (isEs ? slug.replace(/-/g, ' ').replace(/\bbascula\b/gi, 'balanza').replace(/\bsumidero\b/gi, 'cárcamo').replace(/\bextremo\s+humedo\b/gi, 'juego de desgaste').replace(/\blote\s+humedo\b/gi, 'juego de desgaste') : slug.replace(/-/g, ' '))).join(' · ')}
         </p>
       )}
     </div>

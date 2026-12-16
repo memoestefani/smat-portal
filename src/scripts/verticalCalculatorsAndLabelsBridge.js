@@ -47,14 +47,14 @@ const BRIDGE_RUNTIME_REGISTRY = {
   stationMap: {
     drive_end: { es: 'ESTACIÓN 01 · TREN MOTRIZ', en: 'STATION 01 · DRIVE END' },
     sealing_fork: { es: 'ESTACIÓN 02 · SELLADO CENTRÍFUGO', en: 'STATION 02 · CENTRIFUGAL SEAL' },
-    wet_end_fork: { es: 'ESTACIÓN 03 · EXTREMO HÚMEDO', en: 'STATION 03 · WET END' },
+    wet_end_fork: { es: 'ESTACIÓN 03 · JUEGO DE DESGASTE', en: 'STATION 03 · WET END' },
     suction_closure: { es: 'ESTACIÓN 04 · CIERRE DE SUCCIÓN', en: 'STATION 04 · SUCTION CLOSURE' },
     axial_calibration: { es: 'ESTACIÓN 05 · CALIBRACIÓN AXIAL', en: 'STATION 05 · AXIAL CALIBRATION' },
   },
   /** @type {Record<string, { es: string, en: string }>} */
   diagramMap: {
     impeller_5vane: { es: 'Impulsor Cerrado de 5 Álabes (E4147)', en: '5-Vane Closed Slurry Impeller (E4147)' },
-    wet_kit_554: { es: 'Lote Sincronizado de Extremo Húmedo 5:5:4', en: '5:5:4 Synchronized Wet-End Overhaul Kit' },
+    wet_kit_554: { es: 'Juego de Desgaste 5:5:4 Completo', en: '5:5:4 Synchronized Wet-End Overhaul Kit' },
     expeller_seal: { es: 'Sello Centrífugo Seco y Camisa HVOF D075C21', en: 'Dry Expeller Seal & D075C21 HVOF Shaft Sleeve' },
     bearing_cartridge: { es: 'Cartucho de Rodamientos Sellado ISO 281 (DAM005)', en: 'ISO 281 Sealed Bearing Cartridge Assembly (DAM005)' },
     volute_liner: { es: 'Revestimiento de Voluta y Cuello Ajustable', en: 'Spiral Volute Liner & Adjustable Throatbush' },

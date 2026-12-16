@@ -9,7 +9,7 @@
       "capex": [
         {
           "role_id": "skid_bomba",
-          "slug_es": "/productos/lote-humedo-554-bomba-ah/",
+          "slug_es": "/productos/lote-húmedo-554-bomba-ah/",
           "slug_en": "/en/products/slurry-pump-554-wet-end-lot/",
           "title_es": "Bombas para Lodos",
           "title_en": "Complete Slurry Pumps",
@@ -20,11 +20,11 @@
           "spec_summary_es": "Bombas centrífugas horizontales de servicio pesado para manejo de lodos abrasivos y corrosivos en molienda, clasificación, flotación y jales.",
           "spec_summary_en": "Heavy-duty horizontal centrifugal slurry pumps for abrasive and corrosive slurries in grinding, classification, flotation, and tailings.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Caudal requerido (m3/h), altura dinamica total TDH (m), gravedad especifica de la pulpa (SG 1.1 a 1.7), granulometria d80 (micrones) y altitud de la faena sobre el nivel del mar.",
+            "required_slurry_vars_es": "Caudal requerido (m3/h), altura dinámica total TDH (m), gravedad específica de la pulpa (SG 1.1 a 1.7), granulometría d80 (micrones) y altitud de la unidad minera sobre el nivel del mar.",
             "required_slurry_vars_en": "Design flow rate (m3/h), total dynamic head TDH (m), slurry specific gravity (SG 1.1 to 1.7), d80 particle sizing (microns), and mine elevation above sea level.",
-            "metallurgy_rule_es": "Seleccionar tren motriz con factor de servicio minimo 1.35. A05 (27% Cr) para solidos angulares gruesos; hule vulcanizado para particulas menores a 5 mm con reactivos de flotacion.",
+            "metallurgy_rule_es": "Seleccionar tren motriz con factor de servicio mínimo 1.35. A05 (27% Cr) para sólidos angulares gruesos; hule vulcanizado para partículas menores a 5 mm con reactivos de flotación.",
             "metallurgy_rule_en": "Specify drive train with minimum 1.35 service factor. High Chrome A05 for coarse angular slurries; vulcanized rubber for fine solids under 5 mm with flotation reagents.",
-            "risk_avoided_es": "Previene vibracion torsional en base estructural, deflexion de eje y sobrecalentamiento prematuro de rodamientos bajo picos de carga en arranque.",
+            "risk_avoided_es": "Previene vibración torsional en base estructural, deflexión de eje y sobrecalentamiento prematuro de rodamientos bajo picos de carga en arranque.",
             "risk_avoided_en": "Prevents base frame torsional vibration, shaft deflection, and premature bearing overheating under slurry surge startup conditions."
           }
         }
@@ -41,30 +41,30 @@
           "spec_summary_es": "Impulsores cerrados de 4 y 5 álabes diseñados con álabes de bombeo trasero para minimizar la recirculación de sólidos y aliviar la presión sobre el prensaestopa.",
           "spec_summary_en": "4 and 5-vane closed impellers engineered with clearing back-vanes to prevent slurry recirculation and relieve stuffing box pressure.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Gravedad especifica (SG), concentracion de solidos en peso (Cw %), distribucion de tamano d80 y pH de operacion.",
+            "required_slurry_vars_es": "Gravedad específica (SG), concentración de sólidos en peso (Cw %), distribucion de tamaño d80 y pH de operación.",
             "required_slurry_vars_en": "Slurry specific gravity (SG), solid concentration by weight (Cw %), d80 particle distribution, and operational slurry pH.",
-            "metallurgy_rule_es": "A05 (650+ HB) mandatorio para minerales con cuarzo o silice mayor al 35%. Hule natural vulcanizado mandatorio cuando hay pH menor a 4.5 o cianuro de sodio con solidos finos.",
+            "metallurgy_rule_es": "A05 (650+ HB) mandatorio para minerales con cuarzo o sílice mayor al 35%. Hule natural vulcanizado mandatorio cuando hay pH menor a 4.5 o cianuro de sodio con sólidos finos.",
             "metallurgy_rule_en": "A05 (650+ HB) mandatory for quartz or silica over 35%. Vulcanized natural rubber mandatory for pH under 4.5 or sodium cyanide solutions with fine solids.",
-            "risk_avoided_es": "Evita desgaste acelerado por recirculacion en alabes traseros y perdida prematura de presion de bombeo hacia ciclones.",
+            "risk_avoided_es": "Evita desgaste acelerado por recirculación en álabes traseros y pérdida prematura de presión de bombeo hacia ciclones.",
             "risk_avoided_en": "Prevents accelerated clearing back-vane erosion and premature pressure loss to classification hydrocyclones."
           }
         },
         {
           "role_id": "revestimientos",
-          "slug_es": "/productos/lainas-succion-y-platos-ah/",
+          "slug_es": "/productos/lainas-succión-y-platos-ah/",
           "slug_en": "/en/products/throatbush-and-frame-plate-liners/",
           "title_es": "Revestimientos, Volutas y Cuellos",
           "title_en": "Volute Liners, Throatbushes & Liners",
           "metallurgy": "Alto Cromo, Hule y Poliuretano",
           "series": "Series 4x3 a 10x8",
-          "spec_summary_es": "Piezas en contacto húmedo (volutas, cuellos y platos posteriores) en Alto Cromo, Hule y Poliuretano suministradas por lote (ej. 5 impulsores, 5 cuellos y 4 volutas).",
+          "spec_summary_es": "Piezas de desgaste en contacto con pulpa (volutas, cuellos y platos traseros) en Alto Cromo, Hule y Poliuretano suministradas por lote (ej. 5 impulsores, 5 cuellos y 4 volutas).",
           "spec_summary_en": "Wet-end contact parts (volutes, throatbushes, and back liners) in High Chrome, Rubber, and Polyurethane supplied in balanced wear lots.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Velocidad periferica en descarga (m/s), angulo de tuberia, diametro maximo de particula (Top Size mm).",
+            "required_slurry_vars_es": "Velocidad periférica en descarga (m/s), ángulo de tubería, diámetro maximo de particula (Top Size mm).",
             "required_slurry_vars_en": "Discharge peripheral velocity (m/s), piping configuration, top particle size (mm).",
-            "metallurgy_rule_es": "Espesores reforzados en lengueta de descarga de voluta. En pulpas con piedras sueltas mayores a 12 mm evitar hule; usar exclusivamente fundicion blanca A05.",
+            "metallurgy_rule_es": "Espesores reforzados en lengüeta de descarga de voluta. En pulpas con piedras sueltas mayores a 12 mm evitar hule; usar exclusivamente fundición blanca A05.",
             "metallurgy_rule_en": "Reinforced volute discharge tongue thickness. In slurries with oversize rocks over 12 mm avoid rubber; deploy heavy-section High Chrome A05 alloy.",
-            "risk_avoided_es": "Evita perforacion catastrofica de carcasa partida y fuga descontrolada de pulpa en carcamo.",
+            "risk_avoided_es": "Evita perforación catastrófica de carcasa partida y fuga descontrolada de pulpa en cárcamo.",
             "risk_avoided_en": "Prevents split-casing breakthrough perforation and uncontrolled slurry containment spills in plant sumps."
           }
         },
@@ -79,11 +79,11 @@
           "spec_summary_es": "Sellado centrífugo en seco por expulsor, anillo expulsor, camisa de flecha y prensaestopa. No vendemos sello mecánico porque las bombas para lodos operan con pulpas muy corrosivas y abrasivas.",
           "spec_summary_en": "Dry centrifugal sealing via expeller, expeller ring, shaft sleeve, and stuffing box. No mechanical seals used due to corrosive and abrasive mineral slurries.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Presion en la succion (bar / psi), disponibilidad de agua limpia de sello a presion positiva y presencia de reactivos espumantes.",
+            "required_slurry_vars_es": "Presión en la succión (bar / psi), disponibilidad de agua limpia de sello a presión positiva y presencia de reactivos espumantes.",
             "required_slurry_vars_en": "Suction pressure (bar / psi), gland flush clean water availability at positive head, and frother chemical content.",
-            "metallurgy_rule_es": "Expulsor dinamico centrifugo en Alto Cromo A05 cuando no se cuenta con agua clara de sello en carcamo; prensaestopa con empaque trenzado de PTFE/grafito cuando se dispone de agua de sello a presion positiva (sin sello mecanico).",
+            "metallurgy_rule_es": "Expulsor dinámico centrífugo en Alto Cromo A05 cuando no se cuenta con agua clara de sello en cárcamo; prensaestopa con empaque trenzado de PTFE/grafito cuando se dispone de agua de sello a presión positiva (sin sello mecánico).",
             "metallurgy_rule_en": "High Chrome A05 centrifugal dynamic expeller when gland flush water is unavailable in sumps; braided PTFE/graphite stuffing box when positive-pressure gland water is available (no mechanical seal).",
-            "risk_avoided_es": "Elimina el rayado de camisa de eje y la inundacion de rodamientos por fuga de pulpa a traves de la caja prensaestopa.",
+            "risk_avoided_es": "Elimina el rayado de camisa de eje y la inundación de rodamientos por fuga de pulpa a traves de la caja prensaestopa.",
             "risk_avoided_en": "Eliminates shaft sleeve scoring and bearing contamination caused by slurry ingress through the stuffing box."
           }
         },
@@ -98,11 +98,11 @@
           "spec_summary_es": "Cartucho completo ensamblado de rodamientos con carcasa cilíndrica, flecha, rodamientos cónicos y sellos laberinto.",
           "spec_summary_en": "Complete assembled unit (Bearing Assembly / Housing) with cylindrical barrel, shaft, tapered roller bearings, and labyrinth seals.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Horas de operacion continua por turno, tipo de lubricacion (grasa NLGI 2 o bano de aceite ISO VG 220) y temperatura ambiente del cuarto de bombas.",
+            "required_slurry_vars_es": "Horas de operación continua por turno, tipo de lubricación (grasa NLGI 2 o baño de aceite ISO VG 220) y temperatura ambiente del cuarto de bombas.",
             "required_slurry_vars_en": "Continuous operating hours per shift, lubrication type (NLGI 2 grease or ISO VG 220 oil bath), and ambient pump room temperature.",
-            "metallurgy_rule_es": "Rodamientos Timken/SKF de rodillos conicos para absorcion de empuje axial combinado. Ajuste axial de tornillo micrometrico exterior indispensable.",
+            "metallurgy_rule_es": "Rodamientos Timken/SKF de rodillos cónicos para absorción de empuje axial combinado. Ajuste axial de tornillo micrométrico exterior indispensable.",
             "metallurgy_rule_en": "Timken/SKF spherical/taper roller bearings for combined axial thrust. External micrometer screw axial adjustment is mandatory.",
-            "risk_avoided_es": "Evita amarre catastrofico de eje y permite compensar desgaste de claro frontal del impulsor sin desmontar la tuberia.",
+            "risk_avoided_es": "Evita amarre catastrófico de eje y permite compensar desgaste de claro frontal del impulsor sin desmontar la tubería.",
             "risk_avoided_en": "Prevents catastrophic shaft seizure and permits front impeller clearance adjustment without disconnecting suction piping."
           }
         }
@@ -112,12 +112,12 @@
       "id": "flotacion",
       "name_es": "Mecanismos para Celdas de Flotación y Acondicionadores",
       "name_en": "Flotation Cell Mechanisms & Conditioners",
-      "slug_es": "/flotacion/",
+      "slug_es": "/flotación/",
       "slug_en": "/en/flotation/",
       "capex": [
         {
           "role_id": "celda_completa",
-          "slug_es": "/productos/mecanismo-suspendido-flotacion-18sp/",
+          "slug_es": "/productos/mecanismo-suspendido-flotación-18sp/",
           "slug_en": "/en/products/suspended-flotation-mechanism-18sp/",
           "title_es": "Mecanismos para Celdas de Flotación y Acondicionadores",
           "title_en": "Flotation Cell Mechanisms & Conditioners",
@@ -128,11 +128,11 @@
           "spec_summary_es": "Conjuntos motrices suspendidos de reemplazo directo estándar (cabezal porta-rodamientos, eje hueco concéntrico en acero 4140, tubo de tiro e internos de desgaste rotor-estator y válvulas de dardo) sin demoler tanques ni requerir obra civil.",
           "spec_summary_en": "Suspended Drop-In replacement drive assemblies (bearing pod, 4140 alloy hollow aeration shaft, standpipe, and rotor-stator/dart valve wear internals) without tank demolition or civil works.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Tonelaje de tratamiento (t/d), densidad de pulpa (% solidos), tiempo de residencia cinetico requerido (min) y tipo de circuito (Rougher/Scavenger/Cleaner).",
+            "required_slurry_vars_es": "Tonelaje de tratamiento (t/d), densidad de pulpa (% sólidos), tiempo de residencia cinético requerido (min) y tipo de circuito (Rougher/Scavenger/Cleaner).",
             "required_slurry_vars_en": "Daily processing throughput (t/d), slurry solids density (%), target kinetic residence time (min), and bank role (Rougher/Scavenger/Cleaner).",
             "metallurgy_rule_es": "Árbol motriz en acero 4140 bonificado de montaje directo estándar sobre puente existente (sin obra civil de tanque), con rotor-estator en poliuretano 85-95 Shore A o hule R55 y válvulas de dardo.",
             "metallurgy_rule_en": "4140 alloy steel drive shaft for direct Drop-In mounting on existing cell bridges (zero structural tank civil works), paired with 85-95 Shore A polyurethane or R55 rubber rotor-stator internals and dart valves.",
-            "risk_avoided_es": "Previene embancamiento de solidos pesados en fondo de celda y elimina paros prolongados por demolición o soldadura de tanques.",
+            "risk_avoided_es": "Previene embancamiento de sólidos pesados en fondo de celda y elimina paros prolongados por demolición o soldadura de tanques.",
             "risk_avoided_en": "Prevents heavy solids sanding at cell bottoms and eliminates extended downtime from tank demolition or structural welding."
           }
         }
@@ -140,7 +140,7 @@
       "opex": [
         {
           "role_id": "mecanismos_flotacion",
-          "slug_es": "/productos/mecanismo-suspendido-flotacion-18sp/",
+          "slug_es": "/productos/mecanismo-suspendido-flotación-18sp/",
           "slug_en": "/en/products/suspended-flotation-mechanism-18sp/",
           "title_es": "Rotores, Estatores y Flechas para Flotación",
           "title_en": "Flotation Rotors, Stators & Shafts",
@@ -151,9 +151,9 @@
           "decision_criteria": {
             "required_slurry_vars_es": "Volumen de celda (50 a 300 ft3), velocidad angular del rotor (RPM), potencia instalada de motor y tipo de reactivo colector/espumante.",
             "required_slurry_vars_en": "Cell volume (50 to 300 ft3), rotor angular tip speed (RPM), motor installed power, and collector/frother chemistry.",
-            "metallurgy_rule_es": "Rotor y difusor en elastomero de alto modulo vulcanizado sobre insertos de acero. Eje maquinado en acero bonificado con doble rodamiento oscilante.",
+            "metallurgy_rule_es": "Rotor y difusor en elastómero de alto módulo vulcanizado sobre insertos de acero. Eje maquinado en acero bonificado con doble rodamiento oscilante.",
             "metallurgy_rule_en": "High-modulus molded rubber rotor and stator disperser over steel cores. Quenched and tempered alloy shaft with double spherical bearings.",
-            "risk_avoided_es": "Evita caida en la induccion de aire, cortocircuitos de pulpa y perdidas de recuperacion metalurgica por desgaste de alabes del dispersor.",
+            "risk_avoided_es": "Evita caída en la induccion de aire, cortocircuitos de pulpa y pérdidas de recuperacion metalúrgica por desgaste de álabes del dispersor.",
             "risk_avoided_en": "Prevents drop in air dispersion, short-circuiting, and metallurgical recovery losses from worn disperser fingers."
           }
         }
@@ -163,7 +163,7 @@
       "id": "filtracion",
       "name_es": "Filtros Prensa",
       "name_en": "Filter Presses",
-      "slug_es": "/filtracion/",
+      "slug_es": "/filtración/",
       "slug_en": "/en/filtration/",
       "capex": [
         {
@@ -179,11 +179,11 @@
           "spec_summary_es": "Sistemas robustos para filtración de concentrados y jales secos, con viga estructural reforzada, apertura automática de placas y sistema de lavado de telas.",
           "spec_summary_en": "Heavy-duty press systems for concentrate dewatering and dry tailings management, featuring reinforced sidebars, automatic plate shifting, and cloth washing.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Volumen de jales o concentrado a desaguar (t/h), humedad inicial (% solidos alimentacion) y humedad residual meta en torta (< 15% para apilamiento en seco).",
+            "required_slurry_vars_es": "Volumen de jales o concentrado a desaguar (t/h), humedad inicial (% sólidos alimentación) y humedad residual meta en torta (< 15% para apilamiento en seco).",
             "required_slurry_vars_en": "Slurry feed volume (t/h), initial solids percentage, and target cake residual moisture (< 15% for geotechnical dry stacking).",
-            "metallurgy_rule_es": "Placas de camara empotrada y membrana para compresion secundaria. Presion de filtracion de 10 a 16 bar con viga estructural reforzada anti-flexion.",
+            "metallurgy_rule_es": "Placas de cámara empotrada y membrana para compresión secundaria. Presión de filtración de 10 a 16 bar con viga estructural reforzada anti-flexión.",
             "metallurgy_rule_en": "Recessed chamber and membrane squeeze plates for secondary compression. 10 to 16 bar filtration pressure with heavy-duty structural sidebars.",
-            "risk_avoided_es": "Evita tortas humedas pastosas inestables para presa de jales secos y tiempos muertos excesivos de descarga.",
+            "risk_avoided_es": "Evita tortas húmedas pastosas inestables para presa de jales secos y tiempos muertos excesivos de descarga.",
             "risk_avoided_en": "Prevents wet unstable filter cakes unsuitable for dry stacking and excessive cycle discharge downtime."
           }
         }
@@ -200,11 +200,11 @@
           "spec_summary_es": "Telas filtrantes cortadas por láser con sellado perimetral térmico y placas de polipropileno de alta resistencia química.",
           "spec_summary_en": "Laser-cut mono/multifilament polypropylene cloths with heat-sealed borders and heavy-duty recessed chamber plates.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Dimensiones de placa (800x800 a 1500x1500 mm), pH de lodo, temperatura de filtracion (°C) y permeabilidad requerida (L/dm2/min).",
+            "required_slurry_vars_es": "Dimensiones de placa (800x800 a 1500x1500 mm), pH de lodo, temperatura de filtración (°C) y permeabilidad requerida (L/dm2/min).",
             "required_slurry_vars_en": "Plate dimensions (800x800 to 1500x1500 mm), slurry pH, operating slurry temperature (°C), and required cloth permeability (L/dm2/min).",
-            "metallurgy_rule_es": "Telas en polipropileno monofilamento con termosellado perimetral para jales abrasivos; multifilamento para concentrados finos de flotacion.",
+            "metallurgy_rule_es": "Telas en polipropileno monofilamento con termosellado perimetral para jales abrasivos; multifilamento para concentrados finos de flotación.",
             "metallurgy_rule_en": "Monofilament polypropylene cloths with heat-sealed borders for abrasive tailings; multifilament weave for fine flotation concentrates.",
-            "risk_avoided_es": "Evita cegado prematuro de telas, turbidez en filtrado y filtraciones laterales por deformacion de placas.",
+            "risk_avoided_es": "Evita cegado prematuro de telas, turbidez en filtrado y filtraciones laterales por deformación de placas.",
             "risk_avoided_en": "Prevents premature cloth blinding, filtrate turbidity leaks, and peripheral plate edge weeping."
           }
         }
@@ -230,11 +230,11 @@
           "spec_summary_es": "Balanza colgante de lectura directa de gravedad específica de pulpa y porcentaje de sólidos en peso, con recipiente calibrado de 1000 cm³ en acero inoxidable o acrílico y 12 anillos intercambiables.",
           "spec_summary_en": "Direct-reading hanging pulp density and percent solids scale with calibrated 1000 cm³ stainless steel or acrylic container and 12 interchangeable dial rings (SG 2.2 to 4.4).",
           "decision_criteria": {
-            "required_slurry_vars_es": "Gravedad especifica del mineral seco (Ss entre 2.2 y 4.4), rango de solidos en peso esperado (Cw 15% a 75%) y punto de muestreo en circuito.",
+            "required_slurry_vars_es": "Gravedad específica del mineral seco (Ss entre 2.2 y 4.4), rango de sólidos en peso esperado (Cw 15% a 75%) y punto de muestreo en circuito.",
             "required_slurry_vars_en": "Dry ore specific gravity (Ss from 2.2 to 4.4), expected percent solids range by weight (Cw 15% to 75%), and circuit sampling point.",
-            "metallurgy_rule_es": "Vaso de 1000 cm3 en acero inoxidable 304 con orificio de derrame lateral y tapon inferior para pulpas abrasivas de molienda; vaso acrilico transparente para pulpas finas.",
+            "metallurgy_rule_es": "Vaso de 1000 cm3 en acero inoxidable 304 con orificio de derrame lateral y tapón inferior para pulpas abrasivas de molienda; vaso acrílico transparente para pulpas finas.",
             "metallurgy_rule_en": "1000 cm3 304 stainless steel container with overflow slots and bottom plug for abrasive grinding slurries; clear acrylic container for fine flotation pulps.",
-            "risk_avoided_es": "Evita errores de sobredosificacion de reactivos, embancamiento de hidrociclones y lecturas sesgadas al cambiar la gravedad especifica del mineral.",
+            "risk_avoided_es": "Evita errores de sobredosificación de reactivos, embancamiento de hidrociclones y lecturas sesgadas al cambiar la gravedad específica del mineral.",
             "risk_avoided_en": "Prevents reagent overdosing, hydrocyclone roping/sanding, and biased percent solids readings when ore specific gravity shifts."
           }
         },
@@ -251,11 +251,11 @@
           "spec_summary_es": "Filtro de presión por lotes para laboratorio metalúrgico y control de planta, construido en acero de pared gruesa con husillo superior en T, barras guía paralelas y plato base de drenaje.",
           "spec_summary_en": "Heavy-duty batch pressure filter for metallurgical laboratories and plant control, featuring thick-walled steel barrel, top T-bar screw clamp, twin guide rods, and bottom filtrate port.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Volumen de muestra de pulpa (litros), presion de linea de aire comprimido disponible (60 a 100 psi) y finura del concentrado o cola a filtrar.",
+            "required_slurry_vars_es": "Volumen de muestra de pulpa (litros), presión de línea de aire comprimido disponible (60 a 100 psi) y finura del concentrado o cola a filtrar.",
             "required_slurry_vars_en": "Slurry sample volume (liters), available plant compressed air pressure (60 to 100 psi), and fineness of concentrate or tailings sample.",
             "metallurgy_rule_es": "Cilindro bridado en acero estructural o acero inoxidable con empaques de neopreno/viton y medio filtrante en papel filtro o tela de polipropileno.",
             "metallurgy_rule_en": "Flanged heavy steel or stainless barrel with neoprene/viton O-ring seals and filter paper or polypropylene cloth media.",
-            "risk_avoided_es": "Elimina cuellos de botella por filtrado al vacio lento y evita perdida de finos que distorsionan la ley de ensaye y el balance metalurgico.",
+            "risk_avoided_es": "Elimina cuellos de botella por filtrado al vacío lento y evita pérdida de finos que distorsionan la ley de ensaye y el balance metalurgico.",
             "risk_avoided_en": "Eliminates slow vacuum filtration bottlenecks and prevents ultrafine solids loss that skews assay grades and metallurgical balances."
           }
         }
@@ -269,14 +269,14 @@
           "title_en": "Certified ASTM E11 / ISO 3310 Test Sieves & Sieve Shakers",
           "metallurgy": "Bronce y Acero Inoxidable (8'' y 12'')",
           "series": "Aberturas desde 5'' hasta Malla #635 (20 micrones), tapas y cazuelas",
-          "spec_summary_es": "Tamices certificados de altura completa y media altura con bastidor metálico embutido sin costuras, mallas tensadas de alta precisión, tamizadores mecánicos de columna y cuarteadores.",
+          "spec_summary_es": "Tamices certificados de altura completa y media altura con bastidor metálico de una sola pieza, mallas tensadas de alta precisión, tamizadores mecánicos de columna y cuarteadores.",
           "spec_summary_en": "Certified full-height and half-height test sieves with seamless drawn brass or stainless frames, precision tensioned wire cloth, mechanical sieve shakers, and sample splitters.",
           "decision_criteria": {
-            "required_slurry_vars_es": "Tamano de corte P80 objetivo (micrones), modalidad de tamizado (en humedo o en seco) y diametro de columna del tamizador (8 o 12 pulgadas).",
+            "required_slurry_vars_es": "Tamaño de corte P80 objetivo (micrones), modalidad de tamizado (en húmedo o en seco) y diámetro de columna del tamizador (8 o 12 pulgadas).",
             "required_slurry_vars_en": "Target P80 grind size (microns), sieving method (wet or dry screening), and sieve shaker column diameter (8 or 12 inches).",
-            "metallurgy_rule_es": "Marco y malla en Acero Inoxidable mandatorio para tamizado en humedo y mallas finas (#200 a #635 / 20 micrones) para evitar deformacion y corrosion; Bronce disponible para tamizado seco.",
+            "metallurgy_rule_es": "Marco y malla en Acero Inoxidable mandatorio para tamizado en húmedo y mallas finas (#200 a #635 / 20 micrones) para evitar deformación y corrosión; Bronce disponible para tamizado seco.",
             "metallurgy_rule_en": "Full Stainless Steel frame and mesh mandatory for wet screening and fine meshes (#200 to #635 / 20 microns) to prevent corrosion and sag; Brass available for dry screening.",
-            "risk_avoided_es": "Previene lecturas falsas de P80 por mallas destensadas o rasgadas que provocan sobremolienda costosa o perdidas de liberacion en flotacion.",
+            "risk_avoided_es": "Previene lecturas falsas de P80 por mallas destensadas o rasgadas que provocan sobremolienda costosa o pérdidas de liberacion en flotación.",
             "risk_avoided_en": "Prevents false P80 readings from sagged or torn meshes that cause costly overgrinding or mineral liberation losses in flotation."
           }
         }

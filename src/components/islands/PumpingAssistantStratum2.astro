@@ -127,7 +127,7 @@ const tcoRows = PUMPING_TCO_ROWS;
               <ol class="smat-assembly-steps">
                 <li><strong>{isEs ? 'Estación 1:' : 'Station 1:'}</strong> {isEs ? 'Cartucho de rodamientos con flecha SAE 4140 y ajuste H7.' : 'Bearing assembly cartridge with SAE 4140 shaft and H7 bore.'}</li>
                 <li><strong>{isEs ? 'Estación 2:' : 'Station 2:'}</strong> {isEs ? 'Cámara de sellado centrífugo seco o empaquetadura según presión.' : 'Dry centrifugal expeller seal ring or gland packing option.'}</li>
-                <li><strong>{isEs ? 'Estación 3:' : 'Station 3:'}</strong> {isEs ? 'Voluta y plato posterior en Alto Cromo 27% (≥650 HB) o Hule R55.' : 'Volute and backplate in 27% High Chrome (≥650 HB) or R55 rubber.'}</li>
+                <li><strong>{isEs ? 'Estación 3:' : 'Station 3:'}</strong> {isEs ? 'Voluta y plato trasero en Alto Cromo 27% (≥650 HB) o Hule R55.' : 'Volute and backplate in 27% High Chrome (≥650 HB) or R55 rubber.'}</li>
                 <li><strong>{isEs ? 'Estación 4:' : 'Station 4:'}</strong> {isEs ? 'Impulsor cerrado y cuello de succión acoplados bajo norma.' : 'Closed impeller and matched throatbush suction liner.'}</li>
                 <li><strong>{isEs ? 'Estación 5:' : 'Station 5:'}</strong> {isEs ? 'Ajuste de claro axial frontal δ = 0.5–1.0 mm antes de arranque.' : 'Front axial clearance calibration δ = 0.5–1.0 mm prior to startup.'}</li>
               </ol>
@@ -136,7 +136,7 @@ const tcoRows = PUMPING_TCO_ROWS;
                   {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
                 </a>
                 <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/?serie=6x4&mat=A05&qty=1' : '/en/products/slurry-pump-554-wet-end-lot/?serie=6x4&mat=A05&qty=1'} class="btn btn-primary smat-buy-cta smat-tap-btn">
-                  {isEs ? 'Configurar Lote Húmedo 5-5-4 →' : 'Configure 5-5-4 Wet-End Lot →'}
+                  {isEs ? 'Configurar Juego de Desgaste 5-5-4 →' : 'Configure 5-5-4 Wet-End Lot →'}
                 </a>
               </div>
             </section>
@@ -161,12 +161,12 @@ const tcoRows = PUMPING_TCO_ROWS;
               <span id={isEs ? 'kits-by-material' : 'lotes-por-material'} aria-hidden="true"></span>
               <p class="smat-hero-sub">
                 {isEs
-                  ? 'El Lote Húmedo 5-5-4 (5 impulsores + 5 revestimientos + 4 sellos) se configura por serie (3x2 a 10x8) y aleación (Cr27% A05, Hule R55, Poliuretano U01 o SiC) directamente en la ficha del SKU.'
+                  ? 'El Juego de Desgaste 5-5-4 (5 impulsores + 5 revestimientos + 4 sellos) se configura por serie (3x2 a 10x8) y aleación (Cr27% A05, Hule R55, Poliuretano U01 o SiC) directamente en la ficha del SKU.'
                   : 'The 5-5-4 Wet-End Lot (5 impellers + 5 liners + 4 seals) is configured by pump frame (3x2 to 10x8) and metallurgy (27% Cr A05, R55 Rubber, U01 Polyurethane, or SiC) directly on the canonical product sheet.'}
               </p>
               <div class="smat-cta-row smat-mt-sm">
                 <a href={isEs ? '/productos/lote-humedo-554-bomba-ah/' : '/en/products/slurry-pump-554-wet-end-lot/'} class="btn btn-primary smat-buy-cta smat-tap-btn">
-                  {isEs ? 'Configurar Lote Húmedo 5-5-4 en ficha →' : 'Configure 5-5-4 Wet-End Lot →'}
+                  {isEs ? 'Configurar Juego de Desgaste 5-5-4 →' : 'Configure 5-5-4 Wet-End Lot →'}
                 </a>
                 <a href={isEs ? '/catalogo/?area=bombeo' : '/en/catalog/?area=bombeo'} class="smat-inline-link">
                   {isEs ? 'Ver familias de bombeo en Catálogo →' : 'Browse slurry pump families in Catalog →'}
@@ -179,7 +179,7 @@ const tcoRows = PUMPING_TCO_ROWS;
       {showVerticalShell && (
         <details class="wb-progressive-drawer smat-mt-sm" id="bombeo-tco-drawer">
           <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Comparativa operativa: Lote Húmedo 5-5-4 vs. Compra Reactiva e Importación OEM' : 'Operations comparison: 5-5-4 Wet-End Lot vs. Reactive Buying & OEM Import'}</span>
+            <span>{isEs ? 'Comparativa operativa: Juego de Desgaste 5-5-4 vs. Compra Reactiva e Importación OEM' : 'Operations comparison: 5-5-4 Wet-End Lot vs. Reactive Buying & OEM Import'}</span>
             <span>▾</span>
           </summary>
           <div class="tco-table-wrapper smat-mt-sm">
@@ -189,7 +189,7 @@ const tcoRows = PUMPING_TCO_ROWS;
                   <th>{isEs ? 'Métrica Operativa' : 'Operational Metric'}</th>
                   <th>{isEs ? 'Importación OEM Extranjera' : 'Overseas OEM Import'}</th>
                   <th>{isEs ? 'Compra Reactiva Pieza Suelta' : 'Reactive Single-Part Buying'}</th>
-                  <th class="col-smat-highlight">{isEs ? 'Suministro SMAT por Lote Húmedo' : 'SMAT Wet-End Lot Supply'}</th>
+                  <th class="col-smat-highlight">{isEs ? 'Suministro SMAT por Juego de Desgaste' : 'SMAT Wet-End Lot Supply'}</th>
                 </tr>
               </thead>
               <tbody>

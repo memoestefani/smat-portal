@@ -368,7 +368,7 @@ export function bindCanonicalTribologySelector(root, lang = 'es') {
       partCode: resolvedMaterialKey === 'hybrid_a05_r55' ? 'HYBRID-D' : '147/083',
       title: isEn
         ? `Calibrated Wet-End Kit (${resolvedMaterialKey}, Series ${pipeSeries}, d80 ${d80Microns} µm)`
-        : `Kit Extremo Húmedo (${resolvedMaterialKey}, Serie ${pipeSeries}, d80 ${d80Microns} µm)`,
+        : `Juego de Desgaste (${resolvedMaterialKey}, Serie ${pipeSeries}, d80 ${d80Microns} µm)`,
       series: pipeSeries,
       material: resolvedMaterialKey,
       circuit: 'bombeo',

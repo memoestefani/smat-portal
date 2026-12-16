@@ -133,7 +133,7 @@ const { diagram, isEs, xrayWearClass, uid } = Astro.props;
         <g transform="translate(545, 65)">
           <rect x="10" y="0" width="36" height="140" fill="#e2e8f0" stroke="#475569" stroke-width="2.2" />
           <text x="-15" y="168" font-family="SF Mono, monospace" font-size="11" font-weight="700" fill="#475569">
-            {isEs ? '4. PLATO POSTERIOR' : '4. BACK LINER'}
+            {isEs ? '4. PLATO TRASERO' : '4. BACK LINER'}
           </text>
         </g>
         <text x="70" y="28" font-family="SF Mono, monospace" font-size="10.5" font-weight="700" fill="#0f172a">
@@ -393,7 +393,7 @@ const { diagram, isEs, xrayWearClass, uid } = Astro.props;
           <!-- Especificaciones Empíricas -->
           <line x1="12" y1="154" x2="196" y2="154" stroke="#cbd5e1" stroke-width="1" />
           <text x="12" y="172" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#0f172a">{isEs ? '• Alma: Acero con pernos vulcanizados' : '• Core: Molded steel backing & studs'}</text>
-          <text x="12" y="188" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#0d78c6">{isEs ? '• Servicio: Colas / Relaves y Flotación' : '• Duty: Fine Tailings & Flotation'}</text>
+          <text x="12" y="188" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#0d78c6">{isEs ? '• Servicio: Colas / Jales y Flotación' : '• Duty: Fine Tailings & Flotation'}</text>
           <text x="12" y="204" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#7c2d12">{isEs ? '• Límite: d₅₀ ≤ 5 mm | u2 ≤ 27.5 m/s' : '• Limit: d₅₀ ≤ 5 mm | u2 ≤ 27.5 m/s'}</text>
           <text x="12" y="220" font-family="SF Mono, monospace" font-size="8.5" font-weight="700" fill="#475569">{isEs ? '• Rango pH: 1.5 a 11.0 | T ≤ 75 °C' : '• pH Range: 1.5 to 11.0 | T ≤ 75 °C'}</text>
           <text x="12" y="238" font-family="SF Mono, monospace" font-size="8" font-weight="800" fill="#0f172a">{isEs ? 'DESPIECE: CPL + FPL + IMP + TB' : 'KIT: CPL + FPL + IMPELLER + TB'}</text>
@@ -531,8 +531,8 @@ const { diagram, isEs, xrayWearClass, uid } = Astro.props;
         <path d="M 80 34 L 160 34 L 160 206 L 80 206 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2" />
         <path d="M 168 44 L 248 44 L 248 196 L 168 196 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
         <g font-family="SF Mono, monospace" font-size="10" font-weight="700" fill="#0f172a">
-          <text x="284" y="64" fill="#dc2626">{isEs ? '1. INSERTO DE PLATO POSTERIOR (FPL INSERT D4041 / E4132)' : '1. FRAME PLATE LINER INSERT (FPL D4041 / E4132)'}</text>
-          <text x="284" y="86" font-size="9" fill="#475569">{isEs ? '• Sella cara posterior del impulsor y protege el bastidor' : '• Seals rear impeller shroud and shields frame plate'}</text>
+          <text x="284" y="64" fill="#dc2626">{isEs ? '1. INSERTO DE PLATO TRASERO (FPL D4041 / E4132)' : '1. FRAME PLATE LINER INSERT (FPL D4041 / E4132)'}</text>
+          <text x="284" y="86" font-size="9" fill="#475569">{isEs ? '• Sella cara trasera del impulsor y protege el bastidor' : '• Seals rear impeller shroud and shields frame plate'}</text>
           <text x="284" y="122" fill="#0284c7">{isEs ? '2. ESPÁRRAGOS DE ANCLAJE VULCANIZADOS / CONO METÁLICO' : '2. VULCANIZED ANCHOR STUDS / METAL TAPER FIT'}</text>
           <text x="284" y="144" font-size="9" fill="#475569">{isEs ? '• Paridad dimensional estándar en Cr27 ASTM A532 o Hule R55' : '• Standard dimensional parity in Cr27 ASTM A532 or R55 Rubber'}</text>
         </g>

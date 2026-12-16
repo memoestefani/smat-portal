@@ -71,7 +71,7 @@
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "durango_real",
           "object_verified": true,
-          "captionEs": "Geometría de ojo de succión y álabes expulsadores posteriores",
+          "captionEs": "Geometría de ojo de succión y álabes expulsadores traseros",
           "captionEn": "Suction eye geometry and rear pump-out vanes"
         },
         {
@@ -1003,7 +1003,7 @@
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "image_origin": "embarque_tecnico",
           "object_verified": true,
-          "captionEs": "Bombas verticales cantilever de sumidero listas para embarque",
+          "captionEs": "Bombas verticales cantilever de cárcamo listas para embarque",
           "captionEn": "Cantilever vertical sump pumps staged for shipment"
         },
         {

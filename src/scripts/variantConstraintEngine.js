@@ -168,7 +168,7 @@ const VARIANT_CONSTRAINT_RULES = Object.freeze([
     kind: 'excludes',
     others: ['8x6', '10x8', '12x10', '14x12'],
     reason_es:
-      'En bombas de 8x6 o mayores, el kit de extremo húmedo se suministra en Alto Cromo 27% o configuración híbrida con Hule Natural para evitar rotura frágil.',
+      'En bombas de 8x6 o mayores, el juego de desgaste se suministra en Alto Cromo 27% o configuración híbrida con Hule Natural para evitar rotura frágil.',
     reason_en:
       'For 8x6 and larger pump frames, wet-end lots are supplied in 27% High Chrome or Hybrid Natural Rubber to avoid brittle fracture.'
   },
@@ -179,7 +179,7 @@ const VARIANT_CONSTRAINT_RULES = Object.freeze([
     kind: 'excludes',
     others: ['1000ml'],
     reason_es:
-      'La báscula tipo Marcy utiliza vaso y carátula en acero inoxidable 304 sellado; no emplea fundición de Alto Cromo.',
+      'La balanza tipo Marcy utiliza vaso y carátula en acero inoxidable 304 sellado; no emplea fundición de Alto Cromo.',
     reason_en:
       'The Marcy pulp scale uses a sealed 304 stainless steel vessel and bezel, not High-Chrome casting alloy.'
   }

@@ -66,7 +66,7 @@ export function buildCatalogFacetedViewModel(_options = {}) {
       power: '15 – 30 HP (11-22 kW)',
       materialsEs: 'Alto Cromo (>650 HB) / Hule / Poliuretano / SiC',
       materialsEn: 'High Chrome (>650 HB) / Rubber / Polyurethane / SiC',
-      appEs: 'Transferencia de concentrados finales y sumideros de piso.',
+      appEs: 'Transferencia de concentrados finales y cárcamos de piso.',
       appEn: 'Final concentrate transfer and plant floor sump service.',
     },
     {
@@ -80,7 +80,7 @@ export function buildCatalogFacetedViewModel(_options = {}) {
       power: '30 – 50 HP (22-37 kW)',
       materialsEs: 'Alto Cromo (>650 HB) / Hule / Poliuretano / SiC',
       materialsEn: 'High Chrome (>650 HB) / Rubber / Polyurethane / SiC',
-      appEs: 'Alimentación a celdas, sumideros y circuitos de finos.',
+      appEs: 'Alimentación a celdas, cárcamos y circuitos de finos.',
       appEn: 'Flotation cell feed, sumps, and fine slurry circuits.',
     },
     {
@@ -123,7 +123,7 @@ export function buildCatalogFacetedViewModel(_options = {}) {
       power: '150 – 250 HP (110-185 kW)',
       materialsEs: 'Alto Cromo (>650 HB) / Hule / SiC',
       materialsEn: 'High Chrome (>650 HB) / Rubber / SiC',
-      appEs: 'Gran caudal de relaves y concentradoras >1,500 t/d.',
+      appEs: 'Gran caudal de jales y concentradoras >1,500 t/d.',
       appEn: 'High-volume tailings duty and concentrators >1,500 t/d.',
     },
     {
@@ -151,7 +151,7 @@ export function buildCatalogFacetedViewModel(_options = {}) {
       power: '400 – 650 HP (300-485 kW)',
       materialsEs: 'Alto Cromo (>650 HB) / Hule / SiC',
       materialsEn: 'High Chrome (>650 HB) / Rubber / SiC',
-      appEs: 'Mega-concentradoras y conducción principal de relaves espesados.',
+      appEs: 'Mega-concentradoras y conducción principal de jales espesados.',
       appEn: 'Large-scale concentrators and main thickened tailings pipelines.',
     },
   ];

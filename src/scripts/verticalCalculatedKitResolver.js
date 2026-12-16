@@ -177,7 +177,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
       {
         id: 'SMAT-PUMP-WETKIT-554',
         code: 'LOTE-554',
-        titleEs: `Lote Húmedo 5-5-4 Bomba Lodos ${series} (${mat})`,
+        titleEs: `Juego de Desgaste 5-5-4 Bomba Lodos ${series} (${mat})`,
         titleEn: `5-5-4 Slurry Pump Wet-End Lot ${series} (${mat})`,
         defaultMaterial: mat,
         size: series,
@@ -200,7 +200,7 @@ export function resolveCalculatedKitFromState(vertical = 'bombeo', state = {}, l
         : {
             id: 'SMAT-PUMP-BRG-005M',
             code: 'DAM005',
-            titleEs: `Cartucho de Rodamientos Heavy Duty ${series}`,
+            titleEs: `Cartucho de Rodamientos Uso Rudo ${series}`,
             titleEn: `Heavy-Duty Bearing Assembly ${series}`,
             defaultMaterial: 'SAE4140',
             size: series,

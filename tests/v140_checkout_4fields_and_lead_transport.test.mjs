@@ -428,4 +428,21 @@ test('PROS-W1 D08/D09: NAP postal code 34166 consistency and Application Enginee
   for (const rel of ['data/cases.json', 'src/components/CaseCards.astro']) {
     assert.equal(unsourcedCaseMetricsRe.test(readSiteFile(rel)), false, `${rel} no debe contener metricas ilustrativas sin fuente verificada`);
   }
+
+  const distPagesForMxNaturalization = [
+    'dist/index.html',
+    'dist/nosotros/index.html',
+    'dist/bombeo/index.html',
+    'dist/cotizar/index.html',
+    'dist/productos/bomba-vertical-lodos-sumidero-sp/index.html',
+    'dist/productos/lote-humedo-554-bomba-ah/index.html',
+  ];
+  const forbiddenCalquesDistRe = /secar\s+relaves|Bomba\s+Vertical\s+(?:Cantilever\s+para\s+Lodos\s+en\s+)?Sumidero|Lote\s+(?:de\s+)?Extremo\s+H[uú]medo|partes\s+h[uú]medas\s+verificadas|Hacemos\s+piezas\s+de\s+uso\s+rudo|env[ií]o\s+a\s+tu\s+mina\s+hoy|We\s+make\s+tough\s+wear\s+parts|altitud\s+de\s+la\s+faena|b[aá]scula[^<]{0,30}marcy/i;
+  for (const rel of distPagesForMxNaturalization) {
+    const absPath = path.join(SITE_ROOT, rel);
+    if (fs.existsSync(absPath)) {
+      const html = fs.readFileSync(absPath, 'utf8');
+      assert.equal(forbiddenCalquesDistRe.test(html), false, `${rel} no debe contener calcos de traducción ni afirmaciones de fabricación propia`);
+    }
+  }
 });

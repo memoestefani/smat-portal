@@ -58,14 +58,14 @@ export const PUMP_ASSEMBLY_STATIONS = [
     id: 'wet_end_fork',
     nameEs: 'Estación 3: Bifurcación de Contacto Húmedo (Lote 5 – 5 – 4)',
     nameEn: 'Station 3: Bifurcated Wet-End Assembly (5 – 5 – 4 Wear Lot)',
-    titleEs: 'Estación 3: Bifurcación de Contacto Húmedo (Lote 5 – 5 – 4)',
+    titleEs: 'Estación 3: Juego de Desgaste 5 – 5 – 4 (Metal o Hule)',
     titleEn: 'Station 3: Bifurcated Wet-End Assembly (5 – 5 – 4 Wear Lot)',
     descriptionEs: 'Rama A Metálica (Voluta Monolítica + FPL Insert) vs Rama B Elastómero (FPL + CPL).',
     descriptionEn: 'Branch A Metal (Monolithic Volute + FPL Insert) vs Branch B Elastomer (FPL + CPL).',
     calibrationLawEs: 'Rotación acoplada 5 Impulsores : 5 Throatbush : 4 Volutas/Liners',
     calibrationLawEn: 'Coupled wear rotation: 5 Impellers : 5 Throatbushes : 4 Volutes/Liners',
     partsEs: [
-      '08A [Rama Metal]. Plato Posterior Metálico (FPL Insert)',
+      '08A [Rama Metal]. Plato Trasero Metálico (FPL Insert)',
       '08B [Rama Hule/PU]. Forro Lado Soporte (Frame Plate Liner - FPL)',
       '09. Impulsor Cerrado de 5 Álabes (roscado en flecha tras montar 08A/08B)',
       '10A [Rama Metal]. Voluta Monolítica de Alto Cromo (1 sola pieza rígida)',
@@ -134,15 +134,15 @@ export const PUMP_554_BOM_14_PARTS = [
   { pos: '03', station: 'EST-02', stationNumber: 2, partKey: 'shaft_sleeve', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Camisa Protectora de Eje (Shaft Sleeve) + O-Rings', nameEn: 'Hardened Shaft Sleeve + Seal O-Rings', specEs: 'Acero endurecido / recubrimiento cerámico en zona de sello', specEn: 'Hardened alloy / ceramic-coated sleeve in seal zone', weightKgBySeries: { '3x2': 4.2, '6x4': 7.8, '8x6': 14.5 }, weightKg: 7.8, nioshHoistRequired: false, equipo: 'sello_expulsor', pieza: 'shaft_sleeve', material: 'alto_cromo_cr27' },
   { pos: '04', station: 'EST-02', stationNumber: 2, partKey: 'expeller_ring', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Caja de Sello / Anillo Expulsor (Expeller Ring / Stuffing Box)', nameEn: 'Expeller Ring / Stuffing Box Housing', specEs: 'Cámara secundaria con grasera o anillo linterna', specEn: 'Secondary seal chamber with grease port or lantern ring', weightKgBySeries: { '3x2': 18.5, '6x4': 29.0, '8x6': 54.0 }, weightKg: 29.0, nioshHoistRequired: true, equipo: 'sello_expulsor', pieza: 'expeller_ring', material: 'alto_cromo_cr27' },
   { pos: '05', station: 'EST-02', stationNumber: 2, partKey: 'expeller_dry', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Expulsor Centrífugo Seco (Expeller)', nameEn: 'Centrifugal Dry Expeller', specEs: 'Turbina auxiliar que abate presión en estopera sin agua externa', specEn: 'Auxiliary rotor that relieves stuffing box pressure without water', weightKgBySeries: { '3x2': 9.5, '6x4': 16.5, '8x6': 31.0 }, weightKg: 16.5, nioshHoistRequired: false, equipo: 'sello_expulsor', pieza: 'expeller_sello', material: 'alto_cromo_cr27' },
-  { pos: '06', station: 'EST-03', stationNumber: 3, partKey: 'frame_plate', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Carcasa Lado Soporte (Frame Plate)', nameEn: 'Frame Plate (Drive-Side Outer Casing)', specEs: 'Mitad estructural posterior en hierro nodular con espárragos', specEn: 'Rear ductile iron structural half-casing with mounting studs', weightKgBySeries: { '3x2': 62.0, '6x4': 128.0, '8x6': 245.0 }, weightKg: 128.0, nioshHoistRequired: true, equipo: 'skid_bomba', pieza: 'frame_plate', material: 'alto_cromo_cr27' },
-  { pos: '07', station: 'EST-03', stationNumber: 3, partKey: 'fpl_insert', branch: 'alto_cromo_cr27', branchLabelEs: 'Rama A • Alto Cromo', branchLabelEn: 'Branch A • High Chrome', nameEs: 'Plato de Desgaste Posterior (Frame Plate Liner Insert — FPL Insert)', nameEn: 'Frame Plate Liner Insert (FPL Insert — Rear Wear Plate)', specEs: 'Aleación Cr27% ASTM A532 (≥650 HB) con pernos posteriores', specEn: 'ASTM A532 Cr27% (≥650 HB) rear wear plate with studs', weightKgBySeries: { '3x2': 24.0, '6x4': 48.0, '8x6': 96.0 }, weightKg: 48.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'fpl_insert', material: 'alto_cromo_cr27' },
-  { pos: '08', station: 'EST-03', stationNumber: 3, partKey: 'frame_plate_liner', branch: 'hule_natural', branchLabelEs: 'Rama B • Hule / PU', branchLabelEn: 'Branch B • Rubber / PU', nameEs: 'Forro Posterior Vulcanizado (Frame Plate Liner — FPL)', nameEn: 'Molded Frame Plate Liner (FPL — Rubber or Polyurethane)', specEs: 'Hule Natural (55–65 Shore A) o Poliuretano con alma de acero', specEn: 'Natural Rubber (55–65 Shore A) or Polyurethane with steel backing', weightKgBySeries: { '3x2': 14.0, '6x4': 26.5, '8x6': 52.0 }, weightKg: 26.5, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'liner_fpl', material: 'hule_natural' },
-  { pos: '09', station: 'EST-03', stationNumber: 3, partKey: 'impeller', branch: 'common', branchLabelEs: 'Ambas Ramas (5-5-4)', branchLabelEn: 'Both Branches (5-5-4)', nameEs: 'Impulsor Cerrado de 5 Álabes (Closed Impeller)', nameEn: '5-Vane Closed Slurry Impeller', specEs: 'Con álabes expulsores posteriores; Alto Cromo ≥650 HB, Hule o PU', specEn: 'With back pump-out vanes; High Chrome ≥650 HB, Rubber, or PU', weightKgBySeries: { '3x2': 32.5, '6x4': 68.0, '8x6': 142.0 }, weightKg: 68.0, nioshHoistRequired: true, equipo: 'impulsor_bomba', pieza: 'impulsor_5_alabes', material: 'alto_cromo_cr27' },
+  { pos: '06', station: 'EST-03', stationNumber: 3, partKey: 'frame_plate', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Carcasa Lado Soporte (Frame Plate)', nameEn: 'Frame Plate (Drive-Side Outer Casing)', specEs: 'Mitad estructural trasera en hierro nodular con espárragos', specEn: 'Rear ductile iron structural half-casing with mounting studs', weightKgBySeries: { '3x2': 62.0, '6x4': 128.0, '8x6': 245.0 }, weightKg: 128.0, nioshHoistRequired: true, equipo: 'skid_bomba', pieza: 'frame_plate', material: 'alto_cromo_cr27' },
+  { pos: '07', station: 'EST-03', stationNumber: 3, partKey: 'fpl_insert', branch: 'alto_cromo_cr27', branchLabelEs: 'Rama A • Alto Cromo', branchLabelEn: 'Branch A • High Chrome', nameEs: 'Plato de Desgaste Trasero (FPL Insert)', nameEn: 'Frame Plate Liner Insert (FPL Insert — Rear Wear Plate)', specEs: 'Aleación Cr27% ASTM A532 (≥650 HB) con pernos traseros', specEn: 'ASTM A532 Cr27% (≥650 HB) rear wear plate with studs', weightKgBySeries: { '3x2': 24.0, '6x4': 48.0, '8x6': 96.0 }, weightKg: 48.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'fpl_insert', material: 'alto_cromo_cr27' },
+  { pos: '08', station: 'EST-03', stationNumber: 3, partKey: 'frame_plate_liner', branch: 'hule_natural', branchLabelEs: 'Rama B • Hule / PU', branchLabelEn: 'Branch B • Rubber / PU', nameEs: 'Forro Trasero Vulcanizado (FPL)', nameEn: 'Molded Frame Plate Liner (FPL — Rubber or Polyurethane)', specEs: 'Hule Natural (55–65 Shore A) o Poliuretano con alma de acero', specEn: 'Natural Rubber (55–65 Shore A) or Polyurethane with steel backing', weightKgBySeries: { '3x2': 14.0, '6x4': 26.5, '8x6': 52.0 }, weightKg: 26.5, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'liner_fpl', material: 'hule_natural' },
+  { pos: '09', station: 'EST-03', stationNumber: 3, partKey: 'impeller', branch: 'common', branchLabelEs: 'Ambas Ramas (5-5-4)', branchLabelEn: 'Both Branches (5-5-4)', nameEs: 'Impulsor Cerrado de 5 Álabes (Closed Impeller)', nameEn: '5-Vane Closed Slurry Impeller', specEs: 'Con álabes expulsores traseros; Alto Cromo ≥650 HB, Hule o PU', specEn: 'With back pump-out vanes; High Chrome ≥650 HB, Rubber, or PU', weightKgBySeries: { '3x2': 32.5, '6x4': 68.0, '8x6': 142.0 }, weightKg: 68.0, nioshHoistRequired: true, equipo: 'impulsor_bomba', pieza: 'impulsor_5_alabes', material: 'alto_cromo_cr27' },
   { pos: '10', station: 'EST-03', stationNumber: 3, partKey: 'monolithic_volute', branch: 'alto_cromo_cr27', branchLabelEs: 'Rama A • Alto Cromo', branchLabelEn: 'Branch A • High Chrome', nameEs: 'Voluta Monolítica (Metal Volute Liner)', nameEn: 'Monolithic High-Chrome Volute Liner', specEs: 'Caracol envolvente de 1 pieza en Alto Cromo Cr27% para molienda SAG', specEn: '1-piece Cr27% high-chrome scroll liner for coarse primary duty', weightKgBySeries: { '3x2': 78.0, '6x4': 162.0, '8x6': 320.0 }, weightKg: 162.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'voluta_liners', material: 'alto_cromo_cr27' },
   { pos: '11', station: 'EST-03', stationNumber: 3, partKey: 'cover_plate_liner', branch: 'hule_natural', branchLabelEs: 'Rama B • Hule / PU', branchLabelEn: 'Branch B • Rubber / PU', nameEs: 'Forro Frontal Lado Succión (Cover Plate Liner — CPL)', nameEn: 'Cover Plate Liner (CPL — Suction-Side Split Liner)', specEs: 'Mitad frontal en Hule Natural o Poliuretano que cierra la voluta con el FPL', specEn: 'Front elastomer half-liner that mates with FPL to form the volute', weightKgBySeries: { '3x2': 15.5, '6x4': 28.0, '8x6': 56.0 }, weightKg: 28.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'liner_cpl', material: 'hule_natural' },
   { pos: '12', station: 'EST-04', stationNumber: 4, partKey: 'throatbush', branch: 'common', branchLabelEs: 'Ambas Ramas (5-5-4)', branchLabelEn: 'Both Branches (5-5-4)', nameEs: 'Cuello / Anillo de Desgaste de Succión (Throatbush)', nameEn: 'Suction Wear Ring (Throatbush)', specEs: 'Cara cónica frontal de sacrificio; controla recirculación con el impulsor', specEn: 'Conical front wear face; controls suction eye recirculation', weightKgBySeries: { '3x2': 21.0, '6x4': 44.0, '8x6': 88.0 }, weightKg: 44.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'throatbush', material: 'alto_cromo_cr27' },
   { pos: '13', station: 'EST-04', stationNumber: 4, partKey: 'cover_plate', branch: 'common', branchLabelEs: 'Común', branchLabelEn: 'Common', nameEs: 'Tapa Carcasa Lado Succión + Pernos (Cover Plate & Clamp Bolts)', nameEn: 'Suction Cover Plate & Casing Clamp Bolts', specEs: 'Mitad frontal bridada con orejas de izaje y espárragos pasantes', specEn: 'Flanged suction outer casing half with lifting lugs and clamp bolts', weightKgBySeries: { '3x2': 58.0, '6x4': 118.0, '8x6': 230.0 }, weightKg: 118.0, nioshHoistRequired: true, equipo: 'skid_bomba', pieza: 'cover_plate', material: 'alto_cromo_cr27' },
-  { pos: '14', station: 'EST-05', stationNumber: 5, partKey: 'axial_clearance_adjustment', branch: 'common', branchLabelEs: 'Lote Completo', branchLabelEn: 'Complete Kit', nameEs: 'Lote Húmedo Sincronizado 5-5-4 (5 Juegos Liners + 5 Impulsores + 4 Sellos)', nameEn: 'Synchronized 5-5-4 Wet-End Kit (5 Liner Sets + 5 Impellers + 4 Seals)', specEs: 'Suministro programado por campaña con calibración δ = 0.5–1.0 mm', specEn: 'Campaign-synchronized wet-end lot with δ = 0.5–1.0 mm calibration', weightKgBySeries: { '3x2': 680.0, '6x4': 1410.0, '8x6': 2850.0 }, weightKg: 1410.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'lote_554', material: 'alto_cromo_cr27' }
+  { pos: '14', station: 'EST-05', stationNumber: 5, partKey: 'axial_clearance_adjustment', branch: 'common', branchLabelEs: 'Juego Completo', branchLabelEn: 'Complete Kit', nameEs: 'Juego de Desgaste 5-5-4 (5 Juegos de Forros + 5 Impulsores + 4 Sellos)', nameEn: 'Synchronized 5-5-4 Wet-End Kit (5 Liner Sets + 5 Impellers + 4 Seals)', specEs: 'Suministro por campaña con calibración δ = 0.5–1.0 mm', specEn: 'Campaign-synchronized wet-end lot with δ = 0.5–1.0 mm calibration', weightKgBySeries: { '3x2': 680.0, '6x4': 1410.0, '8x6': 2850.0 }, weightKg: 1410.0, nioshHoistRequired: true, equipo: 'bombeo_hule_cromo', pieza: 'lote_554', material: 'alto_cromo_cr27' }
 ];
 
 /**
@@ -224,7 +224,7 @@ export function evaluatePumpAssemblySequence(params = {}) {
   if (idxImpeller !== -1 && idxRearLiner !== -1 && idxImpeller < idxRearLiner) {
     geometricInterferencesNg += 1;
     if (!outOfOrderStationId) outOfOrderStationId = 'EST-03';
-    collisionDetailsEs.push('Colisión axial A_{I,-X} en EST-03: El plato posterior (FPL Insert / Liner FPL) no puede atravesar el diámetro exterior ØD₂ del impulsor ya roscado.');
+    collisionDetailsEs.push('Colisión axial A_{I,-X} en EST-03: El plato trasero (FPL Insert / Liner FPL) no puede atravesar el diámetro exterior ØD₂ del impulsor ya roscado.');
     collisionDetailsEn.push('Axial collision A_{I,-X} in EST-03: Rear wear plate (FPL Insert / FPL Liner) cannot pass over the outer diameter ØD₂ of an already-threaded impeller.');
   }
   if (idxImpeller !== -1 && idxThroatbush !== -1 && idxThroatbush < idxImpeller) {
@@ -236,7 +236,7 @@ export function evaluatePumpAssemblySequence(params = {}) {
   if (idxRearLiner !== -1 && idxFramePlate !== -1 && idxRearLiner < idxFramePlate) {
     unstableSubassembliesNs += 1;
     if (!outOfOrderStationId) outOfOrderStationId = 'EST-03';
-    collisionDetailsEs.push('Subensamble inestable S en EST-03: No se puede fijar el plato/forro posterior sin montar antes la carcasa lado soporte (Frame Plate #06).');
+    collisionDetailsEs.push('Subensamble inestable S en EST-03: No se puede fijar el plato o forro trasero sin montar antes la carcasa lado soporte (Frame Plate #06).');
     collisionDetailsEn.push('Unstable subassembly S in EST-03: Rear wear plate/liner cannot be anchored before mounting the drive-side Frame Plate (#06).');
   }
   if (idxCoverPlate !== -1 && idxThroatbush !== -1 && idxCoverPlate < idxThroatbush) {
@@ -347,7 +347,7 @@ export function evaluatePumpAssemblySequence(params = {}) {
       : (isHybrid
         ? 'Partición Angular Finnie-Hutchings: Impulsor Cerrado en Alto Cromo 27% Cr (A05 ≥ 650 HB) para resistir corte frontal (α ≤ 25°, u₂ ≤ 24.5 m/s) + Forros Bipartidos FPL/CPL en Hule Natural R55 (55 Shore A) para amortiguar impacto cuasi-normal (α = 75°–90°) en carcasa estacionaria.'
         : (wetEndBranch === 'metal'
-          ? 'El alto cromo (≥650 HB) posee módulo elástico E ≈ 210 GPa y soporta esfuerzos de membrana en succión como Voluta Monolítica de 1 pieza + FPL Insert posterior + Throatbush frontal.'
+          ? 'El alto cromo (≥650 HB) posee módulo elástico E ≈ 210 GPa y soporta esfuerzos de membrana en succión como Voluta Monolítica de 1 pieza + plato trasero FPL + cuello frontal.'
           : 'El hule/poliuretano (E ≈ 0.01–0.05 GPa) requiere respaldo metálico continuo contra colapso por vacío en el ojo de succión, dividiendo la carcasa húmeda en 2 mitades simétricas (Frame Plate Liner + Cover Plate Liner) + Throatbush.')),
     structuralReasonEn: isCeramic
       ? 'Sintered Silicon Carbide (SiC, ≥ 2200 HV, Mohs 9.2, K_Ic = 4.1 MPa·√m) uses a Monolithic Composite Volute + SiC Throatbush architecture to resist fine-to-medium silica abrasion and extreme pH (1.0–13.5), bounded to d80 ≤ 800 µm and u₂ ≤ 28.0 m/s.'
@@ -387,9 +387,9 @@ export const DRIVE_ARRANGEMENT_CATALOG = {
     sumpFloodImmunity: true,
     beltDriven: true,
     maxRecommendedMotorKw: 315,
-    descriptionEs: 'Motor montado sobre pedestal posterior elevado detrás del Bearing Assembly con transmisión por bandas en V. Ideal para potencias medias y altas manteniendo el motor por encima del nivel de inundación del foso.',
+    descriptionEs: 'Motor montado sobre pedestal trasero elevado detrás del cartucho de rodamientos con bandas en V. Ideal para potencias medias y altas sobre nivel de cárcamo.',
     descriptionEn: 'Motor mounted on an elevated rear pedestal behind the Bearing Assembly with V-belt drive. Ideal for medium-to-high horsepower while keeping the motor above sump flood level.',
-    applicationEs: 'Motor montado sobre pedestal posterior elevado detrás del Bearing Assembly con transmisión por bandas en V. Ideal para potencias medias y altas manteniendo el motor por encima del nivel de inundación del foso.',
+    applicationEs: 'Motor montado sobre pedestal trasero elevado detrás del cartucho de rodamientos con bandas en V. Ideal para potencias medias y altas sobre nivel de cárcamo.',
     applicationEn: 'Motor mounted on an elevated rear pedestal behind the Bearing Assembly with V-belt drive. Ideal for medium-to-high horsepower while keeping the motor above sump flood level.'
   },
   CRZ: {
@@ -557,7 +557,7 @@ export function calculateDriveAndBearingKinematics(params = {}) {
     arrangementNameEn: arrangementInfo.nameEn,
     sumpFloodImmunity: arrangementInfo.sumpFloodImmunity,
     sumpFloodImmunityEs: arrangementInfo.sumpFloodImmunity
-      ? 'Motor elevado sobre sumidero (inmune a salpicadura)'
+      ? 'Motor elevado sobre cárcamo (protegido contra salpicadura)'
       : 'Nivel de base (requiere guarda de salpicadura)',
     sumpFloodImmunityEn: arrangementInfo.sumpFloodImmunity ? 'Elevated Motor (Splash Immune)' : 'Baseplate Level',
     footprintFactor: arrangementInfo.footprintFactor,
@@ -675,7 +675,7 @@ export function evaluateHybridWetEndConfiguration({
     hybridBomParts,
     rationaleEs: hybridRecommended
       ? `Configuración Híbrida Óptima (Finnie-Hutchings): Impulsor Cerrado en Alto Cromo 27% A05 (resiste impacto frontal α ≈ 75°–90° con d80 = ${d80} µm) + Forros Bipartidos FPL/CPL en Hule Natural R55 (absorbe abrasión rasante α ≤ 25° a u₂ = ${u2} m/s ≤ 24.5 m/s), reduciendo ${massSavingsPct}% la masa suspendida en maniobra.`
-      : `Fuera de ventana híbrida (u₂ = ${u2} m/s, d80 = ${d80} µm): excede límite viscoelástico (24.5 m/s) o umbral de desgarre de partícula cortante (600 µm). Se recomienda Extremo Húmedo 100% Metálico Cr27 A05.`,
+      : `Fuera de ventana híbrida (u₂ = ${u2} m/s, d80 = ${d80} µm): excede límite viscoelástico (24.5 m/s) o umbral de desgarre de partícula cortante (600 µm). Se recomienda Juego de Desgaste 100% Metálico Cr27 A05.`,
     rationaleEn: hybridRecommended
       ? `Optimal Hybrid Wet-End (Finnie-Hutchings): 27% High Chrome A05 Closed Impeller (resists leading-edge impact α ≈ 75°–90° at d80 = ${d80} µm) + Split R55 Natural Rubber Liners FPL/CPL (absorbs grazing abrasion α ≤ 25° at u₂ = ${u2} m/s ≤ 24.5 m/s), reducing rigging mass by ${massSavingsPct}%.`
       : `Outside hybrid window (u₂ = ${u2} m/s, d80 = ${d80} µm): exceeds viscoelastic thermal ceiling (24.5 m/s) or coarse tear threshold (600 µm). Full 27% High Chrome A05 Metal Wet-End recommended.`

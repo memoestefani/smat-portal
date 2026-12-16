@@ -142,16 +142,16 @@ export function buildProductFaqPairs({ sku, lang = 'es' }) {
 
   return [
     {
-      question: `¿Qué medidas y materiales están disponibles para ${title}?`,
-      answer: `Medidas y series compatibles: ${sizes}. Materiales disponibles: ${mats} (${hardness}). ${compat ? `Aplicación en planta: ${compat}.` : ''}`.trim(),
+      question: `¿Qué medidas y materiales manejan para ${title}?`,
+      answer: `Medidas: ${sizes}. Materiales: ${mats} (${hardness}). ${compat ? `Uso en planta: ${compat}.` : ''}`.trim(),
     },
     {
-      question: `¿Cómo verifican las especificaciones y trazabilidad antes de embarcar desde Durango?`,
-      answer: `Cada partida se revisa contra la especificación del pedido en nuestro almacén de Durango y cuenta con respaldo de certificado metalúrgico de colada por lote. ${massTextEs}`,
+      question: `¿Cómo revisan la calidad antes de enviar desde Durango?`,
+      answer: `Cada lote se revisa contra tu pedido en Durango y lleva certificado de colada o calidad. ${massTextEs}`,
     },
     {
-      question: `¿Cómo solicito cotización formal, tiempo de entrega y factura CFDI 4.0?`,
-      answer: `Elige medida y material en esta ficha para agregar a tu lista, o pega tus códigos internos en /cotizar/?mode=lista#rfq para atención directa por ingeniería o WhatsApp.`,
+      question: `¿Cómo pido cotización, tiempo de entrega y factura CFDI 4.0?`,
+      answer: `Elige medida y material en esta ficha para sumarlo a tu lista, o pega tus códigos en /cotizar/ para atención directa por ingeniería o WhatsApp.`,
     },
   ];
 }

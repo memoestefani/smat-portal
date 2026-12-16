@@ -16,15 +16,15 @@ export const DEFAULT_SMAT_LEAD_WEBHOOK_URL = '/api/rfq';
 const ATOMIC_ENGINEERING_ENRICHMENT = {
   D3147: {
     slug: 'impulsor_3x2_d3147', role: 'solo_impulsor', pipe_size: '3x2', smat_code: 'SMAT-PUMP-3X2-IMP', wall_thickness_mm: 24,
-    station_name_es: 'Extremo Húmedo (Lote 5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Lote 5:5:4)'
+    station_name_es: 'Juego de Desgaste (5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Juego 5:5:4)'
   },
   E4147: {
     slug: 'impulsor_5_alabes', role: 'solo_impulsor', pipe_size: '6x4', smat_code: 'SMAT-PUMP-6X4-IMP', wall_thickness_mm: 32,
-    station_name_es: 'Extremo Húmedo (Lote 5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Lote 5:5:4)'
+    station_name_es: 'Juego de Desgaste (5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Juego 5:5:4)'
   },
   F6147: {
     slug: 'impulsor_8x6_f6147', role: 'solo_impulsor', pipe_size: '8x6', smat_code: 'SMAT-PUMP-8X6-IMP', wall_thickness_mm: 42,
-    station_name_es: 'Extremo Húmedo (Lote 5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Lote 5:5:4)'
+    station_name_es: 'Juego de Desgaste (5-5-4)', station_name_en: 'Wet-End Assembly (5-5-4 Lot)', assembly_order_note: '09. Impulsor Cerrado 5 Álabes (Estación 03 • Juego 5:5:4)'
   },
   DAM028: {
     slug: 'camisa_flecha', role: 'kit_sellado', pipe_size: '3x2', smat_code: 'SMAT-SEAL-3X2-EXP', wall_thickness_mm: 18,
@@ -40,7 +40,7 @@ const ATOMIC_ENGINEERING_ENRICHMENT = {
     pipe_size: '6x4',
     smat_code: 'SMAT-PUMP-6X4-VOL',
     wall_thickness_mm: 35,
-    station_name_es: 'Extremo Húmedo / Calibración Axial',
+    station_name_es: 'Juego de Desgaste / Calibración Axial',
     station_name_en: 'Wet-End / Axial Clearance Calibration',
     assembly_order_note: '11. Cuello de Succión Cónico Throatbush (Estación 03 • Claro δ=0.5–1.0 mm)'
   },
@@ -70,9 +70,9 @@ const ATOMIC_ENGINEERING_ENRICHMENT = {
     pipe_size: '6x4',
     smat_code: 'SMAT-PUMP-6X4-FPL',
     wall_thickness_mm: 26,
-    station_name_es: 'Extremo Húmedo Bipartido (Elastómero)',
+    station_name_es: 'Forro Bipartido de Desgaste (Hule)',
     station_name_en: 'Split Wet-End Liner (Elastomer)',
-    assembly_order_note: '08. Forro de Plato Posterior E4132 (Estación 03 • Hule R55 / PU)'
+    assembly_order_note: '08. Forro de Plato Trasero E4132 (Estación 03 • Hule R55 / PU)'
   },
   D3110: {
     slug: 'voluta_monolitica_d3110',
@@ -80,9 +80,9 @@ const ATOMIC_ENGINEERING_ENRICHMENT = {
     pipe_size: '3x2',
     smat_code: 'SMAT-PUMP-3X2-VOL',
     wall_thickness_mm: 34,
-    station_name_es: 'Extremo Húmedo (Lote 5-5-4)',
+    station_name_es: 'Juego de Desgaste (5-5-4)',
     station_name_en: 'Wet-End Assembly (5-5-4 Lot)',
-    assembly_order_note: '10. Voluta Monolítica Alto Cromo D3110 (Estación 03 • Lote 5:5:4)'
+    assembly_order_note: '10. Voluta Monolítica Alto Cromo D3110 (Estación 03 • Juego 5:5:4)'
   },
   D4018: {
     slug: 'forro_tapa_succion_d4018',
@@ -90,7 +90,7 @@ const ATOMIC_ENGINEERING_ENRICHMENT = {
     pipe_size: '6x4',
     smat_code: 'SMAT-PUMP-6X4-CPL',
     wall_thickness_mm: 30,
-    station_name_es: 'Extremo Húmedo Bipartido (Elastómero)',
+    station_name_es: 'Forro Bipartido de Desgaste (Hule)',
     station_name_en: 'Split Wet-End Liner (Elastomer)',
     assembly_order_note: '12. Forro de Tapa de Succión CPL D4018 (Estación 03 • Hule R55)'
   },
@@ -272,12 +272,12 @@ function resolveRawAtomicPartSpecs(codeOrSlug = '', pipeSeries = '6x4') {
   if (slug.includes('balanza_marcy') || slug.includes('marcy') || slug.includes('vaso-1000') || slug.includes('plato-tent') || slug.includes('pulv-disc')) {
     return {
       code: 'lab_marcy_1000', part_number: 'LAB-MARCY-1000', frame: '1000cc',
-      name_es: 'Báscula de Densidad de Pulpa y % de Sólidos Tipo Marcy con Vaso 1000 cm³ Acero Inox 304 y 12 Anillos', name_en: 'Marcy-Type Pulp Density & % Solids Scale with 1000 cm³ 304 SS Cup & 12 Interchangeable Dial Rings',
+      name_es: 'Balanza de Densidad de Pulpa y % de Sólidos Tipo Marcy con Vaso 1000 cm³ Acero Inox 304 y 12 Anillos', name_en: 'Marcy-Type Pulp Density & % Solids Scale with 1000 cm³ 304 SS Cup & 12 Interchangeable Dial Rings',
       type_es: 'Instrumento Metrológico Directo de Control metalúrgico (Ss 1.2–7.8)', type_en: 'Direct Metallurgical Process Control Density Instrument (SG 1.2–7.8)',
       metallurgy: 'Acero Inoxidable AISI 304 (Vaso 1000 cm³ con Orificios de Rebose) + Carcasa Aleación Sellada', hardness: '170 HB (Inox 304)',
       vanes: 0, weight_kg: 3.8, impeller_diameter_mm: 260, max_particle_mm: 4, max_sphere_mm: 4, wall_thickness_mm: 3,
-      station_number: 5, station: 'L5', station_name_es: 'Avenida 05: Báscula de Densidad de Pulpa Marcy y Vaso 1000 cc', station_name_en: 'Avenue 05: Marcy Pulp Density Scale & 1000 cc Cup',
-      assembly_order: '05. Báscula Marcy de 12 Diales con Vaso Acero Inox 304 1000 cc (Estación L5)', assembly_order_note: '05. Báscula Marcy con Vaso 1000 cc (Estación L5 • SG 1.2–7.8)',
+      station_number: 5, station: 'L5', station_name_es: 'Avenida 05: Balanza de Densidad de Pulpa Marcy y Vaso 1000 cc', station_name_en: 'Avenue 05: Marcy Pulp Density Scale & 1000 cc Cup',
+      assembly_order: '05. Balanza Marcy de 12 Diales con Vaso Acero Inox 304 1000 cc (Estación L5)', assembly_order_note: '05. Balanza Marcy con Vaso 1000 cc (Estación L5 • SG 1.2–7.8)',
       wet_end_kit_ratio: '1:1', niosh_handling_mode: 'MANUAL_SAFE', handling_mode: 'MANUAL_SAFE', niosh_rwl_shaft_kg: 11.1, niosh_lifting_index_shaft: 0.34,
       niosh_ergonomic_tier: 'MANUAL_1P_SAFE', circuit: 'control_procesos', pipe_size: 'marcy_12_rings', role: 'balanza_marcy', smat_code: 'SMAT-CTRL-MARCY-1000'
     };

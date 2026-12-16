@@ -32,8 +32,8 @@ test('2. Cálculo de Finos de Flotación (Caucho Recomendado por Rebote Elástic
 
   const { results } = result;
 
-  assert.equal(results.recommendedMaterial, 'RUBBER', 'Finos <75 µm con baja concentración deben recomendar Caucho');
-  assert.ok(results.materialNameEs.includes('Caucho Natural'), 'Nombre en español debe reflejar elastómero');
+  assert.equal(results.recommendedMaterial, 'RUBBER', 'Finos <75 µm con baja concentración deben recomendar Hule Natural');
+  assert.ok(results.materialNameEs.includes('Hule Natural'), 'Nombre en español debe reflejar elastómero mexicano');
   assert.ok(results.rationaleEs.includes('rebote elástico'), 'La justificación debe explicar el mecanismo de desgaste');
 });
 
@@ -83,7 +83,7 @@ test('6. Verificación de Diagnósticos de Fallas Mecánicas (Decisión 1-A)', (
   assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration, 'Diagnóstico de vibración presente');
   assert.ok(MECHANICAL_DIAGNOSTICS.packing_leak, 'Diagnóstico de fuga de empaque presente');
   
-  assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration.actionEs.includes('Drop-In'), 'Debe incluir directiva de ajuste dimensional Drop-In');
+  assert.ok(MECHANICAL_DIAGNOSTICS.bearing_vibration.actionEs.includes('ajuste directo'), 'Debe incluir directiva de ajuste directo estándar');
 });
 
 test('7. Corrección por Altitud Minera y Derating de Motor (Decisión 5-A)', async () => {

@@ -62,7 +62,7 @@ export function buildSmatVendorPassportPayload(companyMeta = {}) {
     ? ['EXW Durango Central Warehouse (Technical Spec Verified)', 'DAP Mining Unit (Direct Overland Freight Under Technical Folio)']
     : ['EXW Almacén Central Durango (Especificación Técnica Confirmada)', 'DAP Unidad Minera (Coordinación Directa con Folio Técnico)'];
   const unspscCodes = [
-    { code: '40151500', descriptionEs: 'Bombas centrífugas para lodos abrasivos y repuestos de extremo húmedo', descriptionEn: 'Centrifugal slurry pumps and wet-end wear parts' },
+    { code: '40151500', descriptionEs: 'Bombas centrífugas para lodos abrasivos y refacciones de desgaste', descriptionEn: 'Centrifugal slurry pumps and wet-end wear parts' },
     { code: '20121500', descriptionEs: 'Equipos de molienda, clasificación por hidrociclones y celdas de flotación', descriptionEn: 'Milling, hydrocyclone classification, and flotation cell equipment' },
     { code: '40161500', descriptionEs: 'Filtros prensa de placas empotradas, telas filtrantes y deshidratación de jales', descriptionEn: 'Recessed plate filter presses, filter cloths, and tailings dewatering' },
     { code: '41111500', descriptionEs: 'Instrumentación metalúrgica de planta: Balanzas Marcy, filtros LPLT y tamices ASTM E11', descriptionEn: 'Metallurgical plant instrumentation: Marcy scales, LPLT filters, and ASTM E11 sieves' },
@@ -179,7 +179,7 @@ export function parseSmatPartCode(code = '', lang = 'es') {
   const series = parts[2];
   const token3 = parts[3] || '';
   let circuit = 'bombeo', role_id = 'impulsor', ui_role = 'kit_wet_end', size = '6x4', isOpex = true, mission = 'refacciones';
-  let alloy = (clean.includes('RUB') || clean.includes('R55')) ? 'Caucho Natural Vulcanizado R55'
+  let alloy = (clean.includes('RUB') || clean.includes('R55')) ? 'Hule Natural Vulcanizado R55'
     : (token3 === 'U01' || clean.includes('-U01')) ? 'U01'
     : parts.includes('PU') ? 'Poliuretano Elastómero U01 (Shore A 85–95)'
     : (token3 === 'A05' || clean.includes('A05')) ? 'A05' : 'Dureza Metalúrgica Certificada';

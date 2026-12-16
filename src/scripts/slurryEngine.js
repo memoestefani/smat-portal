@@ -1,9 +1,9 @@
 export const SLURRY_PRESETS = {
   sag_primary: { id: 'sag_primary', nameEs: 'Molienda SAG / Primaria (Gruesos)', nameEn: 'SAG / Primary Grinding (Coarse)', flowM3H: 450, solidsWeightPercent: 28, particleSizeD80Microns: 450, solidsSpecificGravity: 2.7, pipeDiameterMm: 250, defaultRole: 'impulsor', tagEs: 'Alto Impacto • High Chrome A05', tagEn: 'High Impact • High Chrome A05'
   },
-  flotation_rougher: { id: 'flotation_rougher', nameEs: 'Celdas de Flotación (Finos & Reactivos)', nameEn: 'Flotation Cells (Fines & Reagents)', flowM3H: 300, solidsWeightPercent: 18, particleSizeD80Microns: 74, solidsSpecificGravity: 2.65, pipeDiameterMm: 200, defaultRole: 'rotor_estator', tagEs: 'Rebote Elástico • Caucho Vulcanizado', tagEn: 'Elastic Rebound • Vulcanized Rubber'
+  flotation_rougher: { id: 'flotation_rougher', nameEs: 'Celdas de Flotación (Finos & Reactivos)', nameEn: 'Flotation Cells (Fines & Reagents)', flowM3H: 300, solidsWeightPercent: 18, particleSizeD80Microns: 74, solidsSpecificGravity: 2.65, pipeDiameterMm: 200, defaultRole: 'rotor_estator', tagEs: 'Rebote Elástico • Hule Vulcanizado', tagEn: 'Elastic Rebound • Vulcanized Rubber'
   },
-  tailings_thickened: { id: 'tailings_thickened', nameEs: 'Línea de Jales / Relaves Espesados', nameEn: 'Thickened Tailings / High Density', flowM3H: 600, solidsWeightPercent: 55, particleSizeD80Microns: 150, solidsSpecificGravity: 2.8, pipeDiameterMm: 300, defaultRole: 'skid_bomba', tagEs: 'Alta Fricción • High Chrome A05', tagEn: 'High Friction • High Chrome A05'
+  tailings_thickened: { id: 'tailings_thickened', nameEs: 'Línea de Jales Espesados', nameEn: 'Thickened Tailings / High Density', flowM3H: 600, solidsWeightPercent: 55, particleSizeD80Microns: 150, solidsSpecificGravity: 2.8, pipeDiameterMm: 300, defaultRole: 'skid_bomba', tagEs: 'Alta Fricción • High Chrome A05', tagEn: 'High Friction • High Chrome A05'
   },
   emergency_6x4: { id: 'emergency_6x4', nameEs: 'Pieza Crítica por Paro Bomba 6x4', nameEn: '6x4 Critical Outage Spares', flowM3H: 350, solidsWeightPercent: 32, particleSizeD80Microns: 300, solidsSpecificGravity: 2.7, pipeDiameterMm: 200, defaultRole: 'revestimientos', tagEs: 'Refacción en Almacén Durango', tagEn: 'In-Stock Spares • Durango Warehouse'
   }
@@ -25,7 +25,7 @@ export const MECHANICAL_DIAGNOSTICS = {
     id: 'bearing_vibration',
     symptomEs: 'Vibración armónica excesiva y calentamiento en soporte de rodamientos', symptomEn: 'Harmonic vibration and bearing cartridge overheating',
     causeEs: 'Desbalance dinámico por desgaste asimétrico del impulsor o fatiga de rodamientos.', causeEn: 'Dynamic unbalance from uneven impeller erosion or bearing fatigue.',
-    actionEs: 'Despacho de ensamble de rodamientos con Ajuste Dimensional Estándar (Drop-In) y Trazabilidad de Lote en Almacén Durango.', actionEn: 'Dispatch bearing cartridge assembly with Standard Drop-In Dimensional Fit and Batch Traceability in Durango Warehouse.', threshold: 'L10h < 15,000 h o Fr > 18 kN (Tensión V-Belt)', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
+    actionEs: 'Despacho de ensamble de rodamientos con ajuste directo estándar y trazabilidad de lote en Almacén Durango.', actionEn: 'Dispatch bearing cartridge assembly with Standard Drop-In Dimensional Fit and Batch Traceability in Durango Warehouse.', threshold: 'L10h < 15,000 h o Fr > 18 kN (Tensión V-Belt)', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
   },
   seal_stuffing_box: {
     id: 'seal_stuffing_box',
@@ -37,13 +37,13 @@ export const MECHANICAL_DIAGNOSTICS = {
     id: 'bearing_shaft_fatigue',
     symptomEs: 'Sobrecalentamiento (>85 °C), Contaminación de Aceite y Fatiga ISO 281 en Cartucho (Estación 01)', symptomEn: 'Overheating (>85 °C), Oil Contamination & ISO 281 Bearing Cartridge Fatigue (Station 01)',
     causeEs: 'Ingreso de humedad/sílice por retenes desgastados (a_ISO cae de 1.25 a 0.22) o tensión excesiva de bandas V.', causeEn: 'Moisture/silica ingress through worn seals (a_ISO drops from 1.25 to 0.22) or excessive V-belt radial load.',
-    actionEs: 'Reemplazo Drop-In por Cartucho Completo DAM005 (Eje SAE 4140 + Rodamientos ISO 281 + Laberinto Purgante).', actionEn: 'Drop-in replacement with DAM005 Complete Bearing Cartridge (SAE 4140 Shaft + ISO 281 Rollers + Labyrinth Seal).', threshold: 'L10mh < 15,000 h (a_ISO = 0.22) o T_caja > 85 °C', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
+    actionEs: 'Reemplazo directo por Cartucho Completo DAM005 (Eje SAE 4140 + Rodamientos ISO 281 + Laberinto Purgante).', actionEn: 'Drop-in replacement with DAM005 Complete Bearing Cartridge (SAE 4140 Shaft + ISO 281 Rollers + Labyrinth Seal).', threshold: 'L10mh < 15,000 h (a_ISO = 0.22) o T_caja > 85 °C', stationNumber: 1, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'soporte'
   },
   packing_leak: {
     id: 'packing_leak',
-    symptomEs: 'Fuga continua de pulpa y daño prematuro en casquillo de flecha', symptomEn: 'Continuous slurry leakage and shaft sleeve scoring',
+    symptomEs: 'Fuga continua de pulpa y daño prematuro en camisa de flecha', symptomEn: 'Continuous slurry leakage and shaft sleeve scoring',
     causeEs: 'Empaquetadura calcinada o presión insuficiente de agua de sello.', causeEn: 'Burnt gland packing or low seal water pressure.',
-    actionEs: 'Instalación de casquillo cerámico o conversión a sello dinámico libre de agua de sellado.', actionEn: 'Install ceramic-coated sleeve or convert to waterless expeller dynamic seal.', threshold: 'u2 > 24.5 m/s en elastómero o P_agua < P_descarga + 0.7 bar', stationNumber: 2, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'sello'
+    actionEs: 'Instalación de camisa cerámica o conversión a sello dinámico libre de agua de sellado.', actionEn: 'Install ceramic-coated sleeve or convert to waterless expeller dynamic seal.', threshold: 'u2 > 24.5 m/s en elastómero o P_agua < P_descarga + 0.7 bar', stationNumber: 2, recommendedMaterial: 'alto_cromo_cr27', recommendedClearanceMm: 0.75, recommendedRole: 'sello'
   }
 };
 export function calculateAltitudeCorrection(altitudeM = 0) {
@@ -146,10 +146,10 @@ export function calculateSlurryMetrics({ flowM3H = 150, solidsWeightPercent = 45
     recommendedMaterial = 'RUBBER';
     recommendedMaterialKey = 'hule_natural';
     recommendedMaterialCode = 'R55';
-    materialNameEs = 'Caucho Natural Vulcanizado de Alta Resiliencia';
+    materialNameEs = 'Hule Natural Vulcanizado de Alta Resiliencia';
     materialNameEn = 'High-Resilience Natural Vulcanized Rubber';
     wearLifeRatio = 2.4;
-    rationaleEs = `Para finos de flotación (${Math.round(d80)} µm), el Caucho Natural Vulcanizado absorbe el micro-impacto por rebote elástico, superando a las aleaciones duras en pulpas con reactivos.`;
+    rationaleEs = `Para finos de flotación (${Math.round(d80)} µm), el Hule Natural Vulcanizado absorbe el micro-impacto por rebote elástico, superando a las aleaciones duras en pulpas con reactivos.`;
     rationaleEn = `For fine flotation tails (${Math.round(d80)} µm), natural vulcanized rubber absorbs micro-impacts via elastic rebound, outlasting hard alloys in reagent slurries.`;
   } else if (isPolyurethaneRegime) {
     recommendedMaterial = 'PU';
@@ -271,7 +271,7 @@ export function validatePlantLeadInput(params = {}) {
     classification = 'PRIORITY_MINING_PLANT';
     badgeLabelEs = 'PLANTA MINERA VERIFICADA • PARÁMETROS PLAUSIBLES (ATENCIÓN PRIORITARIA)';
     badgeLabelEn = 'VERIFIED MINING PLANT • PLAUSIBLE PARAMETERS (PRIORITY DESK)';
-    slaCommitmentEs = 'Atención Prioritaria Paro de Planta • Ajuste Dimensional Estándar (Drop-In) y Trazabilidad de Lote en Durango';
+    slaCommitmentEs = 'Atención Prioritaria Paro de Planta • Ajuste Directo Estándar y Trazabilidad de Lote en Durango';
   }
   const strictBlindCheck = Boolean(params.strictBlindCheck ?? params.strict_blind_check);
   return { plausible, classification, badgeLabelEs, badgeLabelEn, slaCommitmentEs, activeTrustBoundaryId, activeTrustBoundaryTitleEs, activeTrustBoundaryTitleEn, activeTrustBoundaryReasonEs, activeTrustBoundaryReasonEn, warnings, tempC, strictBlindCheck };

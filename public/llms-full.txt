@@ -18,7 +18,7 @@ SECTION 1: ENGINEERING STANDARDS & ZERO-TRADEMARK INDEPENDENCE
 ================================================================================
 SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 ================================================================================
-### SMAT-PUMP-WETKIT-554 — Lote de Extremo Húmedo Sincronizado 5:5:4 (Impulsor + Voluta + Cuello de Succión + Platos) / Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)
+### SMAT-PUMP-WETKIT-554 — Juego Completo de Desgaste 5:5:4 (Impulsor, Voluta, Cuello de Succión y Platos) / Synchronized 5:5:4 Wet-End Overhaul Lot (Impeller + Volute + Throatbush + Liner Plates)
 - ES URL: https://smatminerals.com/productos/lote-humedo-554-bomba-ah/ | PDF: https://smatminerals.com/fichas/lote-humedo-554-bomba-ah.pdf
 - EN URL: https://smatminerals.com/en/products/slurry-pump-554-wet-end-lot/ | PDF: https://smatminerals.com/fichas/slurry-pump-554-wet-end-lot.pdf
 - Summary ES: Conjunto completo para bomba de lodos. Incluye impulsor, voluta, cuello de succión y platos en relación 5:5:4.
@@ -27,7 +27,7 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 ### SMAT-PUMP-IMP-AH — Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos / Closed 5-Vane Slurry Pump Impeller in 27% High Chrome (A05) / R55 Elastomer
 - ES URL: https://smatminerals.com/productos/impulsor-bomba-lodos-serie-ah/ | PDF: https://smatminerals.com/fichas/impulsor-bomba-lodos-serie-ah.pdf
 - EN URL: https://smatminerals.com/en/products/ah-series-slurry-pump-impeller/ | PDF: https://smatminerals.com/fichas/ah-series-slurry-pump-impeller.pdf
-- Summary ES: Impulsor cerrado de 5 álabes con alivio posterior para sello. Disponible en Alto Cromo 27% o Hule Natural.
+- Summary ES: Impulsor cerrado de 5 álabes con alivio trasero para sello. Disponible en Alto Cromo 27% o Hule Natural.
 - Configurations: Sizes [3x2, 4x3, 6x4, 8x6, 10x8] | Materials [A05, A49, R55, PU] | Reference Mass: 68 kg
 
 ### SMAT-PUMP-LINERS-AH — Cuello de Succión, Platos de Desgaste (FPL) y Voluta en Cr27 / Hule R55 / Suction Throatbush, Frame Plate Liner Inserts (FPL) & Volute Liners in Cr27 / R55 Rubber
@@ -60,10 +60,10 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - Summary ES: Módulos de poliuretano de 305 × 305 mm con fijación pin y camisa. Cambia solo la zona desgastada de la criba.
 - Configurations: Sizes [305x305x30, 305x610x30] | Materials [PU, R55] | Reference Mass: 3.4 kg
 
-### SMAT-FILT-CLOTH-PLATE — Lonas Filtrantes Calandradas y Placas Recesadas / Membrana en Polipropileno (16 bar) / Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)
+### SMAT-FILT-CLOTH-PLATE — Lonas Filtrantes y Placas de Polipropileno para Filtro Prensa (16 bar) / Calendered Filter Press Cloths & Recessed / Membrane Polypropylene Plates (16 bar)
 - ES URL: https://smatminerals.com/productos/lonas-y-placas-filtro-prensa-16bar/ | PDF: https://smatminerals.com/fichas/lonas-y-placas-filtro-prensa-16bar.pdf
 - EN URL: https://smatminerals.com/en/products/filter-press-cloths-and-pp-plates-16bar/ | PDF: https://smatminerals.com/fichas/filter-press-cloths-and-pp-plates-16bar.pdf
-- Summary ES: Placas de polipropileno para 16 bar y lonas filtrantes calandradas. Reducen humedad de torta debajo de 14%.
+- Summary ES: Placas de polipropileno para 16 bar y lonas filtrantes calandradas para desaguar concentrado y jales.
 - Configurations: Sizes [800x800, 1000x1000, 1200x1200, 1500x1500] | Materials [PP, PU] | Reference Mass: 48 kg
 
 ### SMAT-LAB-VASO-1000 — Vaso Tarado de 1,000 mL en Acero Inoxidable 304 para Balanza Marcy / 1,000 mL Calibrated 304 Stainless Steel Marcy Pulp Density Vessel
@@ -114,10 +114,10 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - Summary ES: Mecanismo central para espesadores de 6 a 24 metros. Incluye puente motriz, corona SAE 4140 y sistema de levante.
 - Configurations: Sizes [NZS-3.6, NZS-5, NZS-6] | Materials [INOX304, PU] | Reference Mass: 680 kg
 
-### SMAT-PUMP-VERT-SP — Bomba Vertical Cantilever para Lodos en Sumidero (Serie SP / SPR) Libre de Sellos Sumergidos / Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals
+### SMAT-PUMP-VERT-SP — Bomba Vertical Cantilever para Cárcamo de Lodos (Serie SP / SPR) Libre de Sellos Sumergidos / Heavy-Duty Vertical Cantilever Sump Slurry Pump (SP / SPR Series) with Zero Submerged Seals
 - ES URL: https://smatminerals.com/productos/bomba-vertical-lodos-sumidero-sp/ | PDF: https://smatminerals.com/fichas/bomba-vertical-lodos-sumidero-sp.pdf
 - EN URL: https://smatminerals.com/en/products/vertical-cantilever-sump-slurry-pump/ | PDF: https://smatminerals.com/fichas/vertical-cantilever-sump-slurry-pump.pdf
-- Summary ES: Bomba vertical cantilever para cárcamos y sumideros de lodos. Opera sin sellos ni rodamientos sumergidos.
+- Summary ES: Bomba vertical cantilever para cárcamos de lodos. Opera sin sellos ni rodamientos sumergidos.
 - Configurations: Sizes [65QV-SP/SPR (48"), 100RV, 150SV] | Materials [A05, R55] | Reference Mass: 480 kg
 
 ================================================================================
