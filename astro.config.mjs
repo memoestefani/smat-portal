@@ -1,5 +1,7 @@
 // @ts-check
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import partytown from '@astrojs/partytown';
@@ -19,8 +21,20 @@ function readJsonSafe(relPath, fallback) {
 /** @param {string} relPath */
 function readFileIsoMtime(relPath) {
   const url = new URL(relPath, import.meta.url);
-  if (!fs.existsSync(url)) return '2026-12-01T00:00:00.000Z';
-  return fs.statSync(url).mtime.toISOString();
+  const fsPath = fileURLToPath(url);
+  const repoRel = relPath.replace(/^\.\//, '');
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', repoRel], {
+      cwd: fileURLToPath(new URL('.', import.meta.url)),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (out) return out;
+  } catch {
+    // Fallback to mtime when git history is unavailable
+  }
+  if (!fs.existsSync(fsPath)) return '2026-12-01T00:00:00.000Z';
+  return fs.statSync(fsPath).mtime.toISOString();
 }
 
 const quickSkus = readJsonSafe('./data/quick_checkout_Catalog.json', []);

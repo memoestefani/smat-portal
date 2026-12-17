@@ -19,6 +19,7 @@ import {
   resolveSitemapHreflangLinks,
 } from '../tools/sitemapHreflang.mjs';
 import { buildLlmsManifests } from '../tools/sync_llms_txt.mjs';
+import { enrichSitemapXml } from '../tools/enrich_sitemap_images.mjs';
 import { verifyAndPackSeo } from '../tools/verify_and_pack_seo.mjs';
 import { buildDeterministicPdf14 } from '../tools/lib/minimalPdf14Writer.mjs';
 import { buildAllProductPdfs } from '../tools/build_product_pdfs.mjs';
@@ -38,6 +39,9 @@ describe('v19.0 Fase 1 — Crawl Unlock, Hreflang Simetrico, OpenGraph y IndexNo
   test('SLICE-VIS-01/V19-01/02: robots.txt abre /_astro/, bots IA y BaseLayout alinea es-MX/en-US + OG + verificacion', () => {
     const robotsTxt = fs.readFileSync(path.join(SITE_ROOT, 'public/robots.txt'), 'utf8');
     assert.equal(/Disallow:\s*\/_astro\//i.test(robotsTxt), false, 'robots.txt no debe bloquear /_astro/');
+    assert.ok(robotsTxt.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'));
+    assert.ok(robotsTxt.includes('Disallow: /cotizar?*'));
+    assert.ok(robotsTxt.includes('User-agent: PetalBot'));
     assert.ok(robotsTxt.includes('Disallow: /admin/'));
     for (const agent of ['Googlebot', 'Bingbot', 'ClaudeBot', 'OAI-SearchBot', 'Applebot']) {
       assert.ok(robotsTxt.includes(`User-agent: ${agent}`), `robots.txt debe permitir ${agent}`);
@@ -345,5 +349,19 @@ describe('v20.0 — Presupuesto SERP <=60/<=155, 46 PDFs Deterministas, Atribuci
     const layoutSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/layouts/BaseLayout.astro'), 'utf8');
     assert.equal(layoutSrc.includes('window.smatTrack'), false);
     assert.equal(layoutSrc.includes('text/partytown'), false);
+  });
+
+  test('SLICE-V20-10: enrichSitemapXml inyecta <image:image> reales en sitemap-0.xml sin duplicar bloques', () => {
+    const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
+    const first = quickSkus[0];
+    const sampleXml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://smatminerals.com/productos/${first.slug_es}/</loc></url><url><loc>https://smatminerals.com/en/products/${first.slug_en}/</loc></url></urlset>`;
+    const { xml, injectedCount } = enrichSitemapXml({
+      xmlText: sampleXml,
+      quickSkus,
+      publicDir: path.join(SITE_ROOT, 'public'),
+    });
+    assert.equal(injectedCount, 2);
+    assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
+    assert.ok(xml.includes(`<image:image><image:loc>https://smatminerals.com/images/productos/${first.slug_es}.webp</image:loc></image:image>`));
   });
 });

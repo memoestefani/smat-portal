@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node tools/build_oem_hash_index.mjs && astro build",
+    "build": "node tools/build_oem_hash_index.mjs && astro build && node tools/enrich_sitemap_images.mjs",
     "build:oem": "node tools/build_oem_hash_index.mjs",
     "build:pdfs": "node tools/build_product_pdfs.mjs",
     "build:images": "node tools/build_product_images.mjs",

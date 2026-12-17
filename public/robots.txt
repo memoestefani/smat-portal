@@ -1,18 +1,75 @@
 # Robots.txt for SMAT Minerals (https://smatminerals.com)
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /acuse/
+Disallow: /en/thank-you/
+Disallow: /cotizar?*
+Disallow: /en/quote?*
+Disallow: /contacto?*
+Disallow: /en/contact?*
+Disallow: /*?equipo=*
+Disallow: /*?sku=*
+Disallow: /*?serie=*
+Disallow: /*?query-page=*
 
 # Motores de Búsqueda Tradicionales (renderizado CSS/JS /_astro/ permitido)
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /acuse/
+Disallow: /en/thank-you/
+Disallow: /cotizar?*
+Disallow: /en/quote?*
+Disallow: /contacto?*
+Disallow: /en/contact?*
+Disallow: /*?equipo=*
+Disallow: /*?sku=*
+Disallow: /*?serie=*
+Disallow: /*?query-page=*
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /acuse/
+Disallow: /en/thank-you/
+Disallow: /cotizar?*
+Disallow: /en/quote?*
+Disallow: /contacto?*
+Disallow: /en/contact?*
+Disallow: /*?equipo=*
+Disallow: /*?sku=*
+Disallow: /*?serie=*
+Disallow: /*?query-page=*
 
 User-agent: YandexBot
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /acuse/
+Disallow: /en/thank-you/
+Disallow: /cotizar?*
+Disallow: /en/quote?*
+Disallow: /contacto?*
+Disallow: /en/contact?*
+Disallow: /*?equipo=*
+Disallow: /*?sku=*
+Disallow: /*?serie=*
+Disallow: /*?query-page=*
+
+# Crawlers SEO parásitos / throttling
+User-agent: PetalBot
+Disallow: /
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: dotbot
+Crawl-delay: 10
 
 # Crawlers de Inteligencia Artificial y Búsqueda Generativa (GEO)
 User-agent: GPTBot

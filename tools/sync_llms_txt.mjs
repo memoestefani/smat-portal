@@ -57,6 +57,12 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     ),
     `- Fiscal Compliance & Vendor Onboarding (CFDI 4.0): ${SITE_ORIGIN}/cumplimiento/ | ${SITE_ORIGIN}/en/compliance/`,
     '',
+    '## Machine-Readable Discovery & Public Technical Assets',
+    `- Sitemap Index (ES/EN + <image:image>): ${SITE_ORIGIN}/sitemap-index.xml (${SITE_ORIGIN}/sitemap-0.xml)`,
+    `- Crawl Policy: ${SITE_ORIGIN}/robots.txt (Content-Signal + explicit AI crawler allow)`,
+    `- Full Technical Spec (LLMs): ${SITE_ORIGIN}/llms-full.txt`,
+    `- Printable Vector Spec Sheets (PDF): ${SITE_ORIGIN}/fichas/<slug>.pdf`,
+    '',
     '## Canonical Buyable Families',
     ...publicSkus.map(
       (s) => `- ${s.id}: ${s.title_es} (${SITE_ORIGIN}/productos/${s.slug_es}/ | ${SITE_ORIGIN}/en/products/${s.slug_en}/)`

@@ -29,6 +29,12 @@ SMAT Minerals is an industrial engineering and mining equipment supplier founded
 - Technical Guide (Nacional · Jales Secos y Recirculación Hídrica): https://smatminerals.com/guias/jales-secos-dry-stacking-mexico/ | https://smatminerals.com/en/guides/dry-stacking-tailings-filtration-mexico/
 - Fiscal Compliance & Vendor Onboarding (CFDI 4.0): https://smatminerals.com/cumplimiento/ | https://smatminerals.com/en/compliance/
 
+## Machine-Readable Discovery & Public Technical Assets
+- Sitemap Index (ES/EN + <image:image>): https://smatminerals.com/sitemap-index.xml (https://smatminerals.com/sitemap-0.xml)
+- Crawl Policy: https://smatminerals.com/robots.txt (Content-Signal + explicit AI crawler allow)
+- Full Technical Spec (LLMs): https://smatminerals.com/llms-full.txt
+- Printable Vector Spec Sheets (PDF): https://smatminerals.com/fichas/<slug>.pdf
+
 ## Canonical Buyable Families
 - SMAT-PUMP-WETKIT-554: Juego Completo de Desgaste 5:5:4 (Impulsor, Voluta, Cuello de Succión y Platos) (https://smatminerals.com/productos/lote-humedo-554-bomba-ah/ | https://smatminerals.com/en/products/slurry-pump-554-wet-end-lot/)
 - SMAT-PUMP-IMP-AH: Impulsor Cerrado de 5 Álabes en Alto Cromo 27% (A05) / Elastómero R55 para Bomba de Lodos (https://smatminerals.com/productos/impulsor-bomba-lodos-serie-ah/ | https://smatminerals.com/en/products/ah-series-slurry-pump-impeller/)
