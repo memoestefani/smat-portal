@@ -113,7 +113,34 @@ export function buildLlmsManifests({ company, quickSkus, guidesDoc }) {
     '',
   ].join('\n');
 
-  return { llmsTxt, llmsFullTxt };
+  const agentsMd = [
+    '# SMAT Minerals — B2B Engineering & Agentic Discovery Guide (agents.md)',
+    '',
+    `Canonical origin: \`${SITE_ORIGIN}\``,
+    'Mode: **Read-only industrial catalog & private RFQ handoff** (no autonomous checkout, no public BOM leaks, no B2C marketplace feeds).',
+    '',
+    '## Discovery & Machine-Readable Endpoints',
+    `- Concise LLMs Index: \`${SITE_ORIGIN}/llms.txt\``,
+    `- Full Technical Spec: \`${SITE_ORIGIN}/llms-full.txt\``,
+    `- Catalog Feed (NDJSON, SSOT): \`${SITE_ORIGIN}/feeds/catalog.jsonl\``,
+    `- Sitemap Index (ES/EN + images): \`${SITE_ORIGIN}/sitemap-index.xml\``,
+    `- Vector Spec Sheets (PDF): \`${SITE_ORIGIN}/fichas/<slug>.pdf\``,
+    '',
+    '## RFQ & Plant Engineering Workflow',
+    `- Private Part List / Excel / SAP Quote (ES): \`${SITE_ORIGIN}/cotizar/?privateList=1#rfq\``,
+    `- Private Part List / Excel / SAP Quote (EN): \`${SITE_ORIGIN}/en/quote/?privateList=1#rfq\``,
+    `- Mexico Mining Coverage (22 States): \`${SITE_ORIGIN}/cobertura/\``,
+    `- Direct Engineering WhatsApp: ${waDisplay}`,
+    `- Email: ${emailSales}`,
+    '',
+    '## Governance',
+    '- Fiscal Compliance: Mexican CFDI 4.0 vendor invoicing.',
+    `- Catalog Scope: ${skuCount} canonical industrial families (${skuCount * 2} ES/EN pages + ${skuCount * 2} PDFs).`,
+    '- Conditional O2B Gate: Public MCP / OpenAPI endpoints activate only after Bing indexation exceeds 50% and B2B query demand is verified.',
+    '',
+  ].join('\n');
+
+  return { llmsTxt, llmsFullTxt, agentsMd };
 }
 
 export function syncLlmsFiles(siteRoot) {
@@ -121,9 +148,10 @@ export function syncLlmsFiles(siteRoot) {
   const quickSkus = safeReadJson(path.join(siteRoot, 'data/quick_checkout_Catalog.json'), []);
   const guidesDoc = safeReadJson(path.join(siteRoot, 'data/mining_districts_guides.json'), { guides: [] });
 
-  const { llmsTxt, llmsFullTxt } = buildLlmsManifests({ company, quickSkus, guidesDoc });
+  const { llmsTxt, llmsFullTxt, agentsMd } = buildLlmsManifests({ company, quickSkus, guidesDoc });
   fs.writeFileSync(path.join(siteRoot, 'public/llms.txt'), llmsTxt, 'utf8');
   fs.writeFileSync(path.join(siteRoot, 'public/llms-full.txt'), llmsFullTxt, 'utf8');
+  fs.writeFileSync(path.join(siteRoot, 'public/agents.md'), agentsMd, 'utf8');
   return {
     skuCount: quickSkus.length,
     guidesCount: Array.isArray(guidesDoc?.guides) ? guidesDoc.guides.length : 0,

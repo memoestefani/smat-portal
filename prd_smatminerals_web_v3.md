@@ -448,3 +448,13 @@ Se retiran `LiveEngineeringDossier.astro` y `wizardDossierProjector.js`; se cons
 - `/api/rfq` activo como Edge Relay soberano en `@astrojs/cloudflare` (`src/pages/api/rfq.ts` + `src/scripts/rfqEdgeRelayCore.js`, exento de SW `smat-pwa-v16.0` y con `Cache-Control: no-store`).
 - 5 verticales (`/bombeo/`, `/clasificacion/`, `/flotacion/`, `/filtracion/`, `/control-de-procesos/`) operan como estaciones puras con ancla visual directa a `/catalogo/?area=...`.
 - Buy Box PDP modular (`BuyBoxTradeInPanel.astro`, `pdpDomainCalculators.js` lazy, móvil `<= 820px` sin recorte de ficha A·B·C y `ogImage` por producto), `QuotePrivateListPanel.astro` con detector BOM en vivo, y `16` suites de prueba vigentes verificadas (`ARB-SMAT-92`).
+
+---
+
+## Sincronización SEO/GEO/B2B (`SEO-OLA-B`, `D-SEO-10..12`)
+
+- `enunciacion.toml` sembrado con `[discovery]` (`archetype = "b2b_catalog"`).
+- `public/BingSiteAuth.xml` creado (sustituir el token literal con el ID real emitido por Bing Webmaster Tools antes de verificar propiedad).
+- `public/agents.md` generado desde `tools/sync_llms_txt.mjs` y `public/feeds/catalog.jsonl` generado como SSOT desde `data/quick_checkout_Catalog.json` (sin feeds B2C).
+- Cápsula de respuesta verificable (`smat-pdp-answer-capsule`) añadida en `ProductSeoKnowledgeBlock.astro` para extracción HTML SSR en motores generativos.
+- **Compuerta condicional `O2B` (`D-SEO-12`):** habilitar Worker MCP / OpenAPI / UCP únicamente cuando la indexación en Bing supere `> 50%` (desde el `1/82` actual) y se confirme demanda B2B automatizada.

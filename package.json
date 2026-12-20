@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node tools/build_oem_hash_index.mjs && astro build && node tools/enrich_sitemap_images.mjs",
+    "build": "node tools/build_oem_hash_index.mjs && node tools/build_catalog_jsonl.mjs && astro build && node tools/enrich_sitemap_images.mjs",
     "build:oem": "node tools/build_oem_hash_index.mjs",
     "build:pdfs": "node tools/build_product_pdfs.mjs",
     "build:images": "node tools/build_product_images.mjs",
-    "sync:geo": "node tools/sync_llms_txt.mjs",
+    "sync:geo": "node tools/sync_llms_txt.mjs && node tools/build_catalog_jsonl.mjs",
     "seo:pack": "node tools/verify_and_pack_seo.mjs",
     "seo:audit": "node tools/seo_health_audit.mjs",
     "indexnow:dry": "node tools/ping_indexnow.mjs --dry-run",

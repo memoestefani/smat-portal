@@ -59,6 +59,37 @@ const coverageHref = isEs ? '/cobertura/' : '/en/coverage/';
       )}
     </div>
 
+    <table class="smat-pdp-answer-capsule" aria-label={isEs ? 'Ficha rápida verificable' : 'Verifiable quick specification'}>
+      <tbody>
+        <tr>
+          <th scope="row">{isEs ? 'Código de familia' : 'Family ID'}</th>
+          <td><code>{sku.id}</code></td>
+        </tr>
+        <tr>
+          <th scope="row">{isEs ? 'Material / aleación base' : 'Base material / alloy'}</th>
+          <td>{Array.isArray(sku.variant_matrix?.materials) && sku.variant_matrix.materials.length > 0 ? sku.variant_matrix.materials.join(', ') : (sku.default_material || 'ASTM A532 / R55')}</td>
+        </tr>
+        {typeof sku.mass_kg === 'number' && (
+          <tr>
+            <th scope="row">{isEs ? 'Masa de referencia' : 'Reference mass'}</th>
+            <td>{sku.mass_kg} kg</td>
+          </tr>
+        )}
+        <tr>
+          <th scope="row">{isEs ? 'Origen de despacho' : 'Dispatch origin'}</th>
+          <td>{isEs ? 'Durango, Dgo. · Facturación CFDI 4.0' : 'Durango, Mexico · CFDI 4.0 invoicing'}</td>
+        </tr>
+        <tr>
+          <th scope="row">{isEs ? 'Ficha técnica / Cotización' : 'Spec sheet / RFQ'}</th>
+          <td>
+            <a href={`/fichas/${isEs ? sku.slug_es : sku.slug_en}.pdf`}>{isEs ? 'PDF vectorial' : 'Vector PDF'}</a>
+            {' · '}
+            <a href={isEs ? '/cotizar/?privateList=1#rfq' : '/en/quote/?privateList=1#rfq'}>{isEs ? 'Cotizar lista privada' : 'Private RFQ'}</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
     {faqItems.length > 0 && (
       <dl class="smat-pdp-faq-list">
         {faqItems.map((item) => (
@@ -89,6 +120,10 @@ const coverageHref = isEs ? '/cobertura/' : '/en/coverage/';
     .smat-pdp-knowledge-title { margin: 0 0 0.65rem; font-size: 1rem; color: #0f172a; }
     .smat-pdp-knowledge-meta { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; font-size: 0.85rem; color: #334155; }
     .smat-pdp-knowledge-line { margin: 0; line-height: 1.45; }
+    .smat-pdp-answer-capsule { width: 100%; border-collapse: collapse; margin: 0 0 0.75rem; font-size: 0.84rem; }
+    .smat-pdp-answer-capsule th, .smat-pdp-answer-capsule td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #e2e8f0; }
+    .smat-pdp-answer-capsule th { color: #334155; font-weight: 600; width: 42%; background: #f8fafc; }
+    .smat-pdp-answer-capsule td { color: #0f172a; }
     .smat-pdp-faq-list { display: grid; gap: 0.45rem; margin: 0 0 0.75rem; }
     .smat-pdp-faq-item { border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; padding: 0.55rem 0.75rem; }
     .smat-pdp-faq-summary { font-size: 0.86rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }

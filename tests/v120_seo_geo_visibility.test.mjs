@@ -364,4 +364,24 @@ describe('v20.0 — Presupuesto SERP <=60/<=155, 46 PDFs Deterministas, Atribuci
     assert.ok(xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'));
     assert.ok(xml.includes(`<image:image><image:loc>https://smatminerals.com/images/productos/${first.slug_es}.webp</image:loc></image:image>`));
   });
+
+  test('SLICE-SEO-SMAT-01..04: BingSiteAuth.xml, agents.md, catalog.jsonl SSOT y capsula HTML SSR presentes', () => {
+    const bingXml = fs.readFileSync(path.join(SITE_ROOT, 'public/BingSiteAuth.xml'), 'utf8');
+    assert.ok(bingXml.includes('<users>') && bingXml.includes('<user>'));
+
+    const agentsMd = fs.readFileSync(path.join(SITE_ROOT, 'public/agents.md'), 'utf8');
+    assert.ok(agentsMd.includes('/feeds/catalog.jsonl'));
+    assert.ok(agentsMd.includes('no B2C marketplace feeds'));
+
+    const jsonlRaw = fs.readFileSync(path.join(SITE_ROOT, 'public/feeds/catalog.jsonl'), 'utf8').trim();
+    const lines = jsonlRaw.split('\n').filter(Boolean);
+    const quickSkus = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/quick_checkout_Catalog.json'), 'utf8'));
+    assert.equal(lines.length, quickSkus.length);
+    const firstRow = JSON.parse(lines[0]);
+    assert.ok(firstRow.url_es.startsWith('https://smatminerals.com/productos/'));
+    assert.ok(firstRow.pdf_es.endsWith('.pdf'));
+
+    const knowledgeSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/ProductSeoKnowledgeBlock.astro'), 'utf8');
+    assert.ok(knowledgeSrc.includes('smat-pdp-answer-capsule'));
+  });
 });
