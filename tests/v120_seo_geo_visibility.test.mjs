@@ -43,6 +43,9 @@ describe('v19.0 Fase 1 — Crawl Unlock, Hreflang Simetrico, OpenGraph y IndexNo
     assert.ok(robotsTxt.includes('Disallow: /cotizar?*'));
     assert.ok(robotsTxt.includes('User-agent: PetalBot'));
     assert.ok(robotsTxt.includes('Disallow: /admin/'));
+    // RFC 9309: /acuse/ y /en/thank-you/ llevan <meta name="robots" content="noindex, follow">
+    assert.equal(/Disallow:\s*\/acuse\//i.test(robotsTxt), false, 'robots.txt no debe bloquear /acuse/ (conflicto RFC 9309 + noindex)');
+    assert.equal(/Disallow:\s*\/en\/thank-you\//i.test(robotsTxt), false, 'robots.txt no debe bloquear /en/thank-you/ (conflicto RFC 9309 + noindex)');
     for (const agent of ['Googlebot', 'Bingbot', 'ClaudeBot', 'OAI-SearchBot', 'Applebot']) {
       assert.ok(robotsTxt.includes(`User-agent: ${agent}`), `robots.txt debe permitir ${agent}`);
     }

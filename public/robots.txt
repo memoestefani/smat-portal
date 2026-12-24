@@ -1,11 +1,10 @@
 # Robots.txt for SMAT Minerals (https://smatminerals.com)
+# RFC 9309: /acuse/ y /en/thank-you/ usan <meta name="robots" content="noindex, follow"> sin Disallow para permitir desindexacion limpia.
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /acuse/
-Disallow: /en/thank-you/
 Disallow: /cotizar?*
 Disallow: /en/quote?*
 Disallow: /contacto?*
@@ -20,8 +19,6 @@ User-agent: Googlebot
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /acuse/
-Disallow: /en/thank-you/
 Disallow: /cotizar?*
 Disallow: /en/quote?*
 Disallow: /contacto?*
@@ -35,8 +32,6 @@ User-agent: Bingbot
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /acuse/
-Disallow: /en/thank-you/
 Disallow: /cotizar?*
 Disallow: /en/quote?*
 Disallow: /contacto?*
@@ -50,8 +45,6 @@ User-agent: YandexBot
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /acuse/
-Disallow: /en/thank-you/
 Disallow: /cotizar?*
 Disallow: /en/quote?*
 Disallow: /contacto?*
