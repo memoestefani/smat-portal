@@ -161,7 +161,9 @@ test('V23-B01..B16: PDP Trade-In unico, Catalogo abierto, Bridges unificados y Z
 
   const matrixSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/components/CatalogAvenuesMatrix.astro'), 'utf8');
   assert.equal(matrixSrc.includes('smat-rfq-list'), false, 'Catalogo debe renderizar 23 familias comprables abiertas sin bloque smat-rfq-list');
-  assert.ok(matrixSrc.includes('content-visibility: auto'), 'Catalogo debe virtualizar tarjetas fuera de pantalla');
+  assert.equal(matrixSrc.includes('content-visibility: auto'), false, 'Catalogo (23 SKUs) evita content-visibility: auto para eliminar saltos de scroll movil');
+  assert.ok(matrixSrc.includes('overscroll-behavior-x: contain'), 'Barra de filtros movil debe aislar el scroll horizontal');
+  assert.ok(matrixSrc.includes('grid-template-columns: minmax(0, 1fr)'), 'Toolbar de catalogo debe fijar columna minmax(0, 1fr) para evitar desbordamiento');
 
   const omniboxSrc = fs.readFileSync(path.join(SITE_ROOT, 'src/scripts/catalogOmniboxSearch.js'), 'utf8');
   assert.ok(omniboxSrc.includes("getElementById('catalog-open-sku-grid')"), 'Omnibox debe detectar grilla abierta en /catalogo/ para no duplicar dropdown');

@@ -153,10 +153,20 @@ const SUBAREA_FILTERS = [
     if (drawerToggle && drawer && drawerToggle.dataset.drawerBound !== '1') {
       drawerToggle.dataset.drawerBound = '1';
       drawerToggle.addEventListener('click', () => {
-        const nextOpen = !drawer.classList.toggle('is-open');
-        drawerToggle.setAttribute('aria-expanded', nextOpen ? 'false' : 'true');
+        const isOpen = drawer.classList.toggle('is-open');
+        drawerToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        drawerToggle.textContent = isOpen
+          ? (isEn ? 'Hide filters ▴' : 'Ocultar filtros ▴')
+          : (isEn ? 'Filter ▾' : 'Filtrar ▾');
       });
     }
+
+    const centerActiveFilterChip = (btn: HTMLElement | null) => {
+      const row = btn?.closest('.avenues-filter-row') as HTMLElement | null;
+      if (!btn || !row || row.scrollWidth <= row.clientWidth) return;
+      const targetLeft = Math.max(0, btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2);
+      row.scrollLeft = targetLeft;
+    };
 
     const readUrl = () => {
       const sp = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
@@ -177,9 +187,16 @@ const SUBAREA_FILTERS = [
     if (materialSelect && initial.material !== 'all') materialSelect.value = initial.material;
     if (sortSelect && initial.sort !== 'relevance') sortSelect.value = initial.sort;
     let activeCat = initial.area, activeSubarea = 'all', activeSupply = initial.supplyClass, currentPage = initial.page;
+    let lastAppliedSort = 'relevance';
 
     const applyFilterAndSort = (mode: 'none' | 'replace' | 'push' = 'none') => {
-      catBtns.forEach((b) => { const a = (b.getAttribute('data-cat-filter') || 'all') === activeCat; b.classList.toggle('is-active', a); b.setAttribute('aria-pressed', a ? 'true' : 'false'); });
+      let activeBtn: HTMLElement | null = null;
+      catBtns.forEach((b) => {
+        const a = (b.getAttribute('data-cat-filter') || 'all') === activeCat;
+        b.classList.toggle('is-active', a);
+        b.setAttribute('aria-pressed', a ? 'true' : 'false');
+        if (a) activeBtn = b;
+      });
       if (subareaRow) {
         const showSub = activeCat === 'clasificacion';
         subareaRow.classList.toggle('hidden', !showSub);
@@ -195,7 +212,10 @@ const SUBAREA_FILTERS = [
         : sortMode === 'alpha_asc'
           ? String(a.getAttribute('data-title-sort') || '').localeCompare(String(b.getAttribute('data-title-sort') || ''))
           : Number(a.getAttribute('data-initial-index') || '0') - Number(b.getAttribute('data-initial-index') || '0'));
-      sorted.forEach((slot) => grid.appendChild(slot));
+      if (sortMode !== lastAppliedSort) {
+        sorted.forEach((slot) => grid.appendChild(slot));
+        lastAppliedSort = sortMode;
+      }
 
       const q = String(headerInput?.value || '').trim().toLowerCase();
       let blindIds: Set<string> | null = null;
@@ -234,6 +254,7 @@ const SUBAREA_FILTERS = [
           mode === 'replace' ? window.history.replaceState({}, '', url) : window.history.pushState({}, '', url);
         }
       }
+      if (activeCat !== 'all') centerActiveFilterChip(activeBtn);
     };
 
     const resetAndRun = (mode: 'none' | 'replace' | 'push' = 'push') => { currentPage = 1; applyFilterAndSort(mode); };
@@ -259,8 +280,8 @@ const SUBAREA_FILTERS = [
 <style>
   @layer components {
     .catalog-avenues-ssot-section { margin: 0 0 1.5rem; min-width: 0; max-width: 100%; box-sizing: border-box; }
-    .avenues-toolbar { display: grid; gap: 0.5rem; margin-bottom: 0.85rem; min-width: 0; max-width: 100%; }
-    .avenues-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem; }
+    .avenues-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0.5rem; margin-bottom: 0.85rem; min-width: 0; max-width: 100%; }
+    .avenues-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; min-width: 0; max-width: 100%; gap: 0.45rem; }
     .avenues-filter-row { display: flex; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; gap: 0.4rem; }
     .avenues-top-meta { display: flex; align-items: center; gap: 0.5rem; }
     .smat-cat-mobile-filter-btn { display: none; min-height: 48px; padding: 0.3rem 0.75rem; border-radius: 9999px; border: 1.5px solid #0f172a; background: #ffffff; color: #0f172a; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
@@ -270,7 +291,7 @@ const SUBAREA_FILTERS = [
     .smat-cat-ortho-select { min-height: 48px; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
     @media (max-width: 767px) {
       .avenues-toolbar { gap: 0.22rem; margin-bottom: 0.3rem; }
-      .avenues-filter-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-right: 1.25rem; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, #000 88%, transparent 100%); }
+      .avenues-filter-row { width: 100%; max-width: 100%; flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0.1rem 0.25rem 0.25rem 0; }
       .avenues-filter-row::-webkit-scrollbar { display: none; }
       .avenues-top-meta { width: 100%; justify-content: space-between; min-height: 48px; }
       .smat-cat-mobile-filter-btn { display: inline-flex; align-items: center; }
@@ -284,7 +305,7 @@ const SUBAREA_FILTERS = [
     .smat-cat-supply-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.3rem 0.7rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-supply-btn.is-active { background: #7c2d12; border-color: #7c2d12; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.76rem; font-weight: 700; color: #334155; }
-    .catalog-sku-slot { display: flex; content-visibility: auto; contain-intrinsic-size: 0 360px; }
+    .catalog-sku-slot { display: flex; min-width: 0; }
     .catalog-sku-slot[hidden] { display: none; }
     .catalog-sku-slot > :global(.smat-sf-card) { width: 100%; }
     .catalog-expand-row { display: flex; justify-content: center; }

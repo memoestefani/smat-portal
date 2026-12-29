@@ -121,13 +121,6 @@ const {
       spUrl.delete('avenida');
       window.history.replaceState({}, '', `${window.location.pathname}?${spUrl.toString()}${window.location.hash || ''}`);
     }
-    if (urlAvenue && urlAvenue !== 'all') {
-      const targetBtn = document.querySelector(`[data-cat-filter="${urlAvenue}"]`) as HTMLElement | null;
-      if (targetBtn) {
-        targetBtn.click();
-        targetBtn.scrollIntoView?.({ inline: 'center', block: 'nearest' });
-      }
-    }
     document.querySelectorAll('#catalog-jump-pid-btn, [data-mobile-pid-jump]').forEach((pidJump) => {
       if (pidJump.getAttribute('data-pid-bound') === '1') return;
       pidJump.setAttribute('data-pid-bound', '1');
@@ -150,6 +143,7 @@ const {
       max-width: 100%;
       box-sizing: border-box;
     }
+    .catalog-page-container { overflow-x: clip; }
     .catalog-private-mobile { display: none; }
     .catalog-private-btn { min-height: 48px; max-width: 100%; box-sizing: border-box; }
     .catalog-mobile-secondary-actions { display: none; }
