@@ -119,10 +119,6 @@
     padding-top: var(--smat-space-2xl, 80px);
     padding-bottom: var(--smat-space-2xl, 80px);
   }
-
-  .section-pro-spacing {
-    padding: var(--smat-space-2xl, 80px) 1rem;
-  }
 }
 
 @layer components {
@@ -227,12 +223,6 @@
     border: 1px solid rgba(220, 38, 38, 0.3);
   }
 
-  .badge-capex {
-    background-color: var(--smat-bg-surface, #ffffff);
-    color: #1e40af;
-    border: 1px solid rgba(30, 64, 175, 0.25);
-  }
-
   .badge-opex {
     background-color: var(--smat-bg-surface, #ffffff);
     color: #065f46;
@@ -283,34 +273,6 @@
     letter-spacing: -0.02em;
   }
 
-  .apple-industrial-card {
-    background: var(--apple-bg-surface, #111622);
-    border: 1px solid var(--apple-border-standard, rgba(255, 255, 255, 0.10));
-    box-shadow: var(--apple-shadow-elevation, 0 8px 32px -4px rgba(0, 0, 0, 0.6));
-    border-radius: 12px;
-    position: relative;
-  }
-
-  .apple-specular-border {
-    box-shadow: var(--apple-border-specular, inset 0 1px 0 rgba(255, 255, 255, 0.12));
-  }
-
-  .pro-kbd-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.15rem 0.4rem;
-    font-size: 0.72rem;
-    font-family: var(--apple-font-mono, monospace);
-    font-weight: 700;
-    color: var(--apple-titanium, #94a3b8);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-    margin-left: 0.35rem;
-  }
-
   /* Pulsing Status Dot para Telemetría de Misión Crítica */
   .pulsing-dot {
     display: inline-block;
@@ -329,11 +291,6 @@
   .pulsing-dot-amber {
     background-color: var(--apple-status-amber, #f59e0b);
     animation: status-pulse-amber 1.6s infinite cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .pulsing-dot-red {
-    background-color: var(--apple-status-red, #ef4444);
-    animation: status-pulse-red 1.2s infinite cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes status-pulse-green {
@@ -421,11 +378,6 @@
     margin: 0.2rem 0 0;
   }
 
-  .smat-stage-compact {
-    padding-top: var(--smat-stage-pad-top, clamp(0.45rem, 1.3vw, 1.05rem));
-    padding-bottom: clamp(1.5rem, 3vw, 3rem);
-  }
-
   [data-stratum-1-instrument] {
     container-type: inline-size;
   }
@@ -500,53 +452,10 @@
     align-items: center;
   }
 
-  .smat-logo-wrap--36 {
-    height: 36px;
-  }
-
-  .smat-logo-wrap--44 {
-    height: 44px;
-  }
-
-  .smat-logo-wrap--28 {
-    height: 28px;
-  }
-
-  .smat-logo-wrap--32 {
-    height: 32px;
-  }
-
   .smat-logo-img {
     width: auto;
     object-fit: contain;
     display: block;
-  }
-
-  .smat-logo-img--36 {
-    height: 36px;
-  }
-
-  .smat-logo-img--44 {
-    height: 44px;
-  }
-
-  .smat-logo-img--28 {
-    height: 28px;
-  }
-
-  .smat-logo-img--32 {
-    height: 32px;
-  }
-
-  /* =========================================================================
-   SMAT V5.0 — Clases Utilitarias Compartidas de Islas Canónicas (DEB-V50-08)
-   ========================================================================= */
-  .smat-island-card {
-    background: var(--smat-surface-card, #ffffff);
-    border: 1.5px solid var(--smat-solar-border, #cbd5e1);
-    border-radius: 12px;
-    padding: 1.15rem;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   }
 
   .smat-panel-soft {
@@ -554,33 +463,6 @@
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 0.9rem 1rem;
-  }
-
-  .smat-meter-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.45rem 0;
-    border-bottom: 1px solid #f1f5f9;
-  }
-
-  .smat-warn-solar {
-    color: var(--smat-solar-accent, #7c2d12);
-    font-weight: 700;
-  }
-
-  .smat-dropin-link {
-    color: var(--smat-solar-accent, #7c2d12);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
-  .smat-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
   }
 
   .smat-grid-3 {
@@ -611,16 +493,6 @@
     border: 1px solid var(--smat-solar-emerald-border, #059669);
   }
 
-  .smat-kicker {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--smat-solar-accent, #7c2d12);
-    margin-bottom: 0.25rem;
-  }
-
   .smat-cta-row {
     display: flex;
     flex-wrap: wrap;
@@ -635,42 +507,6 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 0.75rem;
-  }
-
-  .smat-mono-val {
-    font-family: var(--smat-font-mono, monospace);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: #0f172a;
-  }
-
-  .smat-search-input {
-    flex: 1 1 260px;
-    min-height: 48px;
-    padding: 0.55rem 0.85rem;
-    border: 1.5px solid #64748b;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    color: #0f172a;
-    background: #ffffff;
-    box-sizing: border-box;
-  }
-
-  .smat-btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.45rem;
-    min-height: 48px;
-    padding: 0.6rem 1.15rem;
-    border-radius: 8px;
-    background: #0c4a6e;
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.86rem;
-    text-decoration: none;
-    border: 1.5px solid #0c4a6e;
-    cursor: pointer;
   }
 
   .smat-btn-secondary {
@@ -719,20 +555,6 @@
     color: #ffffff;
   }
 
-  .smat-result-box {
-    margin-top: 0.7rem;
-    padding: 0.75rem 0.95rem;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    font-size: 0.84rem;
-    color: #0f172a;
-  }
-
-  .smat-hidden-init {
-    display: none;
-  }
-
   .smat-mb-md {
     margin-bottom: 1.25rem;
   }
@@ -765,71 +587,6 @@
     color: #0f172a;
     background: #ffffff;
     box-sizing: border-box;
-  }
-
-  .smat-readout-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #0c4a6e;
-    border-radius: 8px;
-    padding: 0.75rem 0.9rem;
-  }
-
-  .smat-readout-kpi {
-    font-family: var(--smat-font-mono, monospace);
-    font-variant-numeric: tabular-nums;
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: #0f172a;
-  }
-
-  .jrp-schedule-strip {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    align-items: center;
-    padding: 0.45rem 0.65rem;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 0.75rem;
-  }
-
-  .jrp-tradein-inline-label {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-weight: 700;
-    min-height: 48px;
-    cursor: pointer;
-  }
-
-  .dossier-backend-telemetry {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.85rem;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 3px solid #7c2d12;
-    border-radius: 6px;
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.78rem;
-    color: #0f172a;
-  }
-
-  .sap-justification-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 0.45rem;
-  }
-
-  .dock-support-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    margin: 0.75rem 0;
   }
 
   .smat-station-tabs {
@@ -977,7 +734,6 @@
       .main-nav-container {
         gap: 0.65rem;
       }
-
 
         .header-omnibox-form {
           flex: 1 1 180px;

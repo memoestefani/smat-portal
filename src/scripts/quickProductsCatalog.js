@@ -28,6 +28,7 @@ export function getSupplyClassForSku(sku) {
 const CANONICAL_QUICK_SKUS = Array.isArray(quickCheckoutCatalog) ? quickCheckoutCatalog : [];
 
 const CANONICAL_DIAGRAM_KINDS = Object.freeze([
+  'pump',
   'impulsor',
   'revestimientos',
   'throatbush',

@@ -276,6 +276,12 @@
         "src": "/images/productos/impulsor-bomba-lodos-serie-ah-v2.webp",
         "caption_es": "Acabado con pintura anticorrosiva azul de embarque · Geometría de ojo y álabes expulsadores traseros",
         "caption_en": "Blue anti-corrosion transit coat · Suction eye geometry and rear pump-out vanes"
+      },
+      {
+        "slot": "v4-pu",
+        "src": "/images/almacen/almacen-impulsor-pu-huacal.webp",
+        "caption_es": "Impulsor de poliuretano colado (PU) en huacal listo para embarque",
+        "caption_en": "Cast polyurethane (PU) impeller crated for dispatch"
       }
     ],
     "short_title_es": "Impulsor Cerrado 5 Álabes A05 (Cr27) / R55 · Serie AH",
@@ -356,13 +362,13 @@
         "A05": "/images/productos/impulsor-bomba-lodos-serie-ah.webp",
         "A49": "/images/productos/impulsor-bomba-lodos-serie-ah.webp",
         "R55": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp",
-        "PU": "/images/productos/impulsor-bomba-lodos-serie-ah-r55.webp"
+        "PU": "/images/almacen/almacen-impulsor-pu-huacal.webp"
       },
       "photo_is_exact_material": {
         "A05": true,
         "A49": false,
         "R55": true,
-        "PU": false
+        "PU": true
       }
     },
     "purchase_mode": "configurable",
@@ -1169,7 +1175,7 @@
       "photo_is_exact_material": {
         "A05": true,
         "SiC": false,
-        "R55": true
+        "R55": false
       }
     },
     "purchase_mode": "configurable",
@@ -1360,10 +1366,10 @@
         "A05": "/images/productos/hidrociclon-completo-y-boquillas-d6-d20.webp"
       },
       "photo_is_exact_material": {
-        "SiC": false,
+        "SiC": true,
         "PU": false,
-        "R55": true,
-        "A05": true
+        "R55": false,
+        "A05": false
       }
     },
     "purchase_mode": "configurable",
@@ -1487,7 +1493,7 @@
       },
       "photo_is_exact_material": {
         "PU": true,
-        "R55": true
+        "R55": false
       }
     },
     "purchase_mode": "configurable",
@@ -1634,7 +1640,7 @@
       },
       "photo_is_exact_material": {
         "PU": true,
-        "R55": true
+        "R55": false
       }
     },
     "purchase_mode": "configurable",
@@ -1830,7 +1836,7 @@
       },
       "photo_is_exact_material": {
         "PP": true,
-        "PU": true
+        "PU": false
       }
     },
     "purchase_mode": "configurable",
@@ -1980,7 +1986,7 @@
       },
       "photo_is_exact_material": {
         "INOX304": true,
-        "A05": true
+        "A05": false
       }
     },
     "purchase_mode": "configurable",
@@ -2016,8 +2022,8 @@
     "stock_regime": "cotizacion_directa",
     "availability_regime": "cotizacion_directa",
     "gate_lock": "G4",
-    "title_es": "Mecanismo de Flotación (#18 SP, #24, #30) y Celdas Tanque 6×6 / 9×9 ft",
-    "title_en": "Suspended Flotation Mechanism (#18 SP, #24, #30) & 6×6 / 9×9 ft Tank Cells",
+    "title_es": "Mecanismo Suspendido de Flotación (#18 SP, #24, #30) y Kit Rotor-Estator",
+    "title_en": "Suspended Flotation Mechanism (#18 SP, #24, #30) & Rotor-Stator Kit",
     "coupled_pair_sku": "",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -2067,26 +2073,26 @@
         9000
       ]
     },
-    "summary_es": "Mecanismo suspendido y kit rotor-estator en poliuretano para celdas #18 SP, #24 y #30. Encaja sin obra civil.",
-    "summary_en": "Complete suspended drive mechanism and direct drop-in polyurethane star rotor and stator hood kit for #18 SP, #24, and #30 flotation cells, sustaining bubble surface area flux Sb ≥ 55 s⁻¹ without tank replacement.",
+    "summary_es": "Mecanismo suspendido, árbol motriz y kit rotor-estator en poliuretano o hule para equipos de flotación #18 SP, #24 y #30. Se atornilla sobre el tanque existente sin obra civil.",
+    "summary_en": "Complete suspended drive mechanism, shaft assembly, and drop-in polyurethane or rubber rotor-stator kit for #18 SP, #24, and #30 flotation units. Bolts directly onto your existing tank.",
     "gallery_webp": [
       {
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
-        "caption_es": "Puente motriz suspendido y árbol agitador para celda / tanque de flotación",
-        "caption_en": "Suspended drive bridge and agitator shaft assembly for flotation / conditioning cell"
+        "caption_es": "Puente motriz suspendido y árbol agitador para flotación (sin tanque)",
+        "caption_en": "Suspended drive bridge and agitator shaft assembly (mechanism only)"
       },
       {
         "slot": "v2",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp-v2.webp",
-        "caption_es": "Esquema general de celda tanque y agitador de flotación",
-        "caption_en": "General tank cell and flotation agitator arrangement"
+        "caption_es": "Esquema de montaje del mecanismo rotativo sobre tanque existente del cliente",
+        "caption_en": "Mounting schematic of rotating mechanism inside client's existing tank"
       }
     ],
     "short_title_es": "Mecanismo de Flotación #18 SP / #24 / #30",
     "short_title_en": "Flotation Mechanism #18 SP / #24 / #30",
-    "compat_short_es": "Modelos #18 SP, #24, #30 y Celdas Tanque 6×6 / 9×9 ft",
-    "compat_short_en": "#18 SP, #24, #30 Models & 6×6 / 9×9 ft Tank Cells",
+    "compat_short_es": "Modelos #18 SP, #24 y #30 · Solo mecanismo y difusor (sin tanque)",
+    "compat_short_en": "#18 SP, #24 & #30 Models · Mechanism & diffuser only (tank excluded)",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft",
     "media_status": "pending_durango_shoot",
     "catalog_visibility": "rfq_list_only",
@@ -2095,9 +2101,7 @@
       "sizes": [
         "#18 SP",
         "#24",
-        "#30",
-        "Celda Tanque 6×6 ft",
-        "Celda Tanque 9×9 ft"
+        "#30"
       ],
       "materials": [
         "PU",
@@ -2106,9 +2110,7 @@
       "mass_by_size_kg": {
         "#18 SP": 185,
         "#24": 340,
-        "#30": 620,
-        "Celda Tanque 6×6 ft": 1450,
-        "Celda Tanque 9×9 ft": 2850
+        "#30": 620
       },
       "dimensions_by_size": {
         "#18 SP": {
@@ -2124,16 +2126,6 @@
         "#30": {
           "label_es": "A: Ø Rotor 635 mm | B: Ø Estator 890 mm | C: Modelo #30",
           "label_en": "A: Rotor OD 635 mm | B: Stator OD 890 mm | C: Model #30",
-          "tolerance_std": "ISO 2768-m"
-        },
-        "Celda Tanque 6×6 ft": {
-          "label_es": "A: Sección 1.83 × 1.83 m (6×6 ft) | B: Altura 1.83 m | C: Celda completa",
-          "label_en": "A: Tank 6×6 ft (1.83 m) | B: Depth 1.83 m | C: Complete Cell",
-          "tolerance_std": "ISO 2768-m"
-        },
-        "Celda Tanque 9×9 ft": {
-          "label_es": "A: Sección 2.74 × 2.74 m (9×9 ft) | B: Altura 2.74 m | C: Celda completa",
-          "label_en": "A: Tank 9×9 ft (2.74 m) | B: Depth 2.74 m | C: Complete Cell",
           "tolerance_std": "ISO 2768-m"
         }
       },
@@ -2612,7 +2604,7 @@
         "INOX316": "/images/productos/tamices-certificados-astm-e11.webp"
       },
       "photo_is_exact_material": {
-        "BRONCE_BRONCE": true,
+        "BRONCE_BRONCE": false,
         "BRONCE_INOX": true,
         "INOX316": false
       }
@@ -3044,7 +3036,7 @@
       },
       "photo_is_exact_material": {
         "A05": true,
-        "INOX304": true
+        "INOX304": false
       }
     },
     "purchase_mode": "configurable",
@@ -3224,12 +3216,12 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
-    "short_title_es": "Trituradora de Quijada y Muelas Mn18Cr2",
-    "short_title_en": "Jaw Crusher & Mn18Cr2 Liners",
-    "compat_short_es": "Series PE-400x600 y PE-600x900 · Muelas Mn18Cr2",
-    "compat_short_en": "PE-400x600 & PE-600x900 Series · Mn18Cr2 Jaws",
-    "title_es": "Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2",
-    "title_en": "Jaw Crusher & Mn18Cr2 Manganese Wear Liners",
+    "short_title_es": "Muelas y Mantos Mn18Cr2 · Bajo plano",
+    "short_title_en": "Mn18Cr2 Jaw & Cone Liners · To Drawing",
+    "compat_short_es": "Bajo plano · Durango · Series PE-400x600 y PE-600x900 (juego de desgaste)",
+    "compat_short_en": "Built to drawing · PE-400x600 & PE-600x900 wear liner sets",
+    "title_es": "Juego de Muelas, Mantos y Cóncavos en Acero al Manganeso Mn18Cr2 (Bajo plano)",
+    "title_en": "Mn18Cr2 Manganese Jaw Plates, Mantles & Concaves Set (Built to Drawing)",
     "coupled_pair_sku": "SMAT-SCR-TH48-30",
     "reorder_window_days": 180,
     "kit_id": 2,
@@ -3242,22 +3234,14 @@
     ],
     "config_options_es": [
       {
-        "value": "A05",
-        "label": "MN18CR2 — Muelas, Cóncavos y Mantos en Acero al Manganeso ASTM A128 Gr. E1"
-      },
-      {
-        "value": "A49",
-        "label": "EQUIPO-COMPLETO — Unidad Trituradora Montada sobre Bastidor con Motor y Guardas"
+        "value": "MN18",
+        "label": "MN18CR2 — Juego de Muelas, Mantos y Cóncavos en Acero al Manganeso ASTM A128"
       }
     ],
     "config_options_en": [
       {
-        "value": "A05",
-        "label": "MN18CR2 — Jaws, Concaves & Mantles in ASTM A128 Gr. E1 Manganese Steel"
-      },
-      {
-        "value": "A49",
-        "label": "COMPLETE-UNIT — Skid-Mounted Crusher Package with Motor Base & Safety Guards"
+        "value": "MN18",
+        "label": "MN18CR2 — Jaw Plates, Mantles & Concaves Set in ASTM A128 Manganese Steel"
       }
     ],
     "mass_kg": 1850,
@@ -3293,26 +3277,26 @@
         3200
       ]
     },
-    "summary_es": "Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.",
-    "summary_en": "Project-engineered primary jaw crushers, hydraulic cone units, and Mn18Cr2 manganese wear liner sets dimensionally inspected in Durango against plant drawings.",
+    "summary_es": "Juego de muelas fijas/móviles, mantos y cóncavos en acero austenítico al manganeso Mn18Cr2 (ASTM A128) para trituración primaria y secundaria. Línea bajo plano; masa indicada corresponde al juego de refacciones de desgaste.",
+    "summary_en": "Mn18Cr2 austenitic manganese steel (ASTM A128) jaw plates, cone mantles, and concaves for primary and secondary crushing. Built-to-drawing line; listed mass reflects the wear liner set.",
     "gallery_webp": [
       {
         "slot": "primary",
         "src": "/images/productos/trituradora-quijada-cono-mn18.webp",
-        "caption_es": "Trituradora de quijada con volantes balanceados en montaje",
-        "caption_en": "Primary jaw crusher with balanced flywheels in shop bay"
+        "caption_es": "Referencia de trituradora de quijada donde operan las muelas Mn18Cr2",
+        "caption_en": "Primary jaw crusher reference where Mn18Cr2 jaw plates operate"
       },
       {
         "slot": "v2",
         "src": "/images/productos/trituradora-quijada-cono-mn18-v2.webp",
-        "caption_es": "Muelas fijas y móviles en acero al manganeso Mn18Cr2",
-        "caption_en": "Mn18Cr2 manganese steel fixed and swing jaw plates"
+        "caption_es": "Mantos y cóncavos fundidos en acero al manganeso Mn18Cr2 para cono",
+        "caption_en": "Cast Mn18Cr2 manganese steel cone crusher mantles and bowls"
       },
       {
         "slot": "v3",
         "src": "/images/productos/trituradora-quijada-cono-mn18-v3.webp",
-        "caption_es": "Volante motriz acanalado de trituración en embarque",
-        "caption_en": "Grooved crusher flywheel drive prepared for shipment"
+        "caption_es": "Volante motriz acanalado de trituración (referencia bajo plano)",
+        "caption_en": "Grooved crusher flywheel drive (built-to-drawing reference)"
       }
     ],
     "hardness_spec_en": "Austenitic Manganese Steel Mn18Cr2 (Work-Hardens 220 -> 520 HB under Impact, ASTM A128)",
@@ -3381,11 +3365,11 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G3",
-    "short_title_es": "Corazas Cr-Mo y Parrillas Molino de Bolas",
-    "short_title_en": "Ball Mill Cr-Mo Liners & Grates",
-    "compat_short_es": "Corazas Cr-Mo (320–380 HB) y forros para molino de bolas",
-    "compat_short_en": "Cr-Mo Shell Liners (320–380 HB) & Ball Mill Grates",
-    "title_es": "Corazas Cr-Mo (ASTM A532) y Parrillas de Descarga para Molino de Bolas",
+    "short_title_es": "Corazas Cr-Mo Molino de Bolas · Bajo plano",
+    "short_title_en": "Ball Mill Cr-Mo Liners · To Drawing",
+    "compat_short_es": "Bajo plano · Durango · Corazas Cr-Mo (320–380 HB) y parrillas",
+    "compat_short_en": "Built to drawing · Cr-Mo Shell Liners (320–380 HB) & Grates",
+    "title_es": "Corazas en Acero Cr-Mo y Parrillas de Descarga para Molino de Bolas",
     "title_en": "Cr-Mo Ball Mill Shell Liners & Discharge Grates",
     "coupled_pair_sku": "SMAT-CYC-D6-D20",
     "reorder_window_days": 240,
@@ -3525,7 +3509,7 @@
       },
       "photo_is_exact_material": {
         "CRMO": true,
-        "R55": true
+        "R55": false
       }
     },
     "purchase_mode": "engineering_rfq",
@@ -3553,10 +3537,10 @@
     "stock_regime": "ingenieria_proyecto",
     "availability_regime": "ingenieria_proyecto",
     "gate_lock": "G5",
-    "short_title_es": "Mecanismo Espesador de Puente, Reductor y Levante",
-    "short_title_en": "Thickener Drive Head, Torque Reducer & Lift Bridge",
-    "compat_short_es": "Cabezales motrices modelos NZS-3.6, NZS-5 y NZS-6",
-    "compat_short_en": "Thickener Drive Heads NZS-3.6, NZS-5 & NZS-6",
+    "short_title_es": "Mecanismo Espesador NZS · Bajo plano",
+    "short_title_en": "Thickener Drive NZS · To Drawing",
+    "compat_short_es": "Bajo plano · Durango · Cabezales NZS-3.6, NZS-5 y NZS-6",
+    "compat_short_en": "Built to drawing · Drive heads NZS-3.6, NZS-5 & NZS-6",
     "title_es": "Mecanismo Central de Espesador con Puente Motriz, Corona Reductora y Sistema de Levante",
     "title_en": "Center-Drive Thickener Mechanism with Bridge Frame, Bull Gear & Rake Lift System",
     "coupled_pair_sku": "SMAT-FILT-CLOTH-PLATE",
@@ -3697,7 +3681,7 @@
       },
       "photo_is_exact_material": {
         "INOX304": true,
-        "PU": true
+        "PU": false
       }
     },
     "purchase_mode": "engineering_rfq",

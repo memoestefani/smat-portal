@@ -194,7 +194,7 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
     assert.ok(readSiteFile('src/components/CatalogAvenuesMatrix.astro').includes('id="catalog-material-select"'));
     assert.ok(readSiteFile('src/components/VerticalDepartmentShell.astro').includes('data-vertical-handoff-strip'));
     assert.ok(readSiteFile('src/components/islands/HomeLandingIsland.astro').includes('data-home-area-chip='));
-    assert.ok(readSiteFile('public/sw.js').includes("'smat-pwa-v30'"));
+    assert.match(readSiteFile('public/sw.js'), /const CACHE_NAME = 'smat-pwa-[a-f0-9]{8}'/);
   });
 
   it('Recorrido 8 (One Storefront / RC-3): 5 verticales en VerticalDepartmentShell assistant-first, Drawer 2 filas y WhatsApp Folio', () => {

@@ -18,14 +18,14 @@ const lang = locale;
 
 const visibilityCounts = getCatalogVisibilityCounts();
 const featuredIds = [
-  'SMAT-PUMP-IMP-AH',
   'SMAT-PUMP-WETKIT-554',
-  'SMAT-PUMP-BRG-005M',
-  'SMAT-PUMP-EXPELLER-KIT',
-  'SMAT-CYC-D6-D20',
-  'SMAT-FLOT-MECH-18SP',
-  'SMAT-FILT-CLOTH-PLATE',
+  'SMAT-PUMP-IMP-AH',
+  'SMAT-SCR-TH48-30',
   'SMAT-LAB-MARCY-1000',
+  'SMAT-CYC-D6-D20',
+  'SMAT-PUMP-BRG-005M',
+  'SMAT-FILT-CLOTH-PLATE',
+  'SMAT-FLOT-MECH-18SP',
 ];
 const featuredSkus = resolveSlimCatalogSubset(featuredIds);
 
@@ -93,8 +93,8 @@ const warrantyCards = isEs
     <div class="smat-home-hero-media">
       <figure class="smat-home-hero-main-fig">
         <img
-          src="/images/almacen/almacen-bomba-zvz-patio.webp"
-          alt={isEs ? 'Bomba centrífuga de lodos armada en patio Durango SMAT' : 'Assembled slurry pump in SMAT Durango yard'}
+          src="/images/almacen/almacen-bomba-6x4-dah.webp"
+          alt={isEs ? 'Bomba centrífuga de lodos 6x4 DAH armada en almacén Durango SMAT' : 'Assembled 6x4 DAH slurry pump at SMAT Durango warehouse'}
           width="640"
           height="480"
           loading="eager"
@@ -204,7 +204,8 @@ const warrantyCards = isEs
       .hero-badge-pill, .showcase-header .section-eyebrow { display: none; }
       .smat-home-lead { font-size: 0.8rem; line-height: 1.25; }
       .hero-home h1 { font-size: 1.06rem; line-height: 1.12; }
-      .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: 118px; min-height: 112px; max-height: 132px; aspect-ratio: 16 / 9; }
+      .smat-home-hero-main-fig { width: 100%; max-width: 100%; height: auto; min-height: 150px; max-height: 200px; aspect-ratio: 4 / 3; }
+      .smat-home-hero-main-fig img { object-position: center; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
       .hero-actions .btn-lg { min-height: 48px; padding: 0.32rem 0.65rem; font-size: 0.78rem; }
       .smat-home-area-chips { display: flex; flex-wrap: wrap; overflow-x: visible; gap: 0.45rem; padding-bottom: 0.15rem; margin-top: 0.15rem; max-width: 100%; }

@@ -50,47 +50,6 @@
     color: var(--smat-solar-accent, #7c2d12);
   }
 
-  .smat-slug-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-    margin-bottom: 0.25rem;
-  }
-
-  .smat-slug-badge {
-    padding: 0.2rem 0.55rem;
-    border-radius: 6px;
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.74rem;
-    font-weight: 700;
-    border: 1px solid transparent;
-  }
-
-  .smat-slug-badge--amber {
-    background: var(--smat-solar-amber-bg, #fffbeb);
-    border-color: var(--smat-solar-amber-border, #92400e);
-    color: var(--smat-solar-accent, #7c2d12);
-  }
-
-  .smat-slug-badge--emerald {
-    background: var(--smat-solar-emerald-bg, #ecfdf5);
-    border-color: var(--smat-solar-emerald-border, #059669);
-    color: var(--smat-solar-emerald, #064e3b);
-  }
-
-  .smat-slug-badge--rose {
-    background: #fff1f2;
-    border-color: #9f1239;
-    color: #881337;
-  }
-
-  .smat-slug-badge--neutral {
-    background: var(--smat-solar-bg, #f8fafc);
-    border-color: var(--smat-solar-border, #cbd5e1);
-    color: var(--smat-solar-ink, #0f172a);
-  }
-
   .smat-slug-h1 {
     margin: 0 0 0.25rem 0;
     font-size: clamp(1.2rem, 2.2vw, 1.75rem);
@@ -103,58 +62,6 @@
     font-size: clamp(1.06rem, 1.55vw, 1.32rem);
     line-height: 1.16;
     margin-bottom: 0.1rem;
-  }
-
-  .smat-slug-lead {
-    margin: 0 0 0.75rem 0;
-    max-width: 56rem;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: var(--smat-solar-muted, #334155);
-  }
-
-  .smat-slug-kpi-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--smat-solar-border, #cbd5e1);
-    font-size: 0.875rem;
-  }
-
-  @media (min-width: 768px) {
-    .smat-slug-kpi-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .smat-slug-kpi-box {
-    padding: 0.75rem;
-    border-radius: 12px;
-    background: var(--smat-solar-bg, #f8fafc);
-    border: 1px solid var(--smat-solar-border, #cbd5e1);
-  }
-
-  .smat-slug-kpi-label {
-    margin-bottom: 0.25rem;
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    color: var(--smat-solar-muted, #334155);
-  }
-
-  .smat-slug-kpi-value {
-    font-weight: 700;
-    color: var(--smat-solar-ink, #0f172a);
-  }
-
-  .smat-slug-kpi-value--amber {
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    color: var(--smat-solar-accent, #7c2d12);
-  }
-
-  .smat-slug-kpi-value--sky {
-    color: var(--smat-solar-sky-ink, #0c4a6e);
   }
 
   .smat-slug-layout-grid {
@@ -216,44 +123,6 @@
     display: block;
   }
 
-  .smat-slug-aside-h3 {
-    margin: 0 0 0.4rem 0;
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--smat-solar-muted, #334155);
-  }
-
-  .smat-slug-chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .smat-slug-atomic-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0.25rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--smat-solar-border, #cbd5e1);
-    background: var(--smat-solar-bg, #f8fafc);
-    color: var(--smat-solar-accent, #7c2d12);
-    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .smat-slug-atomic-link:hover {
-    border-color: var(--smat-solar-amber-border, #92400e);
-  }
-
-  .smat-slug-atomic-wrap {
-    margin-bottom: 0.75rem;
-  }
-
   .smat-slug-specs-compact {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -293,24 +162,6 @@
     min-width: 0;
   }
 
-  .smat-slug-badge[data-niosh-tone="danger"] {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-    color: #334155;
-  }
-
-  .smat-slug-badge[data-niosh-tone="warning"] {
-    background: #fffbeb;
-    border-color: #d97706;
-    color: #92400e;
-  }
-
-  .smat-slug-badge[data-niosh-tone="safe"] {
-    background: #ecfdf5;
-    border-color: #059669;
-    color: #064e3b;
-  }
-
   .smat-slug-static-spec-inline {
     padding: 0.3rem 0.55rem;
     border-radius: 8px;
@@ -324,6 +175,64 @@
   .smat-slug-mat-select {
     width: 100%;
     min-height: 48px;
+  }
+
+  .smat-pdp-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .smat-pdp-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 48px;
+    padding: 0.35rem 0.72rem;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.15;
+    cursor: pointer;
+    transition: border-color 80ms ease, background-color 80ms ease, transform 60ms ease;
+  }
+
+  .smat-pdp-chip:hover:not(:disabled) {
+    border-color: #7c2d12;
+    color: #7c2d12;
+  }
+
+  .smat-pdp-chip:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .smat-pdp-chip.is-active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+
+  .smat-pdp-chip:disabled,
+  .smat-pdp-chip[aria-disabled="true"] {
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .smat-pdp-select-mirror {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .smat-slug-qty-input {
@@ -414,20 +323,6 @@
     gap: 0.45rem 0.75rem;
   }
 
-  .smat-slug-link-wa {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0.2rem 0.25rem;
-    border: none;
-    color: #064e3b;
-    background: transparent;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-
   .smat-slug-sat-fold {
     margin-top: 0.35rem;
     font-size: 0.74rem;
@@ -471,12 +366,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-  }
-
-  .smat-slug-btn-print {
-    background: transparent;
-    border: 0;
-    cursor: pointer;
   }
 
   .smat-pdp-calc-dialog {
@@ -553,17 +442,6 @@
     background: #ecfdf5;
   }
 
-  .smat-tradein-option {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    min-height: 48px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #064e3b;
-    cursor: pointer;
-  }
-
   .smat-slug-passport-box {
     padding: 0.75rem 0.9rem;
     border-radius: 12px;
@@ -594,14 +472,6 @@
     color: #0f172a;
     font-size: 0.8rem;
     font-weight: 700;
-  }
-
-  .smat-pdp-calc-hub-link {
-    display: inline-block;
-    margin-top: 0.25rem;
-    color: #0c4a6e;
-    font-weight: 700;
-    text-decoration: underline;
   }
 
   .smat-arrow-nowrap {
@@ -673,11 +543,6 @@
       margin: 0;
     }
 
-    .smat-slug-oc-subtitle {
-      font-size: 0.72rem;
-      margin: 0;
-    }
-
     .smat-slug-checkout-aside {
       padding: 0.22rem 0.45rem;
       gap: 0.12rem;
@@ -693,19 +558,6 @@
       font-size: 0.7rem;
       white-space: normal;
       color: var(--smat-solar-accent, #7c2d12);
-    }
-
-    .smat-slug-badge-row {
-      margin-bottom: 0;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-
-    .smat-slug-badge {
-      padding: 0.1rem 0.38rem;
-      font-size: 0.68rem;
-      white-space: normal;
-      line-height: 1.15;
     }
 
     .smat-slug-pdp-title {
@@ -802,12 +654,6 @@
       line-height: 1.08;
     }
 
-    .smat-slug-badge {
-      padding: 0.06rem 0.3rem;
-      font-size: 0.65rem;
-      line-height: 1.1;
-    }
-
     .smat-slug-specs-compact {
       padding: 0.12rem 0.35rem;
       font-size: 0.67rem;
@@ -821,9 +667,9 @@
     }
 
     section.smat-slug-main .product-quick-card .smat-qcard-stage-ratio[data-qcard-media-only="1"] {
-      height: 72px;
-      min-height: 72px;
-      max-height: 74px;
+      height: 180px;
+      min-height: 180px;
+      max-height: 190px;
     }
 
     section.smat-slug-main .product-quick-card .smat-qcard-header {

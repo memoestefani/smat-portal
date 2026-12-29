@@ -4,6 +4,7 @@ import { formatAvailabilityBadgeHuman, formatCtaArrow } from '../scripts/i18nDom
 import { formatNioshErgonomicStatus } from '../scripts/districtProfilesAndSkuCatalog.js';
 import { formatSkuMassLabel, getSkuPrimaryCtaLabel, SUPPLY_REGIME_LABELS } from '../scripts/quickProductsCatalog.js';
 import { isFixedUnitPdpSku } from '../scripts/pdpDomainCalculatorLoader.js';
+import { resolveMaterialStandardProof } from '../scripts/variantConstraintEngine.js';
 
 interface ConfigOption {
   value: string;
@@ -108,7 +109,25 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
           <label for="slug-size-select" class="smat-slug-aside-h2">
             {isEs ? '1. Medida / Serie:' : '1. Size / Series:'}
           </label>
-          <select id="slug-size-select" data-slug-size-select class="wb-select font-mono-tech">
+          {sizeOptions.length <= 6 && (
+            <div class="smat-pdp-chip-group" role="group" aria-label={isEs ? 'Seleccionar medida o serie' : 'Select size or series'}>
+              {sizeOptions.map((sz) => (
+                <button
+                  type="button"
+                  data-pdp-size-chip={sz}
+                  aria-pressed={sz === defaultSize ? 'true' : 'false'}
+                  class={`smat-pdp-chip font-mono-tech${sz === defaultSize ? ' is-active' : ''}`}
+                >
+                  {sz}
+                </button>
+              ))}
+            </div>
+          )}
+          <select
+            id="slug-size-select"
+            data-slug-size-select
+            class={`wb-select font-mono-tech${sizeOptions.length <= 6 ? ' smat-pdp-select-mirror' : ''}`}
+          >
             {sizeOptions.map((sz) => (
               <option value={sz} selected={sz === defaultSize}>{sz}</option>
             ))}
@@ -130,7 +149,26 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
               ? (isEs ? '2. Material / Configuración:' : '2. Material / Configuration:')
               : (isEs ? '1. Material / Configuración:' : '1. Material / Configuration:')}
           </label>
-          <select id="slug-mat-select" data-slug-mat-select data-alloy-selector class="wb-select font-mono-tech smat-slug-mat-select">
+          {configOptions.length <= 6 && (
+            <div class="smat-pdp-chip-group" role="group" aria-label={isEs ? 'Seleccionar material o configuración' : 'Select material or configuration'}>
+              {configOptions.map((opt) => (
+                <button
+                  type="button"
+                  data-pdp-mat-chip={opt.value}
+                  aria-pressed={opt.value === sku.default_material ? 'true' : 'false'}
+                  class={`smat-pdp-chip${opt.value === sku.default_material ? ' is-active' : ''}`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
+          <select
+            id="slug-mat-select"
+            data-slug-mat-select
+            data-alloy-selector
+            class={`wb-select font-mono-tech smat-slug-mat-select${configOptions.length <= 6 ? ' smat-pdp-select-mirror' : ''}`}
+          >
             {configOptions.map((opt) => (
               <option value={opt.value} selected={opt.value === sku.default_material}>{opt.fullLabel || opt.label}</option>
             ))}
@@ -235,7 +273,7 @@ const defaultMatOption = configOptions.find((o) => o.value === sku.default_mater
     <ul class="smat-pdp-trust-proofs" data-pdp-trust-proofs="1">
       <li>{isEs ? 'Despacho directo desde Almacén Durango (CFDI 4.0 u OC SAP)' : 'Direct Durango warehouse dispatch (CFDI 4.0 or SAP PO)'}</li>
       <li>{isEs ? 'Revisión dimensional en barrenos y caras bajo especificación' : 'Dimensional bolt & face specification review before shipping'}</li>
-      <li>{isEs ? 'Trazabilidad de lote y dureza ASTM A532 / Shore A' : 'Lot traceability & ASTM A532 / Shore A certification'}</li>
+      <li data-pdp-standard-proof>{resolveMaterialStandardProof(defaultMatOption.value, lang)}</li>
     </ul>
     <p data-pdp-freight-line>• {avail.leadTime}</p>
     <p

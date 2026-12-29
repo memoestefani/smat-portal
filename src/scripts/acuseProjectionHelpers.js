@@ -155,7 +155,6 @@ export function buildAcuseViewModel(input = {}) {
     matSpec,
     dossierTitle,
     orderCodeLabel: '',
-    sapPreviewText: '',
   };
 }
 

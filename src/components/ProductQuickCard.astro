@@ -1,5 +1,6 @@
 ---
-import { formatImageOriginLabel } from '../scripts/variantConstraintEngine.js';
+import TechnicalDiagrams from './TechnicalDiagrams.astro';
+import { formatImageOriginLabel, resolveVariantProjection } from '../scripts/variantConstraintEngine.js';
 
 interface GeometricTriplet {
   a_id_mm: number;
@@ -62,6 +63,7 @@ for (const g of baseGallery) {
   addSlide(g.src, String((isEs ? g.caption_es : g.caption_en) || skuTitle));
 }
 const photoSlides = mergedSlides.length > 0 ? mergedSlides : [{ tabKey: 'photo', src: photoUrl, caption: skuTitle }];
+const defaultProj = resolveVariantProjection(sku, '', '', lang);
 const pdpHeroPhotoSrc = !primaryPhotoOverride
   ? photoSlides[0].src.replace(/\.webp$/, '-hd.webp')
   : photoSlides[0].src;
@@ -120,9 +122,18 @@ const triplet = sku.geometric_triplet_mm || {
         />
       </div>
     ))}
+    <div
+      data-qcard-panel="xray"
+      class="smat-qcard-panel smat-qcard-panel--xray hidden"
+      hidden
+    >
+      <div class="smat-qcard-diagram-wrap">
+        <TechnicalDiagrams diagram={sku.diagram_id} lang={lang} compact={true} showXrayOverlay={true} showXrayLegend={true} />
+      </div>
+    </div>
   </div>
 
-  <!-- Galería multiángulo siempre visible (3 miniaturas >=48px; CAD 2D reubicado debajo del Buy Box en B1) -->
+  {/* Multi-angle photo gallery (>=48px thumbnails + interactive X-Ray toggle) */}
   <div class="smat-qcard-gallery-bar" data-qcard-gallery-bar>
     <div class="smat-qcard-header">
       <div class="smat-qcard-tablist smat-qcard-thumbs-row smat-qcard-thumbs-photos" role="tablist" aria-label={isEs ? 'Galería fotográfica del producto' : 'Product photo gallery'}>
@@ -166,12 +177,32 @@ const triplet = sku.geometric_triplet_mm || {
             />
           </button>
         ))}
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-qcard-tab="xray"
+          aria-label={isEs ? 'Ver zonas de desgaste en Rayos X' : 'View X-Ray wear zones'}
+          title={isEs ? 'Inspección Rayos X · Zonas de desgaste' : 'X-Ray inspection · Wear zones'}
+          class="qcard-tab-btn qcard-thumb-btn qcard-xray-btn"
+        >
+          <span class="qcard-xray-label">{isEs ? 'Rayos X' : 'X-Ray'}</span>
+        </button>
       </div>
 
         <span class="smat-qcard-origin-tag" data-image-origin={(sku as any).image_origin || 'referencia_tecnica'}>
           {formatImageOriginLabel((sku as any).image_origin || 'referencia_tecnica', lang, (sku as any).human_verified_by || 'pendiente_don_guillermo')}
         </span>
     </div>
+    <p
+      class={`smat-qcard-fidelity-note${defaultProj.photoOriginNotice ? ' is-reference' : ' hidden'}`}
+      data-pdp-photo-fidelity
+      data-photo-exact={defaultProj.photoIsExactMaterial ? '1' : '0'}
+      aria-live="polite"
+      hidden={!defaultProj.photoOriginNotice}
+    >
+      {defaultProj.photoOriginNotice}
+    </p>
   </div>
 </section>
 
@@ -221,13 +252,18 @@ const triplet = sku.geometric_triplet_mm || {
   .smat-qcard-thumbs-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.35rem; overflow-x: auto; scrollbar-width: thin; flex-shrink: 0; }
   .qcard-thumb-btn { min-width: 48px; min-height: 48px; padding: 2px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .qcard-thumb-btn.is-active { border: 2px solid #7c2d12; }
+  .qcard-xray-btn { padding: 0 0.5rem; background: #0f172a; color: #ffffff; border-color: #0f172a; font-family: var(--smat-font-mono, monospace); font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+  .qcard-xray-btn.is-active { background: #7c2d12; border-color: #431407; }
+  .smat-qcard-panel--xray { padding: 0.35rem; background: #ffffff; align-items: flex-start; }
+  .smat-qcard-fidelity-note { margin: 0; padding: 0.38rem 0.65rem; border-top: 1px solid #f59e0b; background: #fffbeb; color: #78350f; font-size: 0.74rem; font-weight: 700; line-height: 1.3; }
+  .smat-qcard-fidelity-note.hidden, .smat-qcard-fidelity-note[hidden] { display: none !important; }
   .smat-qcard-thumb-img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; display: block; }
   .smat-qcard-tech-details { border-top: 1px solid #e2e8f0; background: #ffffff; padding: 0 0.55rem; }
   .smat-qcard-tech-summary { cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-size: 0.74rem; font-weight: 700; color: #7c2d12; list-style: none; }
   .smat-qcard-tech-summary::-webkit-details-marker { display: none; }
   .smat-qcard-tech-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0.2rem 0 0.45rem; }
   @media (max-width: 767px) { .smat-qcard-stage-ratio[data-qcard-media-only="1"] { height: 180px; min-height: 180px; max-height: 182px; aspect-ratio: 16 / 10; } .smat-qcard-header { padding: 0.2rem 0.45rem; gap: 0.28rem; } }
-  @media print { .smat-qcard-panel[data-qcard-panel="cad"] { display: block !important; } }
+  @media print { .smat-qcard-panel[data-qcard-panel="xray"] { display: block !important; } }
   .smat-qcard-footer { padding: 0.8rem 0.95rem; background: #ffffff; }
   .smat-qcard-footer-row { display: flex; flex-direction: column; gap: 0.7rem; }
   @media (min-width: 768px) { .smat-qcard-footer-row { flex-direction: row; align-items: center; justify-content: space-between; } }

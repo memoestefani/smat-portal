@@ -96,13 +96,13 @@ SECTION 2: CANONICAL PRODUCT CATALOG (23 FAMILIES)
 - Summary ES: Filtro neumático batch de laboratorio hasta 100 psi. Desagua testigos de pulpa de forma rápida y limpia.
 - Configurations: Sizes [8in_100psi] | Materials [ACERO_PINTADO] | Reference Mass: 21.5 kg
 
-### SMAT-CRUSH-JAW-CONE — Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2 / Jaw Crusher & Mn18Cr2 Manganese Wear Liners
+### SMAT-CRUSH-JAW-CONE — Juego de Muelas, Mantos y Cóncavos en Acero al Manganeso Mn18Cr2 (Bajo plano) / Mn18Cr2 Manganese Jaw Plates, Mantles & Concaves Set (Built to Drawing)
 - ES URL: https://smatminerals.com/productos/trituradora-quijada-cono-mn18/ | PDF: https://smatminerals.com/fichas/trituradora-quijada-cono-mn18.pdf
 - EN URL: https://smatminerals.com/en/products/jaw-cone-crusher-mn18/ | PDF: https://smatminerals.com/fichas/jaw-cone-crusher-mn18.pdf
-- Summary ES: Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.
+- Summary ES: Juego de muelas fijas/móviles, mantos y cóncavos en acero austenítico al manganeso Mn18Cr2 (ASTM A128) para trituración primaria y secundaria. Línea bajo plano; masa indicada corresponde al juego de refacciones de desgaste.
 - Configurations: Sizes [PE-400x600, PE-600x900] | Materials [MN18] | Reference Mass: 1850 kg
 
-### SMAT-MILL-BALL-LINER — Corazas Cr-Mo (ASTM A532) y Parrillas de Descarga para Molino de Bolas / Cr-Mo Ball Mill Shell Liners & Discharge Grates
+### SMAT-MILL-BALL-LINER — Corazas en Acero Cr-Mo y Parrillas de Descarga para Molino de Bolas / Cr-Mo Ball Mill Shell Liners & Discharge Grates
 - ES URL: https://smatminerals.com/productos/molino-bolas-forros-crmo/ | PDF: https://smatminerals.com/fichas/molino-bolas-forros-crmo.pdf
 - EN URL: https://smatminerals.com/en/products/ball-mill-crmo-liners/ | PDF: https://smatminerals.com/fichas/ball-mill-crmo-liners.pdf
 - Summary ES: Corazas en acero Cr-Mo y parrillas de descarga para molino de bolas. Resistentes al impacto en molienda húmeda.

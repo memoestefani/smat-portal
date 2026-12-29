@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 4890 >>
+<< /Length 4989 >>
 stream
 0.059 0.090 0.165 rg
 0 726 612 66 re f
@@ -48,17 +48,18 @@ BT /F1 8.5 Tf 40 742 Td (ENGINEERING SPECIFICATION SHEET \267 FAMILY SMAT-CRUSH-
 BT /F2 7.5 Tf 410 694 Td (ESQUEMA DE REFERENCIA) Tj ET
 BT /F1 7.5 Tf 410 572 Td (Reference A-B-C \267 SMAT-CRUSH-JAW-CONE) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 12.5 Tf 40 696 Td (Jaw Crusher & Mn18Cr2 Manganese Wear Liners) Tj ET
+BT /F2 12.5 Tf 40 696 Td (Mn18Cr2 Manganese Jaw Plates, Mantles &) Tj ET
+BT /F2 12.5 Tf 40 680 Td (Concaves Set \(Built to Drawing\)) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 9.5 Tf 40 680 Td (Project-engineered primary jaw crushers, hydraulic cone units,) Tj ET
-BT /F1 9.5 Tf 40 667 Td (and Mn18Cr2 manganese wear liner sets dimensionally inspected) Tj ET
-BT /F1 9.5 Tf 40 654 Td (in Durango against plant drawings.) Tj ET
+BT /F1 9.5 Tf 40 664 Td (Mn18Cr2 austenitic manganese steel \(ASTM A128\) jaw plates,) Tj ET
+BT /F1 9.5 Tf 40 651 Td (cone mantles, and concaves for primary and secondary crushing.) Tj ET
+BT /F1 9.5 Tf 40 638 Td (Built-to-drawing line; listed mass reflects the wear liner) Tj ET
 0.945 0.961 0.976 rg
-40 619 348 22 re f
+40 603 348 22 re f
 0.796 0.835 0.882 RG 0.7 w
-40 619 348 22 re S
+40 603 348 22 re S
 0.047 0.290 0.431 rg
-BT /F2 8.5 Tf 48 626 Td (A: Feed Gap 600 mm | B: Jaw Width 900 mm | C: Plate Thickness 125 mm) Tj ET
+BT /F2 8.5 Tf 48 610 Td (A: Feed Gap 600 mm | B: Jaw Width 900 mm | C: Plate Thickness 125 mm) Tj ET
 0.796 0.835 0.882 RG 0.8 w 40 550 m 572 550 l S
 0.047 0.290 0.431 rg
 BT /F2 10.5 Tf 40 532 Td (1. TECHNICAL & DIMENSIONAL SPECIFICATION) Tj ET
@@ -69,7 +70,7 @@ BT /F2 10.5 Tf 40 532 Td (1. TECHNICAL & DIMENSIONAL SPECIFICATION) Tj ET
 198 502 m 198 520 l S
 0.059 0.090 0.165 rg
 BT /F2 8.5 Tf 46 508 Td (Mill circuit duty) Tj ET
-BT /F1 8.5 Tf 206 508 Td (PE-400x600 & PE-600x900 Series \267 Mn18Cr2 Jaws) Tj ET
+BT /F1 8.5 Tf 206 508 Td (Built to drawing \267 PE-400x600 & PE-600x900 wear liner sets) Tj ET
 0.855 0.886 0.922 RG 0.5 w
 40 484 532 18 re S
 198 484 m 198 502 l S
@@ -129,7 +130,7 @@ BT /F1 7.5 Tf 40 31 Td (SMAT Minerals \267 Mariano Salas #114, Durango, Dgo. C.P
 endstream
 endobj
 7 0 obj
-<< /Title (Jaw Crusher & Mn18Cr2 Manganese Wear Liners) /Author (SMAT Minerals) /Subject (Project-engineered primary jaw crushers, hydraulic cone units, and Mn18Cr2 manganese wear liner sets dimensionally inspected in Durango against plant drawings.) /Producer (SMAT MinimalPdf14 v20.0) >>
+<< /Title (Mn18Cr2 Manganese Jaw Plates, Mantles & Concaves Set \(Built to Drawing\)) /Author (SMAT Minerals) /Subject (Mn18Cr2 austenitic manganese steel \(ASTM A128\) jaw plates, cone mantles, and concaves for primary and secondary crushing. Built-to-drawing line; listed mass reflects the wear liner set.) /Producer (SMAT MinimalPdf14 v20.0) >>
 endobj
 xref
 0 8
@@ -140,9 +141,9 @@ xref
 0000000251 00000 n 
 0000000348 00000 n 
 0000000450 00000 n 
-0000005391 00000 n 
+0000005490 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-5696
+5853
 %%EOF

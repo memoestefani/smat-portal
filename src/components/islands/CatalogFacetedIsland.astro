@@ -43,7 +43,7 @@ const {
           : 'Verified dimensional interchangeability by frame size, alloy grade, or OEM part code in the search bar.'}
       </p>
     </div>
-    <div class="smat-chip-row">
+    <div class="smat-chip-row catalog-head-actions">
       <a href="#catalog-circuit-navigator-drawer" id="catalog-jump-pid-btn" class="smat-home-paste-link smat-tap-btn">
         <span>{isEs ? 'Mapa P&ID (9 nodos) ↓' : 'P&ID Map (9 nodes) ↓'}</span>
       </a>
@@ -56,6 +56,14 @@ const {
   <CatalogAvenuesMatrix lang={lang} />
 
   <section class="catalog-section" id={isEs ? 'logistica' : 'logistics'}>
+    <nav class="catalog-mobile-secondary-actions no-print" aria-label={isEs ? 'Herramientas rápidas de catálogo' : 'Quick catalog tools'}>
+      <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="btn btn-outline smat-tap-btn">
+        {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
+      </a>
+      <a href="#catalog-circuit-navigator-drawer" class="btn btn-outline smat-tap-btn" data-mobile-pid-jump>
+        {isEs ? 'Mapa P&ID (9 nodos) ↓' : 'P&ID Map (9 nodes) ↓'}
+      </a>
+    </nav>
     <details class="wb-progressive-drawer" id="catalog-logistics-drawer">
       <summary class="wb-progressive-summary">
         <span>{isEs ? 'Control de calidad y cobertura de envío nacional' : 'Quality control and nationwide mine dispatch'}</span>
@@ -115,15 +123,18 @@ const {
     }
     if (urlAvenue && urlAvenue !== 'all') {
       const targetBtn = document.querySelector(`[data-cat-filter="${urlAvenue}"]`) as HTMLElement | null;
-      if (targetBtn) targetBtn.click();
+      if (targetBtn) {
+        targetBtn.click();
+        targetBtn.scrollIntoView?.({ inline: 'center', block: 'nearest' });
+      }
     }
-    const pidJump = document.getElementById('catalog-jump-pid-btn');
-    if (pidJump && pidJump.getAttribute('data-pid-bound') !== '1') {
+    document.querySelectorAll('#catalog-jump-pid-btn, [data-mobile-pid-jump]').forEach((pidJump) => {
+      if (pidJump.getAttribute('data-pid-bound') === '1') return;
       pidJump.setAttribute('data-pid-bound', '1');
       pidJump.addEventListener('click', () => {
         document.getElementById('catalog-circuit-navigator-drawer')?.setAttribute('open', '');
       });
-    }
+    });
   }
 
   initCatalogIslandInstruments();
@@ -141,14 +152,15 @@ const {
     }
     .catalog-private-mobile { display: none; }
     .catalog-private-btn { min-height: 48px; max-width: 100%; box-sizing: border-box; }
+    .catalog-mobile-secondary-actions { display: none; }
     @media (max-width: 768px) {
-      .catalog-page-container { padding-top: 0.15rem; }
-      .catalog-compact-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 0.15rem; width: 100%; margin-bottom: 0.25rem; }
-      .verifier-title { font-size: 0.98rem; line-height: 1.15; margin: 0; white-space: normal; overflow-wrap: anywhere; }
+      .catalog-page-container { padding-top: 0.1rem; }
+      .catalog-compact-head { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 0.1rem; width: 100%; margin-bottom: 0.2rem; }
+      .catalog-head-actions { display: none; }
+      .catalog-mobile-secondary-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.65rem; }
+      .catalog-mobile-secondary-actions .btn { min-height: 48px; font-size: 0.76rem; justify-content: center; text-align: center; padding: 0.3rem 0.5rem; }
+      .verifier-title { font-size: 1rem; line-height: 1.15; margin: 0; white-space: normal; overflow-wrap: anywhere; }
       .table-subtitle { display: none; }
-      .smat-chip-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0.05rem; gap: 0.3rem; width: 100%; min-width: 0; }
-      #catalog-jump-pid-btn,
-      .catalog-private-btn { width: 100%; min-height: 48px; padding: 0.2rem 0.4rem; font-size: 0.72rem; line-height: 1.12; justify-content: center; white-space: normal; text-align: center; }
       .catalog-private-desktop { display: none; }
       .catalog-private-mobile { display: inline; }
     }

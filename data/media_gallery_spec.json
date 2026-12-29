@@ -509,8 +509,8 @@
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "embarque_tecnico",
           "object_verified": true,
-          "captionEs": "Puente motriz suspendido y árbol agitador para celda / tanque de flotación",
-          "captionEn": "Suspended drive bridge and agitator shaft assembly for flotation / conditioning cell"
+          "captionEs": "Puente motriz suspendido y árbol agitador para flotación (sin tanque)",
+          "captionEn": "Suspended drive bridge and agitator shaft assembly (mechanism only)"
         },
         {
           "slot": "v2",
@@ -521,8 +521,8 @@
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "diagrama_cad",
           "object_verified": false,
-          "captionEs": "Esquema técnico 2D de rotor suspendido, tubo tiro y celda tanque",
-          "captionEn": "2D technical drawing of suspended rotor, standpipe and tank cell"
+          "captionEs": "Esquema técnico 2D de montaje del mecanismo rotativo en tanque existente",
+          "captionEn": "2D mounting schematic of rotating mechanism inside existing tank"
         }
       ],
       "media_status": "verified",
@@ -679,7 +679,7 @@
             "leftRatio": 0.22,
             "topRatio": 0.16,
             "widthRatio": 0.56,
-            "heightRatio": 0.30
+            "heightRatio": 0.3
           },
           "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
           "material_class": "BRASS_WIRE_SIEVE",

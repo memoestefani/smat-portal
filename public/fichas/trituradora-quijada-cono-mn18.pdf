@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 4940 >>
+<< /Length 5131 >>
 stream
 0.059 0.090 0.165 rg
 0 726 612 66 re f
@@ -48,88 +48,90 @@ BT /F1 8.5 Tf 40 742 Td (FICHA TECNICA DE INGENIERIA \267 FAMILIA SMAT-CRUSH-JAW
 BT /F2 7.5 Tf 410 694 Td (ESQUEMA DE REFERENCIA) Tj ET
 BT /F1 7.5 Tf 410 572 Td (Referencia A-B-C \267 SMAT-CRUSH-JAW-CONE) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 12.5 Tf 40 696 Td (Trituradora de Quijada y Muelas en Acero al) Tj ET
-BT /F2 12.5 Tf 40 680 Td (Manganeso Mn18Cr2) Tj ET
+BT /F2 12.5 Tf 40 696 Td (Juego de Muelas, Mantos y C\363ncavos en Acero) Tj ET
+BT /F2 12.5 Tf 40 680 Td (al Manganeso Mn18Cr2 \(Bajo plano\)) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 9.5 Tf 40 664 Td (Trituradora primaria de quijada y muelas en acero Mn18Cr2.) Tj ET
-BT /F1 9.5 Tf 40 651 Td (Verificada dimensionalmente contra plano antes del embarque.) Tj ET
+BT /F1 9.5 Tf 40 664 Td (Juego de muelas fijas/m\363viles, mantos y c\363ncavos en acero) Tj ET
+BT /F1 9.5 Tf 40 651 Td (austen\355tico al manganeso Mn18Cr2 \(ASTM A128\) para trituraci\363n) Tj ET
+BT /F1 9.5 Tf 40 638 Td (primaria y secundaria. L\355nea bajo plano; masa indicada) Tj ET
 0.945 0.961 0.976 rg
-40 616 348 22 re f
+40 603 348 22 re f
 0.796 0.835 0.882 RG 0.7 w
-40 616 348 22 re S
+40 603 348 22 re S
 0.047 0.290 0.431 rg
-BT /F2 8.5 Tf 48 623 Td (A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm) Tj ET
+BT /F2 8.5 Tf 48 610 Td (A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm) Tj ET
 0.796 0.835 0.882 RG 0.8 w 40 550 m 572 550 l S
 0.047 0.290 0.431 rg
 BT /F2 10.5 Tf 40 532 Td (1. ESPECIFICACION TECNICA Y DIMENSIONAL) Tj ET
 0.973 0.980 0.988 rg
-40 502 532 18 re f
+40 492 532 28 re f
 0.855 0.886 0.922 RG 0.5 w
-40 502 532 18 re S
-198 502 m 198 520 l S
+40 492 532 28 re S
+198 492 m 198 520 l S
 0.059 0.090 0.165 rg
 BT /F2 8.5 Tf 46 508 Td (Aplicacion en circuito) Tj ET
-BT /F1 8.5 Tf 206 508 Td (Series PE-400x600 y PE-600x900 \267 Muelas Mn18Cr2) Tj ET
+BT /F1 8.5 Tf 206 508 Td (Bajo plano \267 Durango \267 Series PE-400x600 y PE-600x900 \(juego de) Tj ET
+BT /F1 8.5 Tf 206 496.5 Td (desgaste\)) Tj ET
 0.855 0.886 0.922 RG 0.5 w
-40 484 532 18 re S
-198 484 m 198 502 l S
+40 474 532 18 re S
+198 474 m 198 492 l S
 0.059 0.090 0.165 rg
-BT /F2 8.5 Tf 46 490 Td (Medidas / Series) Tj ET
-BT /F1 8.5 Tf 206 490 Td (PE-400x600, PE-600x900) Tj ET
+BT /F2 8.5 Tf 46 480 Td (Medidas / Series) Tj ET
+BT /F1 8.5 Tf 206 480 Td (PE-400x600, PE-600x900) Tj ET
 0.973 0.980 0.988 rg
-40 466 532 18 re f
+40 456 532 18 re f
 0.855 0.886 0.922 RG 0.5 w
-40 466 532 18 re S
-198 466 m 198 484 l S
+40 456 532 18 re S
+198 456 m 198 474 l S
 0.059 0.090 0.165 rg
-BT /F2 8.5 Tf 46 472 Td (Materiales suministrados) Tj ET
-BT /F1 8.5 Tf 206 472 Td (MN18) Tj ET
+BT /F2 8.5 Tf 46 462 Td (Materiales suministrados) Tj ET
+BT /F1 8.5 Tf 206 462 Td (MN18) Tj ET
 0.855 0.886 0.922 RG 0.5 w
-40 438 532 28 re S
-198 438 m 198 466 l S
+40 428 532 28 re S
+198 428 m 198 456 l S
 0.059 0.090 0.165 rg
-BT /F2 8.5 Tf 46 454 Td (Norma y dureza) Tj ET
-BT /F1 8.5 Tf 206 454 Td (Acero Austen\355tico al Manganeso Mn18Cr2 \(Endurecible 220 -> 520 HB en) Tj ET
-BT /F1 8.5 Tf 206 442.5 Td (impacto, ASTM A128\)) Tj ET
+BT /F2 8.5 Tf 46 444 Td (Norma y dureza) Tj ET
+BT /F1 8.5 Tf 206 444 Td (Acero Austen\355tico al Manganeso Mn18Cr2 \(Endurecible 220 -> 520 HB en) Tj ET
+BT /F1 8.5 Tf 206 432.5 Td (impacto, ASTM A128\)) Tj ET
 0.973 0.980 0.988 rg
-40 420 532 18 re f
+40 410 532 18 re f
 0.855 0.886 0.922 RG 0.5 w
-40 420 532 18 re S
-198 420 m 198 438 l S
+40 410 532 18 re S
+198 410 m 198 428 l S
 0.059 0.090 0.165 rg
-BT /F2 8.5 Tf 46 426 Td (Envolvente A-B-C) Tj ET
-BT /F1 8.5 Tf 206 426 Td (A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm) Tj ET
+BT /F2 8.5 Tf 46 416 Td (Envolvente A-B-C) Tj ET
+BT /F1 8.5 Tf 206 416 Td (A: Boca 600 mm | B: Longitud 900 mm | C: Espesor Muela 125 mm) Tj ET
 0.855 0.886 0.922 RG 0.5 w
-40 381 532 39 re S
-198 381 m 198 420 l S
+40 371 532 39 re S
+198 371 m 198 410 l S
 0.059 0.090 0.165 rg
-BT /F2 8.5 Tf 46 408 Td (Masa de referencia) Tj ET
-BT /F1 8.5 Tf 206 408 Td (1850 kg \(confirmado por medida en cotizacion formal\) \267 Ajuste CSS) Tj ET
-BT /F1 8.5 Tf 206 396.5 Td (\(Closed Side Setting\) verificado con galga paso 0.76 mm para control de) Tj ET
-BT /F1 8.5 Tf 206 385 Td (alimentaci\363n a molienda) Tj ET
+BT /F2 8.5 Tf 46 398 Td (Masa de referencia) Tj ET
+BT /F1 8.5 Tf 206 398 Td (1850 kg \(confirmado por medida en cotizacion formal\) \267 Ajuste CSS) Tj ET
+BT /F1 8.5 Tf 206 386.5 Td (\(Closed Side Setting\) verificado con galga paso 0.76 mm para control de) Tj ET
+BT /F1 8.5 Tf 206 375 Td (alimentaci\363n a molienda) Tj ET
 0.047 0.290 0.431 rg
-BT /F2 10.5 Tf 40 363 Td (2. TRAZABILIDAD, SUMINISTRO Y CUMPLIMIENTO SAT CFDI 4.0) Tj ET
+BT /F2 10.5 Tf 40 353 Td (2. TRAZABILIDAD, SUMINISTRO Y CUMPLIMIENTO SAT CFDI 4.0) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 9 Tf 46 349 Td (\225 SAT ProdServ: 22101500 | Unidad: H87 | TIGIE: 8474.20.99.00) Tj ET
-BT /F1 9 Tf 46 336.5 Td (\225 Facturacion: Compra directa CFDI 4.0 \(MXN/USD\) u Orden de Compra SAP/ERP.) Tj ET
-BT /F1 9 Tf 46 324 Td (\225 Respaldo y entrega: Certificado de colada o calidad de origen por lote cuando aplica) Tj ET
-BT /F1 9 Tf 46 311.5 Td (\(ASTM A532 / Shore A\) y revision fisica contra orden de compra en Almacen Durango.) Tj ET
-BT /F1 9 Tf 46 299 Td (Disponibilidad y plazo de entrega terrestre confirmados en cotizacion formal.) Tj ET
+BT /F1 9 Tf 46 339 Td (\225 SAT ProdServ: 22101500 | Unidad: H87 | TIGIE: 8474.20.99.00) Tj ET
+BT /F1 9 Tf 46 326.5 Td (\225 Facturacion: Compra directa CFDI 4.0 \(MXN/USD\) u Orden de Compra SAP/ERP.) Tj ET
+BT /F1 9 Tf 46 314 Td (\225 Respaldo y entrega: Certificado de colada o calidad de origen por lote cuando aplica) Tj ET
+BT /F1 9 Tf 46 301.5 Td (\(ASTM A532 / Shore A\) y revision fisica contra orden de compra en Almacen Durango.) Tj ET
+BT /F1 9 Tf 46 289 Td (Disponibilidad y plazo de entrega terrestre confirmados en cotizacion formal.) Tj ET
 0.047 0.290 0.431 rg
-BT /F2 10.5 Tf 40 278.5 Td (3. CONFIGURADOR WEB Y COTIZACION DIRECTA) Tj ET
+BT /F2 10.5 Tf 40 268.5 Td (3. CONFIGURADOR WEB Y COTIZACION DIRECTA) Tj ET
 0.059 0.090 0.165 rg
-BT /F1 9 Tf 46 264.5 Td (\225 Ficha interactiva y configurador:) Tj ET
-BT /F1 9 Tf 46 252 Td (https://smatminerals.com/productos/trituradora-quijada-cono-mn18/) Tj ET
-BT /F1 9 Tf 46 239.5 Td (\225 Enviar lista privada OEM / Excel / SAP:) Tj ET
-BT /F1 9 Tf 46 227 Td (https://smatminerals.com/cotizar/?privateList=1#rfq) Tj ET
-BT /F1 9 Tf 46 214.5 Td (\225 WhatsApp Ingenieria: +52 \(618\) 367-0664 | ventas@smatminerals.com) Tj ET
+BT /F1 9 Tf 46 254.5 Td (\225 Ficha interactiva y configurador:) Tj ET
+BT /F1 9 Tf 46 242 Td (https://smatminerals.com/productos/trituradora-quijada-cono-mn18/) Tj ET
+BT /F1 9 Tf 46 229.5 Td (\225 Enviar lista privada OEM / Excel / SAP:) Tj ET
+BT /F1 9 Tf 46 217 Td (https://smatminerals.com/cotizar/?privateList=1#rfq) Tj ET
+BT /F1 9 Tf 46 204.5 Td (\225 WhatsApp Ingenieria: +52 \(618\) 367-0664 | ventas@smatminerals.com) Tj ET
 0.796 0.835 0.882 RG 0.8 w 40 46 m 572 46 l S
 0.278 0.333 0.412 rg
 BT /F1 7.5 Tf 40 31 Td (SMAT Minerals \267 Mariano Salas #114, Durango, Dgo. C.P. 34166 \267 smatminerals.com/productos/trituradora-quijada-cono-mn18/) Tj ET
 endstream
 endobj
 7 0 obj
-<< /Title (Trituradora de Quijada y Muelas en Acero al Manganeso Mn18Cr2) /Author (SMAT Minerals) /Subject (Trituradora primaria de quijada y muelas en acero Mn18Cr2. Verificada dimensionalmente contra plano antes del embarque.) /Producer (SMAT MinimalPdf14 v20.0) >>
+<< /Title (Juego de Muelas, Mantos y C\363ncavos en Acero al Manganeso Mn18Cr2 \(Bajo plano\)) /Author (SMAT Minerals) /Subject (Juego de muelas fijas/m\363viles, mantos y c\363ncavos en acero austen\355tico al manganeso Mn18Cr2 \(ASTM A128\) para trituraci\363n primaria y secundaria. L\355nea bajo plano; masa indicada corresponde al juego de refacciones de desgaste.) /Producer (SMAT MinimalPdf14 v20.0) >>
 endobj
 xref
 0 8
@@ -140,9 +142,9 @@ xref
 0000000251 00000 n 
 0000000348 00000 n 
 0000000450 00000 n 
-0000005441 00000 n 
+0000005632 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-5724
+6057
 %%EOF

@@ -204,7 +204,7 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
     if (sectionRoot) {
       sectionRoot.setAttribute('data-acuse-state', isEmptyRequisition ? 'EMPTY_STATE' : 'OFFLINE_QUEUED');
     }
-    if (emptyCardEl) emptyCardEl.classList.toggle('hidden', !isEmptyRequisition);
+    if (emptyCardEl) emptyCardEl.classList.toggle('hidden', acuseVm.hideEmptyGuide);
     if (printSheetEl) printSheetEl.classList.toggle('hidden', isEmptyRequisition);
     if (actionsEl) actionsEl.classList.toggle('hidden', isEmptyRequisition);
     if (isEmptyRequisition) {
@@ -216,8 +216,10 @@ export function initAcuseSheetController(lang = 'es', _options = {}) {
       if (!tr) return;
       const shouldShow =
         rowId === 'row-field-hydraulics' ||
-        (verifiedPhysics.hasVerifiedHydraulics && !isNonPumpRequisition && (rowId === 'row-field-material-drive' || rowId === 'row-field-clearance-kinematics')) ||
-        (verifiedPhysics.hasVerifiedMetrology && rowId === 'row-field-metrology');
+        (verifiedPhysics.showTechnicalSubRows && (
+          (verifiedPhysics.hasVerifiedHydraulics && !isNonPumpRequisition && (rowId === 'row-field-material-drive' || rowId === 'row-field-clearance-kinematics')) ||
+          (verifiedPhysics.hasVerifiedMetrology && rowId === 'row-field-metrology')
+        ));
       tr.classList.toggle('hidden', !shouldShow);
       if (shouldShow) tr.removeAttribute('hidden');
       else tr.setAttribute('hidden', '');

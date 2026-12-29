@@ -10,6 +10,7 @@ import {
 } from '../tools/media_hygiene_guard.mjs';
 import { isFixedUnitPdpSku } from '../src/scripts/pdpDomainCalculatorLoader.js';
 import { evaluatePdpDomainCalculationAsync } from '../src/scripts/pdpDomainCalculators.js';
+import { resolveMaterialStandardProof, resolveVariantProjection } from '../src/scripts/variantConstraintEngine.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -107,6 +108,21 @@ describe('V16 Fase 1 — Buy Box 2-filas y Contrato de Verdad Fotográfica', () 
 
     const crush = catalog.find((s) => s.id === 'SMAT-CRUSH-JAW-CONE');
     assert.equal(crush.variant_matrix.default_size, 'PE-600x900');
+    assert.ok(crush.title_es.includes('Muelas') && crush.title_es.includes('Bajo plano'));
+    const crushProof = resolveMaterialStandardProof('MN18', 'es');
+    assert.ok(crushProof.includes('ASTM A128') && !crushProof.includes('ASTM A532 / Shore A'));
+    const vasoProof = resolveMaterialStandardProof('INOX304', 'es');
+    assert.ok(vasoProof.includes('AISI 304') && !vasoProof.includes('ASTM A532 / Shore A'));
+
+    const flot = catalog.find((s) => s.id === 'SMAT-FLOT-MECH-18SP');
+    assert.equal(/celdas?\s+tanque/i.test(JSON.stringify(flot)), false, 'H04 Anti-Morita: SMAT-FLOT-MECH-18SP sin Celdas Tanque');
+    const imp = catalog.find((s) => s.id === 'SMAT-PUMP-IMP-AH');
+    const impPu = resolveVariantProjection(imp, '6x4', 'PU', 'es');
+    assert.equal(impPu.photoIsExactMaterial, true);
+    assert.ok(impPu.imageSrc.includes('almacen-impulsor-pu-huacal.webp'));
+    const impA49 = resolveVariantProjection(imp, '6x4', 'A49', 'es');
+    assert.equal(impA49.photoIsExactMaterial, false);
+    assert.ok(impA49.photoOriginNotice.includes('Referencia geométrica'));
 
     const vert = specDoc.sku_galleries['SMAT-PUMP-VERT-SP'];
     assert.equal(vert.slides[0].relPath, 'bOMBA lODOS vERTICAL/bombas vertica.jpg');

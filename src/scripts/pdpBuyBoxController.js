@@ -116,6 +116,10 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
   const massBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-mass-badge]'));
   const nioshBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-niosh-badge]'));
   const originBadge = /** @type {HTMLElement | null} */ (root.querySelector('[data-image-origin]'));
+  const fidelityNote = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-photo-fidelity]'));
+  const standardProofEl = /** @type {HTMLElement | null} */ (root.querySelector('[data-pdp-standard-proof]'));
+  const sizeChips = Array.from(root.querySelectorAll('[data-pdp-size-chip]'));
+  const matChips = Array.from(root.querySelectorAll('[data-pdp-mat-chip]'));
   const constraintNote = /** @type {HTMLElement | null} */ (root.querySelector('[data-variant-constraint-note]'));
 
   // Hidratar query params ?serie=&mat=&qty= al montar desde calculadoras/enlaces directos (D12-V17 / V18)
@@ -223,9 +227,42 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
         el.textContent = proj.metallurgyText;
       });
     }
+    if (standardProofEl && proj.standardProof) {
+      standardProofEl.textContent = proj.standardProof;
+    }
+    sizeChips.forEach((chip) => {
+      const btn = /** @type {HTMLButtonElement} */ (chip);
+      const active = btn.getAttribute('data-pdp-size-chip') === proj.size;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    matChips.forEach((chip) => {
+      const btn = /** @type {HTMLButtonElement} */ (chip);
+      const code = btn.getAttribute('data-pdp-mat-chip') || '';
+      const isBlocked = proj.blockedMaterials.includes(code.toUpperCase());
+      const active = code === mat;
+      btn.disabled = isBlocked;
+      btn.setAttribute('aria-disabled', isBlocked ? 'true' : 'false');
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
     if (originBadge) {
       originBadge.setAttribute('data-image-origin', proj.imageOrigin);
       originBadge.textContent = proj.imageOriginLabel;
+    }
+    if (fidelityNote) {
+      fidelityNote.setAttribute('data-photo-exact', proj.photoIsExactMaterial ? '1' : '0');
+      if (proj.photoOriginNotice) {
+        fidelityNote.textContent = proj.photoOriginNotice;
+        fidelityNote.classList.remove('hidden');
+        fidelityNote.classList.add('is-reference');
+        fidelityNote.hidden = false;
+      } else {
+        fidelityNote.textContent = '';
+        fidelityNote.classList.add('hidden');
+        fidelityNote.classList.remove('is-reference');
+        fidelityNote.hidden = true;
+      }
     }
     if (proj.imageSrc) {
       activateSlideForSrc(proj.imageSrc);
@@ -301,6 +338,27 @@ export function initProductDetailIsland(doc = typeof document !== 'undefined' ? 
     matSelect.dataset.slugBound = '1';
     matSelect.addEventListener('change', syncControls);
   }
+  sizeChips.forEach((chip) => {
+    const btn = /** @type {HTMLButtonElement} */ (chip);
+    if (btn.dataset.chipBound === '1') return;
+    btn.dataset.chipBound = '1';
+    btn.addEventListener('click', () => {
+      const nextSize = btn.getAttribute('data-pdp-size-chip') || '';
+      if (sizeSelect && nextSize) sizeSelect.value = nextSize;
+      syncControls();
+    });
+  });
+  matChips.forEach((chip) => {
+    const btn = /** @type {HTMLButtonElement} */ (chip);
+    if (btn.dataset.chipBound === '1') return;
+    btn.dataset.chipBound = '1';
+    btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const nextMat = btn.getAttribute('data-pdp-mat-chip') || '';
+      if (matSelect && nextMat) matSelect.value = nextMat;
+      syncControls();
+    });
+  });
   syncControls();
 
   if (qtyInput && qtyInput.dataset.slugBound !== '1') {

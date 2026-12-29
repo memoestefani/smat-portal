@@ -10,6 +10,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const ALLOY_SUFFIX_REGEX = /(A05|A12|A49|A51|R55|R24|R26|R33|C21|C26|U01|S01|SIC|PU|CR27|HVOF|Q)$/i;
 
@@ -159,6 +160,21 @@ function main() {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, serialized, 'utf8');
   console.log(`[build_oem_hash_index] OK clean=${cleanRecords} dropped=${droppedDirty} hashes=${outPayload.count} bytes=${Buffer.byteLength(serialized)} -> public/data/oem_hash_lookup.json`);
+
+  // Stamp deterministic build hash into public/sw.js (H09: zero stale static cache)
+  const swPath = path.join(SITE_ROOT, 'public', 'sw.js');
+  if (fs.existsSync(swPath)) {
+    const catalogRaw = fs.existsSync(path.join(SITE_ROOT, 'data', 'quick_checkout_Catalog.json'))
+      ? fs.readFileSync(path.join(SITE_ROOT, 'data', 'quick_checkout_Catalog.json'), 'utf8')
+      : '';
+    const buildHash = crypto.createHash('sha256').update(serialized).update(catalogRaw).digest('hex').slice(0, 8);
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const stamped = swSrc.replace(/const CACHE_NAME = 'smat-pwa-[^']+';/, `const CACHE_NAME = 'smat-pwa-${buildHash}';`);
+    if (stamped !== swSrc) {
+      fs.writeFileSync(swPath, stamped, 'utf8');
+      console.log(`[build_oem_hash_index] Stamped SW CACHE_NAME = smat-pwa-${buildHash}`);
+    }
+  }
 }
 
 main();

@@ -15,8 +15,8 @@ max_functions_per_file = 35
 max_cognitive_complexity = 25
 
 [surface]
-dom = "src/pages/index.astro"
-client = "src/scripts/requisitionCartCore.js"
+dom = "src/components/islands/HomeLandingIsland.astro"
+client = "src/scripts/quickProductsCatalog.js"
 css = "src/styles/global.css"
 entry_points = [
     "src/pages/index.astro",

@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 4681 >>
+<< /Length 4745 >>
 stream
 0.059 0.090 0.165 rg
 0 726 612 66 re f
@@ -43,17 +43,18 @@ BT /F1 8.5 Tf 40 742 Td (FICHA TECNICA DE INGENIERIA \267 FAMILIA SMAT-FLOT-MECH
 BT /F2 7.5 Tf 410 694 Td (ESQUEMA DE REFERENCIA) Tj ET
 BT /F1 7.5 Tf 410 572 Td (Referencia A-B-C \267 SMAT-FLOT-MECH-18SP) Tj ET
 0.059 0.090 0.165 rg
-BT /F2 12.5 Tf 40 696 Td (Mecanismo de Flotaci\363n \(#18 SP, #24, #30\) y) Tj ET
-BT /F2 12.5 Tf 40 680 Td (Celdas Tanque 6\3276 / 9\3279 ft) Tj ET
+BT /F2 12.5 Tf 40 696 Td (Mecanismo Suspendido de Flotaci\363n \(#18 SP,) Tj ET
+BT /F2 12.5 Tf 40 680 Td (#24, #30\) y Kit Rotor-Estator) Tj ET
 0.200 0.255 0.333 rg
-BT /F1 9.5 Tf 40 664 Td (Mecanismo suspendido y kit rotor-estator en poliuretano para) Tj ET
-BT /F1 9.5 Tf 40 651 Td (celdas #18 SP, #24 y #30. Encaja sin obra civil.) Tj ET
+BT /F1 9.5 Tf 40 664 Td (Mecanismo suspendido, \341rbol motriz y kit rotor-estator en) Tj ET
+BT /F1 9.5 Tf 40 651 Td (poliuretano o hule para equipos de flotaci\363n #18 SP, #24 y) Tj ET
+BT /F1 9.5 Tf 40 638 Td (#30. Se atornilla sobre el tanque existente sin obra civil.) Tj ET
 0.945 0.961 0.976 rg
-40 616 348 22 re f
+40 603 348 22 re f
 0.796 0.835 0.882 RG 0.7 w
-40 616 348 22 re S
+40 603 348 22 re S
 0.047 0.290 0.431 rg
-BT /F2 8.5 Tf 48 623 Td (A: \330 Brida Eje 114.3 mm | B: \330 Rotor 610.0 mm | C: Altura 420.0 mm) Tj ET
+BT /F2 8.5 Tf 48 610 Td (A: \330 Brida Eje 114.3 mm | B: \330 Rotor 610.0 mm | C: Altura 420.0 mm) Tj ET
 0.796 0.835 0.882 RG 0.8 w 40 550 m 572 550 l S
 0.047 0.290 0.431 rg
 BT /F2 10.5 Tf 40 532 Td (1. ESPECIFICACION TECNICA Y DIMENSIONAL) Tj ET
@@ -64,13 +65,13 @@ BT /F2 10.5 Tf 40 532 Td (1. ESPECIFICACION TECNICA Y DIMENSIONAL) Tj ET
 198 502 m 198 520 l S
 0.059 0.090 0.165 rg
 BT /F2 8.5 Tf 46 508 Td (Aplicacion en circuito) Tj ET
-BT /F1 8.5 Tf 206 508 Td (Modelos #18 SP, #24, #30 y Celdas Tanque 6\3276 / 9\3279 ft) Tj ET
+BT /F1 8.5 Tf 206 508 Td (Modelos #18 SP, #24 y #30 \267 Solo mecanismo y difusor \(sin tanque\)) Tj ET
 0.855 0.886 0.922 RG 0.5 w
 40 484 532 18 re S
 198 484 m 198 502 l S
 0.059 0.090 0.165 rg
 BT /F2 8.5 Tf 46 490 Td (Medidas / Series) Tj ET
-BT /F1 8.5 Tf 206 490 Td (#18 SP, #24, #30, Celda Tanque 6\3276 ft, Celda Tanque 9\3279 ft) Tj ET
+BT /F1 8.5 Tf 206 490 Td (#18 SP, #24, #30) Tj ET
 0.973 0.980 0.988 rg
 40 466 532 18 re f
 0.855 0.886 0.922 RG 0.5 w
@@ -124,7 +125,7 @@ BT /F1 7.5 Tf 40 31 Td (SMAT Minerals \267 Mariano Salas #114, Durango, Dgo. C.P
 endstream
 endobj
 7 0 obj
-<< /Title (Mecanismo de Flotaci\363n \(#18 SP, #24, #30\) y Celdas Tanque 6\3276 / 9\3279 ft) /Author (SMAT Minerals) /Subject (Mecanismo suspendido y kit rotor-estator en poliuretano para celdas #18 SP, #24 y #30. Encaja sin obra civil.) /Producer (SMAT MinimalPdf14 v20.0) >>
+<< /Title (Mecanismo Suspendido de Flotaci\363n \(#18 SP, #24, #30\) y Kit Rotor-Estator) /Author (SMAT Minerals) /Subject (Mecanismo suspendido, \341rbol motriz y kit rotor-estator en poliuretano o hule para equipos de flotaci\363n #18 SP, #24 y #30. Se atornilla sobre el tanque existente sin obra civil.) /Producer (SMAT MinimalPdf14 v20.0) >>
 endobj
 xref
 0 8
@@ -135,9 +136,9 @@ xref
 0000000251 00000 n 
 0000000348 00000 n 
 0000000450 00000 n 
-0000005182 00000 n 
+0000005246 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-5475
+5608
 %%EOF

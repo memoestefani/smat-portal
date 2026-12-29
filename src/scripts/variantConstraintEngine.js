@@ -351,6 +351,92 @@ export function formatImageOriginLabel(imageOrigin = 'durango_real', lang = 'es'
   return lang === 'en' ? entry.en : entry.es;
 }
 
+const MATERIAL_STANDARD_PROOFS = Object.freeze({
+  A05: {
+    es: 'Trazabilidad de lote y dureza ASTM A532 Clase III Tipo A (Alto Cromo 27%, ≥650 HB)',
+    en: 'Batch traceability & ASTM A532 Class III Type A hardness (27% High Chrome, ≥650 HB)',
+  },
+  A49: {
+    es: 'Trazabilidad de lote y composición ASTM A532 / aleación inoxidable para pH ácido',
+    en: 'Batch traceability & acid-service ASTM A532 / stainless alloy chemistry',
+  },
+  R55: {
+    es: 'Trazabilidad de lote y dureza Shore A (hule natural antiabrasivo 55 Shore A)',
+    en: 'Batch traceability & Shore A hardness (55 Shore A anti-abrasion natural rubber)',
+  },
+  PU: {
+    es: 'Trazabilidad de lote y dureza Shore A (poliuretano colado de alta resiliencia)',
+    en: 'Batch traceability & Shore A hardness (high-resilience cast polyurethane)',
+  },
+  SiC: {
+    es: 'Trazabilidad de lote y dureza Vickers (carburo de silicio sinterizado ≥2200 HV)',
+    en: 'Batch traceability & Vickers hardness (sintered silicon carbide ≥2200 HV)',
+  },
+  C21: {
+    es: 'Trazabilidad de lote en acero inoxidable AISI 420 templado (recubrimiento cerámico opcional)',
+    en: 'Batch traceability for hardened AISI 420 stainless steel (optional ceramic coating)',
+  },
+  INOX304: {
+    es: 'Trazabilidad de lote en acero inoxidable AISI 304',
+    en: 'Batch traceability for AISI 304 stainless steel',
+  },
+  INOX316: {
+    es: 'Trazabilidad de lote en acero inoxidable AISI 316 / norma ASTM E11',
+    en: 'Batch traceability for AISI 316 stainless steel / ASTM E11 compliance',
+  },
+  INOX316L: {
+    es: 'Trazabilidad de lote en acero inoxidable AISI 316L certificado',
+    en: 'Batch traceability for certified AISI 316L stainless steel',
+  },
+  BRONCE_BRONCE: {
+    es: 'Certificación granulométrica ASTM E11 / ISO 3310 (marco y malla bronce)',
+    en: 'ASTM E11 / ISO 3310 particle sizing compliance (brass frame & mesh)',
+  },
+  BRONCE_INOX: {
+    es: 'Certificación granulométrica ASTM E11 / ISO 3310 (marco bronce, malla AISI 316)',
+    en: 'ASTM E11 / ISO 3310 particle sizing compliance (brass frame, AISI 316 mesh)',
+  },
+  BRONCE: {
+    es: 'Certificación granulométrica ASTM E11 / ISO 3310 (marco bronce)',
+    en: 'ASTM E11 / ISO 3310 particle sizing compliance (brass frame)',
+  },
+  MN18: {
+    es: 'Trazabilidad de lote y química ASTM A128 (acero austenítico Mn18Cr2 endurecible por impacto)',
+    en: 'Batch traceability & ASTM A128 chemistry (work-hardening Mn18Cr2 manganese steel)',
+  },
+  CRMO: {
+    es: 'Trazabilidad de lote en acero aleado Cr-Mo (320–380 HB resistente al impacto)',
+    en: 'Batch traceability for Cr-Mo alloy steel (320–380 HB impact-resistant)',
+  },
+  PP: {
+    es: 'Trazabilidad de lote en polipropileno virgen prensado (servicio 16 bar)',
+    en: 'Batch traceability for virgin pressed polypropylene (16 bar service)',
+  },
+  SAE4140: {
+    es: 'Trazabilidad de lote en eje SAE 4140 y carcasa de hierro dúctil',
+    en: 'Batch traceability for SAE 4140 alloy shaft & ductile iron housing',
+  },
+  ACERO_PINTADO: {
+    es: 'Trazabilidad de lote en acero estructural con recubrimiento anticorrosivo (prueba 100 psi)',
+    en: 'Batch traceability for coated structural steel (100 psi rated)',
+  },
+});
+
+/**
+ * Resuelve la norma técnica/metalúrgica verídica aplicable al material activo (`H01`).
+ * @param {string} [materialCode='']
+ * @param {LocaleCode} [lang='es']
+ * @returns {string}
+ */
+export function resolveMaterialStandardProof(materialCode = '', lang = 'es') {
+  const raw = String(materialCode || '').trim();
+  const entry = MATERIAL_STANDARD_PROOFS[raw] || MATERIAL_STANDARD_PROOFS[raw.toUpperCase()];
+  if (entry) return lang === 'en' ? entry.en : entry.es;
+  return lang === 'en'
+    ? 'Batch traceability and dimensional verification against order spec'
+    : 'Trazabilidad de lote y verificación dimensional contra especificación del pedido';
+}
+
 /**
  * Proyección atómica pura `(SKU × Talla × Material)` para Buy Box y hojas técnicas (`D03-V17`, `D05-V18`).
  * Cero dependencias DOM, LCOM4 = 1.
@@ -397,6 +483,7 @@ export function resolveVariantProjection(sku, size = '', material = '', lang = '
         ? exactMap
         : true;
   const matLabelHuman = isEn ? resolved.materialDescriptor.chipEn : resolved.materialDescriptor.chipEs;
+  const standardProof = resolveMaterialStandardProof(resolved.materialId, lang);
   const photoOriginNotice = !photoIsExactMaterial
     ? (isEn
         ? `Geometric reference (selected unit is supplied in ${matLabelHuman})`
@@ -412,6 +499,7 @@ export function resolveVariantProjection(sku, size = '', material = '', lang = '
     abcDims,
     toleranceStd,
     metallurgyText,
+    standardProof,
     imageOrigin,
     humanVerifiedBy,
     imageOriginLabel: formatImageOriginLabel(imageOrigin, lang, humanVerifiedBy),

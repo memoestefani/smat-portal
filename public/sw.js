@@ -1,7 +1,7 @@
 // SMAT Minerals - Sovereign Offline-First Service Worker (D10-MA99 / GOLD-180)
 // Minimal Shell precacheado (4 activos núcleo), Network-First para HTML, Strict NetworkOnly en /api/, SWR bajo demanda.
 
-const CACHE_NAME = 'smat-pwa-v30';
+const CACHE_NAME = 'smat-pwa-ca2c40c4';
 
 const PRECACHE_SHELL = [
   '/',
@@ -78,21 +78,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate bajo demanda para activos estáticos (/_astro/*, fuentes, imágenes)
+  // Network-First con respaldo offline para activos estáticos (cero caché fósil)
   event.respondWith(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.match(cacheKey).then((cachedResponse) => {
-        const networkFetch = fetch(event.request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              cache.put(cacheKey, networkResponse.clone());
-            }
-            return networkResponse;
-          })
-          .catch(() => cachedResponse);
-        return cachedResponse || networkFetch;
-      })
-    )
+    (async () => {
+      try {
+        const networkResponse = await fetch(event.request);
+        if (networkResponse && networkResponse.status === 200) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(cacheKey, networkResponse.clone());
+        }
+        return networkResponse;
+      } catch {
+        const cachedResponse = await caches.match(cacheKey);
+        return cachedResponse || Response.error();
+      }
+    })()
   );
 });
 
