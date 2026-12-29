@@ -171,6 +171,24 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .smat-sf-badge--hay {
+    background: #ecfdf5;
+    border: 1px solid #059669;
+    color: #064e3b;
+  }
+
+  .smat-sf-badge--pide {
+    background: #eff6ff;
+    border: 1px solid #0284c7;
+    color: #0c4a6e;
+  }
+
+  .smat-sf-badge--fabrica {
+    background: #fffbeb;
+    border: 1px solid #b45309;
+    color: #7c2d12;
+  }
+
   .smat-sf-badge--proyecto {
     background: #f1f5f9;
     border: 1px solid #475569;

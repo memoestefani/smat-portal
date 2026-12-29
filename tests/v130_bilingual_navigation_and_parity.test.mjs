@@ -104,6 +104,10 @@ test('SLICE-I18N-03: Header 1-toque siempre visible, fix movil href={alternatePa
   assert.ok(mobilePanelMatch[1].includes('overflow-y: auto'), '.header-mobile-panel debe permitir scroll vertical');
   assert.equal(globalCss.includes('.header-rfq-btn'), false, 'Debris .header-rfq-btn debe estar podado de global.css');
   assert.ok(globalCss.includes('@media (min-width: 961px) and (max-width: 1180px)'), 'Debe existir holgura responsive para laptops 961-1180px (1092px)');
+  for (const sz of ['28', '32', '36', '44']) {
+    assert.ok(globalCss.includes(`.smat-logo-wrap--${sz}`), `global.css debe conservar .smat-logo-wrap--${sz} (LogoSmat dinámico)`);
+    assert.ok(globalCss.includes(`.smat-logo-img--${sz}`), `global.css debe conservar .smat-logo-img--${sz} (LogoSmat dinámico)`);
+  }
 });
 
 test('SLICE-MA99-A12: SW versionado por hash Minimal Shell (4 activos), NetworkOnly /api, 301 defensivos /en/<slug_es>/ y 404.astro', () => {
