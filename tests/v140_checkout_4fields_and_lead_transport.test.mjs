@@ -24,7 +24,7 @@ import {
 } from '../src/scripts/quoteWizardController.js';
 import {
   processRfqEdgeRelay,
-} from '../src/scripts/rfqEdgeRelayCore.js';
+} from '../src/server/rfqEdgeRelayCore.js';
 import {
   signLeadPayloadHmacSha256,
   validateRfqSubmissionBody,

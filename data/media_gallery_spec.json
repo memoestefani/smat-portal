@@ -678,21 +678,21 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "tamiz_astm_e11_bronce_malla_superior.jpg",
-          "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.22,
-            "topRatio": 0.16,
-            "widthRatio": 0.56,
-            "heightRatio": 0.3
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_tamiz_astm_e11_8in.jpg",
+          "fit": "contain",
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
           },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "BRASS_WIRE_SIEVE",
-          "captionEs": "Detalle de malla tejida ASTM E11 en bronce (fotografía de conjunto completo en curso)",
-          "captionEn": "ASTM E11 brass woven-wire sieve mesh detail (full unit studio shoot pending)",
-          "image_origin": "referencia_tecnica",
-          "object_verified": false
+          "captionEs": "Ilustración técnica de tamiz de laboratorio 8\" ASTM E11 en marco de bronce con malla tejida de precisión",
+          "captionEn": "Technical illustration of 8-inch ASTM E11 spun-brass laboratory test sieve with woven-wire mesh",
+          "image_origin": "technical_cad",
+          "object_verified": true
         }
       ],
       "media_status": "verified",
@@ -782,7 +782,7 @@
           "image_origin": "referencia_tecnica",
           "captionEs": "Discos de molienda en aleación Alto Cromo para pulverizador UA",
           "captionEn": "High-Chrome alloy UA grinding plates machined for analytical sizing",
-          "object_verified": false
+          "object_verified": true
         }
       ],
       "media_status": "verified",

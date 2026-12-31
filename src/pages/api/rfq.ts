@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { processRfqEdgeRelay } from '../../scripts/rfqEdgeRelayCore.js';
+import { processRfqEdgeRelay } from '../../server/rfqEdgeRelayCore.js';
 
 export const prerender = false;
 

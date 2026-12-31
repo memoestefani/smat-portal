@@ -9,11 +9,11 @@
 import {
   signLeadPayloadHmacSha256,
   validateRfqSubmissionBody,
-} from '../server/rfqEdgeHelpers.js';
+} from './rfqEdgeHelpers.js';
 import {
   ALLOWED_FUNNEL_EVENTS,
   sanitizeTelemetryEventPayload,
-} from './telemetryEventContract.js';
+} from '../scripts/telemetryEventContract.js';
 
 export { ALLOWED_FUNNEL_EVENTS };
 

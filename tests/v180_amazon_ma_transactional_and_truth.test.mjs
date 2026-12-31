@@ -48,7 +48,7 @@ describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Ca
 
     const catalogRaw = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
     const techCadSkus = catalogRaw.filter((s) => s.image_origin === 'technical_cad');
-    assert.equal(techCadSkus.length, 6, 'Exactamente 6 SKUs deben usar ilustración técnica honesta');
+    assert.equal(techCadSkus.length, 7, 'Exactamente 7 SKUs deben usar ilustración técnica honesta');
 
     const flotSubset = getVerticalCatalogSubset('flotacion');
     assert.ok(flotSubset.some((s) => s.id === 'SMAT-FLOT-MECH-18SP'));

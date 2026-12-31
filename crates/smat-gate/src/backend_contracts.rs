@@ -4,7 +4,7 @@ use std::path::Path;
 /// Invariante 15 ([ARB-SMAT-98]): Contratos end-to-end de ingesta (/api/rfq <-> Code.gs),
 /// allowlist de telemetria, codec compartible lossless (?rfq_v4=) y cero selectores DOM fantasma.
 pub fn verify_backend_and_dom_contracts(site_root: &Path) -> Result<(), String> {
-    let relay_js = fs::read_to_string(site_root.join("src/scripts/rfqEdgeRelayCore.js"))
+    let relay_js = fs::read_to_string(site_root.join("src/server/rfqEdgeRelayCore.js"))
         .map_err(|e| format!("Error leyendo rfqEdgeRelayCore.js: {}", e))?;
     let attr_js = fs::read_to_string(site_root.join("src/scripts/zeroCookieAttribution.js"))
         .map_err(|e| format!("Error leyendo zeroCookieAttribution.js: {}", e))?;

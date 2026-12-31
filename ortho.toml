@@ -15,8 +15,8 @@ max_functions_per_file = 35
 max_cognitive_complexity = 25
 
 [surface]
+topology = "astro-static"
 dom = "src/components/islands/HomeLandingIsland.astro"
-client = "src/scripts/quickProductsCatalog.js"
 css = "src/styles/global.css"
 entry_points = [
     "src/pages/index.astro",
@@ -60,7 +60,7 @@ entry_points = [
     "src/components/BuyBoxTradeInPanel.astro",
     "src/components/VerticalDepartmentShell.astro",
     "src/pages/api/rfq.ts",
-    "src/scripts/rfqEdgeRelayCore.js",
+    "src/server/rfqEdgeRelayCore.js",
     "src/server/rfqEdgeHelpers.js",
     "src/scripts/commercialLineContract.js",
     "src/scripts/telemetryEventContract.js",

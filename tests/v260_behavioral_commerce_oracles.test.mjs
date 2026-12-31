@@ -149,7 +149,7 @@ describe('V26.0 Oráculos Conductuales Invariantes (SMAT RC-0..RC-7)', () => {
 
   it('Oráculo 5 (Telemetría Zero-Cookie Cerrada en /api/rfq)', () => {
     const telemetryContract = readSiteFile('src/scripts/telemetryEventContract.js');
-    const relay = readSiteFile('src/scripts/rfqEdgeRelayCore.js');
+    const relay = readSiteFile('src/server/rfqEdgeRelayCore.js');
     assert.ok(relay.includes('telemetryEventContract.js'), 'rfqEdgeRelayCore debe importar allowlist SSOT de telemetryEventContract.js');
     for (const evt of ['commerce_surface_view', 'pdp_add', 'list_attach', 'rfq_submit_ok', 'whatsapp_click', 'unmatched_oem_query']) {
       assert.ok(telemetryContract.includes(`'${evt}'`), `telemetryEventContract debe aceptar evento cerrado '${evt}'`);

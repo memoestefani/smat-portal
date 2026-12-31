@@ -2546,8 +2546,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/tamices-certificados-astm-e11.webp",
-        "caption_es": "Detalle de malla tejida ASTM E11 en bronce (fotografía de conjunto completo en curso)",
-        "caption_en": "ASTM E11 brass woven-wire sieve mesh detail (full unit studio shoot pending)"
+        "caption_es": "Ilustración técnica de tamiz de laboratorio 8\" ASTM E11 en marco de bronce con malla tejida de precisión",
+        "caption_en": "Technical illustration of 8-inch ASTM E11 spun-brass laboratory test sieve with woven-wire mesh"
       }
     ],
     "short_title_es": "Tamiz ASTM E11 (8\" y 12\" · Bronce / Inox 316)",
@@ -2610,7 +2610,7 @@
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "referencia_tecnica",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "supply_class": "lab_instrument"
   },
