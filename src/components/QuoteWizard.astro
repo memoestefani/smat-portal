@@ -7,11 +7,13 @@ import { MINING_GROUPS_CATALOG, MINING_UNITS_COUNT } from '../scripts/wizardCata
 import { SMAT_WORKBENCH_EVENT } from '../scripts/ephemeralTelemetryStore.js';
 import { deriveCheckoutViewState } from '../scripts/quoteWizardController.js';
 import { SMAT_CART_LABELS } from '../scripts/i18nDomainLabels.js';
+import { getCatalogVisibilityCounts } from '../scripts/quickProductsCatalog.js';
 
 interface Props { lang?: 'es' | 'en'; defaultRole?: string; defaultType?: 'capex' | 'opex'; }
 
 const { lang = 'es', defaultRole = '', defaultType = 'opex' } = Astro.props;
 const isEs = lang === 'es';
+const wizardCatalogCounts = getCatalogVisibilityCounts();
 const leadEndpointUrl = import.meta.env.PUBLIC_LEAD_INTAKE_URL || '/api/rfq';
 const ssrCheckoutView = deriveCheckoutViewState({ items: [], privatePartList: [] });
 const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
@@ -37,14 +39,14 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
   <section class="workbench-header">
     <div class="workbench-header-copy">
       <div class="badge-row">
-        <span class="badge badge-copper"><span class="live-dot"></span>{isEs ? 'INGENIERÍA Y COTIZACIÓN DIRECTA · DURANGO' : 'DIRECT ENGINEERING QUOTE · DURANGO'}</span>
-        <span class="badge badge-emerald">{isEs ? 'ATENCIÓN EN ALMACÉN: LUN-VIE 08:00 A 18:00 CST' : 'WAREHOUSE DESK: MON-FRI 08:00 TO 18:00 CST'}</span>
+        <span class="badge badge-copper"><span class="live-dot"></span>{isEs ? 'INGENIERÍA Y COTIZACIÓN DIRECTA · DURANGO' : 'DIRECT QUOTE · DURANGO'}</span>
+        <span class="badge badge-emerald">{isEs ? 'ATENCIÓN EN ALMACÉN: LUNES A VIERNES 08:00 A 18:00 CST' : 'DESK HOURS: MONDAY TO FRIDAY 08:00 TO 18:00 CST'}</span>
       </div>
-      <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'B2B Equipment & Spares Requisition'}</h1>
+      <h1 class="workbench-title">{isEs ? 'Requisición B2B de Equipos y Refacciones' : 'Quote Your Plant Parts'}</h1>
       <p class="workbench-subtitle">
         {isEs
           ? 'Revisa tus partidas y llena 4 datos. Envía tu cotización directa a Durango.'
-          : 'Review your line items and enter 4 contact fields. Send your direct quote to Durango.'}
+          : 'Check your list and fill 4 short fields. Send your quote straight to our team in Durango.'}
       </p>
     </div>
   </section>
@@ -52,24 +54,24 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
   <div class="workbench-split" data-wb-has-items={ssrCheckoutView.hasAny ? '1' : '0'} data-checkout-mode={ssrCheckoutView.mode} data-checkout-lane={ssrCheckoutView.selectedLane}>
     <div class="workbench-controls-panel console-bay">
       <div class="console-bay-banner">
-        <span>{isEs ? 'COTIZACIÓN B2B DIRECTA • DURANGO' : 'DIRECT B2B CHECKOUT • DURANGO'}</span>
+        <span>{isEs ? 'COTIZACIÓN B2B DIRECTA • DURANGO' : 'DIRECT QUOTE • DURANGO'}</span>
       </div>
 
       <div id="offline-network-pill" class="offline-network-pill hidden" role="status">
         <span class="offline-dot"></span>
-        <span>{isEs ? 'MODO SIN CONEXIÓN • REQUISICIÓN GUARDADA EN MEMORIA LOCAL' : 'OFFLINE MODE • REQUISITION SAVED LOCALLY'}</span>
+        <span>{isEs ? 'MODO SIN CONEXIÓN • REQUISICIÓN GUARDADA EN MEMORIA LOCAL' : 'OFFLINE • SAVED ON THIS DEVICE'}</span>
       </div>
 
       <div class="qw-one-screen-grid">
       <section class="control-card qw-col-items" id="stage-diagnostic" data-testid="stage-diagnostic" data-stage="stage-diagnostic" data-wb-step-panel="1">
         <div class="control-card-header">
           <span class="step-num">01</span>
-          <h2>{isEs ? SMAT_CART_LABELS.es.emptyTitle : SMAT_CART_LABELS.en.emptyTitle}</h2>
+          <h2>{isEs ? SMAT_CART_LABELS.es.emptyTitle : 'Your Parts List'}</h2>
         </div>
 
-        <div class="qw-mode-tablist" role="tablist" aria-label={isEs ? 'Modo de captura de partidas' : 'Line item capture mode'}>
+        <div class="qw-mode-tablist" role="tablist" aria-label={isEs ? 'Modo de captura de partidas' : 'List input mode'}>
           <a href={isEs ? '/cotizar/?mode=items#rfq' : '/en/quote/?mode=items#rfq'} id="qw-tab-items" role="tab" aria-selected="true" aria-controls="qw-cart-items-host" class="qw-mode-tab is-active" data-qw-mode="items">
-            {isEs ? 'Partidas del Catálogo' : 'Catalog Line Items'}
+            {isEs ? 'Partidas del Catálogo' : 'From Catalog'}
           </a>
           <a href={isEs ? '/cotizar/?mode=lista#rfq' : '/en/quote/?mode=list#rfq'} id="qw-tab-lista" role="tab" aria-selected="false" aria-controls="qw-private-parts-wrap" class="qw-mode-tab" data-qw-mode="lista">
             {SMAT_CART_LABELS[isEs ? 'es' : 'en'].pasteExcelLabel}
@@ -92,10 +94,10 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
 
         <div id="qw-empty-state-card" class="qw-empty-state-card">
           <span class="qw-empty-state-hint">
-            {isEs ? '¿Prefieres ver fotos y medidas?' : 'Prefer browsing photos and dimensions?'}
+            {isEs ? '¿Prefieres ver fotos y medidas?' : 'Want to see photos and sizes first?'}
           </span>
           <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
-            {isEs ? 'Explorar catálogo (23 familias) →' : 'Browse catalog (23 families) →'}
+            {isEs ? `Explorar catálogo (${wizardCatalogCounts.totalCount} familias) →` : `View catalog (${wizardCatalogCounts.totalCount} items) →`}
           </a>
         </div>
 
@@ -111,16 +113,16 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
       <section class="control-card" id="stage-specs-contact" data-stage="stage-specs-contact" data-wb-step-panel="2">
         <div class="control-card-header">
           <span class="step-num">02</span>
-          <h2>{isEs ? 'Unidad Minera y Solicitante' : 'Mining Site & Requester'}</h2>
+          <h2>{isEs ? 'Unidad Minera y Solicitante' : 'Site & Contact'}</h2>
         </div>
 
         <div class="form-row smat-mt-sm" id="qw-required-contact-fields">
-          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante:' : 'Requester Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required autocomplete="name" placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. J. Smith'} /></div>
-          <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Corporate Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'procurement@miningco.com'} /></div>
+          <div class="form-group col-half"><label for="wb-name"><strong>{isEs ? 'Nombre del Solicitante:' : 'Your Name:'} *</strong></label><input type="text" id="wb-name" name="contact_name" class="wb-input" required autocomplete="name" placeholder={isEs ? 'Ej. Ing. J. Pérez' : 'e.g. J. Smith'} /></div>
+          <div class="form-group col-half"><label for="wb-email"><strong>{isEs ? 'Correo Corporativo:' : 'Work Email:'} *</strong></label><input type="email" id="wb-email" name="email_address" class="wb-input" required autocomplete="email" placeholder={isEs ? 'compras@unidadminera.com' : 'buyer@mine.com'} /></div>
         </div>
         <div class="form-row smat-mt-sm">
           <div class="form-group col-half">
-            <label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Company:'} *</strong></label>
+            <label for="wb-company"><strong>{isEs ? 'Mina o Empresa:' : 'Mine or Firm:'} *</strong></label>
             <input
               type="text"
               id="wb-company"
@@ -147,18 +149,18 @@ const ALL_MINING_UNITS = MINING_GROUPS_CATALOG.flatMap((grp) =>
         <div id="qw-mining-unit-confirm-wrap" class="qw-mining-suggest-pill hidden" hidden>
           <span id="qw-mining-unit-confirm-label" class="qw-mining-suggest-text"></span>
           <button type="button" id="qw-mining-unit-confirm-btn" class="btn btn-outline smat-tap-btn qw-mining-suggest-btn">
-            {isEs ? 'Aplicar distrito y altitud ✓' : 'Apply district & altitude ✓'}
+            {isEs ? <>Aplicar distrito y altitud <span aria-hidden="true">✓</span></> : <>Use site height <span aria-hidden="true">✓</span></>}
           </button>
         </div>
 
         <details class="wb-progressive-drawer smat-mt-sm" id="qw-advanced-erp-drawer">
           <summary class="wb-progressive-summary">
-            <span>{isEs ? 'Opcional: Modalidad (CFDI/SAP/EXW), grupo minero, entrega y ERP ▾' : 'Optional: Procurement Method (CFDI/SAP/EXW), mining group, delivery & ERP ▾'}</span>
+            <span>{isEs ? 'Opcional: Modalidad (CFDI/SAP/EXW), grupo minero, entrega y ERP ▾' : 'More options: Pay method, site and shipping ▾'}</span>
           </summary>
           <div class="form-group smat-mt-sm">
-            <label for="qw-lane-select"><strong>{isEs ? 'Modalidad de compra:' : 'Procurement Method:'}</strong></label>
-            <select id="qw-lane-select" class="wb-select qw-lane-select" aria-label={isEs ? 'Modalidad de compra' : 'Procurement lane'}>
-              <option value="CAJA_CHICA_CFDI40" selected={isEs}>{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Purchase (CFDI 4.0)'}</option>
+            <label for="qw-lane-select"><strong>{isEs ? 'Modalidad de pedido:' : 'Order Type:'}</strong></label>
+            <select id="qw-lane-select" class="wb-select qw-lane-select" aria-label={isEs ? 'Modalidad de pedido' : 'Order type'}>
+              <option value="CAJA_CHICA_CFDI40" selected={isEs}>{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Order (CFDI 4.0)'}</option>
               <option value="OC_SAP">{isEs ? 'Orden de Compra SAP' : 'SAP Purchase Order'}</option>
               <option value="EXPORT_USD" selected={!isEs}>{isEs ? 'Exportación EXW (USD)' : 'EXW Export (USD Wire)'}</option>
             </select>

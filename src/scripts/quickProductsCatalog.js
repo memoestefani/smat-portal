@@ -297,7 +297,6 @@ export function getQuickProductsCatalog() {
       compat_short_es: sku.compat_short_es || '',
       compat_short_en: sku.compat_short_en || '',
       atomic_codes: [],
-      linked_atomic_codes: [],
       gallery_webp: Array.isArray(sku.gallery_webp) && sku.gallery_webp.length > 0
         ? sku.gallery_webp
         : [{ slot: 'primary', src: sku.photo_webp || `/images/productos/${sku.slug_es}.webp`, caption_es: sku.title_es, caption_en: sku.title_en }],
@@ -448,12 +447,30 @@ export function mapSkuToAreaBucket(sku) {
 }
 
 /**
- * Fuente única SSOT para contadores de vitrina pública (23/23 familias visibles, D06-V18).
+ * Verdad fotográfica de vitrina: solo SKUs públicos con fotografía real verificada
+ * entran al grid fotográfico principal (`#catalog-open-sku-grid`).
+ * @param {any} sku
+ * @returns {boolean}
+ */
+export function isCatalogPublicPhotoVerified(sku) {
+  return sku?.catalog_visibility === 'public' && sku?.media_status === 'verified';
+}
+
+/**
+ * Fuente única SSOT para contadores de vitrina (`17` con foto verificada + `6` bajo cotización textual = `23`).
  */
 export function getCatalogVisibilityCounts() {
   const allSkus = getQuickProductsCatalog();
-  const publicSkus = allSkus;
+  const publicSkus = allSkus.filter(isCatalogPublicPhotoVerified);
+  const rfqOnlySkus = allSkus.filter((s) => !isCatalogPublicPhotoVerified(s));
   const byBucket = {
+    bombeo: 0,
+    clasificacion: 0,
+    flotacion: 0,
+    filtracion: 0,
+    control: 0,
+  };
+  const byPublicBucket = {
     bombeo: 0,
     clasificacion: 0,
     flotacion: 0,
@@ -465,17 +482,30 @@ export function getCatalogVisibilityCounts() {
     lab_instrument: 0,
     capital_equipment: 0,
   };
-  for (const sku of publicSkus) {
-    byBucket[mapSkuToAreaBucket(sku)] += 1;
-    bySupplyClass[getSupplyClassForSku(sku)] += 1;
+  const byPublicSupplyClass = {
+    wear_spare: 0,
+    lab_instrument: 0,
+    capital_equipment: 0,
+  };
+  for (const sku of allSkus) {
+    const b = mapSkuToAreaBucket(sku);
+    const sc = getSupplyClassForSku(sku);
+    byBucket[b] += 1;
+    bySupplyClass[sc] += 1;
+    if (isCatalogPublicPhotoVerified(sku)) {
+      byPublicBucket[b] += 1;
+      byPublicSupplyClass[sc] += 1;
+    }
   }
-  const projectOrderCount = publicSkus.filter((s) => s.stock_regime === 'ingenieria_proyecto').length;
+  const projectOrderCount = allSkus.filter((s) => s.stock_regime === 'ingenieria_proyecto').length;
   return {
     totalCount: allSkus.length,
     publicCount: publicSkus.length,
-    rfqOnlyCount: 0,
+    rfqOnlyCount: rfqOnlySkus.length,
     byBucket,
+    byPublicBucket,
     bySupplyClass,
+    byPublicSupplyClass,
     projectOrderCount,
   };
 }

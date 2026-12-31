@@ -14,35 +14,35 @@ const directSla = SUPPLY_REGIME_LABELS.cotizacion_directa;
   <div class="cos-header">
     <div>
       <span class="cos-eyebrow">{isEs ? 'RESUMEN DE ORDEN · DURANGO' : 'ORDER SUMMARY · DURANGO'}</span>
-      <h2 class="cos-title">{isEs ? 'Tu Solicitud de Cotización' : 'Your Quote Summary'}</h2>
+      <h2 class="cos-title">{isEs ? 'Tu Solicitud de Cotización' : 'Your Quote'}</h2>
     </div>
     <div class="cos-folio-box">
       <span class="cos-folio-label">{isEs ? 'FOLIO' : 'FOLIO'}</span>
       <strong class="cos-folio-value font-mono-tech" id="live-folio">
-        {isEs ? 'Por asignar al agregar partida' : 'Assigned upon adding items'}
+        {isEs ? 'Por asignar al agregar partida' : 'Set when you add items'}
       </strong>
     </div>
   </div>
 
   <div class="cos-metrics">
     <div class="cos-metric-row">
-      <span>{isEs ? 'Partidas y códigos:' : 'Items & private codes:'}</span>
+      <span>{isEs ? 'Partidas y códigos:' : 'Items & codes:'}</span>
       <strong id="checkout-summary-count">{isEs ? '0 partidas' : '0 items'}</strong>
     </div>
     <div class="cos-metric-row">
-      <span>{isEs ? 'Masa y banda logística:' : 'Mass & freight tier:'}</span>
-      <strong id="qw-summary-mass-freight" class="font-mono-tech">{isEs ? 'Sin partidas agregadas aún' : 'No line items added yet'}</strong>
+      <span>{isEs ? 'Masa y banda logística:' : 'Weight & shipping:'}</span>
+      <strong id="qw-summary-mass-freight" class="font-mono-tech">{isEs ? 'Sin partidas agregadas aún' : 'No items yet'}</strong>
     </div>
     <div class="cos-metric-row">
-      <span>{isEs ? 'Modalidad de compra:' : 'Procurement Method:'}</span>
-      <strong id="checkout-summary-lane">{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Purchase (CFDI 4.0)'}</strong>
+      <span>{isEs ? 'Modalidad de pedido:' : 'Order Type:'}</span>
+      <strong id="checkout-summary-lane">{isEs ? 'Compra Directa (CFDI 4.0)' : 'Direct Order (CFDI 4.0)'}</strong>
     </div>
     <div class="cos-metric-row">
-      <span>{isEs ? 'Condiciones aplicables:' : 'Applicable terms:'}</span>
-      <strong id="checkout-summary-terms">{isEs ? 'Revisión técnica por lote en Durango' : 'Durango technical specification verification'}</strong>
+      <span>{isEs ? 'Condiciones aplicables:' : 'Check:'}</span>
+      <strong id="checkout-summary-terms">{isEs ? 'Revisión técnica por lote en Durango' : 'Size check in Durango'}</strong>
     </div>
     <div class="cos-metric-row">
-      <span>{isEs ? 'SLA respuesta técnica:' : 'Technical quote SLA:'}</span>
+      <span>{isEs ? 'SLA respuesta técnica:' : 'Reply time:'}</span>
       <strong id="checkout-summary-sla" data-cos-sla-code={directSla.code}>
         {isEs
           ? `${directSla.badgeEs} · ${directSla.leadTimeDaysRange[0]}–${directSla.leadTimeDaysRange[1]} días`
@@ -54,13 +54,13 @@ const directSla = SUPPLY_REGIME_LABELS.cotizacion_directa;
   <p class="cos-guarantee-note" id="qw-order-freight-summary">
     {isEs
       ? 'Al enviar recibes tu acuse A4 con factura CFDI 4.0, archivo para SAP o Excel y trato directo en Durango.'
-      : 'Upon submission you will receive your printable A4 formal receipt with SAT/TIGIE breakdown, SAP/Excel TSV export, and direct Durango dispatch.'}
+      : 'Send your quote to get a clean A4 sheet, an Excel file for your buyer, and fast help from Durango.'}
   </p>
 
   <ul class="cos-trust-proofs" data-cos-trust-proofs="1">
-    <li>{isEs ? 'Envío directo desde Durango, sin intermediarios' : 'Direct Durango dispatch without middlemen'}</li>
-    <li>{isEs ? 'Ajuste revisado contra ficha o plano' : 'Technical specification & dimensional review'}</li>
-    <li>{isEs ? 'Respaldo de lote y certificado Cr27 ASTM A532' : 'Lot traceability & ASTM A532 Cr27 certification'}</li>
+    <li>{isEs ? 'Envío directo desde Durango, sin intermediarios' : 'Ships direct from Durango'}</li>
+    <li>{isEs ? 'Ajuste revisado contra ficha o plano' : 'Fit checked against your spec sheet'}</li>
+    <li>{isEs ? 'Respaldo de lote y certificado Cr27 ASTM A532' : 'Heat cert included for Cr27 parts'}</li>
   </ul>
 </aside>
 
@@ -73,7 +73,7 @@ const directSla = SUPPLY_REGIME_LABELS.cotizacion_directa;
     disabled
     aria-disabled="true"
   >
-    {isEs ? 'Enviar solicitud y generar Folio A4 →' : 'Submit request & generate A4 Folio →'}
+    {isEs ? 'Enviar solicitud y generar Folio A4 →' : 'Send quote & get A4 sheet →'}
   </button>
   <a
     id="qw-wa-fallback-link"
@@ -83,7 +83,7 @@ const directSla = SUPPLY_REGIME_LABELS.cotizacion_directa;
     rel="noopener noreferrer"
     class="qw-wa-fallback-link smat-tap-btn"
   >
-    {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send this requisition via WhatsApp →'}
+    {isEs ? 'Enviar esta requisición por WhatsApp →' : 'Send via WhatsApp →'}
   </a>
   <p id="wb-outbox-status-msg" class="wb-outbox-status font-mono-tech" aria-live="polite"></p>
   <p id="wb-toast" class="cos-toast hidden" role="status" aria-live="polite"></p>

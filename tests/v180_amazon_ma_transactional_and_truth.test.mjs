@@ -32,12 +32,23 @@ function readSiteFile(relPath) {
 }
 
 describe('V18 Amazon M&A — Paridad 23/23, Verdad Fotográfica, Variantes en Carrito y 1-Screen Checkout', () => {
-  it('D06/D12: Paridad 23/23 SKUs visibles y rescate /flotacion/ con tarjetas comprables', () => {
+  it('D06/D12: Paridad 23/23 SKUs verificados (17 foto real + 6 ilustración técnica honesta) y rescate /flotacion/', () => {
     const counts = getCatalogVisibilityCounts();
     assert.equal(counts.totalCount, 23);
     assert.equal(counts.publicCount, 23);
     assert.equal(counts.rfqOnlyCount, 0);
-    assert.ok(counts.byBucket.flotacion >= 1, 'Flotación debe tener al menos 1 SKU visible en filtro');
+    assert.ok(counts.byBucket.flotacion >= 1, 'Flotación debe tener al menos 1 SKU navegable en filtro');
+
+    const catMatrix = readSiteFile('src/components/CatalogAvenuesMatrix.astro');
+    assert.ok(catMatrix.includes('isCatalogPublicPhotoVerified'), 'Grid principal debe filtrar fail-closed por verdad visual');
+    assert.ok(catMatrix.includes('id="catalog-rfq-direct-list"'), 'Bloque RFQ textual se conserva para futuros SKUs sin imagen');
+
+    const cardSrc = readSiteFile('src/components/ProductStorefrontCard.astro');
+    assert.ok(cardSrc.includes('Ilustración técnica') && cardSrc.includes('data-origin-badge="technical_cad"'), 'Tarjetas technical_cad deben exhibir etiqueta honesta');
+
+    const catalogRaw = JSON.parse(readSiteFile('data/quick_checkout_Catalog.json'));
+    const techCadSkus = catalogRaw.filter((s) => s.image_origin === 'technical_cad');
+    assert.equal(techCadSkus.length, 6, 'Exactamente 6 SKUs deben usar ilustración técnica honesta');
 
     const flotSubset = getVerticalCatalogSubset('flotacion');
     assert.ok(flotSubset.some((s) => s.id === 'SMAT-FLOT-MECH-18SP'));

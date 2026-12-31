@@ -31,6 +31,7 @@ const tripletSummary = (sku?.geometric_triplet_mm?.a_id_mm && sku?.geometric_tri
 const isFixedUnitDirectAdd = storefrontAction.kind === 'add' && String(sku.purchase_mode || '') === 'fixed_unit';
 const supplyClassKey = getSupplyClassForSku(sku);
 const showTradeInBadge = sku.id === 'SMAT-PUMP-BRG-005M';
+const isTechnicalIllustration = sku.image_origin === 'technical_cad';
 const variantMicroLabel = [
   sizesCount > 1 ? formatMeasureCountLabel(sizesCount, lang) : '',
   matsCount > 1 ? `${matsCount} ${isEs ? 'materiales' : 'materials'}` : '',
@@ -67,7 +68,7 @@ const massText = sku.mass_kg
 
   <div class="smat-sf-body">
     <div class="smat-sf-meta-row">
-      {(avail.tone === 'proyecto' || showTradeInBadge) && (
+      {(avail.tone === 'proyecto' || showTradeInBadge || isTechnicalIllustration) && (
         <div class="smat-sf-meta-top">
           {avail.tone === 'proyecto' && (
             <span class={`smat-sf-badge smat-sf-badge--${avail.tone}`}>
@@ -77,6 +78,11 @@ const massText = sku.mass_kg
           {showTradeInBadge && (
             <span class="smat-sf-badge smat-sf-badge--tradein">
               {isEs ? 'Intercambio casco -22%' : 'Housing exchange -22%'}
+            </span>
+          )}
+          {isTechnicalIllustration && (
+            <span class="smat-sf-badge smat-sf-badge--proyecto" data-origin-badge="technical_cad">
+              {isEs ? 'Ilustración técnica' : 'Technical drawing'}
             </span>
           )}
         </div>

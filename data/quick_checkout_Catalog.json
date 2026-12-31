@@ -1096,8 +1096,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/paquete-casado-bomba-hidrociclon.webp",
-        "caption_es": "Bomba centrífuga de lodos 8x6 armada para batería de ciclones",
-        "caption_en": "8x6 horizontal slurry pump staged for hydrocyclone feed"
+        "caption_es": "Ilustración técnica de paquete casado: bomba horizontal para lodos acoplada a hidrociclón vertical",
+        "caption_en": "Technical drawing of coupled horizontal slurry pump and vertical hydrocyclone separator package"
       },
       {
         "slot": "v2",
@@ -1117,8 +1117,8 @@
     "compat_short_es": "Paquetes casados 4x3+D10, 6x4+D15 y 8x6+D20",
     "compat_short_en": "Matched Packages 4x3+D10, 6x4+D15 & 8x6+D20",
     "hardness_spec_en": "Cr27 A05 Wet End (>= 650 HB) + Sintered Silicon Carbide Apex Insert (>= 2200 HV)",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "6x4+D15",
       "sizes": [
@@ -1179,7 +1179,7 @@
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "diagrama_cad",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "supply_class": "wear_spare"
   },
@@ -1447,8 +1447,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/mallas-finas-uretano-th48-30.webp",
-        "caption_es": "Panel de malla fina en poliuretano colado para criba vibratoria de alta frecuencia",
-        "caption_en": "Cast polyurethane fine-aperture tensioned screen panel for high-frequency sizing"
+        "caption_es": "Ilustración técnica de panel de malla fina tensada en poliuretano colado TH48-30 con ganchos laterales",
+        "caption_en": "Technical drawing of TH48-30 cast polyurethane fine-aperture tensioned screen panel with side hooks"
       }
     ],
     "short_title_es": "Malla Fina Poliuretano Alta Frecuencia TH48-30",
@@ -1456,8 +1456,8 @@
     "compat_short_es": "Malla tensada 1044 × 700 mm · Ranura fina TH48-30",
     "compat_short_en": "Tensioned screen deck 1044 × 700 mm · Fine-slot TH48-30",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane with Weibull Partition Sharpness alpha >= 4.2",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "1044x700mm",
       "sizes": [
@@ -1497,7 +1497,7 @@
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "referencia_tecnica",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "search_aliases_es": [
       "Mallas autolimpiables",
@@ -1914,8 +1914,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/mecanismo-plate-shifter-y-cadenas.webp",
-        "caption_es": "Mecanismo corre-placas y cadena arrastre",
-        "caption_en": "Automatic plate shifter carriage and roller chain drive"
+        "caption_es": "Ilustración técnica de mecanismo corre-placas automático sobre viga lateral con gatillos y cadena",
+        "caption_en": "Technical drawing of automatic side-beam filter press plate shifter carriage, pawls and roller chain"
       },
       {
         "slot": "v2",
@@ -1935,8 +1935,8 @@
     "compat_short_es": "Filtros prensa 800–1500 mm · Cadenas, piñones y gatillos",
     "compat_short_en": "800–1500 mm Filter Presses · Chains, Sprockets & Shifters",
     "hardness_spec_en": "Hardened Alloy Steel Pawls & Sprockets 52-56 HRC + Polyurethane Guide Rollers",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "1200mm",
       "sizes": [
@@ -1990,7 +1990,7 @@
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "referencia_tecnica",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "supply_class": "wear_spare"
   },
@@ -2079,8 +2079,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/mecanismo-suspendido-flotacion-18sp.webp",
-        "caption_es": "Puente motriz suspendido y árbol agitador para flotación (sin tanque)",
-        "caption_en": "Suspended drive bridge and agitator shaft assembly (mechanism only)"
+        "caption_es": "Ilustración técnica de mecanismo suspendido de flotación (solo puente, motor, columna y rotor-estator, sin tanque)",
+        "caption_en": "Technical drawing of suspended flotation drive mechanism (bridge, motor, standpipe and rotor-stator, no tank)"
       },
       {
         "slot": "v2",
@@ -2094,8 +2094,8 @@
     "compat_short_es": "Modelos #18 SP, #24 y #30 · Solo mecanismo y difusor (sin tanque)",
     "compat_short_en": "#18 SP, #24 & #30 Models · Mechanism & diffuser only (tank excluded)",
     "hardness_spec_en": "Cast 85 Shore A Polyurethane / R55 Elastomer (60 Shore A) + Precision Ground SAE 4140 Shaft",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "#18 SP",
       "sizes": [
@@ -2149,7 +2149,7 @@
       }
     },
     "purchase_mode": "configurable",
-    "image_origin": "embarque_tecnico",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "search_aliases_es": [
       "Reactiveros",
@@ -2252,8 +2252,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/balanza-marcy.webp",
-        "caption_es": "Carátula graduada de lectura directa en gravedad específica",
-        "caption_en": "Direct-reading pulp density and specific gravity dial face"
+        "caption_es": "Ilustración técnica de balanza colgante tipo Marcy con carátula circular y vaso inoxidable de 1,000 mL",
+        "caption_en": "Technical drawing of hanging Marcy pulp density dial scale with 1,000 mL stainless overflow cup"
       },
       {
         "slot": "v2",
@@ -2273,8 +2273,8 @@
     "compat_short_es": "Carátula de 12 anillos + vaso 1000 mL en Acero Inox 304",
     "compat_short_en": "12-Ring Dial Face + 1000 mL 304 Stainless Cup",
     "hardness_spec_en": "Sealed Dial Face + Calibrated 1000 cm3 +/- 0.5 cm3 304/316L Stainless Steel Cup",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "1000ml",
       "sizes": [
@@ -2307,7 +2307,7 @@
       }
     },
     "purchase_mode": "fixed_unit",
-    "image_origin": "referencia_tecnica",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "supply_class": "lab_instrument"
   },
@@ -2705,8 +2705,8 @@
       {
         "slot": "primary",
         "src": "/images/productos/tamizador-mecanico-laboratorio.webp",
-        "caption_es": "Cabezal mecánico, placas base y cilindros para torre de tamices",
-        "caption_en": "Mechanical sieve-shaker base plates and support cylinders"
+        "caption_es": "Ilustración técnica de tamizador mecánico orbital con martillo percutor para 6 tamices de bronce de 8\"",
+        "caption_en": "Technical drawing of orbital mechanical sieve shaker with tapping hammer for 6 brass 8\" sieves"
       }
     ],
     "short_title_es": "Tamizador Mecánico Orbital con Martillo (Tamices 8\")",
@@ -2714,8 +2714,8 @@
     "compat_short_es": "Capacidad 6 tamices de 8\" + fondo · Oscilación y percusión",
     "compat_short_en": "6 × 8\" Sieves + Pan · Orbital + Hammer Action",
     "hardness_spec_en": "Heat-Treated 55 HRC Cam & Gear Train + Neoprene Vibration Isolators",
-    "media_status": "pending_durango_shoot",
-    "catalog_visibility": "rfq_list_only",
+    "media_status": "verified",
+    "catalog_visibility": "public",
     "variant_matrix": {
       "default_size": "8in_stack",
       "sizes": [
@@ -2748,7 +2748,7 @@
       }
     },
     "purchase_mode": "fixed_unit",
-    "image_origin": "diagrama_cad",
+    "image_origin": "technical_cad",
     "human_verified_by": "pendiente_don_guillermo",
     "supply_class": "lab_instrument"
   },

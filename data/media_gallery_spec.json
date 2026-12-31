@@ -232,21 +232,21 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "bomba_centrifuga_lodos_8x6_ah.jpg",
-          "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.02,
-            "topRatio": 0.04,
-            "widthRatio": 0.96,
-            "heightRatio": 0.92
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_paquete_casado_bomba_hidrociclon.jpg",
+          "fit": "contain",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "SLURRY_PUMP_ASSEMBLY",
-          "captionEs": "Bomba centrífuga de lodos 8x6 armada para batería de ciclones",
-          "captionEn": "8x6 horizontal slurry pump staged for hydrocyclone feed",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "captionEs": "Ilustración técnica de paquete casado: bomba horizontal para lodos acoplada a hidrociclón vertical",
+          "captionEn": "Technical drawing of coupled horizontal slurry pump and vertical hydrocyclone separator package",
+          "image_origin": "technical_cad",
+          "object_verified": true,
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          }
         },
         {
           "slot": "v2",
@@ -263,8 +263,8 @@
           "material_class": "SLURRY_PUMP_ASSEMBLY",
           "captionEs": "Bomba horizontal bridada 3x2 ensamblada sobre bastidor",
           "captionEn": "Flanged 3x2 horizontal slurry pump unit on structural base",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "image_origin": "durango_real",
+          "object_verified": true
         },
         {
           "slot": "v3",
@@ -275,12 +275,12 @@
           "material_class": "SLURRY_PUMP_ASSEMBLY",
           "captionEs": "Conjunto completo inspeccionado en patio de Durango",
           "captionEn": "Inspected heavy-duty slurry pump unit in Durango yard",
-          "image_origin": "diagrama_cad",
-          "object_verified": false
+          "image_origin": "durango_real",
+          "object_verified": true
         }
       ],
-      "media_status": "pending_durango_shoot",
-      "visual_congruence_verified": false
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-CYC-D6-D20": {
       "slides": [
@@ -340,21 +340,21 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "memo",
-          "relPath": "03_renders_web_transparentes/poliuretano expo.png",
-          "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.08,
-            "topRatio": 0.14,
-            "widthRatio": 0.78,
-            "heightRatio": 0.66
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_malla_fina_poliuretano_th48.jpg",
+          "fit": "contain",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "PU_URETHANE",
-          "image_origin": "referencia_tecnica",
-          "captionEs": "Panel de malla fina en poliuretano colado para criba vibratoria de alta frecuencia",
-          "captionEn": "Cast polyurethane fine-aperture tensioned screen panel for high-frequency sizing",
-          "object_verified": true
+          "image_origin": "technical_cad",
+          "captionEs": "Ilustración técnica de panel de malla fina tensada en poliuretano colado TH48-30 con ganchos laterales",
+          "captionEn": "Technical drawing of TH48-30 cast polyurethane fine-aperture tensioned screen panel with side hooks",
+          "object_verified": true,
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          }
         }
       ],
       "media_status": "verified",
@@ -460,15 +460,21 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "mecanismo_plate_shifter_carro_azul.jpg",
-          "fit": "cover",
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_corre_placas_filtro_prensa_16bar.jpg",
+          "fit": "contain",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "SHIFTER_CARRIAGE",
-          "captionEs": "Mecanismo corre-placas (Plate Shifter) con microswitch sobre viga de filtro prensa",
-          "captionEn": "Filter press plate shifter carriage and limit switch on side beam",
-          "image_origin": "referencia_tecnica",
-          "object_verified": true
+          "captionEs": "Ilustración técnica de mecanismo corre-placas automático sobre viga lateral con gatillos y cadena",
+          "captionEn": "Technical drawing of automatic side-beam filter press plate shifter carriage, pawls and roller chain",
+          "image_origin": "technical_cad",
+          "object_verified": true,
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          }
         },
         {
           "slot": "v2",
@@ -492,7 +498,7 @@
           "captionEs": "Conjunto de riel, uñas y carro de descarga para banco 16 bar",
           "captionEn": "Complete shifter rail, pawls and discharge carriage for 16-bar filter bank",
           "image_origin": "referencia_tecnica",
-          "object_verified": true
+          "object_verified": false
         }
       ],
       "media_status": "verified",
@@ -502,15 +508,21 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "tanque_acondicionador_puente_15hp.jpg",
-          "fit": "cover",
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_mecanismo_flotacion_suspendido_18sp.jpg",
+          "fit": "contain",
           "material_class": "FLOTATION_MECHANISM",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
-          "image_origin": "embarque_tecnico",
+          "image_origin": "technical_cad",
           "object_verified": true,
-          "captionEs": "Puente motriz suspendido y árbol agitador para flotación (sin tanque)",
-          "captionEn": "Suspended drive bridge and agitator shaft assembly (mechanism only)"
+          "captionEs": "Ilustración técnica de mecanismo suspendido de flotación (solo puente, motor, columna y rotor-estator, sin tanque)",
+          "captionEn": "Technical drawing of suspended flotation drive mechanism (bridge, motor, standpipe and rotor-stator, no tank)",
+          "background": {
+            "r": 248,
+            "g": 250,
+            "b": 252,
+            "alpha": 1
+          }
         },
         {
           "slot": "v2",
@@ -520,7 +532,7 @@
           "material_class": "FLOTATION_MECHANISM",
           "visual_brand_audit": "CLEAN_ZERO_OEM",
           "image_origin": "diagrama_cad",
-          "object_verified": false,
+          "object_verified": true,
           "captionEs": "Esquema técnico 2D de montaje del mecanismo rotativo en tanque existente",
           "captionEn": "2D mounting schematic of rotating mechanism inside existing tank"
         }
@@ -532,26 +544,20 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "curada",
-          "relPath": "balanza_marcy_caratula_sg.jpg",
-          "fit": "cover",
-          "cropBox": {
-            "leftRatio": 0.06,
-            "topRatio": 0.02,
-            "widthRatio": 0.88,
-            "heightRatio": 0.66
-          },
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_balanza_marcy_vaso_1000ml.jpg",
+          "fit": "contain",
           "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
+            "r": 248,
+            "g": 250,
+            "b": 252,
             "alpha": 1
           },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "LAB_METROLOGY_STEEL",
-          "captionEs": "Carátula completa graduada en gravedad específica sin recorte",
-          "captionEn": "Full direct-reading specific gravity Marcy dial without bezel clip",
-          "image_origin": "durango_real",
+          "captionEs": "Ilustración técnica de balanza colgante tipo Marcy con carátula circular y vaso inoxidable de 1,000 mL",
+          "captionEn": "Technical drawing of hanging Marcy pulp density dial scale with 1,000 mL stainless overflow cup",
+          "image_origin": "technical_cad",
           "object_verified": true
         },
         {
@@ -605,8 +611,8 @@
           "object_verified": true
         }
       ],
-      "media_status": "pending_durango_shoot",
-      "visual_congruence_verified": false
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-VASO-1000": {
       "slides": [
@@ -696,31 +702,25 @@
       "slides": [
         {
           "slot": "primary",
-          "root": "memo",
-          "relPath": "04_fototeca_de_productos/03_tamices_e_instrumental/70bb8f.jpg",
+          "root": "fotos",
+          "relPath": "ilustraciones_tecnicas_smat/ilustracion_tamizador_orbital_8in.jpg",
           "fit": "contain",
           "background": {
-            "r": 241,
-            "g": 245,
-            "b": 249,
+            "r": 248,
+            "g": 250,
+            "b": 252,
             "alpha": 1
           },
-          "cropBox": {
-            "leftRatio": 0.2,
-            "topRatio": 0.14,
-            "widthRatio": 0.6,
-            "heightRatio": 0.34
-          },
-          "visual_brand_audit": "CROPPED_CLEAN_ZERO_OEM",
+          "visual_brand_audit": "CLEAN_ZERO_OEM",
           "material_class": "LAB_SIEVE_SHAKER",
-          "image_origin": "diagrama_cad",
-          "captionEs": "Tamiz #70 de 8 pulgadas para tamizador orbital (fotografía de equipo en curso)",
-          "captionEn": "8-inch No. 70 sieve for orbital shaker (equipment photo pending)",
-          "object_verified": false
+          "image_origin": "technical_cad",
+          "captionEs": "Ilustración técnica de tamizador mecánico orbital con martillo percutor para 6 tamices de bronce de 8\"",
+          "captionEn": "Technical drawing of orbital mechanical sieve shaker with tapping hammer for 6 brass 8\" sieves",
+          "object_verified": true
         }
       ],
-      "media_status": "pending_durango_shoot",
-      "visual_congruence_verified": false
+      "media_status": "verified",
+      "visual_congruence_verified": true
     },
     "SMAT-LAB-PLATO-TENT": {
       "slides": [

@@ -303,8 +303,8 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
         <rect x="716" y="138" width="126" height="106" rx="6" fill="rgba(2, 132, 199, 0.14)" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 2" />
         <text x="440" y="378" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" font-weight="800" fill="#dc2626">
           {isEs
-            ? 'RAYOS X DE DESGASTE: ROJO (Claro δ = 1 Tarjeta ISO 0.76 mm + Álabes) • ÁMBAR (Camisa D075C21) • AZUL (Soporte ISO 281)'
-            : 'WEAR X-RAY: RED (Gap δ = 1 ISO Card 0.76 mm + Vanes) • AMBER (D075C21 Sleeve) • BLUE (ISO 281 Support)'}
+            ? 'RAYOS X DE DESGASTE: ROJO (Claro frontal 0.76 mm, grosor de tarjeta bancaria + álabes) • ÁMBAR (Camisa D075C21) • AZUL (Soporte ISO 281)'
+            : 'WEAR X-RAY: RED (Front gap 0.76 mm, credit card thickness + vanes) • AMBER (D075C21 Sleeve) • BLUE (ISO 281 Support)'}
         </text>
       </g>
 
@@ -467,7 +467,7 @@ const bomItems = PUMP_554_BOM_14_PARTS.map((item) => {
           <span class="clearance-metric-card__sub" data-clearance-ratio>1.00× {isEs ? 'recirculación base' : 'baseline recirculation'}</span>
         </div>
         <div class="clearance-metric-card">
-          <span class="clearance-metric-card__kicker">{isEs ? 'ESTADO DE CALIBRACIÓN' : 'CALIBRATION STATUS'}</span>
+          <span class="clearance-metric-card__kicker">{isEs ? 'ESTADO ACTUAL' : 'CURRENT STATUS'}</span>
           <strong class="clearance-metric-card__val status-optimal" data-clearance-status>
             {isEs ? 'CALIBRACIÓN ÓPTIMA (0.5–1.0 mm)' : 'OPTIMAL CALIBRATION (0.5–1.0 mm)'}
           </strong>

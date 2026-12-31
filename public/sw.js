@@ -1,7 +1,7 @@
 // SMAT Minerals - Sovereign Offline-First Service Worker (D10-MA99 / GOLD-180)
 // Minimal Shell precacheado (4 activos núcleo), Network-First para HTML, Strict NetworkOnly en /api/, SWR bajo demanda.
 
-const CACHE_NAME = 'smat-pwa-ca2c40c4';
+const CACHE_NAME = 'smat-pwa-77e34488';
 
 const PRECACHE_SHELL = [
   '/',

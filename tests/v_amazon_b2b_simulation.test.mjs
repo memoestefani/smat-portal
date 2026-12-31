@@ -273,7 +273,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
 
   it('P6-S17: Home 8 cards, tarjeta singular "1 talla", 1 footer en /catalogo/ y P&ID promovido', () => {
     const home = readSiteFile('src/components/islands/HomeLandingIsland.astro');
-    assert.ok(home.includes("'SMAT-LAB-MARCY-1000'"));
+    assert.ok(home.includes("'SMAT-LAB-VASO-1000'"));
     const card = readSiteFile('src/components/ProductStorefrontCard.astro');
     assert.equal(card.includes('tallas ·'), false);
     assert.equal(card.includes('smat-sf-quick-pill'), false, 'V25 B06: retirar pills interactivas redundantes de tarjetas storefront');
@@ -297,7 +297,7 @@ describe('V24 Simulación Multi-Persona Amazon B2B (6 Personas × 18 Escenarios)
   it('P6-S19 (V26 A15 / V31 B01): CheckoutOrderSummary y Header distinguen Modalidad y WhatsApp Ventas / Ingeniería', () => {
     const cos = readSiteFile('src/components/CheckoutOrderSummary.astro');
     assert.equal(cos.includes('Carril de compra:'), false);
-    assert.ok(cos.includes('Modalidad de compra:'));
+    assert.ok(cos.includes('Modalidad de pedido:'));
     const hdr = readSiteFile('src/components/Header.astro');
     const surfaceContract = readSiteFile('src/scripts/commercialSurfaceContract.js');
     assert.ok(hdr.includes('SURFACE_CONTRACT.phones.whatsapp') && surfaceContract.includes('WhatsApp Ventas Técnicas'));

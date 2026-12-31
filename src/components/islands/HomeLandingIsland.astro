@@ -20,12 +20,12 @@ const visibilityCounts = getCatalogVisibilityCounts();
 const featuredIds = [
   'SMAT-PUMP-WETKIT-554',
   'SMAT-PUMP-IMP-AH',
-  'SMAT-SCR-TH48-30',
-  'SMAT-LAB-MARCY-1000',
-  'SMAT-CYC-D6-D20',
+  'SMAT-PUMP-EXPELLER-KIT',
   'SMAT-PUMP-BRG-005M',
+  'SMAT-CYC-D6-D20',
+  'SMAT-SCR-MOD-1X1',
   'SMAT-FILT-CLOTH-PLATE',
-  'SMAT-FLOT-MECH-18SP',
+  'SMAT-LAB-VASO-1000',
 ];
 const featuredSkus = resolveSlimCatalogSubset(featuredIds);
 
@@ -69,7 +69,7 @@ const warrantyCards = isEs
 
       <div class="hero-actions" data-home-two-lane="1">
         <a href={catalogPath} class="btn btn-primary btn-lg smat-buy-cta">
-          {isEs ? `Explorar catálogo (${visibilityCounts.publicCount}) →` : `Browse catalog (${visibilityCounts.publicCount}) →`}
+          {isEs ? `Explorar catálogo (${visibilityCounts.totalCount}) →` : `Browse catalog (${visibilityCounts.totalCount}) →`}
         </a>
         <a href={isEs ? SURFACE_CONTRACT.pasteList.hrefEs : SURFACE_CONTRACT.pasteList.hrefEn} class="smat-home-paste-link">
           {isEs ? `${SURFACE_CONTRACT.pasteList.es} →` : `${SURFACE_CONTRACT.pasteList.en} →`}
@@ -111,7 +111,7 @@ const warrantyCards = isEs
   <div class="container">
     <div class="showcase-header smat-flex-between">
       <div>
-        <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN' : 'HIGH-TURNOVER ENGINEERED SPARES'}</span>
+        <span class="section-eyebrow">{isEs ? 'REFACCIONES DE ALTA ROTACIÓN' : 'FAST MOVING PLANT SPARES'}</span>
         <h2>{isEs ? 'Más pedidos en planta' : 'Most requested plant spares'}</h2>
       </div>
     </div>

@@ -299,9 +299,12 @@ describe('V25.0 Amazon M&A — 6 Recorridos Completos de Compra B2B (ES + EN)', 
 
     const counts = getCatalogVisibilityCounts();
     const bucketSum = Object.values(counts.byBucket).reduce((a, b) => a + b, 0);
+    const publicBucketSum = Object.values(counts.byPublicBucket).reduce((a, b) => a + b, 0);
     assert.equal(counts.totalCount, 23);
     assert.equal(counts.publicCount, 23);
-    assert.equal(bucketSum, counts.publicCount);
+    assert.equal(counts.rfqOnlyCount, 0);
+    assert.equal(bucketSum, counts.totalCount);
+    assert.equal(publicBucketSum, counts.publicCount);
     assert.equal(getVerticalCatalogSubset('flotacion').some((s) => s.id === 'SMAT-FLOT-MECH-18SP'), true);
 
     const cSiCBlock = validateCoupledSkuForVariant({ id: 'SMAT-PUMP-IMP-AH' }, { id: 'SMAT-PUMP-TB-083', variant_matrix: { sizes: ['3x2', '4x3', '6x4', '8x6'], materials: ['A05', 'R55'] }, default_material: 'A05' }, '6x4', 'SiC', 'es');

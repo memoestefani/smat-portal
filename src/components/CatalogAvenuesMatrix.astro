@@ -14,17 +14,20 @@ import {
   getCatalogVisibilityCounts,
   getQuickProductsCatalog,
   getSupplyClassForSku,
+  isCatalogPublicPhotoVerified,
   mapSkuToAreaBucket,
 } from '../scripts/quickProductsCatalog.js';
 
 interface Props { lang?: 'es' | 'en'; }
 const { lang = 'es' } = Astro.props;
 const isEs = lang === 'es';
-const publicSkus = getQuickProductsCatalog();
+const allSkus = getQuickProductsCatalog();
+const publicSkus = allSkus.filter(isCatalogPublicPhotoVerified);
+const directRfqSkus = allSkus.filter((s: any) => !isCatalogPublicPhotoVerified(s));
 const counts = getCatalogVisibilityCounts();
 const CRUSHING_MILL_SKU_IDS = new Set(['SMAT-CRUSH-JAW-CONE', 'SMAT-MILL-BALL-LINER']);
 const categoryFilters = [
-  { id: 'all', es: `Todos (${counts.publicCount})`, en: `All (${counts.publicCount})` },
+  { id: 'all', es: `Todos (${counts.totalCount})`, en: `All (${counts.totalCount})` },
   ...SMAT_PLANT_AREAS_CANONICAL.map((a) => ({
     id: a.key,
     es: `${getCanonicalPlantAreaLabel(a.key, 'es')} (${counts.byBucket[a.key] || 0})`,
@@ -53,7 +56,7 @@ const SUBAREA_FILTERS = [
           {isEs ? 'Filtrar ▾' : 'Filter ▾'}
         </button>
         <span class="avenues-count-readout" id="catalog-visible-readout" aria-live="polite">
-          {isEs ? 'Mostrando ' : 'Showing '}<strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{publicSkus.length}</strong>{isEs ? ' de ' : ' of '}<span id="catalog-total-sku-count">{publicSkus.length}</span>{isEs ? ' productos' : ' products'}
+          {isEs ? 'Mostrando ' : 'Showing '}<strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">{allSkus.length}</strong>{isEs ? ' de ' : ' of '}<span id="catalog-total-sku-count">{allSkus.length}</span>{isEs ? ' productos' : ' products'}
         </span>
       </div>
     </div>
@@ -68,8 +71,14 @@ const SUBAREA_FILTERS = [
       </div>
       <div class="avenues-supply-class-row" role="group" aria-label={isEs ? 'Tipo de suministro' : 'Supply class'}>
         {CATALOG_SUPPLY_CLASS_FILTERS.map((sc, idx) => (
-          <button type="button" class={`smat-cat-supply-btn${idx === 0 ? ' is-active' : ''}`} data-cat-supply-filter={sc.id} aria-pressed={idx === 0 ? 'true' : 'false'}>
-            {isEs ? sc.es : sc.en} ({sc.id === 'all' ? counts.publicCount : (counts.bySupplyClass?.[sc.id] || 0)})
+          <button
+            type="button"
+            class={`smat-cat-supply-btn${idx === 0 ? ' is-active' : ''}`}
+            data-cat-supply-filter={sc.id}
+            data-label-base={isEs ? sc.es : sc.en}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {isEs ? sc.es : sc.en} ({sc.id === 'all' ? counts.totalCount : (counts.bySupplyClass?.[sc.id] || 0)})
           </button>
         ))}
       </div>
@@ -116,6 +125,58 @@ const SUBAREA_FILTERS = [
     })}
   </div>
 
+  <section id="catalog-rfq-direct-list" class="catalog-rfq-direct-section" aria-label={isEs ? 'Suministro bajo cotización directa' : 'Direct-quote supply'}>
+    <header class="catalog-rfq-direct-head">
+      <h2 class="catalog-rfq-direct-title">
+        {isEs ? 'Suministro bajo cotización directa' : 'Direct-quote plant supply'}
+      </h2>
+      <p class="catalog-rfq-direct-sub">
+        {isEs
+          ? 'Fotografía de almacén en actualización. Consulta ficha técnica o solicita cotización directa desde Durango.'
+          : 'Warehouse photo update in progress. View technical spec sheet or request a direct quote from Durango.'}
+      </p>
+    </header>
+    <ul class="catalog-rfq-direct-items" id="catalog-rfq-direct-items">
+      {directRfqSkus.map((sku: any, idx: number) => {
+        const catBucket = mapSkuToAreaBucket(sku);
+        const searchBlob = [sku.id, sku.title_es, sku.title_en, sku.vertical, sku.avenue, ...(sku.available_materials || []), ...(sku.search_aliases_es || []), ...(sku.aliases_es || []), ...(sku.aliases_en || [])].filter(Boolean).join(' ').toLowerCase();
+        const title = String((isEs ? (sku.short_title_es || sku.title_es) : (sku.short_title_en || sku.title_en)) || sku.title_es || sku.id);
+        const compat = String((isEs ? sku.compat_short_es : sku.compat_short_en) || sku.hardness_spec || '');
+        const slug = String(isEs ? sku.slug_es : (sku.slug_en || sku.slug_es));
+        const pdpHref = isEs ? `/productos/${slug}/` : `/en/products/${slug}/`;
+        const quoteHref = `${isEs ? '/cotizar/' : '/en/quote/'}?sku=${encodeURIComponent(sku.id)}#rfq`;
+        const areaLabel = getCanonicalPlantAreaLabel(catBucket, lang, true);
+        return (
+          <li
+            class="catalog-rfq-direct-row"
+            data-catalog-rfq-sku-id={sku.id}
+            data-sku-id={sku.id}
+            data-sku-family={sku.vertical || 'bombeo'}
+            data-sku-series={(Array.isArray(sku?.variant_matrix?.sizes) ? sku.variant_matrix.sizes : [sku?.variant_matrix?.default_size || sku?.series || '']).filter(Boolean).join(',')}
+            data-sku-materials={(Array.isArray(sku.available_materials) ? sku.available_materials : []).concat(sku.default_material ? [sku.default_material] : []).join(',')}
+            data-cat-bucket={catBucket}
+            data-cat-subbucket={catBucket === 'clasificacion' ? (CRUSHING_MILL_SKU_IDS.has(sku.id) ? 'trituracion' : 'ciclones') : 'all'}
+            data-supply-class={getSupplyClassForSku(sku)}
+            data-search-blob={searchBlob}
+            data-initial-index={String(idx)}
+          >
+            <div class="catalog-rfq-direct-info">
+              {!title.toLowerCase().startsWith(areaLabel.toLowerCase()) && (
+                <span class="catalog-rfq-direct-area">{areaLabel}</span>
+              )}
+              <a href={pdpHref} class="catalog-rfq-direct-name">{title}</a>
+              {compat && <p class="catalog-rfq-direct-compat">{compat}</p>}
+            </div>
+            <div class="catalog-rfq-direct-actions">
+              <a href={pdpHref} class="btn btn-outline smat-tap-btn catalog-rfq-btn">{isEs ? 'Ver ficha →' : 'View specs →'}</a>
+              <a href={quoteHref} class="btn btn-primary smat-tap-btn catalog-rfq-btn">{isEs ? 'Cotizar' : 'Quote'}</a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
   <div id="catalog-zero-results-rescue" class="catalog-zero-rescue hidden" hidden>
     <strong>{isEs ? '¿No aparece tu código de parte en el catálogo en línea?' : "Don't see your part code in our online catalog?"}</strong>
     <p class="catalog-zero-rescue-copy">{isEs ? 'Envía tu código interno, número de serie o pega tu lista de Excel/SAP directo a ingeniería Durango.' : 'Submit your internal part code or paste your Excel/SAP list straight to Durango engineering.'}</p>
@@ -134,6 +195,8 @@ const SUBAREA_FILTERS = [
     const grid = document.getElementById('catalog-open-sku-grid');
     if (!grid) return;
     const slots = Array.from(grid.querySelectorAll<HTMLElement>('.catalog-sku-slot'));
+    const rfqSection = document.getElementById('catalog-rfq-direct-list');
+    const rfqRows = Array.from(document.querySelectorAll<HTMLElement>('.catalog-rfq-direct-row'));
     const catBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-filter]'));
     const subareaRow = document.getElementById('catalog-subarea-row');
     const subareaBtns = Array.from(document.querySelectorAll<HTMLElement>('[data-cat-subarea]'));
@@ -223,29 +286,58 @@ const SUBAREA_FILTERS = [
         const hits = searchBilingualCatalogMatches(q, isEn ? 'en' : 'es').items || [];
         if (hits.some((h) => h.kind === 'sku')) blindIds = new Set(hits.filter((h) => h.kind === 'sku').map((h) => String(h.code || '').toUpperCase()));
       }
-      const matched = sorted.filter((slot) => {
-        const id = String(slot.getAttribute('data-catalog-sku-id') || '').toUpperCase();
-        const cat = slot.getAttribute('data-cat-bucket') || 'bombeo';
-        const sub = slot.getAttribute('data-cat-subbucket') || 'all';
-        const blob = slot.getAttribute('data-search-blob') || '';
+      const matchesBase = (el: HTMLElement) => {
+        const id = String(el.getAttribute('data-catalog-sku-id') || el.getAttribute('data-catalog-rfq-sku-id') || '').toUpperCase();
+        const cat = el.getAttribute('data-cat-bucket') || 'bombeo';
+        const sub = el.getAttribute('data-cat-subbucket') || 'all';
+        const blob = el.getAttribute('data-search-blob') || '';
         return (activeCat === 'all' || cat === activeCat)
           && (activeCat !== 'clasificacion' || activeSubarea === 'all' || sub === activeSubarea)
-          && matchesCatalogSupplyClassFilter(slot.getAttribute('data-supply-class') || 'wear_spare', activeSupply)
-          && matchesCatalogSeriesFilter(slot.getAttribute('data-sku-series') || '', serieSelect?.value || 'all', blob)
-          && matchesCatalogMaterialFilter(slot.getAttribute('data-sku-materials') || '', materialSelect?.value || 'all')
+          && matchesCatalogSeriesFilter(el.getAttribute('data-sku-series') || '', serieSelect?.value || 'all', blob)
+          && matchesCatalogMaterialFilter(el.getAttribute('data-sku-materials') || '', materialSelect?.value || 'all')
           && (!q || blob.includes(q) || Boolean(blindIds?.has(id)));
+      };
+
+      const baseMatchedSlots = sorted.filter(matchesBase);
+      const baseMatchedRfq = rfqRows.filter(matchesBase);
+      const allBaseMatched = [...baseMatchedSlots, ...baseMatchedRfq];
+
+      const contextualCounts: Record<string, number> = { all: allBaseMatched.length };
+      for (const el of allBaseMatched) {
+        const scKey = el.getAttribute('data-supply-class') || 'wear_spare';
+        contextualCounts[scKey] = (contextualCounts[scKey] || 0) + 1;
+      }
+      supplyBtns.forEach((b) => {
+        const scId = b.getAttribute('data-cat-supply-filter') || 'all';
+        const baseLabel = b.getAttribute('data-label-base') || b.textContent?.replace(/\s*\(\d+\)\s*$/, '') || scId;
+        b.textContent = `${baseLabel} (${contextualCounts[scId] || 0})`;
       });
-      const pag = computeCatalogBimodalPagination({ totalItems: matched.length, page: currentPage, pageSize: CATALOG_PAGE_SIZE });
+
+      const matched = baseMatchedSlots.filter((slot) => matchesCatalogSupplyClassFilter(slot.getAttribute('data-supply-class') || 'wear_spare', activeSupply));
+      const matchedRfq = baseMatchedRfq.filter((row) => matchesCatalogSupplyClassFilter(row.getAttribute('data-supply-class') || 'wear_spare', activeSupply));
+
+      const pag = computeCatalogBimodalPagination({ totalItems: matched.length + matchedRfq.length, page: currentPage, pageSize: CATALOG_PAGE_SIZE });
       const shownIds = new Set(matched.slice(0, pag.endIndex).map((el) => el.getAttribute('data-catalog-sku-id')));
       sorted.forEach((slot) => { const show = shownIds.has(slot.getAttribute('data-catalog-sku-id')); slot.hidden = !show; slot.style.display = show ? '' : 'none'; });
 
-      const empty = matched.length === 0;
+      const remainingForRfq = Math.max(0, pag.endIndex - matched.length);
+      const visibleRfq = matchedRfq.slice(0, remainingForRfq);
+      const shownRfqIds = new Set(visibleRfq.map((el) => el.getAttribute('data-catalog-rfq-sku-id')));
+      rfqRows.forEach((row) => { const show = shownRfqIds.has(row.getAttribute('data-catalog-rfq-sku-id')); row.hidden = !show; row.style.display = show ? '' : 'none'; });
+      if (rfqSection) {
+        const hideRfq = visibleRfq.length === 0;
+        rfqSection.classList.toggle('hidden', hideRfq);
+        rfqSection.hidden = hideRfq;
+      }
+
+      const totalDen = matched.length + matchedRfq.length;
+      const totalShown = Math.min(totalDen, pag.endIndex);
+      const empty = totalDen === 0;
       if (zeroRescueBox) { zeroRescueBox.classList.toggle('hidden', !empty); zeroRescueBox.hidden = !empty; }
       if (zeroRescueLink && q) zeroRescueLink.href = `${isEn ? '/en/quote/' : '/cotizar/'}?privateList=1&private_code=${encodeURIComponent(headerInput?.value.trim() || '')}#rfq`;
       if (loadMoreBtn) { loadMoreBtn.classList.toggle('hidden', !pag.hasNext); loadMoreBtn.hidden = !pag.hasNext; }
       if (readout) {
-        const sc = Math.min(matched.length, pag.endIndex), den = matched.length;
-        readout.innerHTML = `${isEn ? 'Showing ' : 'Mostrando '}<strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">${sc}</strong>${isEn ? ' of ' : ' de '}<span id="catalog-total-sku-count">${den}</span>${isEn ? ' products' : ' productos'}`;
+        readout.innerHTML = `${isEn ? 'Showing ' : 'Mostrando '}<strong id="catalog-visible-sku-count" data-schema-output="catalogFacet.visibleSkuCount">${totalShown}</strong>${isEn ? ' of ' : ' de '}<span id="catalog-total-sku-count">${totalDen}</span>${isEn ? ' products' : ' productos'}`;
       }
       if (mode !== 'none' && typeof window !== 'undefined') {
         const qs = buildCanonicalCatalogQuery({ area: activeCat, supplyClass: activeSupply, q: String(headerInput?.value || '').trim(), material: materialSelect?.value || 'all', serie: serieSelect?.value || 'all', sort: sortMode, page: currentPage });
@@ -289,7 +381,7 @@ const SUBAREA_FILTERS = [
     .avenues-supply-class-row, .avenues-subarea-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .avenues-orthogonal-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .smat-cat-ortho-select { min-height: 48px; font-size: 0.8rem; font-weight: 700; padding: 0.35rem 0.65rem; border-radius: 8px; }
-    @media (max-width: 767px) {
+    @media (max-width: 768px) {
       .avenues-toolbar { gap: 0.22rem; margin-bottom: 0.3rem; }
       .avenues-filter-row { width: 100%; max-width: 100%; flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0.1rem 0.25rem 0.25rem 0; }
       .avenues-filter-row::-webkit-scrollbar { display: none; }
@@ -301,7 +393,24 @@ const SUBAREA_FILTERS = [
     }
     .smat-cat-filter-btn { display: inline-flex; align-items: center; flex: 0 0 auto; white-space: nowrap; min-height: 48px; min-width: 48px; padding: 0.32rem 0.8rem; border-radius: 9999px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-size: 0.8rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-filter-btn.is-active { background: #0f172a; border-color: #0f172a; color: #ffffff; }
-    .avenues-subarea-row.hidden, .catalog-zero-rescue.hidden { display: none; }
+    .avenues-subarea-row.hidden, .catalog-zero-rescue.hidden, .catalog-rfq-direct-section.hidden { display: none; }
+    .catalog-rfq-direct-section { margin: 1.5rem 0 0; padding: 1rem 1.15rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; }
+    .catalog-rfq-direct-head { margin-bottom: 0.75rem; }
+    .catalog-rfq-direct-title { margin: 0 0 0.2rem; font-size: 1rem; font-weight: 800; color: #0f172a; }
+    .catalog-rfq-direct-sub { margin: 0; font-size: 0.82rem; color: #334155; line-height: 1.4; }
+    .catalog-rfq-direct-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .catalog-rfq-direct-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
+    .catalog-rfq-direct-row[hidden] { display: none; }
+    .catalog-rfq-direct-info { flex: 1 1 260px; min-width: 0; display: grid; gap: 0.15rem; }
+    .catalog-rfq-direct-area { font-family: var(--smat-font-mono, monospace); font-size: 0.7rem; font-weight: 800; color: #7c2d12; text-transform: uppercase; letter-spacing: 0.04em; }
+    .catalog-rfq-direct-name { font-size: 0.94rem; font-weight: 800; color: #0f172a; text-decoration: none; }
+    .catalog-rfq-direct-name:hover { color: #7c2d12; text-decoration: underline; }
+    .catalog-rfq-direct-compat { margin: 0; font-size: 0.78rem; color: #475569; line-height: 1.35; }
+    .catalog-rfq-direct-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .catalog-rfq-btn { min-height: 48px; min-width: 48px; padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+    @media (max-width: 768px) {
+      .catalog-rfq-direct-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     .smat-cat-supply-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0.3rem 0.7rem; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 0.76rem; font-weight: 700; text-decoration: none; cursor: pointer; }
     .smat-cat-supply-btn.is-active { background: #7c2d12; border-color: #7c2d12; color: #ffffff; }
     .avenues-count-readout { font-family: var(--smat-font-mono, monospace); font-size: 0.76rem; font-weight: 700; color: #334155; }

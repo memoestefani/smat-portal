@@ -331,8 +331,8 @@ const IMAGE_ORIGIN_LABELS = Object.freeze({
   embarque_tecnico: { es: 'Fotografía técnica de equipo', en: 'Technical equipment photo' },
   referencia_tecnica: { es: 'Referencia técnica', en: 'Technical reference' },
   licensed_reference: { es: 'Referencia técnica', en: 'Technical reference' },
-  diagrama_cad: { es: 'Diagrama CAD de ingeniería', en: 'Engineering CAD diagram' },
-  technical_cad: { es: 'Diagrama CAD de ingeniería', en: 'Engineering CAD diagram' },
+  diagrama_cad: { es: 'Ilustración técnica de ingeniería', en: 'Technical engineering illustration' },
+  technical_cad: { es: 'Ilustración técnica de ingeniería', en: 'Technical engineering illustration' },
 });
 
 /**

@@ -12,7 +12,7 @@ const isEs = lang === 'es';
     <strong>
       {isEs
         ? 'Lista Excel / SAP o códigos internos (1 código, fila o medida por línea):'
-        : 'Excel / SAP paste or internal part codes (1 code, line or dimension per row):'}
+        : 'Paste Excel / SAP list or part codes (1 item per line):'}
     </strong>
     <span id="qw-private-mode-banner" class="qw-private-mode-pill hidden" hidden>
       {isEs ? 'Auto-detección estándar activa' : 'Standard auto-parser active'}
@@ -38,7 +38,7 @@ const isEs = lang === 'es';
 
   <div class="smat-cta-row smat-mt-sm">
     <button type="button" id="qw-private-parts-apply-btn" class="btn btn-primary smat-buy-cta smat-tap-btn">
-      {isEs ? 'Continuar a datos de contacto ↓' : 'Continue to contact details ↓'}
+      {isEs ? 'Continuar a datos de contacto ↓' : 'Next: add contact info ↓'}
     </button>
     <a href={isEs ? '/catalogo/' : '/en/catalog/'} class="qw-inline-link smat-tap-btn" data-empty-recovery-cta="1">
       {isEs ? '+ Agregar refacción del catálogo' : '+ Add spare from catalog'}

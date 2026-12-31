@@ -2,36 +2,36 @@
   "faqs": [
     {
       "id": "faq_tiempos_durango",
-      "question_es": "¿Cuál es el esquema de suministro de refacciones en Durango y disponibilidad para minería?",
-      "question_en": "What is the delivery lead time and supply model for slurry pump parts from Durango?",
+      "question_es": "Esquema de suministro de refacciones en Durango y disponibilidad para minería",
+      "question_en": "Delivery lead time and supply model for slurry pump parts from Durango",
       "answer_es": "Las refacciones de alta rotación (impulsores A05, volutas, sellos de expulsor y prensaestopas) se mantienen en inventario amortiguador en nuestro Almacén Durango. Esto permite a las operaciones mineras programar recolección inmediata con folio o despacho terrestre directo por fletera consolidada a Durango, Zacatecas, Chihuahua y Sonora, evitando inmovilizar capital en largos procesos de importación internacional.",
       "answer_en": "High-demand slurry wear parts (A05 impellers, volutes, centrifugal expellers, and stuffing box assemblies) are maintained in inventory buffer at our Durango Warehouse. This allows mining operations to schedule prompt collection with quote folio or direct overland freight across northern and central Mexico mining districts, removing the need for mining teams to tie up working capital or manage lengthy international import logistics."
     },
     {
       "id": "faq_balanceo_dinamico",
-      "question_es": "¿Qué verificación dimensional y de concentricidad realizan a los impulsores de lodos abrasivos?",
-      "question_en": "What dimensional and concentricity inspections are performed on slurry pump impellers?",
+      "question_es": "Verificación dimensional y de concentricidad en impulsores de lodos abrasivos",
+      "question_en": "Dimensional and concentricity inspections performed on slurry pump impellers",
       "answer_es": "Todos los impulsores y mecanismos rotatorios cuentan con revisión dimensional de rosca, cono de flecha, tripleta geométrica (A, B, C) y concentricidad conforme a especificación en nuestro Almacén Central Durango antes del despacho.",
       "answer_en": "All slurry impellers and rotating components undergo dimensional review of shaft thread, taper, geometric triplet (A, B, C), and concentricity per technical specification at our Durango Central Warehouse prior to dispatch."
     },
     {
       "id": "faq_compatibilidad_marcos",
-      "question_es": "¿Sus repuestos son intercambiables con bombas existentes en plantas de beneficio?",
-      "question_en": "Are your replacement spare parts 100% interchangeable with existing plant pumps?",
+      "question_es": "Intercambiabilidad de repuestos con bombas existentes en plantas de beneficio",
+      "question_en": "Interchangeability of replacement parts with existing plant pumps",
       "answer_es": "Sí. Nuestros componentes se fabrican bajo tolerancias estándar de la industria (geometrías 1.5x1\" hasta 10x8\" Succión × Descarga), respetando el patrón de pernos, conos de flecha y claros de succión conforme a la ficha confirmada en cotización.",
       "answer_en": "Yes. Our replacement parts follow industry-standard slurry pump dimensions (1.5x1\" through 10x8\" Suction × Discharge geometries), matching bolt circles, shaft tapers, and suction clearances per the confirmed specification sheet."
     },
     {
       "id": "faq_garantia_metalurgia",
-      "question_es": "¿Qué garantía ofrecen ante desgaste prematuro o defectos de fundición en Alto Cromo A05?",
-      "question_en": "What warranty covers casting defects and wear life in High Chrome A05 alloy?",
+      "question_es": "Garantía ante desgaste prematuro o defectos de fundición en Alto Cromo A05",
+      "question_en": "Warranty coverage for casting defects and wear life in High Chrome A05 alloy",
       "answer_es": "Respaldamos cada lote con certificados de colada química que acreditan 27% de cromo y una dureza superior a 650 HB (Brinell). En caso de presentarse una grieta o sopladura interna no visible en la inspección de patio, se ejecuta la reposición física inmediata de la pieza sin trámites burocráticos.",
       "answer_en": "We back every heat with chemical melt certificates verifying 27% chromium content and 650+ HB Brinell hardness. In the rare event of internal casting blowholes or shrinkage porosity, immediate replacement is executed at our yard without administrative friction."
     },
     {
       "id": "faq_cotizacion_sla",
-      "question_es": "¿Cuál es el tiempo de respuesta para una requisición formal o solicitud de cotización?",
-      "question_en": "What is the turnaround time for a formal commercial RFQ or quote requisition?",
+      "question_es": "Tiempo de respuesta para una requisición formal o solicitud de cotización",
+      "question_en": "Turnaround time for a formal commercial RFQ or quote requisition",
       "answer_es": "Nuestro equipo de ingeniería atiende requisiciones y solicitudes de cotización con agilidad en horario hábil (L–V 08:00–18:00 CST), confirmando disponibilidad y plazos reales de entrega desde Durango. Para proyectos de celdas de flotación o filtros prensa de jales secos, estructuramos la propuesta técnico-económica con tiempos claros.",
       "answer_en": "Our engineering team responds promptly to formal quote requisitions during business hours (Mon–Fri 08:00–18:00 CST), confirming real availability and delivery lead times from Durango. For flotation cell or dry tailings filter press packages, we prepare preliminary technical-commercial proposals with clear schedules."
     }
